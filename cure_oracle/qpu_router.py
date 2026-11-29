@@ -141,6 +141,9 @@ from cure_oracle.note_system_engine import (
 from cure_oracle.fiku_mountain_engine import (
     default_fiku_mountain_session as _fiku_mountain_session,
 )
+from cure_oracle.amagi_qpu_node_engine import (
+    default_amagi_qpu_node_session as _amagi_qpu_node_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1388,6 +1391,7 @@ def candy_sonnet_version(
             "meeting_vote":         "/api/v1/qpu/candy/meeting/vote",
             "note_system":          "/api/v1/qpu/candy/note/system",
             "fiku_mountain":        "/api/v1/qpu/candy/fiku/mountain",
+            "amagi_qpu_node":       "/api/v1/qpu/candy/amagi/qpu/node",
         },
     }
 
@@ -3092,6 +3096,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AS: Amagi QPU Node Engine ───────────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/qpu/node",
+    summary="Amagi QPU Node — IBM量子ネットワーク↔天城ホームステッド/AMA-820/10+6エグゼクティブ (cure-{era}-r37) — B地点第四十画面",
+    tags=["candy"],
+)
+def candy_amagi_qpu_node(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """AMA-820ノード登録→ibm-q-amagiハンドシェイク→量子回路×3→10+6エグゼクティブ登録→結果計算."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_qpu_node_session("amagi-qpu-node-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

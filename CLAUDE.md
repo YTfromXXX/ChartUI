@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r36** (Phase AR — FIKU Mountain Formation Engine: MOUNTAIN新形状(頂点1+裾野4), キラール天裁全列射程拡張(GRID_SIZE=21), 天城エグゼクティブ役職マッピング(CameramanJr→CEO/N→CTO/Kiral→CMO), AMAGI_FIELD_BONUS=0.820)
+- Current rev: **r37** (Phase AS — Amagi QPU Node Engine: IBM量子ネットワーク↔天城ホームステッド, QPU Node AMA-820(alt=820m/lat=34.9139/lon=139.0133), ibm-q-amagiハンドシェイク, 天城エグゼクティブ・モード10+6プレイヤー, MAX_SHOTS=820, amagi_bonus=q×0.820)
 
 ## Attribution (all git commits)
 ```
