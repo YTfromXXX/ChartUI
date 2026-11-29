@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r23** (Phase AE — PPC Board Formation Engine: 21×21 grid, FIKU 7-shapes → board formations, 5v5 tension gauge, AMAGI_SEED=1968, FIKU MOUNTAIN 天裁 SUMMIT effect)
+- Current rev: **r24** (Phase AF — Third Party Intrusion Engine: メロ & ラブ 第三陣営/第四陣営, MELLO/LOVE contract, 銃による襲撃, 会議の誘導, KNOT陣営交差点, breakdance style, BOTH_FACTIONS_WEAKENED / MEETING_CHAOS victory conditions)
 
 ## Attribution (all git commits)
 ```

@@ -100,6 +100,10 @@ from cure_oracle.ppc_formation import (
     FikuShape                 as _FikuShape,
     TeamSide                  as _TeamSide,
 )
+from cure_oracle.third_party_engine import (
+    default_third_party_session as _third_party_session,
+    MelloLoveContract           as _MelloLoveContract,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1334,6 +1338,7 @@ def candy_sonnet_version(
             "mente_engine":       "/api/v1/qpu/candy/mente/engine",
             "amagi_seminar":      "/api/v1/qpu/candy/amagi/seminar",
             "ppc_formation":      "/api/v1/qpu/candy/ppc/formation",
+            "third_party":        "/api/v1/qpu/candy/third/party",
         },
     }
 
@@ -2780,6 +2785,42 @@ def candy_ppc_formation(
             result["formations"] = [
                 f for f in result["formations"] if f["shape"] == sf
             ]
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AF: Third Party Intrusion Engine ────────────────────────────────────
+
+@router.get(
+    "/candy/third/party",
+    summary="Third Party Intrusion Engine — メロ & ラブ 第三陣営 (cure-{era}-r24) — B地点第二十七画面",
+    tags=["candy"],
+)
+def candy_third_party(
+    token:    str = Query(..., description="Bearer token (OPERATOR role required)"),
+    contract: str = Query("MELLO", description="初回コマンド契約: MELLO or LOVE"),
+) -> dict:
+    """メロ & ラブ — 第三陣営/第四陣営: 銃による襲撃、会議の誘導、KNOT陣営交差点、独自勝利条件."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    contract_upper = contract.upper()
+    try:
+        _MelloLoveContract(contract_upper)
+    except ValueError:
+        raise HTTPException(
+            status_code=422,
+            detail=f"unknown contract {contract!r}; valid: MELLO, LOVE",
+        )
+
+    try:
+        session = _third_party_session("third-party-api")
+        result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
