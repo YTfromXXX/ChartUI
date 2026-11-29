@@ -78,6 +78,10 @@ from cure_oracle.famidance_kit import (
     default_famidance_session as _famidance_session,
     AnimScene                 as _AnimScene,
 )
+from cure_oracle.zkp_network import (
+    default_zkp_session as _zkp_session,
+    ChannelState        as _ChannelState,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1307,6 +1311,7 @@ def candy_sonnet_version(
             "amagi_field":        "/api/v1/qpu/candy/amagi/field",
             "amagi_executive":    "/api/v1/qpu/candy/amagi/executive",
             "famidance_kit":      "/api/v1/qpu/candy/famidance/kit",
+            "zkp_network":        "/api/v1/qpu/candy/zkp/network",
         },
     }
 
@@ -2586,6 +2591,40 @@ def candy_famidance_kit(
         session = _famidance_session("famidance-api")
         if advance_phase:
             session.hud.advance_phase()
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AA: ZKP Role Concealment + Transceiver Network ─────────────────────
+
+@router.get(
+    "/candy/zkp/network",
+    summary="ZKP Role Concealment + Transceiver Network (cure-{era}-r19) — B地点第二十二画面",
+    tags=["candy"],
+)
+def candy_zkp_network(
+    token:       str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    jam_channel: bool = Query(False, description="Jam first open channel (SUPER_NINJA demo)"),
+) -> dict:
+    """ZKP commitments, transceiver channels, identity card theft, N special abilities."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _zkp_session("zkp-api")
+        if jam_channel:
+            open_channels = [
+                cid for cid, ch in session.channels.items()
+                if ch.state == _ChannelState.OPEN
+            ]
+            if open_channels:
+                session.jam_channel(open_channels[0], "Player_SuperNinja")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

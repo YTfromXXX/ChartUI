@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r18** (Phase Z — Famidance Kit: AnimHint + DanceMove + 5v5 HUD, BPM 90→115→140)
+- Current rev: **r19** (Phase AA — ZKP Role Concealment + Transceiver Network: Amagi Principle)
 
 ## Attribution (all git commits)
 ```
