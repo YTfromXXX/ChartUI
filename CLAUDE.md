@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r17** (Phase Y — FIKU MOUNTAIN + 天城エグゼクティブ・モード + IBM Quantum Node AMA-820)
+- Current rev: **r18** (Phase Z — Famidance Kit: AnimHint + DanceMove + 5v5 HUD, BPM 90→115→140)
 
 ## Attribution (all git commits)
 ```

@@ -74,6 +74,10 @@ from cure_oracle.amagi_field import (
 from cure_oracle.amagi_executive import (
     default_executive_session as _amagi_exec_session,
 )
+from cure_oracle.famidance_kit import (
+    default_famidance_session as _famidance_session,
+    AnimScene                 as _AnimScene,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1302,6 +1306,7 @@ def candy_sonnet_version(
             "ppc_benchmark":      "/api/v1/qpu/candy/ppc/benchmark",
             "amagi_field":        "/api/v1/qpu/candy/amagi/field",
             "amagi_executive":    "/api/v1/qpu/candy/amagi/executive",
+            "famidance_kit":      "/api/v1/qpu/candy/famidance/kit",
         },
     }
 
@@ -2553,6 +2558,35 @@ def candy_amagi_executive(
         if activate_tenchi:
             tenchi_result = session.activate_tenchi("KIRAL")
             result["tenchi_result"] = tenchi_result
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase Z: Famidance Kit — AnimHint + DanceMove + 5v5 HUD ──────────────────
+
+@router.get(
+    "/candy/famidance/kit",
+    summary="Famidance Kit: AnimHint + DanceMove + 5v5 HUD (cure-{era}-r18) — B地点第二十一画面",
+    tags=["candy"],
+)
+def candy_famidance_kit(
+    token:         str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    advance_phase: bool = Query(False, description="Advance HUD phase OPENING→MIDGAME→FINALE"),
+) -> dict:
+    """Famidance Kit: 6 dance styles × FIKU shapes, BPM 90→115→140, 5v5 HUD."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _famidance_session("famidance-api")
+        if advance_phase:
+            session.hud.advance_phase()
+        result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
