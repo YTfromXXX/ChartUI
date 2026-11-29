@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r29** (Phase AK — Transceiver Network Engine: SECURE/ENCRYPTED通信チャネル, SPK傍受(range≤3), 怪盗スパイNOISE_INJECT攪乱, カメラマンJr.↔activist/スーパーニンジャ↔キラール AlliancePair, N SPK傍受→ch2発見)
+- Current rev: **r30** (Phase AL — Tension Gauge Engine: 5v5ベビーフェイス vs ナイトサファリ タグオブウォーゲージ, AMAGI_PUSH_BONUS=0.820, DECISIVE_THRESHOLD=75.0, EVIDENCE/CONVERSION/INTERCEPTION/TRIAL_GUILTY イベント駆動)
 
 ## Attribution (all git commits)
 ```

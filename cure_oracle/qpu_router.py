@@ -120,6 +120,9 @@ from cure_oracle.investigation_engine import (
 from cure_oracle.transceiver_engine import (
     default_transceiver_session as _transceiver_session,
 )
+from cure_oracle.tension_gauge_engine import (
+    default_tension_gauge_session as _tension_gauge_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1360,6 +1363,7 @@ def candy_sonnet_version(
             "identity_cards":       "/api/v1/qpu/candy/identity/cards",
             "investigation":        "/api/v1/qpu/candy/investigation/progress",
             "transceiver":          "/api/v1/qpu/candy/transceiver/network",
+            "tension":              "/api/v1/qpu/candy/tension/gauge",
         },
     }
 
@@ -2986,6 +2990,32 @@ def candy_transceiver_network(
 
     try:
         session = _transceiver_session("transceiver-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AL: Tension Gauge Engine ────────────────────────────────────────────
+
+@router.get(
+    "/candy/tension/gauge",
+    summary="Tension Gauge Engine — 5v5ベビーフェイス vs ナイトサファリ タグオブウォーゲージ (cure-{era}-r30) — B地点第三十三画面",
+    tags=["candy"],
+)
+def candy_tension_gauge(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """天城フィールド効果(AMAGI_PUSH_BONUS=0.820)付き5v5ゲージ: 証拠/転向/傍受/裁き イベント駆動."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _tension_gauge_session("tension-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
