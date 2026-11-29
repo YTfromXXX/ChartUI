@@ -111,6 +111,9 @@ from cure_oracle.amagi_bpm_scene import (
 from cure_oracle.amagi_executive_mode import (
     default_executive_mode_session as _exec_mode_session,
 )
+from cure_oracle.identity_card_engine import (
+    default_identity_card_session as _id_card_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1348,6 +1351,7 @@ def candy_sonnet_version(
             "third_party":        "/api/v1/qpu/candy/third/party",
             "amagi_bpm_scene":    "/api/v1/qpu/candy/amagi/bpm-scene",
             "amagi_executive_mode": "/api/v1/qpu/candy/amagi/executive-mode",
+            "identity_cards":       "/api/v1/qpu/candy/identity/cards",
         },
     }
 
@@ -2896,6 +2900,32 @@ def candy_amagi_executive_mode(
 
     try:
         session = _exec_mode_session("exec-mode-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AI: Identity Card Engine ────────────────────────────────────────────
+
+@router.get(
+    "/candy/identity/cards",
+    summary="Identity Card Engine — 身分証/ノート/裁き/寝返り/SPK/緊急会議 (cure-{era}-r27) — B地点第三十画面",
+    tags=["candy"],
+)
+def candy_identity_cards(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """PPC 身分証システム: キラール裁き、スーパーニンジャ窃取、N SPKの尾行、スーパーメタル緊急会議（1試合1回）."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _id_card_session("id-card-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

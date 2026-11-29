@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r26** (Phase AH — Amagi Executive Mode: 10+6 プレイヤー 本家ネットワーク仕様, PPC役職→ビジネス役職マッピング(CEO/CTO/CMO/CFO/COO/CISO/VP×4), IBM QPU Node AMA-820 天城ホームステッド ← → IBM Quantum Network 地理的対応, 3 SeminarTypes)
+- Current rev: **r27** (Phase AI — Identity Card Engine: PPC 身分証システム, キラール裁き/ノート譲渡(NOTE_MAX_TRANSFERS=1), 複製キラール寝返り(KIRA_BELIEVER), スーパーニンジャ身分証窃取, N「SPKの尾行」(SPK_SURVEILLANCE_RANGE=3)「ドル札かく乱」, スーパーメタル緊急会議(SUPER_METAL_USES=1))
 
 ## Attribution (all git commits)
 ```
