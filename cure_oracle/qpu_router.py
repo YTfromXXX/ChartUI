@@ -91,6 +91,10 @@ from cure_oracle.mente_engine import (
     default_mente_session as _mente_session,
     MENTE_CONST           as _MENTE_CONST,
 )
+from cure_oracle.amagi_seminar import (
+    default_seminar_session as _seminar_session,
+    SeminarPhase            as _SeminarPhase,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1323,6 +1327,7 @@ def candy_sonnet_version(
             "zkp_network":        "/api/v1/qpu/candy/zkp/network",
             "meeting_protocol":   "/api/v1/qpu/candy/meeting/protocol",
             "mente_engine":       "/api/v1/qpu/candy/mente/engine",
+            "amagi_seminar":      "/api/v1/qpu/candy/amagi/seminar",
         },
     }
 
@@ -2698,6 +2703,35 @@ def candy_mente_engine(
             session.start_run("run-extra")
             session.record_slot("Player_Mello", "MELLO", 0.820)
             session.finalize_run()
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AD: Amagi Seminar Phase Engine + Investigation Progress ──────────────
+
+@router.get(
+    "/candy/amagi/seminar",
+    summary="Amagi Seminar Phase Engine + Investigation Progress (cure-{era}-r22) — B地点第二十五画面",
+    tags=["candy"],
+)
+def candy_amagi_seminar(
+    token:        str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    new_seminar:  bool = Query(False, description="Restart with a fresh AmagiSeminarSession"),
+) -> dict:
+    """ACTION_PHASE → MEETING_PHASE → UPDATE_CLIENT_ROLE_STATE, 天城高地ボーナス×0.820."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _seminar_session("seminar-api")
+        if new_seminar:
+            session = _seminar_session("seminar-api-new")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r21** (Phase AC — MENTE Score Engine + Four Kings: PHI×√2 threshold, S1–S4 slots, era progression)
+- Current rev: **r22** (Phase AD — Amagi Seminar Phase Engine: ACTION_PHASE→MEETING_PHASE→UPDATE_CLIENT_ROLE_STATE, 天城高地ボーナス×0.820, evidence accumulation, role re-assignment)
 
 ## Attribution (all git commits)
 ```
