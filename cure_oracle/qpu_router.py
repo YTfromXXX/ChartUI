@@ -114,6 +114,9 @@ from cure_oracle.amagi_executive_mode import (
 from cure_oracle.identity_card_engine import (
     default_identity_card_session as _id_card_session,
 )
+from cure_oracle.investigation_engine import (
+    default_investigation_session as _investigation_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1352,6 +1355,7 @@ def candy_sonnet_version(
             "amagi_bpm_scene":    "/api/v1/qpu/candy/amagi/bpm-scene",
             "amagi_executive_mode": "/api/v1/qpu/candy/amagi/executive-mode",
             "identity_cards":       "/api/v1/qpu/candy/identity/cards",
+            "investigation":        "/api/v1/qpu/candy/investigation/progress",
         },
     }
 
@@ -2926,6 +2930,32 @@ def candy_identity_cards(
 
     try:
         session = _id_card_session("id-card-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AJ: Investigation Progress Engine ───────────────────────────────────
+
+@router.get(
+    "/candy/investigation/progress",
+    summary="Investigation Progress Engine — 天城フィールド効果/捜査進捗/MOUNTAIN天裁 (cure-{era}-r28) — B地点第三十一画面",
+    tags=["candy"],
+)
+def candy_investigation_progress(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """天城フィールド効果(+0.820/tick)、ハニーバニー証拠収集、キラール天裁 MOUNTAIN→全列射程."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _investigation_session("investigation-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r27** (Phase AI — Identity Card Engine: PPC 身分証システム, キラール裁き/ノート譲渡(NOTE_MAX_TRANSFERS=1), 複製キラール寝返り(KIRA_BELIEVER), スーパーニンジャ身分証窃取, N「SPKの尾行」(SPK_SURVEILLANCE_RANGE=3)「ドル札かく乱」, スーパーメタル緊急会議(SUPER_METAL_USES=1))
+- Current rev: **r28** (Phase AJ — Investigation Progress Engine: 天城フィールド効果(AMAGI_FIELD_BONUS=0.820/tick), ハニーバニー タスク/証拠収集, キラール「天裁」MOUNTAIN陣形→全列射程(S4 q≥0.75), Amagi Principle ZKPロール隠蔽哲学的背景)
 
 ## Attribution (all git commits)
 ```
