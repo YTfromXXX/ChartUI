@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r34** (Phase AP — Meeting Vote Engine: 緊急会議/投票システム, スーパーメタル招集×複製キラール会議中転向×メロ&ラブKNOT乱入, 多数決追放/無罪/DISRUPTED判定)
+- Current rev: **r35** (Phase AQ — Note System Engine: キラールノート/判決システム, 記入秘匿(Amagi原則), ノート譲渡→KiralClone, メロ窃盗試みFAILED, Amagi封印(AMAGI_SEAL_SEED=1968), 判決執行×2)
 
 ## Attribution (all git commits)
 ```

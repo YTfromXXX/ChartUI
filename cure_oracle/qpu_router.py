@@ -135,6 +135,9 @@ from cure_oracle.amagi_field_journey_engine import (
 from cure_oracle.meeting_vote_engine import (
     default_meeting_vote_session as _meeting_vote_session,
 )
+from cure_oracle.note_system_engine import (
+    default_note_session as _note_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1380,6 +1383,7 @@ def candy_sonnet_version(
             "hdna":                 "/api/v1/qpu/candy/hdna/cards",
             "amagi_journey":        "/api/v1/qpu/candy/amagi/journey",
             "meeting_vote":         "/api/v1/qpu/candy/meeting/vote",
+            "note_system":          "/api/v1/qpu/candy/note/system",
         },
     }
 
@@ -3084,6 +3088,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AQ: Note System Engine ──────────────────────────────────────────────
+
+@router.get(
+    "/candy/note/system",
+    summary="Note System — キラールノート/判決/Amagi封印/メロ窃盗試み (cure-{era}-r35) — B地点第三十八画面",
+    tags=["candy"],
+)
+def candy_note_system(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """キラール記入→KiralClone譲渡→Mello窃盗FAILED→Amagi封印→判決執行×2."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _note_session("note-system-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
