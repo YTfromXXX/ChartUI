@@ -82,6 +82,11 @@ from cure_oracle.zkp_network import (
     default_zkp_session as _zkp_session,
     ChannelState        as _ChannelState,
 )
+from cure_oracle.meeting_protocol import (
+    default_meeting_session as _meeting_session,
+    MeetingSession          as _MeetingSession,
+    SUPER_METAL_USES        as _SUPER_METAL_USES,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1312,6 +1317,7 @@ def candy_sonnet_version(
             "amagi_executive":    "/api/v1/qpu/candy/amagi/executive",
             "famidance_kit":      "/api/v1/qpu/candy/famidance/kit",
             "zkp_network":        "/api/v1/qpu/candy/zkp/network",
+            "meeting_protocol":   "/api/v1/qpu/candy/meeting/protocol",
         },
     }
 
@@ -2625,6 +2631,37 @@ def candy_zkp_network(
             ]
             if open_channels:
                 session.jam_channel(open_channels[0], "Player_SuperNinja")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AB: 緊急会議 + Death Note Transfer Protocol ─────────────────────────
+
+@router.get(
+    "/candy/meeting/protocol",
+    summary="緊急会議 + Death Note Transfer Protocol (cure-{era}-r20) — B地点第二十三画面",
+    tags=["candy"],
+)
+def candy_meeting_protocol(
+    token:       str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    new_meeting: bool = Query(False, description="Spawn a fresh MeetingSession (ignores uses_remaining check)"),
+) -> dict:
+    """Emergency meeting (スーパーメタル), Death Note (キラール), Clone Kiral conversion."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _meeting_session("meeting-api")
+        if new_meeting:
+            # Reset uses_remaining for demo purposes
+            session.super_metal_uses_remaining = _SUPER_METAL_USES
+            session.call_emergency_meeting("Player_SuperMetal")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r19** (Phase AA — ZKP Role Concealment + Transceiver Network: Amagi Principle)
+- Current rev: **r20** (Phase AB — 緊急会議 + Death Note Transfer Protocol: Super Metal / Kiral / Clone Kiral)
 
 ## Attribution (all git commits)
 ```
