@@ -87,6 +87,10 @@ from cure_oracle.meeting_protocol import (
     MeetingSession          as _MeetingSession,
     SUPER_METAL_USES        as _SUPER_METAL_USES,
 )
+from cure_oracle.mente_engine import (
+    default_mente_session as _mente_session,
+    MENTE_CONST           as _MENTE_CONST,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1318,6 +1322,7 @@ def candy_sonnet_version(
             "famidance_kit":      "/api/v1/qpu/candy/famidance/kit",
             "zkp_network":        "/api/v1/qpu/candy/zkp/network",
             "meeting_protocol":   "/api/v1/qpu/candy/meeting/protocol",
+            "mente_engine":       "/api/v1/qpu/candy/mente/engine",
         },
     }
 
@@ -2662,6 +2667,37 @@ def candy_meeting_protocol(
             # Reset uses_remaining for demo purposes
             session.super_metal_uses_remaining = _SUPER_METAL_USES
             session.call_emergency_meeting("Player_SuperMetal")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AC: MENTE Score Engine + Four Kings ─────────────────────────────────
+
+@router.get(
+    "/candy/mente/engine",
+    summary="MENTE Score Engine + Four Kings (cure-{era}-r21) — B地点第二十四画面",
+    tags=["candy"],
+)
+def candy_mente_engine(
+    token:   str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    new_run: bool = Query(False, description="Append a fresh partial run to the session"),
+) -> dict:
+    """MENTE: PHI×√2 threshold, S1–S4 slots, four kings, era progression."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _mente_session("mente-api")
+        if new_run:
+            session.start_run("run-extra")
+            session.record_slot("Player_Mello", "MELLO", 0.820)
+            session.finalize_run()
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

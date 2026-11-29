@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r20** (Phase AB — 緊急会議 + Death Note Transfer Protocol: Super Metal / Kiral / Clone Kiral)
+- Current rev: **r21** (Phase AC — MENTE Score Engine + Four Kings: PHI×√2 threshold, S1–S4 slots, era progression)
 
 ## Attribution (all git commits)
 ```
