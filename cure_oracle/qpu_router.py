@@ -123,6 +123,9 @@ from cure_oracle.transceiver_engine import (
 from cure_oracle.tension_gauge_engine import (
     default_tension_gauge_session as _tension_gauge_session,
 )
+from cure_oracle.zkp_role_engine import (
+    default_zkp_session as _zkp_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1364,6 +1367,7 @@ def candy_sonnet_version(
             "investigation":        "/api/v1/qpu/candy/investigation/progress",
             "transceiver":          "/api/v1/qpu/candy/transceiver/network",
             "tension":              "/api/v1/qpu/candy/tension/gauge",
+            "zkp":                  "/api/v1/qpu/candy/zkp/proof",
         },
     }
 
@@ -3016,6 +3020,32 @@ def candy_tension_gauge(
 
     try:
         session = _tension_gauge_session("tension-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AM: ZKP Role Concealment Engine ─────────────────────────────────────
+
+@router.get(
+    "/candy/zkp/proof",
+    summary="ZKP Role Concealment Engine — Amagi Principle ロール隠蔽/零知識証明 (cure-{era}-r31) — B地点第三十四画面",
+    tags=["candy"],
+)
+def candy_zkp_proof(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """ZKPコミットメント/チャレンジ/検証: AMAGI_ZKP_SEED=1968, 「日常とは異なる視点」Amagi Principle."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _zkp_session("zkp-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

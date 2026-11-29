@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r30** (Phase AL — Tension Gauge Engine: 5v5ベビーフェイス vs ナイトサファリ タグオブウォーゲージ, AMAGI_PUSH_BONUS=0.820, DECISIVE_THRESHOLD=75.0, EVIDENCE/CONVERSION/INTERCEPTION/TRIAL_GUILTY イベント駆動)
+- Current rev: **r31** (Phase AM — ZKP Role Concealment Engine: Amagi Principle ロール隠蔽, AMAGI_ZKP_SEED=1968, ZKPコミット/チャレンジ/検証, REVEAL_THRESHOLD=0.9, sha256ロールハッシュ秘匿)
 
 ## Attribution (all git commits)
 ```
