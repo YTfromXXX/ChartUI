@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r41** (Phase AW — Activist Card Engine: カード×8(INVESTIGATION/DECOY/SIGNAL/PURSUIT/EVIDENCE/RALLY/INTERCEPT/COORDINATE), CameramanJr.↔Activist正体共有(at_start=True), N+Activist+CameramanJr.三角通信×3, FIKU_TRIANGLE陣形, investigation_boost=1.720)
+- Current rev: **r42** (Phase AX — Amagi Sub-Grid Engine: サブグリッド20×32=640セル(延床面積2,032坪), MAX_PLAYERS=80(宿泊室数), セミナー×3(企業変革→ACTION_PHASE/業種別→MEETING_PHASE/個別→UPDATE_CLIENT_ROLE_STATE), 役職更新(CameramanJr.→CEO/N→CTO/Kiral→CMO), AMAGI_SEED=1968, amagi_bonus=0.820)
 
 ## Attribution (all git commits)
 ```

@@ -156,6 +156,9 @@ from cure_oracle.honey_bunny_task_engine import (
 from cure_oracle.activist_card_engine import (
     default_activist_card_session as _activist_card_session,
 )
+from cure_oracle.amagi_subgrid_engine import (
+    default_amagi_subgrid_session as _amagi_subgrid_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1408,6 +1411,7 @@ def candy_sonnet_version(
             "phantom_spy":          "/api/v1/qpu/candy/phantom/spy",
             "honey_bunny_task":     "/api/v1/qpu/candy/honey/bunny/task",
             "activist_card":        "/api/v1/qpu/candy/activist/card",
+            "amagi_subgrid":        "/api/v1/qpu/candy/amagi/subgrid",
         },
     }
 
@@ -3112,6 +3116,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AX: Amagi Sub-Grid Engine ──────────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/subgrid",
+    summary="Amagi Sub-Grid — 天城サブグリッド(20×32)×セミナーフェイズ×役職再割当×MAX_PLAYERS=80 (cure-{era}-r42) — B地点第四十五画面",
+    tags=["candy"],
+)
+def candy_amagi_subgrid(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """天城サブグリッド(20×32=640セル) → プレイヤー×80配置 → セミナー×3(企業変革/業種別/個別) → 役職更新(CEO/CTO/CMO) → 結果計算."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_subgrid_session("amagi-subgrid-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
