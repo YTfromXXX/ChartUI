@@ -147,6 +147,9 @@ from cure_oracle.amagi_qpu_node_engine import (
 from cure_oracle.spk_surveillance_engine import (
     default_surveillance_session as _surveillance_session,
 )
+from cure_oracle.phantom_spy_engine import (
+    default_phantom_spy_session as _phantom_spy_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1396,6 +1399,7 @@ def candy_sonnet_version(
             "fiku_mountain":        "/api/v1/qpu/candy/fiku/mountain",
             "amagi_qpu_node":       "/api/v1/qpu/candy/amagi/qpu/node",
             "spk_surveillance":     "/api/v1/qpu/candy/spk/surveillance",
+            "phantom_spy":          "/api/v1/qpu/candy/phantom/spy",
         },
     }
 
@@ -3100,6 +3104,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AU: Phantom Spy / General Engine ───────────────────────────────────
+
+@router.get(
+    "/candy/phantom/spy",
+    summary="Phantom Spy — 怪盗スパイ/将軍: キラールサポート×身分証強奪×情報攪乱×戦略指揮 (cure-{era}-r39) — B地点第四十二画面",
+    tags=["candy"],
+)
+def candy_phantom_spy(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """怪盗スパイ接近→身分証強奪→キラール引き渡し → 将軍戦略指揮 → 判決サポート → 結果計算."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _phantom_spy_session("phantom-spy-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r38** (Phase AT — SPK Surveillance Engine: N特殊能力SPK尾行×ドル札かく乱(各1回制限), スーパーニンジャ接近(range=1)→身分証窃取→トランシーバー連携, 監視カメラ×3配置(coverage=5), investigation_progress=SPK×0.3+cameras×0.1+sweeps×0.15)
+- Current rev: **r39** (Phase AU — Phantom Spy Engine: 怪盗スパイ接近(range=2)→身分証強奪→キラール引き渡し, 情報攪乱(range=3), 将軍戦略指揮(range=4/COORDINATE等), 判決サポート×1.5, kiral_support_bonus=0.410)
 
 ## Attribution (all git commits)
 ```
