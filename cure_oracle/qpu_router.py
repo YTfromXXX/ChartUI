@@ -55,6 +55,11 @@ from cure_oracle.cure_bmi import build_cure_bmi_frame as _build_cure_bmi_frame
 from cure_oracle.hdna import build_hdna_card as _build_hdna_card, encode as _hdna_encode, encode_b64 as _hdna_encode_b64
 from cure_oracle.famidancer import build_famidancer_frame as _build_famidancer_frame
 from cure_oracle.hdna_sim import simulate as _hdna_simulate
+from cure_oracle.ppc_chess import (
+    canonical_board as _ppc_canonical_board,
+    parse_role_list  as _ppc_parse_roles,
+    simulate_board   as _ppc_simulate_board,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1279,6 +1284,7 @@ def candy_sonnet_version(
             "hdna":               "/api/v1/qpu/candy/hdna/pack",
             "famidancer":         "/api/v1/qpu/candy/famidancer/session",
             "hdna_sim":           "/api/v1/qpu/candy/hdna/sim",
+            "ppc_chess":          "/api/v1/qpu/candy/ppc/chess/board",
         },
     }
 
@@ -2310,3 +2316,60 @@ async def candy_hdna_sim(
         raise HTTPException(500, detail=sanitize_error(exc))
 
     return sim.to_dict()
+
+
+# ── Phase V: PPC Chess × Famidance Kit ───────────────────────────────────────
+
+@router.get(
+    "/candy/ppc/chess/board",
+    summary="PPC Chess × Famidance Kit: board simulation (cure-{era}-r14)",
+    tags=["candy"],
+)
+async def candy_ppc_chess_board(
+    turn:               int   = Query(0,    ge=0, le=200,
+                                      description="Current turn count"),
+    babyface_roles:     str   = Query("",
+                                      description="Comma-separated babyface role IDs "
+                                                  "(cameraman_jr,near,activist,super_metal,honey_bunny)"),
+    night_safari_roles: str   = Query("",
+                                      description="Comma-separated night-safari role IDs "
+                                                  "(kirall,duplicate_kirall,super_ninja,phantom_spy)"),
+    include_third:      bool  = Query(True,
+                                      description="Include Mello & Love (third faction)"),
+    token:              str   = Query(..., description="API token"),
+) -> dict:
+    """Simulate a PPC (Physical Prompt Chess) board with Famidance Kit.
+
+    GET /candy/ppc/chess/board?turn=15&token=…
+
+    Returns:
+      fiku_shape:       predicted FIKU formation (LINE/CIRCLE/CROSS/TRIANGLE/SPIRAL/KNOT)
+      fiku_description: Japanese description of the formation
+      phase:            board phase (opening/midgame/chase/endgame)
+      bpm:              phase-mapped BPM
+      dance_moves:      Famidance DanceMove dict per active piece
+      tug_of_war_pct:   Babyface vs Night Safari percentage gauge
+      compact_hud:      ASCII HUD string
+      hdna_params:      .hdna API parameter hints for this board state
+    """
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        from cure_oracle.ppc_chess import RoleId
+        bf_roles = _ppc_parse_roles(babyface_roles)    if babyface_roles.strip()     else None
+        ns_roles = _ppc_parse_roles(night_safari_roles) if night_safari_roles.strip() else None
+
+        pieces = _ppc_canonical_board(
+            babyface_roles=bf_roles,
+            night_safari_roles=ns_roles,
+            include_third=include_third,
+        )
+        result = _ppc_simulate_board(pieces, turn_count=turn)
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result.to_dict()
