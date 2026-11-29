@@ -65,6 +65,12 @@ from cure_oracle.ppc_benchmark import (
     GEMINI_CANDY_FLASH as _GEMINI_CANDY_FLASH,
     SONNET_SCORE_API   as _SONNET_SCORE_API,
 )
+from cure_oracle.amagi_field import (
+    default_amagi_session  as _amagi_default_session,
+    get_visual_effect_params as _amagi_glsl_params,
+    AmagiArea              as _AmagiArea,
+    VisualEffectMode       as _VisualEffectMode,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1291,6 +1297,7 @@ def candy_sonnet_version(
             "hdna_sim":           "/api/v1/qpu/candy/hdna/sim",
             "ppc_chess":          "/api/v1/qpu/candy/ppc/chess/board",
             "ppc_benchmark":      "/api/v1/qpu/candy/ppc/benchmark",
+            "amagi_field":        "/api/v1/qpu/candy/amagi/field",
         },
     }
 
@@ -2428,3 +2435,91 @@ async def candy_ppc_benchmark(
         raise HTTPException(500, detail=sanitize_error(exc))
 
     return result.to_dict()
+
+
+# ── Phase X: Amagi Homestead Field ────────────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/field",
+    summary="Amagi Homestead Field (cure-{era}-r16) — Quest B→A→C",
+    tags=["candy"],
+)
+def candy_amagi_field(
+    token:            str = Query(..., description="Bearer token (OPERATOR role required)"),
+    visual_effect:    int = Query(0,   ge=0, le=2, description="GLSL effect: 0=NONE 1=DOLLAR_BILL 2=SURVEILLANCE"),
+    simulate_packets: int = Query(0,   ge=0, le=20, description="Number of test packets to inject (0 = none)"),
+    escalate_xkira:   bool = Query(False, description="Simulate X-Kira privilege escalation (Quest A demo)"),
+) -> dict:
+    """Amagi Homestead Field simulation (B地点第十九画面, Phase X).
+
+    GET /candy/amagi/field?visual_effect=1&simulate_packets=5&token=…
+
+    Integrates the three quest arenas:
+      B — 80-Pod Kubernetes クラスター設計・Blue-Green デプロイ
+      A — X-Kira ゼロトラスト権限昇格検証
+      C — パケットキャプチャ改ざん解析 (反チート最終決戦)
+
+    Returns:
+      - cluster_status       (Quest B) — Pod群のデプロイ状態マップ
+      - zero_trust_results   (Quest A) — 全プレイヤーのロール検証結果
+      - packet_analysis      (Quest C) — パケット改ざん率・判定
+      - visual_effect_params         — GLSL シェーダーパラメーター
+      - quest_log                    — 天城フィールドクエストログ
+
+    Field constants (IBM 天城ホームステッド):
+      標高 820m → altitude_bonus 0.820 / BPM 820 / 80室 → 80 Pod
+    """
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_default_session("amagi-api-00")
+
+        # Quest B: Blue-Green deploy cycle (advance to GREEN as demo)
+        session.trigger_blue_green_switch()
+        session.advance_to_area(_AmagiArea.LOBBY_OBSERVATORY)
+
+        # Quest A: optional X-Kira escalation demo
+        if escalate_xkira:
+            xkira_pod = next(
+                (p for p in session.pods.values() if p.role == "X_KIRA"), None
+            )
+            if xkira_pod:
+                session.escalate_privilege(xkira_pod.pod_id)
+
+        zero_trust_results = [
+            session.verify_role_zero_trust(p.player_id).to_dict()
+            for p in session.pods.values()
+        ]
+
+        # Quest C: optional packet simulation
+        if simulate_packets > 0:
+            import random as _random
+            rng = _random.Random(1968)
+            players = list(session.pods.values())
+            ptypes = ["POSITION", "ACTION", "HEARTBEAT", "CHAT"]
+            tamper_sigs = ["REPLAY_ATTACK", "POSITION_INJECTION", "TIMING_HACK"]
+            for i in range(simulate_packets):
+                src = rng.choice(players).player_id
+                dst = rng.choice(players).player_id
+                ptype = rng.choice(ptypes)
+                tampered = rng.random() < 0.25   # 25% tamper rate
+                sig = rng.choice(tamper_sigs) if tampered else ""
+                session.inject_packet(src, dst, ptype, tampered, sig)
+
+        # GLSL visual effect params
+        effect_mode = _VisualEffectMode(visual_effect)
+        session.activate_visual_effect(effect_mode)
+        glsl_params = _amagi_glsl_params(effect_mode).to_dict()
+
+        result = session.to_dict()
+        result["zero_trust_results"] = zero_trust_results
+        result["visual_effect_params"] = glsl_params
+
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
