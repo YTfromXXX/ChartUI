@@ -144,6 +144,9 @@ from cure_oracle.fiku_mountain_engine import (
 from cure_oracle.amagi_qpu_node_engine import (
     default_amagi_qpu_node_session as _amagi_qpu_node_session,
 )
+from cure_oracle.spk_surveillance_engine import (
+    default_surveillance_session as _surveillance_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1392,6 +1395,7 @@ def candy_sonnet_version(
             "note_system":          "/api/v1/qpu/candy/note/system",
             "fiku_mountain":        "/api/v1/qpu/candy/fiku/mountain",
             "amagi_qpu_node":       "/api/v1/qpu/candy/amagi/qpu/node",
+            "spk_surveillance":     "/api/v1/qpu/candy/spk/surveillance",
         },
     }
 
@@ -3096,6 +3100,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AT: SPK Surveillance Engine ────────────────────────────────────────
+
+@router.get(
+    "/candy/spk/surveillance",
+    summary="SPK Surveillance — N特殊能力(SPK尾行/ドル札かく乱)×スーパーニンジャ身分証窃取×トランシーバー連携 (cure-{era}-r38) — B地点第四十一画面",
+    tags=["candy"],
+)
+def candy_spk_surveillance(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """N SPK尾行/ドル札かく乱 → スーパーニンジャ接近→身分証窃取 → キラールへトランシーバー中継 → 捜査結果計算."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _surveillance_session("spk-surveillance-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
