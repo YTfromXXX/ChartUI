@@ -126,6 +126,9 @@ from cure_oracle.tension_gauge_engine import (
 from cure_oracle.zkp_role_engine import (
     default_zkp_session as _zkp_session,
 )
+from cure_oracle.hdna_card_engine import (
+    default_hdna_session as _hdna_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1368,6 +1371,7 @@ def candy_sonnet_version(
             "transceiver":          "/api/v1/qpu/candy/transceiver/network",
             "tension":              "/api/v1/qpu/candy/tension/gauge",
             "zkp":                  "/api/v1/qpu/candy/zkp/proof",
+            "hdna":                 "/api/v1/qpu/candy/hdna/cards",
         },
     }
 
@@ -3046,6 +3050,32 @@ def candy_zkp_proof(
 
     try:
         session = _zkp_session("zkp-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AN: .hdna Card Engine ───────────────────────────────────────────────
+
+@router.get(
+    "/candy/hdna/cards",
+    summary=".hdna Card Engine — Famidance Kit BPM/AnimHint/BoardPhase カード発行 (cure-{era}-r32) — B地点第三十五画面",
+    tags=["candy"],
+)
+def candy_hdna_cards(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """開幕90→中盤115→終盤140 BPMスケール, AnimScene(trading/soccer/live), DanceStyle陣営マッピング, BPM_AMAGI=820."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _hdna_session("hdna-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

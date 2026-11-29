@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r31** (Phase AM — ZKP Role Concealment Engine: Amagi Principle ロール隠蔽, AMAGI_ZKP_SEED=1968, ZKPコミット/チャレンジ/検証, REVEAL_THRESHOLD=0.9, sha256ロールハッシュ秘匿)
+- Current rev: **r32** (Phase AN — .hdna Card Engine: Famidance Kit BPM/AnimHint/BoardPhase, 開幕90→中盤115→終盤140 BPMスケール, BPM_AMAGI=820, AnimScene(trading/soccer/live), DanceStyle陣営マッピング)
 
 ## Attribution (all git commits)
 ```
