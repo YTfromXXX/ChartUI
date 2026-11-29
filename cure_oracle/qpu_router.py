@@ -71,6 +71,9 @@ from cure_oracle.amagi_field import (
     AmagiArea              as _AmagiArea,
     VisualEffectMode       as _VisualEffectMode,
 )
+from cure_oracle.amagi_executive import (
+    default_executive_session as _amagi_exec_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1298,6 +1301,7 @@ def candy_sonnet_version(
             "ppc_chess":          "/api/v1/qpu/candy/ppc/chess/board",
             "ppc_benchmark":      "/api/v1/qpu/candy/ppc/benchmark",
             "amagi_field":        "/api/v1/qpu/candy/amagi/field",
+            "amagi_executive":    "/api/v1/qpu/candy/amagi/executive",
         },
     }
 
@@ -2519,6 +2523,36 @@ def candy_amagi_field(
         result["zero_trust_results"] = zero_trust_results
         result["visual_effect_params"] = glsl_params
 
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase Y: Amagi Executive Mode + FIKU MOUNTAIN ─────────────────────────────
+
+@router.get(
+    "/candy/amagi/executive",
+    summary="Amagi Executive Mode + FIKU MOUNTAIN (cure-{era}-r17) — B地点第二十画面",
+    tags=["candy"],
+)
+def candy_amagi_executive(
+    token:           str  = Query(..., description="Bearer token (OPERATOR role required)"),
+    activate_tenchi: bool = Query(False, description="Activate 天裁コマンド (TENCHI_RANGE.FULL_ROW demo)"),
+) -> dict:
+    """Amagi Executive Mode: FIKU MOUNTAIN formation, IBM Quantum Node AMA-820, BPM 820."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_exec_session("amagi-exec-api")
+        result = session.to_dict()
+        if activate_tenchi:
+            tenchi_result = session.activate_tenchi("KIRAL")
+            result["tenchi_result"] = tenchi_result
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 

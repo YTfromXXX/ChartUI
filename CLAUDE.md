@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r16** (Phase X — Amagi Homestead Field simulation: Quest B→A→C)
+- Current rev: **r17** (Phase Y — FIKU MOUNTAIN + 天城エグゼクティブ・モード + IBM Quantum Node AMA-820)
 
 ## Attribution (all git commits)
 ```
