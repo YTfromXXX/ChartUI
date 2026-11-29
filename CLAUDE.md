@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r28** (Phase AJ — Investigation Progress Engine: 天城フィールド効果(AMAGI_FIELD_BONUS=0.820/tick), ハニーバニー タスク/証拠収集, キラール「天裁」MOUNTAIN陣形→全列射程(S4 q≥0.75), Amagi Principle ZKPロール隠蔽哲学的背景)
+- Current rev: **r29** (Phase AK — Transceiver Network Engine: SECURE/ENCRYPTED通信チャネル, SPK傍受(range≤3), 怪盗スパイNOISE_INJECT攪乱, カメラマンJr.↔activist/スーパーニンジャ↔キラール AlliancePair, N SPK傍受→ch2発見)
 
 ## Attribution (all git commits)
 ```

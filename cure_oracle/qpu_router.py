@@ -117,6 +117,9 @@ from cure_oracle.identity_card_engine import (
 from cure_oracle.investigation_engine import (
     default_investigation_session as _investigation_session,
 )
+from cure_oracle.transceiver_engine import (
+    default_transceiver_session as _transceiver_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1356,6 +1359,7 @@ def candy_sonnet_version(
             "amagi_executive_mode": "/api/v1/qpu/candy/amagi/executive-mode",
             "identity_cards":       "/api/v1/qpu/candy/identity/cards",
             "investigation":        "/api/v1/qpu/candy/investigation/progress",
+            "transceiver":          "/api/v1/qpu/candy/transceiver/network",
         },
     }
 
@@ -2956,6 +2960,32 @@ def candy_investigation_progress(
 
     try:
         session = _investigation_session("investigation-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AK: Transceiver Network Engine ──────────────────────────────────────
+
+@router.get(
+    "/candy/transceiver/network",
+    summary="Transceiver Network Engine — トランシーバー通信/SPK傍受/怪盗スパイ攪乱 (cure-{era}-r29) — B地点第三十二画面",
+    tags=["candy"],
+)
+def candy_transceiver_network(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """カメラマンJr.↔activist SECURE通信、スーパーニンジャ↔キラール ENCRYPTED連携、N SPK傍受、怪盗スパイ攪乱."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _transceiver_session("transceiver-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
