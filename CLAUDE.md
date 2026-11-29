@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r32** (Phase AN — .hdna Card Engine: Famidance Kit BPM/AnimHint/BoardPhase, 開幕90→中盤115→終盤140 BPMスケール, BPM_AMAGI=820, AnimScene(trading/soccer/live), DanceStyle陣営マッピング)
+- Current rev: **r33** (Phase AO — Amagi Field Journey Engine: IBM量子キャンペーン→天城越えフィールド接続, 博士デバイス選択(WHITEPAPER_A-D/PPT), 「天城越え」煽りフラグ, S1→S2→S3→S4 四天王への道, DRAW_SYMPHONYサッカーモード(HOME35%/DRAW40%/AWAY25%))
 
 ## Attribution (all git commits)
 ```

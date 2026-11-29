@@ -129,6 +129,9 @@ from cure_oracle.zkp_role_engine import (
 from cure_oracle.hdna_card_engine import (
     default_hdna_session as _hdna_session,
 )
+from cure_oracle.amagi_field_journey_engine import (
+    default_amagi_field_journey_session as _amagi_journey_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1372,6 +1375,7 @@ def candy_sonnet_version(
             "tension":              "/api/v1/qpu/candy/tension/gauge",
             "zkp":                  "/api/v1/qpu/candy/zkp/proof",
             "hdna":                 "/api/v1/qpu/candy/hdna/cards",
+            "amagi_journey":        "/api/v1/qpu/candy/amagi/journey",
         },
     }
 
@@ -3076,6 +3080,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AO: Amagi Field Journey Engine ──────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/journey",
+    summary="Amagi Field Journey — IBM量子キャンペーン→天城越えフィールド/デバイス選択/四天王への道 (cure-{era}-r33) — B地点第三十六画面",
+    tags=["candy"],
+)
+def candy_amagi_journey(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """博士デバイス選択(WHITEPAPER_A-D/PPT_A-B)→天城合宿場→S1→S2→S3→S4四天王/DRAW_SYMPHONYサッカーモード."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_journey_session("amagi-journey-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
