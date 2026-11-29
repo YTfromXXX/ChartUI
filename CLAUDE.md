@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r40** (Phase AV — Honey Bunny Task Engine: タスク×5遂行(SURVEILLANCE/EVIDENCE_COLLECT/WITNESS_INTERVIEW/CAMERA_DEPLOY/FIELD_RECON), 証拠収集×2(PHOTO/TESTIMONY), BPM推移90→115→140, 天城高地ボーナス+0.820, total_progress=2.070)
+- Current rev: **r41** (Phase AW — Activist Card Engine: カード×8(INVESTIGATION/DECOY/SIGNAL/PURSUIT/EVIDENCE/RALLY/INTERCEPT/COORDINATE), CameramanJr.↔Activist正体共有(at_start=True), N+Activist+CameramanJr.三角通信×3, FIKU_TRIANGLE陣形, investigation_boost=1.720)
 
 ## Attribution (all git commits)
 ```

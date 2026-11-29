@@ -153,6 +153,9 @@ from cure_oracle.phantom_spy_engine import (
 from cure_oracle.honey_bunny_task_engine import (
     default_honey_bunny_task_session as _honey_bunny_task_session,
 )
+from cure_oracle.activist_card_engine import (
+    default_activist_card_session as _activist_card_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1404,6 +1407,7 @@ def candy_sonnet_version(
             "spk_surveillance":     "/api/v1/qpu/candy/spk/surveillance",
             "phantom_spy":          "/api/v1/qpu/candy/phantom/spy",
             "honey_bunny_task":     "/api/v1/qpu/candy/honey/bunny/task",
+            "activist_card":        "/api/v1/qpu/candy/activist/card",
         },
     }
 
@@ -3108,6 +3112,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AW: Activist Card Engine ───────────────────────────────────────────
+
+@router.get(
+    "/candy/activist/card",
+    summary="Activist Card — カメラマンJr.正体共有×トランシーバー三角通信×カード×8 (cure-{era}-r41) — B地点第四十四画面",
+    tags=["candy"],
+)
+def candy_activist_card(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """Activistカード×8ドロー → 正体共有(CameramanJr.↔Activist) → 三角通信(N/Activist/CameramanJr.) → TRIANGLE陣形."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _activist_card_session("activist-card-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
