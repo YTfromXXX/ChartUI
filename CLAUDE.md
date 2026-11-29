@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r13** (Phase U — `.hdna` music simulation engine)
+- Current rev: **r15** (Phase W — PPC game state machine + Gemini-Candy-Flash vs Sonnet-Score-API virtual benchmark)
 
 ## Attribution (all git commits)
 ```

@@ -60,6 +60,11 @@ from cure_oracle.ppc_chess import (
     parse_role_list  as _ppc_parse_roles,
     simulate_board   as _ppc_simulate_board,
 )
+from cure_oracle.ppc_benchmark import (
+    run_benchmark      as _ppc_run_benchmark,
+    GEMINI_CANDY_FLASH as _GEMINI_CANDY_FLASH,
+    SONNET_SCORE_API   as _SONNET_SCORE_API,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1285,6 +1290,7 @@ def candy_sonnet_version(
             "famidancer":         "/api/v1/qpu/candy/famidancer/session",
             "hdna_sim":           "/api/v1/qpu/candy/hdna/sim",
             "ppc_chess":          "/api/v1/qpu/candy/ppc/chess/board",
+            "ppc_benchmark":      "/api/v1/qpu/candy/ppc/benchmark",
         },
     }
 
@@ -2369,6 +2375,55 @@ async def candy_ppc_chess_board(
             include_third=include_third,
         )
         result = _ppc_simulate_board(pieces, turn_count=turn)
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result.to_dict()
+
+
+# ── Phase W: PPC Virtual Benchmark ────────────────────────────────────────────
+
+@router.get(
+    "/candy/ppc/benchmark",
+    summary="PPC Virtual Benchmark: Gemini-Candy-Flash vs Sonnet-Score-API (cure-{era}-r15)",
+    tags=["candy"],
+)
+async def candy_ppc_benchmark(
+    rounds: int           = Query(10,  ge=1, le=50,
+                                  description="Number of PPC game rounds to simulate (1–50)"),
+    seed:   Optional[int] = Query(None,
+                                  description="RNG seed for reproducibility; omit for random"),
+    token:  str           = Query(..., description="API token"),
+) -> dict:
+    """Virtual benchmark: Gemini-Candy-Flash vs Sonnet-Score-API on the PPC game engine.
+
+    GET /candy/ppc/benchmark?rounds=10&seed=42&token=…
+
+    Simulates *rounds* PPC game rounds on the authority-server state engine
+    (ppc_game_state.py) with two AI strategy profiles head-to-head:
+
+    - **Gemini-Candy-Flash** (preferred role: MELLO)
+      Flash-speed decisions, high creativity, bold high-risk moves.
+
+    - **Sonnet-Score-API** (preferred role: N)
+      Methodical analysis, high accuracy, deep strategic lookahead.
+
+    Returns per-round outcomes, aggregate win rates, average scores, and a
+    compact ASCII HUD comparing both profiles.
+    """
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        result = _ppc_run_benchmark(
+            rounds=rounds,
+            seed=seed,
+            gemini=_GEMINI_CANDY_FLASH,
+            sonnet=_SONNET_SCORE_API,
+        )
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
