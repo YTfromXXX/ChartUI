@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r24** (Phase AF — Third Party Intrusion Engine: メロ & ラブ 第三陣営/第四陣営, MELLO/LOVE contract, 銃による襲撃, 会議の誘導, KNOT陣営交差点, breakdance style, BOTH_FACTIONS_WEAKENED / MEETING_CHAOS victory conditions)
+- Current rev: **r25** (Phase AG — Amagi BPM Scene Engine: AnimHint.scene×DanceMove.style×BPM 820 天城フィールド専用 .hdna BPMパラメータ, SubGrid 20×32 延床面積2,032坪, 開幕90→中盤115→終盤140→天城820, all 6 DanceStyles × TRADING/SOCCER/LIVE scenes)
 
 ## Attribution (all git commits)
 ```

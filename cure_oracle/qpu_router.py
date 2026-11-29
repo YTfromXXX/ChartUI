@@ -104,6 +104,10 @@ from cure_oracle.third_party_engine import (
     default_third_party_session as _third_party_session,
     MelloLoveContract           as _MelloLoveContract,
 )
+from cure_oracle.amagi_bpm_scene import (
+    default_bpm_scene_session as _bpm_scene_session,
+    BoardPhase                as _BoardPhase,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1339,6 +1343,7 @@ def candy_sonnet_version(
             "amagi_seminar":      "/api/v1/qpu/candy/amagi/seminar",
             "ppc_formation":      "/api/v1/qpu/candy/ppc/formation",
             "third_party":        "/api/v1/qpu/candy/third/party",
+            "amagi_bpm_scene":    "/api/v1/qpu/candy/amagi/bpm-scene",
         },
     }
 
@@ -2821,6 +2826,47 @@ def candy_third_party(
     try:
         session = _third_party_session("third-party-api")
         result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AG: Amagi BPM Scene Engine ─────────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/bpm-scene",
+    summary="Amagi BPM Scene Engine — AnimHint×DanceStyle×BPM 820×SubGrid 20×32 (cure-{era}-r25) — B地点第二十八画面",
+    tags=["candy"],
+)
+def candy_amagi_bpm_scene(
+    token:        str           = Query(..., description="Bearer token (OPERATOR role required)"),
+    phase_filter: Optional[str] = Query(None, description="Filter dance moves by BoardPhase (e.g. AMAGI)"),
+) -> dict:
+    """AnimHint.scene×DanceMove.style×BPM scale 90→115→140→820 (天城フィールド専用 .hdna BPM) × SubGrid 20×32."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    if phase_filter is not None:
+        try:
+            _BoardPhase(phase_filter.upper())
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail=f"unknown phase {phase_filter!r}; valid: {[p.value for p in _BoardPhase]}",
+            )
+
+    try:
+        session = _bpm_scene_session("bpm-scene-api")
+        result = session.to_dict()
+        if phase_filter is not None:
+            pf = phase_filter.upper()
+            result["dance_moves"] = [
+                m for m in result["dance_moves"] if m["phase"] == pf
+            ]
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
