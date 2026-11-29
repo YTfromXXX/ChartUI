@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r35** (Phase AQ — Note System Engine: キラールノート/判決システム, 記入秘匿(Amagi原則), ノート譲渡→KiralClone, メロ窃盗試みFAILED, Amagi封印(AMAGI_SEAL_SEED=1968), 判決執行×2)
+- Current rev: **r36** (Phase AR — FIKU Mountain Formation Engine: MOUNTAIN新形状(頂点1+裾野4), キラール天裁全列射程拡張(GRID_SIZE=21), 天城エグゼクティブ役職マッピング(CameramanJr→CEO/N→CTO/Kiral→CMO), AMAGI_FIELD_BONUS=0.820)
 
 ## Attribution (all git commits)
 ```

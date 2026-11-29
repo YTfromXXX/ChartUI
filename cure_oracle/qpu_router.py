@@ -138,6 +138,9 @@ from cure_oracle.meeting_vote_engine import (
 from cure_oracle.note_system_engine import (
     default_note_session as _note_session,
 )
+from cure_oracle.fiku_mountain_engine import (
+    default_fiku_mountain_session as _fiku_mountain_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1384,6 +1387,7 @@ def candy_sonnet_version(
             "amagi_journey":        "/api/v1/qpu/candy/amagi/journey",
             "meeting_vote":         "/api/v1/qpu/candy/meeting/vote",
             "note_system":          "/api/v1/qpu/candy/note/system",
+            "fiku_mountain":        "/api/v1/qpu/candy/fiku/mountain",
         },
     }
 
@@ -3088,6 +3092,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AR: FIKU Mountain Formation Engine ──────────────────────────────────
+
+@router.get(
+    "/candy/fiku/mountain",
+    summary="FIKU Mountain — 富士山型陣形/キラール天裁全列拡張/天城エグゼクティブ役職 (cure-{era}-r36) — B地点第三十九画面",
+    tags=["candy"],
+)
+def candy_fiku_mountain(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """MOUNTAIN陣形(頂点1+裾野4)→CEO/CTO/CMO役職マッピング→天裁全列射程拡張(GRID_SIZE=21)."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _fiku_mountain_session("fiku-mountain-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
