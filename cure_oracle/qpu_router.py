@@ -108,6 +108,9 @@ from cure_oracle.amagi_bpm_scene import (
     default_bpm_scene_session as _bpm_scene_session,
     BoardPhase                as _BoardPhase,
 )
+from cure_oracle.amagi_executive_mode import (
+    default_executive_mode_session as _exec_mode_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1344,6 +1347,7 @@ def candy_sonnet_version(
             "ppc_formation":      "/api/v1/qpu/candy/ppc/formation",
             "third_party":        "/api/v1/qpu/candy/third/party",
             "amagi_bpm_scene":    "/api/v1/qpu/candy/amagi/bpm-scene",
+            "amagi_executive_mode": "/api/v1/qpu/candy/amagi/executive-mode",
         },
     }
 
@@ -2867,6 +2871,32 @@ def candy_amagi_bpm_scene(
             result["dance_moves"] = [
                 m for m in result["dance_moves"] if m["phase"] == pf
             ]
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AH: Amagi Executive Mode ───────────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/executive-mode",
+    summary="Amagi Executive Mode — 10+6 players, PPC→Business roles, IBM QPU AMA-820 (cure-{era}-r26) — B地点第二十九画面",
+    tags=["candy"],
+)
+def candy_amagi_executive_mode(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """天城エグゼクティブ・モード: 10+6 プレイヤー、PPC役職→ビジネス役職マッピング、IBM QPU Node AMA-820."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _exec_mode_session("exec-mode-api")
+        result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 

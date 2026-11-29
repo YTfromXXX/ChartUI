@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r25** (Phase AG — Amagi BPM Scene Engine: AnimHint.scene×DanceMove.style×BPM 820 天城フィールド専用 .hdna BPMパラメータ, SubGrid 20×32 延床面積2,032坪, 開幕90→中盤115→終盤140→天城820, all 6 DanceStyles × TRADING/SOCCER/LIVE scenes)
+- Current rev: **r26** (Phase AH — Amagi Executive Mode: 10+6 プレイヤー 本家ネットワーク仕様, PPC役職→ビジネス役職マッピング(CEO/CTO/CMO/CFO/COO/CISO/VP×4), IBM QPU Node AMA-820 天城ホームステッド ← → IBM Quantum Network 地理的対応, 3 SeminarTypes)
 
 ## Attribution (all git commits)
 ```
