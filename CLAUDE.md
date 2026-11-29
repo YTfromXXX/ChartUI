@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r39** (Phase AU — Phantom Spy Engine: 怪盗スパイ接近(range=2)→身分証強奪→キラール引き渡し, 情報攪乱(range=3), 将軍戦略指揮(range=4/COORDINATE等), 判決サポート×1.5, kiral_support_bonus=0.410)
+- Current rev: **r40** (Phase AV — Honey Bunny Task Engine: タスク×5遂行(SURVEILLANCE/EVIDENCE_COLLECT/WITNESS_INTERVIEW/CAMERA_DEPLOY/FIELD_RECON), 証拠収集×2(PHOTO/TESTIMONY), BPM推移90→115→140, 天城高地ボーナス+0.820, total_progress=2.070)
 
 ## Attribution (all git commits)
 ```
