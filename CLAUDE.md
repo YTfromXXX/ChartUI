@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r33** (Phase AO — Amagi Field Journey Engine: IBM量子キャンペーン→天城越えフィールド接続, 博士デバイス選択(WHITEPAPER_A-D/PPT), 「天城越え」煽りフラグ, S1→S2→S3→S4 四天王への道, DRAW_SYMPHONYサッカーモード(HOME35%/DRAW40%/AWAY25%))
+- Current rev: **r34** (Phase AP — Meeting Vote Engine: 緊急会議/投票システム, スーパーメタル招集×複製キラール会議中転向×メロ&ラブKNOT乱入, 多数決追放/無罪/DISRUPTED判定)
 
 ## Attribution (all git commits)
 ```
