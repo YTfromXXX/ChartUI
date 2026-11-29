@@ -95,6 +95,11 @@ from cure_oracle.amagi_seminar import (
     default_seminar_session as _seminar_session,
     SeminarPhase            as _SeminarPhase,
 )
+from cure_oracle.ppc_formation import (
+    default_formation_session as _formation_session,
+    FikuShape                 as _FikuShape,
+    TeamSide                  as _TeamSide,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1328,6 +1333,7 @@ def candy_sonnet_version(
             "meeting_protocol":   "/api/v1/qpu/candy/meeting/protocol",
             "mente_engine":       "/api/v1/qpu/candy/mente/engine",
             "amagi_seminar":      "/api/v1/qpu/candy/amagi/seminar",
+            "ppc_formation":      "/api/v1/qpu/candy/ppc/formation",
         },
     }
 
@@ -2733,6 +2739,47 @@ def candy_amagi_seminar(
         if new_seminar:
             session = _seminar_session("seminar-api-new")
         result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AE: PPC Board Formation Engine ──────────────────────────────────────
+
+@router.get(
+    "/candy/ppc/formation",
+    summary="PPC Board Formation Engine — FIKU shapes × 21×21 grid (cure-{era}-r23) — B地点第二十六画面",
+    tags=["candy"],
+)
+def candy_ppc_formation(
+    token:        str           = Query(..., description="Bearer token (OPERATOR role required)"),
+    shape_filter: Optional[str] = Query(None, description="Filter formations by FikuShape (e.g. MOUNTAIN)"),
+) -> dict:
+    """FIKU formation simulation: LINE/CIRCLE/CROSS/TRIANGLE/SPIRAL/KNOT/MOUNTAIN × 21×21 grid."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    if shape_filter is not None:
+        try:
+            _FikuShape(shape_filter.upper())
+        except ValueError:
+            raise HTTPException(
+                status_code=422,
+                detail=f"unknown shape {shape_filter!r}; valid: {[s.value for s in _FikuShape]}",
+            )
+
+    try:
+        session = _formation_session("formation-api")
+        result = session.to_dict()
+        if shape_filter is not None:
+            sf = shape_filter.upper()
+            result["formations"] = [
+                f for f in result["formations"] if f["shape"] == sf
+            ]
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 

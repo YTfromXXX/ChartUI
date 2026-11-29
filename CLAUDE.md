@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r22** (Phase AD — Amagi Seminar Phase Engine: ACTION_PHASE→MEETING_PHASE→UPDATE_CLIENT_ROLE_STATE, 天城高地ボーナス×0.820, evidence accumulation, role re-assignment)
+- Current rev: **r23** (Phase AE — PPC Board Formation Engine: 21×21 grid, FIKU 7-shapes → board formations, 5v5 tension gauge, AMAGI_SEED=1968, FIKU MOUNTAIN 天裁 SUMMIT effect)
 
 ## Attribution (all git commits)
 ```
