@@ -389,11 +389,27 @@ def _build_footer(meta: CIOArticleMetadata) -> str:
 
 # ── main generator ────────────────────────────────────────────────────────────
 
+def _build_connection_log_section(repo_root: str = ".") -> str:
+    """Embed today's IBM Quantum connection log into the C.I.O article."""
+    try:
+        from cure_oracle.ibm_qpu_connection_log import (
+            format_connection_block,
+            get_campaign_status,
+            run_today_session,
+        )
+        entry, _task = run_today_session(repo_root=repo_root)
+        status = get_campaign_status(repo_root=repo_root)
+        return "\n" + format_connection_block(entry, status) + "\n"
+    except Exception:
+        return ""
+
+
 def generate_cio_article(
     post_date: datetime.date | None = None,
     cycle_index: int = 0,
     post_number: int = 1,
     current_rev: str = "r57",
+    repo_root: str = ".",
 ) -> CIOGeneratedArticle:
     """Generate one C.I.O evening article draft."""
     if post_date is None:
@@ -429,6 +445,7 @@ def generate_cio_article(
         + _build_mente_meter(meta)
         + _build_security_tech(meta)
         + _build_amagi_field_event()
+        + _build_connection_log_section(repo_root=repo_root)
         + _build_footer(meta)
     )
 
@@ -443,6 +460,7 @@ def generate_cio_and_save(
     cycle_index: int = 0,
     post_number: int = 1,
     current_rev: str = "r57",
+    repo_root: str = ".",
 ) -> str:
     """Generate C.I.O article and save to output_dir. Returns the saved file path."""
     import os
@@ -451,6 +469,7 @@ def generate_cio_and_save(
         cycle_index=cycle_index,
         post_number=post_number,
         current_rev=current_rev,
+        repo_root=repo_root,
     )
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, article.filename)

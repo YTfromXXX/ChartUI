@@ -1,8 +1,8 @@
 """cure_oracle/note_article_generator.py — MENTE RESEARCH note.com article generator.
 
-Generates bi-monthly article drafts for the "Amagi QPU Circuit Dispatch" series.
+Generates daily article drafts for the "Amagi QPU Circuit Dispatch" series.
 
-Publishing schedule: 1st and 15th of each month (JST 10:00).
+Publishing schedule: daily (JST 09:39).
 Format: 役職問題提起型 — C.E.O/C.T.O/PPC-role raises a problem; QPU backend answers.
 Series: MENTE RESEARCH × 天城量子サーキット通信 × IBM Quantum campaign.
 
@@ -246,11 +246,27 @@ def _build_footer(meta: ArticleMetadata) -> str:
     """)
 
 
+def _build_connection_log_section(repo_root: str = ".") -> str:
+    """Embed today's IBM Quantum connection log into the article."""
+    try:
+        from cure_oracle.ibm_qpu_connection_log import (
+            format_connection_block,
+            get_campaign_status,
+            run_today_session,
+        )
+        entry, _task = run_today_session(repo_root=repo_root)
+        status = get_campaign_status(repo_root=repo_root)
+        return "\n" + format_connection_block(entry, status) + "\n"
+    except Exception:
+        return ""
+
+
 def generate_article(
     post_date: datetime.date | None = None,
     cycle_index: int = 0,
     post_number: int = 1,
     current_rev: str = "r57",
+    repo_root: str = ".",
 ) -> GeneratedArticle:
     """Generate one MENTE RESEARCH article draft."""
     if post_date is None:
@@ -286,6 +302,7 @@ def generate_article(
         + _build_solution_section(meta, theme)
         + _build_amagi_section(theme)
         + _build_ibm_section(theme)
+        + _build_connection_log_section(repo_root=repo_root)
         + _build_footer(meta)
     )
 
@@ -300,6 +317,7 @@ def generate_and_save(
     cycle_index: int = 0,
     post_number: int = 1,
     current_rev: str = "r57",
+    repo_root: str = ".",
 ) -> str:
     """Generate article and save to output_dir. Returns the saved file path."""
     import os
@@ -308,6 +326,7 @@ def generate_and_save(
         cycle_index=cycle_index,
         post_number=post_number,
         current_rev=current_rev,
+        repo_root=repo_root,
     )
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, article.filename)
