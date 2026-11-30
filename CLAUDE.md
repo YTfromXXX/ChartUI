@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r55** (Phase BK/S1 — MENTE-AMAGI Dual Loop Synchronization: LOOP-A(AMAGI×0.820,0°)×LOOP-B(MENTE×135°rotation)×Galaxy航路(ANIMATION×3+WHITE_PAPER×3)×TOTAL_DUAL_LOOP_TABS=50×PRESYNC=2,187,688¥×GRAND=3,981,592¥(DUAL_LOOP_SYNC_MULTIPLIER=1.820)×bingo_count=5×MENTE_TARGET_SCORE=1.5×QPUサーキット合成準備)
+- Current rev: **r56** (Phase BL/S1 — PunchCard OS Engine: HDNA(BPM=820)×FikuCircuit(SANCTUARY×12)×MemoryLimit=820bytes×Opcodes×12(C→LOAD…B→PRESYNC)×VFS(5files×.hdna)×OSBuildState=RUNNING×QPUCircuitGate=r55sync≥0.820×AMAGI_SEED=1968)
 
 ## Attribution (all git commits)
 ```

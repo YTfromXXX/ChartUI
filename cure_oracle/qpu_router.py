@@ -192,6 +192,9 @@ from cure_oracle.transport_network_expansion_engine import (
 from cure_oracle.mente_amagi_dual_loop_engine import (
     default_mente_amagi_dual_loop_session as _mente_amagi_dual_loop_session,
 )
+from cure_oracle.punch_card_os_engine import (
+    default_punch_card_os_session as _punch_card_os_session,
+)
 from cure_oracle.test_drive_tab_engine import (
     default_test_drive_tab_session as _test_drive_tab_session,
 )
@@ -1461,6 +1464,7 @@ def candy_sonnet_version(
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
             "transport_network_expansion": "/api/v1/qpu/candy/transport/network/expansion",
             "mente_amagi_dual_loop": "/api/v1/qpu/candy/mente/amagi/dual/loop",
+            "punch_card_os":         "/api/v1/qpu/candy/punch/card/os",
             "furusato_popup_sugoroku": "/api/v1/qpu/candy/furusato/popup/sugoroku",
             "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
@@ -3172,6 +3176,21 @@ def candy_hdna_cards(
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
+    return result
+
+
+# ── Phase BL / S1: PunchCard OS Engine (HDNA format) ─────────────────────────
+@router.get("/candy/punch/card/os", summary="PunchCard OS — HDNA .hdna VFS build", tags=["candy"])
+def candy_punch_card_os(token: str = Query(...)):
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+    try:
+        session = _punch_card_os_session("punch-card-os-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
     return result
 
 
