@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r42** (Phase AX — Amagi Sub-Grid Engine: サブグリッド20×32=640セル(延床面積2,032坪), MAX_PLAYERS=80(宿泊室数), セミナー×3(企業変革→ACTION_PHASE/業種別→MEETING_PHASE/個別→UPDATE_CLIENT_ROLE_STATE), 役職更新(CameramanJr.→CEO/N→CTO/Kiral→CMO), AMAGI_SEED=1968, amagi_bonus=0.820)
+- Current rev: **r43** (Phase AY — Amagi Scene Director Engine: AnimHint.scene(trading/soccer/live)×DanceMove.style(TUTTING/ISOLATION/FLOW/POWER/FREEZING/BREAKDANCE)×BoardPhase×BPM(90→115→140)×HDNA発行×5v5 HUDタグオブウォー, amagi_scene_bonus=0.820)
 
 ## Attribution (all git commits)
 ```

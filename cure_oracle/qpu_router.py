@@ -159,6 +159,9 @@ from cure_oracle.activist_card_engine import (
 from cure_oracle.amagi_subgrid_engine import (
     default_amagi_subgrid_session as _amagi_subgrid_session,
 )
+from cure_oracle.amagi_scene_director_engine import (
+    default_amagi_scene_director_session as _amagi_scene_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1412,6 +1415,7 @@ def candy_sonnet_version(
             "honey_bunny_task":     "/api/v1/qpu/candy/honey/bunny/task",
             "activist_card":        "/api/v1/qpu/candy/activist/card",
             "amagi_subgrid":        "/api/v1/qpu/candy/amagi/subgrid",
+            "amagi_scene":          "/api/v1/qpu/candy/amagi/scene",
         },
     }
 
@@ -3116,6 +3120,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AY: Amagi Scene Director Engine ────────────────────────────────────
+
+@router.get(
+    "/candy/amagi/scene",
+    summary="Amagi Scene Director — AnimHint.scene×DanceMove.style×BoardPhase×BPM×HDNA統合 (cure-{era}-r43) — B地点第四十六画面",
+    tags=["candy"],
+)
+def candy_amagi_scene(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """AnimHint.scene(trading/soccer/live) × DanceMove.style × BoardPhase × BPM(90→115→140) × HDNA発行 × 5v5 HUDタグオブウォー."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _amagi_scene_session("amagi-scene-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
