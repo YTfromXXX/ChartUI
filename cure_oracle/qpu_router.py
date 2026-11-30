@@ -183,6 +183,9 @@ from cure_oracle.ibm_executive_council_engine import (
 from cure_oracle.campaign_pipeline_engine import (
     default_campaign_pipeline_session as _campaign_pipeline_session,
 )
+from cure_oracle.furusato_popup_sugoroku_engine import (
+    default_furusato_popup_sugoroku_session as _furusato_popup_sugoroku_session,
+)
 from cure_oracle.test_drive_tab_engine import (
     default_test_drive_tab_session as _test_drive_tab_session,
 )
@@ -1450,6 +1453,7 @@ def candy_sonnet_version(
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
+            "furusato_popup_sugoroku": "/api/v1/qpu/candy/furusato/popup/sugoroku",
             "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
         },
@@ -3156,6 +3160,40 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BI / S1: Furusato Popup Sugoroku Engine ────────────────────────────
+
+@router.get(
+    "/candy/furusato/popup/sugoroku",
+    summary="Furusato Popup Sugoroku — ふるさとフルスクラッチ双六×魔法軸×全世界広告会議event×5ステーション×推薦プロダクト (cure-S1-r53) — B地点第五十六画面",
+    tags=["candy"],
+)
+def candy_furusato_popup_sugoroku(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """全世界広告会議event×ふるさとフルスクラッチポップアップ双六ゲームループ。
+
+    cure-S1-r53。5ふるさとステーション(函館→仙台→渋谷→京都→天城)を巡る双六:
+    - 各ステーション: 20都市+5バナー=25タブ全スクラッチ → 魔法軸解除
+    - 魔法軸が解けたら次のふるさとへ進む(ADVANCING → AT_PARKING → SCRATCHING)
+    - +[任意の推薦プロダクト]3品: FOOD/EXPERIENCE/STAY×JACKPOT(天城ホームステッド)
+    - 全5ステーション完了 → WORLD_CONFERENCE発動・全世界広告会議開幕
+    - 総収益1,859,000¥(天城AMAGI×0.820ボーナス込み)
+    - SUGOROKU_BINGO_MULTIPLIER=1.820、AMAGI_FURUSATO_BONUS=0.820
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _furusato_popup_sugoroku_session("furusato-popup-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

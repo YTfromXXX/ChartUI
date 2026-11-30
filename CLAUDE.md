@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r52** (Phase BH/S1 — Test Drive Tab Engine: カーナビ版テストドライブ×25タブゲーム(20都市ゾーン+5バナースロット)×魔法陣×全世界広告会議(WORLD_CONFERENCE)×FIKU全7形状×5バナー全起動(Apple Music/Trip.com/LocalRetail/IBM Quantum/Multi-Ad)×7経由地点ドライブルート(bingo_count=2)×総収益680,000¥(DRIVE_BINGO_MULTIPLIER=1.820), amagi_drive_bonus=0.820)
+- Current rev: **r53** (Phase BI/S1 — Furusato Popup Sugoroku Engine: 全世界広告会議event×ふるさとフルスクラッチポップアップ双六×5ふるさとステーション(函館→仙台→渋谷→京都→天城)×20+5+[推薦プロダクト3品]スクラッチ×魔法軸解除→次のふるさとへ進むゲームループ×WORLD_CONFERENCE×総収益1,859,000¥(天城AMAGI_FURUSATO_BONUS=0.820)×SUGOROKU_BINGO_MULTIPLIER=1.820)
 
 ## Attribution (all git commits)
 ```
