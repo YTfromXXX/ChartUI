@@ -183,6 +183,9 @@ from cure_oracle.ibm_executive_council_engine import (
 from cure_oracle.campaign_pipeline_engine import (
     default_campaign_pipeline_session as _campaign_pipeline_session,
 )
+from cure_oracle.test_drive_tab_engine import (
+    default_test_drive_tab_session as _test_drive_tab_session,
+)
 from cure_oracle.city_walk_simulation_engine import (
     default_city_walk_simulation_session as _city_walk_session,
 )
@@ -1447,6 +1450,7 @@ def candy_sonnet_version(
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
+            "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
         },
     }
@@ -3152,6 +3156,39 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BH / S1: Test Drive Tab Engine ─────────────────────────────────────
+
+@router.get(
+    "/candy/test/drive/tabs",
+    summary="Test Drive Tabs — カーナビ×25タブゲーム×魔法陣×全世界広告会議(20都市+5バナー) (cure-S1-r52) — B地点第五十五画面",
+    tags=["candy"],
+)
+def candy_test_drive_tabs(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """カーナビ版テストドライブ×25タブゲーム×魔法陣×全世界広告会議。
+
+    cure-S1-r52。20都市ゾーン(FIKU全7形状)+5バナースロット=25タブ:
+    - 全25タブ起動 → 魔法陣WORLD_CONFERENCE発動
+    - 5バナー(Apple Music/Trip.com/LocalRetail/IBM Quantum/Multi-Ad)全起動で広告会議開幕
+    - カーナビ7経由地点テストドライブルート(bingo_count=2)
+    - DRIVE_BINGO_MULTIPLIER=1.820、AMAGI_DRIVE_BONUS=0.820
+    - グローバル広告会議総収益680,000¥
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _test_drive_tab_session("test-drive-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

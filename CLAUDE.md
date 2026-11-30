@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r51** (Phase BG/S1 — City Walk Simulation Engine: FIKUアイコン×ウォークマン街歩き×7経由地点(FIKU全形状)×デバイスバナー/クーポン受信(Apple Music/Trip.com/LocalRetail)×スカウト↔キャッチ(SCOUT_CATCH_BONUS=0.820)×音楽家↔芸術家(絶対音感MR連動)×TRAVEL_HINTエンカウンター×3アフィリエイトルートヒント×BINGOルート(BINGO_ENCOUNTER_THRESHOLD=3), amagi_route_bonus=0.820)
+- Current rev: **r52** (Phase BH/S1 — Test Drive Tab Engine: カーナビ版テストドライブ×25タブゲーム(20都市ゾーン+5バナースロット)×魔法陣×全世界広告会議(WORLD_CONFERENCE)×FIKU全7形状×5バナー全起動(Apple Music/Trip.com/LocalRetail/IBM Quantum/Multi-Ad)×7経由地点ドライブルート(bingo_count=2)×総収益680,000¥(DRIVE_BINGO_MULTIPLIER=1.820), amagi_drive_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
