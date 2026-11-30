@@ -174,6 +174,9 @@ from cure_oracle.feedback_system_engine import (
 from cure_oracle.sonnet_score_public_engine import (
     default_sonnet_score_public_session as _sonnet_score_public_session,
 )
+from cure_oracle.score_ledger_engine import (
+    default_score_ledger_session as _score_ledger_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1432,6 +1435,7 @@ def candy_sonnet_version(
             "mente_dual_ppt":       "/api/v1/qpu/candy/mente/dual/ppt",
             "feedback_system":      "/api/v1/qpu/candy/feedback/system",
             "sonnet_score_public":  "/api/v1/qpu/candy/sonnet/score/public",
+            "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
         },
     }
 
@@ -3136,6 +3140,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BD / S1: Score Ledger Engine ───────────────────────────────────────
+
+@router.get(
+    "/candy/sonnet/score/ledger",
+    summary="Score Ledger — 全世界スコア台帳×プレイヤー登録×FIKUアフィニティ×MENTEリーダーボード (cure-S1-r48) — B地点第五十一画面",
+    tags=["candy"],
+)
+def candy_score_ledger(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """全世界スコア台帳: プレイヤー登録(FIKU affinity) × 台帳エントリ(.cure/.imp/.hyb) × スマートコントラクト検証 × MENTEリーダーボード × ワトソンCPU集計."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _score_ledger_session("score-ledger-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

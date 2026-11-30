@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r47** (Phase BC/S1 — Sonnet Score Public Engine: ワトソンの部屋(全世界会議CPU複合体)×FIKUマス7形状(MOUNTAIN=2.0/total_cpu=10.0)×Gemini-Candy-Flash-API v2.0×バナーフィードバック配信×スマートコントラクトスコア(.cure/.imp/.hyb)×S1_MILESTONE, amagi_watson_bonus=0.820)
+- Current rev: **r48** (Phase BD/S1 — Score Ledger Engine: 全世界スコア台帳×プレイヤー登録(MAX=16)×FIKUアフィニティ(MOUNTAIN=2.0)×MENTEリーダーボード×スマートコントラクト検証×block_height(AMAGI_SEED=1968), amagi_ledger_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
