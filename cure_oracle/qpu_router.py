@@ -25,7 +25,11 @@ import sys
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+import asyncio
+import json as _json
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from cure_oracle.birth import make_sig_receipt
@@ -35,6 +39,7 @@ from cure_oracle.accelerator import (
 )
 from cure_oracle.gemini_candy import GeminiCandyFlash
 from cure_oracle.sonnet_score import SonnetScore
+from cure_oracle.sonnet_remix import compute_remix, VALID_STYLES as VALID_REMIX_STYLES
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
