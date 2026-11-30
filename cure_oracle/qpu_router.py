@@ -162,6 +162,9 @@ from cure_oracle.amagi_subgrid_engine import (
 from cure_oracle.amagi_scene_director_engine import (
     default_amagi_scene_director_session as _amagi_scene_session,
 )
+from cure_oracle.global_ad_council_engine import (
+    default_global_ad_council_session as _global_ad_council_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1416,6 +1419,7 @@ def candy_sonnet_version(
             "activist_card":        "/api/v1/qpu/candy/activist/card",
             "amagi_subgrid":        "/api/v1/qpu/candy/amagi/subgrid",
             "amagi_scene":          "/api/v1/qpu/candy/amagi/scene",
+            "global_ad_council":    "/api/v1/qpu/candy/global/ad/council",
         },
     }
 
@@ -3120,6 +3124,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase AZ: Global Ad Council Engine ───────────────────────────────────────
+
+@router.get(
+    "/candy/global/ad/council",
+    summary="Global Ad Council — 全世界広告会議×25TAB予測×CIO日課×バナー制作×BINGO報酬 (cure-{era}-r44) — B地点第四十七画面",
+    tags=["candy"],
+)
+def candy_global_ad_council(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """全世界広告会議×25TAB予測(BINGO→報酬) × CIO日課スケジュール(00:00〜24:00) × バナー制作会議 × トム&ジョン第三陣営."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _global_ad_council_session("global-ad-council-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

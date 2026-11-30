@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r43** (Phase AY — Amagi Scene Director Engine: AnimHint.scene(trading/soccer/live)×DanceMove.style(TUTTING/ISOLATION/FLOW/POWER/FREEZING/BREAKDANCE)×BoardPhase×BPM(90→115→140)×HDNA発行×5v5 HUDタグオブウォー, amagi_scene_bonus=0.820)
+- Current rev: **r44** (Phase AZ — Global Ad Council Engine: 全世界広告会議×25TAB予測×BINGO報酬×CIO日課(00:00〜24:00)×バナー制作×N特殊能力(BANNER_CREATION/SNS_ROUTE_PRED)×トム&ジョン第三陣営×CouncilFaction×10陣営, amagi_council_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
