@@ -180,6 +180,9 @@ from cure_oracle.score_ledger_engine import (
 from cure_oracle.ibm_executive_council_engine import (
     default_ibm_executive_council_session as _ibm_exec_council_session,
 )
+from cure_oracle.campaign_pipeline_engine import (
+    default_campaign_pipeline_session as _campaign_pipeline_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1440,6 +1443,7 @@ def candy_sonnet_version(
             "sonnet_score_public":  "/api/v1/qpu/candy/sonnet/score/public",
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
+            "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
         },
     }
 
@@ -3144,6 +3148,36 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BF / S1: Campaign Pipeline Engine ──────────────────────────────────
+
+@router.get(
+    "/candy/campaign/pipeline",
+    summary="Campaign Pipeline — Apple Music×Trip.com×BINGOボーナス×ダッシュボード×S1_R50チェックポイント (cure-S1-r50) — B地点第五十三画面",
+    tags=["candy"],
+)
+def candy_campaign_pipeline(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """キャンペーンパイプラインエンジン — r49承認済み議題実行×Apple Music/Trip.com×BINGO×S1_R50。
+
+    cure-S1-r50 チェックポイント。r49 IBM Council承認済み議題(MUSIC_BANNER/AFFILIATE_LINK)を
+    キャンペーンランとして実行し、指標収集→BINGO判定→ダッシュボード生成まで追跡する。
+    BINGO_REVENUE_MULTIPLIER=1.820 (天城ボーナス×BINGO)、AMAGI_PLATFORM_BONUS=0.820。
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _campaign_pipeline_session("campaign-pipeline-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

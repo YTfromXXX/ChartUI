@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r49** (Phase BE/S1 — IBM Executive Council Engine: IBM青年本部×MENTEエグゼクティブ4名×司馬遼太郎『梟の城』SPIRAL×PPT-A(量子キャンペーン教育育成シミュレーション)×PPT-B(楽譜スキャン→オルゴール/絶対音感MR表示)×グローバルキャンペーン台帳(MUSIC_BANNER/AFFILIATE_LINK/Trip.com/DASHBOARD/CAMPAIGN_CENTER), amagi_council_bonus=0.820)
+- Current rev: **r50** (Phase BF/S1 — Campaign Pipeline Engine: r49承認済み議題実行×Apple Music Sonnet-Scoreバナー(MONITORING/BINGO=1)×Trip.com予約管理アフィリエイト(ACTIVE/BINGO=0)×ダッシュボード(total_revenue=207,700¥/top=APPLE_MUSIC)×BINGOボーナス(BINGO_REVENUE_MULTIPLIER=1.820)×センターイベント3件(BINGO_ACHIEVED)×S1_R50_CHECKPOINT=True, amagi_platform_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
