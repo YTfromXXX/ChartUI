@@ -929,3 +929,240 @@ def candy_sonnet_endpoint(
         commentary=result.commentary,
         observe_receipt=result.observe_receipt,
     )
+
+
+# ── Sonnet-Score remix endpoint ───────────────────────────────────────────────
+
+from cure_oracle.sonnet_remix import BmiState, RemixLayer, compute_remix, VALID_STYLES
+
+
+class BmiStateRequest(BaseModel):
+    focus:  float = Field(0.5, ge=0.0, le=1.0)
+    calm:   float = Field(0.5, ge=0.0, le=1.0)
+    energy: float = Field(0.5, ge=0.0, le=1.0)
+
+
+class RemixLayerResponse(BaseModel):
+    remix_id:        str
+    born_at:         str
+    tempo_modifier:  float
+    layer_intensity: float
+    instrument_set:  list[str]
+    loop_signature:  str
+    bmi_influence:   str
+    export_hint:     str
+    accel_zone:      str
+    accel_rate:      float
+    candy_burst:     bool
+    spiral_drive:    float
+
+
+class SonnetRemixRequest(BaseModel):
+    shapes:      list[str] = Field(..., min_length=1, max_length=5)
+    shots:       Optional[int] = Field(None, ge=1, le=100_000)
+    mode:        str = Field("local")
+    round_num:   int = Field(1, ge=1, le=9999)
+    bars:        int = Field(4, ge=1, le=32)
+    bmi_state:   Optional[BmiStateRequest] = None
+    remix_style: str = Field("orchestral")
+
+
+class SonnetRemixResponse(BaseModel):
+    # Full Sonnet-Score fields
+    score_id:        str
+    born_at:         str
+    bpm:             int
+    bars:            int
+    tilt_rate:       float
+    ascent_rate:     float
+    mente_total:     float
+    mente_achieved:  bool
+    key:             str
+    mode_name:       str
+    era:             str
+    events:          list[ScoreEventResponse]
+    board_1:         DriveBoardResponse
+    board_2:         DriveBoardResponse
+    embellishments:  list[str]
+    commentary:      str
+    observe_receipt: dict
+    # Remix extension
+    remix:           RemixLayerResponse
+
+
+@router.post("/candy/sonnet/remix", response_model=SonnetRemixResponse)
+def candy_sonnet_remix_endpoint(
+    req: SonnetRemixRequest,
+    role: Role = Depends(require_role(Role.OPERATOR)),
+) -> SonnetRemixResponse:
+    """
+    Sonnet-Score + Cure-BMI リミックス — Aviator 加速装置統合。
+
+    BMI脳状態(focus/calm/energy)とSonnet-Scoreを組み合わせて
+    バックグラウンド音楽リミックスと加速ゾーン(normal/boost/hyper)を生成。
+    """
+    audit = AuditLogger.get()
+    resource = f"candy/sonnet/remix/{','.join(req.shapes)}/R{req.round_num}"
+
+    for s in req.shapes:
+        if s not in SHAPE_CIRCUIT_MAP:
+            raise HTTPException(422, f"unknown shape {s!r}; valid: {sorted(SHAPE_CIRCUIT_MAP)}")
+    if req.mode not in ("local", "fake"):
+        raise HTTPException(422, "sonnet/remix supports only local or fake mode")
+    if req.remix_style not in VALID_STYLES:
+        raise HTTPException(422, f"remix_style must be one of {sorted(VALID_STYLES)!r}")
+
+    try:
+        ss = SonnetScore(bars=req.bars)
+        score = ss.compute_offline(
+            shapes=req.shapes,
+            shots=req.shots,
+            mode=req.mode,
+            round_num=req.round_num,
+        )
+        bmi = BmiState(
+            focus=req.bmi_state.focus,
+            calm=req.bmi_state.calm,
+            energy=req.bmi_state.energy,
+        ) if req.bmi_state else None
+        remix = compute_remix(score, bmi=bmi, remix_style=req.remix_style)
+    except ValueError as exc:
+        raise HTTPException(422, detail=sanitize_error(exc)) from exc
+    except Exception as exc:
+        audit.log(role.value, "candy.sonnet.remix", resource, "failure",
+                  {"error_type": type(exc).__name__})
+        raise HTTPException(500, "internal server error") from exc
+
+    audit.log(role.value, "candy.sonnet.remix", resource, "success", {
+        "accel_zone": remix.accel_zone,
+        "accel_rate": remix.accel_rate,
+        "era":        score.era,
+    })
+
+    def _board(b) -> DriveBoardResponse:
+        return DriveBoardResponse(
+            name=b.name, cols=b.cols, rows=b.rows,
+            cells=[DriveCellResponse(
+                col=c.col, row=c.row, shape=c.shape, slot=c.slot,
+                motif=c.motif, q=c.q, effect=c.effect,
+            ) for c in b.cells],
+            grid=b.to_grid(),
+        )
+
+    return SonnetRemixResponse(
+        score_id=score.score_id,
+        born_at=score.born_at,
+        bpm=score.bpm,
+        bars=score.bars,
+        tilt_rate=score.tilt_rate,
+        ascent_rate=score.ascent_rate,
+        mente_total=score.mente_total,
+        mente_achieved=score.mente_achieved,
+        key=score.key,
+        mode_name=score.mode_name,
+        era=score.era,
+        events=[ScoreEventResponse(
+            beat=e.beat, duration=e.duration, register=e.register,
+            motif=e.motif, intensity=e.intensity, embellishment=e.embellishment,
+        ) for e in score.events],
+        board_1=_board(score.board_1),
+        board_2=_board(score.board_2),
+        embellishments=score.embellishments,
+        commentary=score.commentary,
+        observe_receipt=score.observe_receipt,
+        remix=RemixLayerResponse(
+            remix_id=remix.remix_id,
+            born_at=remix.born_at,
+            tempo_modifier=remix.tempo_modifier,
+            layer_intensity=remix.layer_intensity,
+            instrument_set=remix.instrument_set,
+            loop_signature=remix.loop_signature,
+            bmi_influence=remix.bmi_influence,
+            export_hint=remix.export_hint,
+            accel_zone=remix.accel_zone,
+            accel_rate=remix.accel_rate,
+            candy_burst=remix.candy_burst,
+            spiral_drive=remix.spiral_drive,
+        ),
+    )
+
+
+# ── Sonnet-Score SSE stream endpoint ─────────────────────────────────────────
+
+import asyncio
+import json as _json
+from fastapi import Query
+from fastapi.responses import StreamingResponse
+
+
+@router.get("/candy/sonnet/stream")
+async def candy_sonnet_stream(
+    shapes:    str = Query(..., description="Comma-separated shapes e.g. LINE,CUBE"),
+    mode:      str = Query("local"),
+    rounds:    int = Query(10, ge=1, le=100),
+    bars:      int = Query(4,  ge=1, le=32),
+    token:     str = Query("", description="OPERATOR Bearer token (query param for SSE)"),
+):
+    """
+    SSE リアルタイムストリーム — Aviator アイグラスデバイス向け。
+
+    毎ラウンド螺旋×キャンディ群を再計算し score_update と ascent_tick を配信。
+    OPERATOR トークンをクエリパラメーター ?token= で送信。
+    """
+    # Inline auth check for SSE (can't use Depends with StreamingResponse easily)
+    import os as _os
+    raw_tokens = _os.environ.get("CURE_API_TOKENS", "{}")
+    try:
+        token_map = _json.loads(raw_tokens)
+    except Exception:
+        token_map = {}
+    if token_map:  # non-empty = strict mode
+        role_val = token_map.get(token)
+        if role_val not in ("operator", "qpu_admin"):
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail": "Forbidden"}, status_code=403)
+
+    shape_list = [s.strip().upper() for s in shapes.split(",") if s.strip()]
+    for s in shape_list:
+        if s not in SHAPE_CIRCUIT_MAP:
+            from fastapi.responses import JSONResponse
+            return JSONResponse({"detail": f"unknown shape {s!r}"}, status_code=422)
+    if mode not in ("local", "fake"):
+        from fastapi.responses import JSONResponse
+        return JSONResponse({"detail": "stream supports only local or fake mode"}, status_code=422)
+
+    async def _generate():
+        ss = SonnetScore(bars=bars)
+        for rnd in range(1, rounds + 1):
+            result = ss.compute_offline(shapes=shape_list, mode=mode, round_num=rnd)
+            # Full score update every round
+            payload = {
+                "type":        "score_update",
+                "round":       rnd,
+                "score_id":    result.score_id,
+                "bpm":         result.bpm,
+                "era":         result.era,
+                "key":         result.key,
+                "mode_name":   result.mode_name,
+                "ascent_rate": result.ascent_rate,
+                "mente_total": result.mente_total,
+                "mente_achieved": result.mente_achieved,
+                "tilt_rate":   result.tilt_rate,
+                "embellishments": result.embellishments,
+            }
+            yield f"data: {_json.dumps(payload)}\n\n"
+
+            # Ascent tick between rounds
+            tick = {
+                "type":        "ascent_tick",
+                "round":       rnd,
+                "ascent_rate": result.ascent_rate,
+                "bpm":         result.bpm,
+                "era":         result.era,
+            }
+            yield f"data: {_json.dumps(tick)}\n\n"
+            await asyncio.sleep(2)
+
+        yield "data: {\"type\":\"stream_end\"}\n\n"
+
+    return StreamingResponse(_generate(), media_type="text/event-stream")
