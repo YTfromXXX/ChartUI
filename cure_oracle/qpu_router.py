@@ -177,6 +177,9 @@ from cure_oracle.sonnet_score_public_engine import (
 from cure_oracle.score_ledger_engine import (
     default_score_ledger_session as _score_ledger_session,
 )
+from cure_oracle.ibm_executive_council_engine import (
+    default_ibm_executive_council_session as _ibm_exec_council_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1436,6 +1439,7 @@ def candy_sonnet_version(
             "feedback_system":      "/api/v1/qpu/candy/feedback/system",
             "sonnet_score_public":  "/api/v1/qpu/candy/sonnet/score/public",
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
+            "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
         },
     }
 
@@ -3140,6 +3144,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BE / S1: IBM Executive Council Engine ───────────────────────────────
+
+@router.get(
+    "/candy/ibm/executive/council",
+    summary="IBM Executive Council — IBM青年本部×MENTEエグゼクティブ×視覚デバイス×量子キャンペーン教育 (cure-S1-r49) — B地点第五十二画面",
+    tags=["candy"],
+)
+def candy_ibm_executive_council(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """IBM青年本部エグゼクティブ会議: PPT-A(量子キャンペーン教育育成シミュレーション) × PPT-B(Sonnet-Score視覚デバイス/楽譜スキャン→オルゴール/MR絶対音感) × 司馬遼太郎『梟の城』SPIRAL × グローバルキャンペーン台帳."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _ibm_exec_council_session("ibm-executive-council-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

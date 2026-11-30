@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r48** (Phase BD/S1 — Score Ledger Engine: 全世界スコア台帳×プレイヤー登録(MAX=16)×FIKUアフィニティ(MOUNTAIN=2.0)×MENTEリーダーボード×スマートコントラクト検証×block_height(AMAGI_SEED=1968), amagi_ledger_bonus=0.820)
+- Current rev: **r49** (Phase BE/S1 — IBM Executive Council Engine: IBM青年本部×MENTEエグゼクティブ4名×司馬遼太郎『梟の城』SPIRAL×PPT-A(量子キャンペーン教育育成シミュレーション)×PPT-B(楽譜スキャン→オルゴール/絶対音感MR表示)×グローバルキャンペーン台帳(MUSIC_BANNER/AFFILIATE_LINK/Trip.com/DASHBOARD/CAMPAIGN_CENTER), amagi_council_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
