@@ -189,6 +189,9 @@ from cure_oracle.furusato_popup_sugoroku_engine import (
 from cure_oracle.transport_network_expansion_engine import (
     default_transport_network_expansion_session as _transport_network_expansion_session,
 )
+from cure_oracle.mente_amagi_dual_loop_engine import (
+    default_mente_amagi_dual_loop_session as _mente_amagi_dual_loop_session,
+)
 from cure_oracle.test_drive_tab_engine import (
     default_test_drive_tab_session as _test_drive_tab_session,
 )
@@ -1457,6 +1460,7 @@ def candy_sonnet_version(
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
             "transport_network_expansion": "/api/v1/qpu/candy/transport/network/expansion",
+            "mente_amagi_dual_loop": "/api/v1/qpu/candy/mente/amagi/dual/loop",
             "furusato_popup_sugoroku": "/api/v1/qpu/candy/furusato/popup/sugoroku",
             "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
@@ -3168,6 +3172,36 @@ def candy_hdna_cards(
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
+    return result
+
+
+# ── Phase BK / S1: MENTE-AMAGI Dual Loop Synchronization Engine ──────────────
+
+@router.get(
+    "/candy/mente/amagi/dual/loop",
+    summary="MENTE-AMAGI Dual Loop Sync — LOOP-A(AMAGI×0.820)×LOOP-B(MENTE×135°)×Galaxy航路(ANIMATION×3+WHITE_PAPER×3)×QPUサーキット合成準備 (cure-S1-r55)",
+    tags=["candy"],
+)
+def candy_mente_amagi_dual_loop(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """MENTE-AMAGI デュアルループ同期エンジン。
+
+    LOOP-A: AMAGI軸(回転0°、ボーナス×0.820)。
+    LOOP-B: MENTE軸(回転135°、ターゲット1.5、同期ファクター×0.3075)。
+    Galaxy航路: ANIMATION×3(東京→金沢/東京→博多/広島→松山) + WHITE_PAPER×3(函館→東京/大阪→鹿児島/仙台→天城)。
+    DUAL_SYNC_MULTIPLIER=1.820、bingo_count=5(50÷10)。
+    sync_ratio≥0.820でQPU_CIRCUIT_SYNTHESIS_PREP_r55発動。
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+    try:
+        session = _mente_amagi_dual_loop_session("mente-amagi-dual-loop-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
     return result
 
 
