@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r50** (Phase BF/S1 — Campaign Pipeline Engine: r49承認済み議題実行×Apple Music Sonnet-Scoreバナー(MONITORING/BINGO=1)×Trip.com予約管理アフィリエイト(ACTIVE/BINGO=0)×ダッシュボード(total_revenue=207,700¥/top=APPLE_MUSIC)×BINGOボーナス(BINGO_REVENUE_MULTIPLIER=1.820)×センターイベント3件(BINGO_ACHIEVED)×S1_R50_CHECKPOINT=True, amagi_platform_bonus=0.820)
+- Current rev: **r51** (Phase BG/S1 — City Walk Simulation Engine: FIKUアイコン×ウォークマン街歩き×7経由地点(FIKU全形状)×デバイスバナー/クーポン受信(Apple Music/Trip.com/LocalRetail)×スカウト↔キャッチ(SCOUT_CATCH_BONUS=0.820)×音楽家↔芸術家(絶対音感MR連動)×TRAVEL_HINTエンカウンター×3アフィリエイトルートヒント×BINGOルート(BINGO_ENCOUNTER_THRESHOLD=3), amagi_route_bonus=0.820)
 
 ## Attribution (all git commits)
 ```

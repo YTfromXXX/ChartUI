@@ -183,6 +183,9 @@ from cure_oracle.ibm_executive_council_engine import (
 from cure_oracle.campaign_pipeline_engine import (
     default_campaign_pipeline_session as _campaign_pipeline_session,
 )
+from cure_oracle.city_walk_simulation_engine import (
+    default_city_walk_simulation_session as _city_walk_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1444,6 +1447,7 @@ def candy_sonnet_version(
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
+            "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
         },
     }
 
@@ -3148,6 +3152,39 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BG / S1: City Walk Simulation Engine ───────────────────────────────
+
+@router.get(
+    "/candy/city/walk/simulation",
+    summary="City Walk Simulation — FIKUアイコン×ウォークマン×バナー/クーポン×スカウト↔キャッチ×音楽家↔芸術家×アフィリエイトルート (cure-S1-r51) — B地点第五十四画面",
+    tags=["candy"],
+)
+def candy_city_walk_simulation(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """FIKUアイコン×ウォークマン街歩きシミュレーション — FIKU7形状都市ゾーン×デバイスバナー/クーポン×エンカウンター×アフィリエイトルートヒント。
+
+    cure-S1-r51。7経由地点(FIKU全形状)を持つ街歩きルートで:
+    - デバイスがApple Musicバナー/Trip.comクーポン/小売クーポンを受信
+    - CROSS交差点でスカウト×キャッチ(SCOUT_CATCH_BONUS=0.820)
+    - TRIANGLEランドマークで音楽家×芸術家(絶対音感MR連動)
+    - 複数経由地点アフィリエイトルートヒント(Trip.com/Apple Music/Local)
+    BINGO_ENCOUNTER_THRESHOLD=3、AMAGI_ROUTE_BONUS=0.820。
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _city_walk_session("city-walk-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
