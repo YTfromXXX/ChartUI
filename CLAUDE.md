@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r56** (Phase BL/S1 — PunchCard OS Engine: HDNA(BPM=820)×FikuCircuit(SANCTUARY×12)×MemoryLimit=820bytes×Opcodes×12(C→LOAD…B→PRESYNC)×VFS(5files×.hdna)×OSBuildState=RUNNING×QPUCircuitGate=r55sync≥0.820×AMAGI_SEED=1968)
+- Current rev: **r57** (Phase BM/S1 — Open Silicon QPU Topology: TopologyGraph(12nodes×6edges×ANIMATION×3+WHITE_PAPER×3)×SiliconDisclosureLevel(VERILOG→GDS→PDK→PHYSICAL)×VerificationMethod(IRIS/FIB_SEM/CHAIN_OF_TRUST)×KernelInstance×7(OCLPStage×Mavericks→Sequoia)×ChainOfTrust=HMAC-SHA1×OCLP_MEMORY_RATIO=8.0×SiliconTrustThreshold=0.820×NOT_YOUR_SILICON_MOTTO×multi_instance_ready=True)
 
 ## Attribution (all git commits)
 ```

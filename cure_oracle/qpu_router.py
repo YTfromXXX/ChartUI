@@ -195,6 +195,9 @@ from cure_oracle.mente_amagi_dual_loop_engine import (
 from cure_oracle.punch_card_os_engine import (
     default_punch_card_os_session as _punch_card_os_session,
 )
+from cure_oracle.open_silicon_qpu_topology_engine import (
+    default_open_silicon_qpu_topology_session as _open_silicon_qpu_topology_session,
+)
 from cure_oracle.test_drive_tab_engine import (
     default_test_drive_tab_session as _test_drive_tab_session,
 )
@@ -1465,6 +1468,7 @@ def candy_sonnet_version(
             "transport_network_expansion": "/api/v1/qpu/candy/transport/network/expansion",
             "mente_amagi_dual_loop": "/api/v1/qpu/candy/mente/amagi/dual/loop",
             "punch_card_os":         "/api/v1/qpu/candy/punch/card/os",
+            "open_silicon_qpu_topology": "/api/v1/qpu/candy/open/silicon/qpu/topology",
             "furusato_popup_sugoroku": "/api/v1/qpu/candy/furusato/popup/sugoroku",
             "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
@@ -3176,6 +3180,25 @@ def candy_hdna_cards(
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
 
+    return result
+
+
+# ── Phase BM / S1: Open Silicon QPU Topology Engine ──────────────────────────
+@router.get(
+    "/candy/open/silicon/qpu/topology",
+    summary="Open Silicon QPU Topology — 12-node sanctuary graph × 7 KernelInstance × OCLP×7 × ChainOfTrust (cure-S1-r57)",
+    tags=["candy"],
+)
+def candy_open_silicon_qpu_topology(token: str = Query(...)):
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+    try:
+        session = _open_silicon_qpu_topology_session("open-silicon-qpu-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
     return result
 
 
