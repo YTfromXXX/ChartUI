@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r53** (Phase BI/S1 — Furusato Popup Sugoroku Engine: 全世界広告会議event×ふるさとフルスクラッチポップアップ双六×5ふるさとステーション(函館→仙台→渋谷→京都→天城)×20+5+[推薦プロダクト3品]スクラッチ×魔法軸解除→次のふるさとへ進むゲームループ×WORLD_CONFERENCE×総収益1,859,000¥(天城AMAGI_FURUSATO_BONUS=0.820)×SUGOROKU_BINGO_MULTIPLIER=1.820)
+- Current rev: **r54** (Phase BJ/S1 — Transport Network Expansion Engine: ふるさと交通網拡張×12ステーション(函館→仙台→東京→名古屋→京都→大阪→広島→博多→鹿児島→渋谷→金沢→天城)×新幹線5路線(東海道/山陽/東北/九州/北陸)×船旅3航路(青函/太平洋/瀬戸内)×総収益1,638,040¥(AMAGI_TRANSPORT_BONUS=0.820)×TRANSPORT_BINGO_MULTIPLIER=1.820×bingo_count=4)
 
 ## Attribution (all git commits)
 ```

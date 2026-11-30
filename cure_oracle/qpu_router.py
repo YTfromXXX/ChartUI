@@ -186,6 +186,9 @@ from cure_oracle.campaign_pipeline_engine import (
 from cure_oracle.furusato_popup_sugoroku_engine import (
     default_furusato_popup_sugoroku_session as _furusato_popup_sugoroku_session,
 )
+from cure_oracle.transport_network_expansion_engine import (
+    default_transport_network_expansion_session as _transport_network_expansion_session,
+)
 from cure_oracle.test_drive_tab_engine import (
     default_test_drive_tab_session as _test_drive_tab_session,
 )
@@ -1453,6 +1456,7 @@ def candy_sonnet_version(
             "score_ledger":         "/api/v1/qpu/candy/sonnet/score/ledger",
             "ibm_executive_council": "/api/v1/qpu/candy/ibm/executive/council",
             "campaign_pipeline":    "/api/v1/qpu/candy/campaign/pipeline",
+            "transport_network_expansion": "/api/v1/qpu/candy/transport/network/expansion",
             "furusato_popup_sugoroku": "/api/v1/qpu/candy/furusato/popup/sugoroku",
             "test_drive_tabs":      "/api/v1/qpu/candy/test/drive/tabs",
             "city_walk":            "/api/v1/qpu/candy/city/walk/simulation",
@@ -3160,6 +3164,37 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BJ / S1: Transport Network Expansion Engine ────────────────────────
+
+@router.get(
+    "/candy/transport/network/expansion",
+    summary="Transport Network Expansion — ふるさと交通網拡張×新幹線(東海道/山陽/東北/九州/北陸)×船旅(青函/太平洋/瀬戸内)×12ステーション (cure-S1-r54)",
+    tags=["candy"],
+)
+def candy_transport_network_expansion(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+):
+    """ふるさと交通網拡張エンジン×新幹線5路線×船旅3航路×12ふるさとステーション。
+
+    函館→仙台→東京→名古屋→京都→大阪→広島→博多→鹿児島→渋谷→金沢→天城(AMAGI×0.820最終到達)。
+    新幹線: のぞみ(東海道/山陽)/はやぶさ(東北)/みずほ(九州)/かがやき(北陸)。
+    船旅: 青函フェリー(函館↔青森)/太平洋フェリー(大阪↔鹿児島)/瀬戸内海航路(広島↔松山)。
+    総収益: 1,638,040¥、bingo_count=4(12÷3)。
+    """
+    from cure_oracle.security import _validate_token
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _transport_network_expansion_session("transport-network-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
