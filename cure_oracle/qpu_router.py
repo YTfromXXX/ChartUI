@@ -165,6 +165,9 @@ from cure_oracle.amagi_scene_director_engine import (
 from cure_oracle.global_ad_council_engine import (
     default_global_ad_council_session as _global_ad_council_session,
 )
+from cure_oracle.mente_dual_ppt_engine import (
+    default_mente_dual_ppt_session as _mente_dual_ppt_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1420,6 +1423,7 @@ def candy_sonnet_version(
             "amagi_subgrid":        "/api/v1/qpu/candy/amagi/subgrid",
             "amagi_scene":          "/api/v1/qpu/candy/amagi/scene",
             "global_ad_council":    "/api/v1/qpu/candy/global/ad/council",
+            "mente_dual_ppt":       "/api/v1/qpu/candy/mente/dual/ppt",
         },
     }
 
@@ -3124,6 +3128,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BA: MENTE Dual Powerpoint Engine ───────────────────────────────────
+
+@router.get(
+    "/candy/mente/dual/ppt",
+    summary="MENTE Dual PPT — MENTEパワーポイントA:B×PinkPopOS×量子暗号シグ暗号セキュリティ会議 (cure-{era}-r45) — B地点第四十八画面",
+    tags=["candy"],
+)
+def candy_mente_dual_ppt(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """MENTEパワーポイントA:B デュアルトラック × PinkPopOS(学生服GUI) × 量子暗号シグ暗号セキュリティ会議(BASIC/ADVANCED/QUANTUM)."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _mente_dual_ppt_session("mente-dual-ppt-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))

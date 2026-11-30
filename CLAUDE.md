@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r44** (Phase AZ — Global Ad Council Engine: 全世界広告会議×25TAB予測×BINGO報酬×CIO日課(00:00〜24:00)×バナー制作×N特殊能力(BANNER_CREATION/SNS_ROUTE_PRED)×トム&ジョン第三陣営×CouncilFaction×10陣営, amagi_council_bonus=0.820)
+- Current rev: **r45** (Phase BA — MENTE Dual Powerpoint Engine: MENTEパワーポイントA:B×PinkPopOS(SCHOOL_UNIFORM)×量子暗号シグ暗号セキュリティ会議(BASIC/ADVANCED/QUANTUM)×SIG_CIPHER_ROUNDS=45×B_DOMINANT, amagi_dual_bonus=0.820)
 
 ## Attribution (all git commits)
 ```
