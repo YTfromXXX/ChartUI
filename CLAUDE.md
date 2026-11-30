@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r46** (Phase BB — Feedback System Engine: ss feedbacksystem×全世界会議CPU(capacity=46)×Gemini API拡張v1.5(BANNER_OPTIMIZE/ROUTE_PREDICT/COUNCIL_SUMMARY)×バナーフィードバック配信×CPU_LOAD=LOW, amagi_feedback_bonus=0.820)
+- Current rev: **r47** (Phase BC/S1 — Sonnet Score Public Engine: ワトソンの部屋(全世界会議CPU複合体)×FIKUマス7形状(MOUNTAIN=2.0/total_cpu=10.0)×Gemini-Candy-Flash-API v2.0×バナーフィードバック配信×スマートコントラクトスコア(.cure/.imp/.hyb)×S1_MILESTONE, amagi_watson_bonus=0.820)
 
 ## Attribution (all git commits)
 ```

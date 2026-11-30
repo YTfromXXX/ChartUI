@@ -171,6 +171,9 @@ from cure_oracle.mente_dual_ppt_engine import (
 from cure_oracle.feedback_system_engine import (
     default_feedback_system_session as _feedback_system_session,
 )
+from cure_oracle.sonnet_score_public_engine import (
+    default_sonnet_score_public_session as _sonnet_score_public_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1428,6 +1431,7 @@ def candy_sonnet_version(
             "global_ad_council":    "/api/v1/qpu/candy/global/ad/council",
             "mente_dual_ppt":       "/api/v1/qpu/candy/mente/dual/ppt",
             "feedback_system":      "/api/v1/qpu/candy/feedback/system",
+            "sonnet_score_public":  "/api/v1/qpu/candy/sonnet/score/public",
         },
     }
 
@@ -3132,6 +3136,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BC / S1: Sonnet Score Public Engine ────────────────────────────────
+
+@router.get(
+    "/candy/sonnet/score/public",
+    summary="Sonnet Score Public — ワトソンの部屋×FIKUマス×Gemini-Candy-Flash×スマートコントラクトスコア (cure-S1-r47) — B地点第五十画面",
+    tags=["candy"],
+)
+def candy_sonnet_score_public(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """Sonnet-Score-API公開配布: ワトソンの部屋(全世界会議CPU複合体) × FIKUグリッド × Gemini-Candy-Flash-API v2.0 × .cure/.imp/.hyb スコア × スマートコントラクト."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _sonnet_score_public_session("sonnet-score-public-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
