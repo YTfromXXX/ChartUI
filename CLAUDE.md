@@ -2,7 +2,7 @@
 
 ## Versioning
 - Pattern: `cure-{era}-r{rev}` — era driven by MENTE score, rev increments per phase
-- Current rev: **r45** (Phase BA — MENTE Dual Powerpoint Engine: MENTEパワーポイントA:B×PinkPopOS(SCHOOL_UNIFORM)×量子暗号シグ暗号セキュリティ会議(BASIC/ADVANCED/QUANTUM)×SIG_CIPHER_ROUNDS=45×B_DOMINANT, amagi_dual_bonus=0.820)
+- Current rev: **r46** (Phase BB — Feedback System Engine: ss feedbacksystem×全世界会議CPU(capacity=46)×Gemini API拡張v1.5(BANNER_OPTIMIZE/ROUTE_PREDICT/COUNCIL_SUMMARY)×バナーフィードバック配信×CPU_LOAD=LOW, amagi_feedback_bonus=0.820)
 
 ## Attribution (all git commits)
 ```

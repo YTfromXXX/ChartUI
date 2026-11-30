@@ -168,6 +168,9 @@ from cure_oracle.global_ad_council_engine import (
 from cure_oracle.mente_dual_ppt_engine import (
     default_mente_dual_ppt_session as _mente_dual_ppt_session,
 )
+from cure_oracle.feedback_system_engine import (
+    default_feedback_system_session as _feedback_system_session,
+)
 from cure_oracle.benchmark import (
     CAMPAIGN_SHAPES,
     CONFIRM,
@@ -1424,6 +1427,7 @@ def candy_sonnet_version(
             "amagi_scene":          "/api/v1/qpu/candy/amagi/scene",
             "global_ad_council":    "/api/v1/qpu/candy/global/ad/council",
             "mente_dual_ppt":       "/api/v1/qpu/candy/mente/dual/ppt",
+            "feedback_system":      "/api/v1/qpu/candy/feedback/system",
         },
     }
 
@@ -3128,6 +3132,32 @@ def candy_hdna_cards(
 
     try:
         session = _hdna_session("hdna-api")
+        result = session.to_dict()
+    except Exception as exc:
+        raise HTTPException(500, detail=sanitize_error(exc))
+
+    return result
+
+
+# ── Phase BB: Feedback System Engine ─────────────────────────────────────────
+
+@router.get(
+    "/candy/feedback/system",
+    summary="Feedback System — ss feedbacksystem×全世界会議CPU×Gemini API拡張×バナーフィードバック配信 (cure-{era}-r46) — B地点第四十九画面",
+    tags=["candy"],
+)
+def candy_feedback_system(
+    token: str = Query(..., description="Bearer token (OPERATOR role required)"),
+) -> dict:
+    """ss feedbacksystem(全世界会議CPU) × Gemini API拡張(BANNER_OPTIMIZE/ROUTE_PREDICT/COUNCIL_SUMMARY) × バナーフィードバック配信ループ."""
+    from cure_oracle.security import _validate_token
+
+    role = _validate_token(token)
+    if role is None or not (role == Role.OPERATOR or role == Role.QPU_ADMIN):
+        raise HTTPException(status_code=401, detail="OPERATOR role required")
+
+    try:
+        session = _feedback_system_session("feedback-system-api")
         result = session.to_dict()
     except Exception as exc:
         raise HTTPException(500, detail=sanitize_error(exc))
