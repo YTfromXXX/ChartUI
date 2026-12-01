@@ -2,1120 +2,1096 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=Space+Mono&display=swap">
 <style>
-/* ═══ PinkPop OS — System Design Tokens ═══ */
+/* ═══ PinkPop OS Design System ═══ */
 :root {
   color-scheme: dark;
-  --bg:    #06060d;
-  --bg2:   #0b0b1a;
-  --bg3:   #101026;
-  --glass: rgba(14,14,32,0.82);
-  --pnl:   rgba(255,255,255,0.055);
-  --pnlh:  rgba(255,255,255,0.09);
-  --brd:   rgba(255,255,255,0.08);
-  --brd2:  rgba(255,255,255,0.14);
-  --pink:  #ff6eb4;
-  --cyan:  #00c8c0;
-  --gold:  #f5c518;
-  --pur:   #a06dff;
-  --lime:  #4fffb0;
-  --red:   #ff4f7b;
-  --fg:    #dde0f8;
-  --fg2:   #7878b0;
-  --ff-h:  'Space Grotesk', system-ui, sans-serif;
-  --ff-b:  'Inter', system-ui, sans-serif;
-  --ff-m:  'Space Mono', monospace;
-  /* role / MENTE — updated by JS */
-  --rc:    #f5c518;
-  --mc:    #00c8c0;
-  --mp:    51%;
+  --bg:   #07070e;
+  --glass:#0d0d20dd;
+  --brd:  rgba(255,255,255,0.09);
+  --brd2: rgba(255,255,255,0.14);
+  --pnl:  rgba(255,255,255,0.055);
+  --pnlh: rgba(255,255,255,0.09);
+  --pink: #ff6eb4; --cyan: #00c8c0; --gold: #f5c518;
+  --pur:  #a06dff; --lime: #4fffb0; --red:  #ff4f7b;
+  --fg:   #dde0f8; --fg2:  #7070a8; --fg3:  #3a3a68;
+  --ff-h: 'Space Grotesk',system-ui,sans-serif;
+  --ff-b: 'Inter',system-ui,sans-serif;
+  --ff-m: 'Space Mono',monospace;
+  /* role / MENTE — JS */
+  --rc: #f5c518; --mc: #00c8c0; --mp: 51%;
+  /* app theme — JS */
+  --th:  #ff9500;
+  /* folder interior — JS */
+  --fi:  rgba(0,200,192,0.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--fg);
+  font-family:var(--ff-b);font-size:13px;overflow:hidden;user-select:none;}
+
+/* ── bubble canvas ── */
+#bcanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* ── status bar ── */
+.sbar{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:36px;z-index:200;
+  background:rgba(7,7,14,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--brd);
+  display:flex;align-items:center;padding:0 12px;gap:8px;
+}
+.sbar-logo{font-family:var(--ff-h);font-weight:700;font-size:13px;letter-spacing:.05em;
+  background:linear-gradient(110deg,var(--pink),var(--cyan) 50%,var(--gold));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;}
+.sbar-sep{width:1px;height:16px;background:var(--brd2);flex-shrink:0;}
+.apptab{
+  display:flex;align-items:center;gap:5px;
+  font-family:var(--ff-h);font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:8px;cursor:pointer;
+  border:1px solid transparent;transition:all .2s;color:var(--fg2);
+}
+.apptab:hover{background:var(--pnl);color:var(--fg);}
+.apptab.active{background:var(--pnl);border-color:var(--mc);color:var(--mc);}
+.mente-wrap{display:flex;align-items:center;gap:7px;flex:1;min-width:140px;}
+.mente-lbl{font-family:var(--ff-m);font-size:9px;color:var(--fg2);white-space:nowrap;}
+.mtrack{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);position:relative;cursor:ew-resize;}
+.mfill{position:absolute;left:0;top:0;bottom:0;border-radius:2px;
+  background:linear-gradient(to right,var(--pur),var(--cyan) 50%,var(--gold));
+  width:var(--mp);transition:width .3s;}
+.mthumb{position:absolute;top:50%;left:var(--mp);transform:translate(-50%,-50%);
+  width:12px;height:12px;border-radius:50%;background:var(--mc);
+  box-shadow:0 0 8px var(--mc);transition:left .3s,background .3s;}
+.mval{font-family:var(--ff-m);font-size:12px;font-weight:700;color:var(--mc);
+  min-width:34px;text-align:right;text-shadow:0 0 10px currentColor;}
+.role-btn{
+  font-family:var(--ff-m);font-size:10px;font-weight:700;cursor:pointer;
+  padding:2px 8px;border-radius:10px;white-space:nowrap;
+  color:var(--rc);background:color-mix(in srgb,var(--rc) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);
+  transition:background .2s;
+}
+.role-btn:hover{background:color-mix(in srgb,var(--rc) 22%,transparent);}
+.sbar-time{font-family:var(--ff-m);font-size:10px;color:var(--fg2);white-space:nowrap;}
+
+/* ── app stage ── */
+.stage{
+  position:fixed;inset:0;padding-top:calc(36px + env(safe-area-inset-top,0px));
+  padding-left:max(8px,env(safe-area-inset-left,0px));
+  padding-right:max(8px,env(safe-area-inset-right,0px));
+  padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
+  z-index:10;
+}
+.app{position:absolute;inset:0;padding:inherit;display:none;flex-direction:column;}
+.app.show{display:flex;}
+.app-win{
+  flex:1;display:flex;flex-direction:column;min-height:0;
+  background:var(--glass);border:1px solid var(--brd2);border-radius:14px;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);overflow:hidden;
+}
+.win-bar{
+  display:flex;align-items:center;gap:8px;padding:8px 12px 7px;
+  border-bottom:1px solid var(--brd);flex-shrink:0;
+}
+.dots{display:flex;gap:5px;}
+.dot{width:11px;height:11px;border-radius:50%;opacity:.75;cursor:pointer;transition:opacity .15s;}
+.dot:hover{opacity:1;}.dot.r{background:#ff5f57;}.dot.y{background:#febc2e;}.dot.g{background:#28c840;}
+.wintitle{font-family:var(--ff-h);font-size:11px;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--fg2);flex:1;}
+.win-ctrl{display:flex;align-items:center;gap:6px;}
+.wbtn{
+  font-family:var(--ff-h);font-size:10px;font-weight:600;
+  padding:3px 8px;border-radius:6px;cursor:pointer;
+  background:var(--pnl);border:1px solid var(--brd);color:var(--fg2);
+  transition:all .15s;white-space:nowrap;
+}
+.wbtn:hover{background:var(--pnlh);color:var(--fg);}
+.wbtn.on{background:color-mix(in srgb,var(--mc) 18%,transparent);
+  border-color:var(--mc);color:var(--mc);}
+
+/* ══════════════════════════════════════
+   APP 1 — AIRPLANE TERMINAL
+   ══════════════════════════════════════ */
+.term-body{flex:1;display:flex;min-height:0;}
+
+/* left: instrument panel */
+.inst-panel{
+  width:200px;flex-shrink:0;
+  display:flex;flex-direction:column;gap:0;
+  border-right:1px solid var(--brd);
+  background:rgba(0,0,0,.25);
+  overflow-y:auto;overflow-x:hidden;
+}
+.inst-label{
+  font-family:var(--ff-m);font-size:9px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--fg2);padding:8px 10px 4px;
+}
+.gauges-row{display:flex;flex-wrap:wrap;gap:4px;padding:0 8px 4px;justify-content:center;}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.gauge-name{font-family:var(--ff-m);font-size:8px;color:var(--fg2);text-align:center;letter-spacing:.06em;}
+
+/* Y-array strip */
+.yarray{
+  flex:1;padding:6px 10px;
+  font-family:var(--ff-m);font-size:10px;line-height:1.5;
+  overflow-y:auto;
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* center: terminal */
+.term-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.term-hist{
+  flex:1;overflow-y:auto;padding:10px 14px;
+  font-family:var(--ff-m);font-size:11px;line-height:1.65;
+  background:rgba(0,0,0,.1);
+}
+.term-row{display:flex;align-items:center;border-top:1px solid var(--brd);flex-shrink:0;}
+.tprompt{font-family:var(--ff-m);font-size:11px;padding:7px 4px 7px 12px;
+  white-space:nowrap;color:var(--rc);}
+.tsep{color:var(--fg2);font-family:var(--ff-m);font-size:11px;padding:7px 2px;}
+.tinput{flex:1;background:none;border:none;outline:none;
+  font-family:var(--ff-m);font-size:11px;color:var(--fg);caret-color:var(--mc);
+  padding:7px 12px 7px 2px;}
 
-html, body {
-  height: 100%;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--ff-b);
-  font-size: 13px;
-  overflow: hidden;
-  user-select: none;
+/* right: settings drawer */
+.settings-drawer{
+  width:0;overflow:hidden;transition:width .25s;
+  border-left:1px solid var(--brd);background:rgba(0,0,0,.2);
+  display:flex;flex-direction:column;
+}
+.settings-drawer.open{width:180px;}
+.sd-title{font-family:var(--ff-h);font-size:9px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);
+  padding:10px 12px 6px;}
+.sd-row{padding:4px 12px 4px;display:flex;flex-direction:column;gap:4px;}
+.sd-lbl{font-family:var(--ff-m);font-size:9px;color:var(--fg2);}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;}
+.tbtn{
+  font-family:var(--ff-h);font-size:9px;font-weight:600;
+  padding:4px 6px;border-radius:6px;border:1px solid var(--brd);
+  background:var(--pnl);cursor:pointer;text-align:center;
+  transition:all .15s;
+}
+.tbtn:hover{background:var(--pnlh);}
+.tbtn.on{border-color:var(--th);color:var(--th);
+  background:color-mix(in srgb,var(--th) 15%,transparent);}
+.sd-slider{width:100%;accent-color:var(--mc);}
+.sd-sep{height:1px;background:var(--brd);margin:6px 0;}
+
+/* ══════════════════════════════════════
+   APP 2 — PALETTE FOLDER
+   ══════════════════════════════════════ */
+.folder-body{flex:1;display:flex;min-height:0;}
+
+/* sidebar */
+.f-sidebar{
+  width:200px;flex-shrink:0;
+  border-right:1px solid var(--brd);
+  display:flex;flex-direction:column;
+  background:rgba(0,0,0,.2);
+}
+.f-sidebar-hd{
+  font-family:var(--ff-h);font-size:9px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);
+  padding:10px 14px 6px;
+}
+.f-tree{flex:1;overflow-y:auto;padding:4px 8px 8px;}
+.f-titem{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 8px;border-radius:8px;cursor:pointer;
+  transition:background .15s;
+}
+.f-titem:hover{background:var(--pnlh);}
+.f-titem.sel{background:color-mix(in srgb,var(--fc,var(--cyan)) 14%,transparent);}
+.f-titem-icon{width:22px;height:22px;border-radius:5px;display:flex;align-items:center;
+  justify-content:center;font-size:14px;flex-shrink:0;}
+.f-titem-name{font-family:var(--ff-h);font-size:11px;font-weight:500;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.f-titem-m{font-family:var(--ff-m);font-size:8px;color:var(--fg2);}
+
+/* main content */
+.f-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0;}
+.f-toolbar{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 10px;border-bottom:1px solid var(--brd);flex-shrink:0;
+  background:rgba(0,0,0,.12);
+}
+.f-search{
+  flex:1;background:var(--pnl);border:1px solid var(--brd);border-radius:8px;
+  outline:none;padding:4px 10px;font-family:var(--ff-m);font-size:10px;
+  color:var(--fg);min-width:0;
+}
+.f-search::placeholder{color:var(--fg2);}
+.f-interior{
+  flex:1;overflow-y:auto;padding:12px;
+  background:var(--fi);
+  transition:background .4s;
+  /* folder background pattern — set via inline style */
+}
+.f-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;}
+.f-card{
+  display:flex;flex-direction:column;border-radius:12px;overflow:hidden;cursor:pointer;
+  border:1px solid var(--brd);background:var(--pnl);
+  transition:transform .2s,box-shadow .3s,background .2s;
+}
+.f-card:hover{transform:translateY(-3px);background:var(--pnlh);}
+.f-card.sel{box-shadow:0 0 16px color-mix(in srgb,var(--fc,var(--cyan)) 50%,transparent);
+  border-color:var(--fc,var(--cyan));}
+.f-card-cover{
+  height:70px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  font-size:30px;
+}
+.f-card-info{padding:7px 8px 8px;}
+.f-card-name{font-family:var(--ff-h);font-size:11px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.f-card-meta{font-family:var(--ff-m);font-size:9px;color:var(--fg2);margin-top:2px;}
+.f-card-m{
+  font-family:var(--ff-m);font-size:8px;font-weight:700;
+  padding:1px 5px;border-radius:6px;display:inline-block;margin-top:3px;
 }
 
-/* ── Bubble canvas — always behind ── */
-#bcanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%; height: 100%;
-  z-index: 0;
-  pointer-events: none;
+/* list view */
+.f-list{display:flex;flex-direction:column;gap:2px;}
+.f-lrow{
+  display:flex;align-items:center;gap:10px;
+  padding:5px 8px;border-radius:8px;cursor:pointer;
+  transition:background .15s;
 }
+.f-lrow:hover{background:var(--pnlh);}
+.f-lrow.sel{background:color-mix(in srgb,var(--fc,var(--cyan)) 12%,transparent);}
+.f-licon{width:28px;height:28px;border-radius:6px;flex-shrink:0;}
+.f-lname{font-family:var(--ff-h);font-size:12px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.f-lmeta{font-family:var(--ff-m);font-size:9px;color:var(--fg2);text-align:right;}
 
-/* ── Status bar ── */
-.sbar {
-  position: fixed;
-  top: env(safe-area-inset-top, 0px);
-  left: 0; right: 0;
-  height: 36px;
-  z-index: 200;
-  background: rgba(6,6,13,0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--brd);
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  gap: 12px;
+/* right info panel */
+.f-info{
+  width:0;overflow:hidden;transition:width .25s;
+  border-left:1px solid var(--brd);background:rgba(0,0,0,.2);
+  display:flex;flex-direction:column;
 }
-.sbar-logo {
-  font-family: var(--ff-h);
-  font-weight: 700;
-  font-size: 12px;
-  letter-spacing: .07em;
-  background: linear-gradient(110deg,var(--pink),var(--cyan) 55%,var(--gold));
-  -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  white-space: nowrap;
+.f-info.open{width:190px;}
+.fi-preview{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:16px 14px 10px;
 }
-.sbar-sep { width: 1px; height: 18px; background: var(--brd2); flex-shrink: 0; }
-.role-badge {
-  display: flex; align-items: center; gap: 5px;
-  font-family: var(--ff-m); font-size: 11px;
-  color: var(--rc); font-weight: 700;
-  padding: 2px 8px; border-radius: 12px;
-  background: color-mix(in srgb, var(--rc) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--rc) 35%, transparent);
-  cursor: pointer; transition: background .2s;
-  white-space: nowrap;
-}
-.role-badge:hover { background: color-mix(in srgb, var(--rc) 22%, transparent); }
-.mente-bar-wrap {
-  display: flex; align-items: center; gap: 7px; flex: 1; min-width: 120px;
-}
-.mente-lbl { font-family: var(--ff-m); font-size: 10px; color: var(--fg2); }
-.mente-track {
-  flex: 1; height: 3px; border-radius: 2px; position: relative;
-  background: rgba(255,255,255,.1);
-}
-.mente-fill {
-  position: absolute; left: 0; top: 0; bottom: 0;
-  border-radius: 2px;
-  background: linear-gradient(to right, var(--pur), var(--cyan) 50%, var(--gold));
-  width: var(--mp);
-  transition: width .3s;
-}
-.mente-thumb {
-  position: absolute; top: 50%; transform: translate(-50%,-50%);
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--mc); box-shadow: 0 0 8px var(--mc);
-  left: var(--mp);
-  transition: left .3s, background .3s, box-shadow .3s;
-  cursor: ew-resize;
-}
-.mente-val {
-  font-family: var(--ff-m); font-size: 12px; font-weight: 700;
-  color: var(--mc); min-width: 34px; text-align: right;
-  text-shadow: 0 0 10px currentColor;
-}
-.mente-status {
-  font-family: var(--ff-h); font-size: 10px; font-weight: 600;
-  color: var(--mc); white-space: nowrap; letter-spacing: .04em;
-}
-.sbar-time {
-  font-family: var(--ff-m); font-size: 11px; color: var(--fg2);
-  white-space: nowrap;
-}
-
-/* ── Desktop ── */
-.desktop {
-  position: fixed;
-  inset: 0;
-  padding-top: calc(36px + env(safe-area-inset-top, 0px));
-  padding-left: max(8px, env(safe-area-inset-left, 0px));
-  padding-right: max(8px, env(safe-area-inset-right, 0px));
-  padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
-  z-index: 10;
-  display: grid;
-  grid-template-columns: minmax(260px, 1fr) minmax(300px, 1.5fr);
-  grid-template-rows: 1fr auto;
-  gap: 10px;
-  overflow: hidden;
-}
-
-/* ── Panel chrome ── */
-.panel {
-  background: var(--glass);
-  border: 1px solid var(--brd2);
-  border-radius: 14px;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-height: 0;
-}
-.panel-bar {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 12px 7px;
-  border-bottom: 1px solid var(--brd);
-  flex-shrink: 0;
-}
-.panel-dots { display: flex; gap: 5px; }
-.pdot {
-  width: 10px; height: 10px; border-radius: 50%;
-  opacity: .7; cursor: pointer;
-  transition: opacity .15s;
-}
-.pdot:hover { opacity: 1; }
-.pdot.r { background: #ff5f57; }
-.pdot.y { background: #febc2e; }
-.pdot.g { background: #28c840; }
-.panel-title {
-  font-family: var(--ff-h); font-size: 11px; font-weight: 700;
-  letter-spacing: .07em; text-transform: uppercase; color: var(--fg2);
-  flex: 1;
-}
-.panel-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
-
-/* ═══════════════════════════════════
-   PALETTE FOLDER WIDGET
-   ═══════════════════════════════════ */
-.folder-panel { grid-row: 1; grid-column: 1; }
-
-.folder-toolbar {
-  display: flex; align-items: center; gap: 6px;
-  padding: 8px 12px 6px;
-  border-bottom: 1px solid var(--brd);
-  flex-shrink: 0;
-}
-.ftbtn {
-  width: 22px; height: 22px; border-radius: 6px; border: none;
-  background: var(--pnl); color: var(--fg2); font-size: 11px;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-  transition: background .15s, color .15s;
-}
-.ftbtn:hover { background: var(--pnlh); color: var(--fg); }
-.fpath {
-  flex: 1; font-family: var(--ff-m); font-size: 10px; color: var(--fg2);
-  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-}
-.folder-view { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
-
-.f-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 6px 8px; border-radius: 8px; cursor: pointer;
-  transition: background .15s;
-}
-.f-item:hover { background: var(--pnlh); }
-.f-item.selected { background: rgba(0,200,192,.12); }
-.f-icon {
-  width: 32px; height: 32px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  border-radius: 8px; position: relative;
-  font-size: 18px;
-}
-.f-info { flex: 1; min-width: 0; }
-.f-name {
-  font-family: var(--ff-h); font-size: 12px; font-weight: 500;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.f-meta { font-family: var(--ff-m); font-size: 9px; color: var(--fg2); }
-.f-tag {
-  font-family: var(--ff-m); font-size: 9px; font-weight: 700;
-  padding: 1px 6px; border-radius: 8px; white-space: nowrap;
-}
-.folder-swatches {
-  display: flex; gap: 6px; padding: 8px 12px;
-  border-top: 1px solid var(--brd); flex-shrink: 0;
-}
-.fsw {
-  width: 18px; height: 18px; border-radius: 50%; cursor: pointer;
-  border: 2px solid transparent; transition: transform .15s, border-color .15s;
-}
-.fsw:hover { transform: scale(1.3); }
-.fsw.on { border-color: rgba(255,255,255,.8); }
-
-/* ═══════════════════════════════════
-   CHESS ROLE SYSTEM
-   ═══════════════════════════════════ */
-.chess-panel { grid-row: 1; grid-column: 2; }
-
-.role-pieces {
-  display: flex; gap: 6px; padding: 10px 10px 8px;
-  border-bottom: 1px solid var(--brd); flex-shrink: 0;
-  flex-wrap: wrap;
-}
-.rpiece {
-  flex: 1; min-width: 0;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 8px 4px 6px; border-radius: 10px; cursor: pointer;
-  background: var(--pnl); border: 1px solid var(--brd);
-  transition: background .2s, transform .15s, box-shadow .3s;
-}
-.rpiece:hover { transform: translateY(-2px); background: var(--pnlh); }
-.rpiece.active {
-  background: color-mix(in srgb, var(--pc) 15%, transparent);
-  border-color: var(--pc);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--pc) 40%, transparent);
-}
-.rp-glyph { font-size: 24px; line-height: 1; color: var(--pc); filter: drop-shadow(0 0 6px var(--pc)); }
-.rp-name  { font-family: var(--ff-m); font-size: 8px; color: var(--fg2); text-align: center; white-space: nowrap; }
-
-.perm-table-wrap { flex: 1; overflow-y: auto; padding: 0 10px 8px; }
-.perm-heading {
-  font-family: var(--ff-h); font-size: 9px; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--fg2);
-  padding: 8px 0 5px;
-}
-.perm-row {
-  display: flex; align-items: center; gap: 0;
-  border-radius: 6px; overflow: hidden;
-  margin-bottom: 2px;
-}
-.perm-row:hover { background: var(--pnl); }
-.perm-name {
-  flex: 1; font-family: var(--ff-b); font-size: 10px;
-  padding: 4px 6px; color: var(--fg); min-width: 0;
-}
-.perm-cell {
-  width: 32px; height: 24px; display: flex; align-items: center; justify-content: center;
-  font-size: 11px; flex-shrink: 0;
-  transition: background .3s;
-}
-.perm-cell.yes { color: var(--lime); }
-.perm-cell.no  { color: rgba(255,255,255,.12); }
-.perm-cell.cur-yes { background: rgba(0,200,192,.12); color: var(--cyan); }
-.perm-cell.cur-no  { background: rgba(255,79,123,.06); color: rgba(255,79,123,.3); }
-.role-col-header {
-  display: flex; padding: 0 0 2px 0; gap: 0;
-  margin-bottom: 2px;
-}
-.rch-name { flex: 1; font-size: 9px; color: transparent; }
-.rch-piece {
-  width: 32px; text-align: center; font-size: 13px;
-  opacity: .5; transition: opacity .3s, filter .3s;
-}
-.rch-piece.cur { opacity: 1; filter: drop-shadow(0 0 5px var(--rc)); }
-
-/* ═══════════════════════════════════
-   AIRPLANE TERMINAL
-   ═══════════════════════════════════ */
-.term-panel {
-  grid-row: 2; grid-column: 1 / -1;
-  min-height: 200px; max-height: 46vh;
-}
-.term-inner {
-  display: grid;
-  grid-template-columns: 220px 1fr;
-  min-height: 0; flex: 1;
-}
-.plane-side {
-  display: flex; flex-direction: column;
-  border-right: 1px solid var(--brd);
-  overflow: hidden; gap: 0;
-}
-.plane-svg-area {
-  flex: 0 0 110px;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.2); overflow: hidden; padding: 8px;
-}
-.plane-yarray {
-  flex: 1; overflow-y: auto; overflow-x: hidden;
-  font-family: var(--ff-m); font-size: 10px; line-height: 1.55;
-  padding: 6px 10px; color: var(--cyan);
-}
-.terminal-side {
-  display: flex; flex-direction: column; min-height: 0; overflow: hidden;
-}
-.term-history {
-  flex: 1; overflow-y: auto;
-  font-family: var(--ff-m); font-size: 11px; line-height: 1.6;
-  padding: 8px 12px; color: var(--cyan);
-}
-.term-history .tc  { color: var(--cyan); }
-.term-history .tp  { color: var(--pink); }
-.term-history .tg  { color: var(--gold); }
-.term-history .tl  { color: var(--lime); }
-.term-history .td  { color: var(--fg2); }
-.term-history .te  { color: var(--red); }
-.term-input-row {
-  display: flex; align-items: center; gap: 0;
-  border-top: 1px solid var(--brd); padding: 0;
-  flex-shrink: 0;
-}
-.term-prompt {
-  font-family: var(--ff-m); font-size: 11px;
-  padding: 7px 4px 7px 10px; white-space: nowrap;
-  color: var(--rc);
-}
-.term-cursor-sep { color: var(--fg2); font-family: var(--ff-m); font-size: 11px; padding: 7px 2px; }
-.term-input {
-  flex: 1; background: none; border: none; outline: none;
-  font-family: var(--ff-m); font-size: 11px;
-  color: var(--fg); caret-color: var(--mc);
-  padding: 7px 10px 7px 2px;
-}
+.fi-sep{height:1px;background:var(--brd);margin:4px 14px;}
+.fi-row{display:flex;justify-content:space-between;align-items:center;padding:4px 14px;}
+.fi-k{font-family:var(--ff-m);font-size:9px;color:var(--fg2);}
+.fi-v{font-family:var(--ff-m);font-size:9px;font-weight:700;color:var(--fg);}
+.fi-name{font-family:var(--ff-h);font-size:13px;font-weight:700;text-align:center;word-break:break-word;}
+.fi-mval{font-family:var(--ff-m);font-size:18px;font-weight:700;text-align:center;}
+.fi-mbar{height:4px;border-radius:2px;background:rgba(255,255,255,.1);margin:4px 14px 0;overflow:hidden;}
+.fi-mfill{height:100%;border-radius:2px;background:var(--mc);transition:width .4s;}
+.fi-swatch-row{display:flex;gap:5px;padding:6px 14px 10px;flex-wrap:wrap;}
+.fi-sw{width:16px;height:16px;border-radius:50%;cursor:pointer;
+  border:2px solid transparent;transition:transform .15s;flex-shrink:0;}
+.fi-sw:hover{transform:scale(1.3);}
+.fi-sw.on{border-color:rgba(255,255,255,.8);}
 
 /* ── scrollbar ── */
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--brd2); border-radius: 2px; }
-
-@media (max-width: 600px) {
-  .desktop { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
-  .chess-panel { grid-row: 2; grid-column: 1; }
-  .term-panel  { grid-row: 3; grid-column: 1; }
-  .term-inner  { grid-template-columns: 1fr; }
-  .plane-side  { border-right: none; border-bottom: 1px solid var(--brd); max-height: 120px; flex-direction: row; }
-  .plane-svg-area { flex: 0 0 100px; border-right: 1px solid var(--brd); }
-  .plane-yarray { font-size: 9px; }
-}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px;}
 </style>
 
 <!-- ── Bubble canvas ── -->
 <canvas id="bcanvas"></canvas>
 
-<!-- ── Status bar ── -->
+<!-- ── Status Bar ── -->
 <header class="sbar">
   <span class="sbar-logo">🌸 PinkPop OS</span>
   <div class="sbar-sep"></div>
-  <span class="role-badge" id="rolebadge" onclick="cycleRole()">♔ C.E.O</span>
+  <div class="apptab active" id="tab-term" onclick="switchApp('term')">✈️ Terminal</div>
+  <div class="apptab"        id="tab-fold" onclick="switchApp('fold')">🧳 Folder</div>
   <div class="sbar-sep"></div>
-  <div class="mente-bar-wrap">
+  <div class="mente-wrap">
     <span class="mente-lbl">MENTE</span>
-    <div class="mente-track" id="mtrack">
-      <div class="mente-fill" id="mfill"></div>
-      <div class="mente-thumb" id="mthumb"></div>
-    </div>
-    <span class="mente-val" id="mval">0.82</span>
+    <div class="mtrack" id="mtrack"><div class="mfill"></div><div class="mthumb"></div></div>
+    <span class="mval" id="mval">0.82</span>
   </div>
-  <span class="mente-status" id="mstat">Amagi Active</span>
+  <div class="sbar-sep"></div>
+  <div class="role-btn" id="rolebtn" onclick="cycleRole()">♔ C.E.O</div>
   <div class="sbar-sep"></div>
   <span class="sbar-time" id="sbtime"></span>
 </header>
 
-<!-- ── Desktop ── -->
-<div class="desktop">
+<div class="stage">
 
-  <!-- PALETTE FOLDER -->
-  <div class="panel folder-panel">
-    <div class="panel-bar">
-      <div class="panel-dots"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div></div>
-      <span class="panel-title">🧳 Palette Folder</span>
+<!-- ════════════════════════════════════
+     APP 1 — AIRPLANE TERMINAL
+     ════════════════════════════════════ -->
+<div class="app show" id="app-term">
+  <div class="app-win">
+    <div class="win-bar">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <span class="wintitle">✈️ Airplane Terminal</span>
+      <div class="win-ctrl">
+        <!-- theme buttons -->
+        <div class="wbtn on" id="th-cockpit" onclick="setTheme('cockpit')" title="Cockpit Amber" style="color:#ff9500;border-color:#ff9500">◑ Cockpit</div>
+        <div class="wbtn"    id="th-space"   onclick="setTheme('space')"   title="Space Cyan"   style="">◑ Space</div>
+        <div class="wbtn"    id="th-matrix"  onclick="setTheme('matrix')"  title="Matrix Green" style="">◑ Matrix</div>
+        <div class="wbtn"    id="th-ocean"   onclick="setTheme('ocean')"   title="Ocean Teal"   style="">◑ QPU</div>
+        <div class="sbar-sep"></div>
+        <div class="wbtn" id="btn-settings" onclick="toggleSettings()">⚙</div>
+      </div>
     </div>
-    <div class="folder-toolbar">
-      <button class="ftbtn" id="fbtn-back" onclick="folderNav(-1)">‹</button>
-      <button class="ftbtn" id="fbtn-fwd"  onclick="folderNav(1)">›</button>
-      <button class="ftbtn" onclick="folderNav(0)">⌂</button>
-      <span class="fpath" id="fpath">~/PinkPop</span>
-    </div>
-    <div class="folder-view" id="folder-view"></div>
-    <div class="folder-swatches" id="folder-sw"></div>
-  </div>
-
-  <!-- CHESS ROLE SYSTEM -->
-  <div class="panel chess-panel">
-    <div class="panel-bar">
-      <div class="panel-dots"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div></div>
-      <span class="panel-title">♟ Role &amp; Permission System</span>
-    </div>
-    <div class="role-pieces" id="role-pieces"></div>
-    <div class="panel-body">
-      <div class="perm-table-wrap" id="perm-table"></div>
-    </div>
-  </div>
-
-  <!-- AIRPLANE TERMINAL -->
-  <div class="panel term-panel">
-    <div class="panel-bar">
-      <div class="panel-dots"><div class="pdot r"></div><div class="pdot y"></div><div class="pdot g"></div></div>
-      <span class="panel-title">✈️ Airplane Terminal</span>
-    </div>
-    <div class="panel-body">
-      <div class="term-inner">
-        <div class="plane-side">
-          <div class="plane-svg-area" id="planesvg"></div>
-          <div class="plane-yarray" id="planeyarray"></div>
+    <div class="term-body">
+      <!-- Instrument panel -->
+      <div class="inst-panel" id="inst-panel">
+        <div class="inst-label">Flight Instruments</div>
+        <div class="gauges-row">
+          <div class="gauge-wrap"><svg id="g-alt" viewBox="0 0 80 80" width="78" height="78"></svg><div class="gauge-name">ALTITUDE</div></div>
+          <div class="gauge-wrap"><svg id="g-spd" viewBox="0 0 80 80" width="78" height="78"></svg><div class="gauge-name">AIRSPEED</div></div>
+          <div class="gauge-wrap"><svg id="g-men" viewBox="0 0 80 80" width="78" height="78"></svg><div class="gauge-name">MENTE</div></div>
         </div>
-        <div class="terminal-side">
-          <div class="term-history" id="termhist"></div>
-          <div class="term-input-row">
-            <span class="term-prompt" id="termprompt">[♔ C.E.O@pinkpop ~]$</span>
-            <span class="term-cursor-sep">_</span>
-            <input class="term-input" id="terminput"
-              type="text" autocomplete="off" spellcheck="false"
-              placeholder="type command… (help for list)"
-              onkeydown="onTermKey(event)">
-          </div>
+        <!-- Attitude indicator -->
+        <div class="inst-label">Attitude</div>
+        <div style="display:flex;justify-content:center;padding:0 8px 4px">
+          <svg id="g-att" viewBox="0 0 80 80" width="78" height="78"></svg>
+        </div>
+        <div class="inst-label">Y-Array Trace</div>
+        <div class="yarray" id="yarray"></div>
+      </div>
+
+      <!-- Terminal main -->
+      <div class="term-main">
+        <div class="term-hist" id="termhist"></div>
+        <div class="term-row">
+          <span class="tprompt" id="tprompt">[♔ C.E.O@pinkpop ~]$</span>
+          <span class="tsep">_</span>
+          <input class="tinput" id="tinput" type="text" autocomplete="off" spellcheck="false"
+            placeholder="command… (help for list)" onkeydown="onKey(event)">
+        </div>
+      </div>
+
+      <!-- Settings drawer -->
+      <div class="settings-drawer" id="sdrawer">
+        <div class="sd-title">Settings</div>
+        <div class="sd-row">
+          <div class="sd-lbl">Font Size</div>
+          <input class="sd-slider" type="range" min="9" max="14" value="11" oninput="document.getElementById('termhist').style.fontSize=this.value+'px'">
+        </div>
+        <div class="sd-sep"></div>
+        <div class="sd-row">
+          <div class="sd-lbl">Thrust (MENTE)</div>
+          <input class="sd-slider" type="range" min="0" max="1.6" step="0.01" id="thrust-ctrl"
+            oninput="setMente(+this.value)">
+        </div>
+        <div class="sd-sep"></div>
+        <div class="sd-row">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" checked id="tog-inst" onchange="document.getElementById('inst-panel').style.display=this.checked?'':'none'">
+            <span class="sd-lbl">Show Instruments</span>
+          </label>
+        </div>
+        <div class="sd-row">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" checked id="tog-yarray" onchange="document.getElementById('yarray').parentElement.style.display=this.checked?'':'none'">
+            <span class="sd-lbl">Y-Array Strip</span>
+          </label>
         </div>
       </div>
     </div>
   </div>
-
 </div>
+
+<!-- ════════════════════════════════════
+     APP 2 — PALETTE FOLDER
+     ════════════════════════════════════ -->
+<div class="app" id="app-fold">
+  <div class="app-win">
+    <div class="win-bar">
+      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <span class="wintitle" id="folder-title">🧳 Palette Folder</span>
+      <div class="win-ctrl">
+        <div class="wbtn on" id="view-grid" onclick="setView('grid')">⊞ Grid</div>
+        <div class="wbtn"    id="view-list" onclick="setView('list')">≡ List</div>
+        <div class="sbar-sep"></div>
+        <div class="wbtn" id="btn-info" onclick="toggleInfo()">ℹ</div>
+      </div>
+    </div>
+    <div class="folder-body">
+      <!-- Sidebar -->
+      <div class="f-sidebar">
+        <div class="f-sidebar-hd">Locations</div>
+        <div class="f-tree" id="ftree"></div>
+      </div>
+      <!-- Main -->
+      <div class="f-main">
+        <div class="f-toolbar">
+          <div class="wbtn" onclick="folderUp()" id="btn-up">‹ Up</div>
+          <input class="f-search" id="fsearch" placeholder="🔍 Search…" type="text" oninput="renderFolderContent()">
+          <span style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)" id="f-count"></span>
+        </div>
+        <div class="f-interior" id="finterior">
+          <div id="fcontent"></div>
+        </div>
+      </div>
+      <!-- Info panel -->
+      <div class="f-info" id="finfo">
+        <div class="fi-preview" id="fipreview"></div>
+        <div class="fi-sep"></div>
+        <div id="fi-meta"></div>
+        <div class="fi-sep"></div>
+        <div style="padding:6px 14px 4px"><span class="fi-k">Folder Color</span></div>
+        <div class="fi-swatch-row" id="fi-swatches"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /stage -->
 
 <script>
 /* ══════════════════════════════════════
-   PinkPop OS — System Core
+   OS Core
    ══════════════════════════════════════ */
-
 const PHI   = 1.6180339887;
 const AMAGI = 0.820;
-const TARGET = PHI * Math.SQRT2; // ≈ 1.5
+const TARGET = PHI * Math.SQRT2;
 
-// ── OS State ──
-const OS = {
-  mente:       0.82,
-  role:        'ceo',
-  folderPath:  ['~', 'PinkPop'],
-  folderColor: '#ff6eb4',
-  folderSel:   -1,
-};
+const OS = { mente:0.82, role:'ceo', curApp:'term', folderPath:[], folderSel:-1, folderColor:'#ff6eb4', view:'grid', theme:'cockpit' };
 
-// ── Roles ──
 const ROLES = {
-  ceo:    { piece:'♔', name:'C.E.O',           short:'CEO',   color:'#f5c518', uid:0 },
-  cio:    { piece:'♕', name:'C.I.O',            short:'CIO',   color:'#ff6eb4', uid:1 },
-  cto:    { piece:'♖', name:'C.T.O',            short:'CTO',   color:'#00c8c0', uid:2 },
-  hb:     { piece:'♗', name:'ハニーバニー',     short:'H.B',   color:'#4fffb0', uid:3 },
-  ninja:  { piece:'♘', name:'スーパーニンジャ', short:'S.N',   color:'#a06dff', uid:4 },
-  kiraru: { piece:'♙', name:'キラール',          short:'KIR',   color:'#ff4f7b', uid:5 },
+  ceo:   {piece:'♔',name:'C.E.O',         color:'#f5c518'},
+  cio:   {piece:'♕',name:'C.I.O',          color:'#ff6eb4'},
+  cto:   {piece:'♖',name:'C.T.O',          color:'#00c8c0'},
+  hb:    {piece:'♗',name:'ハニーバニー',   color:'#4fffb0'},
+  ninja: {piece:'♘',name:'スーパーニンジャ',color:'#a06dff'},
+  kiraru:{piece:'♙',name:'キラール',       color:'#ff4f7b'},
 };
 const ROLE_KEYS = Object.keys(ROLES);
 
-// ── Permissions ──
-const ALL_PERMS = [
-  { id:'root',     label:'System root access' },
-  { id:'users',    label:'User account management' },
-  { id:'hw',       label:'Hardware configuration' },
-  { id:'apps',     label:'Software installation' },
-  { id:'net',      label:'Network configuration' },
-  { id:'qpu',      label:'QPU backend access' },
-  { id:'read_all', label:'Read all files' },
-  { id:'write_all',label:'Write all files' },
-  { id:'run',      label:'Run applications' },
-  { id:'read_own', label:'Read own files' },
-  { id:'write_own',label:'Write own files' },
-  { id:'mente',    label:'MENTE score access' },
-];
-const ROLE_PERMS = {
-  ceo:    new Set(['root','users','hw','apps','net','qpu','read_all','write_all','run','read_own','write_own','mente']),
-  cio:    new Set(['users','net','qpu','read_all','run','read_own','write_own','mente']),
-  cto:    new Set(['hw','apps','net','qpu','read_all','run','read_own','write_own','mente']),
-  hb:     new Set(['qpu','read_all','run','read_own','write_own','mente']),
-  ninja:  new Set(['run','read_own','mente']),
-  kiraru: new Set(['read_own','mente']),
-};
-
-// ── Folder data ──
-const FOLDERS = {
-  '~/PinkPop': [
-    { name:'QPU_Circuits',    type:'dir', color:'#00c8c0', perm:'cto',   items:14, mente:0.92 },
-    { name:'MENTE_Research',  type:'dir', color:'#ff6eb4', perm:'cio',   items:28, mente:1.12 },
-    { name:'PPC_Board',       type:'dir', color:'#f5c518', perm:'ceo',   items:6,  mente:0.82 },
-    { name:'AMAGI_Field',     type:'dir', color:'#a06dff', perm:'hb',    items:9,  mente:0.76 },
-    { name:'HDna_Archive',    type:'dir', color:'#4fffb0', perm:'ninja', items:3,  mente:0.44 },
-    { name:'Public',          type:'dir', color:'#7090c0', perm:'kiraru',items:21, mente:0.30 },
-  ],
-  '~/PinkPop/QPU_Circuits': [
-    { name:'topology_12n6e.qasm',  type:'file', color:'#00c8c0', perm:'cto',   size:'4.2KB', mente:0.87 },
-    { name:'gate_error_log.json',  type:'file', color:'#00c8c0', perm:'cto',   size:'18KB',  mente:0.74 },
-    { name:'ibmq_tokyo.conf',      type:'file', color:'#00c8c0', perm:'cto',   size:'1.1KB', mente:0.80 },
-  ],
-  '~/PinkPop/MENTE_Research': [
-    { name:'r57_analysis.md',      type:'file', color:'#ff6eb4', perm:'cio',   size:'12KB',  mente:1.05 },
-    { name:'dual_channel.py',      type:'file', color:'#ff6eb4', perm:'cio',   size:'8.7KB', mente:0.98 },
-    { name:'amagi_coefficients.csv',type:'file',color:'#ff6eb4', perm:'cio',   size:'3.4KB', mente:0.82 },
-  ],
-  '~/PinkPop/PPC_Board': [
-    { name:'phase_bm_s1.ppc',      type:'file', color:'#f5c518', perm:'ceo',   size:'2.1KB', mente:0.82 },
-    { name:'chain_of_trust.hmac',  type:'file', color:'#f5c518', perm:'ceo',   size:'0.5KB', mente:0.92 },
-  ],
-};
-
-// ── Color palette ──
-const COLORS = [
-  { hex:'#ff6eb4', name:'Pink'   },
-  { hex:'#00c8c0', name:'Cyan'   },
-  { hex:'#f5c518', name:'Gold'   },
-  { hex:'#a06dff', name:'Purple' },
-  { hex:'#ffaad4', name:'Sakura' },
-  { hex:'#5090d0', name:'Steel'  },
-];
-
-// ── Terminal history ──
-let termLines = [];
-let cmdHistory = [];
-let histIdx = -1;
-
-// ── MENTE ──
-function menteInfo(v) {
-  if (v < 0.3)   return { label:'Dormant',      color:'#6060a0' };
-  if (v < AMAGI) return { label:'Awakening',    color:'#a06dff' };
-  if (v < 1.3)   return { label:'Amagi Active', color:'#00c8c0' };
-  if (v < TARGET)return { label:'Near φ×√2',    color:'#ff6eb4' };
-  return               { label:'φ×√2 ✦',       color:'#f5c518' };
+function menteInfo(v){
+  if(v<0.3)   return{label:'Dormant',   color:'#6060a0'};
+  if(v<AMAGI) return{label:'Awakening', color:'#a06dff'};
+  if(v<1.3)   return{label:'Amagi Active',color:'#00c8c0'};
+  if(v<TARGET)return{label:'Near φ×√2', color:'#ff6eb4'};
+  return            {label:'φ×√2 ✦',    color:'#f5c518'};
+}
+function shadeColor(h,p){
+  const n=parseInt(h.slice(1),16);
+  return'#'+[n>>16,(n>>8)&0xff,n&0xff].map(x=>Math.min(255,Math.max(0,x+p)).toString(16).padStart(2,'0')).join('');
 }
 
-function setMente(v) {
-  OS.mente = Math.max(0, Math.min(1.6, v));
-  const pct = (OS.mente / 1.6 * 100).toFixed(1) + '%';
-  const mi  = menteInfo(OS.mente);
-  document.documentElement.style.setProperty('--mc', mi.color);
-  document.documentElement.style.setProperty('--mp', pct);
-  document.getElementById('mval').textContent  = OS.mente.toFixed(2);
-  document.getElementById('mstat').textContent = mi.label;
-  refreshPlane();
-}
-
-// MENTE slider drag on status bar track
-(function menteTrackSetup() {
-  const track = document.getElementById('mtrack');
-  let dragging = false;
-  function fromEvent(e) {
-    const r = track.getBoundingClientRect();
-    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
-    setMente(Math.max(0, Math.min(1.6, x / r.width * 1.6)));
+/* ── MENTE slider ── */
+(()=>{
+  const t=document.getElementById('mtrack');
+  let dn=false;
+  function from(e){
+    const r=t.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+    setMente(Math.max(0,Math.min(1.6,x/r.width*1.6)));
   }
-  track.addEventListener('mousedown',  e => { dragging = true; fromEvent(e); e.preventDefault(); });
-  document.addEventListener('mousemove',e => { if (dragging) fromEvent(e); });
-  document.addEventListener('mouseup',  ()  => { dragging = false; });
-  track.addEventListener('touchstart', e => { fromEvent(e); }, {passive:true});
-  track.addEventListener('touchmove',  e => { fromEvent(e); }, {passive:true});
+  t.addEventListener('mousedown',e=>{dn=true;from(e);e.preventDefault();});
+  document.addEventListener('mousemove',e=>{if(dn)from(e);});
+  document.addEventListener('mouseup',()=>{dn=false;});
+  t.addEventListener('touchstart',from,{passive:true});
+  t.addEventListener('touchmove',from,{passive:true});
 })();
 
-// ── Role ──
-function setRole(key) {
-  OS.role = key;
-  const r = ROLES[key];
-  document.documentElement.style.setProperty('--rc', r.color);
-  document.getElementById('rolebadge').textContent  = `${r.piece} ${r.name}`;
-  document.getElementById('termprompt').textContent = `[${r.piece} ${r.name}@pinkpop ~]$`;
-  renderRoles();
-  renderFolders();
-  renderPermTable();
+function setMente(v){
+  OS.mente=Math.max(0,Math.min(1.6,v));
+  const pct=(OS.mente/1.6*100).toFixed(1)+'%', mi=menteInfo(OS.mente);
+  document.documentElement.style.setProperty('--mc',mi.color);
+  document.documentElement.style.setProperty('--mp',pct);
+  document.getElementById('mval').textContent=OS.mente.toFixed(2);
+  const tc=document.getElementById('thrust-ctrl');
+  if(tc)tc.value=OS.mente;
+  refreshGauges();refreshYArray();refreshPlane();
 }
 
-function cycleRole() {
-  const idx = ROLE_KEYS.indexOf(OS.role);
-  setRole(ROLE_KEYS[(idx + 1) % ROLE_KEYS.length]);
+function setRole(k){
+  OS.role=k; const r=ROLES[k];
+  document.documentElement.style.setProperty('--rc',r.color);
+  document.getElementById('rolebtn').textContent=`${r.piece} ${r.name}`;
+  document.getElementById('tprompt').textContent=`[${r.piece} ${r.name}@pinkpop ~]$`;
+}
+function cycleRole(){setRole(ROLE_KEYS[(ROLE_KEYS.indexOf(OS.role)+1)%ROLE_KEYS.length]);}
+
+/* ── App tabs ── */
+function switchApp(id){
+  OS.curApp=id;
+  document.querySelectorAll('.app').forEach(a=>a.classList.remove('show'));
+  document.getElementById('app-'+id).classList.add('show');
+  document.querySelectorAll('.apptab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(id==='fold')renderFolderSidebar();
 }
 
-// ── Clock ──
-function updateClock() {
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2,'0');
-  const mm = String(now.getMinutes()).padStart(2,'0');
-  document.getElementById('sbtime').textContent = `${hh}:${mm}`;
-}
-setInterval(updateClock, 10000);
-updateClock();
+/* ── Clock ── */
+(()=>{
+  function t(){const n=new Date(),h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0');document.getElementById('sbtime').textContent=h+':'+m;}
+  t();setInterval(t,10000);
+})();
 
 /* ══════════════════════════════════════
-   PALETTE FOLDER
+   AIRPLANE TERMINAL — Themes
    ══════════════════════════════════════ */
-function shadeColor(hex, pct) {
-  const n = parseInt(hex.slice(1), 16);
-  const r = Math.min(255,Math.max(0,(n>>16)+pct));
-  const g = Math.min(255,Math.max(0,((n>>8)&0xff)+pct));
-  const b = Math.min(255,Math.max(0,(n&0xff)+pct));
-  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const THEMES={
+  cockpit:{accent:'#ff9500',bg:'#0a0d12',histBg:'rgba(255,149,0,0.04)',name:'Cockpit'},
+  space:  {accent:'#00c8c0',bg:'#070c14',histBg:'rgba(0,200,192,0.04)',name:'Space'},
+  matrix: {accent:'#39ff14',bg:'#060d06',histBg:'rgba(57,255,20,0.04)', name:'Matrix'},
+  ocean:  {accent:'#a06dff',bg:'#080814',histBg:'rgba(160,109,255,0.04)',name:'Ocean'},
+};
+
+function setTheme(key){
+  OS.theme=key;
+  const th=THEMES[key];
+  document.documentElement.style.setProperty('--th',th.accent);
+  document.getElementById('termhist').style.background=th.histBg;
+  document.getElementById('termhist').style.color=th.accent;
+  document.querySelectorAll('[id^="th-"]').forEach(b=>{
+    const isOn=b.id==='th-'+key;
+    b.classList.toggle('on',isOn);
+    b.style.color=isOn?th.accent:'';
+    b.style.borderColor=isOn?th.accent:'';
+  });
+  refreshGauges();refreshPlane();
 }
 
-function folderSVG(color, v, type='dir') {
-  const dim = v < 0.3;
-  const c = dim ? '#3a3a5a' : color;
-  const dk = shadeColor(c, -30);
-  const glow = v >= TARGET ? `filter:drop-shadow(0 0 8px ${c})` : v >= AMAGI ? `filter:drop-shadow(0 0 4px ${c}60)` : '';
-  if (type === 'file') {
-    return `<svg viewBox="0 0 32 32" width="32" height="32" style="${glow}">
-      <rect x="4" y="6" width="20" height="24" rx="3" fill="${c}" opacity=".9"/>
-      <polygon points="20,6 24,10 20,10" fill="${dk}" opacity=".8"/>
-      <rect x="7" y="15" width="14" height="1.5" rx=".75" fill="rgba(255,255,255,.4)"/>
-      <rect x="7" y="19" width="10" height="1.5" rx=".75" fill="rgba(255,255,255,.3)"/>
-      <rect x="7" y="23" width="12" height="1.5" rx=".75" fill="rgba(255,255,255,.25)"/>
-    </svg>`;
+function toggleSettings(){
+  document.getElementById('sdrawer').classList.toggle('open');
+  document.getElementById('btn-settings').classList.toggle('on');
+}
+
+/* ── Gauges ── */
+function gauge80(id, pct, color, valStr, unit=''){
+  const R=30, cx=40, cy=42;
+  const circ=2*Math.PI*R;
+  const maxArc=circ*0.75;
+  const fill=Math.max(0,Math.min(1,pct))*maxArc;
+  const bg=circ*0.75;
+  const angle=-135+pct*270;
+  const rot=(a)=>`rotate(${a} ${cx} ${cy})`;
+  const needX=cx+R*0.72*Math.sin(angle*Math.PI/180);
+  const needY=cy-R*0.72*Math.cos(angle*Math.PI/180);
+  const bg2=shadeColor(color,-50);
+  document.getElementById(id).innerHTML=`
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(0,0,0,.35)" stroke="${bg2}" stroke-width="7"
+    stroke-dasharray="${bg.toFixed(1)} ${(circ-bg).toFixed(1)}" stroke-linecap="round"
+    transform="${rot(-135)}"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${color}" stroke-width="6"
+    stroke-dasharray="${fill.toFixed(1)} ${(circ-fill).toFixed(1)}" stroke-linecap="round"
+    transform="${rot(-135)}" style="transition:stroke-dasharray .4s"/>
+  <line x1="${cx}" y1="${cy}" x2="${needX.toFixed(1)}" y2="${needY.toFixed(1)}"
+    stroke="${color}" stroke-width="2" stroke-linecap="round" style="transition:x2 .4s,y2 .4s"/>
+  <circle cx="${cx}" cy="${cy}" r="3.5" fill="${color}"/>
+  <text x="${cx}" y="${cy+15}" text-anchor="middle" font-size="10" font-weight="700"
+    fill="${color}" font-family="monospace">${valStr}</text>
+  <text x="${cx}" y="${cy+23}" text-anchor="middle" font-size="7" fill="rgba(255,255,255,.35)"
+    font-family="monospace">${unit}</text>`;
+}
+
+function attitudeIndicator(id, mente){
+  const cx=40, cy=40, r=28;
+  const pitch=((mente-0.8)/0.8*20);
+  const cl=shadeColor(THEMES[OS.theme||'cockpit'].accent,-20);
+  const acc=THEMES[OS.theme||'cockpit'].accent;
+  document.getElementById(id).innerHTML=`
+  <clipPath id="att-clip"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+  <g clip-path="url(#att-clip)">
+    <rect x="${cx-r}" y="${cy-r-pitch}" width="${r*2}" height="${r}" fill="#1a3a6a"/>
+    <rect x="${cx-r}" y="${cy-pitch}"   width="${r*2}" height="${r}" fill="#6a4a1a"/>
+    <line x1="${cx-r}" y1="${cy-pitch}" x2="${cx+r}" y2="${cy-pitch}"
+      stroke="${acc}" stroke-width="1" opacity=".6"/>
+  </g>
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${acc}" stroke-width="2.5"/>
+  <!-- wings -->
+  <line x1="${cx-r*.7}" y1="${cy}" x2="${cx-r*.2}" y2="${cy}" stroke="${acc}" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="${cx+r*.2}" y1="${cy}" x2="${cx+r*.7}" y2="${cy}" stroke="${acc}" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- center dot -->
+  <circle cx="${cx}" cy="${cy}" r="2.5" fill="${acc}"/>`;
+}
+
+function refreshGauges(){
+  const acc=THEMES[OS.theme||'cockpit'].accent;
+  const v=OS.mente;
+  const alt=Math.round(v/1.6*9000+500);
+  const spd=Math.round(v*450+120);
+  gauge80('g-alt', v/1.6, acc, alt>999?(alt/1000).toFixed(1)+'k':alt, 'm');
+  gauge80('g-spd', v*450/(600), acc, spd, 'km/h');
+  gauge80('g-men', v/1.6, acc, v.toFixed(2), 'φ');
+  attitudeIndicator('g-att', v);
+}
+
+/* ── Y-Array ── */
+function refreshYArray(){
+  const v=OS.mente, acc=THEMES[OS.theme||'cockpit'].accent;
+  const rows=10, filled=Math.round(v/1.6*rows);
+  let h='';
+  for(let i=rows;i>=1;i--){
+    const f=i<=filled, act=i===filled;
+    const sym=act?'▶':f?'█':'·';
+    const col=act?acc:f?acc+'88':'#3a3a68';
+    const a=Math.round((i/rows)*9500+500);
+    h+=`<div><span style="color:${col}">${sym.repeat(3)}</span> <span style="color:#3a3a68">${String(a).padStart(5,'0')}m</span></div>`;
   }
-  // suitcase folder
-  return `<svg viewBox="0 0 36 36" width="32" height="32" style="${glow}">
-    <circle cx="10" cy="33" r="2.5" fill="${dk}"/>
-    <circle cx="26" cy="33" r="2.5" fill="${dk}"/>
-    <rect x="4" y="12" width="28" height="20" rx="4" fill="${c}"/>
-    <line x1="10" y1="12" x2="10" y2="32" stroke="${dk}" stroke-width="1.2" opacity=".4"/>
-    <line x1="18" y1="12" x2="18" y2="32" stroke="${dk}" stroke-width="1.2" opacity=".4"/>
-    <line x1="26" y1="12" x2="26" y2="32" stroke="${dk}" stroke-width="1.2" opacity=".4"/>
-    <rect x="12" y="3" width="12" height="10" rx="2" fill="rgba(140,150,180,.7)"/>
-    <rect x="10" y="6" width="16" height="4" rx="2" fill="${c}" stroke="${dk}" stroke-width=".8"/>
-    <rect x="15" y="20" width="6" height="4" rx="1.5" fill="${dk}" opacity=".5"/>
-    <rect x="26" y="15" width="7" height="10" rx="2.5" fill="${v>=TARGET?'#f5c518':v>=AMAGI?'#00c8c0':'#808080'}" opacity=".9"/>
-    <text x="29.5" y="22.5" text-anchor="middle" font-size="4" fill="#07070e" font-family="monospace" font-weight="bold">${v.toFixed(1)}</text>
+  document.getElementById('yarray').innerHTML=h;
+}
+
+/* ── Plane SVG (mini in cockpit) ── */
+function refreshPlane(){/* bubbles are plane enough in this design */}
+
+/* ══════════════════════════════════════
+   TERMINAL LOGIC
+   ══════════════════════════════════════ */
+let termLines=[], cmdHist=[], histIdx=-1;
+
+function tp(html){
+  termLines.push(html);
+  const h=document.getElementById('termhist');
+  h.innerHTML=termLines.slice(-100).join('\n');
+  h.scrollTop=h.scrollHeight;
+}
+function tc(s){return`<span style="color:${THEMES[OS.theme].accent}">${s}</span>`;}
+function td(s){return`<span style="color:var(--fg2)">${s}</span>`;}
+function te(s){return`<span style="color:var(--red)">${s}</span>`;}
+function tg(s){return`<span style="color:var(--lime)">${s}</span>`;}
+
+const CMDS={
+  help:()=>tp(`${tc('PinkPop OS — Airplane Terminal')}
+${td('  mente [status|set &lt;val&gt;]')} — MENTE / thrust control
+${td('  airplane [status|ascend|land|cruise|loop]')} — flight maneuvers
+${td('  fiku &lt;shape&gt;')} — FIKU formation (circle/cross/mountain/spiral)
+${td('  role [list|switch &lt;name&gt;]')} — OS role
+${td('  qpu [connect|status]')} — QPU backend
+${td('  theme &lt;name&gt;')} — cockpit / space / matrix / ocean
+${td('  whoami | clear | help')} — misc`),
+
+  whoami:()=>{
+    const r=ROLES[OS.role];
+    tp(`${tc(r.piece+' '+r.name)} ${td('uid:'+r.color+' · MENTE:'+OS.mente.toFixed(3))}`)
+  },
+  clear:()=>{termLines=[];document.getElementById('termhist').innerHTML='';},
+
+  mente:(args)=>{
+    if(args[0]==='set'){
+      const v=parseFloat(args[1]);
+      if(isNaN(v)){tp(te('usage: mente set &lt;0.0–1.6&gt;'));return;}
+      setMente(v);tp(tg('→ MENTE '+OS.mente.toFixed(3)+' ('+menteInfo(OS.mente).label+')'));
+    } else {
+      const mi=menteInfo(OS.mente), pct=(OS.mente/TARGET*100).toFixed(1);
+      const bar='█'.repeat(Math.round(OS.mente/1.6*14))+'░'.repeat(14-Math.round(OS.mente/1.6*14));
+      tp(`${tc('MENTE')} ${OS.mente.toFixed(3)} — ${mi.label}
+${td('['+bar+'] '+pct+'% to φ×√2')}
+${td('Amagi Bonus: '+(OS.mente>=AMAGI?tg('+0.820 ACTIVE'):te('inactive')))}`);
+    }
+  },
+
+  airplane:(args)=>{
+    const sub=args[0]||'status';
+    const alt=Math.round(OS.mente/1.6*9000+500), spd=Math.round(OS.mente*450+120);
+    if(sub==='status')tp(`${tc('Flight Status')}
+${td('  ALT ')}${alt.toLocaleString()}m  ${td('SPD ')}${spd}km/h
+${td('  Angle ')}${(-20+OS.mente*25).toFixed(1)}°  ${td('MENTE ')}${OS.mente.toFixed(3)}`);
+    else if(sub==='ascend'){setMente(Math.min(1.6,OS.mente+0.15));tp(tg('⬆ Ascending → '+OS.mente.toFixed(3)));}
+    else if(sub==='land')  {setMente(Math.max(0,OS.mente-0.2));  tp(tc('⬇ Descending → '+OS.mente.toFixed(3)));}
+    else if(sub==='cruise'){setMente(AMAGI);                       tp(tg('⇒ Cruise locked at Amagi '+AMAGI));}
+    else if(sub==='loop')  {
+      let i=0;const tgt=Math.min(1.6,OS.mente+0.4),orig=OS.mente;
+      const loop=setInterval(()=>{
+        i++;if(i<10)setMente(Math.min(tgt,OS.mente+0.04));
+        else if(i<20)setMente(Math.max(orig,OS.mente-0.04));
+        else{clearInterval(loop);setMente(orig);tp(tg('↺ Loop complete'));}
+      },80);
+      tp(tc('↺ Executing barrel roll…'));
+    }
+  },
+
+  fiku:(args)=>{
+    const s=(args[0]||'circle').toUpperCase();
+    const forms={
+      CIRCLE:  ['  ⬤ ⬤ ⬤','⬤       ⬤','⬤       ⬤','  ⬤ ⬤ ⬤','包囲陣形 — ハニーバニー証拠収集'],
+      CROSS:   ['    ⬤    ','    ⬤    ','⬤ ⬤ ⬤ ⬤ ⬤','    ⬤    ','    ⬤    ','十字封鎖 — スーパーメタル緊急会議'],
+      MOUNTAIN:['    ⬤    ','  ⬤   ⬤  ','⬤       ⬤','           ','天城型 — センター高地 S4ゾーン'],
+      SPIRAL:  ['↺ ⬤ ⬤ ⬤','  ↺ ⬤   ','    ↺    ','螺旋 — スーパーニンジャ動線'],
+      LINE:    ['⬤ ⬤ ⬤ ⬤ ⬤','一列縦隊 — 捜査員包囲網'],
+    };
+    const f=forms[s];
+    if(!f){tp(te('unknown: '+s+' — try circle/cross/mountain/spiral/line'));return;}
+    tp(`${tc('FIKU '+s+':')}
+`+f.map(l=>`  ${td(l)}`).join('\n'));
+  },
+
+  role:(args)=>{
+    if(!args[0]||args[0]==='list'){
+      tp(ROLE_KEYS.map(k=>{const r=ROLES[k];return`<span style="color:${r.color}">${r.piece} ${r.name}</span>${k===OS.role?' ◀':''}`}).join('\n'));
+    }else if(args[0]==='switch'){
+      const k=ROLE_KEYS.find(k=>k===args[1]||ROLES[k].name===args[1]);
+      if(!k){tp(te('unknown role'));return;}
+      setRole(k);tp(tg('Role → '+ROLES[k].piece+' '+ROLES[k].name));
+      renderFolderSidebar();
+    }
+  },
+
+  theme:(args)=>{
+    const k=args[0];
+    if(!THEMES[k]){tp(te('unknown: '+k+' — cockpit/space/matrix/ocean'));return;}
+    setTheme(k);tp(tg('Theme → '+THEMES[k].name));
+  },
+
+  qpu:(args)=>{
+    const sub=args[0]||'status';
+    if(sub==='connect')tp(`${tc('Connecting to ibmq_tokyo…')}
+${tg('✓ IBM Quantum Network: ACTIVE')}
+${td('  Gate error: 0.0124  Coherence: 98.2μs')}
+${td('  MENTE delta: +'+(OS.mente*0.012).toFixed(4))}`)
+    else tp(`${tc('QPU Backend')}
+${td('  ibmq_tokyo: operational')}
+${td('  Campaign day 1/31 — Task 1 ✓')}
+${td('  Cumulative MENTE: +0.0298')}`)
+  },
+};
+
+function runCommand(raw){
+  const r=ROLES[OS.role], parts=raw.trim().split(/\s+/), cmd=parts[0].toLowerCase();
+  tp(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> ${tc(raw)}`);
+  if(CMDS[cmd])CMDS[cmd](parts.slice(1));
+  else tp(te(`command not found: ${cmd} — type 'help'`));
+}
+
+function onKey(e){
+  const inp=document.getElementById('tinput');
+  if(e.key==='Enter'){
+    const v=inp.value.trim();if(!v)return;
+    cmdHist.unshift(v);histIdx=-1;inp.value='';runCommand(v);
+  }else if(e.key==='ArrowUp'){
+    histIdx=Math.min(histIdx+1,cmdHist.length-1);
+    inp.value=cmdHist[histIdx]||'';e.preventDefault();
+  }else if(e.key==='ArrowDown'){
+    histIdx=Math.max(histIdx-1,-1);
+    inp.value=histIdx>=0?cmdHist[histIdx]:'';e.preventDefault();
+  }
+}
+
+/* ══════════════════════════════════════
+   PALETTE FOLDER — Data & Interiors
+   ══════════════════════════════════════ */
+const COLORS=[
+  {hex:'#ff6eb4',n:'Pink'},{hex:'#00c8c0',n:'Cyan'},{hex:'#f5c518',n:'Gold'},
+  {hex:'#a06dff',n:'Purple'},{hex:'#4fffb0',n:'Lime'},{hex:'#5090d0',n:'Steel'},
+];
+
+/* SVG background patterns per folder */
+const PATTERNS={
+  QPU_Circuits:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect fill='none' width='40' height='40'/><path d='M5 20h8M27 20h8M20 5v8M20 27v8M12 20h16M20 12v16' stroke='${encodeURIComponent(c)}' stroke-width='1' opacity='0.18'/><circle cx='20' cy='20' r='2' fill='${encodeURIComponent(c)}' opacity='0.2'/><circle cx='13' cy='20' r='1.5' fill='none' stroke='${encodeURIComponent(c)}' opacity='0.15' stroke-width='1'/></svg>")`,
+  MENTE_Research:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='30'><path d='M0 15 Q7.5 2 15 15 Q22.5 28 30 15 Q37.5 2 45 15 Q52.5 28 60 15' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1.2' opacity='0.15'/></svg>")`,
+  PPC_Board:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><rect fill='${encodeURIComponent(c)}' x='0' y='0' width='16' height='16' opacity='0.07'/><rect fill='${encodeURIComponent(c)}' x='16' y='16' width='16' height='16' opacity='0.07'/></svg>")`,
+  AMAGI_Field:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40'><path d='M0 40 L20 20 L35 30 L50 10 L65 25 L80 40Z' fill='${encodeURIComponent(c)}' opacity='0.08'/></svg>")`,
+  HDna_Archive:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='40'><path d='M5 0 Q15 10 5 20 Q-5 30 5 40' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1' opacity='0.14'/><path d='M15 0 Q5 10 15 20 Q25 30 15 40' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1' opacity='0.14'/><line x1='5' y1='10' x2='15' y2='10' stroke='${encodeURIComponent(c)}' opacity='0.1'/><line x1='5' y1='30' x2='15' y2='30' stroke='${encodeURIComponent(c)}' opacity='0.1'/></svg>")`,
+  Public:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='1.5' fill='${encodeURIComponent(c)}' opacity='0.12'/></svg>")`,
+};
+
+/* Folder cover SVG art */
+function coverSVG(color, pattern, label){
+  return`<svg viewBox="0 0 120 70" width="120" height="70" style="position:absolute;inset:0;width:100%;height:100%">
+    <rect width="120" height="70" fill="${color}22"/>
+    <!-- art -->
+    ${pattern==='circuit'?`<path d="M10 35h15M75 35h15M45 10v15M45 50v15M25 35h40M45 20v30" stroke="${color}" stroke-width="1.5" opacity=".4"/><circle cx="45" cy="35" r="4" fill="none" stroke="${color}" stroke-width="2" opacity=".5"/>`:
+      pattern==='wave'?`<path d="M0 35 Q15 20 30 35 Q45 50 60 35 Q75 20 90 35 Q105 50 120 35" fill="none" stroke="${color}" stroke-width="2" opacity=".4"/>`:
+      pattern==='chess'?`<rect x="0" y="0" width="20" height="20" fill="${color}" opacity=".1"/><rect x="20" y="20" width="20" height="20" fill="${color}" opacity=".1"/><rect x="40" y="0" width="20" height="20" fill="${color}" opacity=".1"/><rect x="60" y="20" width="20" height="20" fill="${color}" opacity=".1"/><rect x="80" y="0" width="20" height="20" fill="${color}" opacity=".1"/><rect x="100" y="20" width="20" height="20" fill="${color}" opacity=".1"/>`:
+      pattern==='mountain'?`<path d="M0 70 L30 30 L50 48 L75 15 L100 40 L120 70Z" fill="${color}" opacity=".12"/>`:
+      pattern==='helix'?`<path d="M20 5 Q40 20 20 35 Q0 50 20 65" fill="none" stroke="${color}" stroke-width="2" opacity=".3"/><path d="M60 5 Q40 20 60 35 Q80 50 60 65" fill="none" stroke="${color}" stroke-width="2" opacity=".3"/><line x1="20" y1="20" x2="60" y2="20" stroke="${color}" opacity=".2"/><line x1="20" y1="50" x2="60" y2="50" stroke="${color}" opacity=".2"/>`:
+      `<circle cx="20" cy="20" r="2" fill="${color}" opacity=".2"/><circle cx="50" cy="20" r="2" fill="${color}" opacity=".2"/><circle cx="80" cy="20" r="2" fill="${color}" opacity=".2"/><circle cx="20" cy="50" r="2" fill="${color}" opacity=".2"/><circle cx="50" cy="50" r="2" fill="${color}" opacity=".2"/><circle cx="80" cy="50" r="2" fill="${color}" opacity=".2"/>`}
+    <text x="60" y="62" text-anchor="middle" font-size="10" fill="${color}" opacity=".6" font-family="monospace">${label}</text>
   </svg>`;
 }
 
-function canAccessFolder(item) {
-  const permOrder = ['kiraru','ninja','hb','cto','cio','ceo'];
-  const myIdx   = permOrder.indexOf(OS.role);
-  const reqIdx  = permOrder.indexOf(item.perm);
-  return myIdx >= reqIdx;
-}
+/* Folder tree */
+const ROOT=[
+  {name:'QPU_Circuits',    color:'#00c8c0',icon:'🔵',pattern:'circuit',  perm:'cto',  items:3, mente:0.92,
+   files:[
+     {name:'topology_12n6e.qasm',  size:'4.2KB',mente:0.87,type:'qasm'},
+     {name:'gate_error_log.json',  size:'18KB', mente:0.74,type:'json'},
+     {name:'ibmq_tokyo.conf',      size:'1.1KB',mente:0.80,type:'conf'},
+   ]},
+  {name:'MENTE_Research',  color:'#ff6eb4',icon:'🩷',pattern:'wave',    perm:'cio',  items:3, mente:1.12,
+   files:[
+     {name:'r57_analysis.md',       size:'12KB', mente:1.05,type:'md'},
+     {name:'dual_channel.py',       size:'8.7KB',mente:0.98,type:'py'},
+     {name:'amagi_coefficients.csv',size:'3.4KB',mente:0.82,type:'csv'},
+   ]},
+  {name:'PPC_Board',       color:'#f5c518',icon:'♟',pattern:'chess',   perm:'ceo',  items:2, mente:0.82,
+   files:[
+     {name:'phase_bm_s1.ppc',       size:'2.1KB',mente:0.82,type:'ppc'},
+     {name:'chain_of_trust.hmac',   size:'0.5KB',mente:0.92,type:'hmac'},
+   ]},
+  {name:'AMAGI_Field',     color:'#a06dff',icon:'🏔',pattern:'mountain',perm:'hb',   items:2, mente:0.76,
+   files:[
+     {name:'amagi_820m_params.json', size:'1.8KB',mente:0.76,type:'json'},
+     {name:'fiku_mountain.svg',      size:'2.4KB',mente:0.68,type:'svg'},
+   ]},
+  {name:'HDna_Archive',    color:'#4fffb0',icon:'🧬',pattern:'helix',   perm:'ninja',items:2, mente:0.44,
+   files:[
+     {name:'hdna_r57_snapshot.hdna', size:'5.2KB',mente:0.44,type:'hdna'},
+     {name:'bpm820_track.mid',       size:'3.1KB',mente:0.38,type:'mid'},
+   ]},
+  {name:'Public',          color:'#5090d0',icon:'🌐',pattern:'dots',   perm:'kiraru',items:3,mente:0.30,
+   files:[
+     {name:'README.md',              size:'2.0KB',mente:0.30,type:'md'},
+     {name:'license.txt',            size:'0.4KB',mente:0.20,type:'txt'},
+     {name:'pinkpop_logo.svg',       size:'8KB',  mente:0.25,type:'svg'},
+   ]},
+];
 
-function renderFolders() {
-  const pathKey = OS.folderPath.join('/');
-  const items   = FOLDERS[pathKey] || FOLDERS['~/PinkPop'];
-  document.getElementById('fpath').textContent = pathKey.replace('~/','/home/user/');
+const PERM_ORDER=['kiraru','ninja','hb','cto','cio','ceo'];
+function canAccess(perm){return PERM_ORDER.indexOf(OS.role)>=PERM_ORDER.indexOf(perm);}
+let curFolder=null, selItem=-1;
 
-  const view = document.getElementById('folder-view');
-  view.innerHTML = items.map((it, i) => {
-    const access = canAccessFolder(it);
-    const locked = !access;
-    const sel    = OS.folderSel === i;
-    const color  = locked ? '#3a3a5a' : it.color;
-    const v      = locked ? 0 : it.mente;
-    return `<div class="f-item${sel?' selected':''}" onclick="selectFolder(${i},'${pathKey}','${it.name}','${it.type}')">
-      <div class="f-icon">${folderSVG(color, v, it.type)}</div>
-      <div class="f-info">
-        <div class="f-name" style="color:${locked?'var(--fg2)':'var(--fg)'}">${it.name}${locked?' 🔒':''}</div>
-        <div class="f-meta">${it.type==='dir'?(it.items+' items'):(it.size||'')} · ${locked?'No access':'MENTE '+v.toFixed(2)}</div>
-      </div>
-      <div class="f-tag" style="background:${color}22;color:${locked?'var(--fg2)':color};border:1px solid ${color}44">
-        ${locked?ROLES[it.perm]?.piece:'●'}
+function renderFolderSidebar(){
+  const h=ROOT.map((f,i)=>{
+    const ok=canAccess(f.perm);
+    const sel=curFolder===i;
+    return`<div class="f-titem${sel?' sel':''}" style="--fc:${f.color}" onclick="openFolder(${i})">
+      <div class="f-titem-icon" style="background:${f.color}22;color:${f.color}">${f.icon}</div>
+      <div>
+        <div class="f-titem-name" style="color:${ok?'var(--fg)':'var(--fg2)'}">${f.name}${ok?'':'🔒'}</div>
+        <div class="f-titem-m">MENTE ${f.mente.toFixed(2)}</div>
       </div>
     </div>`;
   }).join('');
-
-  // swatches
-  document.getElementById('folder-sw').innerHTML =
-    COLORS.map(c => `<div class="fsw${c.hex===OS.folderColor?' on':''}"
-      style="background:${c.hex};color:${c.hex}"
-      onclick="OS.folderColor='${c.hex}';renderFolders()"
-      title="${c.name}"></div>`).join('');
+  document.getElementById('ftree').innerHTML=h;
 }
 
-function selectFolder(i, pathKey, name, type) {
-  const item = (FOLDERS[pathKey]||FOLDERS['~/PinkPop'])[i];
-  if (!canAccessFolder(item)) {
-    termPrint(`<span class="te">Permission denied: ${name} requires ${ROLES[item.perm]?.name} role or higher.</span>`);
+function openFolder(i){
+  if(!canAccess(ROOT[i].perm)){
+    tp(te('Permission denied: '+ROOT[i].name+' requires '+ROLES[ROOT[i].perm]?.name));
     return;
   }
-  OS.folderSel = i;
-  if (type === 'dir') {
-    const sub = pathKey + '/' + name;
-    if (FOLDERS[sub]) {
-      OS.folderPath = [...OS.folderPath, name];
-      OS.folderSel = -1;
-      renderFolders();
+  curFolder=i; selItem=-1;
+  const f=ROOT[i];
+  document.documentElement.style.setProperty('--fi','rgba('+hexToRgb(f.color)+',0.055)');
+  const pat=PATTERNS[f.name]?PATTERNS[f.name](f.color):'none';
+  const fi=document.getElementById('finterior');
+  fi.style.backgroundImage=pat;
+  fi.style.backgroundRepeat='repeat';
+  fi.style.backgroundSize='auto';
+  document.getElementById('folder-title').textContent=`🧳 ${f.name}`;
+  document.getElementById('btn-up').style.opacity='1';
+  renderFolderContent();
+  renderFolderSidebar();
+  renderInfoPanel(null);
+}
+
+function hexToRgb(hex){
+  const n=parseInt(hex.slice(1),16);
+  return`${n>>16},${(n>>8)&0xff},${n&0xff}`;
+}
+
+function folderUp(){
+  curFolder=null;selItem=-1;
+  document.documentElement.style.setProperty('--fi','rgba(0,0,0,0)');
+  document.getElementById('finterior').style.backgroundImage='none';
+  document.getElementById('folder-title').textContent='🧳 Palette Folder';
+  renderFolderContent();renderFolderSidebar();renderInfoPanel(null);
+}
+
+function setView(v){
+  OS.view=v;
+  document.getElementById('view-grid').classList.toggle('on',v==='grid');
+  document.getElementById('view-list').classList.toggle('on',v==='list');
+  renderFolderContent();
+}
+
+function toggleInfo(){
+  document.getElementById('finfo').classList.toggle('open');
+  document.getElementById('btn-info').classList.toggle('on');
+}
+
+function renderFolderContent(){
+  const q=(document.getElementById('fsearch')?.value||'').toLowerCase();
+  const cnt=document.getElementById('fcontent');
+  let items, isRoot=curFolder===null;
+
+  if(isRoot){
+    items=ROOT.filter(f=>!q||f.name.toLowerCase().includes(q));
+    document.getElementById('f-count').textContent=items.length+' folders';
+    if(OS.view==='grid'){
+      cnt.innerHTML=`<div class="f-grid">${items.map((f,i)=>{
+        const ok=canAccess(f.perm);
+        const c=ok?f.color:'#3a3a68';
+        const idx=ROOT.indexOf(f);
+        return`<div class="f-card${selItem===idx?' sel':''}" style="--fc:${c}" onclick="selFolder(${idx})">
+          <div class="f-card-cover" style="background:${c}18">${coverSVG(c,f.pattern,f.name)}</div>
+          <div class="f-card-info">
+            <div class="f-card-name" style="color:${ok?'var(--fg)':'var(--fg2)'}">${ok?f.icon+' ':''} ${f.name}${ok?'':'🔒'}</div>
+            <div class="f-card-meta">${f.items} items</div>
+            <div class="f-card-m" style="background:${c}22;color:${c};border:1px solid ${c}44">MENTE ${f.mente.toFixed(2)}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    } else {
+      cnt.innerHTML=`<div class="f-list">${items.map((f,i)=>{
+        const ok=canAccess(f.perm);
+        const c=ok?f.color:'#3a3a68';
+        const idx=ROOT.indexOf(f);
+        return`<div class="f-lrow${selItem===idx?' sel':''}" style="--fc:${c}" onclick="selFolder(${idx})">
+          <svg class="f-licon" viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="${c}22"/><text x="14" y="20" text-anchor="middle" font-size="16">${ok?f.icon:'🔒'}</text></svg>
+          <div class="f-lname" style="color:${ok?'var(--fg)':'var(--fg2)'}">${f.name}</div>
+          <div class="f-lmeta">${f.items} items · MENTE ${f.mente.toFixed(2)}</div>
+        </div>`;
+      }).join('')}</div>`;
+    }
+  } else {
+    const folder=ROOT[curFolder];
+    items=folder.files.filter(f=>!q||f.name.toLowerCase().includes(q));
+    document.getElementById('f-count').textContent=items.length+' files';
+    const c=folder.color;
+    if(OS.view==='grid'){
+      cnt.innerHTML=`<div class="f-grid">${items.map((f,i)=>{
+        const fidx=folder.files.indexOf(f);
+        return`<div class="f-card${selItem===fidx?' sel':''}" style="--fc:${c}" onclick="selFile(${fidx})">
+          <div class="f-card-cover" style="background:${c}22;font-size:28px">${fileIcon(f.type)}</div>
+          <div class="f-card-info">
+            <div class="f-card-name">${f.name}</div>
+            <div class="f-card-meta">${f.size}</div>
+            <div class="f-card-m" style="background:${c}22;color:${c};border:1px solid ${c}44">MENTE ${f.mente.toFixed(2)}</div>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
+    } else {
+      cnt.innerHTML=`<div class="f-list">${items.map((f,i)=>{
+        const fidx=folder.files.indexOf(f);
+        return`<div class="f-lrow${selItem===fidx?' sel':''}" style="--fc:${c}" onclick="selFile(${fidx})">
+          <svg class="f-licon" viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="${c}22"/><text x="14" y="20" text-anchor="middle" font-size="14">${fileIcon(f.type)}</text></svg>
+          <div class="f-lname">${f.name}</div>
+          <div class="f-lmeta">${f.size} · MENTE ${f.mente.toFixed(2)}</div>
+        </div>`;
+      }).join('')}</div>`;
     }
   }
 }
 
-function folderNav(dir) {
-  if (dir < 0 && OS.folderPath.length > 2) {
-    OS.folderPath.pop();
-    OS.folderSel = -1;
-    renderFolders();
-  } else if (dir === 0) {
-    OS.folderPath = ['~','PinkPop'];
-    OS.folderSel = -1;
-    renderFolders();
+function fileIcon(type){
+  const m={qasm:'⚛',json:'{}',conf:'⚙',md:'📝',py:'🐍',csv:'📊',ppc:'♟',hmac:'🔑',hdna:'🧬',mid:'🎵',svg:'🖼',txt:'📄'};
+  return m[type]||'📄';
+}
+
+function selFolder(idx){
+  selItem=idx;renderFolderContent();
+  renderInfoPanel(ROOT[idx]);
+}
+function selFile(idx){
+  selItem=idx;renderFolderContent();
+  if(curFolder!==null)renderInfoPanel(ROOT[curFolder].files[idx],true);
+}
+
+function renderInfoPanel(item, isFile=false){
+  if(!item){
+    document.getElementById('fipreview').innerHTML='<div style="color:var(--fg2);font-family:var(--ff-m);font-size:10px;padding:16px 0">No selection</div>';
+    document.getElementById('fi-meta').innerHTML='';
+    return;
+  }
+  const c=isFile?(ROOT[curFolder]?.color||'#5090d0'):(item.color||'#5090d0');
+  const pct=item.mente/1.6*100;
+  const icon=isFile?fileIcon(item.type):(ROOT.find(f=>f===item)?.icon||'🧳');
+
+  document.getElementById('fipreview').innerHTML=`
+    <div style="font-size:40px;line-height:1">${icon}</div>
+    <div class="fi-name" style="color:${c}">${item.name}</div>
+    <div class="fi-mval" style="color:${c}">${item.mente.toFixed(3)}</div>`;
+
+  document.getElementById('fi-meta').innerHTML=`
+    <div class="fi-row"><span class="fi-k">Type</span><span class="fi-v">${isFile?item.type.toUpperCase():'Folder'}</span></div>
+    <div class="fi-row"><span class="fi-k">${isFile?'Size':'Items'}</span><span class="fi-v">${isFile?item.size:(item.items||'—')}</span></div>
+    <div class="fi-row"><span class="fi-k">MENTE</span><span class="fi-v" style="color:${c}">${item.mente.toFixed(3)}</span></div>
+    <div class="fi-mbar"><div class="fi-mfill" style="width:${pct}%;background:${c}"></div></div>`;
+
+  if(!isFile){
+    document.getElementById('fi-swatches').innerHTML=
+      COLORS.map(cl=>`<div class="fi-sw${cl.hex===c?' on':''}"
+        style="background:${cl.hex}"
+        onclick="changeColor(${ROOT.indexOf(item)},'${cl.hex}')"
+        title="${cl.n}"></div>`).join('');
+  }else{
+    document.getElementById('fi-swatches').innerHTML='';
   }
 }
 
-/* ══════════════════════════════════════
-   CHESS ROLE SYSTEM
-   ══════════════════════════════════════ */
-function renderRoles() {
-  document.getElementById('role-pieces').innerHTML = ROLE_KEYS.map(k => {
-    const r = ROLES[k];
-    const active = k === OS.role;
-    return `<div class="rpiece${active?' active':''}" style="--pc:${r.color}"
-                 onclick="setRole('${k}')">
-      <div class="rp-glyph" style="color:${r.color};filter:drop-shadow(0 0 ${active?8:3}px ${r.color})">${r.piece}</div>
-      <div class="rp-name" style="color:${active?r.color:'var(--fg2)'}">${r.short}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderPermTable() {
-  const curPerms = ROLE_PERMS[OS.role];
-  const curIdx   = ROLE_KEYS.indexOf(OS.role);
-
-  const header = `<div class="role-col-header">
-    <div class="rch-name"></div>
-    ${ROLE_KEYS.map((k,i) => {
-      const r = ROLES[k];
-      return `<div class="rch-piece${k===OS.role?' cur':''}" style="color:${r.color}">${r.piece}</div>`;
-    }).join('')}
-  </div>`;
-
-  const rows = ALL_PERMS.map(p => {
-    const cells = ROLE_KEYS.map((k,i) => {
-      const has = ROLE_PERMS[k].has(p.id);
-      const isCur = k === OS.role;
-      const cls = isCur ? (has?'cur-yes':'cur-no') : (has?'yes':'no');
-      return `<div class="perm-cell ${cls}">${has?'✓':'·'}</div>`;
-    }).join('');
-    return `<div class="perm-row">
-      <div class="perm-name" style="color:${curPerms.has(p.id)?'var(--fg)':'var(--fg2)'}">${p.label}</div>
-      ${cells}
-    </div>`;
-  }).join('');
-
-  document.getElementById('perm-table').innerHTML =
-    `<div class="perm-heading">Permission Matrix — active: ${ROLES[OS.role].name}</div>` +
-    header + rows;
-}
-
-/* ══════════════════════════════════════
-   AIRPLANE TERMINAL
-   ══════════════════════════════════════ */
-const Y_ROWS = 9;
-
-function refreshPlane() {
-  const v     = OS.mente;
-  const color = ROLES[OS.role]?.color || '#ff6eb4';
-  const alt   = Math.round(v / 1.6 * 9000 + 500);
-  const spd   = Math.round(v * 450 + 120);
-  const fuel  = Math.min(100, Math.round(v / TARGET * 100));
-  const filled = Math.round(v / 1.6 * Y_ROWS);
-  const angle  = -20 + v * 25;
-  const trailLen = Math.round(v / 1.6 * 60 + 15);
-  const glow   = `drop-shadow(0 0 ${8+v*14}px ${color})`;
-
-  // Y-array
-  let bars = '';
-  for (let i = Y_ROWS; i >= 1; i--) {
-    const f = i <= filled;
-    const isAct = i === filled;
-    const sym = isAct ? '▶' : f ? '█' : '·';
-    const cl  = isAct ? `color:${color}` : f ? 'color:var(--cyan)' : 'color:var(--fg2)';
-    const a2  = Math.round((i / Y_ROWS) * 9500 + 500);
-    bars += `<div><span style="${cl}">${sym.repeat(3)}</span> <span style="color:var(--fg2)">${String(a2).padStart(5,'0')}m</span></div>`;
+function changeColor(idx,hex){
+  if(idx<0||idx>=ROOT.length)return;
+  ROOT[idx].color=hex;
+  if(curFolder===idx){
+    document.documentElement.style.setProperty('--fi','rgba('+hexToRgb(hex)+',0.055)');
+    const pat=PATTERNS[ROOT[idx].name]?PATTERNS[ROOT[idx].name](hex):'none';
+    document.getElementById('finterior').style.backgroundImage=pat;
   }
-  bars += `<div style="color:var(--brd2)">──────────────</div>`;
-  bars += `<div><span style="color:${color}">ALT</span> <span style="color:var(--fg)">${alt.toLocaleString()}m</span></div>`;
-  bars += `<div><span style="color:${color}">SPD</span> <span style="color:var(--fg)">${spd}km/h</span></div>`;
-  bars += `<div><span style="color:${color}">MENTE</span> <span style="color:var(--gold)">${v.toFixed(3)}</span></div>`;
-  bars += `<div><span style="color:${color}">FUEL</span> <span style="color:${fuel>60?'#4fffb0':fuel>30?'#f5c518':'#ff4f7b'}">${fuel}%</span></div>`;
-  document.getElementById('planeyarray').innerHTML = bars;
-
-  // SVG airplane
-  document.getElementById('planesvg').innerHTML = `
-  <svg viewBox="0 0 200 100" width="200" height="100" style="overflow:visible">
-    <defs>
-      <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${color}" stop-opacity="0"/>
-        <stop offset="100%" stop-color="${color}" stop-opacity="0.7"/>
-      </linearGradient>
-    </defs>
-    <path d="M10,80 Q100,${50-v*35} 190,${50-v*25}" fill="none"
-          stroke="${color}" stroke-width=".8" stroke-dasharray="4 4" opacity=".3"/>
-    <g transform="rotate(${angle},100,50)">
-      <rect x="${100-trailLen}" y="47" width="${trailLen}" height="6" rx="3"
-            fill="url(#trail)" opacity=".65"/>
-      <g transform="translate(100,50)" style="filter:${glow}">
-        <ellipse cx="0" cy="0" rx="22" ry="5"  fill="${color}"/>
-        <ellipse cx="16" cy="-1.5" rx="7" ry="4" fill="${shadeColor(color,30)}"/>
-        <polygon points="-3,-3 11,-3 3,-17 -9,-15" fill="${color}" opacity=".9"/>
-        <polygon points="-3,3  11,3  3,17  -9,15"  fill="${color}" opacity=".9"/>
-        <polygon points="-18,-1.5 -12,-1.5 -15,-10" fill="${color}" opacity=".85"/>
-        <polygon points="-18,1.5  -12,1.5  -15,8"   fill="${color}" opacity=".75"/>
-        <ellipse cx="-1" cy="-10" rx="6" ry="2.5" fill="${shadeColor(color,-20)}" opacity=".9"/>
-        <ellipse cx="-1" cy="10"  rx="6" ry="2.5" fill="${shadeColor(color,-20)}" opacity=".9"/>
-        <circle cx="8" cy="-1.5" r="1.5" fill="rgba(255,255,255,.8)"/>
-        <circle cx="3" cy="-1.5" r="1.5" fill="rgba(255,255,255,.5)"/>
-        ${v >= TARGET ? `<text x="-28" y="-18" font-size="8" fill="#f5c518" font-family="monospace">φ×√2 ✦</text>` : ''}
-      </g>
-    </g>
-  </svg>`;
-}
-
-/* ══════════════════════════════════════
-   TERMINAL
-   ══════════════════════════════════════ */
-function termPrint(html) {
-  termLines.push(html);
-  const h = document.getElementById('termhist');
-  h.innerHTML = termLines.slice(-80).join('\n');
-  h.scrollTop = h.scrollHeight;
-}
-
-const HELP_TEXT = `<span class="tl">PinkPop OS Terminal — available commands:</span>
-<span class="td">  mente [status|set &lt;val&gt;]    </span><span class="tc">— MENTE score control</span>
-<span class="td">  role  [list|switch &lt;name&gt;]  </span><span class="tc">— Switch OS role</span>
-<span class="td">  ls    [path]                  </span><span class="tc">— List folder contents</span>
-<span class="td">  airplane [status|ascend|land] </span><span class="tc">— Airplane widget control</span>
-<span class="td">  fiku  &lt;shape&gt;                </span><span class="tc">— Draw FIKU formation</span>
-<span class="td">  qpu   [connect|status]        </span><span class="tc">— QPU backend</span>
-<span class="td">  whoami                        </span><span class="tc">— Show current role</span>
-<span class="td">  clear                         </span><span class="tc">— Clear terminal</span>`;
-
-function runCommand(raw) {
-  const r   = ROLES[OS.role];
-  const perms = ROLE_PERMS[OS.role];
-  const parts = raw.trim().split(/\s+/);
-  const cmd   = parts[0].toLowerCase();
-
-  termPrint(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> <span class="tc">${raw}</span>`);
-
-  switch (cmd) {
-    case 'help':
-      termPrint(HELP_TEXT);
-      break;
-
-    case 'whoami':
-      termPrint(`<span style="color:${r.color}">${r.piece} ${r.name}</span> <span class="td">— uid ${r.uid} — ${perms.size} permissions</span>`);
-      break;
-
-    case 'clear':
-      termLines = [];
-      document.getElementById('termhist').innerHTML = '';
-      break;
-
-    case 'mente': {
-      const sub = parts[1];
-      if (sub === 'set') {
-        const v = parseFloat(parts[2]);
-        if (isNaN(v)) { termPrint(`<span class="te">usage: mente set &lt;0.0–1.6&gt;</span>`); break; }
-        setMente(v);
-        termPrint(`<span class="tl">MENTE score set to ${OS.mente.toFixed(3)} → ${menteInfo(OS.mente).label}</span>`);
-      } else {
-        const mi = menteInfo(OS.mente);
-        const pct = (OS.mente / TARGET * 100).toFixed(1);
-        const bar = '█'.repeat(Math.round(OS.mente/1.6*15)) + '░'.repeat(15-Math.round(OS.mente/1.6*15));
-        termPrint(`<span class="tg">MENTE Score:</span> <span style="color:${mi.color}">${OS.mente.toFixed(3)} — ${mi.label}</span>
-<span class="td">Progress to φ×√2: [${bar}] ${pct}%</span>
-<span class="td">Amagi Bonus: ${OS.mente >= AMAGI ? '<span class="tl">+0.820 ACTIVE</span>' : '<span class="te">inactive</span>'}</span>`);
-      }
-      break;
-    }
-
-    case 'role': {
-      const sub = parts[1];
-      if (!sub || sub === 'list') {
-        termPrint(ROLE_KEYS.map(k => {
-          const rr = ROLES[k];
-          const mark = k === OS.role ? ' ◀ current' : '';
-          return `<span style="color:${rr.color}">${rr.piece} ${rr.name}</span><span class="td">${mark}</span>`;
-        }).join('\n'));
-      } else if (sub === 'switch') {
-        const target = parts[2]?.toLowerCase();
-        const found  = ROLE_KEYS.find(k => k === target || ROLES[k].name.toLowerCase() === target || ROLES[k].short.toLowerCase() === target);
-        if (!found) { termPrint(`<span class="te">unknown role: ${parts[2]}</span>`); break; }
-        if (!perms.has('users') && found !== OS.role) {
-          termPrint(`<span class="te">Permission denied: role switching requires 'users' permission (need C.I.O or higher)</span>`);
-          break;
-        }
-        setRole(found);
-        const nr = ROLES[found];
-        termPrint(`<span class="tl">Role switched → ${nr.piece} ${nr.name}</span>`);
-      }
-      break;
-    }
-
-    case 'ls': {
-      const pathKey = OS.folderPath.join('/');
-      const items   = FOLDERS[pathKey] || FOLDERS['~/PinkPop'];
-      const accessible = items.filter(it => canAccessFolder(it));
-      const locked     = items.filter(it => !canAccessFolder(it));
-      termPrint(`<span class="tg">${pathKey.replace('~/','/home/user/')}</span>`);
-      accessible.forEach(it => {
-        const icon = it.type==='dir' ? '🧳' : '📄';
-        termPrint(`<span style="color:${it.color}">${icon} ${it.name.padEnd(28)}</span><span class="td">MENTE ${it.mente.toFixed(2)}</span>`);
-      });
-      if (locked.length > 0)
-        termPrint(`<span class="te">(${locked.length} item${locked.length>1?'s':''} hidden — insufficient role)</span>`);
-      break;
-    }
-
-    case 'airplane': {
-      const sub = parts[1] || 'status';
-      if (sub === 'status') {
-        const alt = Math.round(OS.mente / 1.6 * 9000 + 500);
-        const spd = Math.round(OS.mente * 450 + 120);
-        termPrint(`<span class="tc">Airplane Widget — MENTE ${OS.mente.toFixed(3)}</span>
-<span class="td">  Altitude: ${alt.toLocaleString()}m  Speed: ${spd}km/h</span>
-<span class="td">  Angle: ${(-20+OS.mente*25).toFixed(1)}° (nose up)</span>`);
-      } else if (sub === 'ascend') {
-        const tgt = Math.min(1.6, OS.mente + 0.15);
-        setMente(tgt);
-        termPrint(`<span class="tl">Ascending… MENTE → ${OS.mente.toFixed(3)}</span>`);
-      } else if (sub === 'land') {
-        setMente(Math.max(0, OS.mente - 0.2));
-        termPrint(`<span class="tp">Landing… MENTE → ${OS.mente.toFixed(3)}</span>`);
-      } else if (sub === 'cruise') {
-        setMente(AMAGI);
-        termPrint(`<span class="tl">Cruise altitude set — MENTE locked at Amagi ${AMAGI}</span>`);
-      }
-      break;
-    }
-
-    case 'fiku': {
-      const shape = (parts[1] || 'circle').toUpperCase();
-      const forms = {
-        CIRCLE:   '⬤⬤⬤\n⬤  ⬤   CIRCLE — 包囲陣形 (ハニーバニー証拠収集)',
-        CROSS:    ' ⬤ \n⬤⬤⬤\n ⬤   CROSS — 十字封鎖 (スーパーメタル緊急会議)',
-        LINE:     '⬤⬤⬤⬤⬤  LINE — 一列縦隊 (捜査員包囲網)',
-        TRIANGLE: ' ⬤ \n⬤ ⬤  TRIANGLE — N+activist+カメラマンJr. 三角連携',
-        SPIRAL:   '↺⬤⬤   SPIRAL — スーパーニンジャ身分証追跡動線',
-        MOUNTAIN: ' ⬤ \n⬤⬤⬤\n ⬤   MOUNTAIN — 天城型 (センター高地 S4ゾーン)',
-      };
-      const f = forms[shape];
-      termPrint(f
-        ? `<span style="color:var(--gold)">FIKU ${shape}:</span>\n<span class="td">${f}</span>`
-        : `<span class="te">Unknown FIKU shape. Try: circle cross line triangle spiral mountain</span>`);
-      break;
-    }
-
-    case 'qpu': {
-      if (!perms.has('qpu')) {
-        termPrint(`<span class="te">Permission denied: QPU access requires ${ROLES.hb.piece} ハニーバニー role or higher</span>`);
-        break;
-      }
-      const sub = parts[1] || 'status';
-      if (sub === 'connect') {
-        termPrint(`<span class="tc">Connecting to ibmq_tokyo…</span>
-<span class="tl">✓ IBM Quantum Network: ACTIVE</span>
-<span class="td">  Backend: ibmq_tokyo | Queue: 2 jobs</span>
-<span class="td">  Gate error: 0.0124 | Coherence: 98.2μs</span>
-<span class="td">  MENTE delta: +${(OS.mente * 0.012).toFixed(4)}</span>`);
-      } else {
-        termPrint(`<span class="tc">QPU Backend Status</span>
-<span class="td">  ibmq_tokyo: operational</span>
-<span class="td">  Campaign: Day 1/31 — Task 1 completed</span>
-<span class="td">  Cumulative MENTE: +0.0298</span>`);
-      }
-      break;
-    }
-
-    default:
-      termPrint(`<span class="te">command not found: ${cmd} — type 'help' for available commands</span>`);
-  }
-}
-
-function onTermKey(e) {
-  const inp = document.getElementById('terminput');
-  if (e.key === 'Enter') {
-    const v = inp.value.trim();
-    if (!v) return;
-    cmdHistory.unshift(v);
-    histIdx = -1;
-    inp.value = '';
-    runCommand(v);
-  } else if (e.key === 'ArrowUp') {
-    histIdx = Math.min(histIdx + 1, cmdHistory.length - 1);
-    inp.value = cmdHistory[histIdx] || '';
-    e.preventDefault();
-  } else if (e.key === 'ArrowDown') {
-    histIdx = Math.max(histIdx - 1, -1);
-    inp.value = histIdx >= 0 ? cmdHistory[histIdx] : '';
-    e.preventDefault();
-  }
+  renderFolderSidebar();renderFolderContent();
+  renderInfoPanel(ROOT[idx]);
 }
 
 /* ══════════════════════════════════════
    SOAP BUBBLES — Desktop Background
    ══════════════════════════════════════ */
-const cv  = document.getElementById('bcanvas');
-const ctx = cv.getContext('2d');
+const cv=document.getElementById('bcanvas');
+const ctx=cv.getContext('2d');
+const BLAB=['MENTE','QPU','HMAC','ZKP','φ×√2','FIKU','AMAGI','PPC','C.I.O','TRUST','OCLP','HDna'];
+let bubbles=[];
 
-const BLABELS = ['MENTE','QPU','HMAC','ZKP','φ×√2','FIKU','AMAGI','PPC','C.I.O','TRUST','OCLP','HDna'];
-let bubbles = [];
-
-function initBubbles() {
-  const W = cv.clientWidth, H = cv.clientHeight;
-  bubbles = BLABELS.map((lb, i) => ({
-    x: 60 + Math.random() * (W - 120),
-    y: 50 + Math.random() * (H - 100),
-    r: 24 + Math.random() * 20,
-    vx: (Math.random() - .5) * .5,
-    vy: (Math.random() - .5) * .5,
-    ph: Math.random() * Math.PI * 2,
-    hue: 190 + i * 22,
-    label: lb,
+function initBubbles(){
+  const W=cv.clientWidth,H=cv.clientHeight;
+  bubbles=BLAB.map((lb,i)=>({
+    x:60+Math.random()*(W-120),y:50+Math.random()*(H-100),
+    r:22+Math.random()*20,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,
+    ph:Math.random()*Math.PI*2,hue:190+i*22,label:lb,
   }));
 }
-
-function resizeBubbles() {
-  const W = cv.clientWidth  * devicePixelRatio;
-  const H = cv.clientHeight * devicePixelRatio;
-  if (cv.width !== W || cv.height !== H) {
-    cv.width = W; cv.height = H;
-    ctx.scale(devicePixelRatio, devicePixelRatio);
-    initBubbles();
-  }
+function resizeBubbles(){
+  const W=cv.clientWidth*devicePixelRatio,H=cv.clientHeight*devicePixelRatio;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;ctx.scale(devicePixelRatio,devicePixelRatio);initBubbles();}
 }
-
-function drawBubble(b, v) {
-  const { x, y, r, hue, label } = b;
-  const alpha = 0.08 + v * 0.12;   // subtler, desktop background
-  const gr = ctx.createRadialGradient(x-r*.3, y-r*.3, r*.05, x, y, r + r*.4*v);
-  gr.addColorStop(0, `hsla(${hue},80%,80%,${alpha*.8})`);
-  gr.addColorStop(.6, `hsla(${hue},70%,60%,${alpha*.3})`);
-  gr.addColorStop(1,  `hsla(${hue},60%,50%,0)`);
-  ctx.beginPath(); ctx.arc(x, y, r + r*.3*v, 0, Math.PI*2);
-  ctx.fillStyle = gr; ctx.fill();
-
-  const bg = ctx.createRadialGradient(x-r*.28, y-r*.28, r*.04, x, y, r);
-  bg.addColorStop(0,  `hsla(${hue},80%,95%,${alpha*.5})`);
-  bg.addColorStop(.4, `hsla(${hue},70%,70%,${alpha*.2})`);
-  bg.addColorStop(.8, `hsla(${hue+30},60%,50%,${alpha*.25})`);
-  bg.addColorStop(1,  `hsla(${hue},60%,40%,${alpha*.4})`);
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI*2);
-  ctx.fillStyle = bg; ctx.fill();
-  ctx.strokeStyle = `hsla(${hue},80%,80%,${alpha*.9})`;
-  ctx.lineWidth = 1;
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.ellipse(x-r*.27, y-r*.27, r*.28, r*.16, -Math.PI/4, 0, Math.PI*2);
-  ctx.fillStyle = `hsla(0,0%,100%,${alpha*.5})`;
-  ctx.fill();
-
-  ctx.fillStyle = `hsla(${hue},50%,92%,${alpha*4})`;
-  ctx.font = `bold ${Math.max(7, Math.round(r*.28))}px 'Space Mono',monospace`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.shadowColor = `hsla(${hue},70%,70%,.5)`; ctx.shadowBlur = 4;
-  ctx.fillText(label, x, y);
-  ctx.shadowBlur = 0;
+function drawBubble(b,v){
+  const{x,y,r,hue,label}=b,a=0.07+v*.1;
+  const gr=ctx.createRadialGradient(x-r*.3,y-r*.3,r*.05,x,y,r+r*.35*v);
+  gr.addColorStop(0,`hsla(${hue},80%,80%,${a*.7})`);
+  gr.addColorStop(.6,`hsla(${hue},70%,60%,${a*.25})`);
+  gr.addColorStop(1,`hsla(${hue},60%,50%,0)`);
+  ctx.beginPath();ctx.arc(x,y,r+r*.28*v,0,Math.PI*2);
+  ctx.fillStyle=gr;ctx.fill();
+  const bg=ctx.createRadialGradient(x-r*.28,y-r*.28,r*.04,x,y,r);
+  bg.addColorStop(0,`hsla(${hue},80%,95%,${a*.45})`);
+  bg.addColorStop(.4,`hsla(${hue},70%,70%,${a*.18})`);
+  bg.addColorStop(.8,`hsla(${hue+30},60%,50%,${a*.22})`);
+  bg.addColorStop(1,`hsla(${hue},60%,40%,${a*.35})`);
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle=bg;ctx.fill();
+  ctx.strokeStyle=`hsla(${hue},80%,80%,${a*.8})`;
+  ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(x-r*.27,y-r*.27,r*.28,r*.16,-Math.PI/4,0,Math.PI*2);
+  ctx.fillStyle=`hsla(0,0%,100%,${a*.45})`;ctx.fill();
+  ctx.fillStyle=`hsla(${hue},50%,92%,${a*3.5})`;
+  ctx.font=`bold ${Math.max(7,Math.round(r*.27))}px 'Space Mono',monospace`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor=`hsla(${hue},70%,70%,.4)`;ctx.shadowBlur=4;
+  ctx.fillText(label,x,y);ctx.shadowBlur=0;
 }
-
-function animBubbles(ts) {
-  const W = cv.clientWidth, H = cv.clientHeight;
-  ctx.clearRect(0, 0, W, H);
-  const v     = OS.mente;
-  const speed = 0.4 + v * 0.9;
-  bubbles.forEach((b, i) => {
-    b.ph += 0.012;
-    b.x += b.vx * speed + Math.sin(b.ph + i)   * .1;
-    b.y += b.vy * speed + Math.cos(b.ph*.7 + i) * .1;
-    if (b.x < b.r)   { b.x = b.r;   b.vx *= -1; }
-    if (b.x > W-b.r) { b.x = W-b.r; b.vx *= -1; }
-    if (b.y < b.r)   { b.y = b.r;   b.vy *= -1; }
-    if (b.y > H-b.r) { b.y = H-b.r; b.vy *= -1; }
-    const rmod = v >= TARGET ? 1 + Math.sin(ts*.002 + i)*.07 : 1;
-    drawBubble({ ...b, r: b.r * rmod }, v);
+function animBubbles(ts){
+  const W=cv.clientWidth,H=cv.clientHeight;
+  ctx.clearRect(0,0,W,H);
+  const v=OS.mente,sp=0.4+v*.9;
+  bubbles.forEach((b,i)=>{
+    b.ph+=0.011;
+    b.x+=b.vx*sp+Math.sin(b.ph+i)*.1;
+    b.y+=b.vy*sp+Math.cos(b.ph*.7+i)*.1;
+    if(b.x<b.r){b.x=b.r;b.vx*=-1;}if(b.x>W-b.r){b.x=W-b.r;b.vx*=-1;}
+    if(b.y<b.r){b.y=b.r;b.vy*=-1;}if(b.y>H-b.r){b.y=H-b.r;b.vy*=-1;}
+    const rm=v>=TARGET?1+Math.sin(ts*.002+i)*.07:1;
+    drawBubble({...b,r:b.r*rm},v);
   });
   requestAnimationFrame(animBubbles);
 }
-
 new ResizeObserver(resizeBubbles).observe(cv);
 
 /* ══════════════════════════════════════
    BOOT
    ══════════════════════════════════════ */
-(function boot() {
+(function boot(){
   resizeBubbles();
-  setRole('ceo');
-  setMente(0.82);
-  renderFolders();
-  renderPermTable();
-  refreshPlane();
-
-  termPrint(`<span class="tl">PinkPop OS v1.0 — cure-r57 — 2026-12-01</span>`);
-  termPrint(`<span class="td">MENTE: ${OS.mente.toFixed(3)} | Role: ♔ C.E.O | Amagi Active</span>`);
-  termPrint(`<span class="td">Type <span class="tg">help</span> for available commands.</span>`);
-  termPrint(`<span class="td">──────────────────────────────────────</span>`);
-
+  setRole('ceo');setMente(0.82);setTheme('cockpit');
+  renderFolderSidebar();renderFolderContent();
+  tp(tc('PinkPop OS v1.0 — cure-r57'));
+  tp(td('MENTE: '+OS.mente.toFixed(3)+' | ♔ C.E.O | Amagi Active'));
+  tp(td('Type <b>help</b> for available commands.'));
+  tp(td('────────────────────────────────'));
+  document.getElementById('tinput').focus();
   requestAnimationFrame(animBubbles);
 })();
 </script>
