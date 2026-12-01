@@ -276,12 +276,57 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
       <div class="win-ctrl">
         <span id="game-fps" style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)">60fps</span>
         <div class="sbar-sep"></div>
+        <div class="wbtn on" id="btn-view-side"   onclick="setGameView('side')"  >🚗 Side</div>
+        <div class="wbtn"    id="btn-view-chase"  onclick="setGameView('chase')" >🌐 Chase</div>
+        <div class="wbtn"    id="btn-view-aerial" onclick="setGameView('aerial')">✈️ Aerial</div>
+        <div class="wbtn"    id="btn-view-notes"  onclick="setGameView('notes')" >📋 Notes</div>
+        <div class="sbar-sep"></div>
+        <div class="wbtn" id="btn-car-model" onclick="cycleCar()" style="color:var(--mc)">🏎 Maestro</div>
         <div class="wbtn" id="btn-game-pause" onclick="toggleGamePause()">⏸ Pause</div>
       </div>
     </div>
     <div class="game-body">
       <canvas id="game-cv" tabindex="0"></canvas>
-      <div class="game-hint">WASD / ↑↓←→ 移動<br>SHIFT スプリント<br>E インタラクト<br>M マップ切替</div>
+      <div class="game-hint" id="game-hint">WASD / ↑↓←→ 移動<br>SHIFT スプリント<br>M マップ切替</div>
+      <!-- Notes overlay -->
+      <div id="notes-panel" style="display:none;position:absolute;inset:0;padding:16px;overflow-y:auto;background:rgba(7,7,14,.92);backdrop-filter:blur(18px);flex-direction:column;gap:10px">
+        <div style="font-family:var(--ff-h);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px;display:flex;align-items:center;gap:8px">
+          <span style="color:var(--gold)">📋 FIELD NOTES</span>
+          <span style="font-size:9px;color:var(--fg2)">GTA × AMAGI_FIELD × VectorField Expansion</span>
+          <span style="margin-left:auto;font-size:9px;color:var(--mc)">MENTE <span id="notes-mente">0.82</span> · 標高820m</span>
+        </div>
+        <textarea id="notes-area" spellcheck="false" style="flex:1;min-height:calc(100vh - 160px);background:rgba(255,255,255,.04);border:1px solid var(--brd2);border-radius:10px;padding:14px;font-family:var(--ff-m);font-size:11px;line-height:1.75;color:var(--fg);resize:none;outline:none;caret-color:var(--mc)" placeholder="ここにGTA/天城フィールド拡張資料をペースト…">── AMAGI FIELD EXPANSION ── cure-r57
+標高: 820m | 総敷地: 69,300㎡ | 設立: 1968
+
+【GTA × AMAGI マッピング】
+  CIRCLE  → 包囲陣形 (ハニーバニー証拠収集ゾーン)
+  CROSS   → 十字封鎖 (スーパーメタル緊急会議ポイント)
+  MOUNTAIN→ 富士山型 (天城型 S4ゾーン q≥0.75)
+  LINE    → 一列縦隊 (キラール逃走路)
+
+【天城フィールド効果】
+  investigation_progress += 0.820 per tick
+  MENTE threshold: φ×√2 = 1.618×1.414 ≈ 2.288
+  SiliconTrustThreshold = 0.820
+
+【VectorField Engine 拡張予定】
+  Phase BM/S1: TopologyGraph(12nodes×6edges)
+  - AMAGI_Field district追加 (西エリア)
+  - 天城ホームステッド ↔ IBM Quantum Network
+  - BPM 820 (.hdna) パラメータ統合
+  - FIKU MOUNTAIN 形状: センター高地S4座標系
+
+【キャラクター × カーマッピング】
+  ♔ C.E.O   → 白/クリームワイヤーフレーム (Maestro)
+  ♕ C.I.O   → ピンクワイヤーフレーム
+  ♖ C.T.O   → シアンワイヤーフレーム (QPUスタイル)
+  ♗ ハニバニ → ライムグリーンワイヤーフレーム
+  ♘ 忍者     → パープルワイヤーフレーム
+  ♙ キラール → レッドワイヤーフレーム
+
+── ここ以下に資料をペースト ──
+</textarea>
+      </div>
     </div>
   </div>
 </div>
@@ -419,6 +464,7 @@ const CMDS={
 ${td('  mente [status|set &lt;val&gt;]')}  ${td('  airplane [ascend|land|cruise]')}
 ${td('  fiku &lt;shape&gt;')}              ${td('  role [list|switch &lt;name&gt;]')}
 ${td('  qpu [connect|status]')}        ${td('  theme &lt;name&gt;')}
+${td('  view [side|chase|aerial|notes]')} ${td('  car [color|model]')}
 ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
   whoami:()=>{const r=ROLES[OS.role];tp(`${tc(r.piece+' '+r.name)} ${td('MENTE:'+OS.mente.toFixed(3))}`);},
   clear:()=>{termLines=[];document.getElementById('termhist').innerHTML='';},
@@ -428,6 +474,8 @@ ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
   role:(args)=>{if(!args[0]||args[0]==='list'){tp(ROLE_KEYS.map(k=>{const r=ROLES[k];return`<span style="color:${r.color}">${r.piece} ${r.name}</span>${k===OS.role?' ◀':''}`}).join('\n'));}else if(args[0]==='switch'){const k=ROLE_KEYS.find(k=>k===args[1]);if(!k){tp(te('unknown role'));return;}setRole(k);tp(tg('Role → '+ROLES[k].piece+' '+ROLES[k].name));}},
   theme:(args)=>{const k=args[0];if(!THEMES[k]){tp(te('unknown theme'));return;}setTheme(k);tp(tg('Theme → '+THEMES[k].name));},
   qpu:(args)=>{const sub=args[0]||'status';if(sub==='connect')tp(`${tc('Connecting ibmq_tokyo…')}\n${tg('✓ ACTIVE')}  Gate err: 0.0124  Coherence: 98.2μs`);else tp(`${tc('QPU')} ibmq_tokyo: operational\n${td('Campaign day 1/31 — Task 1 ✓')}`);},
+  view:(args)=>{const v=args[0];if(!['side','chase','aerial','notes'].includes(v)){tp(te('view: side | chase | aerial | notes'));return;}switchApp('game');setTimeout(()=>setGameView(v),300);tp(tg('→ View: '+v));},
+  car:(args)=>{if(args[0]==='model'){cycleCar();tp(tg('→ Car: '+CAR_MODELS[G.carModel]));}else if(args[0]==='color'){const c=args[1];if(!c){tp(td('car color: '+G.carColor));return;}G.carColor=c;document.getElementById('btn-car-model').style.color=c;tp(tg('→ Car color: '+c));}else tp(td('car model: '+CAR_MODELS[G.carModel]+' color: '+G.carColor));},
   launch:(args)=>{const app=args[0];if(app==='vectorfield'){tp(tg('→ Launching VectorField Engine…'));setTimeout(()=>switchApp('game'),400);}else if(app==='hdna'){tp(tg('→ Launching HDNA Browser…'));setTimeout(()=>switchApp('hdna'),400);}else tp(te('unknown app: '+app));},
 };
 function runCommand(raw){const r=ROLES[OS.role],parts=raw.trim().split(/\s+/),cmd=parts[0].toLowerCase();tp(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> ${tc(raw)}`);if(CMDS[cmd])CMDS[cmd](parts.slice(1));else tp(te(`not found: ${cmd}`));}
@@ -457,7 +505,11 @@ let curFolder=null,selItem=-1;
 function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return`${n>>16},${(n>>8)&0xff},${n&0xff}`;}
 function fileIcon(t){const m={qasm:'⚛',json:'{}',conf:'⚙',md:'📝',py:'🐍',csv:'📊',ppc:'♟',hmac:'🔑',hdna:'🧬',mid:'🎵',svg:'🖼',txt:'📄'};return m[t]||'📄';}
 function renderFolderSidebar(){document.getElementById('ftree').innerHTML=ROOT.map((f,i)=>{const ok=canAccess(f.perm),sel=curFolder===i;return`<div class="f-titem${sel?' sel':''}" style="--fc:${f.color}" onclick="openFolder(${i})"><div class="f-titem-icon" style="background:${f.color}22;color:${f.color}">${f.icon}</div><div><div class="f-titem-name" style="color:${ok?'var(--fg)':'var(--fg2)'}">${f.name}${ok?'':'🔒'}</div><div class="f-titem-m">MENTE ${f.mente.toFixed(2)}</div></div></div>`;}).join('');}
-function openFolder(i){if(!canAccess(ROOT[i].perm)){tp(te('Permission denied: '+ROOT[i].name));return;}curFolder=i;selItem=-1;const f=ROOT[i];document.documentElement.style.setProperty('--fi','rgba('+hexToRgb(f.color)+',0.055)');const fi=document.getElementById('finterior');fi.style.backgroundImage=PATTERNS[f.name]?PATTERNS[f.name](f.color):'none';fi.style.backgroundRepeat='repeat';document.getElementById('folder-title').textContent=`🧳 ${f.name}`;renderFolderContent();renderFolderSidebar();renderInfoPanel(null);}
+function openFolder(i){if(!canAccess(ROOT[i].perm)){tp(te('Permission denied: '+ROOT[i].name));return;}curFolder=i;selItem=-1;const f=ROOT[i];
+  // ── Sync car wireframe color with folder ──
+  G.carColor=f.color;
+  document.getElementById('btn-car-model').style.color=f.color;
+  document.documentElement.style.setProperty('--fi','rgba('+hexToRgb(f.color)+',0.055)');const fi=document.getElementById('finterior');fi.style.backgroundImage=PATTERNS[f.name]?PATTERNS[f.name](f.color):'none';fi.style.backgroundRepeat='repeat';document.getElementById('folder-title').textContent=`🧳 ${f.name}`;renderFolderContent();renderFolderSidebar();renderInfoPanel(null);}
 function folderUp(){curFolder=null;selItem=-1;document.documentElement.style.setProperty('--fi','rgba(0,0,0,0)');document.getElementById('finterior').style.backgroundImage='none';document.getElementById('folder-title').textContent='🧳 Palette Folder';renderFolderContent();renderFolderSidebar();renderInfoPanel(null);}
 function setView(v){OS.view=v;document.getElementById('view-grid').classList.toggle('on',v==='grid');document.getElementById('view-list').classList.toggle('on',v==='list');renderFolderContent();}
 function toggleInfo(){document.getElementById('finfo').classList.toggle('open');document.getElementById('btn-info').classList.toggle('on');}
@@ -471,7 +523,7 @@ function changeColor(idx,hex){if(idx<0||idx>=ROOT.length)return;ROOT[idx].color=
    VECTORFIELD ENGINE
    ══════════════════════════════════════ */
 const GCV=()=>document.getElementById('game-cv');
-const G={x:0,z:0,spd:0,frame:0,tokens:226910,paused:false,animId:null,mapBig:false,lastFps:0,fpsCnt:0,fpsTime:0};
+const G={x:0,z:0,spd:0,frame:0,tokens:226910,paused:false,animId:null,mapBig:false,lastFps:0,fpsCnt:0,fpsTime:0,view:'side',carColor:'#00c8c0',carModel:0,carBob:0};
 const GKEYS={};
 let WORLD_OBJ=[];
 const BLDG_COLORS=['#c4a870','#9a9490','#b4b08a','#8aaa8a','#aaa8c0','#b4906a'];
@@ -555,6 +607,152 @@ function drawSign(ctx,sx,sy,scale){
   ctx.fillText('FIKU CITY',sx,sy-ph+bh*.7);
 }
 
+/* ── Car model names ── */
+const CAR_MODELS=['Maestro','Vector F1','Amagi GT'];
+
+function setGameView(v){
+  G.view=v;
+  ['side','chase','aerial','notes'].forEach(n=>{const b=document.getElementById('btn-view-'+n);if(b){b.classList.toggle('on',n===v);}});
+  const np=document.getElementById('notes-panel');
+  const cv=GCV();
+  if(v==='notes'){np.style.display='flex';cv.style.display='none';}
+  else{np.style.display='none';cv.style.display='block';}
+  const hints={side:'← → ステア  SHIFT スプリント  M マップ',chase:'WASD / ↑↓←→ 移動  SHIFT スプリント',aerial:'↑↓ ズーム  ← → パン  M 凡例',notes:'テキスト編集可 · ペースト対応'};
+  const h=document.getElementById('game-hint');if(h)h.textContent=hints[v]||'';
+  document.getElementById('btn-game-pause').textContent=v==='notes'?'📝 Edit':'⏸ Pause';
+  if(v!=='notes'&&!G.paused&&!G.animId)gameLoop();
+  if(v==='notes'){const mn=document.getElementById('notes-mente');if(mn)mn.textContent=OS.mente.toFixed(2);}
+}
+
+function cycleCar(){G.carModel=(G.carModel+1)%3;document.getElementById('btn-car-model').textContent='🏎 '+CAR_MODELS[G.carModel];}
+
+/* ── Neon Wireframe Car (GT7 / The Maestro style) ── */
+function drawCarSide(ctx, cx, groundY, H, outerCol, innerCol, frame, spd) {
+  // H = car height (ground to rooftop)
+  // outerCol = body outline (white/cream), innerCol = panel lines (folder color)
+  const L = H * (G.carModel===1 ? 3.8 : G.carModel===2 ? 3.2 : 3.5);
+  const wr = H * (G.carModel===1 ? 0.33 : 0.40);
+  const x0 = cx - L/2, x1 = cx + L/2;
+  const fwx = x0 + L*(G.carModel===1?0.18:0.22);
+  const rwx = x0 + L*(G.carModel===1?0.80:0.75);
+  const wy = groundY - wr;
+  const rot = frame * 0.10 * Math.max(0.3, spd);
+  const bob = G.carBob;
+
+  ctx.save();
+  ctx.translate(0, bob);
+  ctx.lineCap='round'; ctx.lineJoin='round';
+
+  /* wheels behind body */
+  for(const wx of [fwx, rwx]) {
+    ctx.shadowBlur=14; ctx.shadowColor=innerCol;
+    ctx.strokeStyle=outerCol; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(wx,wy,wr,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle=innerCol; ctx.lineWidth=1.4;
+    ctx.beginPath(); ctx.arc(wx,wy,wr*0.62,0,Math.PI*2); ctx.stroke();
+    // spokes
+    for(let i=0;i<5;i++){
+      const a=rot+i*Math.PI*2/5;
+      ctx.beginPath();
+      ctx.moveTo(wx+Math.cos(a)*wr*0.62, wy+Math.sin(a)*wr*0.62);
+      ctx.lineTo(wx+Math.cos(a)*wr*0.12, wy+Math.sin(a)*wr*0.12);
+      ctx.stroke();
+    }
+    ctx.fillStyle=innerCol;
+    ctx.beginPath(); ctx.arc(wx,wy,wr*0.08,0,Math.PI*2); ctx.fill();
+  }
+
+  /* ── OUTER body outline (white/cream) ── */
+  ctx.shadowBlur=12; ctx.shadowColor=outerCol;
+  ctx.strokeStyle=outerCol; ctx.lineWidth=2.5;
+
+  ctx.beginPath();
+  // nose tip
+  ctx.moveTo(x0+L*0.02, groundY-H*0.44);
+  // hood rise
+  ctx.bezierCurveTo(x0+L*0.06, groundY-H*0.60, x0+L*0.20, groundY-H*0.72, x0+L*0.30, groundY-H*0.75);
+  // windshield base → roof
+  ctx.bezierCurveTo(x0+L*0.34, groundY-H*1.00, x0+L*0.40, groundY-H*1.02, x0+L*0.44, groundY-H*1.02);
+  // roofline
+  ctx.bezierCurveTo(x0+L*0.52, groundY-H*1.03, x0+L*0.58, groundY-H*1.01, x0+L*0.62, groundY-H*0.99);
+  // C-pillar / rear window
+  ctx.bezierCurveTo(x0+L*0.69, groundY-H*0.80, x0+L*0.74, groundY-H*0.65, x0+L*0.78, groundY-H*0.60);
+  // rear deck
+  ctx.bezierCurveTo(x0+L*0.84, groundY-H*0.57, x0+L*0.90, groundY-H*0.52, x0+L*0.96, groundY-H*0.45);
+  // tail
+  ctx.bezierCurveTo(x1-L*0.01, groundY-H*0.35, x1, groundY-H*0.22, x1-L*0.01, groundY-H*0.18);
+  // rear sill to rear wheel gap
+  ctx.lineTo(rwx+wr*1.08, groundY-H*0.12);
+  ctx.arc(rwx, wy, wr*1.08, 0, Math.PI, false);
+  // mid sill
+  ctx.lineTo(fwx+wr*1.08, groundY-H*0.12);
+  ctx.arc(fwx, wy, wr*1.08, 0, Math.PI, false);
+  // front sill to nose
+  ctx.lineTo(x0+L*0.07, groundY-H*0.12);
+  ctx.bezierCurveTo(x0+L*0.03, groundY-H*0.12, x0, groundY-H*0.32, x0+L*0.02, groundY-H*0.44);
+  ctx.stroke();
+
+  /* ── INNER panel lines (folder color) ── */
+  ctx.shadowBlur=10; ctx.shadowColor=innerCol;
+  ctx.strokeStyle=innerCol; ctx.lineWidth=1.3;
+
+  // door / sill horizontal
+  ctx.beginPath();
+  ctx.moveTo(fwx+wr*1.1, groundY-H*0.46);
+  ctx.lineTo(rwx-wr*1.1, groundY-H*0.46);
+  ctx.stroke();
+
+  // windshield glass inner
+  ctx.beginPath();
+  ctx.moveTo(x0+L*0.32, groundY-H*0.75);
+  ctx.bezierCurveTo(x0+L*0.36, groundY-H*0.95, x0+L*0.41, groundY-H*1.00, x0+L*0.45, groundY-H*1.00);
+  ctx.lineTo(x0+L*0.60, groundY-H*1.00);
+  ctx.bezierCurveTo(x0+L*0.65, groundY-H*0.92, x0+L*0.68, groundY-H*0.80, x0+L*0.70, groundY-H*0.76);
+  ctx.stroke();
+
+  // hood center line
+  ctx.beginPath();
+  ctx.moveTo(x0+L*0.08, groundY-H*0.44); ctx.lineTo(x0+L*0.30, groundY-H*0.75);
+  ctx.stroke();
+
+  // rear pillar
+  ctx.beginPath();
+  ctx.moveTo(x0+L*0.63, groundY-H*0.99);
+  ctx.bezierCurveTo(x0+L*0.68, groundY-H*0.82, x0+L*0.73, groundY-H*0.66, x0+L*0.75, groundY-H*0.60);
+  ctx.stroke();
+
+  /* tail lights (red strip) */
+  ctx.shadowColor='#ff2020'; ctx.shadowBlur=16;
+  ctx.strokeStyle='#ff5050'; ctx.lineWidth=2.5;
+  ctx.beginPath();
+  ctx.moveTo(x1-L*0.02, groundY-H*0.44);
+  ctx.lineTo(x1-L*0.02, groundY-H*0.22);
+  ctx.stroke();
+
+  /* headlights (white LED) */
+  ctx.shadowColor='#fff'; ctx.shadowBlur=20;
+  ctx.strokeStyle='rgba(255,255,255,.9)'; ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(x0+L*0.03, groundY-H*0.44);
+  ctx.lineTo(x0+L*0.03, groundY-H*0.28);
+  ctx.stroke();
+
+  /* "THE MAESTRO" label */
+  if(G.carModel===0){
+    ctx.shadowBlur=0;
+    ctx.fillStyle=`rgba(255,255,255,0.18)`;
+    ctx.font=`${H*0.085}px 'Space Grotesk',sans-serif`;
+    ctx.textAlign='center';
+    ctx.fillText('The Maestro', cx, groundY-H*0.52);
+    ctx.fillStyle=`rgba(255,255,255,0.55)`;
+    ctx.font=`bold ${H*0.13}px 'Space Grotesk',sans-serif`;
+    ctx.letterSpacing='0.08em';
+    ctx.fillText(ROLES[OS.role].name.toUpperCase(), cx, groundY-H*0.37);
+  }
+
+  ctx.restore();
+}
+
 function drawPlayer(ctx,cx,groundY,frame,moving,sprinting){
   const H_c=55,f=frame,walk=moving?Math.sin(f*.3)*(sprinting?1.5:1):0,bob=moving?Math.abs(Math.sin(f*.3))*(sprinting?3:2):0;
   ctx.save();ctx.translate(cx,groundY-bob);
@@ -621,7 +819,163 @@ function drawHUD(ctx,W,H,time,tokens,mente){
   ctx.fillStyle=r.color;ctx.font='bold 11px monospace';ctx.textAlign='left';ctx.fillText(`${r.piece} ${r.name}`,14,H-36);
 }
 
+/* ── Side-scroll render (GT7 / Lewis Hamilton style) ── */
+function renderSideScroll(){
+  const cv=GCV();if(!cv)return;
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*devicePixelRatio||cv.height!==H*devicePixelRatio){cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;}
+  const ctx=cv.getContext('2d');ctx.scale(devicePixelRatio,devicePixelRatio);
+  const mi=OS.mente, sat=50+mi*25, bri=18+mi*8;
+
+  // dark space background
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,`hsl(230,${sat*.6}%,${bri}%)`);
+  bg.addColorStop(0.65,`hsl(220,${sat*.4}%,${bri*1.3}%)`);
+  bg.addColorStop(1,'#060608');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  // stars
+  const starSeed=42, starCount=120+Math.round(mi*60);
+  ctx.fillStyle='rgba(255,255,255,0.7)';
+  for(let i=0;i<starCount;i++){
+    const sx=((starSeed*i*17+91)%W+G.z*.015*i*.05)%W;
+    const sy=((starSeed*i*31+13)%Math.round(H*.62));
+    const sr=Math.random()<0.1?1.5:.8;
+    ctx.globalAlpha=0.4+Math.sin(G.frame*.04+i)*.3;
+    ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+
+  // city silhouette (distant, parallax)
+  const cityOff=(G.z*0.04)%W;
+  ctx.fillStyle=`rgba(20,22,42,0.9)`;
+  const cityH=H*.38, cityY=H*.62;
+  ctx.beginPath();ctx.moveTo(0,H);
+  [-cityOff-W,...Array.from({length:30},(_,i)=>i*55-cityOff%55)].forEach((bx,bi)=>{
+    const bh=cityH*(0.4+((bi*17+7)%100)/100*.6), bw=36+((bi*31)%40);
+    if(bx>-bw&&bx<W+bw)ctx.rect(bx,cityY-bh,bw,bh);
+  });
+  ctx.fill();
+
+  // road (bottom 30%)
+  const roadY=H*.7, roadH=H*.3;
+  const roadGr=ctx.createLinearGradient(0,roadY,0,H);
+  roadGr.addColorStop(0,'#2a2a35'); roadGr.addColorStop(1,'#1a1a22');
+  ctx.fillStyle=roadGr; ctx.fillRect(0,roadY,W,roadH);
+  // horizon glow line
+  ctx.shadowBlur=18; ctx.shadowColor=G.carColor;
+  ctx.strokeStyle=G.carColor+'66'; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(0,roadY); ctx.lineTo(W,roadY); ctx.stroke();
+  ctx.shadowBlur=0;
+
+  // road markings (scrolling)
+  const dashW=55, dashGap=40, total=dashW+dashGap;
+  const off=(G.z*2.2)%total;
+  ctx.strokeStyle='rgba(255,255,255,0.5)'; ctx.lineWidth=2; ctx.setLineDash([dashW,dashGap]);
+  ctx.lineDashOffset=-off;
+  ctx.beginPath(); ctx.moveTo(0,roadY+roadH*.38); ctx.lineTo(W,roadY+roadH*.38); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(0,roadY+roadH*.72); ctx.lineTo(W,roadY+roadH*.72); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // speed lines (at high speed/MENTE)
+  const moving=GKEYS['a']||GKEYS['ArrowLeft']||GKEYS['d']||GKEYS['ArrowRight']||GKEYS['w']||GKEYS['ArrowUp'];
+  if(moving&&mi>0.6){
+    const alpha=(mi-0.6)*.5;
+    ctx.strokeStyle=`rgba(${G.carColor.slice(1).match(/../g).map(h=>parseInt(h,16)).join(',')},${alpha*.4})`;
+    ctx.lineWidth=1;
+    for(let i=0;i<22;i++){
+      const ly=roadY-H*.35+Math.random()*H*.58;
+      const llen=60+Math.random()*120;
+      const lx=Math.random()*W;
+      ctx.beginPath(); ctx.moveTo(lx,ly); ctx.lineTo(lx-llen,ly); ctx.stroke();
+    }
+  }
+
+  // ── The Car (neon wireframe side) ──
+  const carH=Math.min(H*.35, 160);
+  const carCx=W/2+G.x*2;
+  const carY=roadY+carH*0.46;
+  G.carBob=Math.sin(G.frame*.07)*1.8*(moving?1.5:0.6);
+  drawCarSide(ctx, carCx, carY, carH, '#f0eec8', G.carColor, G.frame, G.spd);
+
+  // ── Radar (bottom left) ──
+  const radarR=G.mapBig?90:60, radarX=radarR+10, radarY2=H-radarR-10;
+  drawRadar(ctx, radarX, radarY2, radarR, G.x, G.z);
+
+  // ── HUD (top right) ──
+  const h=new Date().getHours(), m=new Date().getMinutes();
+  drawHUD(ctx, W, H, `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`, G.tokens, mi);
+
+  ctx.setTransform(1,0,0,1,0,0);
+}
+
+/* ── Aerial top-down render ── */
+function renderAerial(){
+  const cv=GCV();if(!cv)return;
+  const W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==W*devicePixelRatio||cv.height!==H*devicePixelRatio){cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;}
+  const ctx=cv.getContext('2d'); ctx.scale(devicePixelRatio,devicePixelRatio);
+  const scale=0.06+G.mapBig*.04, cx=W/2-G.x*0.1, cz=H/2-G.z*scale;
+
+  // map background
+  ctx.fillStyle='#0e1218'; ctx.fillRect(0,0,W,H);
+
+  // FIKU zones
+  const zones=[
+    {name:'CIRCLE',color:'#00c8c0',x:W*.45,y:H*.42,r:H*.18,type:'c'},
+    {name:'MOUNTAIN',color:'#a06dff',x:W*.2,y:H*.25,r:0,type:'m'},
+    {name:'CROSS',color:'#f5c518',x:W*.72,y:H*.38,r:0,type:'x'},
+  ];
+  zones.forEach(z=>{
+    ctx.fillStyle=z.color+'18'; ctx.strokeStyle=z.color+'55'; ctx.lineWidth=1.5;
+    if(z.type==='c'){ctx.beginPath();ctx.arc(z.x,z.y,z.r,0,Math.PI*2);ctx.fill();ctx.stroke();}
+    else if(z.type==='m'){ctx.beginPath();ctx.moveTo(z.x,z.y-55);ctx.lineTo(z.x-70,z.y+40);ctx.lineTo(z.x+70,z.y+40);ctx.closePath();ctx.fill();ctx.stroke();}
+    else{ctx.fillRect(z.x-10,z.y-55,20,110);ctx.fillRect(z.x-55,z.y-10,110,20);}
+    ctx.fillStyle=z.color+'cc';ctx.font='bold 10px monospace';ctx.textAlign='center';ctx.fillText(z.name,z.x,z.type==='m'?z.y+58:z.y+z.r+14);
+  });
+
+  // city grid
+  ctx.strokeStyle='rgba(80,100,140,.4)'; ctx.lineWidth=1;
+  for(let gx=-20;gx<=20;gx++){const sx=W/2+gx*55-G.z*0.012;ctx.beginPath();ctx.moveTo(sx,0);ctx.lineTo(sx,H);ctx.stroke();}
+  for(let gy=-20;gy<=20;gy++){const sy=H/2+gy*55-G.z*0.012;ctx.beginPath();ctx.moveTo(0,sy);ctx.lineTo(W,sy);ctx.stroke();}
+
+  // roads (main)
+  ctx.strokeStyle='rgba(160,160,180,.6)'; ctx.lineWidth=4;
+  [[W/2,0,W/2,H],[0,H/2,W,H/2]].forEach(([x1,y1,x2,y2])=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();});
+
+  // NPC dots
+  WORLD_OBJ.filter(o=>o.t==='npc').forEach(o=>{
+    const sx=W/2+(o.x-G.x)*scale, sy=H/2+(o.z-G.z)*scale;
+    if(sx<0||sx>W||sy<0||sy>H)return;
+    ctx.fillStyle='#0f0'; ctx.beginPath(); ctx.arc(sx,sy,2,0,Math.PI*2); ctx.fill();
+  });
+
+  // Player car (top-down icon)
+  const px=W/2, py=H/2;
+  ctx.save(); ctx.translate(px,py);
+  ctx.shadowColor=G.carColor; ctx.shadowBlur=12;
+  ctx.strokeStyle='#f0eec8'; ctx.fillStyle=G.carColor+'33'; ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.ellipse(0,0,8,14,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle=G.carColor;ctx.beginPath();ctx.arc(0,-14,3,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Amagi label
+  ctx.fillStyle='rgba(160,109,255,.8)';ctx.font='bold 11px monospace';ctx.textAlign='left';
+  ctx.fillText('🏔 AMAGI 820m',W*.12,H*.32);
+  ctx.fillStyle='rgba(160,109,255,.4)';ctx.font='9px monospace';
+  ctx.fillText('φ×√2 field zone',W*.12,H*.32+14);
+
+  // coords
+  ctx.fillStyle='rgba(255,255,255,.35)';ctx.font='9px monospace';ctx.textAlign='right';
+  ctx.fillText(`X:${G.x.toFixed(0)} Z:${G.z.toFixed(0)}`,W-10,H-10);
+
+  ctx.setTransform(1,0,0,1,0,0);
+}
+
 function renderGame(){
+  if(G.view==='side'){renderSideScroll();return;}
+  if(G.view==='aerial'){renderAerial();return;}
+  if(G.view==='notes')return;
   const cv=GCV();if(!cv)return;
   const W=cv.clientWidth*devicePixelRatio,H=cv.clientHeight*devicePixelRatio;
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
@@ -678,10 +1032,12 @@ function renderGame(){
     if(o.t==='sign')drawSign(ctx,p.x,p.y,p.scale);
   }
 
-  // player
+  // car (chase view — rear)
   const moving=GKEYS['w']||GKEYS['ArrowUp']||GKEYS['s']||GKEYS['ArrowDown'];
   const sprinting=GKEYS['Shift']&&moving;
-  drawPlayer(ctx,cW/2,VP_Y+(cH-VP_Y)*.72,G.frame,moving,sprinting);
+  const carH2=Math.min((cH-VP_Y)*.5,110);
+  G.carBob=Math.sin(G.frame*.07)*1.5*(moving?1.4:0.5);
+  drawCarSide(ctx,cW/2,VP_Y+(cH-VP_Y)*.75,carH2,'#f0eec8',G.carColor,G.frame,G.spd);
 
   // HUD
   const h=new Date().getHours(),m=new Date().getMinutes();
@@ -695,13 +1051,15 @@ function renderGame(){
 }
 
 function gameLoop(){
-  if(G.paused)return;
-  const moving=GKEYS['w']||GKEYS['ArrowUp'];
-  const backing=GKEYS['s']||GKEYS['ArrowDown'];
+  if(G.paused||G.view==='notes')return;
+  const isSide=G.view==='side';
+  const moving=isSide?(GKEYS['w']||GKEYS['ArrowUp']||GKEYS['a']||GKEYS['ArrowLeft']||GKEYS['d']||GKEYS['ArrowRight']):(GKEYS['w']||GKEYS['ArrowUp']);
+  const backing=(!isSide)&&(GKEYS['s']||GKEYS['ArrowDown']);
   const left=GKEYS['a']||GKEYS['ArrowLeft'];
   const right=GKEYS['d']||GKEYS['ArrowRight'];
   const sprint=GKEYS['Shift'];
   const spd=sprint?3:1.8;
+  G.spd=moving?spd/3:0;
   if(moving){G.z+=spd;G.frame++;}
   if(backing){G.z=Math.max(0,G.z-1);G.frame++;}
   if(left)G.x=Math.max(-80,G.x-1.5);
@@ -716,9 +1074,10 @@ function gameLoop(){
 function startGame(){
   if(G.animId)return;
   if(WORLD_OBJ.length===0)genWorld();
-  document.addEventListener('keydown',e=>{GKEYS[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&OS.curApp==='game')e.preventDefault();if(e.key==='m'||e.key==='M')G.mapBig=!G.mapBig;});
+  document.addEventListener('keydown',e=>{GKEYS[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&OS.curApp==='game')e.preventDefault();if(e.key==='m'||e.key==='M')G.mapBig=!G.mapBig;if((e.key==='1')&&OS.curApp==='game')setGameView('side');if(e.key==='2'&&OS.curApp==='game')setGameView('chase');if(e.key==='3'&&OS.curApp==='game')setGameView('aerial');if(e.key==='4'&&OS.curApp==='game')setGameView('notes');});
   document.addEventListener('keyup',e=>{GKEYS[e.key]=false;});
   G.fpsTime=performance.now();
+  setGameView('side');
   gameLoop();
 }
 function toggleGamePause(){G.paused=!G.paused;document.getElementById('btn-game-pause').textContent=G.paused?'▶ Resume':'⏸ Pause';if(!G.paused){G.fpsTime=performance.now();gameLoop();}}
@@ -861,8 +1220,8 @@ new ResizeObserver(resizeBubbles).observe(cv);
   renderFolderSidebar();renderFolderContent();
   tp(tc('PinkPop OS v1.0 — cure-r57'));
   tp(td('MENTE: '+OS.mente.toFixed(3)+' | ♔ C.E.O | Amagi Active'));
-  tp(td('New: 🎮 VectorField Engine | 🌐 HDNA Browser'));
-  tp(td('Type <b>help</b> or <b>launch vectorfield</b>'));
+  tp(td('🎮 VectorField: 🚗 Side · 🌐 Chase · ✈️ Aerial · 📋 Notes'));
+  tp(td('Palette Folder選択→カー色変更 | view [side|chase|aerial|notes]'));
   tp(td('────────────────────────────'));
   document.getElementById('tinput').focus();
   requestAnimationFrame(animBubbles);
