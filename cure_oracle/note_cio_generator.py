@@ -361,6 +361,64 @@ def _build_amagi_field_event() -> str:
     """)
 
 
+def _build_variety_stage() -> str:
+    """バラエティ番組「異世界ダブルクロス」×天城フィールド演出ブロック.
+
+    座談会形式ゲーマーバラエティの哲学をMENTE/QPUセキュリティ文脈に接続する。
+    """
+    return textwrap.dedent("""\
+        ## 🎭 天城フィールド実験ステージ — 異世界ダブルクロス形式
+
+        > **「力には代償がある」** — 体温を魔力燃料に変えるように、
+        > セキュリティもまた必ずコストを支払って成立する。
+
+        ### 📺 座談会形式バラエティとの対応
+
+        MENTE天城フィールドの実験シミュレーションは、5役職の「世界主」が
+        それぞれの視点から同一の量子回路を語り合う**座談会ステージ**として演出できる。
+
+        | 番組役職 | MENTE役職 | 世界観テーマ | セキュリティ哲学 |
+        |---|---|---|---|
+        | 烈火ケイスケ（MP無限） | C.E.O | ROI無制限の量子投資論 | 代償なし = 信頼ゼロのリスク |
+        | 小豆あずき（体温消費） | C.T.O | 計算資源のトレードオフ | HMAC-SHA1 = CPU時間を代償に |
+        | 夜刀神クロ（敗者再建） | ハニーバニー | 失敗ログからの学習 | 脆弱性報告 = 負けを認める強さ |
+        | 銀河ミカ（記憶燃料） | C.I.O | ZKP = 知識を燃やして証明 | **記憶を公開せずに証明できるか** |
+        | 大福ぽてと（デタラメ） | メロ＆ラブ | 量子ランダム性の活用 | エントロピー注入 = 予測不能性 |
+
+        ### 🔑 核心哲学: 複製クリエイターとZKP
+
+        番組の核心「**一人で二つの世界を操る複製クリエイター**」は、
+        量子暗号のZKP（ゼロ知識証明）そのものである:
+
+        ```
+        複製クリエイター:
+          - 2つの世界を同時に操る（秘密の知識を保持）
+          - 観客は直接確認できない（知識ゼロ）
+          - しかし「語尾のスリップ」「同時返答」で証明可能（side-channel検証）
+
+        ZKP (Zero-Knowledge Proof):
+          - 秘密鍵を保持する証明者
+          - 検証者は鍵を見ない（ゼロ知識）
+          - しかし数学的チャレンジで真正性を証明（プロトコル検証）
+        ```
+
+        > **「違いすぎる演出は、一人の人間が二方向に逃げた痕跡にも見える」**
+        > — ナイトサファリ陣営 夜刀神クロ風C.I.O所見
+        >
+        > これはまさにZKP解析時の**サウンドネス検証**と同じ観点である。
+
+        ### 🌐 視聴者参加型推理 → ChainOfTrust 検証
+
+        | 番組形式 | MENTE実装 |
+        |---|---|
+        | TikTok LIVE「!推理 B D」コメント投票 | 外部検証者によるtrust署名 |
+        | ヒントカード1〜6の段階開示 | SiliconDisclosureLevel (VERILOG→GDS→PDK→PHYSICAL) |
+        | リベール（正体公開）= 二重鐘の融合音 | chain_valid=True の最終確認 |
+        | 的中者への「異世界探偵」称号 | IRIS/FIB-SEM 物理検証合格ラベル |
+
+    """)
+
+
 def _build_footer(meta: CIOArticleMetadata) -> str:
     tags = "　".join(SERIES_TAGS)
     return textwrap.dedent(f"""\
@@ -444,6 +502,7 @@ def generate_cio_article(
         + _build_morning_bridge(meta, scenario)
         + _build_mente_meter(meta)
         + _build_security_tech(meta)
+        + _build_variety_stage()
         + _build_amagi_field_event()
         + _build_connection_log_section(repo_root=repo_root)
         + _build_footer(meta)

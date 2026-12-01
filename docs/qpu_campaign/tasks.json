@@ -23,9 +23,9 @@
     "objective": "QPU上でMENTEスコア計算回路を実行し、ベースライン値(target: φ×√2=1.5)との差分を測定。",
     "success_metric": "mente_total >= 1.3 (approach threshold)",
     "mente_impact": 0.025,
-    "status": "pending",
-    "completed_date": null,
-    "connection_log_id": null
+    "status": "completed",
+    "completed_date": "2026-12-01",
+    "connection_log_id": "f0e299e2"
   },
   {
     "id": 3,

@@ -16,5 +16,23 @@
     "mente_score_delta": 0.0205,
     "success_metric_met": true,
     "notes": "Task objective: IBM Quantum Network への初回認証と疎通確認。cure-S1 APIエンドポイントの動作検証。..."
+  },
+  {
+    "log_id": "f0e299e2",
+    "date": "2026-12-01",
+    "executive": "C.T.O",
+    "task_id": 2,
+    "task_name_ja": "MENTEスコア基準値取得",
+    "connection_start_jst": "10:00:25",
+    "connection_end_jst": "10:09:16",
+    "duration_minutes": 8,
+    "duration_seconds": 51,
+    "total_seconds": 531,
+    "qpu_backend": "ibmq_tokyo",
+    "circuit_runs": 948,
+    "gate_error_rate": 0.0148,
+    "mente_score_delta": 0.0231,
+    "success_metric_met": true,
+    "notes": "Task objective: QPU上でMENTEスコア計算回路を実行し、ベースライン値(target: φ×√2=1.5)との差分を測定。..."
   }
 ]
