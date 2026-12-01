@@ -1,0 +1,11 @@
+# Paths (relative to the repo root) shipped under /opt/pinkpop/app.
+# Directories are copied without __pycache__. tests/backend/test_pinkpop_service.py
+# imports the service from exactly this set, so a missing module fails the tests.
+cure_oracle
+pinkpop
+docs/qpu_campaign
+# top-level repo modules imported by cure_oracle (incl. lazy imports)
+knot_crossings.py
+mesh_meta.py
+cure_initial.py
+meshmeta_v2.py
