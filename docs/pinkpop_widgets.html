@@ -20,10 +20,41 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   background:linear-gradient(110deg,var(--pink),var(--cyan) 50%,var(--gold));
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;}
 .sbar-sep{width:1px;height:16px;background:var(--brd2);flex-shrink:0;}
-.apptab{display:flex;align-items:center;gap:4px;font-family:var(--ff-h);font-size:11px;font-weight:600;
-  padding:4px 9px;border-radius:7px;cursor:pointer;border:1px solid transparent;transition:all .2s;color:var(--fg2);}
-.apptab:hover{background:var(--pnl);color:var(--fg);}
-.apptab.active{background:var(--pnl);border-color:var(--mc);color:var(--mc);}
+/* ── Dock ── */
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:150;
+  display:flex;gap:12px;align-items:flex-end;padding:10px 22px 10px;
+  background:rgba(8,8,18,.82);backdrop-filter:blur(32px);-webkit-backdrop-filter:blur(32px);
+  border:1px solid rgba(255,255,255,.12);border-radius:50px;
+  box-shadow:0 8px 40px rgba(0,0,0,.7);}
+.dock-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;}
+.dock-btn{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 4px 20px rgba(0,0,0,.5);transition:transform .18s,box-shadow .18s;
+  position:relative;}
+.dock-item:hover .dock-btn{transform:translateY(-10px) scale(1.16);box-shadow:0 12px 36px rgba(0,0,0,.6);}
+.dock-label{font-family:var(--ff-m);font-size:8px;color:var(--fg2);letter-spacing:.05em;white-space:nowrap;
+  transition:opacity .18s;}
+.dock-item:hover .dock-label{color:var(--fg);}
+.dock-sep{width:1px;height:40px;background:rgba(255,255,255,.1);margin:0 2px;}
+/* ── Float Panels ── */
+.float-panel{position:fixed;z-index:100;min-width:360px;min-height:240px;
+  background:rgba(7,7,14,.92);border:1px solid var(--brd2);border-radius:14px;
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  overflow:hidden;display:flex;flex-direction:column;resize:both;
+  box-shadow:0 16px 60px rgba(0,0,0,.7);}
+.fp-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;
+  border-bottom:1px solid var(--brd);flex-shrink:0;cursor:move;user-select:none;}
+/* ── View popup ── */
+.view-popup{position:fixed;z-index:160;background:rgba(8,8,18,.94);
+  border:1px solid var(--brd2);border-radius:12px;
+  backdrop-filter:blur(28px);padding:8px;display:flex;flex-direction:column;gap:4px;
+  box-shadow:0 8px 32px rgba(0,0,0,.6);}
+/* ── Game overlays ── */
+#game-hint{position:fixed;bottom:84px;right:16px;z-index:3;
+  font-family:var(--ff-m);font-size:9px;color:rgba(255,255,255,.4);
+  text-align:right;line-height:1.6;pointer-events:none;}
+#game-fps{position:fixed;top:46px;right:12px;z-index:3;
+  font-family:var(--ff-m);font-size:9px;color:var(--fg2);pointer-events:none;}
 .mente-wrap{display:flex;align-items:center;gap:6px;flex:1;min-width:120px;}
 .mente-lbl{font-family:var(--ff-m);font-size:9px;color:var(--fg2);white-space:nowrap;}
 .mtrack{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.1);position:relative;cursor:ew-resize;}
@@ -37,14 +68,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   border:1px solid color-mix(in srgb,var(--rc) 35%,transparent);transition:background .2s;}
 .role-btn:hover{background:color-mix(in srgb,var(--rc) 22%,transparent);}
 .sbar-time{font-family:var(--ff-m);font-size:10px;color:var(--fg2);white-space:nowrap;}
-.stage{position:fixed;inset:0;padding-top:calc(36px + env(safe-area-inset-top,0px));
-  padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px));
-  padding-bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:10;}
-.app{position:absolute;inset:0;padding:inherit;display:none;flex-direction:column;}
-.app.show{display:flex;}
-.app-win{flex:1;display:flex;flex-direction:column;min-height:0;
-  background:var(--glass);border:1px solid var(--brd2);border-radius:14px;
-  backdrop-filter:blur(22px);overflow:hidden;}
 .win-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--brd);flex-shrink:0;}
 .dots{display:flex;gap:5px;}.dot{width:11px;height:11px;border-radius:50%;opacity:.75;cursor:pointer;transition:opacity .15s;}
 .dot:hover{opacity:1;}.dot.r{background:#ff5f57;}.dot.y{background:#febc2e;}.dot.g{background:#28c840;}
@@ -122,11 +145,8 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
 .fi-sw{width:15px;height:15px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform .15s;flex-shrink:0;}
 .fi-sw:hover{transform:scale(1.3);}.fi-sw.on{border-color:rgba(255,255,255,.8);}
 
-/* ── VectorField Engine ── */
-.game-body{flex:1;display:flex;min-height:0;position:relative;}
-#game-cv{width:100%;height:100%;display:block;cursor:crosshair;outline:none;}
-.game-overlay{position:absolute;inset:0;pointer-events:none;}
-.game-hint{position:absolute;bottom:12px;right:12px;font-family:var(--ff-m);font-size:9px;color:rgba(255,255,255,.4);text-align:right;line-height:1.6;}
+/* ── VectorField (fullscreen background) ── */
+#game-cv{position:fixed;inset:0;width:100%;height:100%;z-index:1;cursor:crosshair;outline:none;}
 
 /* ── HDNA Browser ── */
 .hdna-body{flex:1;display:flex;flex-direction:column;min-height:0;}
@@ -163,11 +183,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
 <header class="sbar">
   <span class="sbar-logo">🌸 PinkPop OS</span>
   <div class="sbar-sep"></div>
-  <div class="apptab active" id="tab-term" onclick="switchApp('term')">✈️ Terminal</div>
-  <div class="apptab"        id="tab-fold" onclick="switchApp('fold')">🧳 Folder</div>
-  <div class="apptab"        id="tab-game" onclick="switchApp('game')">🎮 VectorField</div>
-  <div class="apptab"        id="tab-hdna" onclick="switchApp('hdna')">🌐 HDNA</div>
-  <div class="sbar-sep"></div>
   <div class="mente-wrap">
     <span class="mente-lbl">MENTE</span>
     <div class="mtrack" id="mtrack"><div class="mfill"></div><div class="mthumb"></div></div>
@@ -179,123 +194,17 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   <span class="sbar-time" id="sbtime"></span>
 </header>
 
-<div class="stage">
+<!-- ===== GAME CANVAS (always-on background) ===== -->
+<canvas id="game-cv" tabindex="0"></canvas>
 
-<!-- ===== AIRPLANE TERMINAL ===== -->
-<div class="app show" id="app-term">
-  <div class="app-win">
-    <div class="win-bar">
-      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <span class="wintitle">✈️ Airplane Terminal</span>
-      <div class="win-ctrl">
-        <div class="wbtn on" id="th-cockpit" onclick="setTheme('cockpit')" style="color:#ff9500;border-color:#ff9500">◑ Cockpit</div>
-        <div class="wbtn"    id="th-space"   onclick="setTheme('space')"  >◑ Space</div>
-        <div class="wbtn"    id="th-matrix"  onclick="setTheme('matrix')" >◑ Matrix</div>
-        <div class="wbtn"    id="th-ocean"   onclick="setTheme('ocean')"  >◑ QPU</div>
-        <div class="sbar-sep"></div>
-        <div class="wbtn" id="btn-settings" onclick="toggleSettings()">⚙</div>
-      </div>
-    </div>
-    <div class="term-body">
-      <div class="inst-panel" id="inst-panel">
-        <div class="inst-label">Flight Instruments</div>
-        <div class="gauges-row">
-          <div class="gauge-wrap"><svg id="g-alt" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">ALTITUDE</div></div>
-          <div class="gauge-wrap"><svg id="g-spd" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">AIRSPEED</div></div>
-          <div class="gauge-wrap"><svg id="g-men" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">MENTE</div></div>
-        </div>
-        <div class="inst-label">Attitude</div>
-        <div style="display:flex;justify-content:center;padding:0 7px 3px"><svg id="g-att" viewBox="0 0 80 80" width="76" height="76"></svg></div>
-        <div class="inst-label">Y-Array Trace</div>
-        <div class="yarray" id="yarray"></div>
-      </div>
-      <div class="term-main">
-        <div class="term-hist" id="termhist"></div>
-        <div class="term-row">
-          <span class="tprompt" id="tprompt">[♔ C.E.O@pinkpop ~]$</span>
-          <span class="tsep">_</span>
-          <input class="tinput" id="tinput" type="text" autocomplete="off" spellcheck="false" placeholder="command… (help for list)" onkeydown="onKey(event)">
-        </div>
-      </div>
-      <div class="settings-drawer" id="sdrawer">
-        <div class="sd-title">Settings</div>
-        <div class="sd-row"><div class="sd-lbl">Font Size</div><input class="sd-slider" type="range" min="9" max="14" value="11" oninput="document.getElementById('termhist').style.fontSize=this.value+'px'"></div>
-        <div class="sd-sep"></div>
-        <div class="sd-row"><div class="sd-lbl">Thrust (MENTE)</div><input class="sd-slider" type="range" min="0" max="1.6" step="0.01" id="thrust-ctrl" oninput="setMente(+this.value)"></div>
-        <div class="sd-sep"></div>
-        <div class="sd-row"><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" checked id="tog-inst" onchange="document.getElementById('inst-panel').style.display=this.checked?'':'none'"><span class="sd-lbl">Show Instruments</span></label></div>
-      </div>
-    </div>
+<!-- Notes overlay -->
+<div id="notes-panel" style="display:none;position:fixed;inset:0;z-index:5;padding:16px;overflow-y:auto;background:rgba(7,7,14,.92);backdrop-filter:blur(18px);flex-direction:column;gap:10px">
+  <div style="font-family:var(--ff-h);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px;display:flex;align-items:center;gap:8px">
+    <span style="color:var(--gold)">📋 FIELD NOTES</span>
+    <span style="font-size:9px;color:var(--fg2)">GTA × AMAGI_FIELD × VectorField Expansion</span>
+    <span style="margin-left:auto;font-size:9px;color:var(--mc)">MENTE <span id="notes-mente">0.82</span> · 標高820m</span>
   </div>
-</div>
-
-<!-- ===== PALETTE FOLDER ===== -->
-<div class="app" id="app-fold">
-  <div class="app-win">
-    <div class="win-bar">
-      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <span class="wintitle" id="folder-title">🧳 Palette Folder</span>
-      <div class="win-ctrl">
-        <div class="wbtn on" id="view-grid" onclick="setView('grid')">⊞ Grid</div>
-        <div class="wbtn"    id="view-list" onclick="setView('list')">≡ List</div>
-        <div class="sbar-sep"></div>
-        <div class="wbtn" id="btn-info" onclick="toggleInfo()">ℹ</div>
-      </div>
-    </div>
-    <div class="folder-body">
-      <div class="f-sidebar">
-        <div class="f-sidebar-hd">Locations</div>
-        <div class="f-tree" id="ftree"></div>
-      </div>
-      <div class="f-main">
-        <div class="f-toolbar">
-          <div class="wbtn" onclick="folderUp()" id="btn-up">‹ Up</div>
-          <input class="f-search" id="fsearch" placeholder="🔍 Search…" type="text" oninput="renderFolderContent()">
-          <span style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)" id="f-count"></span>
-        </div>
-        <div class="f-interior" id="finterior"><div id="fcontent"></div></div>
-      </div>
-      <div class="f-info" id="finfo">
-        <div class="fi-preview" id="fipreview"></div>
-        <div class="fi-sep"></div>
-        <div id="fi-meta"></div>
-        <div class="fi-sep"></div>
-        <div style="padding:5px 13px 3px"><span class="fi-k">Folder Color</span></div>
-        <div class="fi-swatch-row" id="fi-swatches"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== VECTORFIELD ENGINE ===== -->
-<div class="app" id="app-game">
-  <div class="app-win">
-    <div class="win-bar">
-      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <span class="wintitle">🎮 VectorField Engine <span style="color:var(--fg3);font-size:9px">v0.1 — ActivistLab × PinkPop OS</span></span>
-      <div class="win-ctrl">
-        <span id="game-fps" style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)">60fps</span>
-        <div class="sbar-sep"></div>
-        <div class="wbtn on" id="btn-view-side"   onclick="setGameView('side')"  >🚗 Side</div>
-        <div class="wbtn"    id="btn-view-chase"  onclick="setGameView('chase')" >🌐 Chase</div>
-        <div class="wbtn"    id="btn-view-aerial" onclick="setGameView('aerial')">✈️ Aerial</div>
-        <div class="wbtn"    id="btn-view-notes"  onclick="setGameView('notes')" >📋 Notes</div>
-        <div class="sbar-sep"></div>
-        <div class="wbtn" id="btn-car-model" onclick="cycleCar()" style="color:var(--mc)">🏎 Maestro</div>
-        <div class="wbtn" id="btn-game-pause" onclick="toggleGamePause()">⏸ Pause</div>
-      </div>
-    </div>
-    <div class="game-body">
-      <canvas id="game-cv" tabindex="0"></canvas>
-      <div class="game-hint" id="game-hint">WASD / ↑↓←→ 移動<br>SHIFT スプリント<br>M マップ切替</div>
-      <!-- Notes overlay -->
-      <div id="notes-panel" style="display:none;position:absolute;inset:0;padding:16px;overflow-y:auto;background:rgba(7,7,14,.92);backdrop-filter:blur(18px);flex-direction:column;gap:10px">
-        <div style="font-family:var(--ff-h);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px;display:flex;align-items:center;gap:8px">
-          <span style="color:var(--gold)">📋 FIELD NOTES</span>
-          <span style="font-size:9px;color:var(--fg2)">GTA × AMAGI_FIELD × VectorField Expansion</span>
-          <span style="margin-left:auto;font-size:9px;color:var(--mc)">MENTE <span id="notes-mente">0.82</span> · 標高820m</span>
-        </div>
-        <textarea id="notes-area" spellcheck="false" style="flex:1;min-height:calc(100vh - 160px);background:rgba(255,255,255,.04);border:1px solid var(--brd2);border-radius:10px;padding:14px;font-family:var(--ff-m);font-size:11px;line-height:1.75;color:var(--fg);resize:none;outline:none;caret-color:var(--mc)" placeholder="ここにGTA/天城フィールド拡張資料をペースト…">── AMAGI FIELD EXPANSION ── cure-r57
+  <textarea id="notes-area" spellcheck="false" style="flex:1;min-height:calc(100vh - 160px);background:rgba(255,255,255,.04);border:1px solid var(--brd2);border-radius:10px;padding:14px;font-family:var(--ff-m);font-size:11px;line-height:1.75;color:var(--fg);resize:none;outline:none;caret-color:var(--mc)" placeholder="ここにGTA/天城フィールド拡張資料をペースト…">── AMAGI FIELD EXPANSION ── cure-r57
 標高: 820m | 総敷地: 69,300㎡ | 設立: 1968
 
 【GTA × AMAGI マッピング】
@@ -326,39 +235,155 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
 
 ── ここ以下に資料をペースト ──
 </textarea>
+</div>
+
+<!-- Game overlays -->
+<div id="game-hint">WASD / ↑↓←→ 移動<br>SHIFT スプリント<br>M マップ切替</div>
+<div id="game-fps">60fps</div>
+
+<!-- View popup -->
+<div class="view-popup" id="view-popup" hidden style="bottom:84px;left:50%;transform:translateX(-50%)">
+  <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2);text-transform:uppercase;letter-spacing:.1em;padding:2px 4px 4px">View Mode</div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap">
+    <div class="wbtn on" id="btn-view-side"   onclick="setGameView('side');updateViewBtns()"  >🚗 Side</div>
+    <div class="wbtn"    id="btn-view-chase"  onclick="setGameView('chase');updateViewBtns()" >🌐 Chase</div>
+    <div class="wbtn"    id="btn-view-aerial" onclick="setGameView('aerial');updateViewBtns()">✈️ Aerial</div>
+    <div class="wbtn"    id="btn-view-notes"  onclick="setGameView('notes');updateViewBtns()" >📋 Notes</div>
+  </div>
+  <div style="height:1px;background:var(--brd);margin:4px 0"></div>
+  <div style="display:flex;gap:4px;align-items:center">
+    <div class="wbtn" id="btn-car-model" onclick="cycleCar()" style="color:var(--mc)">🏎 Maestro</div>
+    <div class="wbtn" id="btn-game-pause" onclick="toggleGamePause()">⏸ Pause</div>
+  </div>
+</div>
+
+<!-- ===== AIRPLANE TERMINAL (floating panel) ===== -->
+<div class="float-panel" id="fp-term" hidden style="left:30px;top:56px;width:490px;height:360px">
+  <div class="fp-bar" id="fpbar-term">
+    <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+    <span class="wintitle">✈️ Airplane Terminal</span>
+    <div class="win-ctrl">
+      <div class="wbtn on" id="th-cockpit" onclick="setTheme('cockpit')" style="color:#ff9500;border-color:#ff9500">◑ Cockpit</div>
+      <div class="wbtn"    id="th-space"   onclick="setTheme('space')"  >◑ Space</div>
+      <div class="wbtn"    id="th-matrix"  onclick="setTheme('matrix')" >◑ Matrix</div>
+      <div class="wbtn"    id="th-ocean"   onclick="setTheme('ocean')"  >◑ QPU</div>
+      <div class="sbar-sep"></div>
+      <div class="wbtn" id="btn-settings" onclick="toggleSettings()">⚙</div>
+    </div>
+  </div>
+  <div class="term-body">
+    <div class="inst-panel" id="inst-panel">
+      <div class="inst-label">Flight Instruments</div>
+      <div class="gauges-row">
+        <div class="gauge-wrap"><svg id="g-alt" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">ALTITUDE</div></div>
+        <div class="gauge-wrap"><svg id="g-spd" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">AIRSPEED</div></div>
+        <div class="gauge-wrap"><svg id="g-men" viewBox="0 0 80 80" width="76" height="76"></svg><div class="gauge-name">MENTE</div></div>
       </div>
+      <div class="inst-label">Attitude</div>
+      <div style="display:flex;justify-content:center;padding:0 7px 3px"><svg id="g-att" viewBox="0 0 80 80" width="76" height="76"></svg></div>
+      <div class="inst-label">Y-Array Trace</div>
+      <div class="yarray" id="yarray"></div>
+    </div>
+    <div class="term-main">
+      <div class="term-hist" id="termhist"></div>
+      <div class="term-row">
+        <span class="tprompt" id="tprompt">[♔ C.E.O@pinkpop ~]$</span>
+        <span class="tsep">_</span>
+        <input class="tinput" id="tinput" type="text" autocomplete="off" spellcheck="false" placeholder="command… (help for list)" onkeydown="onKey(event)">
+      </div>
+    </div>
+    <div class="settings-drawer" id="sdrawer">
+      <div class="sd-title">Settings</div>
+      <div class="sd-row"><div class="sd-lbl">Font Size</div><input class="sd-slider" type="range" min="9" max="14" value="11" oninput="document.getElementById('termhist').style.fontSize=this.value+'px'"></div>
+      <div class="sd-sep"></div>
+      <div class="sd-row"><div class="sd-lbl">Thrust (MENTE)</div><input class="sd-slider" type="range" min="0" max="1.6" step="0.01" id="thrust-ctrl" oninput="setMente(+this.value)"></div>
+      <div class="sd-sep"></div>
+      <div class="sd-row"><label style="display:flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" checked id="tog-inst" onchange="document.getElementById('inst-panel').style.display=this.checked?'':'none'"><span class="sd-lbl">Show Instruments</span></label></div>
     </div>
   </div>
 </div>
 
-<!-- ===== HDNA BROWSER ===== -->
-<div class="app" id="app-hdna">
-  <div class="app-win">
-    <div class="win-bar">
-      <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
-      <span class="wintitle">🌐 HDNA Browser <span style="color:var(--fg3);font-size:9px">v1.0 — Helix DNA Navigator</span></span>
-      <div class="win-ctrl">
-        <div class="wbtn" onclick="hdnaBookmarks()">☆ Bookmarks</div>
-      </div>
+<!-- ===== PALETTE FOLDER (floating panel) ===== -->
+<div class="float-panel" id="fp-fold" hidden style="left:220px;top:68px;width:580px;height:420px">
+  <div class="fp-bar" id="fpbar-fold">
+    <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+    <span class="wintitle" id="folder-title">🧳 Palette Folder</span>
+    <div class="win-ctrl">
+      <div class="wbtn on" id="view-grid" onclick="setView('grid')">⊞ Grid</div>
+      <div class="wbtn"    id="view-list" onclick="setView('list')">≡ List</div>
+      <div class="sbar-sep"></div>
+      <div class="wbtn" id="btn-info" onclick="toggleInfo()">ℹ</div>
     </div>
-    <div class="hdna-body">
-      <div class="hdna-tabbar" id="hdna-tabbar">
-        <div class="hdna-tab-new" onclick="hdnaNewTab()">+</div>
+  </div>
+  <div class="folder-body">
+    <div class="f-sidebar">
+      <div class="f-sidebar-hd">Locations</div>
+      <div class="f-tree" id="ftree"></div>
+    </div>
+    <div class="f-main">
+      <div class="f-toolbar">
+        <div class="wbtn" onclick="folderUp()" id="btn-up">‹ Up</div>
+        <input class="f-search" id="fsearch" placeholder="🔍 Search…" type="text" oninput="renderFolderContent()">
+        <span style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)" id="f-count"></span>
       </div>
-      <div class="hdna-nav">
-        <div class="hdna-navbtn" onclick="hdnaBack()">‹</div>
-        <div class="hdna-navbtn" onclick="hdnaForward()">›</div>
-        <div class="hdna-navbtn" onclick="hdnaReload()">↻</div>
-        <input class="hdna-url" id="hdna-url" value="pinkpop://home" onkeydown="if(event.key==='Enter')hdnaNav(this.value)">
-        <div class="hdna-mbar" id="hdna-mbar">MENTE —</div>
-      </div>
-      <div class="hdna-loading" id="hdna-loading"></div>
-      <div class="hdna-viewport" id="hdna-viewport"></div>
+      <div class="f-interior" id="finterior"><div id="fcontent"></div></div>
+    </div>
+    <div class="f-info" id="finfo">
+      <div class="fi-preview" id="fipreview"></div>
+      <div class="fi-sep"></div>
+      <div id="fi-meta"></div>
+      <div class="fi-sep"></div>
+      <div style="padding:5px 13px 3px"><span class="fi-k">Folder Color</span></div>
+      <div class="fi-swatch-row" id="fi-swatches"></div>
     </div>
   </div>
 </div>
 
-</div><!-- /stage -->
+<!-- ===== HDNA BROWSER (floating panel) ===== -->
+<div class="float-panel" id="fp-hdna" hidden style="left:430px;top:62px;width:510px;height:460px">
+  <div class="fp-bar" id="fpbar-hdna">
+    <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+    <span class="wintitle">🌐 HDNA Browser <span style="color:var(--fg3);font-size:9px">v1.0 — Helix DNA Navigator</span></span>
+    <div class="win-ctrl">
+      <div class="wbtn" onclick="hdnaBookmarks()">☆ Bookmarks</div>
+    </div>
+  </div>
+  <div class="hdna-body">
+    <div class="hdna-tabbar" id="hdna-tabbar">
+      <div class="hdna-tab-new" onclick="hdnaNewTab()">+</div>
+    </div>
+      <div class="hdna-navbtn" onclick="hdnaBack()">‹</div>
+      <div class="hdna-navbtn" onclick="hdnaForward()">›</div>
+      <div class="hdna-navbtn" onclick="hdnaReload()">↻</div>
+      <input class="hdna-url" id="hdna-url" value="pinkpop://home" onkeydown="if(event.key==='Enter')hdnaNav(this.value)">
+      <div class="hdna-mbar" id="hdna-mbar">MENTE —</div>
+    </div>
+    <div class="hdna-loading" id="hdna-loading"></div>
+    <div class="hdna-viewport" id="hdna-viewport"></div>
+  </div>
+</div>
+
+<!-- ===== DOCK ===== -->
+<div class="dock" id="main-dock">
+  <div class="dock-item" onclick="togglePanel('term')">
+    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#f07060,#c03828)">✈️</div>
+    <div class="dock-label">Terminal</div>
+  </div>
+  <div class="dock-item" onclick="togglePanel('fold')">
+    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#e8c048,#b08018)">🧳</div>
+    <div class="dock-label">Folder</div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-item" id="dock-view-btn" onclick="toggleViewPopup(event)">
+    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#5ec860,#2a8830)">🎮</div>
+    <div class="dock-label">View</div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-item" onclick="togglePanel('hdna')">
+    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#6090d8,#2850a0)">🌐</div>
+    <div class="dock-label">HDNA</div>
+  </div>
+</div>
 
 <script>
 /* ══════════════════════════════════════
@@ -407,16 +432,56 @@ function setRole(k){OS.role=k;const r=ROLES[k];
   document.getElementById('tprompt').textContent=`[${r.piece} ${r.name}@pinkpop ~]$`;
 }
 function cycleRole(){setRole(ROLE_KEYS[(ROLE_KEYS.indexOf(OS.role)+1)%ROLE_KEYS.length]);}
-function switchApp(id){
-  OS.curApp=id;
-  document.querySelectorAll('.app').forEach(a=>a.classList.remove('show'));
-  document.getElementById('app-'+id).classList.add('show');
-  document.querySelectorAll('.apptab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+id).classList.add('active');
-  if(id==='fold')renderFolderSidebar();
-  if(id==='game'){startGame();document.getElementById('game-cv').focus();}
-  if(id==='hdna'){initHdna();}
+
+/* ── Float panel management ── */
+let _zTop=100;
+function bringToFront(el){_zTop++;el.style.zIndex=_zTop;}
+function togglePanel(id){
+  const p=document.getElementById('fp-'+id);if(!p)return;
+  if(p.hidden){
+    p.hidden=false;bringToFront(p);
+    if(id==='fold'){renderFolderSidebar();renderFolderContent();}
+    if(id==='hdna'){initHdna();}
+    if(id==='term'){setTimeout(()=>{const t=document.getElementById('tinput');if(t)t.focus();},60);}
+  }else{p.hidden=true;}
 }
+function initDrag(panelId,barId){
+  const panel=document.getElementById(panelId),bar=document.getElementById(barId);
+  if(!panel||!bar)return;
+  let dx=0,dy=0,dragging=false;
+  bar.addEventListener('mousedown',e=>{
+    if(e.target.closest('.dots')||e.target.closest('.wbtn')||e.target.closest('input'))return;
+    dragging=true;const r=panel.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;
+    panel.style.transition='none';bringToFront(panel);e.preventDefault();
+  });
+  document.addEventListener('mousemove',e=>{if(!dragging)return;
+    const nx=e.clientX-dx,ny=e.clientY-dy;
+    panel.style.left=Math.max(0,Math.min(window.innerWidth-80,nx))+'px';
+    panel.style.top=Math.max(0,Math.min(window.innerHeight-40,ny))+'px';
+  });
+  document.addEventListener('mouseup',()=>{dragging=false;});
+  panel.addEventListener('mousedown',()=>bringToFront(panel));
+}
+function toggleViewPopup(e){
+  const p=document.getElementById('view-popup');
+  p.hidden=!p.hidden;
+  if(!p.hidden&&e){
+    const btn=document.getElementById('dock-view-btn').getBoundingClientRect();
+    p.style.left=Math.max(8,btn.left-(p.offsetWidth||180)/2+btn.width/2)+'px';
+    p.style.bottom=(window.innerHeight-btn.top+8)+'px';
+    p.style.top=''; p.style.transform='';
+  }
+}
+function updateViewBtns(){
+  ['side','chase','aerial','notes'].forEach(v=>{
+    const b=document.getElementById('btn-view-'+v);
+    if(b)b.classList.toggle('on',G.view===v);
+  });
+}
+document.addEventListener('click',e=>{
+  const p=document.getElementById('view-popup');
+  if(p&&!p.hidden&&!p.contains(e.target)&&!document.getElementById('dock-view-btn').contains(e.target))p.hidden=true;
+});
 (()=>{function t(){const n=new Date(),h=String(n.getHours()).padStart(2,'0'),m=String(n.getMinutes()).padStart(2,'0');document.getElementById('sbtime').textContent=h+':'+m;}t();setInterval(t,10000);})();
 
 /* ══ Terminal ══ */
@@ -474,9 +539,9 @@ ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
   role:(args)=>{if(!args[0]||args[0]==='list'){tp(ROLE_KEYS.map(k=>{const r=ROLES[k];return`<span style="color:${r.color}">${r.piece} ${r.name}</span>${k===OS.role?' ◀':''}`}).join('\n'));}else if(args[0]==='switch'){const k=ROLE_KEYS.find(k=>k===args[1]);if(!k){tp(te('unknown role'));return;}setRole(k);tp(tg('Role → '+ROLES[k].piece+' '+ROLES[k].name));}},
   theme:(args)=>{const k=args[0];if(!THEMES[k]){tp(te('unknown theme'));return;}setTheme(k);tp(tg('Theme → '+THEMES[k].name));},
   qpu:(args)=>{const sub=args[0]||'status';if(sub==='connect')tp(`${tc('Connecting ibmq_tokyo…')}\n${tg('✓ ACTIVE')}  Gate err: 0.0124  Coherence: 98.2μs`);else tp(`${tc('QPU')} ibmq_tokyo: operational\n${td('Campaign day 1/31 — Task 1 ✓')}`);},
-  view:(args)=>{const v=args[0];if(!['side','chase','aerial','notes'].includes(v)){tp(te('view: side | chase | aerial | notes'));return;}switchApp('game');setTimeout(()=>setGameView(v),300);tp(tg('→ View: '+v));},
+  view:(args)=>{const v=args[0];if(!['side','chase','aerial','notes'].includes(v)){tp(te('view: side | chase | aerial | notes'));return;}setGameView(v);tp(tg('→ View: '+v));},
   car:(args)=>{if(args[0]==='model'){cycleCar();tp(tg('→ Car: '+CAR_MODELS[G.carModel]));}else if(args[0]==='color'){const c=args[1];if(!c){tp(td('car color: '+G.carColor));return;}G.carColor=c;document.getElementById('btn-car-model').style.color=c;tp(tg('→ Car color: '+c));}else tp(td('car model: '+CAR_MODELS[G.carModel]+' color: '+G.carColor));},
-  launch:(args)=>{const app=args[0];if(app==='vectorfield'){tp(tg('→ Launching VectorField Engine…'));setTimeout(()=>switchApp('game'),400);}else if(app==='hdna'){tp(tg('→ Launching HDNA Browser…'));setTimeout(()=>switchApp('hdna'),400);}else tp(te('unknown app: '+app));},
+  launch:(args)=>{const app=args[0];if(app==='vectorfield'){tp(tg('→ VectorField常時稼働中 · view [side|chase|aerial|notes]'));}else if(app==='hdna'){tp(tg('→ Launching HDNA Browser…'));setTimeout(()=>togglePanel('hdna'),400);}else if(app==='terminal'){tp(tg('→ Launching Terminal…'));setTimeout(()=>togglePanel('term'),400);}else if(app==='folder'){tp(tg('→ Launching Folder…'));setTimeout(()=>togglePanel('fold'),400);}else tp(te('unknown app: '+app));},
 };
 function runCommand(raw){const r=ROLES[OS.role],parts=raw.trim().split(/\s+/),cmd=parts[0].toLowerCase();tp(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> ${tc(raw)}`);if(CMDS[cmd])CMDS[cmd](parts.slice(1));else tp(te(`not found: ${cmd}`));}
 function onKey(e){const inp=document.getElementById('tinput');if(e.key==='Enter'){const v=inp.value.trim();if(!v)return;cmdHist.unshift(v);histIdx=-1;inp.value='';runCommand(v);}else if(e.key==='ArrowUp'){histIdx=Math.min(histIdx+1,cmdHist.length-1);inp.value=cmdHist[histIdx]||'';e.preventDefault();}else if(e.key==='ArrowDown'){histIdx=Math.max(histIdx-1,-1);inp.value=histIdx>=0?cmdHist[histIdx]:'';e.preventDefault();}}
@@ -612,14 +677,13 @@ const CAR_MODELS=['Maestro','Vector F1','Amagi GT'];
 
 function setGameView(v){
   G.view=v;
-  ['side','chase','aerial','notes'].forEach(n=>{const b=document.getElementById('btn-view-'+n);if(b){b.classList.toggle('on',n===v);}});
+  updateViewBtns();
   const np=document.getElementById('notes-panel');
-  const cv=GCV();
-  if(v==='notes'){np.style.display='flex';cv.style.display='none';}
-  else{np.style.display='none';cv.style.display='block';}
+  if(v==='notes'){np.style.display='flex';}
+  else{np.style.display='none';}
   const hints={side:'← → ステア  SHIFT スプリント  M マップ',chase:'WASD / ↑↓←→ 移動  SHIFT スプリント',aerial:'↑↓ ズーム  ← → パン  M 凡例',notes:'テキスト編集可 · ペースト対応'};
   const h=document.getElementById('game-hint');if(h)h.textContent=hints[v]||'';
-  document.getElementById('btn-game-pause').textContent=v==='notes'?'📝 Edit':'⏸ Pause';
+  const pb=document.getElementById('btn-game-pause');if(pb)pb.textContent=v==='notes'?'📝 Edit':'⏸ Pause';
   if(v!=='notes'&&!G.paused&&!G.animId)gameLoop();
   if(v==='notes'){const mn=document.getElementById('notes-mente');if(mn)mn.textContent=OS.mente.toFixed(2);}
 }
@@ -1067,14 +1131,23 @@ function gameLoop(){
   if(!left&&!right)G.x*=.9;
   if(sprint&&moving&&G.frame%60===0)G.tokens+=Math.floor(Math.random()*50+10);
   renderGame();
-  G.fpsCnt++;const now=performance.now();if(now-G.fpsTime>1000){G.lastFps=G.fpsCnt;G.fpsCnt=0;G.fpsTime=now;const el=document.getElementById('game-fps');if(el)el.textContent=G.lastFps+'fps';}
+  G.fpsCnt++;const now=performance.now();if(now-G.fpsTime>1000){G.lastFps=G.fpsCnt;G.fpsCnt=0;G.fpsTime=now;const el=document.getElementById('game-fps');if(el)el.textContent='🎮 '+G.lastFps+'fps';}
   G.animId=requestAnimationFrame(gameLoop);
 }
 
 function startGame(){
   if(G.animId)return;
   if(WORLD_OBJ.length===0)genWorld();
-  document.addEventListener('keydown',e=>{GKEYS[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)&&OS.curApp==='game')e.preventDefault();if(e.key==='m'||e.key==='M')G.mapBig=!G.mapBig;if((e.key==='1')&&OS.curApp==='game')setGameView('side');if(e.key==='2'&&OS.curApp==='game')setGameView('chase');if(e.key==='3'&&OS.curApp==='game')setGameView('aerial');if(e.key==='4'&&OS.curApp==='game')setGameView('notes');});
+  document.addEventListener('keydown',e=>{
+    const ae=document.activeElement,blocked=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA');
+    GKEYS[e.key]=true;
+    if(!blocked&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
+    if(e.key==='m'||e.key==='M')G.mapBig=!G.mapBig;
+    if(!blocked&&e.key==='1')setGameView('side');
+    if(!blocked&&e.key==='2')setGameView('chase');
+    if(!blocked&&e.key==='3')setGameView('aerial');
+    if(!blocked&&e.key==='4')setGameView('notes');
+  });
   document.addEventListener('keyup',e=>{GKEYS[e.key]=false;});
   G.fpsTime=performance.now();
   setGameView('side');
@@ -1217,13 +1290,17 @@ new ResizeObserver(resizeBubbles).observe(cv);
 (function boot(){
   resizeBubbles();
   setRole('ceo');setMente(.82);setTheme('cockpit');
-  renderFolderSidebar();renderFolderContent();
-  tp(tc('PinkPop OS v1.0 — cure-r57'));
+  tp(tc('PinkPop OS v1.0 — cure-r57 · Virtual Unity Desktop'));
   tp(td('MENTE: '+OS.mente.toFixed(3)+' | ♔ C.E.O | Amagi Active'));
-  tp(td('🎮 VectorField: 🚗 Side · 🌐 Chase · ✈️ Aerial · 📋 Notes'));
-  tp(td('Palette Folder選択→カー色変更 | view [side|chase|aerial|notes]'));
+  tp(td('🎮 VectorField 常時稼働中 | Dockから各アプリを起動'));
+  tp(td('view [side|chase|aerial|notes] | car [model|color]'));
   tp(td('────────────────────────────'));
-  document.getElementById('tinput').focus();
+  // Start VectorField as background immediately
+  startGame();
+  // Init panel drag
+  initDrag('fp-term','fpbar-term');
+  initDrag('fp-fold','fpbar-fold');
+  initDrag('fp-hdna','fpbar-hdna');
   requestAnimationFrame(animBubbles);
 })();
 </script>
