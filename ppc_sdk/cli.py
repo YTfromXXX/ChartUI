@@ -2,6 +2,7 @@
 
     python -m ppc_sdk                       launcher: pick an installed pack and chapter
     python -m ppc_sdk items                 list weapon-command items
+    python -m ppc_sdk loadout ceo [--phase meeting] [--json]   show a role loadout and its codes
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -29,6 +30,7 @@ from ppc_sdk import SDK_VERSION
 from ppc_sdk.adapters import default_registry
 from ppc_sdk.codes import CodeError, Phase, parse
 from ppc_sdk.items import builtin_catalog
+from ppc_sdk.loadouts import get_loadout
 from ppc_sdk.runtime import apply_codes
 from ppc_sdk.storypack import (
     MAX_TOTAL_BYTES, PackError, StoryPack, build_pack, generate_private_key,
@@ -62,6 +64,23 @@ def cmd_items(_args) -> int:
         for i, action in enumerate(item.actions):
             params = ", ".join(f"{p.name}={p.minimum}..{p.maximum}" for p in action.params)
             print(f"        {i:02X} {action.action_id:<16} {action.name_ja}" + (f"  ({params})" if params else ""))
+    return 0
+
+
+def cmd_loadout(args) -> int:
+    loadout = get_loadout(args.name)
+    result = loadout.apply(PHASES[args.phase])
+    payload = default_registry().for_session("ppc-native", online=True).deliver(result.wheel, result.events)
+    if args.json:
+        print(json.dumps({"role": loadout.role, "title": loadout.title_ja, "codes": loadout.codes,
+                          **payload}, ensure_ascii=False, indent=2))
+        return 0
+    catalog = builtin_catalog()
+    print(f"■ {loadout.title_ja}  ({loadout.role} / {PHASES[args.phase].name})\n")
+    for cmd in payload["commands"]:
+        params = " ".join(f"{k}={v}" for k, v in cmd["params"].items())
+        print(f"   [{cmd['slot']}] {catalog.get(cmd['item']).name_ja} → {cmd['action']} {params}")
+    print("\n  コード:\n" + "\n".join("   " + ln for ln in loadout.codes.splitlines()))
     return 0
 
 
@@ -206,6 +225,11 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="cmd")
 
     sub.add_parser("items", help="list weapon-command items").set_defaults(func=cmd_items)
+    p = sub.add_parser("loadout", help="show a role loadout")
+    p.add_argument("name")
+    p.add_argument("--phase", choices=sorted(PHASES), default="action")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_loadout)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)

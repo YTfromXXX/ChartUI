@@ -67,7 +67,8 @@ GIVE_IGNITE = [
 class TestItems:
     def test_builtin_items(self):
         cat = builtin_catalog()
-        assert [i.item_id for i in cat] == ["oil_lighter", "laptop", "tarot_card", "toy_airplane"]
+        assert [i.item_id for i in cat] == ["oil_lighter", "laptop", "tarot_card",
+                                                "toy_airplane", "energy_blade"]
         assert cat.get("oil_lighter").asset.texture_px == 4096
         assert cat.by_index(3).name_ja == "タロットカード"
 
@@ -403,3 +404,35 @@ class TestCli:
         else:
             with pytest.raises(PackError):
                 _check_server_url(url)
+
+
+# ── role loadouts ─────────────────────────────────────────────────────────────
+
+class TestLoadouts:
+    def test_ceo_loadout_action_phase(self):
+        from ppc_sdk.loadouts import get_loadout
+        loadout = get_loadout("ceo")
+        assert loadout.role == "C.E.O"
+        result = loadout.apply()
+        assert result.skipped_lines == [12]       # meeting-only line skipped
+        slots = result.wheel.slots
+        assert slots[0].item_id == "energy_blade" and slots[0].action_id == "ignite"
+        assert slots[0].params == {"colour": 2, "blade_length": 10}
+        assert slots[3].params == {"range": 3}
+
+    def test_ceo_loadout_meeting_range(self):
+        from ppc_sdk.loadouts import get_loadout
+        result = get_loadout("ceo").apply(Phase.MEETING_PHASE)
+        assert result.wheel.slots[3].params == {"range": 8}
+
+    def test_unknown_loadout(self):
+        from ppc_sdk.loadouts import get_loadout
+        with pytest.raises(KeyError):
+            get_loadout("nope")
+
+    def test_cli_loadout_json(self, capsys):
+        from ppc_sdk.cli import main
+        assert main(["loadout", "ceo", "--json"]) == 0
+        out = json.loads(capsys.readouterr().out)
+        assert out["role"] == "C.E.O"
+        assert out["commands"][0]["item"] == "energy_blade"

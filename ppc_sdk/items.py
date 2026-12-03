@@ -26,6 +26,7 @@ class ItemCategory(str, Enum):
     LAPTOP = "laptop"
     CARD = "card"
     TOY_VEHICLE = "toy_vehicle"
+    BLADE = "blade"
 
 
 @dataclass(frozen=True)
@@ -134,8 +135,8 @@ class ItemCatalog:
 
 
 def builtin_catalog() -> ItemCatalog:
-    """The four launch items. Brand names (e.g. Zippo) are not used: an
-    original lighter design avoids needing a trademark licence."""
+    """The launch items. Brand and franchise names (e.g. Zippo, Lightsaber)
+    are not used: original designs avoid needing a trademark licence."""
     return ItemCatalog([
         ItemSpec(
             item_id="oil_lighter", index=0x0001, name_ja="オリジナル・オイルライター",
@@ -175,6 +176,19 @@ def builtin_catalog() -> ItemCatalog:
                 ActionSpec("launch", "飛ばす", (ParamSpec("speed", 1, 10, 4),), cooldown_ticks=5),
                 ActionSpec("loop", "宙返り"),
                 ActionSpec("scout", "偵察", (ParamSpec("range", 1, 8, 3),), cooldown_ticks=8),
+            ),
+        ),
+        ItemSpec(
+            item_id="energy_blade", index=0x0005, name_ja="バトルフィールド・エナジーブレード",
+            category=ItemCategory.BLADE,
+            asset=AssetSpec(model="energy_blade.glb", texture_px=4096, triangle_budget=80_000),
+            actions=(
+                # colour: 0 = pink #FF69B4, 1 = QPU blue #00c8c0, 2 = gold #f5c518
+                ActionSpec("ignite", "刃を展開", (ParamSpec("colour", 0, 2, 0),
+                                                 ParamSpec("blade_length", 1, 10, 8))),
+                ActionSpec("swing", "斬る", (ParamSpec("power", 1, 10, 5),), cooldown_ticks=2),
+                ActionSpec("parry", "受け流す", cooldown_ticks=4),
+                ActionSpec("retract", "刃を収める"),
             ),
         ),
     ])
