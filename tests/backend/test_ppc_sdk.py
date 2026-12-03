@@ -503,3 +503,89 @@ class TestFields:
         labels = {p.text for p in f.prims if p.kind == "label"}
         assert {"C.E.O", "PPC MANSION"} <= labels
         assert "(B) PPCマンション C.E.O アプローチ" in fields_listing()
+
+
+# ── field C: LV cable sizing, game loop, QPU, field D coupling ───────────────
+
+@pytest.fixture(scope="module")
+def design():
+    from ppc_sdk.lvsizing import size_design
+    return size_design()
+
+
+class TestFieldC:
+    def test_inputs_and_counts(self, design):
+        assert len(design.input_files) == 30
+        assert len(design.feeders) == 32
+        assert [f.index for f in design.feeders] == list(range(32))
+        fcu = [b for f in design.feeders if f.feeder_id.endswith("-FCU") for b in f.branches]
+        assert len(fcu) == 104                     # one branch per field-A window FCU
+        assert design.ok
+
+    def test_voltage_drop_limits(self, design):
+        lim = design.system["vd_limits_pct"]
+        for f in design.feeders:
+            assert f.vd_pct <= lim["feeder"] + 1e-9
+            assert f.iz_a >= f.in_a >= f.ib_a
+            for b in f.branches:
+                assert b.total_vd_pct <= lim["total"][b.category] + 1e-9
+
+    def test_long_route_forces_bigger_cable(self, design, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.lvsizing import DATA_DIR, size_design
+        _sh.copytree(DATA_DIR, tmp_path / "c")
+        routes = json.loads((tmp_path / "c/03_routes.json").read_text())
+        routes["routes"]["plant"]["base_m"] = 160
+        (tmp_path / "c/03_routes.json").write_text(json.dumps(routes))
+        longer = size_design(tmp_path / "c")
+        assert longer.feeder("D-chiller_1").mm2 > design.feeder("D-chiller_1").mm2
+        assert longer.feeder("D-chiller_1").vd_pct <= 2.5
+
+    def test_switchboard_mismatch_rejected(self, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.lvsizing import DATA_DIR, DesignError, size_design
+        _sh.copytree(DATA_DIR, tmp_path / "c")
+        (tmp_path / "c/35_b_common_light.json").unlink()
+        with pytest.raises(DesignError):
+            size_design(tmp_path / "c")
+
+    def test_field_d_links(self, design):
+        d = design.interfaces["field_d"]
+        linked = {f.link["tag"]: f.link["role"] for f in design.feeders if f.link}
+        assert set(linked) == set(d["cooling_equipment"]) | set(d["heat_sources"])
+
+    def test_game_loop_cooling_and_heat(self, design):
+        from ppc_sdk.lvsizing import FeederNetwork
+        net = FeederNetwork(design)
+        base = net.tick(0.1)
+        net.set_cooling_demand(0.5)
+        half = net.tick(0.1)
+        assert half["load_kw"] < base["load_kw"]
+        assert base["heat_to_field_d_kw"] == pytest.approx(38.0)   # 4 racks
+        net.set_demand("D-game_rack_a", 0.0)
+        assert net.tick(0.1)["heat_to_field_d_kw"] == pytest.approx(28.0)
+
+    def test_overload_trips_and_qasm(self, design):
+        from ppc_sdk.lvsizing import FeederNetwork
+        net = FeederNetwork(design)
+        assert "x feeder" not in net.to_qasm()
+        net.overload("B-lift_1", 2.0)
+        for _ in range(200):
+            state = net.tick(0.1)
+        row = next(r for r in state["feeders"] if r["id"] == "B-lift_1")
+        assert row["tripped"] and row["current_a"] == 0
+        qasm = net.to_qasm()
+        assert "qubit[32] feeder;" in qasm and "x feeder[28];" in qasm
+        net.reset("B-lift_1")
+        assert "B-lift_1" not in net.tripped
+
+    def test_field_c_and_cli(self, capsys):
+        from ppc_sdk.fields import electrical
+        f = electrical()
+        assert f.notes and "フィーダー 32" in f.notes[0]
+        assert any(p.tag == "port_field_d" for p in f.prims)
+        assert sum(p.tag.startswith("msb_") and p.tag != "msb_incomer" for p in f.prims) == 32
+        assert cli_main(["lvsize"]) == 0
+        assert "判定 OK" in capsys.readouterr().out
+        assert cli_main(["lvsize", "--qasm"]) == 0
+        assert capsys.readouterr().out.startswith("OPENQASM 3.0;")

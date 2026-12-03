@@ -68,6 +68,7 @@ class Field:
     size: tuple[float, float]   # width (x), depth (y) in metres
     prims: tuple[Prim, ...] = field(default_factory=tuple)
     name: str = ""              # field name shown on the card and in `fields --list`
+    notes: tuple[str, ...] = ()  # design figures shown before the derived stats
 
     def bounds_ok(self) -> bool:
         w, d = self.size
@@ -82,7 +83,7 @@ class Field:
         tags = [p.tag for p in self.prims]
         windows = sum(t.startswith("window") for t in tags)
         if not windows:
-            return []
+            return list(self.notes)
         floors = len({t.split("_")[1] for t in tags if t.startswith("window")})
         fcus = sum(t.startswith("fcu") for t in tags)
         branches = sum(t.startswith("chw_branch") for t in tags)
@@ -100,7 +101,7 @@ class Field:
     def to_dict(self) -> dict:
         return {"id": self.field_id, "stats": self.stats(), "form": self.form, "discipline": self.discipline_ja,
                 "title": self.title_ja, "name": self.name, "task": self.task_ja, "size": list(self.size),
-                "prims": [p.to_dict() for p in self.prims]}
+                "notes": list(self.notes), "prims": [p.to_dict() for p in self.prims]}
 
 
 def _box(x, y, z, w, d, h, style="frame", tag=""):
@@ -309,29 +310,78 @@ def civil() -> Field:
 # ── (C) electrical: switchboard room and feeders ─────────────────────────────
 
 def electrical() -> Field:
-    W, D, H = 20.0, 10.0, 4.0
+    """Main switchboard MSB-1 with 32 feeders sized by ppc_sdk.lvsizing (30 input files).
+    Feeders leave on the cable tray to three ports: the PPC mansion riser (fields A/B),
+    the cooling plant (field D) and the roof/basement; a data port carries the
+    game-loop / QPU status bus."""
+    from ppc_sdk.lvsizing import size_design
+
+    design = size_design()
+    W, D, H = 24.0, 12.0, 4.5
     prims: list[Prim] = [
         _path([(0, D, 0), (0, D, H)]), _path([(0, D, H), (W, D, H)]), _path([(W, D, 0), (W, D, H)]),
         _path([(0, 0, 0), (0, D, 0)]), _path([(0, D, 0), (W, D, 0)]),
         _path([(0, 0, 0), (0, 0, H)], "muted"), _path([(0, 0, H), (0, D, H)], "muted"),
+        _path([(W, 0, 0), (W, D, 0)], "muted"), _path([(0, 0, 0), (W, 0, 0)], "muted"),
     ]
-    prims.append(_box(1.0, 7.6, 0, 2.0, 1.4, 2.2, "muted", tag="incomer"))
-    for i in range(5):
-        prims.append(_box(3.2 + i * 1.1, 7.6, 0, 1.0, 1.4, 2.2, "accent", tag=f"switchboard_{i}"))
-    tray = [(3.2, 9.4, 3.4), (18.5, 9.4, 3.4)]
-    prims.append(_path(tray, "muted", tag="cable_tray"))
-    loads = {"motor": (8.0, 2.5), "transformer": (13.0, 3.0), "panel": (18.5, 6.0)}
-    prims.append(_box(7.0, 1.8, 0, 2.0, 1.4, 1.0, tag="load_motor"))
-    prims.append(_box(12.0, 2.0, 0, 2.2, 2.0, 2.0, tag="load_transformer"))
-    prims.append(_box(18.8, 5.2, 0.8, 0.6, 1.6, 2.0, tag="load_panel"))
-    for i, (name, (lx, ly)) in enumerate(loads.items()):
-        sx = 3.7 + i * 1.1
-        prims.append(_path([(sx, 8.3, 2.2), (sx, 9.4, 3.4), (lx, 9.4, 3.4), (lx, ly, 3.4),
-                            (lx, ly, 2.0 if name != "motor" else 1.0)],
-                           "gold", flow=2.5, tag=f"feeder_{name}"))
-    return Field("electrical", "C", "電気", "配電盤と幹線",
-                 "接続負荷に対する配電盤・幹線レイアウトを設計する（低圧ケーブル選定）", (W, D), tuple(prims),
-                 name="PPC 配電室")
+    section_style = {"S1": "frame", "S2": "qpu", "S3": "gold", "S4": "accent"}
+    prims.append(_box(1.5, 9.6, 0, 1.0, 0.8, 2.2, "muted", tag="msb_incomer"))
+    tray_z, tray_y = 3.6, 11.2
+    prims.append(_path([(1.5, tray_y, tray_z), (22.5, tray_y, tray_z)], "muted", tag="cable_tray"))
+    cub_w = 0.55
+    xs: dict[str, float] = {}
+    for f in design.feeders:
+        sec = int(f.section[1]) - 1
+        slot = f.index - sec * 8
+        x = 2.7 + sec * (8 * cub_w + 0.3) + slot * cub_w
+        xs[f.feeder_id] = x + cub_w / 2
+        fid = f.feeder_id.lower().replace("-", "_")
+        prims.append(_box(x, 9.6, 0, cub_w - 0.05, 0.8, 2.2, section_style[f.section], tag=f"msb_{fid}"))
+        prims.append(_path([(x + cub_w / 2, 10.0, 2.2), (x + cub_w / 2, tray_y, tray_z)],
+                           section_style[f.section], tag=f"feeder_{fid}"))
+        limit = max([b.limit_pct for b in f.branches], default=f.limit_pct)
+        ratio = f.worst_total_vd_pct / limit
+        prims.append(_box(x + 0.12, 8.9, 0, 0.3, 0.2, max(0.05, 1.6 * ratio),
+                          "accent" if ratio >= 0.8 else "gold", tag=f"vd_{fid}"))
+    # bundles to the three ports
+    prims.append(_path([(xs["F08-FCU"], tray_y, tray_z), (0.6, tray_y, tray_z), (0.6, tray_y, H)],
+                       "frame", flow=2.0, tag="bundle_to_mansion"))
+    prims.append(_box(0.1, 10.6, 3.2, 0.4, 1.2, 1.2, "frame", tag="port_field_ab"))
+    prims.append(_path([(xs["D-chiller_1"], tray_y, tray_z), (23.4, tray_y, tray_z), (23.4, 5.6, tray_z),
+                        (23.4, 5.6, 3.0)], "gold", flow=2.0, tag="bundle_to_field_d"))
+    prims.append(_box(23.5, 4.8, 2.4, 0.4, 1.6, 1.4, "gold", tag="port_field_d"))
+    prims.append(_path([(xs["B-lift_1"], tray_y, tray_z), (21.6, tray_y, H)], "accent", flow=2.0,
+                       tag="bundle_to_roof_basement"))
+    prims.append(_path([(2.0, 9.6, 1.8), (2.0, 2.0, 0.05), (0.5, 2.0, 0.05), (0.5, 2.0, 1.6)],
+                       "qpu", flow=1.0, dashed=True, tag="qpu_game_loop_bus"))
+    prims.append(_box(0.1, 1.4, 1.0, 0.4, 1.2, 1.0, "qpu", tag="port_qpu_bus"))
+    prims.append(Prim("label", "frame", x=12.0, y=6.0, z=0.02, text="MSB-1  32 FEEDERS", dir="x", h=0.9,
+                      tag="field_name"))
+    prims.append(Prim("label", "gold", x=21.0, y=5.4, z=0.02, text="→ D", dir="x", h=1.0, tag="label_d"))
+    prims.append(Prim("label", "frame", x=2.6, y=12.0 - 1.3, z=0.02, text="← A/B", dir="x", h=0.7,
+                      tag="label_ab"))
+    prims.append(Prim("label", "qpu", x=3.2, y=3.0, z=0.02, text="QPU / GAME LOOP", dir="x", h=0.6,
+                      tag="label_qpu"))
+
+    worst_f = max(design.feeders, key=lambda f: f.vd_pct)
+    worst_t = max(design.feeders, key=lambda f: f.worst_total_vd_pct)
+    sys_ = design.system["vd_limits_pct"]
+    d_links = [f for f in design.feeders if f.link]
+    notes = (
+        f"入力ファイル {len(design.input_files)} / フィーダー {len(design.feeders)} / 分岐回路 {design.branch_count}",
+        f"電圧降下 最大: 幹線 {worst_f.vd_pct:.2f}%（{worst_f.feeder_id}, 限度 {sys_['feeder']}%）"
+        f" / 幹線+分岐 {worst_t.worst_total_vd_pct:.2f}%（{worst_t.feeder_id}, 限度 {sys_['total']['power']}%）",
+        f"需要 {design.demand_kw:.0f} kW（不等率 {design.system['diversity']}） → MSB {design.msb_current_a:.0f} A"
+        f" ≤ 受電 {design.switchboard['incomer_a']} A",
+        f"フィールドD連携 {len(d_links)} 回路（冷却機器 "
+        f"{sum(f.link['role'] == 'cooling_equipment' for f in d_links)} + 発熱ラック "
+        f"{sum(f.link['role'] == 'heat_source' for f in d_links)}）/ QPU {design.interfaces['qpu']['width']} bit",
+        "判定: " + ("全回路 OK" if design.ok else "NG あり"),
+    )
+    return Field("electrical", "C", "電気", "配電盤と幹線（低圧ケーブル選定）",
+                 "接続負荷に対する主配電盤・幹線レイアウト。32幹線と分岐回路を電圧降下限度内で選定し、"
+                 "ゲームループ／QPUとフィールドDに接続する", (W, D), tuple(prims),
+                 name="PPC 配電室 MSB-1", notes=notes)
 
 
 # ── (D) mechanical: cooling loop rejecting rack heat ─────────────────────────

@@ -4,6 +4,7 @@
     python -m ppc_sdk items                 list weapon-command items
     python -m ppc_sdk loadout ceo [--phase meeting] [--json]   show a role loadout and its codes
     python -m ppc_sdk fields [--js|--list]  four-form field layouts as JSON, fields.data.js, or names
+    python -m ppc_sdk lvsize [--json|--qasm] [--inputs DIR]   field C cable sizing (32 feeders)
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -92,6 +93,34 @@ def cmd_fields(args) -> int:
     else:
         sys.stdout.write(fields_data_js() if args.js else fields_json() + "\n")
     return 0
+
+
+def cmd_lvsize(args) -> int:
+    from ppc_sdk.lvsizing import DATA_DIR, FeederNetwork, size_design
+    design = size_design(Path(args.inputs) if args.inputs else DATA_DIR)
+    if args.json:
+        print(json.dumps(design.to_dict(), ensure_ascii=False, indent=2))
+        return 0 if design.ok else 1
+    if args.qasm:
+        sys.stdout.write(FeederNetwork(design).to_qasm())
+        return 0
+    print(f"■ {design.switchboard['name_ja']}  入力 {len(design.input_files)} ファイル  "
+          f"フィーダー {len(design.feeders)}  分岐回路 {design.branch_count}\n")
+    print("  #  feeder             kW   Ib(A)    In  cable        L(m)    VD%  +branch%  判定")
+    section = None
+    for f in design.feeders:
+        if f.section != section:
+            section = f.section
+            sec = next(s for s in design.switchboard["sections"] if s["id"] == section)
+            print(f"  ── {section} {sec['name_ja']}")
+        cable = f"{f.runs}x{f.mm2:g}mm²" if f.runs > 1 else f"{f.mm2:g}mm²"
+        link = f"  → D:{f.link['tag']}" if f.link else ""
+        print(f"  {f.index:>2} {f.feeder_id:<15} {f.kw:>6.1f} {f.ib_a:>7.1f} {f.in_a:>5}  {cable:<10} "
+              f"{f.length_m:>6.1f} {f.vd_pct:>6.2f} {f.worst_total_vd_pct:>8.2f}  "
+              f"{'OK' if f.ok else 'NG'}{link}")
+    print(f"\n  需要 {design.demand_kw:.0f} kW → {design.msb_current_a:.0f} A / 受電 "
+          f"{design.switchboard['incomer_a']} A   判定 {'OK' if design.ok else 'NG'}")
+    return 0 if design.ok else 1
 
 
 def cmd_keygen(args) -> int:
@@ -244,6 +273,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--js", action="store_true")
     p.add_argument("--list", action="store_true")
     p.set_defaults(func=cmd_fields)
+    p = sub.add_parser("lvsize", help="field C LV cable sizing")
+    p.add_argument("--inputs")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--qasm", action="store_true")
+    p.set_defaults(func=cmd_lvsize)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)
@@ -277,7 +311,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     func = getattr(args, "func", cmd_launcher)
     try:
         return func(args)
-    except (PackError, CodeError, KeyError, OSError) as exc:
+    except (PackError, CodeError, KeyError, OSError, ValueError) as exc:
         print(f"ppc_sdk: {exc}", file=sys.stderr)
         return 2
 

@@ -25,6 +25,9 @@
   canvas { width:100%; height:300px; display:block; }
   .card.tall { grid-column:1 / -1; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
   .card.tall canvas { height:640px; }
+  .card.wide { grid-column:1 / -1; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
+  .card.wide canvas { height:460px; }
+  @media (max-width:560px) { .card.wide { grid-template-columns:1fr; } .card.wide canvas { height:340px; } }
   @media (max-width:560px) { .card.tall { grid-template-columns:1fr; } .card.tall canvas { height:520px; } }
   .txt { padding:16px; }
   .chip { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
@@ -59,10 +62,10 @@ function rgba(hex, a) {
 function makeView(field) {
   const card = document.createElement('section');
   const tall = field.prims.some(p => (p.z || 0) + (p.h || 0) > 20);
-  card.className = tall ? 'card tall' : 'card';
+  card.className = tall ? 'card tall' : (field.notes && field.notes.length ? 'card wide' : 'card');
   const cv = document.createElement('canvas');
   const txt = document.createElement('div'); txt.className = 'txt';
-  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => t.replace(/(_[srf]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
+  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => /^(msb|feeder|vd)_/.test(t) ? t.split('_')[0] + '_*' : t.replace(/(_[srf]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
   txt.innerHTML = `<span class="chip">(${field.form}) ${field.discipline}</span>
     ${field.name ? `<div class="fname">${field.name}</div>` : ''}
     <h2>${field.title}</h2><p>${field.task}</p>
