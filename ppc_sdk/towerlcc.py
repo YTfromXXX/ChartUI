@@ -13,8 +13,10 @@ Per month and option
                       (hybrid below its dry-switch wet bulb); makeup = evap x c / (c - 1)
 Yearly costs escalate per the year files and are discounted at the project rate;
 capex + install at year 0, component replacements in their years, residual value
-credited at year 25. Results feed back to field C: an option whose fan power
-exceeds the C feeders for ct_fan_1/2 is flagged.
+credited at year 25. Results feed back to field C: an option whose tower power
+(fans + spray pump) exceeds the C feeders for ct_fan_1/2 is flagged. The index
+file may name a `selected` option (chosen for the project even if not cheapest);
+its premium over the cheapest option is reported.
 """
 
 from __future__ import annotations
@@ -78,10 +80,14 @@ def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: 
     resid = docs["08_residual.json"]["residual_fraction"]
     months = [v for k, v in sorted(docs.items()) if "_month_" in k]
     years = [v for k, v in sorted(docs.items()) if "_year_" in k]
-    names = docs["09_options_index.json"]["options"]
+    index = docs["09_options_index.json"]
+    names = index["options"]
+    selected = index.get("selected")
     options = {v["id"]: v for k, v in docs.items() if "_option_" in k}
     if len(months) != 12 or len(years) != proj["period_years"] or set(names) != set(options):
         raise LccError("inputs inconsistent: need 12 months, one file per year and every indexed option")
+    if selected is not None and selected not in options:
+        raise LccError(f"selected option {selected!r} is not indexed")
     peak = peak_kw if peak_kw is not None else peak_cooling_kw()
     c_fan = c_fan_kw if c_fan_kw is not None else c_fan_feeder_kw()
     r = proj["discount_rate"]
@@ -103,6 +109,7 @@ def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: 
                 makeup += evap_m3 * o["cycles"] / (o["cycles"] - 1)
         annual = {"fan_kwh": round(energy_fan), "chiller_kwh": round(energy_chiller), "makeup_m3": round(makeup, 1)}
         npv = o["capex_jpy"] + o["install_jpy"]
+        tower_kw = o["fan_kw"] + o["spray_pump_kw"]
         bd = {"capex+install": npv, "energy": 0.0, "water": 0.0, "maintenance": 0.0, "components": 0.0,
               "residual": 0.0}
         esc = {"power": 1.0, "water": 1.0, "labour": 1.0}
@@ -126,8 +133,11 @@ def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: 
         bd["residual"] = -credit
         npv -= credit
         results.append(OptionResult(oid, o["name_ja"], o["capex_jpy"], round(npv),
-                                    annual, {k: round(v) for k, v in bd.items()}, o["fan_kw"],
-                                    o["fan_kw"] <= c_fan + 1e-9))
+                                    annual, {k: round(v) for k, v in bd.items()}, tower_kw,
+                                    tower_kw <= c_fan + 1e-9))
     results.sort(key=lambda x: x.npv_jpy)
+    sel = next(o for o in results if o.option_id == (selected or results[0].option_id))
     return {"files": len(files), "period_years": proj["period_years"], "discount_rate": r, "peak_cooling_kw": round(peak, 1),
-            "c_fan_feeder_kw": c_fan, "options": results, "recommended": results[0].option_id}
+            "c_fan_feeder_kw": c_fan, "options": results, "recommended": results[0].option_id,
+            "selected": sel.option_id, "selected_premium_jpy": sel.npv_jpy - results[0].npv_jpy,
+            "selected_c_feeder_ok": sel.c_feeder_ok}

@@ -819,3 +819,46 @@ class TestTowerLcc:
     def test_cli(self, capsys):
         assert cli_main(["towerlcc"]) == 0
         assert "推奨" in capsys.readouterr().out
+
+
+# ── hybrid tower selected → field C ct_fan feeders upgraded ──────────────────
+
+class TestHybridFeederUpgrade:
+    def test_c_feeders_upgraded_and_resized(self):
+        from ppc_sdk.lvsizing import size_design
+        d = size_design()
+        ups = [f for f in d.feeders if f.upgraded_from]
+        assert [f.feeder_id for f in ups] == ["D-ct_fan_1", "D-ct_fan_2"]
+        for f in ups:
+            assert f.kw > f.upgraded_from["kw"] and f.mm2 >= f.upgraded_from["mm2"]
+            assert f.upgraded_from["for_option"] == "hybrid" and f.ok
+        assert len(d.feeders) == 32 and len(d.input_files) == 30 and d.ok
+
+    def test_hybrid_selected_and_fits_c(self):
+        from ppc_sdk.towerlcc import evaluate
+        r = evaluate(peak_kw=409.2)
+        by = {o.option_id: o for o in r["options"]}
+        assert r["selected"] == "hybrid" and r["recommended"] == "open_circuit"
+        assert r["c_fan_feeder_kw"] == pytest.approx(37.0)
+        assert by["hybrid"].fan_kw_total == pytest.approx(37.0)          # fans + spray pump
+        assert by["hybrid"].c_feeder_ok and not by["closed_circuit"].c_feeder_ok
+        assert r["selected_premium_jpy"] == by["hybrid"].npv_jpy - by["open_circuit"].npv_jpy > 0
+
+    def test_upgrade_must_increase_load(self, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.lvsizing import DATA_DIR, DesignError, size_design
+        _sh.copytree(DATA_DIR, tmp_path / "c")
+        p = tmp_path / "c/22_d_ct_fan_1.json"
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        doc["feeders"][0]["upgrade"]["from_kw"] = 20
+        p.write_text(json.dumps(doc), encoding="utf-8")
+        with pytest.raises(DesignError):
+            size_design(tmp_path / "c")
+
+    def test_drawn_on_fields_c_and_d(self):
+        from ppc_sdk.fields import electrical, mechanical
+        c_tags = {p.tag for p in electrical().prims}
+        assert {"upgrade_d_ct_fan_1", "upgrade_d_ct_fan_2"} <= c_tags
+        d = mechanical()
+        assert {"spray_pump_1", "spray_pump_2"} <= {p.tag for p in d.prims}
+        assert any("増強済" in n and "適合" in n for n in d.notes)

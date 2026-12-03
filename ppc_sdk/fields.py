@@ -413,7 +413,10 @@ def electrical() -> Field:
         fid = f.feeder_id.lower().replace("-", "_")
         prims.append(_box(x, 9.6, 0, cub_w - 0.05, 0.8, 2.2, section_style[f.section], tag=f"msb_{fid}"))
         prims.append(_path([(x + cub_w / 2, 10.0, 2.2), (x + cub_w / 2, tray_y, tray_z)],
-                           section_style[f.section], tag=f"feeder_{fid}"))
+                           "accent" if f.upgraded_from else section_style[f.section],
+                           flow=1.5 if f.upgraded_from else 0.0, tag=f"feeder_{fid}"))
+        if f.upgraded_from:
+            prims.append(_box(x, 9.5, 2.2, cub_w - 0.05, 0.9, 0.12, "accent", tag=f"upgrade_{fid}"))
         limit = max([b.limit_pct for b in f.branches], default=f.limit_pct)
         ratio = f.worst_total_vd_pct / limit
         prims.append(_box(x + 0.12, 8.9, 0, 0.3, 0.2, max(0.05, 1.6 * ratio),
@@ -451,6 +454,10 @@ def electrical() -> Field:
         f"フィールドD連携 {len(d_links)} 回路（冷却機器 "
         f"{sum(f.link['role'] == 'cooling_equipment' for f in d_links)} + 発熱ラック "
         f"{sum(f.link['role'] == 'heat_source' for f in d_links)}）/ QPU {design.interfaces['qpu']['width']} bit",
+        *(f"幹線増強 {f.feeder_id}（{f.upgraded_from['for_option']} 冷却塔用）: {f.upgraded_from['kw']:g} → {f.kw:g} kW、"
+          f"{f.upgraded_from['mm2']:g} → {f.mm2:g} mm²、遮断器 {f.upgraded_from['in_a']} → {f.in_a} A、"
+          f"VD {f.upgraded_from['vd_pct']:.2f} → {f.vd_pct:.2f}%"
+          for f in design.feeders if f.upgraded_from),
         "判定: " + ("全回路 OK" if design.ok else "NG あり"),
     )
     return Field("electrical", "C", "電気", "配電盤と幹線（低圧ケーブル選定）",
@@ -536,9 +543,14 @@ def mechanical() -> Field:
 
     from ppc_sdk.towerlcc import evaluate
     lcc = evaluate(peak_kw=plant.design_capacity_kw)
-    best = lcc["options"][0]
+    best = next(o for o in lcc["options"] if o.option_id == lcc["selected"])
     prims.append(Prim("label", "gold", x=20.2, y=13.4, z=0.02, text=f"LCC25 {best.option_id.upper()}",
                       dir="x", h=0.55, tag="label_tower_lcc"))
+    if best.option_id == "hybrid":                       # adiabatic spray pumps on the C ct_fan feeders
+        for i in range(2):
+            prims.append(_box(18.2 + i * 2.4, 12.7, 0, 0.8, 0.6, 0.6, "accent", tag=f"spray_pump_{i + 1}"))
+            prims.append(_path([(18.6 + i * 2.4, 12.7, 0.6), (18.6 + i * 2.4, 12.6, 2.6)], "qpu", flow=1.0,
+                               tag=f"spray_line_{i + 1}"))
     run = plant.run(60)
     bq, ba = bench_row("qwerty", q.space_u), bench_row("azerty", a.space_u)
     notes = (
@@ -553,8 +565,11 @@ def mechanical() -> Field:
         f"（ラック {run[-1]['rack_heat_kw']:g}）、C へ冷却需要 {run[-1]['cooling_demand']:.2f}",
         f"冷却塔 25年LCC（入力 {lcc['files']} ファイル・割引率 {lcc['discount_rate']:.0%}）: "
         + " / ".join(f"{o.name} ¥{o.npv_jpy / 1e6:.1f}M" + ("" if o.c_feeder_ok else "※") for o in lcc["options"]),
-        f"推奨 {best.name}: 年間 ファン {best.annual['fan_kwh']:,} kWh・冷凍機 {best.annual['chiller_kwh']:,} kWh・"
-        f"補給水 {best.annual['makeup_m3']:,} m³。※ = ファン {lcc['c_fan_feeder_kw']:g} kW 超で C 幹線の増強が必要",
+        f"採用 {best.name}（最安比 +¥{lcc['selected_premium_jpy'] / 1e6:.2f}M）: 年間 ファン {best.annual['fan_kwh']:,} kWh・"
+        f"冷凍機 {best.annual['chiller_kwh']:,} kWh・補給水 {best.annual['makeup_m3']:,} m³",
+        f"C 幹線 ct_fan 計 {lcc['c_fan_feeder_kw']:g} kW（増強済）≥ 塔動力 {best.fan_kw_total:g} kW"
+        f"（ファン+散水ポンプ）: " + ("適合" if best.c_feeder_ok else "不足")
+        + "。※ = この幹線では不足する方式",
     )
     return Field("mechanical", "D", "機械", "冷却ループ（QWERTY / AZERTY 冷却装置）",
                  "Cのラック発熱とAのFCU負荷を受け、キー配列型の冷却装置2台をゲームループで制御。"

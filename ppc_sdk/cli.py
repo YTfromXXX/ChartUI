@@ -119,6 +119,8 @@ def cmd_lvsize(args) -> int:
             print(f"  ── {section} {sec['name_ja']}")
         cable = f"{f.runs}x{f.mm2:g}mm²" if f.runs > 1 else f"{f.mm2:g}mm²"
         link = f"  → D:{f.link['tag']}" if f.link else ""
+        if f.upgraded_from:
+            link += f"  ↑増強 {f.upgraded_from['mm2']:g}→{f.mm2:g}mm²（{f.upgraded_from['for_option']}）"
         print(f"  {f.index:>2} {f.feeder_id:<15} {f.kw:>6.1f} {f.ib_a:>7.1f} {f.in_a:>5}  {cable:<10} "
               f"{f.length_m:>6.1f} {f.vd_pct:>6.2f} {f.worst_total_vd_pct:>8.2f}  "
               f"{'OK' if f.ok else 'NG'}{link}")
@@ -209,8 +211,11 @@ def cmd_towerlcc(args) -> int:
         bd = o.breakdown
         print(f"  {o.name:<18} NPV ¥{o.npv_jpy:>13,}   初期 ¥{bd['capex+install']:,}  電力 ¥{bd['energy']:,}"
               f"  水 ¥{bd['water']:,}  保守 ¥{bd['maintenance']:,}  部品 ¥{bd['components']:,}"
-              + ("" if o.c_feeder_ok else f"   ! ファン {o.fan_kw_total:g} kW > C 幹線 {r['c_fan_feeder_kw']:g} kW"))
-    print(f"  推奨: {r['recommended']}")
+              + ("" if o.c_feeder_ok else f"   ! 塔動力 {o.fan_kw_total:g} kW > C 幹線 {r['c_fan_feeder_kw']:g} kW"))
+    print(f"  推奨（最安）: {r['recommended']}")
+    if r["selected"] != r["recommended"]:
+        print(f"  採用: {r['selected']}（最安比 +¥{r['selected_premium_jpy']:,}、C 幹線 "
+              + ("適合" if r["selected_c_feeder_ok"] else "不足") + "）")
     return 0
 
 

@@ -82,6 +82,7 @@ class FeederResult:
     category: str
     branches: list[BranchResult] = field(default_factory=list)
     link: dict | None = None
+    upgraded_from: dict | None = None
 
     @property
     def worst_total_vd_pct(self) -> float:
@@ -247,6 +248,27 @@ def _size_branch(b: dict, feeder_vd: float, system: dict, catalogue: list[Cable]
     return None
 
 
+def _size_feeder(index: int, section: str, fd: dict, kw: float, length: float, k: float, k_amb: float,
+                 system: dict, catalogue: list[Cable]) -> FeederResult:
+    fid = fd["id"]
+    ib = design_current(kw, fd["phases"], fd["pf"], system)
+    in_a = breaker_rating(ib, system)
+    limit = min(system["vd_limits_pct"]["feeder"], system["vd_limits_pct"]["total"][fd["category"]])
+    for runs, c in _candidates(catalogue, system["max_parallel_runs"]):
+        if runs * c.iz_a * k < in_a:
+            continue
+        vd = voltage_drop_pct(ib, length, c, runs, fd["phases"], fd["pf"], system)
+        if vd > limit:
+            continue
+        branches = [_size_branch(b, vd, system, catalogue, k_amb) for b in fd.get("branches", [])]
+        if any(b is None for b in branches):
+            continue
+        return FeederResult(index, fid, fd["name_ja"], section, kw, fd["pf"], fd["phases"],
+                            length, round(ib, 1), in_a, c.mm2, runs, round(runs * c.iz_a * k, 1),
+                            round(vd, 3), limit, fd["category"], branches, fd.get("link"))
+    raise DesignError(f"{fid}: no cable meets ampacity and voltage-drop limits")
+
+
 def size_design(data_dir: Path = DATA_DIR) -> Design:
     base, raw, files = load_inputs(data_dir)
     system, routes = base["system"], base["routes"]["routes"]
@@ -275,25 +297,15 @@ def size_design(data_dir: Path = DATA_DIR) -> Design:
         route = routes[fd["route"]]
         length = route["base_m"] + route["per_floor_m"] * (fd["_floor"] - 1) + fd.get("extra_m", 0)
         k = k_amb * _lookup(der["grouping_factor"], int(route["tray_group"]))
-        ib = design_current(fd["kw"], fd["phases"], fd["pf"], system)
-        in_a = breaker_rating(ib, system)
-        limit = min(system["vd_limits_pct"]["feeder"], system["vd_limits_pct"]["total"][fd["category"]])
-        chosen = None
-        for runs, c in _candidates(catalogue, system["max_parallel_runs"]):
-            if runs * c.iz_a * k < in_a:
-                continue
-            vd = voltage_drop_pct(ib, length, c, runs, fd["phases"], fd["pf"], system)
-            if vd > limit:
-                continue
-            branches = [_size_branch(b, vd, system, catalogue, k_amb) for b in fd.get("branches", [])]
-            if any(b is None for b in branches):
-                continue
-            chosen = FeederResult(index, fid, fd["name_ja"], section, fd["kw"], fd["pf"], fd["phases"],
-                                  length, round(ib, 1), in_a, c.mm2, runs, round(runs * c.iz_a * k, 1),
-                                  round(vd, 3), limit, fd["category"], branches, link)
-            break
-        if chosen is None:
-            raise DesignError(f"{fid}: no cable meets ampacity and voltage-drop limits")
+        chosen = _size_feeder(index, section, fd, fd["kw"], length, k, k_amb, system, catalogue)
+        up = fd.get("upgrade")
+        if up:
+            if up["from_kw"] >= fd["kw"]:
+                raise DesignError(f"{fid}: upgrade must increase kW ({up['from_kw']} -> {fd['kw']})")
+            before = _size_feeder(index, section, fd, up["from_kw"], length, k, k_amb, system, catalogue)
+            chosen.upgraded_from = {"kw": up["from_kw"], "in_a": before.in_a, "mm2": before.mm2,
+                                    "runs": before.runs, "vd_pct": before.vd_pct,
+                                    "for_option": up.get("for_option")}
         results.append(chosen)
     return Design(system, base["switchboard"], iface, results, files)
 
