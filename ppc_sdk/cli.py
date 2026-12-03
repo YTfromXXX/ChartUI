@@ -1,0 +1,248 @@
+"""``python -m ppc_sdk`` — PPC game launcher and story-pack tooling.
+
+    python -m ppc_sdk                       launcher: pick an installed pack and chapter
+    python -m ppc_sdk items                 list weapon-command items
+    python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
+    python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
+    python -m ppc_sdk verify FILE
+    python -m ppc_sdk play FILE [--chapter ID] [--phase action|meeting|update] [--json]
+    python -m ppc_sdk fetch --server URL    download + verify packs from a PinkPop server
+
+Trusted signer keys come from --trust, $PPC_TRUSTED_KEYS (comma-separated)
+and ~/.config/pinkpop/ppc_trusted_keys (one hex key per line).
+Installed packs live in $PPC_PACKS_DIR or ~/.local/share/pinkpop/ppc_packs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ipaddress
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Sequence
+
+from ppc_sdk import SDK_VERSION
+from ppc_sdk.adapters import default_registry
+from ppc_sdk.codes import CodeError, Phase, parse
+from ppc_sdk.items import builtin_catalog
+from ppc_sdk.runtime import apply_codes
+from ppc_sdk.storypack import (
+    MAX_TOTAL_BYTES, PackError, StoryPack, build_pack, generate_private_key,
+    load_pack, load_pack_file, load_private_key, private_key_pem, public_key_hex,
+)
+
+PHASES = {"action": Phase.ACTION_PHASE, "meeting": Phase.MEETING_PHASE,
+          "update": Phase.UPDATE_CLIENT_ROLE_STATE}
+
+
+def packs_home() -> Path:
+    return Path(os.getenv("PPC_PACKS_DIR", Path.home() / ".local/share/pinkpop/ppc_packs"))
+
+
+def trusted_keys(extra: Sequence[str] = ()) -> set[str]:
+    keys = {k.strip().lower() for k in extra if k.strip()}
+    keys |= {k.strip().lower() for k in os.getenv("PPC_TRUSTED_KEYS", "").split(",") if k.strip()}
+    conf = Path.home() / ".config/pinkpop/ppc_trusted_keys"
+    if conf.is_file():
+        keys |= {ln.strip().lower() for ln in conf.read_text().splitlines()
+                 if ln.strip() and not ln.startswith("#")}
+    return keys
+
+
+# ── commands ──────────────────────────────────────────────────────────────────
+
+def cmd_items(_args) -> int:
+    for item in builtin_catalog():
+        print(f"{item.index:04X}  {item.item_id:<14} {item.name_ja}  "
+              f"[{item.category.value}, {item.asset.texture_px}px, ≤{item.asset.triangle_budget:,} tris]")
+        for i, action in enumerate(item.actions):
+            params = ", ".join(f"{p.name}={p.minimum}..{p.maximum}" for p in action.params)
+            print(f"        {i:02X} {action.action_id:<16} {action.name_ja}" + (f"  ({params})" if params else ""))
+    return 0
+
+
+def cmd_keygen(args) -> int:
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pem_path = out / "ppc-signing-key.pem"
+    if pem_path.exists():
+        print(f"refusing to overwrite {pem_path}", file=sys.stderr)
+        return 1
+    key = generate_private_key()
+    fd = os.open(pem_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(private_key_pem(key))
+    (out / "ppc-signing-key.pub").write_text(public_key_hex(key) + "\n")
+    print(f"private key: {pem_path}  (keep it offline; never commit it)")
+    print(f"public key:  {public_key_hex(key)}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    key = load_private_key(Path(args.key).read_bytes())
+    path = build_pack(Path(args.source), key, Path(args.out))
+    print(f"built {path}  signer {public_key_hex(key)}")
+    return 0
+
+
+def _load(path: str, trust: Sequence[str]) -> StoryPack:
+    return load_pack_file(Path(path), trusted_keys(trust))
+
+
+def cmd_verify(args) -> int:
+    pack = _load(args.file, args.trust)
+    print(f"OK  {pack.pack_id} {pack.version}  「{pack.title}」  chapters: "
+          + ", ".join(c.chapter_id for c in pack.chapters))
+    print(f"    signer {pack.signer}\n    sha256 {pack.sha256}")
+    return 0
+
+
+def play_chapter(pack: StoryPack, chapter_id: str | None, phase: Phase) -> dict:
+    chapter = pack.chapter(chapter_id) if chapter_id else pack.chapters[0]
+    result = apply_codes(parse(chapter.codes), builtin_catalog(), phase)
+    payload = default_registry().for_session("ppc-native", online=True).deliver(result.wheel, result.events)
+    return {"pack": pack.pack_id, "version": pack.version, "chapter": chapter.chapter_id,
+            "title": chapter.title, "story": chapter.story, "phase": phase.name,
+            "skipped_lines": result.skipped_lines, **payload}
+
+
+def _print_play(view: dict) -> None:
+    catalog = builtin_catalog()
+    print(f"\n■ {view['title']}  ({view['pack']} {view['version']} / {view['phase']})\n")
+    print(f"  {view['story']}\n")
+    print("  武器コマンド:")
+    for cmd in view["commands"]:
+        item = catalog.get(cmd["item"])
+        params = " ".join(f"{k}={v}" for k, v in cmd["params"].items())
+        print(f"   [{cmd['slot']}] {item.name_ja} → {cmd['action'] or '—'} {params}")
+    if view["story_events"]:
+        print(f"  ストーリーイベント: {view['story_events']}")
+
+
+def cmd_play(args) -> int:
+    view = play_chapter(_load(args.file, args.trust), args.chapter, PHASES[args.phase])
+    if args.json:
+        print(json.dumps(view, ensure_ascii=False, indent=2))
+    else:
+        _print_play(view)
+    return 0
+
+
+def _check_server_url(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme == "https":
+        return url.rstrip("/")
+    host = parts.hostname or ""
+    try:
+        loopback = host == "localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback = False
+    if parts.scheme == "http" and loopback:
+        return url.rstrip("/")
+    raise PackError("server must be https://, or http:// on loopback")
+
+
+def _get(url: str, limit: int) -> bytes:
+    with urllib.request.urlopen(url, timeout=15) as resp:  # noqa: S310 - scheme checked
+        data = resp.read(limit + 1)
+    if len(data) > limit:
+        raise PackError(f"response from {url} exceeds {limit} bytes")
+    return data
+
+
+def cmd_fetch(args) -> int:
+    base = _check_server_url(args.server)
+    keys = trusted_keys(args.trust)
+    listing = json.loads(_get(f"{base}/api/v1/ppc/packs", 1024 * 1024))
+    dest = Path(args.dest) if args.dest else packs_home()
+    dest.mkdir(parents=True, exist_ok=True)
+    for summary in listing.get("packs", []):
+        pid = urllib.parse.quote(str(summary["pack_id"]), safe="")
+        data = _get(f"{base}/api/v1/ppc/packs/{pid}/download", MAX_TOTAL_BYTES)
+        pack = load_pack(data, keys)                    # client-side verification
+        target = dest / f"{pack.pack_id}-{pack.version}.ppcpack"
+        target.write_bytes(data)
+        print(f"installed {target.name}  「{pack.title}」")
+    return 0
+
+
+def cmd_launcher(args) -> int:
+    keys = trusted_keys(getattr(args, "trust", ()))
+    home = packs_home()
+    packs: list[StoryPack] = []
+    for path in sorted(home.glob("*.ppcpack")) if home.is_dir() else []:
+        try:
+            packs.append(load_pack_file(path, keys))
+        except PackError as exc:
+            print(f"  ! {path.name}: {exc}", file=sys.stderr)
+    print(f"PPC ゲームランチャー  (SDK {SDK_VERSION})   {home}")
+    if not packs:
+        print("インストール済みのストーリーパックがありません。"
+              "`python -m ppc_sdk fetch --server URL` で取得してください。")
+        return 0
+    for i, pack in enumerate(packs, 1):
+        print(f"  {i}. {pack.title}  ({pack.pack_id} {pack.version})")
+    choice = input("パック番号 > ").strip()
+    if not choice.isdigit() or not 1 <= int(choice) <= len(packs):
+        print("中止しました")
+        return 1
+    pack = packs[int(choice) - 1]
+    for i, c in enumerate(pack.chapters, 1):
+        print(f"  {i}. {c.title}")
+    choice = input("章番号 > ").strip()
+    if not choice.isdigit() or not 1 <= int(choice) <= len(pack.chapters):
+        print("中止しました")
+        return 1
+    _print_play(play_chapter(pack, pack.chapters[int(choice) - 1].chapter_id, Phase.ACTION_PHASE))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ppc_sdk", description="PPC game launcher and SDK tools")
+    sub = parser.add_subparsers(dest="cmd")
+
+    sub.add_parser("items", help="list weapon-command items").set_defaults(func=cmd_items)
+    p = sub.add_parser("keygen", help="create a signing key")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_keygen)
+    p = sub.add_parser("build", help="sign a pack source directory")
+    p.add_argument("source")
+    p.add_argument("--key", required=True)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_build)
+    for name, func in (("verify", cmd_verify), ("play", cmd_play)):
+        p = sub.add_parser(name)
+        p.add_argument("file")
+        p.add_argument("--trust", action="append", default=[])
+        if name == "play":
+            p.add_argument("--chapter")
+            p.add_argument("--phase", choices=sorted(PHASES), default="action")
+            p.add_argument("--json", action="store_true")
+        p.set_defaults(func=func)
+    p = sub.add_parser("fetch", help="download and verify packs from a server")
+    p.add_argument("--server", required=True)
+    p.add_argument("--dest")
+    p.add_argument("--trust", action="append", default=[])
+    p.set_defaults(func=cmd_fetch)
+    p = sub.add_parser("launcher", help="interactive launcher (default)")
+    p.add_argument("--trust", action="append", default=[])
+    p.set_defaults(func=cmd_launcher)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    func = getattr(args, "func", cmd_launcher)
+    try:
+        return func(args)
+    except (PackError, CodeError, KeyError, OSError) as exc:
+        print(f"ppc_sdk: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

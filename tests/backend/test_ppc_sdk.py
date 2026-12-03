@@ -1,0 +1,405 @@
+"""Tests for the PPC SDK: items, Action-Replay-style codes, runtime, adapters,
+signed story packs, the distribution API and the launcher CLI."""
+
+from __future__ import annotations
+
+import io
+import json
+import shutil
+import stat
+import zipfile
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from ppc_sdk.adapters import AdapterInfo, AdapterRegistry, Integration, PPCNativeAdapter, default_registry
+from ppc_sdk.cli import _check_server_url, main as cli_main
+from ppc_sdk.codes import CodeError, CodeLine, Op, Phase, encode, parse, set_param_value
+from ppc_sdk.items import ActionSpec, AssetSpec, ItemCatalog, ItemCategory, ItemSpec, builtin_catalog
+from ppc_sdk.runtime import ActionRecorder, CommandWheel, apply_codes, verify_replay
+from ppc_sdk.storypack import (
+    PackError, build_pack, canonical_manifest, generate_private_key, load_pack,
+    private_key_pem, public_key_hex,
+)
+
+REPO = Path(__file__).resolve().parents[2]
+SAMPLE = REPO / "ppc_sdk" / "samples" / "amagi-prologue"
+
+
+@pytest.fixture(autouse=True)
+def _tokens(monkeypatch):
+    monkeypatch.setenv("CURE_API_TOKENS", json.dumps({"t" * 40: "viewer"}))
+    monkeypatch.delenv("PPC_TRUSTED_KEYS", raising=False)
+
+
+@pytest.fixture(scope="module")
+def key():
+    return generate_private_key()
+
+
+@pytest.fixture
+def pack_bytes(key, tmp_path) -> bytes:
+    return build_pack(SAMPLE, key, tmp_path / "amagi.ppcpack").read_bytes()
+
+
+def _rezip(data: bytes, edit) -> bytes:
+    """Rewrite a pack's members through edit(dict name->bytes)."""
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        members = {n: z.read(n) for n in z.namelist()}
+    edit(members)
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        for name, body in members.items():
+            z.writestr(name, body)
+    return out.getvalue()
+
+
+GIVE_IGNITE = [
+    CodeLine(Op.GIVE_ITEM, 0x0001, 0, 0),
+    CodeLine(Op.BIND_ACTION, 0x0001, 1, 0),
+    CodeLine(Op.SET_PARAM, 0x0001, 1, set_param_value(0, 7)),
+]
+
+
+# ── items ─────────────────────────────────────────────────────────────────────
+
+class TestItems:
+    def test_builtin_items(self):
+        cat = builtin_catalog()
+        assert [i.item_id for i in cat] == ["oil_lighter", "laptop", "tarot_card", "toy_airplane"]
+        assert cat.get("oil_lighter").asset.texture_px == 4096
+        assert cat.by_index(3).name_ja == "タロットカード"
+
+    def test_no_brand_names(self):
+        names = " ".join(i.name_ja + i.item_id for i in builtin_catalog()).lower()
+        assert "zippo" not in names
+
+    def test_duplicate_index_rejected(self):
+        cat = builtin_catalog()
+        dup = ItemSpec("other", 0x0001, "x", ItemCategory.CARD,
+                       AssetSpec("x.glb", 512, 10), (ActionSpec("use", "使う"),))
+        with pytest.raises(ValueError):
+            cat.register(dup)
+
+    @pytest.mark.parametrize("model", ["../x.glb", "a/x.glb", "x.fbx"])
+    def test_asset_paths_checked(self, model):
+        with pytest.raises(ValueError):
+            AssetSpec(model, 1024, 10)
+
+    def test_item_needs_actions(self):
+        with pytest.raises(ValueError):
+            ItemSpec("bare", 9, "x", ItemCategory.CARD, AssetSpec("x.glb", 512, 10), ())
+
+
+# ── codes ─────────────────────────────────────────────────────────────────────
+
+class TestCodes:
+    def test_round_trip(self):
+        text = encode(GIVE_IGNITE)
+        assert text.splitlines()[0] == "01000100 00000000"
+        assert text.splitlines()[-1].startswith("FF000000 ")
+        assert parse(text) == GIVE_IGNITE
+
+    def test_lowercase_and_blank_lines_ok(self):
+        assert parse("\n" + encode(GIVE_IGNITE).lower() + "\n\n") == GIVE_IGNITE
+
+    def test_typo_caught_by_checksum(self):
+        text = encode(GIVE_IGNITE)
+        bad = text.replace("00000007", "00000008")
+        with pytest.raises(CodeError, match="checksum"):
+            parse(bad)
+
+    def test_missing_end(self):
+        with pytest.raises(CodeError, match="END"):
+            parse("\n".join(encode(GIVE_IGNITE).splitlines()[:-1]))
+
+    def test_unknown_opcode(self):
+        with pytest.raises(CodeError, match="opcode"):
+            parse("7F000000 00000000\nFF000000 00000000")
+
+    @pytest.mark.parametrize("line", ["0100010000000000", "01000100 0000000", "ZZ000100 00000000"])
+    def test_bad_format(self, line):
+        with pytest.raises(CodeError):
+            parse(line)
+
+    def test_too_many_lines(self):
+        with pytest.raises(CodeError):
+            encode([CodeLine(Op.STORY_EVENT, value=i) for i in range(64)])
+
+    def test_if_phase_cannot_be_last(self):
+        with pytest.raises(CodeError, match="IF_PHASE"):
+            parse(encode([CodeLine(Op.STORY_EVENT, value=1), CodeLine(Op.IF_PHASE, value=1)]))
+
+    def test_end_only_added_by_encode(self):
+        with pytest.raises(CodeError):
+            encode([CodeLine(Op.END)])
+
+
+# ── runtime ───────────────────────────────────────────────────────────────────
+
+class TestRuntime:
+    def test_apply(self):
+        r = apply_codes(GIVE_IGNITE, builtin_catalog(), Phase.ACTION_PHASE)
+        slot = r.wheel.slots[0]
+        assert (slot.item_id, slot.action_id, slot.params) == ("oil_lighter", "ignite", {"flame_height": 7})
+
+    def test_if_phase(self):
+        lines = GIVE_IGNITE[:2] + [CodeLine(Op.IF_PHASE, value=Phase.MEETING_PHASE), GIVE_IGNITE[2]]
+        action = apply_codes(lines, builtin_catalog(), Phase.ACTION_PHASE)
+        meeting = apply_codes(lines, builtin_catalog(), Phase.MEETING_PHASE)
+        assert action.wheel.slots[0].params == {"flame_height": 3}   # default
+        assert action.skipped_lines == [4]
+        assert meeting.wheel.slots[0].params == {"flame_height": 7}
+
+    @pytest.mark.parametrize("bad, msg", [
+        (CodeLine(Op.GIVE_ITEM, 0x0099, 0, 0), "no item"),
+        (CodeLine(Op.GIVE_ITEM, 0x0001, 0, 8), "slot"),
+        (CodeLine(Op.BIND_ACTION, 0x0001, 9, 0), "no action"),
+        (CodeLine(Op.BIND_ACTION, 0x0002, 0, 0), "does not hold"),
+        (CodeLine(Op.SET_PARAM, 0x0001, 1, set_param_value(0, 11)), "outside"),
+        (CodeLine(Op.SET_PARAM, 0x0001, 1, set_param_value(1, 1)), "no param"),
+        (CodeLine(Op.SET_PARAM, 0x0003, 0, set_param_value(0, 1)), "no slot"),
+        (CodeLine(Op.IF_PHASE, value=9), "unknown phase"),
+    ])
+    def test_rejects(self, bad, msg):
+        lines = GIVE_IGNITE[:2] + [bad, CodeLine(Op.STORY_EVENT, value=1)]
+        with pytest.raises(CodeError, match=msg):
+            apply_codes(lines, builtin_catalog(), Phase.ACTION_PHASE)
+
+    def test_all_or_nothing(self):
+        wheel = CommandWheel()
+        with pytest.raises(CodeError):
+            apply_codes(GIVE_IGNITE + [CodeLine(Op.GIVE_ITEM, 0x0099, 0, 1)],
+                        builtin_catalog(), Phase.ACTION_PHASE, wheel)
+        assert wheel.slots[0].item_id is None
+
+    def test_replay_chain(self):
+        wheel = apply_codes(GIVE_IGNITE, builtin_catalog(), Phase.ACTION_PHASE).wheel
+        rec = ActionRecorder()
+        rec.record(1, wheel, 0)
+        rec.record(5, wheel, 0)
+        exported = rec.export()
+        assert len(verify_replay(exported)) == 2
+        exported[0]["params"]["flame_height"] = 10
+        with pytest.raises(ValueError, match="chain"):
+            verify_replay(exported)
+
+    def test_recorder_guards(self):
+        wheel = apply_codes(GIVE_IGNITE, builtin_catalog(), Phase.ACTION_PHASE).wheel
+        rec = ActionRecorder()
+        with pytest.raises(ValueError):
+            rec.record(0, wheel, 1)          # empty slot
+        rec.record(5, wheel, 0)
+        with pytest.raises(ValueError):
+            rec.record(4, wheel, 0)          # time going backwards
+
+
+# ── adapters ──────────────────────────────────────────────────────────────────
+
+class _ModAdapter:
+    def __init__(self, info):
+        self.info = info
+
+    def deliver(self, wheel, events):
+        return {}
+
+
+class TestAdapters:
+    def test_native_online(self):
+        reg = default_registry()
+        adapter = reg.for_session("ppc-native", online=True)
+        wheel = apply_codes(GIVE_IGNITE, builtin_catalog(), Phase.ACTION_PHASE).wheel
+        payload = adapter.deliver(wheel, [3])
+        assert payload["commands"] == [{"slot": 0, "item": "oil_lighter", "action": "ignite",
+                                        "params": {"flame_height": 7}}]
+        assert payload["story_events"] == [3]
+
+    def test_mod_api_offline_by_default(self):
+        reg = AdapterRegistry()
+        reg.register(_ModAdapter(AdapterInfo("some-game", Integration.OFFICIAL_MOD_API)))
+        assert reg.for_session("some-game", online=False)
+        with pytest.raises(PermissionError):
+            reg.for_session("some-game", online=True)
+
+    def test_mod_api_online_needs_policy(self):
+        with pytest.raises(ValueError):
+            AdapterInfo("some-game", Integration.OFFICIAL_MOD_API, online_allowed=True)
+        assert AdapterInfo("some-game", Integration.OFFICIAL_MOD_API, online_allowed=True,
+                           policy_url="https://publisher.example/mod-policy")
+
+    def test_only_known_integrations(self):
+        assert {i.value for i in Integration} == {"native", "official_mod_api"}
+        with pytest.raises(ValueError):
+            AdapterInfo("x", "memory_patch")  # type: ignore[arg-type]
+
+    def test_registry_needs_info(self):
+        with pytest.raises(ValueError):
+            AdapterRegistry().register(object())  # type: ignore[arg-type]
+        reg = default_registry()
+        with pytest.raises(ValueError):
+            reg.register(PPCNativeAdapter())
+
+
+# ── story packs ───────────────────────────────────────────────────────────────
+
+class TestStoryPack:
+    def test_load(self, key, pack_bytes):
+        pack = load_pack(pack_bytes, {public_key_hex(key)})
+        assert pack.pack_id == "amagi-prologue"
+        assert [c.chapter_id for c in pack.chapters] == ["ch01-ignition", "ch02-scout"]
+        assert "assets/story/README.md" in pack.assets
+
+    def test_no_trusted_keys(self, pack_bytes):
+        with pytest.raises(PackError, match="no trusted"):
+            load_pack(pack_bytes, set())
+
+    def test_untrusted_signer(self, pack_bytes):
+        with pytest.raises(PackError, match="untrusted"):
+            load_pack(pack_bytes, {public_key_hex(generate_private_key())})
+
+    def test_tampered_manifest(self, key, pack_bytes):
+        def edit(m):
+            manifest = json.loads(m["manifest.json"])
+            manifest["title"] = "改ざん"
+            m["manifest.json"] = canonical_manifest(manifest)
+        with pytest.raises(PackError, match="signature"):
+            load_pack(_rezip(pack_bytes, edit), {public_key_hex(key)})
+
+    def test_tampered_asset(self, key, pack_bytes):
+        def edit(m):
+            m["assets/story/README.md"] = b"changed"
+        with pytest.raises(PackError, match="hash"):
+            load_pack(_rezip(pack_bytes, edit), {public_key_hex(key)})
+
+    def test_unlisted_file(self, key, pack_bytes):
+        def edit(m):
+            m["assets/extra.bin"] = b"x"
+        with pytest.raises(PackError, match="asset list"):
+            load_pack(_rezip(pack_bytes, edit), {public_key_hex(key)})
+
+    @pytest.mark.parametrize("name", ["../evil", "/etc/passwd", "assets/../x", "other/x", "assets\\x"])
+    def test_unsafe_paths(self, key, pack_bytes, name):
+        def edit(m):
+            m[name] = b"x"
+        with pytest.raises(PackError, match="unsafe"):
+            load_pack(_rezip(pack_bytes, edit), {public_key_hex(key)})
+
+    def test_symlink_rejected(self, key, pack_bytes):
+        out = io.BytesIO()
+        with zipfile.ZipFile(io.BytesIO(pack_bytes)) as src, zipfile.ZipFile(out, "w") as dst:
+            for n in src.namelist():
+                dst.writestr(n, src.read(n))
+            info = zipfile.ZipInfo("assets/link")
+            info.external_attr = (stat.S_IFLNK | 0o777) << 16
+            dst.writestr(info, "/etc/passwd")
+        with pytest.raises(PackError, match="symlink"):
+            load_pack(out.getvalue(), {public_key_hex(key)})
+
+    def test_not_a_zip(self, key):
+        with pytest.raises(PackError, match="zip"):
+            load_pack(b"garbage", {public_key_hex(key)})
+
+    def test_bad_code_rejected_at_build(self, key, tmp_path):
+        src = tmp_path / "src"
+        shutil.copytree(SAMPLE, src)
+        manifest = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
+        manifest["chapters"][0]["codes"] = manifest["chapters"][0]["codes"].replace("00000007", "00000063")
+        (src / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        with pytest.raises(CodeError):
+            build_pack(src, key, tmp_path / "x.ppcpack")
+
+    def test_param_out_of_range_rejected_at_build(self, key, tmp_path):
+        src = tmp_path / "src"
+        shutil.copytree(SAMPLE, src)
+        manifest = json.loads((src / "manifest.json").read_text(encoding="utf-8"))
+        manifest["chapters"][0]["codes"] = encode(
+            GIVE_IGNITE[:2] + [CodeLine(Op.SET_PARAM, 0x0001, 1, set_param_value(0, 99))])
+        (src / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        with pytest.raises(CodeError, match="outside"):
+            build_pack(src, key, tmp_path / "x.ppcpack")
+
+    def test_sample_codes_in_repo_are_valid(self):
+        manifest = json.loads((SAMPLE / "manifest.json").read_text(encoding="utf-8"))
+        for chapter in manifest["chapters"]:
+            for phase in Phase:
+                apply_codes(parse(chapter["codes"]), builtin_catalog(), phase)
+
+
+# ── distribution API ──────────────────────────────────────────────────────────
+
+class TestStoreApi:
+    @pytest.fixture
+    def client(self, key, pack_bytes, tmp_path, monkeypatch):
+        packs = tmp_path / "data" / "ppc_packs"
+        packs.mkdir(parents=True)
+        (packs / "amagi.ppcpack").write_bytes(pack_bytes)
+        (packs / "broken.ppcpack").write_bytes(b"garbage")
+        monkeypatch.setenv("PINKPOP_DATA_ROOT", str(tmp_path / "data"))
+        monkeypatch.setenv("PPC_TRUSTED_KEYS", public_key_hex(key))
+        from pinkpop.service import create_app
+        return TestClient(create_app())
+
+    def test_items(self, client):
+        items = client.get("/api/v1/ppc/items").json()["items"]
+        assert [i["item_id"] for i in items][0] == "oil_lighter"
+
+    def test_lists_only_verified_packs(self, client):
+        packs = client.get("/api/v1/ppc/packs").json()["packs"]
+        assert [p["pack_id"] for p in packs] == ["amagi-prologue"]
+
+    def test_download_verifies_client_side(self, client, key):
+        r = client.get("/api/v1/ppc/packs/amagi-prologue/download")
+        assert r.status_code == 200
+        pack = load_pack(r.content, {public_key_hex(key)})
+        assert r.headers["x-ppc-pack-sha256"] == pack.sha256
+
+    @pytest.mark.parametrize("pid", ["nope", "..%2F..%2Fetc%2Fpasswd", "broken"])
+    def test_unknown_pack_404(self, client, pid):
+        assert client.get(f"/api/v1/ppc/packs/{pid}/download").status_code == 404
+
+    def test_no_trusted_keys_lists_nothing(self, client, monkeypatch):
+        monkeypatch.delenv("PPC_TRUSTED_KEYS")
+        assert client.get("/api/v1/ppc/packs").json()["packs"] == []
+
+
+# ── CLI ───────────────────────────────────────────────────────────────────────
+
+class TestCli:
+    def test_keygen(self, tmp_path, capsys):
+        assert cli_main(["keygen", "--out", str(tmp_path)]) == 0
+        pem = tmp_path / "ppc-signing-key.pem"
+        assert stat.S_IMODE(pem.stat().st_mode) == 0o600
+        assert cli_main(["keygen", "--out", str(tmp_path)]) == 1   # never overwrite
+
+    def test_build_and_play_json(self, key, tmp_path, capsys):
+        pem = tmp_path / "k.pem"
+        pem.write_bytes(private_key_pem(key))
+        out = tmp_path / "p.ppcpack"
+        assert cli_main(["build", str(SAMPLE), "--key", str(pem), "--out", str(out)]) == 0
+        capsys.readouterr()
+        assert cli_main(["play", str(out), "--trust", public_key_hex(key),
+                         "--chapter", "ch02-scout", "--phase", "meeting", "--json"]) == 0
+        view = json.loads(capsys.readouterr().out)
+        assert view["commands"][-1] == {"slot": 3, "item": "toy_airplane", "action": "scout",
+                                        "params": {"range": 8}}
+
+    def test_play_untrusted_fails(self, pack_bytes, tmp_path):
+        path = tmp_path / "p.ppcpack"
+        path.write_bytes(pack_bytes)
+        assert cli_main(["play", str(path), "--trust", "ab" * 32]) == 2
+
+    @pytest.mark.parametrize("url, ok", [
+        ("https://packs.example.com", True),
+        ("http://127.0.0.1:8739", True),
+        ("http://localhost:8739", True),
+        ("http://example.com", False),
+        ("file:///etc/passwd", False),
+        ("ftp://127.0.0.1", False),
+    ])
+    def test_server_url_policy(self, url, ok):
+        if ok:
+            assert _check_server_url(url)
+        else:
+            with pytest.raises(PackError):
+                _check_server_url(url)
