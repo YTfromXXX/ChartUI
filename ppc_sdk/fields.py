@@ -94,7 +94,7 @@ class Field:
                 xs_, ys_ = [q[0] for q in p.points], [q[1] for q in p.points]
                 extra.append(f"C.E.O カーペット {max(xs_) - min(xs_):g} m × {max(ys_) - min(ys_):g} m"
                              "（正門 → エントランス）")
-        return extra + [f"{floors}階 × 窓 {windows // floors} = 窓 {windows} か所",
+        return list(self.notes) + extra + [f"{floors}階 × 窓 {windows // floors} = 窓 {windows} か所",
                 f"FCU {fcus} 台・冷却水分岐 {branches} 本（往/還）",
                 f"ダクト×鋼製梁・柱 干渉 {n} 件" + ("（梁貫通なし）" if n == 0 else "")]
 
@@ -147,7 +147,7 @@ def ppc_mansion(ox: float = 0.0, oy: float = 0.0) -> list[Prim]:
             prims.append(_box(x - bw, 0, lvl - bd, A_BEAM_WIDTH, D, bd, "muted", tag="beam"))
 
     # ── chilled-water risers (supply / return) from the roof cooling tower
-    sup_xy, ret_xy = (16.8, 1.2), (16.4, 1.2)
+    sup_xy, ret_xy = (16.8, 1.8), (16.4, 1.8)     # between roof joists at y = 1.2 / 2.4
     prims.append(_box(14.0, 0.5, roof, 3.2, 3.0, 2.5, "qpu", tag="cooling_tower"))
     prims.append(_path([(*sup_xy, 0.3), (*sup_xy, roof)], "qpu", flow=1.5, tag="chw_riser_supply"))
     prims.append(_path([(*ret_xy, roof), (*ret_xy, 0.55)], "accent", flow=1.5, tag="chw_riser_return"))
@@ -189,9 +189,9 @@ def ppc_mansion(ox: float = 0.0, oy: float = 0.0) -> list[Prim]:
         # air: main duct along x and one branch along y, top 50 mm below the beam soffit
         soffit = (f + 1) * st - bd
         dz, dh = soffit - 0.05 - 0.45, 0.45
-        prims.append(_box(1.8, 2.6, dz, 15.0, 0.8, dh, "gold", tag=f"duct_main_f{f + 1}"))
-        prims.append(_box(8.6, 3.4, dz, 0.8, 6.6, dh, "gold", tag=f"duct_branch_f{f + 1}"))
-    prims.append(_box(1.0, 2.6, 0, 0.8, 0.8, roof, "gold", tag="duct_shaft"))
+        prims.append(_box(1.8, 3.45, dz, 15.0, 0.8, dh, "gold", tag=f"duct_main_f{f + 1}"))
+        prims.append(_box(8.6, 4.25, dz, 0.8, 6.6, dh, "gold", tag=f"duct_branch_f{f + 1}"))
+    prims.append(_box(1.0, 3.45, 0, 0.8, 0.8, roof, "gold", tag="duct_shaft"))   # clear of roof joists at y 3.0 / 4.5
 
     return [_shift(p, ox, oy) for p in prims]
 
@@ -203,28 +203,101 @@ def _shift(p: Prim, dx: float, dy: float) -> Prim:
     return replace(p, x=p.x + dx if not p.points else p.x, y=p.y + dy if not p.points else p.y, points=pts)
 
 
+def _roof_prims(roof: float, W: float, D: float) -> list[Prim]:
+    """Field A roof: steel deck, joists and girders from ppc_sdk.roofdeck, drawn as a load-flow
+    'generator' (deck → joists → girders → columns) plus the snow surface and meltwater downpipe."""
+    from ppc_sdk.roofdeck import design_roof
+
+    rd = design_roof()
+    out: list[Prim] = []
+    for k in range(1, 18):                                            # deck ribs (deck spans between joists)
+        x = k * W / 18
+        out.append(_path([(x, 0, roof), (x, D, roof)], "muted", tag="steel_deck"))
+    util_by_bay: dict[str, float] = {}
+    for j in rd.joists:
+        bay = j.member_id.split("-")[1]
+        util_by_bay[bay] = max(util_by_bay.get(bay, 0.0), j.utilisation)
+    for b in rd.bays:
+        x, y, w, d = b["rect"]
+        u = util_by_bay.get(b["bay"], 0.0)
+        out.append(Prim("area", "accent" if u >= 0.9 else "gold", z=roof + 0.01,
+                        points=((x, y), (x + w, y), (x + w, y + d), (x, y + d)), tag=f"roof_bay_{b['bay'].lower()}"))
+    for j in rd.joists:                                               # joists + load flowing to both supports
+        (x0, y), (x1, _) = j.line
+        h = j.depth_mm / 1000
+        style = "accent" if j.utilisation >= 0.9 else "gold"
+        out.append(_box(x0 + 0.15, y - 0.05, roof - h, x1 - x0 - 0.3, 0.1, h, style, tag="roof_joist"))
+        xm = (x0 + x1) / 2
+        speed = 0.5 + 2.5 * j.utilisation
+        out.append(_path([(xm, y, roof + 0.02), (x0, y, roof + 0.02)], style, flow=speed, tag="load_flow_joist"))
+        out.append(_path([(xm, y, roof + 0.02), (x1, y, roof + 0.02)], style, flow=speed, tag="load_flow_joist"))
+    for g in rd.girders:                                              # girders carry it to the columns
+        (x, y0), (_, y1) = g.line
+        ym = (y0 + y1) / 2
+        speed = 0.5 + 2.5 * g.utilisation
+        out.append(_path([(x, ym, roof + 0.04), (x, y0, roof + 0.04)], "gold", flow=speed, tag="load_flow_girder"))
+        out.append(_path([(x, ym, roof + 0.04), (x, y1, roof + 0.04)], "gold", flow=speed, tag="load_flow_girder"))
+    for x in (0.0, W / 3, 2 * W / 3, W):
+        for y in (0.0, D / 2, D):
+            out.append(_path([(x, y, roof), (x, y, 0.0)], "gold", flow=3.0, tag="load_flow_column"))
+    # diaphragm shear: lateral line load along y, chords on the long edges
+    for x in (3.0, 9.0, 15.0):
+        out.append(Prim("load", "qpu", x=x, y=0.0, z=roof + 0.3, dir="south", tag="shear_load"))
+    for y in (0.0, D):
+        out.append(_path([(0, y, roof + 0.06), (W, y, roof + 0.06)], "qpu", tag="diaphragm_chord"))
+    # snow surface (true depth = s / gamma), broken over the cooling tower
+    gamma = 2.0
+    for k in range(0, int(D) + 1):
+        y = min(max(k, 0.05), D - 0.05)
+        seg: list = []
+        for i in range(0, int(W * 2) + 1):
+            x = min(max(i * 0.5, 0.05), W - 0.05)
+            if rd.snow_fn.inside_equipment(x, y):
+                if len(seg) > 1:
+                    out.append(_path(seg, "frame", tag="snow_surface"))
+                seg = []
+                continue
+            seg.append((x, y, roof + rd.snow_fn(x, y) / gamma))
+        if len(seg) > 1:
+            out.append(_path(seg, "frame", tag="snow_surface"))
+    for x, y in ((13.0, 2.0), (13.0, 4.0), (15.5, 4.2)):
+        out.append(Prim("load", "accent", x=x, y=y, z=roof + 3.5, dir="down", tag="snow_load"))
+    # generator: meltwater down a 32 m downpipe to a turbine at grade
+    out.append(_path([(0.6, 0.6, roof), (0.6, 0.6, 0.9)], "qpu", flow=6.0, tag="meltwater_downpipe"))
+    out.append(_box(0.4, 0.4, 0, 0.9, 0.9, 0.9, "qpu", tag="roof_generator"))
+    out.append(Prim("label", "gold", x=W / 2, y=D / 2 + 0.6, z=roof + 0.08, text=f"DECK {rd.deck['id']}",
+                    dir="x", h=1.0, tag="label_roof_deck"))
+    return out
+
+
 def structural() -> Field:
     bay, st, nf = A_BAY, A_STOREY, A_FLOORS
     W, D = A_NX * bay, A_NY * bay
     roof = nf * st
     prims = ppc_mansion()
-    # ── roof: deck ribs, design zone, snow and lateral loads
-    for k in range(1, 18):
-        x = k * W / 18
-        prims.append(_path([(x, 0, roof), (x, D, roof)], "muted"))
-    prims.append(Prim("area", "accent", z=roof, points=((bay, bay * 0.4), (2 * bay, bay * 0.4),
-                                                        (2 * bay, bay * 1.4), (bay, bay * 1.4)), tag="roof_deck"))
-    for x in (bay * 1.2, bay * 1.5, bay * 1.8):
-        prims.append(Prim("load", "accent", x=x, y=bay * 0.9, z=roof + 3, dir="down", tag="snow_load"))
-    prims.append(Prim("load", "qpu", x=0, y=bay, z=roof * 0.6, dir="east", tag="lateral_load"))
+    prims += _roof_prims(roof, W, D)
+    from ppc_sdk.roofdeck import design_roof
+    rd = design_roof()
+    sm = rd.summary()
+    gen = rd.generator
+    notes = (
+        f"屋根デッキ 入力 {len(rd.files)} + 雪 {len(rd.snow_files)} ファイル → デッキ {rd.deck['id']}"
+        f"（{rd.deck['depth_mm']} mm × t{rd.deck['t_mm']}）・留付 {rd.pattern}",
+        f"雪 sk {rd.sk:g} kPa → 屋根 {rd.snow_fn(9, 6):.2f} kPa、吹きだまり最大 {rd.snow_fn(13.9, 2):.2f} kPa（冷却塔脇）",
+        f"小梁 {sm['joists']} 本（最大利用率 {sm['max_joist_util']:.2f}）・大梁 {sm['girders']} 本（{sm['max_girder_util']:.2f}）"
+        f" → 柱へ {sm['load_to_columns_kn']:.0f} kN",
+        f"せん断（ダイアフラム）{rd.shear_demand_kn_m:g} / {rd.shear_capacity_kn_m:g} kN/m・弦材力 {rd.chord_kn:g} kN",
+        f"発電装置見立て: 融雪水 落差 {gen['head_m']:g} m・効率 {gen['efficiency']:g} → 1シーズン {gen['season_kwh']:.1f} kWh"
+        f"（設計積雪 {gen['design_snow_t']:g} t の位置エネルギー {gen['design_snow_potential_kwh']:.1f} kWh）",
+    )
     return Field("structural", "A", "構造", "8階建てフレーム＋冷却水・空調",
                  "鋼製フレーム8層・窓104か所。窓ごとのFCUへ冷却水を配管し、ダクトは梁を貫通させない",
-                 (W, D), tuple(prims), name="PPCマンション 躯体・設備")
+                 (W, D), tuple(prims), name="PPCマンション 躯体・設備", notes=notes)
 
 
 # ── clash check: services must not intersect structure ───────────────────────
 
-STRUCTURE_TAGS = ("column", "beam")
+STRUCTURE_TAGS = ("column", "beam", "roof_joist")
 SERVICE_PREFIXES = ("duct", "chw_")
 
 
@@ -461,6 +534,11 @@ def mechanical() -> Field:
     prims.append(_path([(15.0, 7.4, 0.4), (15.0, 13.0, 0.4), (0.45, 13.0, 0.4), (0.45, 12.7, 0.5)], "qpu",
                        flow=1.5, tag="chw_to_mansion"))
 
+    from ppc_sdk.towerlcc import evaluate
+    lcc = evaluate(peak_kw=plant.design_capacity_kw)
+    best = lcc["options"][0]
+    prims.append(Prim("label", "gold", x=20.2, y=13.4, z=0.02, text=f"LCC25 {best.option_id.upper()}",
+                      dir="x", h=0.55, tag="label_tower_lcc"))
     run = plant.run(60)
     bq, ba = bench_row("qwerty", q.space_u), bench_row("azerty", a.space_u)
     notes = (
@@ -473,6 +551,10 @@ def mechanical() -> Field:
         f"AZERTY {ba['events_full_on']} イベント・{ba['ticks_full_on']} ティック（数字に Shift）",
         f"ゲームループ 60 s: ループ {run[0]['temp_c']:.1f} → {run[-1]['temp_c']:.1f} ℃、発熱 {run[-1]['heat_kw']:g} kW"
         f"（ラック {run[-1]['rack_heat_kw']:g}）、C へ冷却需要 {run[-1]['cooling_demand']:.2f}",
+        f"冷却塔 25年LCC（入力 {lcc['files']} ファイル・割引率 {lcc['discount_rate']:.0%}）: "
+        + " / ".join(f"{o.name} ¥{o.npv_jpy / 1e6:.1f}M" + ("" if o.c_feeder_ok else "※") for o in lcc["options"]),
+        f"推奨 {best.name}: 年間 ファン {best.annual['fan_kwh']:,} kWh・冷凍機 {best.annual['chiller_kwh']:,} kWh・"
+        f"補給水 {best.annual['makeup_m3']:,} m³。※ = ファン {lcc['c_fan_feeder_kw']:g} kW 超で C 幹線の増強が必要",
     )
     return Field("mechanical", "D", "機械", "冷却ループ（QWERTY / AZERTY 冷却装置）",
                  "Cのラック発熱とAのFCU負荷を受け、キー配列型の冷却装置2台をゲームループで制御。"
@@ -531,8 +613,30 @@ def campus_field() -> Field:
                  (W, D), tuple(prims), name="PPC キャンパス", notes=notes)
 
 
+def roof_field() -> Field:
+    """Close-up of field A's roof deck (top 4 m of the frame)."""
+    from ppc_sdk.roofdeck import design_roof
+    W, D, top = A_NX * A_BAY, A_NY * A_BAY, 4.0
+    prims: list[Prim] = []
+    for y in (0.0, A_BAY, D):
+        prims.append(_box(0, y - A_BEAM_WIDTH / 2, top - A_BEAM_DEPTH, W, A_BEAM_WIDTH, A_BEAM_DEPTH, "muted", tag="beam"))
+    for x in (0.0, A_BAY, 2 * A_BAY, W):
+        prims.append(_box(x - A_BEAM_WIDTH / 2, 0, top - A_BEAM_DEPTH, A_BEAM_WIDTH, D, A_BEAM_DEPTH, "muted", tag="beam"))
+    prims.append(_box(14.0, 0.5, top, 3.2, 3.0, 2.5, "qpu", tag="cooling_tower"))
+    prims += _roof_prims(top, W, D)
+    rd = design_roof()
+    secs = sorted({j.section for j in rd.joists})
+    notes = (f"小梁 {', '.join(secs)}（冷却塔下 1.2 m ピッチ、他 1.5 m）・大梁 "
+             f"{', '.join(sorted({g.section for g in rd.girders}))}",
+             "荷重の流れ: デッキ → 小梁 → 大梁 → 柱（金・流速 ∝ 利用率、ピンク = 利用率 0.9 以上）",
+             "白線 = 積雪面（実寸 s/γ）、青矢印 = ダイアフラムせん断、青管 = 融雪水 → タービン")
+    return Field("roof", "A+", "構造", "屋根デッキ（重力・雪・せん断）",
+                 "21＋10ファイルから鋼製デッキ・小梁・大梁を選定。荷重の流れを発電プラントの電力フローに見立てて描画",
+                 (W, D), tuple(prims), name="PPCマンション 屋根デッキ", notes=notes)
+
+
 def all_fields() -> list[Field]:
-    return [campus_field(), structural(), civil(), electrical(), mechanical()]
+    return [campus_field(), structural(), roof_field(), civil(), electrical(), mechanical()]
 
 
 def fields_listing() -> str:

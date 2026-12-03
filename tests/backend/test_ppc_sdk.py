@@ -444,7 +444,7 @@ class TestFields:
     def test_four_forms_in_bounds(self):
         from ppc_sdk.fields import all_fields
         fields = all_fields()
-        assert [f.form for f in fields] == ["★", "A", "B", "C", "D"]
+        assert [f.form for f in fields] == ["★", "A", "A+", "B", "C", "D"]
         for f in fields:
             assert f.bounds_ok(), f.field_id
             assert any(p.tag for p in f.prims)
@@ -463,7 +463,7 @@ class TestFields:
     def test_cli_fields_json(self, capsys):
         assert cli_main(["fields"]) == 0
         data = json.loads(capsys.readouterr().out)
-        assert data["format"] == "ppcfield/1" and len(data["fields"]) == 5
+        assert data["format"] == "ppcfield/1" and len(data["fields"]) == 6
 
     def test_field_a_building_services(self):
         from ppc_sdk.fields import A_FLOORS, clashes, structural
@@ -724,3 +724,98 @@ class TestCoolingLoop:
         assert cli_main(["cooling", "--run", "2", "--json"]) == 0
         assert "temp_c" in json.loads(capsys.readouterr().out)
         assert cli_main(["campus"]) == 0
+
+
+# ── field A roof deck (21 + 10 inputs) ───────────────────────────────────────
+
+@pytest.fixture(scope="module")
+def roof():
+    from ppc_sdk.roofdeck import design_roof
+    return design_roof()
+
+
+class TestRoofDeck:
+    def test_inputs_and_result(self, roof):
+        assert len(roof.files) == 21 and len(roof.snow_files) == 10
+        assert roof.ok
+        assert len(roof.joists) == 19 and len(roof.girders) == 8
+        assert all(m.utilisation <= 1.0 for m in roof.joists + roof.girders)
+
+    def test_drift_next_to_tower_and_parapet(self, roof):
+        sf = roof.snow_fn
+        assert sf(9, 6) == pytest.approx(0.8 * 1.2)                 # mu1 sk away from projections
+        assert sf(13.9, 2.0) > sf(0.2, 6) > sf(9, 6)                 # tower drift > parapet drift > roof
+        assert sf(15, 2) == 0.0                                       # under the tower itself
+
+    def test_members_fit_frame_and_tower_bay_is_heavier(self, roof):
+        from ppc_sdk.fields import A_BEAM_DEPTH
+        assert max(g.depth_mm for g in roof.girders) <= A_BEAM_DEPTH * 1000
+        tower = [j for j in roof.joists if j.member_id.startswith("J-B31")]
+        other = [j for j in roof.joists if j.member_id.startswith("J-B11")]
+        assert max(j.m_ed_knm for j in tower) > max(j.m_ed_knm for j in other)
+
+    def test_generator_energy_is_physics(self, roof):
+        jan = next(m for m in roof.generator["monthly"] if m["month"] == 1)
+        area = 18 * 12 - 3.2 * 3.0
+        expected = 0.45 * area * 150 * 9.81 * 32 * 0.6 / 3.6e6
+        assert jan["kwh"] == pytest.approx(expected, abs=1e-3)
+
+    def test_more_snow_needs_more_steel(self, roof, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.roofdeck import DATA_DIR, RoofError, design_roof
+        _sh.copytree(DATA_DIR, tmp_path / "r")
+        site = tmp_path / "r/snow/s00_site.json"
+        doc = json.loads(site.read_text(encoding="utf-8"))
+        doc["sk_kpa"] = 2.0
+        site.write_text(json.dumps(doc), encoding="utf-8")
+        heavy = design_roof(tmp_path / "r")
+        mass = lambda r: sum(int(m.section[3:]) for m in r.joists)  # noqa: E731
+        assert mass(heavy) > mass(roof)
+        (tmp_path / "r/snow/s09_month_05.json").unlink()
+        with pytest.raises(RoofError):
+            design_roof(tmp_path / "r")
+
+    def test_roof_drawn_on_field_a_without_clashes(self):
+        from ppc_sdk.fields import clashes, roof_field, structural
+        a = structural()
+        tags = {p.tag for p in a.prims}
+        assert {"roof_joist", "steel_deck", "load_flow_girder", "snow_surface", "diaphragm_chord",
+                "roof_generator"} <= tags
+        assert clashes(a) == []
+        assert roof_field().notes and cli_main(["roofdeck"]) == 0
+
+
+# ── field D cooling-tower LCC (50 inputs) ────────────────────────────────────
+
+class TestTowerLcc:
+    @pytest.fixture(scope="class")
+    def lcc(self):
+        from ppc_sdk.towerlcc import evaluate
+        return evaluate(peak_kw=409.2, c_fan_kw=30.0)
+
+    def test_fifty_inputs_three_options(self, lcc):
+        assert lcc["files"] == 50 and lcc["period_years"] == 25
+        assert {o.option_id for o in lcc["options"]} == {"open_circuit", "closed_circuit", "hybrid"}
+        assert [o.npv_jpy for o in lcc["options"]] == sorted(o.npv_jpy for o in lcc["options"])
+
+    def test_physics_shows_in_results(self, lcc):
+        by = {o.option_id: o for o in lcc["options"]}
+        assert by["hybrid"].annual["makeup_m3"] < by["open_circuit"].annual["makeup_m3"]   # dry mode in winter
+        assert by["closed_circuit"].annual["chiller_kwh"] > by["open_circuit"].annual["chiller_kwh"]  # approach
+        assert by["open_circuit"].c_feeder_ok and not by["closed_circuit"].c_feeder_ok
+
+    def test_tariff_change_moves_npv(self, lcc, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.towerlcc import DATA_DIR, LccError, evaluate
+        _sh.copytree(DATA_DIR, tmp_path / "l")
+        p = tmp_path / "l/02_tariff_water.json"
+        p.write_text(json.dumps({"jpy_per_m3": 2000.0}), encoding="utf-8")
+        dear = evaluate(tmp_path / "l", peak_kw=409.2, c_fan_kw=30.0)
+        assert dear["recommended"] == "hybrid"                       # expensive water favours dry mode
+        (tmp_path / "l/64_year_25.json").unlink()
+        with pytest.raises(LccError):
+            evaluate(tmp_path / "l", peak_kw=409.2, c_fan_kw=30.0)
+
+    def test_cli(self, capsys):
+        assert cli_main(["towerlcc"]) == 0
+        assert "推奨" in capsys.readouterr().out

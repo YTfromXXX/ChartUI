@@ -7,6 +7,8 @@
     python -m ppc_sdk lvsize [--json|--qasm] [--inputs DIR]   field C cable sizing (32 feeders)
     python -m ppc_sdk campus [--ifc OUT.ifc]  shared campus & wetland buffer check, IFC4 export
     python -m ppc_sdk cooling [--bench|--run SECONDS] [--json]   field D coolers and game loop
+    python -m ppc_sdk roofdeck [--json]     field A roof deck (21 + 10 snow inputs)
+    python -m ppc_sdk towerlcc [--json]     field D cooling-tower 25-year LCC (50 inputs)
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -169,6 +171,46 @@ def cmd_cooling(args) -> int:
               f"{r['capacity_kw']:>7.1f} {r['eer']:>5.1f} {r['events_full_on']:>6} {r['ticks_full_on']:>5}")
     ns = {lay: measure_ns_per_event(lay) for lay in ("qwerty", "azerty")}
     print(f"\n  Python 実測（この環境）: QWERTY {ns['qwerty']:.0f} ns/event, AZERTY {ns['azerty']:.0f} ns/event")
+    return 0
+
+
+def cmd_roofdeck(args) -> int:
+    from ppc_sdk.roofdeck import design_roof
+    rd = design_roof()
+    if args.json:
+        print(json.dumps({**rd.summary(), "members": [
+            {"id": m.member_id, "kind": m.kind, "section": m.section, "m_ed": m.m_ed_knm, "m_rd": m.m_rd_knm,
+             "v_ed": m.v_ed_kn, "v_rd": m.v_rd_kn, "defl_mm": m.defl_mm, "util": round(m.utilisation, 3)}
+            for m in rd.joists + rd.girders]}, ensure_ascii=False, indent=2))
+        return 0 if rd.ok else 1
+    print(f"■ 屋根デッキ  入力 {len(rd.files)} + 雪 {len(rd.snow_files)}  sk {rd.sk:g} kPa")
+    print(f"  デッキ {rd.deck['id']}  留付 {rd.pattern}  圧力 {rd.deck_pressure_kpa:g}/{rd.deck_capacity_kpa:g} kPa"
+          f"  せん断 {rd.shear_demand_kn_m:g}/{rd.shear_capacity_kn_m:g} kN/m  弦材 {rd.chord_kn:g} kN")
+    print("  member          section  M_Ed/M_Rd kNm     V_Ed/V_Rd kN    δ/limit mm   util")
+    for m in rd.joists + rd.girders:
+        print(f"  {m.member_id:<15} {m.section:<8} {m.m_ed_knm:>6.1f}/{m.m_rd_knm:<7.1f} {m.v_ed_kn:>6.1f}/{m.v_rd_kn:<7.1f}"
+              f" {m.defl_mm:>5.1f}/{m.defl_limit_mm:<5.1f} {m.utilisation:>6.2f}")
+    g = rd.generator
+    print(f"\n  発電装置見立て: 落差 {g['head_m']:g} m × 効率 {g['efficiency']:g} → 1シーズン {g['season_kwh']} kWh"
+          f"  (" + ", ".join(f"{x['month']}月 {x['kwh']}" for x in g["monthly"]) + ")")
+    print(f"  判定 {'OK' if rd.ok else 'NG'}")
+    return 0 if rd.ok else 1
+
+
+def cmd_towerlcc(args) -> int:
+    from ppc_sdk.towerlcc import evaluate
+    r = evaluate()
+    if args.json:
+        print(json.dumps({**r, "options": [vars(o) for o in r["options"]]}, ensure_ascii=False, indent=2))
+        return 0
+    print(f"■ 冷却塔 {r['period_years']}年 LCC  入力 {r['files']} ファイル  割引率 {r['discount_rate']:.0%}"
+          f"  ピーク冷却 {r['peak_cooling_kw']} kW（フィールドD）")
+    for o in r["options"]:
+        bd = o.breakdown
+        print(f"  {o.name:<18} NPV ¥{o.npv_jpy:>13,}   初期 ¥{bd['capex+install']:,}  電力 ¥{bd['energy']:,}"
+              f"  水 ¥{bd['water']:,}  保守 ¥{bd['maintenance']:,}  部品 ¥{bd['components']:,}"
+              + ("" if o.c_feeder_ok else f"   ! ファン {o.fan_kw_total:g} kW > C 幹線 {r['c_fan_feeder_kw']:g} kW"))
+    print(f"  推奨: {r['recommended']}")
     return 0
 
 
@@ -335,6 +377,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--run", type=float)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_cooling)
+    for name, func in (("roofdeck", cmd_roofdeck), ("towerlcc", cmd_towerlcc)):
+        p = sub.add_parser(name)
+        p.add_argument("--json", action="store_true")
+        p.set_defaults(func=func)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)

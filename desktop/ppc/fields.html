@@ -144,6 +144,7 @@ function drawLoad(v, p, t) {
   const col = COL[p.style], ph = (t * .8 + (p.x + p.y) * .1) % 1;
   let a, b;
   if (p.dir === 'down') { a = [p.x, p.y, p.z - ph * 2 + 1]; b = [p.x, p.y, p.z - ph * 2 - 1]; }
+  else if (p.dir === 'south') { a = [p.x, p.y - 2 + ph * 2, p.z]; b = [p.x, p.y + ph * 2, p.z]; }
   else { a = [p.x - 3 + ph * 2, p.y, p.z]; b = [p.x - 1 + ph * 2, p.y, p.z]; }
   const [ax, ay] = proj(v, ...a), [bx, by] = proj(v, ...b), ang = Math.atan2(by - ay, bx - ax);
   v.cx.globalAlpha = 1 - ph * .6;
@@ -184,6 +185,7 @@ function drawLabel(v, p) {
 
 function depth(p) {
   if (p.kind === 'label') return 2e6;               // on top of ground areas (carpet)
+  if (p.kind === 'area' && (p.tag || '').startsWith('roof_bay')) return -1e5;  // under the snow lines
   if (p.kind === 'area' && !(p.points[0].length > 2)) return p.z ? 1e6 : -1e6;
   if (p.points) { return p.points.reduce((s, q) => s + q[0] + q[1] + (q[2] || 0) * .02, 0) / p.points.length; }
   return (p.x || 0) + (p.w || 0) / 2 + (p.y || 0) + (p.d || 0) / 2 + ((p.z || 0) + (p.h || 0) / 2) * .02;

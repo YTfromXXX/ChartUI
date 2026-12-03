@@ -1,0 +1,7 @@
+{
+  "options": [
+    "open_circuit",
+    "closed_circuit",
+    "hybrid"
+  ]
+}
