@@ -23,12 +23,17 @@
           min-height:300px; overflow:hidden; }
   @media (max-width:560px) { .card { grid-template-columns:1fr; } }
   canvas { width:100%; height:300px; display:block; }
+  .card.tall { grid-column:1 / -1; grid-template-columns:minmax(0, 2fr) minmax(0, 1fr); }
+  .card.tall canvas { height:640px; }
+  @media (max-width:560px) { .card.tall { grid-template-columns:1fr; } .card.tall canvas { height:520px; } }
   .txt { padding:16px; }
   .chip { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
           background:rgba(0,200,192,.15); color:var(--qpu); letter-spacing:.08em; }
   .txt h2 { font-size:18px; margin:10px 0 6px; font-weight:600; }
   .txt p { font-size:13px; line-height:1.6; margin:0; color:#cfd6e6;
            border-left:3px solid var(--pink); padding-left:10px; }
+  .stats { margin:12px 0 0; padding-left:18px; font-size:13px; line-height:1.8; }
+  .stats li::marker { color:var(--gold); }
   .txt .tags { margin-top:10px; font-size:11px; color:#8b97b5; font-family:ui-monospace, monospace;
                word-break:break-word; }
 </style>
@@ -51,12 +56,15 @@ function rgba(hex, a) {
 }
 
 function makeView(field) {
-  const card = document.createElement('section'); card.className = 'card';
+  const card = document.createElement('section');
+  const tall = field.prims.some(p => (p.z || 0) + (p.h || 0) > 20);
+  card.className = tall ? 'card tall' : 'card';
   const cv = document.createElement('canvas');
   const txt = document.createElement('div'); txt.className = 'txt';
-  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => t.replace(/_\d+$/, '')))];
+  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => t.replace(/(_[srf]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
   txt.innerHTML = `<span class="chip">(${field.form}) ${field.discipline}</span>
     <h2>${field.title}</h2><p>${field.task}</p>
+    ${field.stats ? `<ul class="stats">${field.stats.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
     <div class="tags">hooks: ${tags.join(' · ')}</div>`;
   card.append(cv, txt); document.getElementById('grid').append(card);
   return { field, cv, cx: cv.getContext('2d') };
@@ -153,9 +161,9 @@ function drawHeat(v, p, t) {
 }
 
 function depth(p) {
-  if (p.kind === 'area') return p.z ? 1e6 : -1e6;
-  if (p.points) { const m = p.points.reduce((s, q) => s + q[0] + q[1], 0) / p.points.length; return m; }
-  return (p.x || 0) + (p.w || 0) / 2 + (p.y || 0) + (p.d || 0) / 2;
+  if (p.kind === 'area' && !(p.points[0].length > 2)) return p.z ? 1e6 : -1e6;
+  if (p.points) { return p.points.reduce((s, q) => s + q[0] + q[1] + (q[2] || 0) * .02, 0) / p.points.length; }
+  return (p.x || 0) + (p.w || 0) / 2 + (p.y || 0) + (p.d || 0) / 2 + ((p.z || 0) + (p.h || 0) / 2) * .02;
 }
 
 function render(v, t) {
@@ -163,7 +171,7 @@ function render(v, t) {
   const [W, D] = v.field.size;
   poly(v, [proj(v, 0, 0), proj(v, W, 0), proj(v, W, D), proj(v, 0, D)], rgba('#00c8c0', .35), 'rgba(0,200,192,.04)');
   for (const p of v.sorted) {
-    if (p.kind === 'area') poly(v, p.points.map(q => proj(v, q[0], q[1], p.z || 0)), COL[p.style], rgba(COL[p.style], .18), 1.2);
+    if (p.kind === 'area') poly(v, p.points.map(q => proj(v, q[0], q[1], q.length > 2 ? q[2] : (p.z || 0))), COL[p.style], rgba(COL[p.style], .18), 1.2);
     else if (p.kind === 'box') drawBox(v, p);
     else if (p.kind === 'path') drawPath(v, p, t);
     else if (p.kind === 'load') drawLoad(v, p, t);

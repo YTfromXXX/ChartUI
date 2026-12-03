@@ -464,3 +464,24 @@ class TestFields:
         assert cli_main(["fields"]) == 0
         data = json.loads(capsys.readouterr().out)
         assert data["format"] == "ppcfield/1" and len(data["fields"]) == 4
+
+    def test_field_a_building_services(self):
+        from ppc_sdk.fields import A_FLOORS, clashes, structural
+        f = structural()
+        tags = [p.tag for p in f.prims]
+        assert A_FLOORS >= 7
+        windows = [t for t in tags if t.startswith("window")]
+        assert len(windows) == 104
+        for w in windows:                       # every window has its FCU and both branches
+            suffix = w[len("window"):]
+            assert "fcu" + suffix in tags
+            assert "chw_branch_s" + suffix in tags and "chw_branch_r" + suffix in tags
+        assert clashes(f) == []
+
+    def test_clash_check_detects_duct_through_beam(self):
+        import dataclasses
+        from ppc_sdk.fields import A_STOREY, Prim, clashes, structural
+        f = structural()
+        bad = Prim("box", "gold", 1.8, 5.6, A_STOREY - 0.4, 3.0, 0.8, 0.45, tag="duct_bad")
+        f = dataclasses.replace(f, prims=f.prims + (bad,))
+        assert ("duct_bad", "beam") in clashes(f)

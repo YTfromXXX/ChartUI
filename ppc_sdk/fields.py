@@ -10,6 +10,7 @@ Primitive kinds
     box    {x, y, z, w, d, h}                  solid, drawn as wireframe + fill
     path   {points: [[x,y,z],...], flow}       pipe / cable / route; flow animates
     area   {points: [[x,y],...], z}            flat polygon at height z (zone, buffer)
+           {points: [[x,y,z],...]}            or a 3-D polygon (window pane)
     load   {x, y, z, dir}                      animated load arrow (dir: down|east)
     heat   {x, y, z}                           animated heat plume
 Style is one of: frame, accent (#FF69B4), qpu (#00c8c0), gold (#f5c518), muted.
@@ -70,12 +71,25 @@ class Field:
         for p in self.prims:
             pts = list(p.points) or [(p.x, p.y), (p.x + p.w, p.y + p.d)]
             for pt in pts:
-                if not (-0.01 <= pt[0] <= w + 0.01 and -0.01 <= pt[1] <= d + 0.01):
+                if not (-0.3 <= pt[0] <= w + 0.3 and -0.3 <= pt[1] <= d + 0.3):
                     return False
         return True
 
+    def stats(self) -> list[str]:
+        tags = [p.tag for p in self.prims]
+        windows = sum(t.startswith("window") for t in tags)
+        if not windows:
+            return []
+        floors = len({t.split("_")[1] for t in tags if t.startswith("window")})
+        fcus = sum(t.startswith("fcu") for t in tags)
+        branches = sum(t.startswith("chw_branch") for t in tags)
+        n = len(clashes(self))
+        return [f"{floors}階 × 窓 {windows // floors} = 窓 {windows} か所",
+                f"FCU {fcus} 台・冷却水分岐 {branches} 本（往/還）",
+                f"ダクト×鋼製梁・柱 干渉 {n} 件" + ("（梁貫通なし）" if n == 0 else "")]
+
     def to_dict(self) -> dict:
-        return {"id": self.field_id, "form": self.form, "discipline": self.discipline_ja,
+        return {"id": self.field_id, "stats": self.stats(), "form": self.form, "discipline": self.discipline_ja,
                 "title": self.title_ja, "task": self.task_ja, "size": list(self.size),
                 "prims": [p.to_dict() for p in self.prims]}
 
@@ -90,40 +104,132 @@ def _path(points: Iterable, style="frame", flow=0.0, dashed=False, tag=""):
 
 # ── (A) structural: two-storey steel frame, roof deck ────────────────────────
 
+# Building parameters for form A: an 8-storey steel frame (7+ storeys), 104
+# windows on the two street façades (south 9 + east 4 per floor), a perimeter
+# fan-coil unit under every window on a chilled-water ring, and air ducts kept
+# in the ceiling void below the beam soffit so no duct penetrates a steel beam.
+A_BAY, A_STOREY, A_NX, A_NY, A_FLOORS = 6.0, 4.0, 3, 2, 8
+A_BEAM_DEPTH, A_BEAM_WIDTH, A_COLUMN = 0.6, 0.3, 0.4
+A_SOUTH_WINDOWS = (1.5, 3.0, 4.5)          # per 6 m bay, centre offsets
+A_EAST_WINDOWS = (2.0, 4.0)
+A_PIPE_R = 0.05                             # pipe radius incl. insulation
+
+
 def structural() -> Field:
-    bay, storey, nx, ny = 6.0, 4.0, 3, 2
+    bay, st, nf = A_BAY, A_STOREY, A_FLOORS
+    W, D = A_NX * bay, A_NY * bay
+    xs = [i * bay for i in range(A_NX + 1)]
+    ys = [j * bay for j in range(A_NY + 1)]
+    roof = nf * st
+    c, bw, bd = A_COLUMN / 2, A_BEAM_WIDTH / 2, A_BEAM_DEPTH
     prims: list[Prim] = []
-    xs = [i * bay for i in range(nx + 1)]
-    ys = [j * bay for j in range(ny + 1)]
+
+    # ── structure: columns and beams as solids (used by the clash check)
     for x in xs:
         for y in ys:
-            prims.append(_path([(x, y, 0), (x, y, 2 * storey)], tag="column"))
-    for lvl in (storey, 2 * storey):
+            prims.append(_box(x - c, y - c, 0, A_COLUMN, A_COLUMN, roof, "frame", tag="column"))
+    for f in range(1, nf + 1):
+        lvl = f * st
         for y in ys:
-            prims.append(_path([(xs[0], y, lvl), (xs[-1], y, lvl)], tag="beam"))
+            prims.append(_box(0, y - bw, lvl - bd, W, A_BEAM_WIDTH, bd, "muted", tag="beam"))
         for x in xs:
-            prims.append(_path([(x, ys[0], lvl), (x, ys[-1], lvl)], tag="beam"))
-    for j in range(ny):                          # X-bracing on the east face
-        y0, y1 = ys[j], ys[j + 1]
-        for k in range(2):
-            z0, z1 = k * storey, (k + 1) * storey
-            prims.append(_path([(xs[-1], y0, z0), (xs[-1], y1, z1)], "muted", tag="brace"))
-            prims.append(_path([(xs[-1], y1, z0), (xs[-1], y0, z1)], "muted", tag="brace"))
-    roof = 2 * storey
-    for k in range(1, 18):                       # steel deck ribs
-        x = k * xs[-1] / 18
-        prims.append(_path([(x, 0, roof), (x, ys[-1], roof)], "muted"))
-    # roof-deck design zone (snow-drift area next to the parapet)
+            prims.append(_box(x - bw, 0, lvl - bd, A_BEAM_WIDTH, D, bd, "muted", tag="beam"))
+
+    # ── chilled-water risers (supply / return) from the roof cooling tower
+    sup_xy, ret_xy = (16.8, 1.2), (16.4, 1.2)
+    prims.append(_box(14.0, 0.5, roof, 3.2, 3.0, 2.5, "qpu", tag="cooling_tower"))
+    prims.append(_path([(*sup_xy, 0.3), (*sup_xy, roof)], "qpu", flow=1.5, tag="chw_riser_supply"))
+    prims.append(_path([(*ret_xy, roof), (*ret_xy, 0.55)], "accent", flow=1.5, tag="chw_riser_return"))
+
+    # ── per floor: windows, fan-coil units, chilled-water ring + branches, ducts
+    ring_s, ring_e = D - 0.6, W - 0.6      # ring runs 0.6 m inside the façade, clear of columns
+    for f in range(nf):
+        z0 = f * st
+        zs, zr = z0 + 0.3, z0 + 0.55        # supply low, return above it
+        for zz, xy, style, tag in ((zs, sup_xy, "qpu", "chw_supply"), (zr, ret_xy, "accent", "chw_return")):
+            prims.append(_path([(xy[0], xy[1], zz), (ring_e, xy[1], zz), (ring_e, ring_s, zz),
+                                (0.6, ring_s, zz)], style, flow=1.2 if f % 2 == 0 else 0.0,
+                               tag=f"{tag}_ring_f{f + 1}"))
+        n = 0
+        for b in range(A_NX):                                  # south façade (y = D)
+            for off in A_SOUTH_WINDOWS:
+                x = b * bay + off
+                n += 1
+                prims.append(Prim("area", "gold", points=((x - .6, D, z0 + .9), (x + .6, D, z0 + .9),
+                                                          (x + .6, D, z0 + 2.7), (x - .6, D, z0 + 2.7)),
+                                  tag=f"window_f{f + 1}_{n:02d}"))
+                prims.append(_box(x - .5, D - .45, z0 + .1, 1.0, .3, .7, "frame", tag=f"fcu_f{f + 1}_{n:02d}"))
+                for zz, style, kind in ((zs, "qpu", "s"), (zr, "accent", "r")):
+                    prims.append(_path([(x + (-.2 if kind == "s" else .2), ring_s, zz),
+                                        (x + (-.2 if kind == "s" else .2), D - .45, zz)],
+                                       style, tag=f"chw_branch_{kind}_f{f + 1}_{n:02d}"))
+        for b in range(A_NY):                                  # east façade (x = W)
+            for off in A_EAST_WINDOWS:
+                y = b * bay + off
+                n += 1
+                prims.append(Prim("area", "gold", points=((W, y - .6, z0 + .9), (W, y + .6, z0 + .9),
+                                                          (W, y + .6, z0 + 2.7), (W, y - .6, z0 + 2.7)),
+                                  tag=f"window_f{f + 1}_{n:02d}"))
+                prims.append(_box(W - .45, y - .5, z0 + .1, .3, 1.0, .7, "frame", tag=f"fcu_f{f + 1}_{n:02d}"))
+                for zz, style, kind in ((zs, "qpu", "s"), (zr, "accent", "r")):
+                    prims.append(_path([(ring_e, y + (-.2 if kind == "s" else .2), zz),
+                                        (W - .45, y + (-.2 if kind == "s" else .2), zz)],
+                                       style, tag=f"chw_branch_{kind}_f{f + 1}_{n:02d}"))
+        # air: main duct along x and one branch along y, top 50 mm below the beam soffit
+        soffit = (f + 1) * st - bd
+        dz, dh = soffit - 0.05 - 0.45, 0.45
+        prims.append(_box(1.8, 2.6, dz, 15.0, 0.8, dh, "gold", tag=f"duct_main_f{f + 1}"))
+        prims.append(_box(8.6, 3.4, dz, 0.8, 6.6, dh, "gold", tag=f"duct_branch_f{f + 1}"))
+    prims.append(_box(1.0, 2.6, 0, 0.8, 0.8, roof, "gold", tag="duct_shaft"))
+
+    # ── roof: deck ribs, design zone, snow and lateral loads
+    for k in range(1, 18):
+        x = k * W / 18
+        prims.append(_path([(x, 0, roof), (x, D, roof)], "muted"))
     prims.append(Prim("area", "accent", z=roof, points=((bay, bay * 0.4), (2 * bay, bay * 0.4),
-                                                (2 * bay, bay * 1.4), (bay, bay * 1.4)), tag="roof_deck"))
-    for k in range(5):                           # joists in the zone
-        y = bay * 0.4 + k * bay * 0.25
-        prims.append(_path([(bay, y, roof - 0.6), (2 * bay, y, roof - 0.6)], "accent", tag="joist"))
-    for x in (bay * 1.2, bay * 1.5, bay * 1.8):  # gravity / snow loads
+                                                        (2 * bay, bay * 1.4), (bay, bay * 1.4)), tag="roof_deck"))
+    for x in (bay * 1.2, bay * 1.5, bay * 1.8):
         prims.append(Prim("load", "accent", x=x, y=bay * 0.9, z=roof + 3, dir="down", tag="snow_load"))
-    prims.append(Prim("load", "qpu", x=0, y=bay, z=storey * 1.5, dir="east", tag="lateral_load"))
-    return Field("structural", "A", "構造", "構造フレーム",
-                 "重力と水平力を受けるフレームを設計する（屋根デッキ）", (xs[-1], ys[-1]), tuple(prims))
+    prims.append(Prim("load", "qpu", x=0, y=bay, z=roof * 0.6, dir="east", tag="lateral_load"))
+    return Field("structural", "A", "構造", "8階建てフレーム＋冷却水・空調",
+                 "鋼製フレーム8層・窓104か所。窓ごとのFCUへ冷却水を配管し、ダクトは梁を貫通させない",
+                 (W, D), tuple(prims))
+
+
+# ── clash check: services must not intersect structure ───────────────────────
+
+STRUCTURE_TAGS = ("column", "beam")
+SERVICE_PREFIXES = ("duct", "chw_")
+
+
+def _aabbs(p: Prim, pad: float = 0.0) -> list[tuple]:
+    if p.kind == "box":
+        return [(p.x, p.y, p.z, p.x + p.w, p.y + p.d, p.z + p.h)]
+    if p.kind == "path":
+        out = []
+        for a, b in zip(p.points, p.points[1:]):
+            out.append((min(a[0], b[0]) - pad, min(a[1], b[1]) - pad, min(a[2], b[2]) - pad,
+                        max(a[0], b[0]) + pad, max(a[1], b[1]) + pad, max(a[2], b[2]) + pad))
+        return out
+    return []
+
+
+def _overlap(a: tuple, b: tuple, eps: float = 1e-6) -> bool:
+    return all(a[i] < b[i + 3] - eps and b[i] < a[i + 3] - eps for i in range(3))
+
+
+def clashes(fld: Field) -> list[tuple[str, str]]:
+    """Pairs (service tag, structure tag) whose volumes intersect."""
+    structure = [(p.tag, bb) for p in fld.prims if p.tag in STRUCTURE_TAGS for bb in _aabbs(p)]
+    found = []
+    for p in fld.prims:
+        if not p.tag.startswith(SERVICE_PREFIXES):
+            continue
+        for bb in _aabbs(p, A_PIPE_R):
+            for tag, sb in structure:
+                if _overlap(bb, sb):
+                    found.append((p.tag, tag))
+    return found
 
 
 # ── (B) civil: campus site with wetland buffer and utility routes ────────────
