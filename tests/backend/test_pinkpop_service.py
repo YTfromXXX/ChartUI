@@ -138,6 +138,7 @@ class TestBuildStatus:
         assert status.ibm.daily_limit_seconds == 600
         assert status.ibm.last_backend == "ibm_test"
         assert status.ibm.sessions_last_7 == 2
+        assert status.ibm.simulated is True
         assert status.campaign.tasks_completed == 1
         assert status.campaign.next_executive == "C.T.O"
         assert status.amagi_bonus == pytest.approx(0.820)

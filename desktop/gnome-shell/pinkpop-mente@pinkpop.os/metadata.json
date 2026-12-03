@@ -1,0 +1,8 @@
+{
+  "uuid": "pinkpop-mente@pinkpop.os",
+  "name": "PinkPop MENTE",
+  "description": "Shows the cure-oracle MENTE score in the top panel, with the IBM Quantum connection log and campaign status in its menu. Reads the local PinkPop OS status API (127.0.0.1:8739).",
+  "shell-version": ["42", "43", "44"],
+  "version": 1,
+  "url": "https://github.com/ytfromxxx/ChartUI"
+}
