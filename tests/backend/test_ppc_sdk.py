@@ -485,3 +485,21 @@ class TestFields:
         bad = Prim("box", "gold", 1.8, 5.6, A_STOREY - 0.4, 3.0, 0.8, 0.45, tag="duct_bad")
         f = dataclasses.replace(f, prims=f.prims + (bad,))
         assert ("duct_bad", "beam") in clashes(f)
+
+    def test_field_b_ppc_mansion_and_ceo_carpet(self):
+        from ppc_sdk.fields import A_BAY, A_NY, civil, clashes, fields_listing
+        f = civil()
+        assert f.name == "PPCマンション C.E.O アプローチ"
+        tags = [p.tag for p in f.prims]
+        assert sum(t.startswith("window") for t in tags) == 104
+        assert clashes(f) == []
+        carpet = next(p for p in f.prims if p.tag == "ceo_carpet")
+        xs = [q[0] for q in carpet.points]
+        ys = [q[1] for q in carpet.points]
+        facade_y = 6.0 + A_NY * A_BAY                      # mansion south façade
+        assert abs(min(ys) - facade_y) < 0.5 and max(ys) > f.size[1] - 1   # entrance -> gate
+        annex = next(p for p in f.prims if p.tag == "annex")
+        assert annex.x + annex.w < min(xs)                 # carpet clear of the annex
+        labels = {p.text for p in f.prims if p.kind == "label"}
+        assert {"C.E.O", "PPC MANSION"} <= labels
+        assert "(B) PPCマンション C.E.O アプローチ" in fields_listing()

@@ -13,17 +13,18 @@ Primitive kinds
            {points: [[x,y,z],...]}            or a 3-D polygon (window pane)
     load   {x, y, z, dir}                      animated load arrow (dir: down|east)
     heat   {x, y, z}                           animated heat plume
+    label  {x, y, z, text, dir, h}             text laid flat on the ground (field name)
 Style is one of: frame, accent (#FF69B4), qpu (#00c8c0), gold (#f5c518), muted.
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from typing import Iterable
 
 STYLES = ("frame", "accent", "qpu", "gold", "muted")
-KINDS = ("box", "path", "area", "load", "heat")
+KINDS = ("box", "path", "area", "load", "heat", "label")
 
 
 @dataclass(frozen=True)
@@ -41,6 +42,7 @@ class Prim:
     dashed: bool = False
     dir: str = ""
     tag: str = ""              # gameplay hook name, e.g. "roof_deck"
+    text: str = ""             # label text (kind "label"; dir "x", "y" or "-y", h = letter height in m, centred)
 
     def __post_init__(self) -> None:
         if self.kind not in KINDS:
@@ -65,6 +67,7 @@ class Field:
     task_ja: str
     size: tuple[float, float]   # width (x), depth (y) in metres
     prims: tuple[Prim, ...] = field(default_factory=tuple)
+    name: str = ""              # field name shown on the card and in `fields --list`
 
     def bounds_ok(self) -> bool:
         w, d = self.size
@@ -84,13 +87,19 @@ class Field:
         fcus = sum(t.startswith("fcu") for t in tags)
         branches = sum(t.startswith("chw_branch") for t in tags)
         n = len(clashes(self))
-        return [f"{floors}階 × 窓 {windows // floors} = 窓 {windows} か所",
+        extra = []
+        for p in self.prims:
+            if p.tag == "ceo_carpet":
+                xs_, ys_ = [q[0] for q in p.points], [q[1] for q in p.points]
+                extra.append(f"C.E.O カーペット {max(xs_) - min(xs_):g} m × {max(ys_) - min(ys_):g} m"
+                             "（正門 → エントランス）")
+        return extra + [f"{floors}階 × 窓 {windows // floors} = 窓 {windows} か所",
                 f"FCU {fcus} 台・冷却水分岐 {branches} 本（往/還）",
                 f"ダクト×鋼製梁・柱 干渉 {n} 件" + ("（梁貫通なし）" if n == 0 else "")]
 
     def to_dict(self) -> dict:
         return {"id": self.field_id, "stats": self.stats(), "form": self.form, "discipline": self.discipline_ja,
-                "title": self.title_ja, "task": self.task_ja, "size": list(self.size),
+                "title": self.title_ja, "name": self.name, "task": self.task_ja, "size": list(self.size),
                 "prims": [p.to_dict() for p in self.prims]}
 
 
@@ -115,7 +124,8 @@ A_EAST_WINDOWS = (2.0, 4.0)
 A_PIPE_R = 0.05                             # pipe radius incl. insulation
 
 
-def structural() -> Field:
+def ppc_mansion(ox: float = 0.0, oy: float = 0.0) -> list[Prim]:
+    """The PPC mansion: 8-storey steel frame with 104 windows, chilled water and ducts."""
     bay, st, nf = A_BAY, A_STOREY, A_FLOORS
     W, D = A_NX * bay, A_NY * bay
     xs = [i * bay for i in range(A_NX + 1)]
@@ -182,6 +192,21 @@ def structural() -> Field:
         prims.append(_box(8.6, 3.4, dz, 0.8, 6.6, dh, "gold", tag=f"duct_branch_f{f + 1}"))
     prims.append(_box(1.0, 2.6, 0, 0.8, 0.8, roof, "gold", tag="duct_shaft"))
 
+    return [_shift(p, ox, oy) for p in prims]
+
+
+def _shift(p: Prim, dx: float, dy: float) -> Prim:
+    if not (dx or dy):
+        return p
+    pts = tuple((q[0] + dx, q[1] + dy, *q[2:]) for q in p.points)
+    return replace(p, x=p.x + dx if not p.points else p.x, y=p.y + dy if not p.points else p.y, points=pts)
+
+
+def structural() -> Field:
+    bay, st, nf = A_BAY, A_STOREY, A_FLOORS
+    W, D = A_NX * bay, A_NY * bay
+    roof = nf * st
+    prims = ppc_mansion()
     # ── roof: deck ribs, design zone, snow and lateral loads
     for k in range(1, 18):
         x = k * W / 18
@@ -193,7 +218,7 @@ def structural() -> Field:
     prims.append(Prim("load", "qpu", x=0, y=bay, z=roof * 0.6, dir="east", tag="lateral_load"))
     return Field("structural", "A", "構造", "8階建てフレーム＋冷却水・空調",
                  "鋼製フレーム8層・窓104か所。窓ごとのFCUへ冷却水を配管し、ダクトは梁を貫通させない",
-                 (W, D), tuple(prims))
+                 (W, D), tuple(prims), name="PPCマンション 躯体・設備")
 
 
 # ── clash check: services must not intersect structure ───────────────────────
@@ -235,7 +260,11 @@ def clashes(fld: Field) -> list[tuple[str, str]]:
 # ── (B) civil: campus site with wetland buffer and utility routes ────────────
 
 def civil() -> Field:
+    """Site for the PPC mansion, with the C.E.O carpet from the front gate to its entrance."""
     W, D = 60.0, 40.0
+    mx, my = 36.0, 6.0                                   # PPC mansion footprint 18 x 12 m
+    mw, md = A_NX * A_BAY, A_NY * A_BAY
+    entrance_x = mx + mw / 2
     prims: list[Prim] = []
     for x in range(0, int(W) + 1, 5):
         prims.append(_path([(x, 0, 0), (x, D, 0)], "muted"))
@@ -244,19 +273,37 @@ def civil() -> Field:
     prims.append(Prim("area", "qpu", points=((8, 14), (26, 14), (26, 32), (8, 32)), tag="wetland"))
     prims.append(_path([(5, 11, 0), (29, 11, 0), (29, 35, 0), (5, 35, 0), (5, 11, 0)],
                        "accent", dashed=True, tag="wetland_buffer"))
-    prims.append(_box(34, 22, 0, 18, 8, 4, tag="building_north"))
-    prims.append(_box(30, 6, 0, 16, 8, 4, tag="building_south"))
-    prims.append(_box(39, 26, 4, 2, 2, 1, "muted"))      # rooftop units
-    prims.append(_box(34, 9, 4, 2, 2, 1, "muted"))
-    prims.append(_path([(2, 38, 0), (2, 3, 0), (33, 3, 0), (33, 6, 0)], "accent", flow=3, tag="water_main"))
-    prims.append(_path([(2, 18, 0), (31, 18, 0), (31, 22, 0), (34, 22, 0)], "accent", flow=3, tag="water_branch"))
-    prims.append(_path([(58, 38, 0), (58, 14, 0), (46, 14, 0)], "gold", flow=4, tag="power_feed"))
-    for i, (cx, cy) in enumerate(((50, 34), (50, 4))):    # grading contours
+    prims += ppc_mansion(mx, my)
+    prims.append(_box(31, 27, 0, 11, 8, 4, tag="annex"))
+    prims.append(_box(34, 30, 4, 2, 2, 1, "muted"))
+    # ── C.E.O carpet: gate (south edge) -> mansion entrance (south façade)
+    cw, c0, c1 = 2.4, my + md + 0.1, D - 0.5
+    cx0, cx1 = entrance_x - cw / 2, entrance_x + cw / 2
+    prims.append(Prim("area", "accent", z=0.02, points=((cx0, c0), (cx1, c0), (cx1, c1), (cx0, c1)),
+                      tag="ceo_carpet"))
+    for ex in (cx0 + 0.15, cx1 - 0.15):
+        prims.append(_path([(ex, c0, 0.03), (ex, c1, 0.03)], "gold", tag="ceo_carpet_border"))
+    prims.append(_path([(cx0, c0 + 1.2, 0.03), (cx1, c0 + 1.2, 0.03)], "gold", tag="ceo_carpet_border"))
+    for i, y in enumerate(range(int(c0) + 3, int(c1), 3)):              # stanchions both sides
+        for sx in (cx0 - 0.6, cx1 + 0.4):
+            prims.append(_box(sx, y, 0, 0.2, 0.2, 1.0, "gold", tag=f"ceo_stanchion_{i:02d}"))
+    prims.append(Prim("label", "gold", x=entrance_x, y=(c0 + c1) / 2, z=0.04, text="C.E.O",
+                      dir="-y", h=1.8, tag="ceo_carpet_label"))      # reads from the gate inwards
+    prims.append(_box(entrance_x - 3.0, D - 0.4, 0, 0.4, 0.4, 3.0, "gold", tag="gate"))
+    prims.append(_box(entrance_x + 2.6, D - 0.4, 0, 0.4, 0.4, 3.0, "gold", tag="gate"))
+    # ── utilities and grading
+    prims.append(_path([(2, 38, 0), (2, 3, 0), (39, 3, 0), (39, 6, 0)], "accent", flow=3, tag="water_main"))
+    prims.append(_path([(2, 18, 0), (30, 18, 0), (30, 31, 0), (31, 31, 0)], "accent", flow=3, tag="water_branch"))
+    prims.append(_path([(58, 38, 0), (58, 14, 0), (54, 14, 0)], "gold", flow=4, tag="power_feed"))
+    for i, (gx, gy) in enumerate(((53, 31), (22, 5))):
         for r in (2.0, 3.5):
-            prims.append(_path([(cx - r, cy, 0), (cx, cy - r * .6, 0), (cx + r, cy, 0),
-                                (cx, cy + r * .6, 0), (cx - r, cy, 0)], "muted", tag=f"grade_{i}"))
-    return Field("civil", "B", "土木", "敷地レイアウト",
-                 "建物・造成・ユーティリティ経路の敷地計画（湿地バッファ）", (W, D), tuple(prims))
+            prims.append(_path([(gx - r, gy, 0), (gx, gy - r * .6, 0), (gx + r, gy, 0),
+                                (gx, gy + r * .6, 0), (gx - r, gy, 0)], "muted", tag=f"grade_{i}"))
+    prims.append(Prim("label", "frame", x=17.0, y=38.4, z=0.04, text="PPC MANSION", dir="x", h=1.8,
+                      tag="field_name"))
+    return Field("civil", "B", "土木", "PPCマンション敷地",
+                 "PPCマンション（窓104）を配置し、正門からエントランスまでC.E.Oカーペットを敷く。湿地バッファと経路を確保",
+                 (W, D), tuple(prims), name="PPCマンション C.E.O アプローチ")
 
 
 # ── (C) electrical: switchboard room and feeders ─────────────────────────────
@@ -283,7 +330,8 @@ def electrical() -> Field:
                             (lx, ly, 2.0 if name != "motor" else 1.0)],
                            "gold", flow=2.5, tag=f"feeder_{name}"))
     return Field("electrical", "C", "電気", "配電盤と幹線",
-                 "接続負荷に対する配電盤・幹線レイアウトを設計する（低圧ケーブル選定）", (W, D), tuple(prims))
+                 "接続負荷に対する配電盤・幹線レイアウトを設計する（低圧ケーブル選定）", (W, D), tuple(prims),
+                 name="PPC 配電室")
 
 
 # ── (D) mechanical: cooling loop rejecting rack heat ─────────────────────────
@@ -310,11 +358,20 @@ def mechanical() -> Field:
         prims.append(_path([(x + 0.8, 5.2, 2.6), (x + 0.8, 5.8, 2.8)], "accent", flow=1.0))
     prims.append(_path([(0, 0, 0), (W, 0, 0), (W, D, 0), (0, D, 0), (0, 0, 0)], "muted"))
     return Field("mechanical", "D", "機械", "冷却ループ",
-                 "施設の熱負荷を排出する冷却ループを設計する（冷却塔LCC）", (W, D), tuple(prims))
+                 "施設の熱負荷を排出する冷却ループを設計する（冷却塔LCC）", (W, D), tuple(prims),
+                 name="PPC 冷却プラント")
 
 
 def all_fields() -> list[Field]:
     return [structural(), civil(), electrical(), mechanical()]
+
+
+def fields_listing() -> str:
+    lines = []
+    for f in all_fields():
+        lines.append(f"({f.form}) {f.name}  — {f.discipline_ja} / {f.title_ja}  [{f.size[0]:g} x {f.size[1]:g} m]")
+        lines += [f"      {s}" for s in f.stats()]
+    return "\n".join(lines) + "\n"
 
 
 def fields_json() -> str:

@@ -29,6 +29,7 @@
   .txt { padding:16px; }
   .chip { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
           background:rgba(0,200,192,.15); color:var(--qpu); letter-spacing:.08em; }
+  .fname { margin-top:10px; font-size:13px; color:var(--gold); letter-spacing:.12em; }
   .txt h2 { font-size:18px; margin:10px 0 6px; font-weight:600; }
   .txt p { font-size:13px; line-height:1.6; margin:0; color:#cfd6e6;
            border-left:3px solid var(--pink); padding-left:10px; }
@@ -63,6 +64,7 @@ function makeView(field) {
   const txt = document.createElement('div'); txt.className = 'txt';
   const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => t.replace(/(_[srf]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
   txt.innerHTML = `<span class="chip">(${field.form}) ${field.discipline}</span>
+    ${field.name ? `<div class="fname">${field.name}</div>` : ''}
     <h2>${field.title}</h2><p>${field.task}</p>
     ${field.stats ? `<ul class="stats">${field.stats.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
     <div class="tags">hooks: ${tags.join(' · ')}</div>`;
@@ -160,7 +162,25 @@ function drawHeat(v, p, t) {
   }
 }
 
+// text laid flat on the ground: map text space onto the iso basis of the x or y axis
+function drawLabel(v, p) {
+  const [x0, y0] = proj(v, p.x, p.y, p.z || 0);
+  // reading direction / "down" across the letters, per dir (x, y, -y)
+  const basis = { x: [[COS, SIN], [-COS, SIN]], y: [[-COS, SIN], [-COS, -SIN]], '-y': [[COS, -SIN], [COS, SIN]] };
+  const [ex, ey] = basis[p.dir] || basis.x;
+  const c = v.cx, k = v.k;
+  c.save();
+  c.setTransform(ex[0] * k * devicePixelRatio, ex[1] * k * devicePixelRatio,
+                 ey[0] * k * devicePixelRatio, ey[1] * k * devicePixelRatio,
+                 x0 * devicePixelRatio, y0 * devicePixelRatio);
+  c.font = `700 ${p.h || 1}px system-ui, sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'center';
+  c.fillStyle = COL[p.style || 'frame']; c.shadowColor = COL[p.style || 'frame']; c.shadowBlur = 4;
+  c.fillText(p.text, 0, 0);
+  c.restore();
+}
+
 function depth(p) {
+  if (p.kind === 'label') return 2e6;               // on top of ground areas (carpet)
   if (p.kind === 'area' && !(p.points[0].length > 2)) return p.z ? 1e6 : -1e6;
   if (p.points) { return p.points.reduce((s, q) => s + q[0] + q[1] + (q[2] || 0) * .02, 0) / p.points.length; }
   return (p.x || 0) + (p.w || 0) / 2 + (p.y || 0) + (p.d || 0) / 2 + ((p.z || 0) + (p.h || 0) / 2) * .02;
@@ -176,6 +196,7 @@ function render(v, t) {
     else if (p.kind === 'path') drawPath(v, p, t);
     else if (p.kind === 'load') drawLoad(v, p, t);
     else if (p.kind === 'heat') drawHeat(v, p, t);
+    else if (p.kind === 'label') drawLabel(v, p);
   }
 }
 
