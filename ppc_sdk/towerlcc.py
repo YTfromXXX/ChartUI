@@ -16,7 +16,10 @@ capex + install at year 0, component replacements in their years, residual value
 credited at year 25. Results feed back to field C: an option whose tower power
 (fans + spray pump) exceeds the C feeders for ct_fan_1/2 is flagged. The index
 file may name a `selected` option (chosen for the project even if not cheapest);
-its premium over the cheapest option is reported.
+its premium over the cheapest option is reported. An option may carry a
+`c_feeder_upgrade` block: the field C feeders it needs re-cabled are priced per
+metre of their field C route length (cable + labour + strip-out) plus a per-circuit
+cost, and added to that option's initial cost at year 0.
 """
 
 from __future__ import annotations
@@ -69,7 +72,23 @@ def c_fan_feeder_kw() -> float:
     return sum(f.kw for f in d.feeders if f.link and f.link["tag"].startswith("ct_fan"))
 
 
-def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: float | None = None) -> dict:
+def c_feeder_lengths() -> dict[str, float]:
+    from ppc_sdk.lvsizing import size_design
+    return {f.feeder_id: f.length_m for f in size_design().feeders}
+
+
+def upgrade_cost(spec: dict, lengths: dict[str, float]) -> tuple[float, float]:
+    """Return (cost JPY, cable metres) for an option's field C feeder upgrade."""
+    missing = [f for f in spec["feeders"] if f not in lengths]
+    if missing:
+        raise LccError(f"c_feeder_upgrade: feeders not in field C: {missing}")
+    metres = sum(lengths[f] for f in spec["feeders"])
+    per_m = spec["cable_jpy_per_m"] + spec["labour_jpy_per_m"] + spec["removal_jpy_per_m"]
+    return metres * per_m + spec["per_circuit_jpy"] * len(spec["feeders"]), metres
+
+
+def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: float | None = None,
+             feeder_lengths: dict[str, float] | None = None) -> dict:
     docs, files = load_inputs(data_dir)
     proj = docs["00_project.json"]
     power = docs["01_tariff_power.json"]["jpy_per_kwh"]
@@ -108,9 +127,14 @@ def evaluate(data_dir: Path = DATA_DIR, peak_kw: float | None = None, c_fan_kw: 
                 evap_m3 = rejected_kwh * 3600 / LATENT_KJ_KG / 1000
                 makeup += evap_m3 * o["cycles"] / (o["cycles"] - 1)
         annual = {"fan_kwh": round(energy_fan), "chiller_kwh": round(energy_chiller), "makeup_m3": round(makeup, 1)}
-        npv = o["capex_jpy"] + o["install_jpy"]
+        up_jpy = up_m = 0.0
+        if o.get("c_feeder_upgrade"):
+            if feeder_lengths is None:
+                feeder_lengths = c_feeder_lengths()
+            up_jpy, up_m = upgrade_cost(o["c_feeder_upgrade"], feeder_lengths)
+        npv = o["capex_jpy"] + o["install_jpy"] + up_jpy
         tower_kw = o["fan_kw"] + o["spray_pump_kw"]
-        bd = {"capex+install": npv, "energy": 0.0, "water": 0.0, "maintenance": 0.0, "components": 0.0,
+        bd = {"capex+install": npv, "c_upgrade": round(up_jpy), "c_upgrade_m": up_m, "energy": 0.0, "water": 0.0, "maintenance": 0.0, "components": 0.0,
               "residual": 0.0}
         esc = {"power": 1.0, "water": 1.0, "labour": 1.0}
         for y in years:

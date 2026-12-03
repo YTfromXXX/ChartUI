@@ -862,3 +862,29 @@ class TestHybridFeederUpgrade:
         d = mechanical()
         assert {"spray_pump_1", "spray_pump_2"} <= {p.tag for p in d.prims}
         assert any("増強済" in n and "適合" in n for n in d.notes)
+
+
+class TestFeederUpgradeCost:
+    def test_upgrade_cost_in_hybrid_initial_cost(self):
+        from ppc_sdk.towerlcc import evaluate
+        lengths = {"D-ct_fan_1": 57.0, "D-ct_fan_2": 60.0}
+        r = evaluate(peak_kw=409.2, feeder_lengths=lengths)
+        by = {o.option_id: o for o in r["options"]}
+        expected = 117 * (2400 + 1800 + 500) + 2 * 30000
+        assert by["hybrid"].breakdown["c_upgrade"] == expected
+        assert by["hybrid"].breakdown["capex+install"] == 22_000_000 + 3_000_000 + expected
+        assert by["open_circuit"].breakdown["c_upgrade"] == 0
+
+    def test_longer_route_costs_more_and_unknown_feeder_fails(self):
+        from ppc_sdk.towerlcc import LccError, evaluate
+        short = evaluate(peak_kw=409.2, feeder_lengths={"D-ct_fan_1": 57.0, "D-ct_fan_2": 60.0})
+        long_ = evaluate(peak_kw=409.2, feeder_lengths={"D-ct_fan_1": 157.0, "D-ct_fan_2": 160.0})
+        h = lambda r: next(o for o in r["options"] if o.option_id == "hybrid")  # noqa: E731
+        assert h(long_).npv_jpy - h(short).npv_jpy == 200 * 4700
+        with pytest.raises(LccError):
+            evaluate(peak_kw=409.2, feeder_lengths={"D-ct_fan_1": 57.0})
+
+    def test_lengths_default_to_field_c(self):
+        from ppc_sdk.towerlcc import c_feeder_lengths
+        L = c_feeder_lengths()
+        assert L["D-ct_fan_1"] == 57 and L["D-ct_fan_2"] == 60

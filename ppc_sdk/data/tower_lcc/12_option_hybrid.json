@@ -3,6 +3,17 @@
   "name_ja": "ハイブリッド（乾湿切替）",
   "capex_jpy": 22000000,
   "install_jpy": 3000000,
+  "c_feeder_upgrade": {
+    "feeders": [
+      "D-ct_fan_1",
+      "D-ct_fan_2"
+    ],
+    "cable_jpy_per_m": 2400,
+    "labour_jpy_per_m": 1800,
+    "removal_jpy_per_m": 500,
+    "per_circuit_jpy": 30000,
+    "note": "assumed prices: 4C 10 mm2 cable, pulling on the roof tray, strip-out of the old 6 mm2, terminations + test; length from field C"
+  },
   "fan_kw": 34.0,
   "spray_pump_kw": 3.0,
   "approach_k": 4.5,

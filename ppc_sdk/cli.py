@@ -209,7 +209,8 @@ def cmd_towerlcc(args) -> int:
           f"  ピーク冷却 {r['peak_cooling_kw']} kW（フィールドD）")
     for o in r["options"]:
         bd = o.breakdown
-        print(f"  {o.name:<18} NPV ¥{o.npv_jpy:>13,}   初期 ¥{bd['capex+install']:,}  電力 ¥{bd['energy']:,}"
+        up = f"（うち C 幹線増強 ¥{bd['c_upgrade']:,}）" if bd["c_upgrade"] else ""
+        print(f"  {o.name:<18} NPV ¥{o.npv_jpy:>13,}   初期 ¥{bd['capex+install']:,}{up}  電力 ¥{bd['energy']:,}"
               f"  水 ¥{bd['water']:,}  保守 ¥{bd['maintenance']:,}  部品 ¥{bd['components']:,}"
               + ("" if o.c_feeder_ok else f"   ! 塔動力 {o.fan_kw_total:g} kW > C 幹線 {r['c_fan_feeder_kw']:g} kW"))
     print(f"  推奨（最安）: {r['recommended']}")

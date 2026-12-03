@@ -565,7 +565,9 @@ def mechanical() -> Field:
         f"（ラック {run[-1]['rack_heat_kw']:g}）、C へ冷却需要 {run[-1]['cooling_demand']:.2f}",
         f"冷却塔 25年LCC（入力 {lcc['files']} ファイル・割引率 {lcc['discount_rate']:.0%}）: "
         + " / ".join(f"{o.name} ¥{o.npv_jpy / 1e6:.1f}M" + ("" if o.c_feeder_ok else "※") for o in lcc["options"]),
-        f"採用 {best.name}（最安比 +¥{lcc['selected_premium_jpy'] / 1e6:.2f}M）: 年間 ファン {best.annual['fan_kwh']:,} kWh・"
+        f"採用 {best.name}（最安比 +¥{lcc['selected_premium_jpy'] / 1e6:.2f}M、うち C 幹線増強工事 "
+        f"¥{best.breakdown['c_upgrade'] / 1e6:.2f}M・{best.breakdown['c_upgrade_m']:g} m を初期費用に計上）: "
+        f"年間 ファン {best.annual['fan_kwh']:,} kWh・"
         f"冷凍機 {best.annual['chiller_kwh']:,} kWh・補給水 {best.annual['makeup_m3']:,} m³",
         f"C 幹線 ct_fan 計 {lcc['c_fan_feeder_kw']:g} kW（増強済）≥ 塔動力 {best.fan_kw_total:g} kW"
         f"（ファン+散水ポンプ）: " + ("適合" if best.c_feeder_ok else "不足")
