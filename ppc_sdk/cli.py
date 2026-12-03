@@ -5,6 +5,8 @@
     python -m ppc_sdk loadout ceo [--phase meeting] [--json]   show a role loadout and its codes
     python -m ppc_sdk fields [--js|--list]  four-form field layouts as JSON, fields.data.js, or names
     python -m ppc_sdk lvsize [--json|--qasm] [--inputs DIR]   field C cable sizing (32 feeders)
+    python -m ppc_sdk campus [--ifc OUT.ifc]  shared campus & wetland buffer check, IFC4 export
+    python -m ppc_sdk cooling [--bench|--run SECONDS] [--json]   field D coolers and game loop
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -121,6 +123,53 @@ def cmd_lvsize(args) -> int:
     print(f"\n  需要 {design.demand_kw:.0f} kW → {design.msb_current_a:.0f} A / 受電 "
           f"{design.switchboard['incomer_a']} A   判定 {'OK' if design.ok else 'NG'}")
     return 0 if design.ok else 1
+
+
+def cmd_campus(args) -> int:
+    from ppc_sdk.campus import buffer_crossings, export_ifc, load_campus, validate
+    c = load_campus()
+    problems = validate(c)
+    if args.ifc:
+        Path(args.ifc).write_text(export_ifc(c), encoding="utf-8")
+        print(f"wrote {args.ifc}")
+    print(f"■ {c.site['name']}  {c.site['size_m'][0]} x {c.site['size_m'][1]} m  標高 {c.site['ref_elevation_m']} m")
+    print(f"  湿地バッファ {c.buffer_m:g} m  違反 {len(problems)}  バッファ横断回廊 {len(buffer_crossings(c))}")
+    for p in problems:
+        print("  ! " + p)
+    for z in c.zones:
+        print(f"  [{z['field']}] {z['name']:<16} {z['kind']:<8} rect {z['rect']}")
+    print(f"  MENTE メンバー {len(c.members)}  回廊 {len(c.corridors)}")
+    return 1 if problems else 0
+
+
+def cmd_cooling(args) -> int:
+    from ppc_sdk.coolingloop import CoolingPlant
+    from ppc_sdk.keycooler import benchmark, measure_ns_per_event
+    if args.run:
+        rows = CoolingPlant().run(args.run)
+        if args.json:
+            print(json.dumps(rows[-1], ensure_ascii=False, indent=2))
+            return 0
+        print("    t(s)   T(℃)   heat kW  cap kW  demand  QWERTY on/backlog  AZERTY on/backlog")
+        step = max(1, len(rows) // 12)
+        for r in rows[::step] + ([rows[-1]] if (len(rows) - 1) % step else []):
+            q, a = r["coolers"]["cooler_qwerty"], r["coolers"]["cooler_azerty"]
+            print(f"  {r['t']:>6.1f} {r['temp_c']:>6.2f} {r['heat_kw']:>9.1f} {r['capacity_kw']:>7.1f} "
+                  f"{r['cooling_demand']:>7.2f}   {q['cells_on']:>3} / {q['backlog']:<3}          "
+                  f"{a['cells_on']:>3} / {a['backlog']:<3}")
+        return 0
+    rows = benchmark()
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    print("  layout  space  ratio  bytes(map+ring) lines  board m    face m²  cap kW  EER   events ticks")
+    for r in rows:
+        print(f"  {r['layout']:<7} {r['space_u']:>5.2f} {r['space_ratio']:>6.2f}  {r['keymap_bytes']:>4}+{r['ring_bytes']:<4}"
+              f"        {r['cache_lines']:>3}  {r['board_m'][0]:>4.1f}x{r['board_m'][1]:<4.1f} {r['face_m2']:>7.2f} "
+              f"{r['capacity_kw']:>7.1f} {r['eer']:>5.1f} {r['events_full_on']:>6} {r['ticks_full_on']:>5}")
+    ns = {lay: measure_ns_per_event(lay) for lay in ("qwerty", "azerty")}
+    print(f"\n  Python 実測（この環境）: QWERTY {ns['qwerty']:.0f} ns/event, AZERTY {ns['azerty']:.0f} ns/event")
+    return 0
 
 
 def cmd_keygen(args) -> int:
@@ -278,6 +327,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.add_argument("--qasm", action="store_true")
     p.set_defaults(func=cmd_lvsize)
+    p = sub.add_parser("campus", help="shared campus layout and IFC export")
+    p.add_argument("--ifc")
+    p.set_defaults(func=cmd_campus)
+    p = sub.add_parser("cooling", help="field D cooler benchmark / game loop")
+    p.add_argument("--bench", action="store_true")
+    p.add_argument("--run", type=float)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_cooling)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)

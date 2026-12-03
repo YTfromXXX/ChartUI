@@ -271,9 +271,11 @@ def civil() -> Field:
         prims.append(_path([(x, 0, 0), (x, D, 0)], "muted"))
     for y in range(0, int(D) + 1, 5):
         prims.append(_path([(0, y, 0), (W, y, 0)], "muted"))
-    prims.append(Prim("area", "qpu", points=((8, 14), (26, 14), (26, 32), (8, 32)), tag="wetland"))
-    prims.append(_path([(5, 11, 0), (29, 11, 0), (29, 35, 0), (5, 35, 0), (5, 11, 0)],
-                       "accent", dashed=True, tag="wetland_buffer"))
+    from ppc_sdk.campus import load_campus     # wetland + buffer are shared campus data
+    campus = load_campus()
+    prims.append(Prim("area", "qpu", points=tuple(campus.wetland), tag="wetland"))
+    buf = campus.buffer_polygon
+    prims.append(_path([(x, y, 0) for x, y in buf + buf[:1]], "accent", dashed=True, tag="wetland_buffer"))
     prims += ppc_mansion(mx, my)
     prims.append(_box(31, 27, 0, 11, 8, 4, tag="annex"))
     prims.append(_box(34, 30, 4, 2, 2, 1, "muted"))
@@ -384,36 +386,153 @@ def electrical() -> Field:
                  name="PPC 配電室 MSB-1", notes=notes)
 
 
-# ── (D) mechanical: cooling loop rejecting rack heat ─────────────────────────
+# ── (D) mechanical: cooling plant with the QWERTY / AZERTY coolers ──────────
+
+def _cooler_prims(cooler, ox: float, oy: float, plinth_z: float = 0.8) -> list[Prim]:
+    from ppc_sdk.keycooler import LSHIFT, U_M
+    alpha = {k.scancode for k in cooler.alphabet_keys()}
+    w = cooler.width_u * U_M
+    name = f"cooler_{cooler.layout}"
+    out = [_box(ox - 0.1, oy - 0.1, 0, w + 0.2, 5 * U_M + 0.2, plinth_z, "muted", tag=f"{name}_plinth")]
+    for k in cooler.keys:
+        style, tag = "muted", f"{name}_cell"
+        if k.normal == " ":
+            style, tag = "gold", f"{name}_space"
+        elif k.scancode == LSHIFT:
+            style, tag = "accent", f"{name}_shift"
+        elif k.scancode in alpha:
+            style = "qpu"
+        x, y = ox + k.x_u * U_M, oy + k.row * U_M
+        out.append(_box(x + 0.02, y + 0.02, plinth_z, (1.5 if k.height_rows == 2 else k.width_u) * U_M - 0.04,
+                        U_M - 0.04, 0.22, style, tag=tag))
+        if k.height_rows == 2:                       # lower limb of the ISO Enter cell
+            out.append(_box(ox + (15 - 1.25) * U_M + 0.02, y + U_M + 0.02, plinth_z, 1.25 * U_M - 0.04,
+                            U_M - 0.04, 0.22, style, tag=tag))
+    return out
+
 
 def mechanical() -> Field:
-    W, D = 20.0, 12.0
-    prims: list[Prim] = []
-    racks = []
+    """Cooling plant: two keyboard-layout coolers, chillers, pumps, cooling tower and the
+    four racks fed by field C (their heat enters this loop)."""
+    from ppc_sdk.coolingloop import CoolingPlant
+    from ppc_sdk.keycooler import bench_row
+
+    plant = CoolingPlant()
+    W, D = 24.0, 14.0
+    prims: list[Prim] = [_path([(0, 0, 0), (W, 0, 0), (W, D, 0), (0, D, 0), (0, 0, 0)], "muted")]
+    q, a = plant.coolers["cooler_qwerty"], plant.coolers["cooler_azerty"]
+    prims += _cooler_prims(q, 1.5, 1.5)
+    prims += _cooler_prims(a, 1.5, 7.0)
+    prims.append(Prim("label", "qpu", x=4.5, y=4.6, z=0.02, text=f"QWERTY {q.space_u:g}u", dir="x", h=0.7,
+                      tag="label_qwerty"))
+    prims.append(Prim("label", "accent", x=4.5, y=10.1, z=0.02, text=f"AZERTY {a.space_u:g}u", dir="x", h=0.7,
+                      tag="label_azerty"))
+    for i, tag in enumerate(("qpu_cryo", "qpu_control", "game_rack_a", "game_rack_b")):
+        x = 10.0 + i * 1.9
+        prims.append(_box(x, 1.2, 0, 1.4, 1.1, 2.4, "accent", tag=tag))
+        prims.append(Prim("heat", "accent", x=x + 0.7, y=1.75, z=2.4, tag=f"heat_{tag}"))
+    prims.append(_box(10.0, 5.2, 0, 3.0, 2.2, 2.2, tag="chiller_1"))
+    prims.append(_box(13.6, 5.2, 0, 3.0, 2.2, 2.2, tag="chiller_2"))
+    for i, tag in enumerate(("chw_pump_1", "chw_pump_2")):
+        prims.append(_box(18.2, 1.2 + i * 1.7, 0, 1.2, 1.2, 1.0, "qpu", tag=tag))
+    for i, tag in enumerate(("cw_pump_1", "cw_pump_2")):
+        prims.append(_box(20.4, 1.2 + i * 1.7, 0, 1.2, 1.2, 1.0, "gold", tag=tag))
+    prims.append(_box(17.6, 8.6, 0, 5.2, 4.0, 3.0, "frame", tag="cooling_tower"))
+    for i, tag in enumerate(("ct_fan_1", "ct_fan_2")):
+        prims.append(_box(18.0 + i * 2.4, 9.6, 3.0, 2.0, 2.0, 0.4, "gold", tag=tag))
+    # chilled water: chillers -> coolers (supply) and back (return); racks on the same header
+    prims.append(_path([(11.5, 5.2, 1.2), (11.5, 4.4, 1.2), (8.0, 4.4, 1.2), (8.0, 2.5, 0.8)], "qpu", flow=1.5,
+                       tag="chw_supply_qwerty"))
+    prims.append(_path([(11.5, 7.4, 1.2), (11.5, 8.4, 1.2), (8.2, 8.4, 1.2), (8.2, 8.0, 0.8)], "qpu", flow=1.5,
+                       tag="chw_supply_azerty"))
+    prims.append(_path([(1.2, 3.0, 0.8), (1.0, 6.2, 1.6), (15.1, 6.2, 2.4)], "accent", flow=1.5,
+                       tag="chw_return"))
+    prims.append(_path([(12.0, 4.4, 1.2), (17.6, 4.4, 1.2), (17.6, 2.3, 1.2)], "qpu", flow=1.2,
+                       tag="chw_header_racks"))
     for i in range(4):
-        x = 8.0 + i * 2.6
-        prims.append(_box(x, 4.0, 0, 1.6, 1.2, 2.6, "accent", tag=f"rack_{i}"))
-        prims.append(Prim("heat", "accent", x=x + 0.8, y=4.6, z=2.6, tag=f"heat_{i}"))
-        racks.append(x)
-    prims.append(_box(1.5, 7.0, 0, 3.0, 2.5, 2.4, tag="chiller"))
-    prims.append(_path([(3.0, 8.2, 2.4), (3.0, 8.2, 6.0), (6.0, 8.2, 6.0)], "muted", tag="exhaust"))
-    prims.append(_box(1.0, 1.5, 0, 2.0, 2.0, 1.2, tag="pump"))
-    supply = [(2.0, 3.5, 1.2), (2.0, 3.2, 0.4), (7.2, 3.2, 0.4), (18.6, 3.2, 0.4)]
-    ret = [(18.6, 5.8, 2.8), (7.2, 5.8, 2.8), (4.5, 5.8, 2.8), (4.5, 8.2, 2.0)]
-    prims.append(_path(supply, "qpu", flow=1.5, tag="supply"))
-    prims.append(_path(ret, "accent", flow=1.5, tag="return"))
-    prims.append(_path([(1.5, 7.0, 0.6), (2.0, 3.5, 0.6)], "qpu", flow=1.5, tag="chiller_to_pump"))
-    for x in racks:
-        prims.append(_path([(x + 0.8, 3.2, 0.4), (x + 0.8, 4.0, 0.4)], "qpu", flow=1.0))
-        prims.append(_path([(x + 0.8, 5.2, 2.6), (x + 0.8, 5.8, 2.8)], "accent", flow=1.0))
-    prims.append(_path([(0, 0, 0), (W, 0, 0), (W, D, 0), (0, D, 0), (0, 0, 0)], "muted"))
-    return Field("mechanical", "D", "機械", "冷却ループ",
-                 "施設の熱負荷を排出する冷却ループを設計する（冷却塔LCC）", (W, D), tuple(prims),
-                 name="PPC 冷却プラント")
+        x = 10.7 + i * 1.9
+        prims.append(_path([(x, 4.4, 1.2), (x, 2.3, 1.2)], "qpu", flow=0.8))
+    prims.append(_path([(16.6, 6.3, 1.6), (21.0, 6.3, 1.6), (21.0, 8.6, 1.6)], "gold", flow=2.0, tag="cw_to_tower"))
+    prims.append(_path([(19.0, 8.6, 0.6), (19.0, 7.6, 0.6), (13.0, 7.6, 0.6)], "gold", flow=2.0, tag="cw_from_tower"))
+    # ports: power + QPU bus from C (north edge), chilled water out to the mansion (west edge)
+    prims.append(_box(12.0, 0.05, 2.0, 1.6, 0.4, 1.2, "gold", tag="port_field_c"))
+    prims.append(Prim("label", "gold", x=12.8, y=0.9, z=0.02, text="← C", dir="x", h=0.6, tag="label_c"))
+    prims.append(_box(0.05, 12.0, 0.5, 0.4, 1.4, 1.0, "qpu", tag="port_field_a"))
+    prims.append(_path([(15.0, 7.4, 0.4), (15.0, 13.0, 0.4), (0.45, 13.0, 0.4), (0.45, 12.7, 0.5)], "qpu",
+                       flow=1.5, tag="chw_to_mansion"))
+
+    run = plant.run(60)
+    bq, ba = bench_row("qwerty", q.space_u), bench_row("azerty", a.space_u)
+    notes = (
+        f"バイト枠 QWERTY {bq['keymap_bytes']}+{bq['ring_bytes']} B / AZERTY {ba['keymap_bytes']}+{ba['ring_bytes']} B"
+        f"（{bq['cache_lines']} キャッシュライン・同等）",
+        f"スペース枠 QWERTY {q.space_u:g}u（{bq['space_ratio']:.2f}）/ AZERTY {a.space_u:g}u（{ba['space_ratio']:.2f}）"
+        f" → 盤幅 {bq['board_m'][0]:g} m / {ba['board_m'][0]:g} m",
+        f"全セル能力 QWERTY {bq['capacity_kw']:g} kW / AZERTY {ba['capacity_kw']:g} kW（EER {bq['eer']:g} / {ba['eer']:g}）",
+        f"全セル起動 QWERTY {bq['events_full_on']} イベント・{bq['ticks_full_on']} ティック / "
+        f"AZERTY {ba['events_full_on']} イベント・{ba['ticks_full_on']} ティック（数字に Shift）",
+        f"ゲームループ 60 s: ループ {run[0]['temp_c']:.1f} → {run[-1]['temp_c']:.1f} ℃、発熱 {run[-1]['heat_kw']:g} kW"
+        f"（ラック {run[-1]['rack_heat_kw']:g}）、C へ冷却需要 {run[-1]['cooling_demand']:.2f}",
+    )
+    return Field("mechanical", "D", "機械", "冷却ループ（QWERTY / AZERTY 冷却装置）",
+                 "Cのラック発熱とAのFCU負荷を受け、キー配列型の冷却装置2台をゲームループで制御。"
+                 "冷却需要をCへ返す", (W, D), tuple(prims), name="PPC 冷却プラント", notes=notes)
+
+
+# ── shared campus (all fields) ───────────────────────────────────────────────
+
+def campus_field() -> Field:
+    from ppc_sdk.campus import buffer_crossings, load_campus, validate
+    c = load_campus()
+    W, D = c.site["size_m"]
+    prims: list[Prim] = []
+    for x in range(0, int(W) + 1, 10):
+        prims.append(_path([(x, 0, 0), (x, D, 0)], "muted"))
+    for y in range(0, int(D) + 1, 10):
+        prims.append(_path([(0, y, 0), (W, y, 0)], "muted"))
+    prims.append(Prim("area", "qpu", points=tuple(c.wetland), tag="wetland"))
+    buf = c.buffer_polygon
+    prims.append(_path([(x, y, 0) for x, y in buf + buf[:1]], "accent", dashed=True, tag="wetland_buffer"))
+    for z in c.zones:
+        x, y, w, d = z["rect"]
+        if z["kind"] == "site":
+            prims.append(_path([(x, y, 0), (x + w, y, 0), (x + w, y + d, 0), (x, y + d, 0), (x, y, 0)],
+                               "frame", tag=f"zone_{z['field'].lower()}_site"))
+        else:
+            prims.append(_box(x, y, 0, w, d, z["height_m"], "frame", tag=f"zone_{z['field'].lower()}"))
+    letters = {"A": (45, 4.4), "B": (3, 2), "C": (76, 2.2), "D": (76, 41.5)}
+    for letter, (lx, ly) in letters.items():
+        prims.append(Prim("label", "gold", x=lx, y=ly, z=0.02, text=letter, dir="x", h=2.6, tag=f"label_{letter}"))
+    style = {"power": "gold", "chilled_water": "qpu", "data": "qpu"}
+    for cor in c.corridors:
+        prims.append(_path([(x, y, 0.1) for x, y in cor["points"]], style[cor["kind"]], flow=4.0,
+                           dashed=cor["kind"] == "data", tag=f"corridor_{cor['id']}"))
+    fstyle = {"ベビーフェイス陣営": "qpu", "ナイトサファリ陣営": "accent", "第三陣営": "gold"}
+    for m in c.members:
+        x, y = m["spawn"]
+        prims.append(_box(x - 0.5, y - 0.5, 0, 1.0, 1.0, 2.0, fstyle[m["faction"]], tag=f"member_{m['id'].lower()}"))
+    prims.append(Prim("label", "frame", x=50, y=61, z=0.02, text="PPC CAMPUS", dir="x", h=2.4, tag="field_name"))
+    problems, crossings = validate(c), buffer_crossings(c)
+    counts = {}
+    for m in c.members:
+        counts[m["faction"]] = counts.get(m["faction"], 0) + 1
+    homes = {}
+    for m in c.members:
+        homes[m["home_field"]] = homes.get(m["home_field"], 0) + 1
+    notes = (
+        f"入力ファイル 6 → IFC4（建物 {sum(z['kind'] == 'building' for z in c.zones)}・湿地＋バッファ・"
+        f"回廊 {len(c.corridors)}・メンバー {len(c.members)}）",
+        f"湿地バッファ {c.buffer_m:g} m: 違反 {len(problems)} 件・バッファ横断回廊 {len(crossings)} 本",
+        "MENTE メンバー " + "・".join(f"{k.replace('陣営', '')} {v}" for k, v in counts.items())
+        + "（" + " ".join(f"{k}{v}" for k, v in sorted(homes.items())) + "）",
+    )
+    return Field("campus", "★", "共通", "キャンパス＆湿地バッファ（IFC）",
+                 "全フィールド共通のワールド。A〜Dの配置、湿地とバッファ、配線・配管回廊、MENTEメンバーのスポーン",
+                 (W, D), tuple(prims), name="PPC キャンパス", notes=notes)
 
 
 def all_fields() -> list[Field]:
-    return [structural(), civil(), electrical(), mechanical()]
+    return [campus_field(), structural(), civil(), electrical(), mechanical()]
 
 
 def fields_listing() -> str:

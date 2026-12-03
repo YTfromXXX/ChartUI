@@ -65,7 +65,7 @@ function makeView(field) {
   card.className = tall ? 'card tall' : (field.notes && field.notes.length ? 'card wide' : 'card');
   const cv = document.createElement('canvas');
   const txt = document.createElement('div'); txt.className = 'txt';
-  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => /^(msb|feeder|vd)_/.test(t) ? t.split('_')[0] + '_*' : t.replace(/(_[srf]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
+  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => /^(msb|feeder|vd)_/.test(t) ? t.split('_')[0] + '_*' : t.replace(/(_[srfm]?\d+)+$/, '').replace(/_f\d+.*$/, '')))];
   txt.innerHTML = `<span class="chip">(${field.form}) ${field.discipline}</span>
     ${field.name ? `<div class="fname">${field.name}</div>` : ''}
     <h2>${field.title}</h2><p>${field.task}</p>

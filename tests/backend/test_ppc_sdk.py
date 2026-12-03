@@ -444,7 +444,7 @@ class TestFields:
     def test_four_forms_in_bounds(self):
         from ppc_sdk.fields import all_fields
         fields = all_fields()
-        assert [f.form for f in fields] == ["A", "B", "C", "D"]
+        assert [f.form for f in fields] == ["★", "A", "B", "C", "D"]
         for f in fields:
             assert f.bounds_ok(), f.field_id
             assert any(p.tag for p in f.prims)
@@ -463,7 +463,7 @@ class TestFields:
     def test_cli_fields_json(self, capsys):
         assert cli_main(["fields"]) == 0
         data = json.loads(capsys.readouterr().out)
-        assert data["format"] == "ppcfield/1" and len(data["fields"]) == 4
+        assert data["format"] == "ppcfield/1" and len(data["fields"]) == 5
 
     def test_field_a_building_services(self):
         from ppc_sdk.fields import A_FLOORS, clashes, structural
@@ -589,3 +589,138 @@ class TestFieldC:
         assert "判定 OK" in capsys.readouterr().out
         assert cli_main(["lvsize", "--qasm"]) == 0
         assert capsys.readouterr().out.startswith("OPENQASM 3.0;")
+
+
+# ── shared campus + IFC ───────────────────────────────────────────────────────
+
+class TestCampus:
+    def test_six_inputs_and_rules(self):
+        from ppc_sdk.campus import DATA_DIR, INPUT_FILES, buffer_crossings, load_campus, validate
+        assert len(INPUT_FILES) == 6 and sorted(p.name for p in DATA_DIR.glob("*.json")) == list(INPUT_FILES)
+        c = load_campus()
+        assert validate(c) == [] and buffer_crossings(c) == []
+        assert len(c.members) == 16 and {m["home_field"] for m in c.members} == {"A", "B", "C", "D"}
+
+    def test_spawn_in_buffer_is_flagged(self, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.campus import DATA_DIR, load_campus, validate
+        _sh.copytree(DATA_DIR, tmp_path / "c")
+        doc = json.loads((tmp_path / "c/4_members.json").read_text(encoding="utf-8"))
+        doc["members"][0]["spawn"] = [6, 20]          # inside the 3 m buffer, outside the wetland
+        (tmp_path / "c/4_members.json").write_text(json.dumps(doc), encoding="utf-8")
+        assert any("wetland buffer" in p for p in validate(load_campus(tmp_path / "c")))
+
+    def test_field_b_uses_campus_wetland(self):
+        from ppc_sdk.campus import load_campus
+        from ppc_sdk.fields import civil
+        wet = next(p for p in civil().prims if p.tag == "wetland")
+        assert [tuple(q) for q in wet.points] == load_campus().wetland
+
+    def test_ifc_export(self):
+        from ppc_sdk.campus import export_ifc, ifc_guid, ifc_str, load_campus
+        text = export_ifc(load_campus())
+        assert text.startswith("ISO-10303-21;") and "FILE_SCHEMA(('IFC4'));" in text
+        assert text.count("IFCBUILDING(") == 4 and text.count("'MENTE_MEMBER_SPAWN'") == 16
+        assert text.count("IFCGEOGRAPHICELEMENT(") == 2
+        assert ifc_str("湿地") == "'\\X2\\6E7F5730\\X0\\'"
+        g = ifc_guid("ns", "a")
+        assert len(g) == 22 and g == ifc_guid("ns", "a") != ifc_guid("ns", "b")
+        shipped = Path(__file__).resolve().parents[2] / "desktop/ppc/campus.ifc"
+        assert shipped.read_text(encoding="utf-8") == text, \
+            "regenerate: python -m ppc_sdk campus --ifc desktop/ppc/campus.ifc"
+
+    def test_ifc_schema_valid(self, tmp_path):
+        ifcopenshell = pytest.importorskip("ifcopenshell")
+        import ifcopenshell.validate
+        from ppc_sdk.campus import export_ifc, load_campus
+        path = tmp_path / "campus.ifc"
+        path.write_text(export_ifc(load_campus()), encoding="utf-8")
+        log = ifcopenshell.validate.json_logger()
+        ifcopenshell.validate.validate(ifcopenshell.open(str(path)), log)
+        assert log.statements == []
+
+
+# ── field D: keyboard-layout coolers in the game loop ────────────────────────
+
+class TestKeyCoolers:
+    def test_equal_byte_frames(self):
+        from ppc_sdk.keycooler import KeyCooler
+        q, a = KeyCooler("qwerty"), KeyCooler("azerty")
+        for c in (q, a):
+            assert len(c.keymap.normal_map) == len(c.keymap.shift_map) == len(c.keymap.reverse_map) == 256
+            assert c.keymap.nbytes + c.ring.nbytes == 896
+            assert c.face_area_u2 == pytest.approx(75.0) and c.width_u == 15
+        assert len(q.keys) == 61 and len(a.keys) == 62
+
+    def test_layout_semantics(self):
+        from ppc_sdk.keycooler import KeyCooler
+        q, a = KeyCooler("qwerty"), KeyCooler("azerty")
+        assert q.keymap.reverse_map[ord("q")] == 0x10 and a.keymap.reverse_map[ord("a")] == 0x10
+        assert q.keymap.reverse_map[ord("1")] == 0x02                    # unshifted
+        assert a.keymap.reverse_map[ord("1")] == 0x02 | 0x80             # needs Shift
+        assert a.keymap.normal_map[0x03] == ord("é".encode("latin-1"))
+
+    def test_space_ratio_changes_size_not_bytes(self):
+        from ppc_sdk.keycooler import bench_row
+        small, nominal, big = (bench_row("azerty", s) for s in (4.0, 6.25, 7.0))
+        assert small["keymap_bytes"] == nominal["keymap_bytes"] == big["keymap_bytes"]
+        assert small["capacity_kw"] < nominal["capacity_kw"] < big["capacity_kw"]
+        assert big["board_m"][0] > nominal["board_m"][0]
+        q, a = bench_row("qwerty", 6.25), bench_row("azerty", 6.25)
+        assert (q["events_full_on"], a["events_full_on"]) == (37, 57)
+        assert a["ticks_full_on"] > q["ticks_full_on"]
+
+    def test_ring_overflow_counts_drops(self):
+        from ppc_sdk.keycooler import SpscRing
+        r = SpscRing(4)
+        assert all(r.push(i) for i in range(4)) and not r.push(9) and r.dropped == 1
+        assert [r.pop() for _ in range(5)] == [0, 1, 2, 3, None]
+        with pytest.raises(ValueError):
+            SpscRing(6)
+
+    def test_press_release_cycle(self):
+        from ppc_sdk.keycooler import KeyCooler
+        c = KeyCooler("azerty")
+        c.press("1")
+        c.top_half()
+        c.bottom_half(16)
+        assert c.active == {0x02} and not c.shift_down and c.capacity_kw > 0
+        c.release("1")
+        c.top_half()
+        c.bottom_half(16)
+        assert c.active == set() and c.capacity_kw == 0
+
+
+class TestCoolingLoop:
+    def test_loop_settles_and_feeds_back_to_c(self):
+        from ppc_sdk.coolingloop import CoolingPlant
+        p = CoolingPlant()
+        rows = p.run(120)
+        assert rows[-1]["temp_c"] < rows[0]["temp_c"]
+        assert abs(rows[-1]["temp_c"] - p.loop["t_set_c"]) < 1.0
+        assert rows[-1]["rack_heat_kw"] == pytest.approx(38.0)
+        demand = rows[-1]["cooling_demand"]
+        assert p.network.demand["D-chiller_1"] == pytest.approx(demand, abs=1e-3)
+
+    def test_heat_follows_members_and_racks(self):
+        from ppc_sdk.coolingloop import CoolingPlant
+        p = CoolingPlant()
+        full = p.tick(0.1)["heat_kw"]
+        p.set_members_present(0)
+        empty = p.tick(0.1)["heat_kw"]
+        p.network.overload("D-game_rack_a", 1.5)
+        hot = p.tick(0.1)["heat_kw"]
+        assert empty < full and hot == pytest.approx(empty + 5.0)
+
+    def test_field_d_has_every_c_link(self, design):
+        from ppc_sdk.fields import mechanical
+        tags = {p.tag for p in mechanical().prims}
+        linked = {f.link["tag"] for f in design.feeders if f.link}
+        assert linked <= tags and "port_field_c" in tags
+
+    def test_cli(self, capsys):
+        assert cli_main(["cooling", "--bench"]) == 0
+        assert "768+128" in capsys.readouterr().out
+        assert cli_main(["cooling", "--run", "2", "--json"]) == 0
+        assert "temp_c" in json.loads(capsys.readouterr().out)
+        assert cli_main(["campus"]) == 0
