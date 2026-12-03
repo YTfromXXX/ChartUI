@@ -3,6 +3,7 @@
     python -m ppc_sdk                       launcher: pick an installed pack and chapter
     python -m ppc_sdk items                 list weapon-command items
     python -m ppc_sdk loadout ceo [--phase meeting] [--json]   show a role loadout and its codes
+    python -m ppc_sdk fields [--js]         four-form field layouts as JSON (or fields.data.js)
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -81,6 +82,12 @@ def cmd_loadout(args) -> int:
         params = " ".join(f"{k}={v}" for k, v in cmd["params"].items())
         print(f"   [{cmd['slot']}] {catalog.get(cmd['item']).name_ja} → {cmd['action']} {params}")
     print("\n  コード:\n" + "\n".join("   " + ln for ln in loadout.codes.splitlines()))
+    return 0
+
+
+def cmd_fields(args) -> int:
+    from ppc_sdk.fields import fields_data_js, fields_json
+    sys.stdout.write(fields_data_js() if args.js else fields_json() + "\n")
     return 0
 
 
@@ -230,6 +237,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--phase", choices=sorted(PHASES), default="action")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_loadout)
+    p = sub.add_parser("fields", help="four-form field layouts")
+    p.add_argument("--js", action="store_true")
+    p.set_defaults(func=cmd_fields)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)

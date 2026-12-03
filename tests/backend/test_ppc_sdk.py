@@ -436,3 +436,31 @@ class TestLoadouts:
         out = json.loads(capsys.readouterr().out)
         assert out["role"] == "C.E.O"
         assert out["commands"][0]["item"] == "energy_blade"
+
+
+# ── four-form fields ──────────────────────────────────────────────────────────
+
+class TestFields:
+    def test_four_forms_in_bounds(self):
+        from ppc_sdk.fields import all_fields
+        fields = all_fields()
+        assert [f.form for f in fields] == ["A", "B", "C", "D"]
+        for f in fields:
+            assert f.bounds_ok(), f.field_id
+            assert any(p.tag for p in f.prims)
+
+    def test_unknown_style_rejected(self):
+        from ppc_sdk.fields import Prim
+        with pytest.raises(ValueError):
+            Prim("box", "red")
+
+    def test_data_js_in_sync(self):
+        from ppc_sdk.fields import fields_data_js
+        shipped = Path(__file__).resolve().parents[2] / "desktop/ppc/fields.data.js"
+        assert shipped.read_text(encoding="utf-8") == fields_data_js(), \
+            "regenerate: python -m ppc_sdk fields --js > desktop/ppc/fields.data.js"
+
+    def test_cli_fields_json(self, capsys):
+        assert cli_main(["fields"]) == 0
+        data = json.loads(capsys.readouterr().out)
+        assert data["format"] == "ppcfield/1" and len(data["fields"]) == 4

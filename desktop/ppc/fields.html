@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPC Four Fields</title>
+<!-- PinkPop OS / PPC — four-form field preview. Scene data: fields.data.js
+     (generated from ppc_sdk/fields.py; metres, Z up). -->
+<style>
+  :root { --pink:#FF69B4; --qpu:#00c8c0; --gold:#f5c518; --cream:#f5efe0;
+          --bg:#040a1c; --card:#081634; --line:rgba(0,200,192,.25); }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--cream);
+              font-family:"Noto Sans JP", system-ui, sans-serif; }
+  header { padding:20px 16px 4px; max-width:1400px; margin:0 auto; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.25em; font-weight:500; }
+  header p { margin:4px 0 0; font-size:12px; color:var(--pink); letter-spacing:.15em; }
+  main { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px;
+         padding:16px; max-width:1400px; margin:0 auto; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); align-items:center;
+          min-height:300px; overflow:hidden; }
+  @media (max-width:560px) { .card { grid-template-columns:1fr; } }
+  canvas { width:100%; height:300px; display:block; }
+  .txt { padding:16px; }
+  .chip { display:inline-block; font-size:12px; padding:3px 10px; border-radius:999px;
+          background:rgba(0,200,192,.15); color:var(--qpu); letter-spacing:.08em; }
+  .txt h2 { font-size:18px; margin:10px 0 6px; font-weight:600; }
+  .txt p { font-size:13px; line-height:1.6; margin:0; color:#cfd6e6;
+           border-left:3px solid var(--pink); padding-left:10px; }
+  .txt .tags { margin-top:10px; font-size:11px; color:#8b97b5; font-family:ui-monospace, monospace;
+               word-break:break-word; }
+</style>
+</head>
+<body>
+<header>
+  <h1>4形態フィールド</h1>
+  <p>PPC FIELD LAYOUT · ppcfield/1 · PinkPop cure-S1-r57</p>
+</header>
+<main id="grid"></main>
+<script src="fields.data.js"></script>
+<script>
+const COL = { frame:'#f5efe0', accent:'#FF69B4', qpu:'#00c8c0', gold:'#f5c518', muted:'#6f7fa6' };
+const COS = Math.cos(Math.PI / 6), SIN = Math.sin(Math.PI / 6);
+const views = [];
+
+function rgba(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+function makeView(field) {
+  const card = document.createElement('section'); card.className = 'card';
+  const cv = document.createElement('canvas');
+  const txt = document.createElement('div'); txt.className = 'txt';
+  const tags = [...new Set(field.prims.map(p => p.tag).filter(Boolean).map(t => t.replace(/_\d+$/, '')))];
+  txt.innerHTML = `<span class="chip">(${field.form}) ${field.discipline}</span>
+    <h2>${field.title}</h2><p>${field.task}</p>
+    <div class="tags">hooks: ${tags.join(' · ')}</div>`;
+  card.append(cv, txt); document.getElementById('grid').append(card);
+  return { field, cv, cx: cv.getContext('2d') };
+}
+
+// isometric projection fitted to the canvas
+function fit(v) {
+  const dpr = devicePixelRatio || 1, r = v.cv.getBoundingClientRect();
+  v.cv.width = r.width * dpr; v.cv.height = r.height * dpr;
+  v.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const [W, D] = v.field.size;
+  const zMax = Math.max(4, ...v.field.prims.map(p => (p.z || 0) + (p.h || 0)),
+                        ...v.field.prims.flatMap(p => (p.points || []).map(q => q[2] || 0)));
+  const spanX = (W + D) * COS, spanY = (W + D) * SIN + zMax;
+  v.k = Math.min((r.width - 32) / spanX, (r.height - 32) / spanY);
+  v.ox = r.width / 2 - ((W - D) * COS * v.k) / 2;
+  v.oy = (r.height - spanY * v.k) / 2 + zMax * v.k;
+  v.w = r.width; v.h = r.height;
+}
+const proj = (v, x, y, z = 0) => [v.ox + (x - y) * COS * v.k, v.oy + (x + y) * SIN * v.k - z * v.k];
+
+function poly(v, pts, stroke, fill, lw = 1.2, dash = null) {
+  const c = v.cx; c.beginPath();
+  pts.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+  if (fill) { c.closePath(); c.fillStyle = fill; c.fill(); }
+  if (stroke) { c.setLineDash(dash || []); c.strokeStyle = stroke; c.lineWidth = lw; c.stroke(); c.setLineDash([]); }
+}
+
+function drawBox(v, p) {
+  const col = COL[p.style || 'frame'], x0 = p.x || 0, y0 = p.y || 0, z0 = p.z || 0;
+  const x1 = x0 + p.w, y1 = y0 + p.d, z1 = z0 + p.h, P = (x, y, z) => proj(v, x, y, z);
+  const top = [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)];
+  const east = [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)];
+  const south = [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)];
+  poly(v, east, col, rgba(col, .16)); poly(v, south, col, rgba(col, .26)); poly(v, top, col, rgba(col, .08));
+}
+
+function pathLen(pts) {
+  let L = 0; const seg = [];
+  for (let i = 1; i < pts.length; i++) {
+    const [a, b] = [pts[i - 1], pts[i]];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1], (b[2] || 0) - (a[2] || 0)); seg.push(l); L += l;
+  }
+  return [L, seg];
+}
+function pointAt(pts, seg, s) {
+  for (let i = 0; i < seg.length; i++) {
+    if (s <= seg[i]) { const f = s / seg[i], a = pts[i], b = pts[i + 1];
+      return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, (a[2] || 0) + ((b[2] || 0) - (a[2] || 0)) * f]; }
+    s -= seg[i];
+  }
+  return pts[pts.length - 1];
+}
+
+function drawPath(v, p, t) {
+  const col = COL[p.style || 'frame'];
+  const pts2 = p.points.map(q => proj(v, q[0], q[1], q[2] || 0));
+  const lw = p.style === 'muted' ? .8 : (p.flow ? 2 : 1.3);
+  poly(v, pts2, col, null, lw, p.dashed ? [5, 4] : null);
+  if (p.flow) {
+    const [L, seg] = pathLen(p.points), gap = 1.6;
+    v.cx.fillStyle = col; v.cx.shadowColor = col; v.cx.shadowBlur = 6;
+    for (let s = (t * p.flow) % gap; s < L; s += gap) {
+      const [x, y] = proj(v, ...pointAt(p.points, seg, s));
+      v.cx.beginPath(); v.cx.arc(x, y, 1.8, 0, 6.28); v.cx.fill();
+    }
+    v.cx.shadowBlur = 0;
+  }
+}
+
+function drawLoad(v, p, t) {
+  const col = COL[p.style], ph = (t * .8 + (p.x + p.y) * .1) % 1;
+  let a, b;
+  if (p.dir === 'down') { a = [p.x, p.y, p.z - ph * 2 + 1]; b = [p.x, p.y, p.z - ph * 2 - 1]; }
+  else { a = [p.x - 3 + ph * 2, p.y, p.z]; b = [p.x - 1 + ph * 2, p.y, p.z]; }
+  const [ax, ay] = proj(v, ...a), [bx, by] = proj(v, ...b), ang = Math.atan2(by - ay, bx - ax);
+  v.cx.globalAlpha = 1 - ph * .6;
+  poly(v, [[ax, ay], [bx, by]], col, null, 2);
+  poly(v, [[bx, by], [bx - 7 * Math.cos(ang - .5), by - 7 * Math.sin(ang - .5)],
+           [bx - 7 * Math.cos(ang + .5), by - 7 * Math.sin(ang + .5)]], null, col);
+  v.cx.globalAlpha = 1;
+}
+
+function drawHeat(v, p, t) {
+  for (let k = 0; k < 3; k++) {
+    const pts = [];
+    for (let i = 0; i <= 10; i++) {
+      const f = i / 10, z = p.z + f * 2.2;
+      const off = Math.sin(t * 3 + f * 7 + k * 2) * .25 * f + (k - 1) * .3;
+      pts.push(proj(v, p.x + off, p.y, z));
+    }
+    v.cx.globalAlpha = .7; poly(v, pts, COL[p.style], null, 1.2); v.cx.globalAlpha = 1;
+  }
+}
+
+function depth(p) {
+  if (p.kind === 'area') return p.z ? 1e6 : -1e6;
+  if (p.points) { const m = p.points.reduce((s, q) => s + q[0] + q[1], 0) / p.points.length; return m; }
+  return (p.x || 0) + (p.w || 0) / 2 + (p.y || 0) + (p.d || 0) / 2;
+}
+
+function render(v, t) {
+  const c = v.cx; c.clearRect(0, 0, v.w, v.h);
+  const [W, D] = v.field.size;
+  poly(v, [proj(v, 0, 0), proj(v, W, 0), proj(v, W, D), proj(v, 0, D)], rgba('#00c8c0', .35), 'rgba(0,200,192,.04)');
+  for (const p of v.sorted) {
+    if (p.kind === 'area') poly(v, p.points.map(q => proj(v, q[0], q[1], p.z || 0)), COL[p.style], rgba(COL[p.style], .18), 1.2);
+    else if (p.kind === 'box') drawBox(v, p);
+    else if (p.kind === 'path') drawPath(v, p, t);
+    else if (p.kind === 'load') drawLoad(v, p, t);
+    else if (p.kind === 'heat') drawHeat(v, p, t);
+  }
+}
+
+for (const f of (window.PPC_FIELDS || { fields: [] }).fields) {
+  const v = makeView(f); v.sorted = [...f.prims].sort((a, b) => depth(a) - depth(b)); views.push(v);
+}
+const refit = () => views.forEach(fit); addEventListener('resize', refit); refit();
+(function loop(ms) { views.forEach(v => render(v, ms / 1000)); requestAnimationFrame(loop); })(0);
+</script>
+</body>
+</html>
