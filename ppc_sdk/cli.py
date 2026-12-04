@@ -528,6 +528,28 @@ def cmd_launcher(args) -> int:
     return 0
 
 
+def cmd_pass_login(args) -> int:
+    import time
+    from . import passlogin
+    from .inputs import load
+    doc = load(args.file or str(Path(__file__).parent / "data" / "inputs" / "sample_input.json"))
+    now = int(time.time())
+    if args.action == "issue":
+        secret = passlogin.secret_from_env()
+        for t in passlogin.issue(doc, args.channel, secret, now):
+            print(f"{t['seat']}  {t['backend']:<16} {passlogin.entry_url(t['ticket'], args.channel, args.host)}")
+        return 0
+    rows = passlogin.simulate(doc, now)   # throwaway secret: these tickets open nothing
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    for r in rows:
+        mark = "通過" if r["ok"] else "拒否"
+        where = f"{r['table']}卓 {r['seat']} {r['mode']} → {r['start']} {r['next']}" if r["ok"] else r["reason"]
+        print(f"{mark}  {r['case']:<38} {where}" + (f"  ⚑ {'; '.join(r['flags'])}" if r["flags"] else ""))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ppc_sdk", description="PPC game launcher and SDK tools")
     sub = parser.add_subparsers(dest="cmd")
@@ -581,6 +603,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--status", default="verify", choices=("verify", "active", "retired"))
     p.add_argument("--out")
     p.set_defaults(func=cmd_qpu_pass)
+    p = sub.add_parser("pass-login", help="issue Pop Pass login URLs or simulate entry from many URLs")
+    p.add_argument("action", choices=("issue", "simulate"))
+    p.add_argument("file", nargs="?")
+    p.add_argument("--channel", choices=("iqpar", "poppass", "campaign", "kaggle", "launcher"), default="poppass")
+    p.add_argument("--host", default="play.example.test")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_pass_login)
     p = sub.add_parser("input", help="check a ppcinput/1 document")
     p.add_argument("file", nargs="?")
     p.add_argument("--json", action="store_true")
@@ -619,7 +648,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     func = getattr(args, "func", cmd_launcher)
     try:
         return func(args)
-    except (PackError, CodeError, KeyError, OSError, ValueError) as exc:
+    except (PackError, CodeError, KeyError, OSError, ValueError) as exc:  # TicketError is a ValueError
         print(f"ppc_sdk: {exc}", file=sys.stderr)
         return 2
 
