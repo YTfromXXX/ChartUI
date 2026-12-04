@@ -23,6 +23,7 @@ import hmac
 import json
 import math
 import os
+import re
 import urllib.parse
 from typing import Any
 
@@ -148,8 +149,16 @@ def validate(doc: Any) -> dict:
             raise ScoreError(f"notes[{i}]: bad value or ties")
         if any(m not in MARKS for m in n.get("marks", [])):
             raise ScoreError(f"notes[{i}]: unknown mark")
-        if clean_url(n["url"]) != n["url"]:
+        if "url" in n and clean_url(n["url"]) != n["url"]:
             raise ScoreError(f"notes[{i}]: url must have no query or fragment")
+        tab = n.get("tab")
+        if tab is not None and not (isinstance(tab, list) and len(tab) == 2 and 1 <= tab[0] <= 6 and 0 <= tab[1] <= 24):
+            raise ScoreError(f"notes[{i}]: tab must be [string 1-6, fret 0-24]")
+        if "leg" in n and not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", str(n["leg"])):
+            raise ScoreError(f"notes[{i}]: leg must be 1-16 letters, digits, _ or -")
+        extra = set(n) - {"url", "value", "ties", "marks", "tab", "leg"}
+        if extra:
+            raise ScoreError(f"notes[{i}]: unknown fields {', '.join(sorted(extra))}")
     return doc
 
 

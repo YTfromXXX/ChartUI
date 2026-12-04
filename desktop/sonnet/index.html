@@ -52,6 +52,11 @@ textarea { width:100%; min-height:90px; border:1.5px solid var(--ink); backgroun
 .verdict { font:600 15px "IBM Plex Mono", monospace; }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0; }
 dt { color:var(--mute); } dd { margin:0; }
+.holes { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
+.hole { border:1.5px solid var(--ink); padding:6px; font-size:12px; min-width:0; }
+.hole.done { background:var(--ink); color:var(--paper); }
+.hole.now { border-style:dashed; }
+.hole b { display:block; font:600 12px "IBM Plex Mono", monospace; }
 </style>
 </head>
 <body>
@@ -82,12 +87,21 @@ dt { color:var(--mute); } dd { margin:0; }
         <p id="scoreText" class="mono"></p>
       </div>
     </div>
+    <div>
+      <h2>IQ Par オンボーディング</h2>
+      <div class="panel" id="onb"></div>
+    </div>
     <div class="row">
       <button class="btn" id="bm" type="button">𝄋 ブックマーク</button>
       <button class="btn" id="home" type="button">D.C. ホーム</button>
       <button class="btn" id="export" type="button">スコア JSON</button>
+      <button class="btn" id="exportTab" type="button">.sntab</button>
       <label class="note">♩= <input id="bpm" type="number" min="40" max="240" value="90" style="width:64px;padding:2px 4px;border:1px solid var(--ink);background:var(--paper)"></label>
     </div>
+    <details id="exportBox" hidden>
+      <summary class="note">書き出した内容（ダウンロードできない環境ではここからコピー）</summary>
+      <pre id="exportOut" class="mono" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin:8px 0 0"></pre>
+    </details>
     <div>
       <h2>気づき</h2>
       <ul class="tips" id="tips"></ul>
@@ -100,6 +114,7 @@ dt { color:var(--mute); } dd { margin:0; }
   </aside>
 </main>
 <script src="entry_cases.data.js" onerror="window.SONNET_ENTRY_CASES=null"></script>
+<script src="notebook.data.js" onerror="window.SONNET_NOTEBOOK=null"></script>
 <script>
 "use strict";
 /* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
@@ -174,6 +189,65 @@ const SonnetScore = (() => {
 })();
 window.SonnetScore = SonnetScore;
 
+/* ---------- .sntab (mirror of ppc_sdk/sonnettab.dumps) ---------- */
+const SonnetTab = (() => {
+  const V = { whole:"o", half:"d", quarter:"q", eighth:"e", sixteenth:"s" };
+  const M = { repeat_start:"r", repeat_end:"R", segno:"S", DS:"D", DC:"C", coda:"K" };
+  function dumps(score) {
+    const urls = new Map();
+    for (const n of score.notes) if (n.url !== undefined && !urls.has(n.url)) urls.set(n.url, urls.size);
+    const lines = [`SNTAB/1 q=${score.bpm} ${score.time}`, ...[...urls].map(([u, i]) => `@${i} ${u}`)];
+    const out = SonnetScore.bars(score).map(bar => bar.map(n => {
+      let t = V[n.value] + (n.ties ? String(n.ties) : "");
+      if (n.marks && n.marks.length) t += "~" + n.marks.map(m => M[m]).join("");
+      if (n.url !== undefined) t += "@" + urls.get(n.url);
+      if (n.tab) t += `/${n.tab[0]}.${n.tab[1]}`;
+      if (n.leg) t += ">" + n.leg;
+      return t; }).join(" "));
+    lines.push(out.length ? "| " + out.join(" | ") + " |" : "| |");
+    if (score.sigma) lines.push("#sigma " + score.sigma);
+    return lines.join("\n") + "\n";
+  }
+  return { dumps };
+})();
+window.SonnetTab = SonnetTab;
+
+/* ---------- IQ Par onboarding (mirror of ppc_sdk/onboarding.py) ---------- */
+const Onboarding = (() => {
+  const HOLES = [
+    { hole: 1, field: "structure", task_ja: "IQ Par カードを開く", par: 3 },
+    { hole: 2, field: "civil", task_ja: "ページに 𝄋 ブックマークを付ける", par: 3 },
+    { hole: 3, field: "electrical", task_ja: "Pop Pass チケットで入場する（Coda）", par: 4 },
+    { hole: 4, field: "mechanical", task_ja: "コメントを書いてスコアを保存する", par: 5 }];
+  const ACTIONS = ["nav", "bookmark", "home", "login", "comment", "export"];
+  function done(hole, a, st) {
+    const k = a.action;
+    if (hole === 1) return k === "nav" && String(a.url || "").split("?")[0].replace(/\/+$/, "") === "sonnet://iqpar/scorecard";
+    if (hole === 2) return k === "bookmark";
+    if (hole === 3) return k === "login" && !!a.ok;
+    if (k === "comment" && Number(a.chars || 0) > 0) st.commented = true;
+    return k === "export" && !!st.commented;
+  }
+  function play(log) {
+    const strokes = []; let count = 0; const st = {};
+    log.forEach((a, i) => {
+      if (!ACTIONS.includes(a.action)) throw new Error(`log[${i}]: unknown action`);
+      if (strokes.length === HOLES.length) return;
+      count += 1;
+      if (done(strokes.length + 1, a, st)) { strokes.push(Math.min(20, count)); count = 0; }
+    });
+    return { strokes, current: strokes.length === HOLES.length ? null : strokes.length + 1, pending: count };
+  }
+  const label = (s, p) => { const d = s - p; return d <= -3 ? "Albatross" : d === -2 ? "Eagle" : d === -1 ? "Birdie" : d === 0 ? "Par" : d === 1 ? "Bogey" : "Double Bogey+"; };
+  function scorecard(log) {
+    const got = play(log).strokes; if (!got.length) return null;
+    return { schema: "ppcinput/1", source: { device: "form", note_ja: "Sonnet オンボーディング" },
+             iqpar: { scorecard: got.map((s, i) => ({ ...HOLES[i], strokes: s })) } };
+  }
+  return { HOLES, play, scorecard, label };
+})();
+window.Onboarding = Onboarding;
+
 /* ---------- Pop Pass pre-check (mirror of ppc_sdk/passlogin.admit, minus the signature) ---------- */
 const PassCheck = (() => {
   const HOSTS = ["play.example.test", "localhost", "127.0.0.1"];
@@ -243,6 +317,8 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const t0 = performance.now();
 const clock = () => (performance.now() - t0) / 1000;
 const events = [];
+const actions = [];
+const act = a => { actions.push(a); drawOnboarding(); };
 let current = null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -263,20 +339,36 @@ const PAGES = {
     <div class="scroll"><table><tr><th>HOLE</th><th>分野</th><th>課題</th><th>PAR</th><th>打数</th></tr>
     ${[[1,"structure","屋根デッキの断面選定",4,3],[2,"civil","湿地バッファの配置確認",5,5],[3,"electrical","幹線の電圧降下",4,2],[4,"mechanical","冷却塔の25年コスト",5,6]]
       .map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>
-    <p><a href="../ppc/ticket_form.html">入力フォームで編集 →</a></p>`,
+    <p class="note">打数の編集はリポジトリの <span class="mono">desktop/ppc/ticket_form.html</span> で行えます。</p>
+    <h2 style="margin-top:18px">オンボーディングの結果（ppcinput/1）</h2>
+    <pre class="mono" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px">${esc(window.__onboarding ? JSON.stringify(window.__onboarding, null, 1) : "HOLE 1 を終えると、ここにスコアカードが出ます。")}</pre>`,
   "sonnet://poppass/board": () => `
     <h1>QPU Pop Pass</h1><p class="lede">ROUND 01。座席 A–D は東・南・西・北の卓。数値は公表 qubit 数のみ。</p>
     <div class="scroll"><table><tr><th>座席</th><th>卓</th><th>バックエンド</th><th>qubits</th></tr>
     ${[["A","東","ibm_marrakesh",156],["B","南","ibm_sherbrooke",127],["C","西","ibm_brisbane",127],["D","北","ibm_kyoto",127]]
       .map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`,
   "sonnet://league/": () => `<h1>リーグ</h1><p class="lede">キャンペーンページからの入口。IBM のロゴや承認を示すものではありません。</p>`,
-  "sonnet://kaggle/notebook": () => `<h1>ノートブック・リプレイ</h1>
-    <p class="lede">Kaggle 出力（key_check.json / qpu.json）の再生画面。代用ノートブック：</p>
-    <p><a class="mono" href="https://www.kaggle.com/code/chartui/ple-key-check" target="_blank" rel="noopener noreferrer">kaggle.com/code/chartui/ple-key-check ↗</a></p>
-    <p class="note">まだシークレット付きの実行結果がないため、再生できるデータはありません。</p>`,
+  "sonnet://kaggle/notebook": notebookPage,
   "sonnet://simulate/": simulatePage,
 };
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
+
+function notebookPage() {
+  const nb = window.SONNET_NOTEBOOK;
+  const head = `<h1>ノートブック・リプレイ</h1>
+    <p class="lede">アイテム「ノートブック」（notebook/1）の再生。ゲーム内でも Kaggle でも同じ形式です。代用ノートブック：
+    <a class="mono" href="https://www.kaggle.com/code/chartui/ple-key-check" target="_blank" rel="noopener noreferrer">kaggle.com/code/chartui/ple-key-check ↗</a></p>`;
+  if (!nb) return head + `<p class="note">notebook.data.js がありません。<span class="mono">python -m ppc_sdk notebook sample --js desktop/sonnet/notebook.data.js</span></p>`;
+  const yen = v => (v < 0 ? "−" : v > 0 ? "+" : "") + "¥" + Math.abs(v).toLocaleString("ja-JP");
+  const rows = nb.replay.map(r => `<tr><td class="mono">${r.seq}</td><td>${r.t}s</td><td>${esc(r.kind)}</td><td>${esc(r.where[r.actor])}</td>
+      <td class="mono">${yen(r.cash_delta)}</td><td class="mono">${yen(r.cash[r.actor])}</td></tr>`).join("");
+  const last = nb.replay[nb.replay.length - 1];
+  return head + `<p><span class="tag inv">${esc(nb.title)}</span> <span class="note">チェーン検証済み · ${nb.replay.length} 件 · head <span class="mono">${esc(nb.head.slice(0, 12))}…</span></span></p>
+    <div class="scroll"><table><tr><th>#</th><th>時刻</th><th>種類</th><th>区画</th><th>収支</th><th>残高</th></tr>${rows}</table></div>
+    <h2 style="margin-top:18px">区画ごとの支出</h2>
+    <div class="holes">${["東","南","西","北"].map(d => `<div class="hole"><b>${d}</b>${yen(-last.spend_by_district[d])}</div>`).join("")}</div>
+    <p class="note">サンプルの金額は説明用の架空の値です。</p>`;
+}
 
 function simulatePage() {
   const cases = window.SONNET_ENTRY_CASES;
@@ -320,11 +412,13 @@ function navigate(raw, kind = "visit") {
   try { const p = new URL(url); isLogin = p.pathname === "/play" && p.protocol !== "sonnet:"; } catch {}
   if (isLogin && kind === "visit") kind = "login";
   events.push({ at: clock(), url, kind });
+  const loginOk = isLogin ? PassCheck.check(url, Math.floor(Date.now() / 1000), document.referrer || null).ok : false;
   current = SonnetScore.cleanUrl(url);
   $("addr").value = isLogin ? url.split("?")[0] + "?…" : current;
   $("page").innerHTML = isLogin ? loginPage(url) : (PAGES[current] || (scheme === "sonnet:" ? () => `<h1>ページがありません</h1>` : () => external(url)))();
   $("cmtFor").textContent = current;
   $("cmt").value = store.get("sonnet.comment." + current) || "";
+  act(kind === "login" ? { action: "login", ok: loginOk } : kind === "home" ? { action: "home" } : { action: "nav", url });
   redraw();
 }
 
@@ -366,6 +460,17 @@ function redraw() {
   window.__lastScore = score;
   tips(score);
 }
+function drawOnboarding() {
+  const pr = Onboarding.play(actions);
+  const cells = Onboarding.HOLES.map((h, i) => {
+    const s = pr.strokes[i], cls = s !== undefined ? "done" : (pr.current === h.hole ? "now" : "");
+    return `<div class="hole ${cls}"><b>H${h.hole} · PAR ${h.par}</b>${esc(h.task_ja)}<br>${s !== undefined ? `${s} 打 ${Onboarding.label(s, h.par)}` : (cls ? `${pr.pending} 打…` : "")}</div>`;
+  }).join("");
+  const tot = pr.strokes.reduce((a, b) => a + b, 0), par = Onboarding.HOLES.slice(0, pr.strokes.length).reduce((a, h) => a + h.par, 0);
+  $("onb").innerHTML = `<div class="holes">${cells}</div><p class="note" style="margin:8px 0 0">${pr.current ? `HOLE ${pr.current} をプレイ中` : "完走"} · TOTAL ${tot} / PAR ${par}</p>`;
+  window.__onboarding = Onboarding.scorecard(actions);
+}
+
 function tips(score) {
   const out = [], notes = score.notes, last = notes[notes.length - 1];
   if (!notes.length) out.push("ページを開くと、ここに楽譜が書かれます。");
@@ -381,13 +486,16 @@ function tips(score) {
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); navigate(g.dataset.go, g.dataset.go === "sonnet://home/" && events.length ? "home" : "visit"); } });
 $("bar").addEventListener("submit", e => { e.preventDefault(); navigate($("addr").value); });
 $("home").addEventListener("click", () => navigate("sonnet://home/", "home"));
-$("bm").addEventListener("click", () => { if (events.length) { events.push({ at: clock(), kind: "bookmark" }); redraw(); } });
+$("bm").addEventListener("click", () => { if (events.length) { events.push({ at: clock(), kind: "bookmark" }); act({ action: "bookmark" }); redraw(); } });
 $("bpm").addEventListener("change", redraw);
 $("cmt").addEventListener("input", () => current && store.set("sonnet.comment." + current, $("cmt").value));
-$("export").addEventListener("click", () => {
-  const blob = new Blob([JSON.stringify(window.__lastScore, null, 2)], { type: "application/json" });
-  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "sonnet-score.json" }); a.click();
-});
+$("cmt").addEventListener("change", () => act({ action: "comment", chars: $("cmt").value.trim().length }));
+function save(text, name, type) {
+  $("exportOut").textContent = text; $("exportBox").hidden = false; $("exportBox").open = true;
+  try { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type })), download: name }); a.click(); } catch { /* sandboxed */ }
+}
+$("export").addEventListener("click", () => { act({ action: "export" }); save(JSON.stringify(window.__lastScore, null, 2), "sonnet-score.json", "application/json"); });
+$("exportTab").addEventListener("click", () => { act({ action: "export" }); save(SonnetTab.dumps(window.__lastScore), "sonnet-score.sntab", "text/plain"); });
 $("theme").addEventListener("click", () => {
   const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "light" : "dark"; store.set("sonnet.theme", document.documentElement.dataset.theme);
