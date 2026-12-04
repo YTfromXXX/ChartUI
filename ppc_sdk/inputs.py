@@ -229,3 +229,33 @@ def ad_view(normalised: dict) -> dict:
         out["qpu_pass"] = {"round": q.get("round"),
                            "seats": [{k: s[k] for k in AD_SEAT_FIELDS} for s in q.get("seats", [])]}
     return out
+
+
+def to_raw(normalised: dict) -> dict:
+    """The raw ``ppcinput/1`` document a normalised one came from.
+
+    Drops every derived field (diff, label, total, processor, qubits,
+    pass_kind, qubits_override) so ``validate(to_raw(validate(d)))`` equals
+    ``validate(d)``. Only a game value that differed from the published count
+    survives, as ``game_qubits``.
+    """
+    out: dict[str, Any] = {"schema": SCHEMA, "source": dict(normalised.get("source") or {})}
+    if "iqpar" in normalised:
+        q = normalised["iqpar"]
+        block: dict[str, Any] = {"scorecard": [{k: h[k] for k in ("hole", "field", "task_ja", "par", "strokes")}
+                                               for h in q.get("scorecard", [])]}
+        if "pattern" in q:
+            block["pattern"] = q["pattern"]
+        out["iqpar"] = block
+    if "qpu_pass" in normalised:
+        q = normalised["qpu_pass"]
+        seats = []
+        for s in q.get("seats", []):
+            raw = {"seat": s["seat"], "backend": s["backend"], "status": s["status"]}
+            if s.get("game_qubits") is not None:
+                raw["game_qubits"] = s["game_qubits"]
+            if s.get("price_jpy") is not None:
+                raw["price_jpy"] = s["price_jpy"]
+            seats.append(raw)
+        out["qpu_pass"] = {"round": q.get("round", 1), "seats": seats}
+    return out

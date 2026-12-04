@@ -40,6 +40,29 @@ def qpu_rows(doc: dict, public: bool = True) -> list[dict]:
     return [{k: s[k] for k in cols} for s in doc.get("qpu_pass", {}).get("seats", [])]
 
 
+def qpu_rows_to_input(rows: list[dict], device: str = "file") -> dict:
+    """Raw ``ppcinput/1`` from QPU list rows (JSON rows or ``read_csv`` output).
+
+    Published columns are re-derived by ``validate``; a public list carries no
+    game values, so none come back.
+    """
+    seats = []
+    for r in rows:
+        s = {"seat": r["seat"], "backend": r["backend"], "status": r.get("status") or "verify"}
+        price = r.get("price_jpy")
+        if price not in (None, ""):
+            s["price_jpy"] = int(price)
+        game = r.get("game_qubits")
+        if game not in (None, "", "None"):
+            s["game_qubits"] = int(game)
+        seats.append(s)
+    return {"schema": "ppcinput/1", "source": {"device": device}, "qpu_pass": {"round": 1, "seats": seats}}
+
+
+def read_csv(text: str) -> list[dict]:
+    return list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
+
+
 def scorecard_rows(doc: dict) -> list[dict]:
     return [{k: h[k] for k in SCORE_COLS} for h in doc.get("iqpar", {}).get("scorecard", [])]
 
