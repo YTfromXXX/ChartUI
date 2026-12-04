@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonnet Browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0b0b0b; --paper:#ffffff; --mute:#5c5c5c; --line:#d0d0d0; --soft:#f2f2f2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#f4f4f4; --paper:#0b0b0b; --mute:#a3a3a3; --line:#3a3a3a; --soft:#191919; } }
+:root[data-theme="dark"] { --ink:#f4f4f4; --paper:#0b0b0b; --mute:#a3a3a3; --line:#3a3a3a; --soft:#191919; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 "IBM Plex Sans JP", system-ui, sans-serif; }
+button, input, textarea { font:inherit; color:inherit; }
+.mono { font-family:"IBM Plex Mono", ui-monospace, monospace; }
+header { display:flex; gap:12px; align-items:center; padding:10px 16px; border-bottom:2px solid var(--ink); flex-wrap:wrap; }
+.logo { margin-right:auto; display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); }
+.logo b { font:500 26px/1 "Bodoni Moda", Didot, serif; letter-spacing:.02em; }
+form.bar { order:2; flex:1 1 320px; display:flex; gap:6px; min-width:0; }
+form.bar input { flex:1; min-width:0; padding:7px 10px; border:1.5px solid var(--ink); background:var(--paper); border-radius:0; }
+.btn { padding:6px 12px; border:1.5px solid var(--ink); background:var(--paper); cursor:pointer; border-radius:0; }
+.btn.solid { background:var(--ink); color:var(--paper); }
+.btn:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 380px; min-height:calc(100vh - 62px); }
+#page { padding:24px; border-right:1px solid var(--line); min-width:0; }
+aside { padding:18px; display:flex; flex-direction:column; gap:14px; min-width:0; }
+@media (max-width: 600px) { form.bar { order:3; flex-basis:100%; } }
+@media (max-width: 860px) { main { grid-template-columns:1fr; } #page { border-right:0; border-bottom:1px solid var(--line); padding:16px; } aside { padding:16px; } }
+h1 { font:500 34px/1.15 "Bodoni Moda", Didot, serif; margin:0 0 6px; }
+h2 { font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 6px; color:var(--mute); font-weight:600; }
+.lede { color:var(--mute); margin:0 0 20px; max-width:60ch; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:12px; }
+.tile { display:block; border:1.5px solid var(--ink); padding:14px; text-decoration:none; color:inherit; background:var(--paper); text-align:left; cursor:pointer; width:100%; }
+.tile:hover { background:var(--soft); }
+.tile .k { font:600 12px/1 "IBM Plex Mono", monospace; letter-spacing:.08em; }
+.tile .t { font:500 21px/1.2 "Bodoni Moda", serif; margin:8px 0 4px; }
+.tile .d { color:var(--mute); font-size:13px; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-weight:600; }
+.scroll { overflow-x:auto; }
+.tag { display:inline-block; border:1px solid var(--ink); padding:0 6px; font:600 12px/1.6 "IBM Plex Mono", monospace; }
+.tag.inv { background:var(--ink); color:var(--paper); }
+.panel { border:1.5px solid var(--ink); padding:12px; }
+#staff { width:100%; height:auto; display:block; }
+#scoreText { font-size:13px; word-break:break-all; margin:8px 0 0; }
+.tips { margin:0; padding-left:18px; color:var(--mute); font-size:13px; }
+textarea { width:100%; min-height:90px; border:1.5px solid var(--ink); background:var(--paper); padding:8px; border-radius:0; resize:vertical; }
+.row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.note { color:var(--mute); font-size:12px; }
+.verdict { font:600 15px "IBM Plex Mono", monospace; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0; }
+dt { color:var(--mute); } dd { margin:0; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#" data-go="sonnet://home/" aria-label="Sonnet home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect x="1" y="1" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"/>
+      <rect x="7" y="7" width="4" height="20" fill="currentColor"/><rect x="13" y="7" width="1.6" height="20" fill="currentColor"/>
+      <circle cx="19" cy="13" r="2" fill="currentColor"/><circle cx="19" cy="21" r="2" fill="currentColor"/>
+      <path d="M24 26 V9 l5 3" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="22.4" cy="26" rx="2.6" ry="1.9" fill="currentColor"/>
+    </svg>
+    <b>Sonnet</b>
+  </a>
+  <form class="bar" id="bar" autocomplete="off">
+    <label for="addr" class="note" style="position:absolute;left:-9999px">アドレス</label>
+    <input id="addr" class="mono" spellcheck="false">
+    <button class="btn solid" type="submit">開く</button>
+  </form>
+  <button class="btn" id="theme" type="button" aria-label="表示テーマを切り替え" style="order:2">◐</button>
+</header>
+<main>
+  <section id="page" aria-live="polite"></section>
+  <aside aria-label="Sonnet アシスタント">
+    <div>
+      <h2>Sonnet アシスタント</h2>
+      <div class="panel">
+        <svg id="staff" viewBox="0 0 340 92" role="img" aria-label="このセッションの楽譜"></svg>
+        <p id="scoreText" class="mono"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" id="bm" type="button">𝄋 ブックマーク</button>
+      <button class="btn" id="home" type="button">D.C. ホーム</button>
+      <button class="btn" id="export" type="button">スコア JSON</button>
+      <label class="note">♩= <input id="bpm" type="number" min="40" max="240" value="90" style="width:64px;padding:2px 4px;border:1px solid var(--ink);background:var(--paper)"></label>
+    </div>
+    <div>
+      <h2>気づき</h2>
+      <ul class="tips" id="tips"></ul>
+    </div>
+    <div>
+      <h2>コメント — <span id="cmtFor" class="mono"></span></h2>
+      <textarea id="cmt" placeholder="このページへのメモ（この端末のブラウザにだけ保存）"></textarea>
+    </div>
+    <p class="note">楽譜には scheme://host/path だけを残し、クエリ（ログインチケットを含む）は記録しません。σ署名はサーバー側 <span class="mono">ppc_sdk.sonnetscore.sign</span> で付けます。</p>
+  </aside>
+</main>
+<script src="entry_cases.data.js" onerror="window.SONNET_ENTRY_CASES=null"></script>
+<script>
+"use strict";
+/* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
+const SonnetScore = (() => {
+  const VALUES = [["whole",4],["half",2],["quarter",1],["eighth",0.5],["sixteenth",0.25]];
+  const BEATS = Object.fromEntries(VALUES);
+  const KINDS = ["visit","home","bookmark","login"];
+  function cleanUrl(u) {
+    const p = new URL(u);
+    const scheme = p.protocol.slice(0, -1);
+    if (!["https","http","sonnet"].includes(scheme)) throw new Error("unsupported URL scheme " + scheme);
+    const host = p.hostname + (p.port ? ":" + p.port : "");
+    let path = p.pathname || "/";
+    if (scheme === "sonnet" && !p.host) { // non-special scheme: host may sit in pathname
+      const m = /^\/\/([^/]*)(\/.*)?$/.exec(path); if (m) return `sonnet://${m[1]}${m[2] || "/"}`;
+    }
+    return `${scheme}://${host}${path}`;
+  }
+  function quantize(seconds, bpm) {
+    const beats = Math.max(seconds, 0) * bpm / 60;
+    if (beats > 4) return ["whole", Math.max(0, Math.floor(beats / 4 + 0.5) - 1)];
+    const b = Math.max(beats, 0.25);
+    let best = VALUES[0], d = Infinity;
+    for (const v of VALUES) { const e = Math.abs(Math.log2(b) - Math.log2(v[1])); if (e < d) { d = e; best = v; } }
+    return [best[0], 0];
+  }
+  function build(events, bpm = 90, endAt = null) {
+    if (!(bpm >= 40 && bpm <= 240)) throw new Error("bpm must be 40-240");
+    const notes = [], first = new Map(); let segno = null, last = null;
+    events.forEach((ev, i) => {
+      const kind = ev.kind || "visit";
+      if (!KINDS.includes(kind)) throw new Error(`event ${i}: unknown kind`);
+      const at = Number(ev.at);
+      if (last !== null && at < last) throw new Error(`event ${i}: time goes backwards`);
+      if (kind === "bookmark") {
+        if (!notes.length) throw new Error(`event ${i}: bookmark before any page`);
+        const n = notes[notes.length - 1]; if (!n.marks.includes("segno")) n.marks.push("segno");
+        segno = n.url; return;
+      }
+      const url = cleanUrl(ev.url);
+      if (notes.length) notes[notes.length - 1]._end = at;
+      const marks = [];
+      if (kind === "home") marks.push("DC");
+      else if (kind === "login") marks.push("coda");
+      else if (first.has(url)) {
+        if (url === segno) marks.push("DS");
+        else { marks.push("repeat_end"); const s = notes[first.get(url)].marks; if (!s.includes("repeat_start")) s.unshift("repeat_start"); }
+      }
+      if (!first.has(url)) first.set(url, notes.length);
+      notes.push({ url, _at: at, marks });
+      last = at;
+    });
+    if (notes.length) { const n = notes[notes.length - 1]; if (n._end === undefined) n._end = endAt ?? n._at + 60 / bpm; }
+    for (const n of notes) { [n.value, n.ties] = quantize(n._end - n._at, bpm); delete n._end; delete n._at; }
+    return { format: "sonnetscore/1", bpm: Math.trunc(bpm), time: "4/4", notes, sigma: null };
+  }
+  function bars(score) {
+    const out = []; let cur = [], used = 0;
+    for (const n of score.notes) { cur.push(n); used += BEATS[n.value] * (1 + n.ties); if (used >= 4) { out.push(cur); cur = []; used = 0; } }
+    if (cur.length) out.push(cur); return out;
+  }
+  const ASCII = { whole:"o", half:"d", quarter:"q", eighth:"e", sixteenth:"s" };
+  function render(score) {
+    const parts = bars(score).map(bar => bar.map(n => {
+      const m = n.marks; let c = (m.includes("repeat_start") ? "|: " : "") + (m.includes("segno") ? "S" : "") + ASCII[n.value] + "~".repeat(n.ties);
+      if (m.includes("repeat_end")) c += " :|";
+      for (const [k, l] of [["DS","D.S."],["DC","D.C."],["coda","Coda"]]) if (m.includes(k)) c += " " + l;
+      return c; }).join(" "));
+    return `q=${score.bpm} 4/4 | ${parts.join(" | ")} ||`;
+  }
+  return { build, bars, render, quantize, cleanUrl, BEATS };
+})();
+window.SonnetScore = SonnetScore;
+
+/* ---------- Pop Pass pre-check (mirror of ppc_sdk/passlogin.admit, minus the signature) ---------- */
+const PassCheck = (() => {
+  const HOSTS = ["play.example.test", "localhost", "127.0.0.1"];
+  const CHANNELS = { iqpar:"scorecard", poppass:"seat_board", campaign:"league", kaggle:"notebook_replay", launcher:"chapter_select" };
+  const WINDS = ["東","南","西","北"], SEATS = "ABCDEFGHIJKLMNOP";
+  const REFERRERS = [["www.kaggle.com", "/code/chartui/", "kaggle"], ["claude.ai", "/artifact/", "campaign"]];
+  const KNOWN = ["t", "src", "next"];
+  const SERVER_ONLY = ["bad signature", "already used"];
+  function b64(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); s += "=".repeat((4 - s.length % 4) % 4);
+    return new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))); }
+  function localPath(v) {
+    if (!v) return ["/", false];
+    if (!v.startsWith("/") || v.startsWith("//") || v.includes("\\") || /[\x00-\x1f]/.test(v)) return ["/", true];
+    return [v, false];
+  }
+  function refChannel(r) {
+    if (!r) return null; let p; try { p = new URL(r); } catch { return "foreign"; }
+    for (const [h, pre, ch] of REFERRERS) if (p.hostname.toLowerCase() === h && p.pathname.startsWith(pre)) return ch;
+    return "foreign";
+  }
+  const no = reason => ({ ok: false, reason, flags: [], next: "/" });
+  function check(url, now, referrer = null) {
+    if (url.length > 2048) return no("url too long");
+    let p; try { p = new URL(url.trim()); } catch { return no("scheme (none) refused"); }
+    const scheme = p.protocol.slice(0, -1).toLowerCase();
+    if (scheme !== "https" && scheme !== "http") return no(`scheme ${scheme} refused`);
+    const host = p.hostname.toLowerCase();
+    const loop = host === "localhost" || /^127\./.test(host) || host === "[::1]";
+    if (!HOSTS.includes(host) || (scheme === "http" && !loop)) return no("not a game host");
+    if (p.pathname !== "/play") return no("not the login path");
+    const q = p.searchParams, flags = [];
+    const extra = [...new Set([...q.keys()])].filter(k => !KNOWN.includes(k) && !k.startsWith("utm_")).sort();
+    if (extra.length) flags.push("ignored params: " + extra.join(","));
+    if (KNOWN.some(k => q.getAll(k).length > 1)) return no("repeated parameter");
+    const t = q.get("t") || "";
+    if (!t) return no("no ticket");
+    let pl; try { const [body, sig] = t.split("."); if (!sig || t.split(".").length !== 2) throw 0; pl = JSON.parse(b64(body)); }
+    catch { return no("malformed ticket"); }
+    if (pl.v !== 1 || !SEATS.includes(pl.seat) || String(pl.seat).length !== 1) return no("unsupported ticket");
+    if (now >= pl.exp) return no("expired");
+    if (now < pl.iat - 300) return no("not yet valid");
+    const src = q.get("src") || "";
+    const channel = CHANNELS[src] ? src : pl.ch;
+    if (src && !CHANNELS[src]) flags.push(`unknown src '${src}'`);
+    const ref = refChannel(referrer);
+    if (ref === "foreign") flags.push("foreign referrer");
+    else if (ref && ref !== channel) flags.push(`src ${channel} but referrer ${ref}`);
+    const [next, reset] = localPath(q.get("next")); if (reset) flags.push("next reset to /");
+    const memorial = pl.kind === "memorial";
+    return { ok: true, reason: "pre-check passed", seat: pl.seat, backend: pl.backend, table: WINDS[SEATS.indexOf(pl.seat) % 4],
+             mode: memorial ? "view" : "play", start: memorial ? "seat_board" : CHANNELS[channel], next, flags };
+  }
+  /* compare with a Python row: server-only reasons must pass the pre-check, everything else must match */
+  function agrees(py, js) {
+    if (SERVER_ONLY.includes(py.reason)) return js.ok;
+    if (py.ok !== js.ok) return false;
+    if (!py.ok) return py.reason === js.reason;
+    return ["seat","table","mode","start","next"].every(k => py[k] === js[k]) && JSON.stringify(py.flags) === JSON.stringify(js.flags);
+  }
+  return { check, agrees, SERVER_ONLY };
+})();
+window.PassCheck = PassCheck;
+
+/* ---------- browser state ---------- */
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+                set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
+const t0 = performance.now();
+const clock = () => (performance.now() - t0) / 1000;
+const events = [];
+let current = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+const PAGES = {
+  "sonnet://home/": () => `
+    <h1>‖: Sonnet</h1>
+    <p class="lede">広告から入って、見た順番が楽譜になるブラウザ。滞在時間が音価、再訪が反復記号、ホームがダ・カーポ、ログインがコーダです。</p>
+    <div class="tiles">
+      ${tile("IQ PAR", "スコアカード", "広告の 4 ホール。PAR と打数", "sonnet://iqpar/scorecard")}
+      ${tile("POP PASS", "座席ボード", "QPU 座席 A–D と 4 卓", "sonnet://poppass/board")}
+      ${tile("CAMPAIGN", "リーグ", "量子キャンペーンの入口", "sonnet://league/")}
+      ${tile("KAGGLE", "ノートブック", "出力のリプレイ（代用 URL）", "sonnet://kaggle/notebook")}
+      ${tile("LOGIN", "入場シミュレーション", "19 の URL を Python と照合", "sonnet://simulate/")}
+    </div>`,
+  "sonnet://iqpar/scorecard": () => `
+    <h1>IQ Par スコアカード</h1><p class="lede">本日の広告（TOTAL 16 / PAR 18）。ホール＝オンボーディング課題。</p>
+    <div class="scroll"><table><tr><th>HOLE</th><th>分野</th><th>課題</th><th>PAR</th><th>打数</th></tr>
+    ${[[1,"structure","屋根デッキの断面選定",4,3],[2,"civil","湿地バッファの配置確認",5,5],[3,"electrical","幹線の電圧降下",4,2],[4,"mechanical","冷却塔の25年コスト",5,6]]
+      .map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>
+    <p><a href="../ppc/ticket_form.html">入力フォームで編集 →</a></p>`,
+  "sonnet://poppass/board": () => `
+    <h1>QPU Pop Pass</h1><p class="lede">ROUND 01。座席 A–D は東・南・西・北の卓。数値は公表 qubit 数のみ。</p>
+    <div class="scroll"><table><tr><th>座席</th><th>卓</th><th>バックエンド</th><th>qubits</th></tr>
+    ${[["A","東","ibm_marrakesh",156],["B","南","ibm_sherbrooke",127],["C","西","ibm_brisbane",127],["D","北","ibm_kyoto",127]]
+      .map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`,
+  "sonnet://league/": () => `<h1>リーグ</h1><p class="lede">キャンペーンページからの入口。IBM のロゴや承認を示すものではありません。</p>`,
+  "sonnet://kaggle/notebook": () => `<h1>ノートブック・リプレイ</h1>
+    <p class="lede">Kaggle 出力（key_check.json / qpu.json）の再生画面。代用ノートブック：</p>
+    <p><a class="mono" href="https://www.kaggle.com/code/chartui/ple-key-check" target="_blank" rel="noopener noreferrer">kaggle.com/code/chartui/ple-key-check ↗</a></p>
+    <p class="note">まだシークレット付きの実行結果がないため、再生できるデータはありません。</p>`,
+  "sonnet://simulate/": simulatePage,
+};
+function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
+
+function simulatePage() {
+  const cases = window.SONNET_ENTRY_CASES;
+  if (!cases) return `<h1>入場シミュレーション</h1><p class="lede">entry_cases.data.js がありません。<span class="mono">python -m ppc_sdk pass-login simulate --js desktop/sonnet/entry_cases.data.js</span> で生成してください。</p>`;
+  let agree = 0;
+  const rows = cases.map(c => {
+    const js = PassCheck.check(c.url, c.at, c.referrer);
+    const ok = PassCheck.agrees(c, js); agree += ok;
+    const server = PassCheck.SERVER_ONLY.includes(c.reason);
+    return `<tr><td>${esc(c.case)}</td><td><span class="tag ${c.ok ? "inv" : ""}">${c.ok ? "通過" : "拒否"}</span> ${esc(c.ok ? `${c.table}卓 ${c.seat} → ${c.start}` : c.reason)}</td>
+      <td>${esc(js.ok ? (server ? "通過 → サーバーで判定" : `${js.table}卓 ${js.seat} → ${js.start}`) : js.reason)}</td>
+      <td>${esc([...(c.flags || [])].join("; "))}</td><td>${ok ? "✓" : "✗"}</td></tr>`;
+  }).join("");
+  return `<h1>入場シミュレーション</h1>
+    <p class="lede">Python（署名検証あり）の判定と、このブラウザの事前チェック（署名なし）を同じ URL で比べます。<span class="verdict" id="agree">${agree} / ${cases.length} 一致</span></p>
+    <div class="scroll"><table><tr><th>入口</th><th>Python</th><th>ブラウザ事前チェック</th><th>印</th><th></th></tr>${rows}</table></div>
+    <p class="note">チケットは使い捨ての秘密鍵で作ったもので、どこにも入れません。</p>`;
+}
+
+function loginPage(url) {
+  const r = PassCheck.check(url, Math.floor(Date.now() / 1000), document.referrer || null);
+  if (!r.ok) return `<h1>入場できません</h1><p class="verdict">${esc(r.reason)}</p><p class="lede">チケットの URL を確認してください。</p>`;
+  return `<h1>Coda — 入場</h1>
+    <dl><dt>座席</dt><dd>${esc(r.seat)}（${esc(r.backend)}）</dd><dt>卓</dt><dd>${esc(r.table)}</dd>
+    <dt>モード</dt><dd>${r.mode === "view" ? "閲覧のみ（メモリアル）" : "プレイ"}</dd><dt>最初の画面</dt><dd>${esc(r.start)}</dd><dt>next</dt><dd class="mono">${esc(r.next)}</dd>
+    ${r.flags.length ? `<dt>印</dt><dd>${esc(r.flags.join("; "))}</dd>` : ""}</dl>
+    <p class="note">これはブラウザ側の事前チェックです。署名と使用済みの判定はサーバー（ppc_sdk.passlogin.admit）が行います。</p>`;
+}
+
+function external(url) {
+  return `<h1>外部ページ</h1><p class="lede">Sonnet は外部サイトを枠内に読み込みません。新しいタブで開きます。</p>
+    <p><a class="mono" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)} ↗</a></p>`;
+}
+
+function navigate(raw, kind = "visit") {
+  let url = raw.trim();
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(url)) url = "https://" + url;
+  let scheme; try { scheme = new URL(url).protocol; } catch { $("page").innerHTML = `<h1>開けません</h1><p class="lede">URL の形式が正しくありません。</p>`; return; }
+  if (!["https:", "http:", "sonnet:"].includes(scheme)) { $("page").innerHTML = `<h1>開けません</h1><p class="verdict">scheme ${esc(scheme.slice(0, -1))} refused</p>`; return; }
+  let isLogin = false;
+  try { const p = new URL(url); isLogin = p.pathname === "/play" && p.protocol !== "sonnet:"; } catch {}
+  if (isLogin && kind === "visit") kind = "login";
+  events.push({ at: clock(), url, kind });
+  current = SonnetScore.cleanUrl(url);
+  $("addr").value = isLogin ? url.split("?")[0] + "?…" : current;
+  $("page").innerHTML = isLogin ? loginPage(url) : (PAGES[current] || (scheme === "sonnet:" ? () => `<h1>ページがありません</h1>` : () => external(url)))();
+  $("cmtFor").textContent = current;
+  $("cmt").value = store.get("sonnet.comment." + current) || "";
+  redraw();
+}
+
+/* ---------- staff drawing: plain geometry, no music font needed ---------- */
+function noteSvg(n, x) {
+  const y = 50, head = (fill) => `<ellipse cx="${x}" cy="${y}" rx="5.4" ry="4" transform="rotate(-20 ${x} ${y})" fill="${fill}" stroke="currentColor" stroke-width="1.4"/>`;
+  let s = head(n.value === "whole" || n.value === "half" ? "var(--paper)" : "currentColor");
+  if (n.value !== "whole") s += `<line x1="${x + 5}" y1="${y - 1}" x2="${x + 5}" y2="${y - 28}" stroke="currentColor" stroke-width="1.4"/>`;
+  const flags = { eighth: 1, sixteenth: 2 }[n.value] || 0;
+  for (let i = 0; i < flags; i++) s += `<path d="M${x + 5} ${y - 28 + i * 6} q8 6 6 15" fill="none" stroke="currentColor" stroke-width="1.6"/>`;
+  if (n.ties) s += `<path d="M${x - 4} ${y + 7} q8 7 16 0" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="${x + 2}" y="${y + 22}" font-size="9" text-anchor="middle" fill="currentColor">×${n.ties + 1}</text>`;
+  if (n.marks.includes("segno")) s += `<text x="${x}" y="14" font-size="13" text-anchor="middle" fill="currentColor">𝄋</text>`;
+  const words = { DS: "D.S.", DC: "D.C.", coda: "Coda" };
+  for (const k of Object.keys(words)) if (n.marks.includes(k)) s += `<text x="${x}" y="86" font-size="10" text-anchor="middle" fill="currentColor" font-family="IBM Plex Mono, monospace">${words[k]}</text>`;
+  return s;
+}
+function repeatSvg(x, start) {
+  const dots = `<circle cx="${start ? x + 7 : x - 7}" cy="44" r="1.8" fill="currentColor"/><circle cx="${start ? x + 7 : x - 7}" cy="56" r="1.8" fill="currentColor"/>`;
+  return `<rect x="${start ? x - 2 : x}" y="34" width="2.6" height="32" fill="currentColor"/><line x1="${start ? x + 3 : x - 3}" y1="34" x2="${start ? x + 3 : x - 3}" y2="66" stroke="currentColor"/>${dots}`;
+}
+function redraw() {
+  const bpm = Math.min(240, Math.max(40, Number($("bpm").value) || 90));
+  const score = SonnetScore.build(events, bpm, clock());
+  const all = SonnetScore.bars(score);
+  const shown = all.slice(-4);
+  let x = 14, body = "";
+  for (let i = 0; i < 5; i++) body += `<line x1="6" x2="334" y1="${34 + i * 8}" y2="${34 + i * 8}" stroke="currentColor" stroke-width=".7" opacity=".55"/>`;
+  shown.forEach(bar => {
+    bar.forEach(n => {
+      if (n.marks.includes("repeat_start")) { body += repeatSvg(x - 4, true); x += 12; }
+      body += noteSvg(n, x + 6); x += 22;
+      if (n.marks.includes("repeat_end")) { body += repeatSvg(x - 2, false); x += 8; }
+    });
+    body += `<line x1="${x}" x2="${x}" y1="34" y2="66" stroke="currentColor"/>`; x += 10;
+  });
+  const sc = 320 / Math.max(320, x);
+  $("staff").innerHTML = `<g transform="scale(${sc} 1)">${body}</g>`;
+  $("scoreText").textContent = SonnetScore.render(score);
+  window.__lastScore = score;
+  tips(score);
+}
+function tips(score) {
+  const out = [], notes = score.notes, last = notes[notes.length - 1];
+  if (!notes.length) out.push("ページを開くと、ここに楽譜が書かれます。");
+  if (notes.some(n => n.marks.includes("repeat_end")) && !notes.some(n => n.marks.includes("segno")))
+    out.push("同じページに戻っています。𝄋 で印を付けると、次からは D.S. で戻れます。");
+  if (last && last.value === "whole" && last.ties > 1) out.push("全音符が続いています。このページで止まっているなら、コメント欄にメモを残しましょう。");
+  if (notes.filter(n => n.value === "sixteenth").length >= 4) out.push("16分音符が多いセッションです。目的のページをブックマークしておくと速くなります。");
+  if (!notes.some(n => n.marks.includes("coda"))) out.push("チケットの URL をアドレス欄に貼ると、Coda（入場）に進みます。");
+  $("tips").innerHTML = out.map(t => `<li>${esc(t)}</li>`).join("");
+}
+
+/* ---------- wiring ---------- */
+document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); navigate(g.dataset.go, g.dataset.go === "sonnet://home/" && events.length ? "home" : "visit"); } });
+$("bar").addEventListener("submit", e => { e.preventDefault(); navigate($("addr").value); });
+$("home").addEventListener("click", () => navigate("sonnet://home/", "home"));
+$("bm").addEventListener("click", () => { if (events.length) { events.push({ at: clock(), kind: "bookmark" }); redraw(); } });
+$("bpm").addEventListener("change", redraw);
+$("cmt").addEventListener("input", () => current && store.set("sonnet.comment." + current, $("cmt").value));
+$("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(window.__lastScore, null, 2)], { type: "application/json" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "sonnet-score.json" }); a.click();
+});
+$("theme").addEventListener("click", () => {
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark"; store.set("sonnet.theme", document.documentElement.dataset.theme);
+});
+{ const th = store.get("sonnet.theme"); if (th) document.documentElement.dataset.theme = th; }
+setInterval(redraw, 2000);
+navigate("sonnet://home/");
+</script>
+</body>
+</html>

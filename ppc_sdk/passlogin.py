@@ -267,6 +267,7 @@ def simulate(doc: dict, now: int, secret: bytes | None = None) -> list[dict]:
     rows = []
     for name, url, ref in cases:
         when = now + TTL + 1 if ref == "@expired" else now
-        adm = admit(url, secret, when, spent, referrer=None if ref == "@expired" else ref)
-        rows.append({"case": name, **asdict(adm)})
+        ref = None if ref == "@expired" else ref
+        adm = admit(url, secret, when, spent, referrer=ref)
+        rows.append({"case": name, "url": url, "referrer": ref, "at": when, **asdict(adm)})
     return rows
