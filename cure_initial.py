@@ -178,12 +178,31 @@ _BACKEND_BANDS: tuple[tuple[float, str], ...] = (
     (0.0,  "ibm_brisbane"),
 )
 
+# Published processor and qubit count of each backend (Eagle r3 = 127,
+# Heron r2 = 156). Game-loop customisations go through _qubit_override(),
+# never into this table, so the output always shows both values.
 _BACKEND_META: dict[str, dict] = {
-    "ibm_sherbrooke": {"eps": 0.023, "theta_disp": "φ.618", "theta_val": 1.618, "slot": "S1", "lap": "LAP8",  "qubits": 27},
-    "ibm_brisbane":   {"eps": 0.031, "theta_disp": "√.414", "theta_val": 1.414, "slot": "S2", "lap": "LAP9",  "qubits": 127},
-    "ibm_kyoto":      {"eps": 0.028, "theta_disp": "π.785", "theta_val": 0.785, "slot": "S3", "lap": "LAP10", "qubits": 27},
-    "ibm_marrakesh":  {"eps": 0.019, "theta_disp": "π.785", "theta_val": 0.785, "slot": "S4", "lap": "LAP11", "qubits": 156},
+    "ibm_sherbrooke": {"eps": 0.023, "theta_disp": "φ.618", "theta_val": 1.618, "slot": "S1", "lap": "LAP8",  "processor": "Eagle r3", "qubits": 127},
+    "ibm_brisbane":   {"eps": 0.031, "theta_disp": "√.414", "theta_val": 1.414, "slot": "S2", "lap": "LAP9",  "processor": "Eagle r3", "qubits": 127},
+    "ibm_kyoto":      {"eps": 0.028, "theta_disp": "π.785", "theta_val": 0.785, "slot": "S3", "lap": "LAP10", "processor": "Eagle r3", "qubits": 127},
+    "ibm_marrakesh":  {"eps": 0.019, "theta_disp": "π.785", "theta_val": 0.785, "slot": "S4", "lap": "LAP11", "processor": "Heron r2", "qubits": 156},
 }
+
+
+def _qubit_override(backend: str, game_qubits: int | None) -> dict:
+    """Reconciles a game-loop qubit count with the published one.
+
+    The published count is always what `qubits` reports. A game value that
+    differs (e.g. ibm_kyoto customised to 156) is kept as `game_qubits` with
+    `qubits_override=True`, so a UI can show it as a game setting and an
+    ad or list never prints it as a hardware fact.
+    """
+    published = _BACKEND_META[backend]["qubits"]
+    if game_qubits is None or int(game_qubits) == published:
+        return {"qubits": published, "game_qubits": None, "qubits_override": False}
+    if int(game_qubits) <= 0:
+        raise ValueError(f"game_qubits must be positive, got {game_qubits}")
+    return {"qubits": published, "game_qubits": int(game_qubits), "qubits_override": True}
 
 _MENTE_CONST: float = 1.618 * math.sqrt(2)  # φ × √2 ≈ 2.2882
 
@@ -217,6 +236,7 @@ def _q_to_sig_parts(q: float, label: str | None = None) -> dict:
         "sig": sig,
         "slot": meta["slot"],
         "lap": meta["lap"],
+        "processor": meta["processor"],
         "qubits": meta["qubits"],
         "mente": mente,
     }
