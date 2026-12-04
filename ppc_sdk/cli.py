@@ -13,6 +13,7 @@
     python -m ppc_sdk iqpar --card [--out FILE]   enter a scorecard, one hole per table (ppcinput/1)
     python -m ppc_sdk qpu-pass [--out FILE] [--seat A=ibm_marrakesh ...]   pick pass seats (ppcinput/1)
     python -m ppc_sdk input [FILE] [--json|--ad]   check a ppcinput/1 document (IQ Par + QPU Pop Pass)
+    python -m ppc_sdk output [FILE] --format qpu-json|qpu-csv|scorecard-csv|board|fields-js [--internal] [--out FILE]
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -272,6 +273,43 @@ def cmd_input(args) -> int:
     return 0
 
 
+def cmd_output(args) -> int:
+    from ppc_sdk import outputs
+    from ppc_sdk.inputs import DATA, InputError, load
+    path = args.file or DATA / "inputs" / "sample_input.json"
+    try:
+        doc = load(path)
+    except (InputError, OSError) as e:
+        print(f"  ✗ {e}", file=sys.stderr)
+        return 1
+    fmt = args.format
+    if args.internal and fmt not in ("qpu-json", "qpu-csv"):
+        print("  ✗ --internal is only for qpu-json / qpu-csv", file=sys.stderr)
+        return 2
+    try:
+        if fmt in ("qpu-json", "qpu-csv"):
+            rows = outputs.qpu_rows(doc, public=not args.internal)
+            text = outputs.to_csv(rows) if fmt == "qpu-csv" else json.dumps(rows, ensure_ascii=False, indent=2) + "\n"
+        elif fmt == "scorecard-csv":
+            text = outputs.to_csv(outputs.scorecard_rows(doc))
+        elif fmt == "board":
+            text = outputs.pass_board(doc)
+        else:
+            text = outputs.fields_data_js(doc)
+    except ValueError as e:
+        print(f"  ✗ {e}", file=sys.stderr)
+        return 1
+    if not text:
+        print(f"  ✗ {path} has nothing for {fmt}", file=sys.stderr)
+        return 1
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"  → {args.out}（{fmt}）")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
 def cmd_qpu_pass(args) -> int:
     from ppc_sdk.inputdevice import Discard, Roulette, prompt_pass
     from ppc_sdk.inputs import InputError, published_backends
@@ -490,6 +528,12 @@ def build_parser() -> argparse.ArgumentParser:
             p.add_argument("--card", action="store_true", help="enter a scorecard (ppcinput/1)")
             p.add_argument("--pattern", help="crew pattern id for the card")
             p.add_argument("--out", help="save the ppcinput/1 document here")
+    p = sub.add_parser("output", help="write lists, the Pop Pass board or field notes from a ppcinput/1 document")
+    p.add_argument("file", nargs="?")
+    p.add_argument("--format", required=True, choices=("qpu-json", "qpu-csv", "scorecard-csv", "board", "fields-js"))
+    p.add_argument("--internal", action="store_true", help="add game-loop columns (not for ads)")
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_output)
     p = sub.add_parser("qpu-pass", help="pick QPU Pop Pass seats (ppcinput/1)")
     p.add_argument("--seat", action="append", help="SEAT=BACKEND[:GAME_QUBITS], e.g. D=ibm_kyoto:156")
     p.add_argument("--status", default="verify", choices=("verify", "active", "retired"))

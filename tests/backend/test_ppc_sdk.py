@@ -1079,3 +1079,58 @@ class TestInputRoulette:
         out = capsys.readouterr().out
         assert '"qubits": 127' in out and "game_qubits" not in out
         assert cli_main(["qpu-pass", "--seat", "A=ibm_kyoto", "--seat", "B=ibm_kyoto"]) == 1
+
+
+class TestOutputFields:
+    """Outputs from a validated ppcinput/1 document."""
+
+    @staticmethod
+    def _doc(**seat_d):
+        from ppc_sdk.inputs import DATA, validate
+        d = json.loads((DATA / "inputs" / "sample_input.json").read_text(encoding="utf-8"))
+        d["qpu_pass"]["seats"][3].update(seat_d)
+        return validate(d)
+
+    def test_public_list_has_no_game_columns(self):
+        from ppc_sdk.outputs import qpu_rows, to_csv
+        doc = self._doc()
+        pub = to_csv(qpu_rows(doc))
+        assert "game_qubits" not in pub and "156,True" not in pub
+        assert pub.startswith("﻿seat,backend,processor,qubits")
+        assert "D,ibm_kyoto,Eagle r3,127,verify,admit," in pub
+        internal = qpu_rows(doc, public=False)[3]
+        assert internal["game_qubits"] == 156 and internal["qubits"] == 127
+
+    def test_scorecard_csv(self):
+        from ppc_sdk.outputs import scorecard_rows, to_csv
+        lines = to_csv(scorecard_rows(self._doc())).splitlines()
+        assert lines[3] == "3,electrical,幹線の電圧降下,4,2,-2,Eagle"
+
+    def test_board_prints_published_values_and_memorials(self):
+        from ppc_sdk.outputs import pass_board
+        html = pass_board(self._doc(status="retired", price_jpy=800))
+        assert "量子ビット：127" in html and "156</span>" not in html.split("SEAT D")[1]
+        assert "MEMORIAL" in html and "退役：記念パス" in html and "¥800" in html
+        assert "記念パス 1" in html and 'height: 1350px' in html
+
+    def test_board_escapes_and_needs_seats(self):
+        from ppc_sdk.inputs import validate
+        from ppc_sdk.outputs import pass_board
+        with pytest.raises(ValueError):
+            pass_board(validate({"schema": "ppcinput/1", "source": {"device": "cli"},
+                                 "iqpar": {"scorecard": [{"hole": 1, "field": "civil", "task_ja": "<b>", "par": 4, "strokes": 4}]}}))
+
+    def test_field_notes_reach_all_four_drawings(self):
+        from ppc_sdk.outputs import fields_with_scorecard
+        notes = {f.field_id: f.notes[-1] for f in fields_with_scorecard(self._doc())}
+        assert notes["structural"].startswith("IQ Par HOLE 1") and "Birdie −1" in notes["structural"]
+        assert notes["mechanical"].endswith("Bogey +1")
+        assert not notes["campus"].startswith("IQ Par")
+
+    def test_cli(self, tmp_path, capsys):
+        out = tmp_path / "board.dc.html"
+        assert cli_main(["output", "--format", "board", "--out", str(out)]) == 0
+        assert "PASS LIST" in out.read_text(encoding="utf-8")
+        assert cli_main(["output", "--format", "qpu-csv"]) == 0
+        assert "game_qubits" not in capsys.readouterr().out
+        assert cli_main(["output", "--format", "board", "--internal"]) == 2
