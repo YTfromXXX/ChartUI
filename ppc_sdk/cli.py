@@ -10,6 +10,8 @@
     python -m ppc_sdk roofdeck [--json]     field A roof deck (21 + 10 snow inputs)
     python -m ppc_sdk towerlcc [--json]     field D cooling-tower 25-year LCC (50 inputs)
     python -m ppc_sdk iqpar [--json]        IQ Par: crew pay rules and ad budget split
+    python -m ppc_sdk iqpar --card [--out FILE]   enter a scorecard, one hole per table (ppcinput/1)
+    python -m ppc_sdk qpu-pass [--out FILE] [--seat A=ibm_marrakesh ...]   pick pass seats (ppcinput/1)
     python -m ppc_sdk input [FILE] [--json|--ad]   check a ppcinput/1 document (IQ Par + QPU Pop Pass)
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
@@ -201,7 +203,22 @@ def cmd_roofdeck(args) -> int:
     return 0 if rd.ok else 1
 
 
+def _emit(doc: dict, raw: dict, out: str | None) -> int:
+    from ppc_sdk.inputs import ad_view
+    if out:
+        Path(out).write_text(json.dumps(raw, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"  → {out} に保存（python -m ppc_sdk input {out} で再確認できます）")
+    print(json.dumps(ad_view(doc), ensure_ascii=False, indent=2))
+    return 0
+
+
 def cmd_iqpar(args) -> int:
+    if args.card:
+        from ppc_sdk.inputdevice import prompt_iqpar
+        print("■ IQ Par スコアカード入力 — 東南西北の4卓に1ホールずつ")
+        r = prompt_iqpar(input, print)
+        extra = {"pattern": args.pattern} if args.pattern else None
+        return _emit(r.deal("cli", extra), r.raw("cli", extra), args.out)
     from ppc_sdk.iqpar import simulate
     r = simulate()
     if args.json:
@@ -253,6 +270,32 @@ def cmd_input(args) -> int:
             game = f"  ゲーム設定 {s['game_qubits']}q" if s["qubits_override"] else ""
             print(f"    SEAT {s['seat']}  {s['backend']:<15} {s['processor']} {s['qubits']}q  {s['status']}/{s['pass_kind']}{game}")
     return 0
+
+
+def cmd_qpu_pass(args) -> int:
+    from ppc_sdk.inputdevice import Discard, Roulette, prompt_pass
+    from ppc_sdk.inputs import InputError, published_backends
+    backends = list(published_backends())
+    if args.seat:
+        r = Roulette.for_game("qpu_pass")
+        for spec in args.seat:
+            seat, _, rest = spec.partition("=")
+            backend, _, game = rest.partition(":")
+            tile = {"backend": backend, "status": args.status}
+            if game:
+                tile["game_qubits"] = int(game) if game.isdigit() else game
+            for msg in r.discard(Discard(seat, tile)):
+                print(f"  ✗ キャディ: SEAT {seat}: {msg}", file=sys.stderr)
+                return 1
+    else:
+        print("■ QPU Pop Pass 座席選択 — 4卓に1座席ずつ")
+        r = prompt_pass(input, print, backends)
+    try:
+        doc = r.deal("cli")
+    except InputError as e:
+        print(f"  ✗ {e}", file=sys.stderr)
+        return 1
+    return _emit(doc, r.raw("cli"), args.out)
 
 
 def cmd_towerlcc(args) -> int:
@@ -443,6 +486,15 @@ def build_parser() -> argparse.ArgumentParser:
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
         p.set_defaults(func=func)
+        if name == "iqpar":
+            p.add_argument("--card", action="store_true", help="enter a scorecard (ppcinput/1)")
+            p.add_argument("--pattern", help="crew pattern id for the card")
+            p.add_argument("--out", help="save the ppcinput/1 document here")
+    p = sub.add_parser("qpu-pass", help="pick QPU Pop Pass seats (ppcinput/1)")
+    p.add_argument("--seat", action="append", help="SEAT=BACKEND[:GAME_QUBITS], e.g. D=ibm_kyoto:156")
+    p.add_argument("--status", default="verify", choices=("verify", "active", "retired"))
+    p.add_argument("--out")
+    p.set_defaults(func=cmd_qpu_pass)
     p = sub.add_parser("input", help="check a ppcinput/1 document")
     p.add_argument("file", nargs="?")
     p.add_argument("--json", action="store_true")

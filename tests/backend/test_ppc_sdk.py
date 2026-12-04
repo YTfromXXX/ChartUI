@@ -1023,3 +1023,59 @@ class TestInputSchema:
         bad = tmp_path / "bad.json"
         bad.write_text("{", encoding="utf-8")
         assert cli_main(["input", str(bad)]) == 1
+
+
+class TestInputRoulette:
+    """Four-table roulette: every input device produces discards."""
+
+    def test_turn_order_and_deal(self):
+        from ppc_sdk.inputdevice import Discard, Roulette
+        r = Roulette.for_game("iqpar")
+        assert r.current == "structure" and r.wind("mechanical") == "北"
+        # out of turn: West discards first, the turn stays with East
+        assert r.discard(Discard("electrical", {"task_ja": "電圧降下", "par": 4, "strokes": 2})) == []
+        assert r.current == "structure"
+        for t, s in (("structure", 3), ("civil", 5), ("mechanical", 6)):
+            assert r.discard(Discard(t, {"task_ja": t, "par": 4, "strokes": s})) == []
+        doc = r.deal("form")
+        assert doc["source"]["device"] == "form"
+        assert [h["hole"] for h in doc["iqpar"]["scorecard"]] == [1, 2, 3, 4]
+
+    def test_caddie_names_the_problem_and_keeps_nothing(self):
+        from ppc_sdk.inputdevice import Discard, Roulette
+        r = Roulette.for_game("iqpar")
+        msgs = r.discard(Discard("structure", {"task_ja": "", "par": 9, "strokes": 3}))
+        assert any(m.startswith("par") for m in msgs) and any(m.startswith("task_ja") for m in msgs)
+        assert "structure" not in r.collected
+        assert r.discard(Discard("east", {})) == ["unknown table 'east'"]
+
+    def test_caddie_catches_two_seats_on_one_qpu(self):
+        from ppc_sdk.inputdevice import Discard, Roulette
+        r = Roulette.for_game("qpu_pass")
+        assert r.discard(Discard("A", {"backend": "ibm_kyoto"})) == []
+        assert r.discard(Discard("B", {"backend": "ibm_kyoto"}))
+        # a table may replace its own tile
+        assert r.discard(Discard("A", {"backend": "ibm_kyoto", "game_qubits": 156})) == []
+
+    def test_deal_before_full_is_refused(self):
+        from ppc_sdk.inputdevice import Roulette
+        from ppc_sdk.inputs import InputError
+        with pytest.raises(InputError, match="still to discard"):
+            Roulette.for_game("qpu_pass").deal("cli")
+
+    def test_cli_card_reasks_until_the_caddie_passes(self, monkeypatch, capsys, tmp_path):
+        answers = iter(["断面", "4", "3", "湿地", "7", "5", "湿地", "5", "5",
+                        "電圧降下", "", "2", "冷却塔", "5", "6"])
+        monkeypatch.setattr("builtins.input", lambda _p="": next(answers))
+        out = tmp_path / "card.json"
+        assert cli_main(["iqpar", "--card", "--pattern", "team4_2h", "--out", str(out)]) == 0
+        assert "キャディ: par" in capsys.readouterr().out
+        assert cli_main(["input", str(out)]) == 0
+
+    def test_cli_qpu_pass_seats(self, capsys):
+        args = ["qpu-pass", "--seat", "A=ibm_marrakesh", "--seat", "B=ibm_sherbrooke",
+                "--seat", "C=ibm_brisbane", "--seat", "D=ibm_kyoto:156"]
+        assert cli_main(args) == 0
+        out = capsys.readouterr().out
+        assert '"qubits": 127' in out and "game_qubits" not in out
+        assert cli_main(["qpu-pass", "--seat", "A=ibm_kyoto", "--seat", "B=ibm_kyoto"]) == 1

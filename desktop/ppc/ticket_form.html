@@ -1,0 +1,238 @@
+<title>IQ Par 二本立て前売券</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE occasion: a school-handout double-feature advance ticket, for students entering a Kaggle run
+   IDEA the ticket IS the form: main feature = IQ Par scorecard, 同時上映 band = QPU seat pick, stub = the dealt ppcinput/1
+   PICTURE the printed ticket itself, plus the four-table roulette dial collecting each valid entry
+   COLOUR table-top brown ground, ticket paper, print red, sky-blue credit band, yellow, ink black
+   TYPE Dela Gothic One display + Zen Maru Gothic text, Plex Mono for codes
+   LAYOUT laptop: ticket left, roulette + output right; phone: ticket, roulette, output */
+:root{color-scheme:light;--table:#4a3324;--table2:#3a281c;--paper:#fffdf4;--ink:#16130f;--red:#e0261b;--sky:#2f9be0;--skyp:#dff0fb;--yel:#ffd21f;--pink:#ff6fa5;--muted:#5d554a;--ok:#1d7a3e;--bad:#c0160c}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--table);background-image:repeating-linear-gradient(92deg,var(--table) 0 22px,var(--table2) 22px 25px,var(--table) 25px 61px);color:var(--ink);font:16px/1.55 'Zen Maru Gothic',sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(20px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));display:grid;gap:28px;grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.ticket{background:var(--paper);box-shadow:6px 8px 0 rgba(0,0,0,.35);transform:rotate(-.6deg);border-radius:4px;overflow:hidden;position:relative}
+.ticket::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1.4px);background-size:5px 5px;pointer-events:none}
+.feature{background:var(--ink);color:#fff;padding:22px 22px 18px;position:relative}
+.tag{display:inline-block;background:var(--yel);color:var(--ink);font-weight:900;font-size:13px;padding:2px 10px;border-radius:3px}
+.logo{font-family:'Dela Gothic One',sans-serif;font-size:clamp(46px,11vw,72px);line-height:1;color:var(--red);-webkit-text-stroke:2px #fff;text-shadow:4px 4px 0 var(--yel);margin:10px 0 4px;letter-spacing:-.01em}
+.logo small{display:block;font-size:.34em;color:var(--yel);-webkit-text-stroke:0;text-shadow:none;letter-spacing:.02em;margin-top:6px}
+.catch{writing-mode:vertical-rl;position:absolute;right:18px;top:18px;font-weight:900;font-size:17px;color:#fff;letter-spacing:.1em}
+.holes{display:grid;gap:10px;margin-top:14px;padding-right:34px}
+.hole{display:grid;grid-template-columns:52px minmax(0,1fr) 62px 62px;gap:8px;align-items:end;background:rgba(255,255,255,.08);border-radius:8px;padding:8px}
+.wind{font-family:'Dela Gothic One',sans-serif;font-size:26px;line-height:1;text-align:center;color:var(--yel)}
+.wind span{display:block;font:700 11px 'Zen Maru Gothic';color:#ddd;margin-top:4px}
+label{display:block;font-size:13px;font-weight:700;color:inherit}
+input,select{width:100%;font:500 16px 'Zen Maru Gothic',sans-serif;padding:8px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);min-height:44px}
+input:focus,select:focus{outline:3px solid var(--yel);outline-offset:1px}
+.res{grid-column:2/-1;font-size:14px;font-weight:700;min-height:20px}
+.res.ok{color:#9ff0b8}.res.bad{color:#ffb4ad}
+.total{margin-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:18px;padding-right:34px}
+.total b{color:var(--yel)}
+.perf{height:0;border-top:3px dashed var(--ink);position:relative;margin:0 14px}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--table)}
+.perf::before{left:-26px}.perf::after{right:-26px}
+.second{background:var(--skyp);padding:18px 22px;position:relative}
+.dbl{display:inline-block;background:var(--pink);color:#fff;font-weight:900;font-size:15px;line-height:1.15;padding:6px 8px;border-radius:50%;transform:rotate(-8deg);text-align:center;border:2px solid var(--ink)}
+.sectitle{font-family:'Dela Gothic One',sans-serif;font-size:clamp(30px,7vw,42px);color:var(--sky);-webkit-text-stroke:1.5px var(--ink);line-height:1.05;margin:6px 0 2px}
+.seats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:460px){.seats{grid-template-columns:minmax(0,1fr)}.hole{grid-template-columns:44px repeat(2,minmax(0,1fr))}.hole>div:nth-child(2){grid-column:2/-1}.hole .wind{grid-row:span 2}.res{grid-column:1/-1}}
+.seat{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:10px;display:grid;gap:6px}
+.seat h3{margin:0;font-family:'Dela Gothic One',sans-serif;font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.seat h3 em{font-style:normal;font:700 13px 'Zen Maru Gothic';color:var(--muted)}
+.pub{font:700 13px 'IBM Plex Mono',monospace;color:var(--muted)}
+.seat .res{color:var(--muted)}.seat .res.bad{color:var(--bad)}.seat .res.ok{color:var(--ok)}
+.credits{background:var(--sky);color:#fff;font-size:13px;line-height:1.6;padding:12px 22px;font-weight:700}
+.stub{padding:16px 22px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.stub ul{margin:0;padding:0;list-style:none;font-size:13px;font-weight:700}
+.stub li::before{content:"■ ";color:var(--red)}
+.badge{border:2px solid var(--red);color:var(--red);border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px;display:inline-block;margin-bottom:6px}
+.stamp{width:96px;height:96px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.2;transform:rotate(-12deg);opacity:.35;transition:opacity .3s}
+.stamp.on{opacity:1}
+.stamp b{font-family:'Dela Gothic One';font-size:22px;display:block}
+aside{display:grid;gap:18px;color:#fff}
+.panel{background:rgba(255,253,244,.97);color:var(--ink);border-radius:10px;padding:18px;box-shadow:4px 6px 0 rgba(0,0,0,.3)}
+.panel h2{margin:0 0 4px;font-family:'Dela Gothic One',sans-serif;font-size:24px;line-height:1.15}
+.panel p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.dials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dial{position:relative;aspect-ratio:1}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial svg text{font-family:'Dela Gothic One';paint-order:stroke;stroke:#fff;stroke-width:3px}
+.dialname{text-align:center;font-weight:900;font-size:14px}
+pre{margin:0;background:var(--ink);color:#e9f6ff;font:13px/1.5 'IBM Plex Mono',monospace;padding:12px;border-radius:8px;overflow-x:auto;max-height:340px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+button{font:900 16px 'Zen Maru Gothic',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--yel);color:var(--ink);cursor:pointer}
+button:hover{background:#ffe36b}button:active{transform:translateY(1px)}
+button.ghost{background:#fff}
+.msg{font-size:14px;font-weight:700}
+.cmd{font:13px 'IBM Plex Mono',monospace;background:var(--skyp);padding:8px;border-radius:6px;overflow-wrap:anywhere}
+.note{font-size:13px;color:#f3e6d6}
+@media(prefers-reduced-motion:reduce){.dial g{transition:none!important}}
+</style>
+
+<div class="wrap">
+<form class="ticket" id="ticket" novalidate>
+  <section class="feature">
+    <span class="tag">本編</span>
+    <div class="catch">一打一打に、規定打数を。</div>
+    <h1 class="logo">IQ Par<small>エンジニアのゴルフ式スコアカード</small></h1>
+    <div class="holes" id="holes"></div>
+    <div class="total"><span>TOTAL <b id="tStrokes">0</b> / PAR <b id="tPar">0</b></span><span id="tDiff">±0</span></div>
+  </section>
+  <div class="perf" aria-hidden="true"></div>
+  <section class="second">
+    <span class="dbl">同時<br>上映</span>
+    <h2 class="sectitle">QPU POP PASS</h2>
+    <div style="font-weight:900;font-size:15px">クラウド量子プロセッサ 4座席の巻</div>
+    <div class="seats" id="seats"></div>
+  </section>
+  <div class="credits">入力形式 ppcinput/1 ・ 検算 キャディ（東南西北 4卓） ・ 配給 python -m ppc_sdk input<br>非公式ファン企画。IBM、Watson は International Business Machines Corp. の商標で、本企画は同社の提供・公認を受けていません。</div>
+  <div class="perf" aria-hidden="true"></div>
+  <section class="stub">
+    <div>
+      <span class="badge">学生特別前売券</span>
+      <ul>
+        <li>1枚で本編・同時上映の両方に有効</li>
+        <li>キャディの検印なきものは無効</li>
+        <li>量子ビット数は公表値で印字します</li>
+      </ul>
+    </div>
+    <div class="stamp" id="stamp"><div><b>検印</b><span id="stampCount">0/8</span></div></div>
+  </section>
+</form>
+
+<aside>
+  <div class="panel">
+    <h2>4卓ルーレット</h2>
+    <p>各卓の入力（捨て牌）はキャディが検算し、通ったものだけがルーレットに入ります。針は次の手番の卓を指します。</p>
+    <div class="dials">
+      <div><div class="dial" id="dialA"></div><div class="dialname">本編 IQ Par</div></div>
+      <div><div class="dial" id="dialB"></div><div class="dialname">同時上映 QPU</div></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>配牌 — ppcinput/1</h2>
+    <p id="dealNote">8卓すべてに検印が揃うと配牌できます。</p>
+    <pre id="out" aria-live="polite">{}</pre>
+    <div class="row">
+      <button type="button" id="copy">JSONをコピー</button>
+      <button type="button" class="ghost" id="sample">サンプルに戻す</button>
+      <button type="button" class="ghost" id="clear">白紙にする</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+    <p style="margin-top:12px">保存したファイルは CLI で同じ検算をもう一度かけられます。</p>
+    <div class="cmd">python -m ppc_sdk input ticket.json</div>
+  </div>
+  <p class="note">初期値は本日の IQ Par 広告と QPU Pop Pass のサンプルです。kyoto の 156 はゲーム設定として扱い、券面には公表値 127 を印字します。</p>
+</aside>
+</div>
+
+<script>
+{
+const FIELDS=[["structure","東","構造"],["civil","南","土木"],["electrical","西","電気"],["mechanical","北","機械"]];
+const BACKENDS={ibm_marrakesh:["Heron r2",156],ibm_sherbrooke:["Eagle r3",127],ibm_brisbane:["Eagle r3",127],ibm_kyoto:["Eagle r3",127]};
+const SEATS=["A","B","C","D"];
+const SAMPLE={holes:[["屋根デッキの断面選定",4,3],["湿地バッファの配置確認",5,5],["幹線の電圧降下",4,2],["冷却塔の25年コスト",5,6]],
+  seats:[["ibm_marrakesh","verify",""],["ibm_sherbrooke","verify",""],["ibm_brisbane","verify",""],["ibm_kyoto","verify","156"]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+$("holes").innerHTML=FIELDS.map(([f,w,ja],i)=>`<div class="hole">
+  <div class="wind">${w}<span>${ja}</span></div>
+  <div><label for="task${i}">HOLE ${i+1} 課題</label><input id="task${i}" autocomplete="off"></div>
+  <div><label for="par${i}">PAR</label><input id="par${i}" inputmode="numeric"></div>
+  <div><label for="st${i}">打数</label><input id="st${i}" inputmode="numeric"></div>
+  <div class="res" id="hr${i}"></div></div>`).join("");
+const opts=Object.keys(BACKENDS).map(b=>`<option value="${b}">${b}</option>`).join("");
+$("seats").innerHTML=SEATS.map((s,i)=>`<div class="seat">
+  <h3>SEAT ${s}<em>${FIELDS[i][1]}卓</em></h3>
+  <div><label for="be${i}">QPU</label><select id="be${i}"><option value="">選ぶ</option>${opts}</select></div>
+  <div class="pub" id="pub${i}">—</div>
+  <div><label for="ss${i}">状態</label><select id="ss${i}"><option value="verify">verify 確認待ち</option><option value="active">active 稼働</option><option value="retired">retired 退役</option></select></div>
+  <div><label for="gq${i}">ゲーム設定 qubit（任意）</label><input id="gq${i}" inputmode="numeric" placeholder="なし"></div>
+  <div class="res" id="sr${i}"></div></div>`).join("");
+
+const intOf=(v,lo,hi)=>/^\d+$/.test(v.trim())&&+v>=lo&&+v<=hi?+v:null;
+const LABEL={"-3":"Albatross","-2":"Eagle","-1":"Birdie","0":"Par","1":"Bogey"};
+const label=d=>d<=-3?"Albatross":d>=2?"Double Bogey+":LABEL[d];
+
+function read(){
+  const holes=FIELDS.map((f,i)=>({task:$("task"+i).value,par:$("par"+i).value,st:$("st"+i).value}));
+  const seats=SEATS.map((s,i)=>({be:$("be"+i).value,ss:$("ss"+i).value,gq:$("gq"+i).value}));
+  return {holes,seats};
+}
+function caddie(st){
+  const H=st.holes.map((h,i)=>{
+    const e=[];if(!h.task.trim())e.push("課題が空");
+    const par=intOf(h.par,3,6),s=intOf(h.st,1,20);
+    if(par===null)e.push("PARは3〜6");if(s===null)e.push("打数は1〜20");
+    return {ok:!e.length,e,tile:e.length?null:{hole:i+1,field:FIELDS[i][0],task_ja:h.task.trim(),par,strokes:s}};
+  });
+  const S=st.seats.map((x,i)=>{
+    const e=[];if(!x.be)e.push("QPUを選ぶ");
+    else if(st.seats.some((y,j)=>j<i&&y.be===x.be))e.push(x.be+" はほかの座席にあります");
+    let g=null;if(x.gq.trim()){g=intOf(x.gq,1,100000);if(g===null)e.push("ゲーム設定は正の整数")}
+    const tile={seat:SEATS[i],backend:x.be,status:x.ss};if(g!==null)tile.game_qubits=g;
+    return {ok:!e.length,e,tile:e.length?null:tile};
+  });
+  return {H,S};
+}
+function dial(el,names,winds,oks){
+  const n=oks.length,next=oks.findIndex(o=>!o);
+  const seg=(i)=>{const a0=(i/n)*2*Math.PI-Math.PI/2-Math.PI/n,a1=a0+2*Math.PI/n,r=46;
+    return `M50 50 L${50+r*Math.cos(a0)} ${50+r*Math.sin(a0)} A${r} ${r} 0 0 1 ${50+r*Math.cos(a1)} ${50+r*Math.sin(a1)} Z`};
+  const cols=["#e0261b","#2f9be0","#ffd21f","#ff6fa5"];
+  const ang=next<0?0:next*360/n;
+  el.innerHTML=`<svg viewBox="0 0 100 100" role="img" aria-label="${oks.filter(Boolean).length}/${n} 卓が検印済み">
+   <circle cx="50" cy="50" r="48" fill="#16130f"/>
+   ${oks.map((o,i)=>`<path d="${seg(i)}" fill="${o?cols[i]:"#3a342c"}" stroke="#16130f" stroke-width="1.5"/>`).join("")}
+   ${winds.map((w,i)=>{const a=(i/n)*2*Math.PI-Math.PI/2,x=50+30*Math.cos(a),y=50+30*Math.sin(a);
+     return `<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" fill="${oks[i]?"#16130f":"#9a9081"}">${esc(w)}</text>
+     ${oks[i]?`<rect x="${x-7}" y="${y+8}" width="14" height="9" rx="2" fill="#fffdf4" stroke="#16130f" stroke-width="1"/>`:""}`}).join("")}
+   <circle cx="50" cy="50" r="12" fill="#fffdf4" stroke="#16130f" stroke-width="2"/>
+   <text x="50" y="54" text-anchor="middle" font-size="9" fill="#16130f">${oks.filter(Boolean).length}/${n}</text>
+   <g style="transform:rotate(${ang}deg);transform-origin:50px 50px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)"><path d="M50 2 L45 12 L55 12 Z" fill="#fffdf4" stroke="#16130f" stroke-width="1.5"/></g>
+  </svg>`;
+}
+function render(){
+  const st=read(),{H,S}=caddie(st);
+  H.forEach((h,i)=>{const r=$("hr"+i);
+    if(h.ok){const d=h.tile.strokes-h.tile.par;r.textContent=`検印 ✓ ${label(d)} ${d>0?"+":d<0?"−":"±"}${Math.abs(d)}`;r.className="res ok"}
+    else{r.textContent=st.holes[i].task||st.holes[i].par||st.holes[i].st?"キャディ: "+h.e.join("・"):"";r.className="res bad"}});
+  const ok=H.filter(h=>h.ok).map(h=>h.tile),tp=ok.reduce((a,h)=>a+h.par,0),ts=ok.reduce((a,h)=>a+h.strokes,0),td=ts-tp;
+  $("tPar").textContent=tp;$("tStrokes").textContent=ts;$("tDiff").textContent=(td>0?"+":td<0?"−":"±")+Math.abs(td);
+  S.forEach((s,i)=>{const x=st.seats[i],p=BACKENDS[x.be],r=$("sr"+i);
+    $("pub"+i).textContent=p?`公表値 ${p[0]} ・ ${p[1]} qubit`:"—";
+    if(s.ok){const g=s.tile.game_qubits;const ov=g!=null&&g!==p[1];
+      r.textContent=`検印 ✓ ${x.ss==="retired"?"記念パス":"入場パス"}${ov?` ・ ゲーム設定 ${g}（券面は ${p[1]}）`:""}`;r.className="res ok"}
+    else{r.textContent=x.be||x.gq?"キャディ: "+s.e.join("・"):"";r.className="res bad"}});
+  dial($("dialA"),FIELDS.map(f=>f[1]),FIELDS.map(f=>f[1]),H.map(h=>h.ok));
+  dial($("dialB"),SEATS,SEATS,S.map(s=>s.ok));
+  const n=H.filter(h=>h.ok).length+S.filter(s=>s.ok).length;
+  $("stampCount").textContent=n+"/8";$("stamp").classList.toggle("on",n===8);
+  const doc={schema:"ppcinput/1",source:{device:"form"}};
+  if(H.every(h=>h.ok))doc.iqpar={pattern:"team4_2h",scorecard:H.map(h=>h.tile)};
+  if(S.every(s=>s.ok))doc.qpu_pass={round:1,seats:S.map(s=>s.tile)};
+  $("out").textContent=JSON.stringify(doc,null,2);
+  $("dealNote").textContent=n===8?"検印8つ揃いました。この JSON をファイルに保存して CLI に渡せます。":`検印 ${n}/8。揃った側の牌から配牌に入ります。`;
+  state=st;
+}
+let state=null;
+function fill(d){
+  d.holes.forEach((h,i)=>{$("task"+i).value=h[0]??h.task??"";$("par"+i).value=h[1]??h.par??"";$("st"+i).value=h[2]??h.st??""});
+  d.seats.forEach((s,i)=>{$("be"+i).value=s[0]??s.be??"";$("ss"+i).value=s[1]??s.ss??"verify";$("gq"+i).value=s[2]??s.gq??""});
+  render();
+}
+$("ticket").addEventListener("input",render);
+$("ticket").addEventListener("change",render);
+$("ticket").addEventListener("submit",e=>e.preventDefault());
+$("sample").onclick=()=>{fill(SAMPLE);$("msg").textContent="サンプルに戻しました"};
+$("clear").onclick=()=>{fill({holes:FIELDS.map(()=>["","",""]),seats:SEATS.map(()=>["","verify",""])});$("msg").textContent="白紙にしました"};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("out").textContent);$("msg").textContent="コピーしました"}catch(e){$("msg").textContent="コピーできませんでした。上の JSON を選択してコピーしてください"}};
+window.claude?.hot?.snapshot?.(()=>state);
+const start=d=>fill(d&&d.holes?d:SAMPLE);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
