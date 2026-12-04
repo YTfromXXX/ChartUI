@@ -943,3 +943,83 @@ class TestIqPar:
     def test_cli(self, capsys):
         assert cli_main(["iqpar"]) == 0
         assert "最低賃金" in capsys.readouterr().out
+
+
+class TestInputSchema:
+    """ppcinput/1: one input document for IQ Par and QPU Pop Pass."""
+
+    @staticmethod
+    def _doc():
+        from ppc_sdk.inputs import DATA
+        return json.loads((DATA / "inputs" / "sample_input.json").read_text(encoding="utf-8"))
+
+    def test_sample_matches_the_ads(self):
+        from ppc_sdk.inputs import validate
+        r = validate(self._doc())
+        assert r["iqpar"]["total"] == {"par": 18, "strokes": 16, "diff": -2}
+        assert [h["label"] for h in r["iqpar"]["scorecard"]] == ["Birdie", "Par", "Eagle", "Bogey"]
+        seats = {s["seat"]: s for s in r["qpu_pass"]["seats"]}
+        assert (seats["A"]["processor"], seats["A"]["qubits"]) == ("Heron r2", 156)
+        assert seats["D"]["qubits"] == 127 and seats["D"]["game_qubits"] == 156 and seats["D"]["qubits_override"]
+
+    def test_game_value_equal_to_published_is_not_an_override(self):
+        from ppc_sdk.inputs import validate
+        d = self._doc()
+        d["qpu_pass"]["seats"][3]["game_qubits"] = 127
+        s = validate(d)["qpu_pass"]["seats"][3]
+        assert s["game_qubits"] is None and not s["qubits_override"]
+
+    def test_retired_backend_gets_a_memorial_pass(self):
+        from ppc_sdk.inputs import validate
+        d = self._doc()
+        d["qpu_pass"]["seats"][3]["status"] = "retired"
+        assert validate(d)["qpu_pass"]["seats"][3]["pass_kind"] == "memorial"
+
+    def test_ad_view_never_carries_game_qubits(self):
+        from ppc_sdk.inputs import ad_view, validate
+        view = ad_view(validate(self._doc()))
+        assert "game_qubits" not in json.dumps(view) and "qubits_override" not in json.dumps(view)
+        assert view["qpu_pass"]["seats"][3]["qubits"] == 127
+
+    def test_every_error_reported_with_its_path(self):
+        from ppc_sdk.inputs import InputError, validate
+        d = self._doc()
+        d["source"]["device"] = "joystick"
+        d["iqpar"]["scorecard"][1]["hole"] = 1
+        d["iqpar"]["scorecard"][2]["par"] = 9
+        d["qpu_pass"]["seats"][0]["backend"] = "ibm_nowhere"
+        d["qpu_pass"]["seats"][1]["seat"] = "A"
+        d["qpu_pass"]["seats"][2]["game_qubits"] = 0
+        d["extra"] = 1
+        with pytest.raises(InputError) as e:
+            validate(d)
+        paths = {p for p, _ in e.value.errors}
+        assert paths == {"/source/device", "/iqpar/scorecard/1/hole", "/iqpar/scorecard/2/par",
+                         "/qpu_pass/seats/0/backend", "/qpu_pass/seats/1/seat",
+                         "/qpu_pass/seats/2/game_qubits", "/extra"}
+
+    def test_needs_a_game_block_and_known_pattern(self):
+        from ppc_sdk.inputs import InputError, validate
+        with pytest.raises(InputError):
+            validate({"schema": "ppcinput/1", "source": {"device": "cli"}})
+        d = self._doc()
+        d["iqpar"]["pattern"] = "nobody"
+        with pytest.raises(InputError, match="unknown pattern"):
+            validate(d)
+
+    def test_registry_matches_cure_initial(self):
+        pytest.importorskip("fastapi")
+        import cure_initial
+        from ppc_sdk.inputs import published_backends
+        for name, pub in published_backends().items():
+            meta = cure_initial._BACKEND_META[name]
+            assert (meta["processor"], meta["qubits"]) == (pub["processor"], pub["qubits"])
+
+    def test_cli(self, tmp_path, capsys):
+        assert cli_main(["input"]) == 0
+        assert "ゲーム設定 156q" in capsys.readouterr().out
+        assert cli_main(["input", "--ad"]) == 0
+        assert "game_qubits" not in capsys.readouterr().out
+        bad = tmp_path / "bad.json"
+        bad.write_text("{", encoding="utf-8")
+        assert cli_main(["input", str(bad)]) == 1

@@ -10,6 +10,7 @@
     python -m ppc_sdk roofdeck [--json]     field A roof deck (21 + 10 snow inputs)
     python -m ppc_sdk towerlcc [--json]     field D cooling-tower 25-year LCC (50 inputs)
     python -m ppc_sdk iqpar [--json]        IQ Par: crew pay rules and ad budget split
+    python -m ppc_sdk input [FILE] [--json|--ad]   check a ppcinput/1 document (IQ Par + QPU Pop Pass)
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -226,6 +227,34 @@ def cmd_iqpar(args) -> int:
     return 0
 
 
+def cmd_input(args) -> int:
+    from ppc_sdk.inputs import DATA, InputError, ad_view, load
+    path = args.file or DATA / "inputs" / "sample_input.json"
+    try:
+        r = load(path)
+    except (InputError, OSError) as e:
+        for p, m in getattr(e, "errors", [("", str(e))]):
+            print(f"  ✗ {p or '/'}: {m}", file=sys.stderr)
+        return 1
+    if args.json or args.ad:
+        print(json.dumps(ad_view(r) if args.ad else r, ensure_ascii=False, indent=2))
+        return 0
+    print(f"■ ppcinput/1  {path}  入力装置 {r['source'].get('device')}")
+    if "iqpar" in r:
+        q = r["iqpar"]
+        for h in q["scorecard"]:
+            print(f"  HOLE {h['hole']}  {h['field']:<10} {h['task_ja']}  Par {h['par']} / {h['strokes']} 打  {h['label']} {h['diff']:+d}")
+        t = q["total"]
+        print(f"  TOTAL {t['strokes']} / PAR {t['par']}  {t['diff']:+d}" + (f"  （班: {q['pattern']}）" if q.get("pattern") else ""))
+    if "qpu_pass" in r:
+        q = r["qpu_pass"]
+        print(f"  QPU Pop Pass  ROUND {q['round']:02d}")
+        for s in q["seats"]:
+            game = f"  ゲーム設定 {s['game_qubits']}q" if s["qubits_override"] else ""
+            print(f"    SEAT {s['seat']}  {s['backend']:<15} {s['processor']} {s['qubits']}q  {s['status']}/{s['pass_kind']}{game}")
+    return 0
+
+
 def cmd_towerlcc(args) -> int:
     from ppc_sdk.towerlcc import evaluate
     r = evaluate()
@@ -414,6 +443,11 @@ def build_parser() -> argparse.ArgumentParser:
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
         p.set_defaults(func=func)
+    p = sub.add_parser("input", help="check a ppcinput/1 document")
+    p.add_argument("file", nargs="?")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--ad", action="store_true", help="only fields an ad may print")
+    p.set_defaults(func=cmd_input)
     p = sub.add_parser("keygen", help="create a signing key")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_keygen)
