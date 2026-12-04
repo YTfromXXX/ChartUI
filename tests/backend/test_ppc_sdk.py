@@ -888,3 +888,58 @@ class TestFeederUpgradeCost:
         from ppc_sdk.towerlcc import c_feeder_lengths
         L = c_feeder_lengths()
         assert L["D-ct_fan_1"] == 57 and L["D-ct_fan_2"] == 60
+
+
+# ── IQ Par: crew pay rules and ad budget ─────────────────────────────────────
+
+class TestIqPar:
+    @pytest.fixture(scope="class")
+    def sim(self):
+        from ppc_sdk.iqpar import simulate
+        return simulate()
+
+    def test_pasted_team_table_reproduced_and_flagged(self, sim):
+        team = next(c for c in sim["crews"] if c["id"] == "team4")
+        given = team["pay"]["given"]
+        assert [r["pay_jpy"] for r in given["rows"]] == [3300, 3450, 3150, 2100]
+        assert given["total_jpy"] == 12000 and not given["within_budget"] and not given["min_wage_ok"]
+        assert [r["label"] for r in given["rows"]] == ["Eagle", "Par", "Par-", "Par+"]
+
+    def test_revised_crew_fits_budget_and_min_wage(self, sim):
+        rev = next(c for c in sim["crews"] if c["id"] == "team4_2h")
+        for rid in ("fixed", "hybrid"):
+            t = rev["pay"][rid]
+            assert t["within_budget"] and t["min_wage_ok"]
+        assert all(r["pay_jpy"] >= 1121 * 2 - 1 for r in rev["pay"]["hybrid"]["rows"])
+
+    def test_feasibility_is_crew_hours_times_min_wage(self, sim):
+        f = {(x["members"], x["hours"]): x for x in sim["feasibility"]}
+        assert f[(4, 3.0)]["min_cost_jpy"] == 13452 and not f[(4, 3.0)]["fits"]
+        assert f[(4, 2.0)]["fits"] and f[(3, 2.5)]["fits"]
+
+    def test_ads_respect_budget_min_share_and_par(self, sim):
+        a = sim["ads"]
+        assert sum(t["spend_jpy"] for t in a["tiers"]) == a["budget_jpy"]
+        assert all(t["share"] >= 0.2 - 1e-9 for t in a["tiers"])
+        prem = next(t for t in a["tiers"] if t["id"] == "premium")
+        assert prem["par_cpa_jpy"] == 9000 / 1.5
+
+    def test_signup_objective_moves_budget_to_entry(self, sim, tmp_path):
+        import shutil as _sh
+        from ppc_sdk.iqpar import DATA_DIR, IqParError, simulate
+        _sh.copytree(DATA_DIR, tmp_path / "q")
+        p = tmp_path / "q/20_ads.json"
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        doc["objective"] = "signups"
+        p.write_text(json.dumps(doc), encoding="utf-8")
+        r = simulate(tmp_path / "q")
+        e = lambda x: next(t for t in x["ads"]["tiers"] if t["id"] == "entry")["spend_jpy"]  # noqa: E731
+        assert e(r) > e(sim) and r["ads"]["signups"] > sim["ads"]["signups"]
+        doc["min_share"] = {"premium": 0.7, "entry": 0.7}
+        p.write_text(json.dumps(doc), encoding="utf-8")
+        with pytest.raises(IqParError):
+            simulate(tmp_path / "q")
+
+    def test_cli(self, capsys):
+        assert cli_main(["iqpar"]) == 0
+        assert "最低賃金" in capsys.readouterr().out

@@ -9,6 +9,7 @@
     python -m ppc_sdk cooling [--bench|--run SECONDS] [--json]   field D coolers and game loop
     python -m ppc_sdk roofdeck [--json]     field A roof deck (21 + 10 snow inputs)
     python -m ppc_sdk towerlcc [--json]     field D cooling-tower 25-year LCC (50 inputs)
+    python -m ppc_sdk iqpar [--json]        IQ Par: crew pay rules and ad budget split
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
     python -m ppc_sdk verify FILE
@@ -199,6 +200,32 @@ def cmd_roofdeck(args) -> int:
     return 0 if rd.ok else 1
 
 
+def cmd_iqpar(args) -> int:
+    from ppc_sdk.iqpar import simulate
+    r = simulate()
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+        return 0
+    print(f"■ IQ Par  入力 {r['files']} ファイル  最低賃金 {r['min_wage_jpy_per_h']:,} 円/時（仮定）")
+    for c in r["crews"]:
+        lo, hi = c["budget_jpy"]
+        print(f"  {c['name_ja']}  {c['hours']:g} 時間  原資 {c['total_pay_jpy']:,} 円  予算 {lo:,}〜{hi:,} 円"
+              + ("  ! 原資が予算超過" if c["pool_over_budget"] else ""))
+        for rid, t in c["pay"].items():
+            cells = "  ".join(f"{x['id']}({x['label']}) {x['pay_jpy']:,}円/{x['hourly_jpy']:,}" for x in t["rows"])
+            flags = ("" if t["within_budget"] else " 予算超過") + ("" if t["min_wage_ok"] else " 最低賃金未満")
+            print(f"    {rid:<7} 計 {t['total_jpy']:>6,} 円  {cells}{'  !' + flags if flags else ''}")
+    fits = [f"{f['members']}名×{f['hours']:g}h" for f in r["feasibility"] if f["fits"]]
+    print(f"  予算 {r['budget_max_jpy']:,} 円で最低賃金を守れる編成: {', '.join(fits)}")
+    a = r["ads"]
+    print(f"■ 広告 {a['budget_jpy']:,} 円  目標ROAS {a['target_roas']}  → 登録 {a['signups']} 件  "
+          f"CPA {a['cpa_jpy']:,} 円 / Par {a['par_cpa_jpy']:,} 円 = {a['label']}  ROAS {a['roas']}")
+    for t in a["tiers"]:
+        print(f"    {t['name_ja']}: {t['spend_jpy']:,} 円（{t['share']:.0%}） 登録 {t['signups']} 件  "
+              f"CPA {t['cpa_jpy']:,} / Par {t['par_cpa_jpy']:,} = {t['label']}")
+    return 0
+
+
 def cmd_towerlcc(args) -> int:
     from ppc_sdk.towerlcc import evaluate
     r = evaluate()
@@ -383,7 +410,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--run", type=float)
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_cooling)
-    for name, func in (("roofdeck", cmd_roofdeck), ("towerlcc", cmd_towerlcc)):
+    for name, func in (("roofdeck", cmd_roofdeck), ("towerlcc", cmd_towerlcc), ("iqpar", cmd_iqpar)):
         p = sub.add_parser(name)
         p.add_argument("--json", action="store_true")
         p.set_defaults(func=func)
