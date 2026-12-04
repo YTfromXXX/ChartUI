@@ -1134,3 +1134,74 @@ class TestOutputFields:
         assert cli_main(["output", "--format", "qpu-csv"]) == 0
         assert "game_qubits" not in capsys.readouterr().out
         assert cli_main(["output", "--format", "board", "--internal"]) == 2
+
+
+class TestLiveCheck:
+    """Reconcile Pop Pass seats with a qpusnapshot/1 backend list."""
+
+    SNAP = {"format": "qpusnapshot/1", "taken_at": "2026-12-04T00:00:00+00:00", "qpu_backends": [
+        {"name": "ibm_marrakesh", "qubits": 156, "operational": True, "queue": 4},
+        {"name": "ibm_brisbane", "qubits": 127, "operational": False, "queue": 0},
+        {"name": "ibm_sherbrooke", "qubits": 133, "operational": True, "queue": 1},
+        {"name": "ibm_newcomer", "qubits": 156, "operational": True, "queue": 0}]}
+
+    @staticmethod
+    def _raw():
+        from ppc_sdk.inputs import DATA
+        return json.loads((DATA / "inputs" / "sample_input.json").read_text(encoding="utf-8"))
+
+    def test_findings_and_statuses(self):
+        from ppc_sdk.inputs import validate
+        from ppc_sdk.livecheck import reconcile
+        r = reconcile(self._raw(), self.SNAP)
+        by = {x["backend"]: x for x in r["seats"]}
+        assert (by["ibm_marrakesh"]["finding"], by["ibm_marrakesh"]["after"]) == ("operational", "active")
+        assert (by["ibm_brisbane"]["finding"], by["ibm_brisbane"]["after"]) == ("maintenance", "verify")
+        assert (by["ibm_kyoto"]["finding"], by["ibm_kyoto"]["after"]) == ("not_listed", "verify")
+        assert by["ibm_sherbrooke"].get("registry_mismatch") and "registry_mismatch" not in by["ibm_marrakesh"]
+        assert r["round_02_candidates"] == ["ibm_newcomer"] and r["unregistered"] == ["ibm_newcomer"]
+        seats = {s["backend"]: s for s in validate(r["updated"])["qpu_pass"]["seats"]}
+        assert seats["ibm_kyoto"]["game_qubits"] == 156  # the game value survives the check
+
+    def test_retire_missing_makes_memorial_passes(self):
+        from ppc_sdk.inputs import validate
+        from ppc_sdk.livecheck import reconcile
+        r = reconcile(self._raw(), self.SNAP, retire_missing=True)
+        seats = {s["backend"]: s for s in validate(r["updated"])["qpu_pass"]["seats"]}
+        assert seats["ibm_kyoto"]["pass_kind"] == "memorial"
+
+    def test_input_is_not_mutated(self):
+        from ppc_sdk.livecheck import reconcile
+        raw = self._raw()
+        reconcile(raw, self.SNAP)
+        assert all(s["status"] == "verify" for s in raw["qpu_pass"]["seats"])
+
+    def test_snapshot_refuses_instance_or_wrong_format(self):
+        from ppc_sdk.livecheck import SnapshotError, check_snapshot
+        with pytest.raises(SnapshotError, match="instance"):
+            check_snapshot({**self.SNAP, "instance": "crn:v1:example"})
+        with pytest.raises(SnapshotError):
+            check_snapshot({"qpu_backends": []})
+
+    def test_cure_snapshot_drops_instance_and_token(self):
+        from cure_oracle.ibm_setup import snapshot
+        info = {"channel": "ibm_quantum_platform", "instance": "crn:v1:example", "qpu_backends": [
+            {"name": "ibm_kyoto", "qubits": 127, "queue": None, "operational": True},
+            {"name": "ibm_odd", "qubits": "?", "queue": 2}]}
+        snap = snapshot(info, "2026-12-04T00:00:00+00:00")
+        assert "crn" not in json.dumps(snap)
+        assert snap["qpu_backends"][1]["qubits"] is None
+        from ppc_sdk.livecheck import check_snapshot
+        check_snapshot(snap)
+
+    def test_cli_apply_then_board(self, tmp_path, capsys):
+        snap, out = tmp_path / "snap.json", tmp_path / "applied.json"
+        snap.write_text(json.dumps(self.SNAP), encoding="utf-8")
+        assert cli_main(["qpu-check", str(snap), "--apply", str(out), "--retire-missing"]) == 0
+        text = capsys.readouterr().out
+        assert "不一致" in text and "ibm_newcomer" in text
+        assert cli_main(["output", str(out), "--format", "board"]) == 0
+        assert "MEMORIAL" in capsys.readouterr().out
+        bad = tmp_path / "bad.json"
+        bad.write_text(json.dumps({**self.SNAP, "token": "x"}), encoding="utf-8")
+        assert cli_main(["qpu-check", str(bad)]) == 1

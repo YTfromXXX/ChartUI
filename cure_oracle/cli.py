@@ -53,6 +53,8 @@ def main(argv: list[str] | None = None) -> int:
                     help="directory for result JSON (default: current dir)")
     ib = sub.add_parser("ibm-setup", help="check/verify IBM Quantum credentials and instance")
     ib.add_argument("--verify", action="store_true", help="connect to IBM Quantum and list backends")
+    ib.add_argument("--snapshot", metavar="FILE",
+                    help="with --verify: save backend names/qubits/status as qpusnapshot/1 (no token or instance)")
     bc = sub.add_parser("birth-cert", help="show QPU birth certificate / game login token")
     bc.add_argument("--show", action="store_true", default=True)
     bc.add_argument("--path", default="cure_birth_certificate.json")
@@ -128,6 +130,13 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print(f"  QPU バックエンド: 0台 (open-instanceは下記で確認: quantum.ibm.com)")
             print(f"  最小待機 (13q+): {info['least_busy_13q'] or '—'}")
+            if a.snapshot:
+                import datetime, json as _json
+                from cure_oracle.ibm_setup import snapshot
+                now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat()
+                with open(a.snapshot, "w", encoding="utf-8") as fh:
+                    _json.dump(snapshot(info, now), fh, ensure_ascii=False, indent=2)
+                print(f"  → {a.snapshot} に保存（トークン・インスタンスは含みません）")
         return 0
 
     if a.cmd == "birth-cert":

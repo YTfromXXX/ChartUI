@@ -13,6 +13,7 @@
     python -m ppc_sdk iqpar --card [--out FILE]   enter a scorecard, one hole per table (ppcinput/1)
     python -m ppc_sdk qpu-pass [--out FILE] [--seat A=ibm_marrakesh ...]   pick pass seats (ppcinput/1)
     python -m ppc_sdk input [FILE] [--json|--ad]   check a ppcinput/1 document (IQ Par + QPU Pop Pass)
+    python -m ppc_sdk qpu-check SNAPSHOT [--input FILE] [--apply OUT] [--retire-missing] [--json]   live check of seats
     python -m ppc_sdk output [FILE] --format qpu-json|qpu-csv|scorecard-csv|board|fields-js [--internal] [--out FILE]
     python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
     python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
@@ -310,6 +311,40 @@ def cmd_output(args) -> int:
     return 0
 
 
+def cmd_qpu_check(args) -> int:
+    from ppc_sdk.inputs import DATA, InputError, validate
+    from ppc_sdk.livecheck import SnapshotError, load_snapshot, reconcile
+    path = args.input or DATA / "inputs" / "sample_input.json"
+    try:
+        snap = load_snapshot(args.snapshot)
+        raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        validate(raw)
+        r = reconcile(raw, snap, retire_missing=args.retire_missing)
+        validate(r["updated"])
+    except (SnapshotError, InputError, OSError, json.JSONDecodeError) as e:
+        print(f"  ✗ {e}", file=sys.stderr)
+        return 1
+    if args.apply:
+        Path(args.apply).write_text(json.dumps(r["updated"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.json:
+        print(json.dumps({k: v for k, v in r.items() if k != "updated"}, ensure_ascii=False, indent=2))
+    else:
+        ja = {"operational": "稼働中", "maintenance": "停止中（メンテナンス）", "not_listed": "一覧になし"}
+        print(f"■ 実機照合  スナップショット {r['taken_at'] or '日時不明'}")
+        for x in r["seats"]:
+            mis = f"  ! 公表値 {x['published_qubits']}q と実機 {x['live_qubits']}q が不一致" if x.get("registry_mismatch") else ""
+            print(f"  SEAT {x['seat']}  {x['backend']:<15} {ja[x['finding']]:<14} {x['before']} → {x['after']}{mis}")
+        if any(x["finding"] == "not_listed" for x in r["seats"]) and not args.retire_missing:
+            print("  一覧にない座席は verify のまま。このインスタンスのプラン外の可能性があるため、"
+                  "退役と確認できたら --retire-missing を付けて再実行してください。")
+        if r["round_02_candidates"]:
+            print(f"  ROUND 02 候補: {', '.join(r['round_02_candidates'])}"
+                  + (f"（未登録: {', '.join(r['unregistered'])} → data/qpu に公表値を追加）" if r["unregistered"] else ""))
+        if args.apply:
+            print(f"  → {args.apply}（python -m ppc_sdk output {args.apply} --format board でボード再生成）")
+    return 0
+
+
 def cmd_qpu_pass(args) -> int:
     from ppc_sdk.inputdevice import Discard, Roulette, prompt_pass
     from ppc_sdk.inputs import InputError, published_backends
@@ -534,6 +569,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--internal", action="store_true", help="add game-loop columns (not for ads)")
     p.add_argument("--out")
     p.set_defaults(func=cmd_output)
+    p = sub.add_parser("qpu-check", help="reconcile Pop Pass seats with a qpusnapshot/1 file")
+    p.add_argument("snapshot")
+    p.add_argument("--input", help="ppcinput/1 document (default: the sample)")
+    p.add_argument("--apply", metavar="OUT", help="write the updated ppcinput/1 document")
+    p.add_argument("--retire-missing", action="store_true", help="mark seats missing from the list as retired")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_qpu_check)
     p = sub.add_parser("qpu-pass", help="pick QPU Pop Pass seats (ppcinput/1)")
     p.add_argument("--seat", action="append", help="SEAT=BACKEND[:GAME_QUBITS], e.g. D=ibm_kyoto:156")
     p.add_argument("--status", default="verify", choices=("verify", "active", "retired"))

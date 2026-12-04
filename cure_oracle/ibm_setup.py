@@ -6,6 +6,7 @@ Usage:
 CLI:
     cure ibm-setup             # show credential status
     cure ibm-setup --verify    # connect and list QPU backends
+    cure ibm-setup --verify --snapshot qpu.json   # also save a qpusnapshot/1 (no token, no instance)
 """
 
 from __future__ import annotations
@@ -68,12 +69,13 @@ def verify_instance(token: str, instance: str) -> dict:
 
     # Build backend detail list: name + queue depth
     def _bk_info(b):
-        q = None
+        q, op = None, None
         try:
-            q = b.status().pending_jobs
+            st = b.status()
+            q, op = st.pending_jobs, bool(st.operational)
         except Exception:
             pass
-        return {"name": b.name, "qubits": getattr(b, "num_qubits", "?"), "queue": q}
+        return {"name": b.name, "qubits": getattr(b, "num_qubits", "?"), "queue": q, "operational": op}
 
     return {
         "channel":           channel,
@@ -85,3 +87,23 @@ def verify_instance(token: str, instance: str) -> dict:
         "qpu_count":         len(qpu_bk),
         "total_backends":    len(all_bk),
     }
+
+
+def snapshot(info: dict, taken_at: str) -> dict:
+    """A shareable ``qpusnapshot/1`` from ``verify_instance`` output.
+
+    Keeps only backend names, qubit counts, queue and operational flag. The
+    token never reaches ``info``; the instance (a CRN on IBM Cloud) is left
+    out here so the file can be shared and committed.
+    """
+    rows = []
+    for b in info.get("qpu_backends", []):
+        qubits = b.get("qubits")
+        rows.append({
+            "name": str(b["name"]),
+            "qubits": qubits if isinstance(qubits, int) else None,
+            "operational": b.get("operational"),
+            "queue": b.get("queue"),
+        })
+    return {"format": "qpusnapshot/1", "taken_at": taken_at,
+            "channel": info.get("channel"), "qpu_backends": rows}
