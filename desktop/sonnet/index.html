@@ -56,6 +56,14 @@ dt { color:var(--mute); } dd { margin:0; }
 .hole { border:1.5px solid var(--ink); padding:6px; font-size:12px; min-width:0; }
 .hole.done { background:var(--ink); color:var(--paper); }
 .hole.now { border-style:dashed; }
+.oca { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:16px; align-items:start; }
+@media (max-width: 1100px) { .oca { grid-template-columns:1fr; } }
+.monitor { margin:0; border:1.5px solid var(--ink); background:var(--paper); color:var(--ink); }
+.monitor svg { display:block; width:100%; height:auto; }
+.readout { border-top:1px solid var(--line); padding:6px 10px; font-size:13px; }
+.ctl { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ctl input[type=range] { width:100%; accent-color:var(--ink); height:28px; }
+#camSvg { width:100%; height:auto; border:1px solid var(--line); color:var(--ink); }
 .hole b { display:block; font:600 12px "IBM Plex Mono", monospace; }
 </style>
 </head>
@@ -115,6 +123,7 @@ dt { color:var(--mute); } dd { margin:0; }
 </main>
 <script src="entry_cases.data.js" onerror="window.SONNET_ENTRY_CASES=null"></script>
 <script src="notebook.data.js" onerror="window.SONNET_NOTEBOOK=null"></script>
+<script src="ocarina.data.js" onerror="window.SONNET_OCARINA=null"></script>
 <script>
 "use strict";
 /* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
@@ -202,6 +211,7 @@ const SonnetTab = (() => {
       if (n.marks && n.marks.length) t += "~" + n.marks.map(m => M[m]).join("");
       if (n.url !== undefined) t += "@" + urls.get(n.url);
       if (n.tab) t += `/${n.tab[0]}.${n.tab[1]}`;
+      if (n.fing !== undefined) t += "%" + n.fing.toString(16).padStart(3, "0");
       if (n.leg) t += ">" + n.leg;
       return t; }).join(" "));
     lines.push(out.length ? "| " + out.join(" | ") + " |" : "| |");
@@ -247,6 +257,166 @@ const Onboarding = (() => {
   return { HOLES, play, scorecard, label };
 })();
 window.Onboarding = Onboarding;
+
+/* ---------- car-nav ocarina monitor (data: ppc_sdk/ocarina.py → ocarina.data.js) ---------- */
+const Ocarina = (() => {
+  const OCA = () => window.SONNET_OCARINA;
+  const BEATS = { whole: 4, half: 2, quarter: 1, eighth: 0.5, sixteenth: 0.25 };
+  const st = { speed: 50, rain: 4, view: "front", flipped: false, sound: false, i: 0, next: 0, angle: 0, road: 0,
+               drops: [], ripples: [], raf: 0, last: 0, ctx: null, seed: 7 };
+  const rnd = () => (st.seed = st.seed * 16807 % 2147483647) / 2147483647;
+  const reduce = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
+  function wheelBpm(kmh) {
+    const rpm = Math.max(kmh, 0) * 1000 / 60 / (Math.PI * OCA().tire_m);
+    return Math.trunc(Math.min(240, Math.max(40, Math.floor(rpm / 4 + 0.5))));
+  }
+  function rainValue(mm) {
+    if (mm <= 0) return null;
+    for (const [upper, v] of OCA().rain_classes.slice(1)) if (upper === null || mm < upper) return v;
+    return "sixteenth";
+  }
+  function phrase(kmh, mm, leg = "L1") {
+    const o = OCA(), value = rainValue(mm) || "whole";
+    return { format: "sonnetscore/1", bpm: wheelBpm(kmh), time: "4/4", sigma: null,
+             notes: o.motif.map((_, k) => ({ marks: [], value, ties: 0, fing: o.motif_masks[k], leg })) };
+  }
+  const isOpen = (mask, h) => (mask >> OCA().order.indexOf(h)) & 1;
+  // body outline in instrument millimetres (top view, mouthpiece pointing down)
+  const BODY = "M2 24 C2 6 40 -1 80 1 C122 3 158 11 160 22 C162 33 140 44 118 46 L123 70 C124 77 108 79 104 72 L97 47 C70 48 30 46 12 40 C4 36 2 30 2 24 Z";
+  const topY = x => 24 - 22 * Math.sqrt(Math.max(0, 1 - ((x - 80) / 80) ** 2));
+  function page() {
+    if (!OCA()) return `<h1>カーナビ・オカリナ</h1><p class="note">ocarina.data.js がありません。<span class="mono">python -m ppc_sdk ocarina data --out desktop/sonnet/ocarina.data.js</span></p>`;
+    return `<h1>カーナビ・オカリナ</h1>
+    <p class="lede">12 穴アルト C（自前設計）。車輪の回転がテンポ、雨の強さが音価を決めます。穴の大きさはヘルムホルツ共鳴の式から計算しています。</p>
+    <div class="oca">
+      <figure class="monitor" aria-label="車輪と雨に反応するオカリナ">
+        <svg id="ocaSvg" viewBox="-8 -30 186 150" role="img"></svg>
+        <figcaption class="readout mono" id="ocaRead"></figcaption>
+      </figure>
+      <div class="ctl">
+        <label for="ocaSpeed">車速 <b class="mono" id="ocaSpeedV"></b></label>
+        <input type="range" id="ocaSpeed" min="0" max="160" step="1" value="${st.speed}">
+        <label for="ocaRain">雨量 <b class="mono" id="ocaRainV"></b></label>
+        <input type="range" id="ocaRain" min="0" max="80" step="0.5" value="${st.rain}">
+        <div class="row" role="group" aria-label="カメラの位置">
+          <button class="btn ${st.view === "front" ? "solid" : ""}" type="button" data-view="front">手前（目線カメラ）</button>
+          <button class="btn ${st.view === "mirror" ? "solid" : ""}" type="button" data-view="mirror">鏡面レンズ</button>
+        </div>
+        <label class="note"><input type="checkbox" id="ocaFlip" ${st.flipped ? "checked" : ""}> 鏡面の映像を表示用に反転済み</label>
+        <svg id="camSvg" viewBox="0 0 200 120" role="img" aria-label="カメラ画像上の穴の位置"></svg>
+        <p class="note" id="camNote"></p>
+        <div class="row">
+          <button class="btn" type="button" id="ocaSound">♪ 音を出す</button>
+          <button class="btn" type="button" id="ocaTab">.sntab に書き出す</button>
+        </div>
+      </div>
+    </div>
+    <h2 style="margin-top:18px">運指表（開ける穴）</h2>
+    <div class="scroll"><table><tr><th>音</th><th>Hz</th><th>ずれ</th><th>開ける穴</th></tr>
+    ${OCA().chart.map(r => `<tr><td class="mono">${esc(r.note)}</td><td class="mono">${r.freq.toFixed(1)}</td>
+      <td class="mono">${r.ok ? (r.cents > 0 ? "+" : "") + r.cents + "¢" : "½穴 " + r.cents + "¢"}</td><td class="mono">${esc(r.open.join(" ") || "すべて閉じる")}</td></tr>`).join("")}</table></div>
+    <p class="note">親指穴（LT・RT）は裏側にあり、カメラには写りません。マイクで拾った音高から推定します（ppc_sdk.ocarina.fuse）。</p>`;
+  }
+  function holeSvg(h, mask) {
+    const d = OCA().design.holes[h], r = d.d_mm / 2, open = isOpen(mask, h);
+    if (d.face === "back") return `<circle cx="${d.x}" cy="${d.y}" r="${r}" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.2 1" opacity="${open ? 1 : .45}"/>`;
+    return open
+      ? `<circle cx="${d.x}" cy="${d.y}" r="${r}" fill="var(--ink)"/><circle cx="${d.x - r * .2}" cy="${d.y - r * .25}" r="${r * .55}" fill="var(--paper)" opacity=".18"/><circle cx="${d.x}" cy="${d.y}" r="${r + .5}" fill="none" stroke="var(--paper)" stroke-width=".5" opacity=".7"/>`
+      : `<circle cx="${d.x}" cy="${d.y}" r="${r + 1.6}" fill="var(--mute)" opacity=".85"/><circle cx="${d.x - .6}" cy="${d.y - .7}" r="${r + .6}" fill="var(--paper)" opacity=".25"/>`;
+  }
+  function draw() {
+    const svg = document.getElementById("ocaSvg"); if (!svg) return;
+    const o = OCA(), mask = o.motif_masks[st.i], holes = o.order.map(h => holeSvg(h, mask)).join("");
+    const spokes = [0, 72, 144, 216, 288].map(a => `<line x1="0" y1="0" x2="${11 * Math.cos((a + st.angle) * Math.PI / 180)}" y2="${11 * Math.sin((a + st.angle) * Math.PI / 180)}" stroke="currentColor" stroke-width="1.6"/>`).join("");
+    const drops = st.drops.map(d => `<line x1="${d.x}" y1="${d.y}" x2="${d.x - 1.2}" y2="${d.y + 4}" stroke="currentColor" stroke-width=".5" opacity=".55"/>`).join("");
+    const rip = st.ripples.map(r => `<ellipse cx="${r.x}" cy="${r.y}" rx="${r.r}" ry="${r.r * .35}" fill="none" stroke="currentColor" stroke-width=".4" opacity="${Math.max(0, 1 - r.r / 7)}"/>`).join("");
+    const dash = 160 - (st.road % 16);
+    svg.innerHTML = `<defs>
+        <linearGradient id="glaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset="1" stop-color="var(--mute)"/></linearGradient>
+        <clipPath id="bodyClip"><path d="${BODY}"/></clipPath></defs>
+      <line x1="-8" x2="178" y1="113" y2="113" stroke="currentColor" stroke-width=".6"/>
+      <line x1="-8" x2="178" y1="117" y2="117" stroke="currentColor" stroke-width=".6" stroke-dasharray="8 8" stroke-dashoffset="${dash}"/>
+      <g transform="translate(40 98)" opacity=".9"><circle r="14" fill="none" stroke="currentColor" stroke-width="4"/><circle r="8.5" fill="none" stroke="currentColor" stroke-width=".8"/>${spokes}<circle r="2" fill="currentColor"/></g>
+      <g transform="translate(138 98)" opacity=".9"><circle r="14" fill="none" stroke="currentColor" stroke-width="4"/><circle r="8.5" fill="none" stroke="currentColor" stroke-width=".8"/>${spokes}<circle r="2" fill="currentColor"/></g>
+      <ellipse cx="82" cy="84" rx="70" ry="3" fill="currentColor" opacity=".12"/>
+      <path d="${BODY}" fill="url(#glaze)" stroke="currentColor" stroke-width=".9"/>
+      <g clip-path="url(#bodyClip)"><path d="M0 46 C40 50 120 50 170 36 L170 80 L0 80 Z" fill="currentColor" opacity=".18"/>
+        <path d="M20 9 C50 1 110 1 145 12" fill="none" stroke="var(--paper)" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>${rip}</g>
+      ${holes}
+      <path d="M104 72 C108 74 118 74 122 70" fill="none" stroke="var(--paper)" stroke-width=".8" opacity=".6"/>
+      ${drops}`;
+    const f = o.motif_freqs[st.i], bpm = wheelBpm(st.speed), v = rainValue(st.rain);
+    document.getElementById("ocaRead").textContent =
+      `${o.motif[st.i]} ${f.toFixed(1)} Hz · ♩=${bpm}（車輪 ${Math.round(st.speed * 1000 / 60 / (Math.PI * o.tire_m))} rpm）· ${v ? { half: "2分", quarter: "4分", eighth: "8分", sixteenth: "16分" }[v] + "音符" : "雨なし：全音符"}`;
+  }
+  function drawCam() {
+    const svg = document.getElementById("camSvg"); if (!svg) return;
+    const o = OCA(), mask = o.motif_masks[st.i], key = st.view === "mirror" && !st.flipped ? "mirror" : "front";
+    const dots = Object.entries(o.projection).map(([h, p]) => {
+      const [u, v] = p[key]; const x = 8 + u * 184, y = 8 + v * 104, covered = !isOpen(mask, h);
+      return `<circle cx="${x}" cy="${y}" r="5" fill="${covered ? "currentColor" : "none"}" stroke="currentColor"/><text x="${x}" y="${h[0] === "S" ? y + 14 : y - 8}" font-size="7" text-anchor="middle" fill="currentColor">${h}</text>`;
+    }).join("");
+    const flip = st.view === "mirror" && !st.flipped;
+    svg.innerHTML = `<rect x="2" y="2" width="196" height="116" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>${dots}
+      <text x="8" y="114" font-size="8" fill="currentColor">画像の左＝プレイヤーの${flip ? "右手" : "左手"}</text>
+      <text x="192" y="114" font-size="8" text-anchor="end" fill="currentColor">画像の右＝${flip ? "左手" : "右手"}</text>`;
+    document.getElementById("camNote").textContent = st.view === "front"
+      ? "手前：目線の高さから手の甲越しに見る。左右はそのまま。"
+      : (st.flipped ? "鏡面レンズ（表示用に反転済み）：見た目は手前と同じ向き。" : "鏡面レンズ（生の映像）：左右が入れ替わります。穴の位置を反転して判定します。");
+  }
+  function tone(freq, dur) {
+    if (!st.sound) return;
+    try {
+      st.ctx = st.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const c = st.ctx, t = c.currentTime, g = c.createGain(), osc = c.createOscillator();
+      osc.type = "sine"; osc.frequency.value = freq;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .04); g.gain.setTargetAtTime(0, t + Math.max(.08, dur * .85), .05);
+      osc.connect(g).connect(c.destination); osc.start(t); osc.stop(t + dur + .3);
+    } catch { st.sound = false; }
+  }
+  function frame(now) {
+    if (!document.getElementById("ocaSvg")) { st.raf = 0; return; }
+    const dt = Math.min(.1, (now - (st.last || now)) / 1000); st.last = now;
+    const o = OCA(), bpm = wheelBpm(st.speed), value = rainValue(st.rain) || "whole";
+    if (now >= st.next) {
+      st.i = (st.i + 1) % o.motif.length;
+      const dur = BEATS[value] * 60 / bpm; st.next = now + dur * 1000;
+      tone(o.motif_freqs[st.i], dur); drawCam();
+    }
+    if (!reduce()) {
+      const rpm = st.speed * 1000 / 60 / (Math.PI * o.tire_m);
+      st.angle = (st.angle + rpm * 6 * dt / 24) % 360;           // shown at 1/24 speed so it does not strobe
+      st.road += st.speed * dt * .6;
+      const want = Math.round(Math.min(80, st.rain) * 1.2);
+      while (st.drops.length < want) st.drops.push({ x: -8 + rnd() * 186, y: -30 - rnd() * 40, v: 90 + rnd() * 40 });
+      st.drops.length = Math.min(st.drops.length, want);
+      for (const d of st.drops) {
+        d.y += d.v * dt;
+        const ty = d.x > 2 && d.x < 160 ? topY(d.x) : 112;
+        if (d.y + 4 >= ty) { if (d.x > 2 && d.x < 160) st.ripples.push({ x: d.x, y: ty + 1.5, r: .5 }); d.y = -30 - rnd() * 20; d.x = -8 + rnd() * 186; }
+      }
+      for (const r of st.ripples) r.r += 9 * dt;
+      st.ripples = st.ripples.filter(r => r.r < 7).slice(-60);
+    }
+    draw();
+    st.raf = requestAnimationFrame(frame);
+  }
+  function mount() {
+    if (!OCA() || !document.getElementById("ocaSvg")) return;
+    const sync = () => { document.getElementById("ocaSpeedV").textContent = `${st.speed} km/h`; document.getElementById("ocaRainV").textContent = `${st.rain} mm/h`; };
+    document.getElementById("ocaSpeed").addEventListener("input", e => { st.speed = Number(e.target.value); sync(); });
+    document.getElementById("ocaRain").addEventListener("input", e => { st.rain = Number(e.target.value); sync(); });
+    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+      st.view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("solid", x === b)); drawCam(); }));
+    document.getElementById("ocaFlip").addEventListener("change", e => { st.flipped = e.target.checked; drawCam(); });
+    document.getElementById("ocaSound").addEventListener("click", e => { st.sound = !st.sound; e.target.textContent = st.sound ? "♪ 音を止める" : "♪ 音を出す"; });
+    document.getElementById("ocaTab").addEventListener("click", () => { act({ action: "export" }); save(SonnetTab.dumps(phrase(st.speed, st.rain)), "carnav-ocarina.sntab", "text/plain"); });
+    sync(); draw(); drawCam();
+    if (!st.raf) { st.last = 0; st.raf = requestAnimationFrame(frame); }
+  }
+  return { page, mount, wheelBpm, rainValue, phrase, st };
+})();
+window.Ocarina = Ocarina;
 
 /* ---------- Pop Pass pre-check (mirror of ppc_sdk/passlogin.admit, minus the signature) ---------- */
 const PassCheck = (() => {
@@ -333,6 +503,7 @@ const PAGES = {
       ${tile("CAMPAIGN", "リーグ", "量子キャンペーンの入口", "sonnet://league/")}
       ${tile("KAGGLE", "ノートブック", "出力のリプレイ（代用 URL）", "sonnet://kaggle/notebook")}
       ${tile("LOGIN", "入場シミュレーション", "19 の URL を Python と照合", "sonnet://simulate/")}
+      ${tile("CAR-NAV", "オカリナ・モニター", "車輪と雨音に反応する 12 穴オカリナ", "sonnet://carnav/ocarina")}
     </div>`,
   "sonnet://iqpar/scorecard": () => `
     <h1>IQ Par スコアカード</h1><p class="lede">本日の広告（TOTAL 16 / PAR 18）。ホール＝オンボーディング課題。</p>
@@ -350,6 +521,7 @@ const PAGES = {
   "sonnet://league/": () => `<h1>リーグ</h1><p class="lede">キャンペーンページからの入口。IBM のロゴや承認を示すものではありません。</p>`,
   "sonnet://kaggle/notebook": notebookPage,
   "sonnet://simulate/": simulatePage,
+  "sonnet://carnav/ocarina": () => Ocarina.page(),
 };
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
 
@@ -418,6 +590,7 @@ function navigate(raw, kind = "visit") {
   $("page").innerHTML = isLogin ? loginPage(url) : (PAGES[current] || (scheme === "sonnet:" ? () => `<h1>ページがありません</h1>` : () => external(url)))();
   $("cmtFor").textContent = current;
   $("cmt").value = store.get("sonnet.comment." + current) || "";
+  if (current === "sonnet://carnav/ocarina") Ocarina.mount();
   act(kind === "login" ? { action: "login", ok: loginOk } : kind === "home" ? { action: "home" } : { action: "nav", url });
   redraw();
 }

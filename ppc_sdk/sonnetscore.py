@@ -156,7 +156,10 @@ def validate(doc: Any) -> dict:
             raise ScoreError(f"notes[{i}]: tab must be [string 1-6, fret 0-24]")
         if "leg" in n and not re.fullmatch(r"[A-Za-z0-9_-]{1,16}", str(n["leg"])):
             raise ScoreError(f"notes[{i}]: leg must be 1-16 letters, digits, _ or -")
-        extra = set(n) - {"url", "value", "ties", "marks", "tab", "leg"}
+        fing = n.get("fing")
+        if fing is not None and not (isinstance(fing, int) and 0 <= fing < 4096):
+            raise ScoreError(f"notes[{i}]: fing must be a 12-bit ocarina fingering (0-4095)")
+        extra = set(n) - {"url", "value", "ties", "marks", "tab", "leg", "fing"}
         if extra:
             raise ScoreError(f"notes[{i}]: unknown fields {', '.join(sorted(extra))}")
     return doc
