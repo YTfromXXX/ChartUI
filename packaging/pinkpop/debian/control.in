@@ -1,0 +1,11 @@
+Package: pinkpop-cure-oracle
+Version: @VERSION@
+Architecture: all
+Maintainer: PinkPop OS <pinkpop@localhost>
+Section: misc
+Priority: optional
+Depends: python3 (>= 3.10), python3-venv, systemd, adduser
+Description: PinkPop OS cure-oracle MENTE score API service
+ Runs the cure-oracle QPU backend (MENTE score API) as a hardened
+ systemd service on loopback, and serves the /api/v1/pinkpop/status
+ indicators read by the PinkPop OS panel widget and tray applet.

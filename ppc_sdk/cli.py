@@ -1,0 +1,456 @@
+"""``python -m ppc_sdk`` — PPC game launcher and story-pack tooling.
+
+    python -m ppc_sdk                       launcher: pick an installed pack and chapter
+    python -m ppc_sdk items                 list weapon-command items
+    python -m ppc_sdk loadout ceo [--phase meeting] [--json]   show a role loadout and its codes
+    python -m ppc_sdk fields [--js|--list]  four-form field layouts as JSON, fields.data.js, or names
+    python -m ppc_sdk lvsize [--json|--qasm] [--inputs DIR]   field C cable sizing (32 feeders)
+    python -m ppc_sdk campus [--ifc OUT.ifc]  shared campus & wetland buffer check, IFC4 export
+    python -m ppc_sdk cooling [--bench|--run SECONDS] [--json]   field D coolers and game loop
+    python -m ppc_sdk roofdeck [--json]     field A roof deck (21 + 10 snow inputs)
+    python -m ppc_sdk towerlcc [--json]     field D cooling-tower 25-year LCC (50 inputs)
+    python -m ppc_sdk iqpar [--json]        IQ Par: crew pay rules and ad budget split
+    python -m ppc_sdk keygen --out DIR      new Ed25519 signing key (prints public key)
+    python -m ppc_sdk build SRC --key PEM --out FILE.ppcpack
+    python -m ppc_sdk verify FILE
+    python -m ppc_sdk play FILE [--chapter ID] [--phase action|meeting|update] [--json]
+    python -m ppc_sdk fetch --server URL    download + verify packs from a PinkPop server
+
+Trusted signer keys come from --trust, $PPC_TRUSTED_KEYS (comma-separated)
+and ~/.config/pinkpop/ppc_trusted_keys (one hex key per line).
+Installed packs live in $PPC_PACKS_DIR or ~/.local/share/pinkpop/ppc_packs.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ipaddress
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from typing import Sequence
+
+from ppc_sdk import SDK_VERSION
+from ppc_sdk.adapters import default_registry
+from ppc_sdk.codes import CodeError, Phase, parse
+from ppc_sdk.items import builtin_catalog
+from ppc_sdk.loadouts import get_loadout
+from ppc_sdk.runtime import apply_codes
+from ppc_sdk.storypack import (
+    MAX_TOTAL_BYTES, PackError, StoryPack, build_pack, generate_private_key,
+    load_pack, load_pack_file, load_private_key, private_key_pem, public_key_hex,
+)
+
+PHASES = {"action": Phase.ACTION_PHASE, "meeting": Phase.MEETING_PHASE,
+          "update": Phase.UPDATE_CLIENT_ROLE_STATE}
+
+
+def packs_home() -> Path:
+    return Path(os.getenv("PPC_PACKS_DIR", Path.home() / ".local/share/pinkpop/ppc_packs"))
+
+
+def trusted_keys(extra: Sequence[str] = ()) -> set[str]:
+    keys = {k.strip().lower() for k in extra if k.strip()}
+    keys |= {k.strip().lower() for k in os.getenv("PPC_TRUSTED_KEYS", "").split(",") if k.strip()}
+    conf = Path.home() / ".config/pinkpop/ppc_trusted_keys"
+    if conf.is_file():
+        keys |= {ln.strip().lower() for ln in conf.read_text().splitlines()
+                 if ln.strip() and not ln.startswith("#")}
+    return keys
+
+
+# ── commands ──────────────────────────────────────────────────────────────────
+
+def cmd_items(_args) -> int:
+    for item in builtin_catalog():
+        print(f"{item.index:04X}  {item.item_id:<14} {item.name_ja}  "
+              f"[{item.category.value}, {item.asset.texture_px}px, ≤{item.asset.triangle_budget:,} tris]")
+        for i, action in enumerate(item.actions):
+            params = ", ".join(f"{p.name}={p.minimum}..{p.maximum}" for p in action.params)
+            print(f"        {i:02X} {action.action_id:<16} {action.name_ja}" + (f"  ({params})" if params else ""))
+    return 0
+
+
+def cmd_loadout(args) -> int:
+    loadout = get_loadout(args.name)
+    result = loadout.apply(PHASES[args.phase])
+    payload = default_registry().for_session("ppc-native", online=True).deliver(result.wheel, result.events)
+    if args.json:
+        print(json.dumps({"role": loadout.role, "title": loadout.title_ja, "codes": loadout.codes,
+                          **payload}, ensure_ascii=False, indent=2))
+        return 0
+    catalog = builtin_catalog()
+    print(f"■ {loadout.title_ja}  ({loadout.role} / {PHASES[args.phase].name})\n")
+    for cmd in payload["commands"]:
+        params = " ".join(f"{k}={v}" for k, v in cmd["params"].items())
+        print(f"   [{cmd['slot']}] {catalog.get(cmd['item']).name_ja} → {cmd['action']} {params}")
+    print("\n  コード:\n" + "\n".join("   " + ln for ln in loadout.codes.splitlines()))
+    return 0
+
+
+def cmd_fields(args) -> int:
+    from ppc_sdk.fields import fields_data_js, fields_json, fields_listing
+    if args.list:
+        sys.stdout.write(fields_listing())
+    else:
+        sys.stdout.write(fields_data_js() if args.js else fields_json() + "\n")
+    return 0
+
+
+def cmd_lvsize(args) -> int:
+    from ppc_sdk.lvsizing import DATA_DIR, FeederNetwork, size_design
+    design = size_design(Path(args.inputs) if args.inputs else DATA_DIR)
+    if args.json:
+        print(json.dumps(design.to_dict(), ensure_ascii=False, indent=2))
+        return 0 if design.ok else 1
+    if args.qasm:
+        sys.stdout.write(FeederNetwork(design).to_qasm())
+        return 0
+    print(f"■ {design.switchboard['name_ja']}  入力 {len(design.input_files)} ファイル  "
+          f"フィーダー {len(design.feeders)}  分岐回路 {design.branch_count}\n")
+    print("  #  feeder             kW   Ib(A)    In  cable        L(m)    VD%  +branch%  判定")
+    section = None
+    for f in design.feeders:
+        if f.section != section:
+            section = f.section
+            sec = next(s for s in design.switchboard["sections"] if s["id"] == section)
+            print(f"  ── {section} {sec['name_ja']}")
+        cable = f"{f.runs}x{f.mm2:g}mm²" if f.runs > 1 else f"{f.mm2:g}mm²"
+        link = f"  → D:{f.link['tag']}" if f.link else ""
+        if f.upgraded_from:
+            link += f"  ↑増強 {f.upgraded_from['mm2']:g}→{f.mm2:g}mm²（{f.upgraded_from['for_option']}）"
+        print(f"  {f.index:>2} {f.feeder_id:<15} {f.kw:>6.1f} {f.ib_a:>7.1f} {f.in_a:>5}  {cable:<10} "
+              f"{f.length_m:>6.1f} {f.vd_pct:>6.2f} {f.worst_total_vd_pct:>8.2f}  "
+              f"{'OK' if f.ok else 'NG'}{link}")
+    print(f"\n  需要 {design.demand_kw:.0f} kW → {design.msb_current_a:.0f} A / 受電 "
+          f"{design.switchboard['incomer_a']} A   判定 {'OK' if design.ok else 'NG'}")
+    return 0 if design.ok else 1
+
+
+def cmd_campus(args) -> int:
+    from ppc_sdk.campus import buffer_crossings, export_ifc, load_campus, validate
+    c = load_campus()
+    problems = validate(c)
+    if args.ifc:
+        Path(args.ifc).write_text(export_ifc(c), encoding="utf-8")
+        print(f"wrote {args.ifc}")
+    print(f"■ {c.site['name']}  {c.site['size_m'][0]} x {c.site['size_m'][1]} m  標高 {c.site['ref_elevation_m']} m")
+    print(f"  湿地バッファ {c.buffer_m:g} m  違反 {len(problems)}  バッファ横断回廊 {len(buffer_crossings(c))}")
+    for p in problems:
+        print("  ! " + p)
+    for z in c.zones:
+        print(f"  [{z['field']}] {z['name']:<16} {z['kind']:<8} rect {z['rect']}")
+    print(f"  MENTE メンバー {len(c.members)}  回廊 {len(c.corridors)}")
+    return 1 if problems else 0
+
+
+def cmd_cooling(args) -> int:
+    from ppc_sdk.coolingloop import CoolingPlant
+    from ppc_sdk.keycooler import benchmark, measure_ns_per_event
+    if args.run:
+        rows = CoolingPlant().run(args.run)
+        if args.json:
+            print(json.dumps(rows[-1], ensure_ascii=False, indent=2))
+            return 0
+        print("    t(s)   T(℃)   heat kW  cap kW  demand  QWERTY on/backlog  AZERTY on/backlog")
+        step = max(1, len(rows) // 12)
+        for r in rows[::step] + ([rows[-1]] if (len(rows) - 1) % step else []):
+            q, a = r["coolers"]["cooler_qwerty"], r["coolers"]["cooler_azerty"]
+            print(f"  {r['t']:>6.1f} {r['temp_c']:>6.2f} {r['heat_kw']:>9.1f} {r['capacity_kw']:>7.1f} "
+                  f"{r['cooling_demand']:>7.2f}   {q['cells_on']:>3} / {q['backlog']:<3}          "
+                  f"{a['cells_on']:>3} / {a['backlog']:<3}")
+        return 0
+    rows = benchmark()
+    if args.json:
+        print(json.dumps(rows, ensure_ascii=False, indent=2))
+        return 0
+    print("  layout  space  ratio  bytes(map+ring) lines  board m    face m²  cap kW  EER   events ticks")
+    for r in rows:
+        print(f"  {r['layout']:<7} {r['space_u']:>5.2f} {r['space_ratio']:>6.2f}  {r['keymap_bytes']:>4}+{r['ring_bytes']:<4}"
+              f"        {r['cache_lines']:>3}  {r['board_m'][0]:>4.1f}x{r['board_m'][1]:<4.1f} {r['face_m2']:>7.2f} "
+              f"{r['capacity_kw']:>7.1f} {r['eer']:>5.1f} {r['events_full_on']:>6} {r['ticks_full_on']:>5}")
+    ns = {lay: measure_ns_per_event(lay) for lay in ("qwerty", "azerty")}
+    print(f"\n  Python 実測（この環境）: QWERTY {ns['qwerty']:.0f} ns/event, AZERTY {ns['azerty']:.0f} ns/event")
+    return 0
+
+
+def cmd_roofdeck(args) -> int:
+    from ppc_sdk.roofdeck import design_roof
+    rd = design_roof()
+    if args.json:
+        print(json.dumps({**rd.summary(), "members": [
+            {"id": m.member_id, "kind": m.kind, "section": m.section, "m_ed": m.m_ed_knm, "m_rd": m.m_rd_knm,
+             "v_ed": m.v_ed_kn, "v_rd": m.v_rd_kn, "defl_mm": m.defl_mm, "util": round(m.utilisation, 3)}
+            for m in rd.joists + rd.girders]}, ensure_ascii=False, indent=2))
+        return 0 if rd.ok else 1
+    print(f"■ 屋根デッキ  入力 {len(rd.files)} + 雪 {len(rd.snow_files)}  sk {rd.sk:g} kPa")
+    print(f"  デッキ {rd.deck['id']}  留付 {rd.pattern}  圧力 {rd.deck_pressure_kpa:g}/{rd.deck_capacity_kpa:g} kPa"
+          f"  せん断 {rd.shear_demand_kn_m:g}/{rd.shear_capacity_kn_m:g} kN/m  弦材 {rd.chord_kn:g} kN")
+    print("  member          section  M_Ed/M_Rd kNm     V_Ed/V_Rd kN    δ/limit mm   util")
+    for m in rd.joists + rd.girders:
+        print(f"  {m.member_id:<15} {m.section:<8} {m.m_ed_knm:>6.1f}/{m.m_rd_knm:<7.1f} {m.v_ed_kn:>6.1f}/{m.v_rd_kn:<7.1f}"
+              f" {m.defl_mm:>5.1f}/{m.defl_limit_mm:<5.1f} {m.utilisation:>6.2f}")
+    g = rd.generator
+    print(f"\n  発電装置見立て: 落差 {g['head_m']:g} m × 効率 {g['efficiency']:g} → 1シーズン {g['season_kwh']} kWh"
+          f"  (" + ", ".join(f"{x['month']}月 {x['kwh']}" for x in g["monthly"]) + ")")
+    print(f"  判定 {'OK' if rd.ok else 'NG'}")
+    return 0 if rd.ok else 1
+
+
+def cmd_iqpar(args) -> int:
+    from ppc_sdk.iqpar import simulate
+    r = simulate()
+    if args.json:
+        print(json.dumps(r, ensure_ascii=False, indent=2))
+        return 0
+    print(f"■ IQ Par  入力 {r['files']} ファイル  最低賃金 {r['min_wage_jpy_per_h']:,} 円/時（仮定）")
+    for c in r["crews"]:
+        lo, hi = c["budget_jpy"]
+        print(f"  {c['name_ja']}  {c['hours']:g} 時間  原資 {c['total_pay_jpy']:,} 円  予算 {lo:,}〜{hi:,} 円"
+              + ("  ! 原資が予算超過" if c["pool_over_budget"] else ""))
+        for rid, t in c["pay"].items():
+            cells = "  ".join(f"{x['id']}({x['label']}) {x['pay_jpy']:,}円/{x['hourly_jpy']:,}" for x in t["rows"])
+            flags = ("" if t["within_budget"] else " 予算超過") + ("" if t["min_wage_ok"] else " 最低賃金未満")
+            print(f"    {rid:<7} 計 {t['total_jpy']:>6,} 円  {cells}{'  !' + flags if flags else ''}")
+    fits = [f"{f['members']}名×{f['hours']:g}h" for f in r["feasibility"] if f["fits"]]
+    print(f"  予算 {r['budget_max_jpy']:,} 円で最低賃金を守れる編成: {', '.join(fits)}")
+    a = r["ads"]
+    print(f"■ 広告 {a['budget_jpy']:,} 円  目標ROAS {a['target_roas']}  → 登録 {a['signups']} 件  "
+          f"CPA {a['cpa_jpy']:,} 円 / Par {a['par_cpa_jpy']:,} 円 = {a['label']}  ROAS {a['roas']}")
+    for t in a["tiers"]:
+        print(f"    {t['name_ja']}: {t['spend_jpy']:,} 円（{t['share']:.0%}） 登録 {t['signups']} 件  "
+              f"CPA {t['cpa_jpy']:,} / Par {t['par_cpa_jpy']:,} = {t['label']}")
+    return 0
+
+
+def cmd_towerlcc(args) -> int:
+    from ppc_sdk.towerlcc import evaluate
+    r = evaluate()
+    if args.json:
+        print(json.dumps({**r, "options": [vars(o) for o in r["options"]]}, ensure_ascii=False, indent=2))
+        return 0
+    print(f"■ 冷却塔 {r['period_years']}年 LCC  入力 {r['files']} ファイル  割引率 {r['discount_rate']:.0%}"
+          f"  ピーク冷却 {r['peak_cooling_kw']} kW（フィールドD）")
+    for o in r["options"]:
+        bd = o.breakdown
+        up = f"（うち C 幹線増強 ¥{bd['c_upgrade']:,}）" if bd["c_upgrade"] else ""
+        print(f"  {o.name:<18} NPV ¥{o.npv_jpy:>13,}   初期 ¥{bd['capex+install']:,}{up}  電力 ¥{bd['energy']:,}"
+              f"  水 ¥{bd['water']:,}  保守 ¥{bd['maintenance']:,}  部品 ¥{bd['components']:,}"
+              + ("" if o.c_feeder_ok else f"   ! 塔動力 {o.fan_kw_total:g} kW > C 幹線 {r['c_fan_feeder_kw']:g} kW"))
+    print(f"  推奨（最安）: {r['recommended']}")
+    if r["selected"] != r["recommended"]:
+        print(f"  採用: {r['selected']}（最安比 +¥{r['selected_premium_jpy']:,}、C 幹線 "
+              + ("適合" if r["selected_c_feeder_ok"] else "不足") + "）")
+    return 0
+
+
+def cmd_keygen(args) -> int:
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    pem_path = out / "ppc-signing-key.pem"
+    if pem_path.exists():
+        print(f"refusing to overwrite {pem_path}", file=sys.stderr)
+        return 1
+    key = generate_private_key()
+    fd = os.open(pem_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(private_key_pem(key))
+    (out / "ppc-signing-key.pub").write_text(public_key_hex(key) + "\n")
+    print(f"private key: {pem_path}  (keep it offline; never commit it)")
+    print(f"public key:  {public_key_hex(key)}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    key = load_private_key(Path(args.key).read_bytes())
+    path = build_pack(Path(args.source), key, Path(args.out))
+    print(f"built {path}  signer {public_key_hex(key)}")
+    return 0
+
+
+def _load(path: str, trust: Sequence[str]) -> StoryPack:
+    return load_pack_file(Path(path), trusted_keys(trust))
+
+
+def cmd_verify(args) -> int:
+    pack = _load(args.file, args.trust)
+    print(f"OK  {pack.pack_id} {pack.version}  「{pack.title}」  chapters: "
+          + ", ".join(c.chapter_id for c in pack.chapters))
+    print(f"    signer {pack.signer}\n    sha256 {pack.sha256}")
+    return 0
+
+
+def play_chapter(pack: StoryPack, chapter_id: str | None, phase: Phase) -> dict:
+    chapter = pack.chapter(chapter_id) if chapter_id else pack.chapters[0]
+    result = apply_codes(parse(chapter.codes), builtin_catalog(), phase)
+    payload = default_registry().for_session("ppc-native", online=True).deliver(result.wheel, result.events)
+    return {"pack": pack.pack_id, "version": pack.version, "chapter": chapter.chapter_id,
+            "title": chapter.title, "story": chapter.story, "phase": phase.name,
+            "skipped_lines": result.skipped_lines, **payload}
+
+
+def _print_play(view: dict) -> None:
+    catalog = builtin_catalog()
+    print(f"\n■ {view['title']}  ({view['pack']} {view['version']} / {view['phase']})\n")
+    print(f"  {view['story']}\n")
+    print("  武器コマンド:")
+    for cmd in view["commands"]:
+        item = catalog.get(cmd["item"])
+        params = " ".join(f"{k}={v}" for k, v in cmd["params"].items())
+        print(f"   [{cmd['slot']}] {item.name_ja} → {cmd['action'] or '—'} {params}")
+    if view["story_events"]:
+        print(f"  ストーリーイベント: {view['story_events']}")
+
+
+def cmd_play(args) -> int:
+    view = play_chapter(_load(args.file, args.trust), args.chapter, PHASES[args.phase])
+    if args.json:
+        print(json.dumps(view, ensure_ascii=False, indent=2))
+    else:
+        _print_play(view)
+    return 0
+
+
+def _check_server_url(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme == "https":
+        return url.rstrip("/")
+    host = parts.hostname or ""
+    try:
+        loopback = host == "localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback = False
+    if parts.scheme == "http" and loopback:
+        return url.rstrip("/")
+    raise PackError("server must be https://, or http:// on loopback")
+
+
+def _get(url: str, limit: int) -> bytes:
+    with urllib.request.urlopen(url, timeout=15) as resp:  # noqa: S310 - scheme checked
+        data = resp.read(limit + 1)
+    if len(data) > limit:
+        raise PackError(f"response from {url} exceeds {limit} bytes")
+    return data
+
+
+def cmd_fetch(args) -> int:
+    base = _check_server_url(args.server)
+    keys = trusted_keys(args.trust)
+    listing = json.loads(_get(f"{base}/api/v1/ppc/packs", 1024 * 1024))
+    dest = Path(args.dest) if args.dest else packs_home()
+    dest.mkdir(parents=True, exist_ok=True)
+    for summary in listing.get("packs", []):
+        pid = urllib.parse.quote(str(summary["pack_id"]), safe="")
+        data = _get(f"{base}/api/v1/ppc/packs/{pid}/download", MAX_TOTAL_BYTES)
+        pack = load_pack(data, keys)                    # client-side verification
+        target = dest / f"{pack.pack_id}-{pack.version}.ppcpack"
+        target.write_bytes(data)
+        print(f"installed {target.name}  「{pack.title}」")
+    return 0
+
+
+def cmd_launcher(args) -> int:
+    keys = trusted_keys(getattr(args, "trust", ()))
+    home = packs_home()
+    packs: list[StoryPack] = []
+    for path in sorted(home.glob("*.ppcpack")) if home.is_dir() else []:
+        try:
+            packs.append(load_pack_file(path, keys))
+        except PackError as exc:
+            print(f"  ! {path.name}: {exc}", file=sys.stderr)
+    print(f"PPC ゲームランチャー  (SDK {SDK_VERSION})   {home}")
+    if not packs:
+        print("インストール済みのストーリーパックがありません。"
+              "`python -m ppc_sdk fetch --server URL` で取得してください。")
+        return 0
+    for i, pack in enumerate(packs, 1):
+        print(f"  {i}. {pack.title}  ({pack.pack_id} {pack.version})")
+    choice = input("パック番号 > ").strip()
+    if not choice.isdigit() or not 1 <= int(choice) <= len(packs):
+        print("中止しました")
+        return 1
+    pack = packs[int(choice) - 1]
+    for i, c in enumerate(pack.chapters, 1):
+        print(f"  {i}. {c.title}")
+    choice = input("章番号 > ").strip()
+    if not choice.isdigit() or not 1 <= int(choice) <= len(pack.chapters):
+        print("中止しました")
+        return 1
+    _print_play(play_chapter(pack, pack.chapters[int(choice) - 1].chapter_id, Phase.ACTION_PHASE))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="ppc_sdk", description="PPC game launcher and SDK tools")
+    sub = parser.add_subparsers(dest="cmd")
+
+    sub.add_parser("items", help="list weapon-command items").set_defaults(func=cmd_items)
+    p = sub.add_parser("loadout", help="show a role loadout")
+    p.add_argument("name")
+    p.add_argument("--phase", choices=sorted(PHASES), default="action")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_loadout)
+    p = sub.add_parser("fields", help="four-form field layouts")
+    p.add_argument("--js", action="store_true")
+    p.add_argument("--list", action="store_true")
+    p.set_defaults(func=cmd_fields)
+    p = sub.add_parser("lvsize", help="field C LV cable sizing")
+    p.add_argument("--inputs")
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--qasm", action="store_true")
+    p.set_defaults(func=cmd_lvsize)
+    p = sub.add_parser("campus", help="shared campus layout and IFC export")
+    p.add_argument("--ifc")
+    p.set_defaults(func=cmd_campus)
+    p = sub.add_parser("cooling", help="field D cooler benchmark / game loop")
+    p.add_argument("--bench", action="store_true")
+    p.add_argument("--run", type=float)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_cooling)
+    for name, func in (("roofdeck", cmd_roofdeck), ("towerlcc", cmd_towerlcc), ("iqpar", cmd_iqpar)):
+        p = sub.add_parser(name)
+        p.add_argument("--json", action="store_true")
+        p.set_defaults(func=func)
+    p = sub.add_parser("keygen", help="create a signing key")
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_keygen)
+    p = sub.add_parser("build", help="sign a pack source directory")
+    p.add_argument("source")
+    p.add_argument("--key", required=True)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_build)
+    for name, func in (("verify", cmd_verify), ("play", cmd_play)):
+        p = sub.add_parser(name)
+        p.add_argument("file")
+        p.add_argument("--trust", action="append", default=[])
+        if name == "play":
+            p.add_argument("--chapter")
+            p.add_argument("--phase", choices=sorted(PHASES), default="action")
+            p.add_argument("--json", action="store_true")
+        p.set_defaults(func=func)
+    p = sub.add_parser("fetch", help="download and verify packs from a server")
+    p.add_argument("--server", required=True)
+    p.add_argument("--dest")
+    p.add_argument("--trust", action="append", default=[])
+    p.set_defaults(func=cmd_fetch)
+    p = sub.add_parser("launcher", help="interactive launcher (default)")
+    p.add_argument("--trust", action="append", default=[])
+    p.set_defaults(func=cmd_launcher)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    func = getattr(args, "func", cmd_launcher)
+    try:
+        return func(args)
+    except (PackError, CodeError, KeyError, OSError, ValueError) as exc:
+        print(f"ppc_sdk: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

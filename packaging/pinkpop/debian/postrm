@@ -1,0 +1,22 @@
+#!/bin/sh
+# postrm for pinkpop-cure-oracle
+set -e
+
+case "$1" in
+    remove)
+        rm -rf /opt/pinkpop/venv
+        # bytecode written if the app was ever run as root
+        find /opt/pinkpop/app -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true
+        rmdir --ignore-fail-on-non-empty -p /opt/pinkpop/app 2>/dev/null || true
+        ;;
+    purge)
+        rm -rf /opt/pinkpop/venv /opt/pinkpop/app /etc/pinkpop /var/lib/cure-oracle
+        rmdir /opt/pinkpop 2>/dev/null || true
+        ;;
+esac
+
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload >/dev/null 2>&1 || true
+fi
+
+exit 0
