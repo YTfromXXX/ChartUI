@@ -181,8 +181,9 @@ def test_browser_matches_python(tmp_path):
     (tmp_path / "t.js").write_text(JS, encoding="utf-8")
     run = subprocess.run([node, str(tmp_path / "t.js"), str(PAGE), str(tmp_path / "d.json")],
                          capture_output=True, text=True, timeout=120)
-    if run.returncode == 3 or "Cannot find module" in run.stderr:
-        pytest.skip(f"playwright not available: {run.stderr.strip()[:200]}")
+    if "Cannot find module" in run.stderr:
+        pytest.skip("playwright not available")
+    assert run.returncode == 0, run.stderr[-600:]
     r = json.loads(run.stdout)
     assert r["errs"] == []
     assert r["zero"] == ZERO and r["legalEnt"] == "7f" * 16

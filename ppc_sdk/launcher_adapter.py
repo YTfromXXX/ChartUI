@@ -25,7 +25,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
 
-from . import notebook_item, passlogin, sonnetscore, sonnettab
+from . import keyreg, notebook_item, passlogin, sigma2, sonnetscore, sonnettab
 
 FORMAT = "launchsession/1"
 
@@ -55,6 +55,8 @@ class Session:
     dir: str | None = None
     files: dict[str, str] = field(default_factory=dict)   # name -> sha256
     closed_at: int | None = None
+    challenge: str | None = None                          # keyreg/1 token for this seat (play mode)
+    signer: str | None = None                             # σ2 key id of the handed-over score
 
 
 class LauncherAdapter(ABC):
@@ -85,8 +87,14 @@ class LocalLauncher(LauncherAdapter):
     licensed = True
 
     def __init__(self, root: str | Path, secret: bytes, hosts: tuple[str, ...] | None = None,
-                 clock: Callable[[], float] = time.time):
+                 clock: Callable[[], float] = time.time, registry: keyreg.Registry | None = None,
+                 require_sigma: bool = False):
+        """With a `registry`, each play session gets a key-registration challenge and a
+        σ2-signed score must come from the seat's registered key. `require_sigma`
+        also refuses unsigned scores."""
         self.root = Path(root)
+        self.registry = registry
+        self.require_sigma = require_sigma
         self.secret = secret
         self.hosts = hosts
         self.clock = clock
@@ -105,8 +113,32 @@ class LocalLauncher(LauncherAdapter):
         d = self.root / s.id
         d.mkdir(parents=True)
         s.dir = str(d)
+        if self.registry is not None and a.mode == "play":
+            s.challenge = keyreg.challenge(a, self.secret, now, (self.hosts or passlogin.game_hosts())[0])
         self.sessions[s.id] = s
         return s
+
+    def register_key(self, session: Session, request: dict) -> dict:
+        """Bind the user's σ2 public key to this session's seat (see ppc_sdk.keyreg)."""
+        self._open(session)
+        if self.registry is None:
+            raise LaunchError("this launcher keeps no key registry")
+        if request.get("challenge") != session.challenge:
+            raise LaunchError("request answers another session's challenge")
+        return self.registry.register(request, self.secret, int(self.clock()), seat=session.admission["seat"])
+
+    def _check_signer(self, session: Session, score: dict) -> str | None:
+        a = session.admission
+        if not score.get("sigma"):
+            if self.require_sigma:
+                raise LaunchError("unsigned score: this launcher requires a σ2 signature")
+            return None
+        if self.registry is None:
+            return sigma2.verify_score(score)
+        trusted = self.registry.trusted(a["round"], a["seat"])
+        if not trusted:
+            raise LaunchError(f"seat {a['seat']} has no registered key")
+        return sigma2.verify_score(score, trusted)
 
     def _open(self, session: Session) -> Path:
         if self.sessions.get(session.id) is not session:
@@ -120,13 +152,15 @@ class LocalLauncher(LauncherAdapter):
     def handoff(self, session: Session, notebook: dict, score: dict) -> dict:
         d = self._open(session)
         entries = notebook_item.verify(notebook)          # raises on a broken chain
-        text = sonnettab.dumps(sonnetscore.validate(score))
+        signer = self._check_signer(session, sonnetscore.validate(score))
+        text = sonnettab.dumps(score)
         files = {"notebook.json": json.dumps(notebook, ensure_ascii=False, indent=1).encode(),
                  "score" + sonnettab.EXT: text.encode()}
         for name, data in files.items():
             (d / name).write_bytes(data)
             session.files[name] = _sha(data)
-        return {"entries": entries, "notes": len(score["notes"]), "files": dict(session.files)}
+        session.signer = signer
+        return {"entries": entries, "notes": len(score["notes"]), "files": dict(session.files), "signer": signer}
 
     def close(self, session: Session) -> dict:
         d = self._open(session)
@@ -138,7 +172,7 @@ class LocalLauncher(LauncherAdapter):
         manifest = {"format": FORMAT, "id": session.id, "launcher": self.name,
                     "seat": a["seat"], "table": a["table"], "backend": a["backend"], "start": a["start"],
                     "opened_at": session.opened_at, "closed_at": session.closed_at,
-                    "files": session.files, "flags": a["flags"]}
+                    "files": session.files, "signer": session.signer, "flags": a["flags"]}
         (d / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
         return manifest
 
@@ -177,14 +211,17 @@ def demo(root: str | Path, now: int | None = None) -> dict:
     doc = load(str(Path(__file__).parent / "data" / "inputs" / "sample_input.json"))
     t = passlogin.issue(doc, "launcher", secret, now)[0]
     url = passlogin.entry_url(t["ticket"], "launcher", next_path="/carnav")
-    lau = LocalLauncher(root, secret, clock=lambda: now)
+    reg = keyreg.Registry(Path(root) / "keys.json")
+    lau = LocalLauncher(root, secret, clock=lambda: now, registry=reg, require_sigma=True)
     s = lau.launch(url)
+    key = sigma2.generate()                                # on a real device: the user's own key
+    registered = lau.register_key(s, keyreg.request(s.challenge, key))
     try:
         lau.launch(url)
         replay = "admitted twice"
     except LaunchRefused as e:
         replay = e.reason
-    got = lau.handoff(s, notebook_item.sample().to_doc(), phrase(40, 3.0, "L1"))
+    got = lau.handoff(s, notebook_item.sample().to_doc(), sigma2.sign_score(phrase(40, 3.0, "L1"), key))
     man = lau.close(s)
     refused = {}
     for name in ("third-party",):
@@ -192,4 +229,4 @@ def demo(root: str | Path, now: int | None = None) -> dict:
             get(name).launch(url)
         except NotLicensedError as e:
             refused[name] = str(e)
-    return {"manifest": man, "handoff": got, "second_launch": replay, "refused": refused}
+    return {"registered": registered, "manifest": man, "handoff": got, "second_launch": replay, "refused": refused}

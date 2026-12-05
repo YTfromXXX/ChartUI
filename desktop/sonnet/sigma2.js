@@ -120,6 +120,16 @@ const Sigma2 = (() => {
     return id;
   }
 
+  // ---- keyreg/1: prove the key to the server at Pop Pass login (mirror of ppc_sdk/keyreg.request) ----
+  const signBytes = async (key, u8) => new Uint8Array(await subtle().sign("Ed25519", key.privateKey, u8));
+  async function keyregRequest(challenge, key, oldKey = null) {
+    const token = String(challenge).trim();
+    if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new Error("challenge must be the server's keyreg/1 token");
+    const req = { challenge: token, pub: b64(key.public), sig: b64(await signBytes(key, cat(enc.encode("sonnet keyreg/1\0"), enc.encode(token)))) };
+    if (oldKey) req.endorse = b64(await signBytes(oldKey, cat(enc.encode("sonnet keyreg/1 rotate\0"), enc.encode(token), new Uint8Array([0]), key.public)));
+    return req;
+  }
+
   // ---- keep the key on this device (IndexedDB stores the non-extractable CryptoKey) ----
   const DB = "sonnet-sigma2";
   function idb(mode, fn) {
@@ -139,6 +149,6 @@ const Sigma2 = (() => {
   const forget = () => idb("readwrite", (s) => s.delete("default"));
 
   return { PREFIX, PURPOSE, canonical, entropyToMnemonic, mnemonicToEntropy, newMnemonic, mnemonicToSeed, slip10, path,
-           keyFromPrivate, keyFromMnemonic, generate, keyId, signScore, verifyScore, parse, save, load, forget, hex, b64 };
+           keyFromPrivate, keyFromMnemonic, generate, keyId, signScore, verifyScore, parse, keyregRequest, save, load, forget, hex, b64 };
 })();
 globalThis.Sigma2 = Sigma2;

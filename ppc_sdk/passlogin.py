@@ -171,6 +171,7 @@ class Admission:
     start: str | None = None
     next: str = "/"
     flags: list[str] = field(default_factory=list)
+    round: int | None = None
 
 
 def admit(url: str, secret: bytes, now: int, spent: set[str], referrer: str | None = None,
@@ -221,7 +222,8 @@ def admit(url: str, secret: bytes, now: int, spent: set[str], referrer: str | No
     memorial = p["kind"] == "memorial"
     return Admission(True, "admitted", seat=p["seat"], backend=p["backend"],
                      table=WINDS[SEAT_IDS.index(p["seat"]) % 4], mode="view" if memorial else "play",
-                     start="seat_board" if memorial else CHANNELS[channel], next=nxt, flags=flags)
+                     start="seat_board" if memorial else CHANNELS[channel], next=nxt, flags=flags,
+                     round=p.get("round"))
 
 
 def _retamper(ticket: str, **changes) -> str:

@@ -208,3 +208,17 @@ def verify_score(score: dict, trusted: set[str] | None = None) -> str:
     if trusted is not None and kid not in trusted:
         raise SigmaError(f"σ2: key {kid} is not registered")
     return kid
+
+
+def sign_bytes(key: Key, msg: bytes) -> bytes:
+    if not key.private:
+        raise SigmaError("a public key cannot sign")
+    return _ed().Ed25519PrivateKey.from_private_bytes(key.private).sign(msg)
+
+
+def verify_bytes(public: bytes, sig: bytes, msg: bytes) -> bool:
+    try:
+        _ed().Ed25519PublicKey.from_public_bytes(public).verify(sig, msg)
+        return True
+    except Exception:
+        return False

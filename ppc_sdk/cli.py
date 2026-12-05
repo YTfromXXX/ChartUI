@@ -705,6 +705,31 @@ def cmd_sigma2(args) -> int:
     return 0
 
 
+def cmd_keyreg(args) -> int:
+    import time
+    from . import keyreg
+    reg = keyreg.Registry(args.registry)
+    if args.action == "revoke":
+        if not (args.seat and args.reason):
+            print("--seat and --reason are required", file=sys.stderr)
+            return 2
+        try:
+            r = reg.revoke(args.round, args.seat, int(time.time()), args.reason)
+        except keyreg.RegError as e:
+            print(f"NG  {e}")
+            return 1
+        print(f"revoked {r['key_id']} from {r['slot']}")
+        return 0
+    seats = reg.doc["seats"]
+    if not seats:
+        print("(no keys registered)")
+    for slot, e in sorted(seats.items()):
+        print(f"{slot:<8} {e['key_id']}  {e['backend']:<16} registered {e['registered_at']}")
+    for ev in reg.doc["log"][-args.log:] if args.log else []:
+        print(f"  log {ev['t']} {ev['action']:<10} {ev['slot']} {ev['key_id']}")
+    return 0
+
+
 def cmd_ocarina(args) -> int:
     from . import ocarina, sonnettab
     if args.action == "chart":
@@ -836,6 +861,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--out")
     p.add_argument("--js", help="data: output path for the browser word list")
     p.set_defaults(func=cmd_sigma2)
+    p = sub.add_parser("keyreg", help="σ2 key registry of Pop Pass seats: show, or admin revoke")
+    p.add_argument("action", choices=("show", "revoke"))
+    p.add_argument("registry", help="keyregistry/1 JSON file")
+    p.add_argument("--round", type=int)
+    p.add_argument("--seat")
+    p.add_argument("--reason")
+    p.add_argument("--log", type=int, default=0, help="show: also print the last N log lines")
+    p.set_defaults(func=cmd_keyreg)
     p = sub.add_parser("input", help="check a ppcinput/1 document")
     p.add_argument("file", nargs="?")
     p.add_argument("--json", action="store_true")

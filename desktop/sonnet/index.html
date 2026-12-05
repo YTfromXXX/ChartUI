@@ -658,7 +658,23 @@ function loginPage(url) {
     <dl><dt>座席</dt><dd>${esc(r.seat)}（${esc(r.backend)}）</dd><dt>卓</dt><dd>${esc(r.table)}</dd>
     <dt>モード</dt><dd>${r.mode === "view" ? "閲覧のみ（メモリアル）" : "プレイ"}</dd><dt>最初の画面</dt><dd>${esc(r.start)}</dd><dt>next</dt><dd class="mono">${esc(r.next)}</dd>
     ${r.flags.length ? `<dt>印</dt><dd>${esc(r.flags.join("; "))}</dd>` : ""}</dl>
-    <p class="note">これはブラウザ側の事前チェックです。署名と使用済みの判定はサーバー（ppc_sdk.passlogin.admit）が行います。</p>`;
+    <p class="note">これはブラウザ側の事前チェックです。署名と使用済みの判定はサーバー（ppc_sdk.passlogin.admit）が行います。</p>
+    ${r.mode === "play" ? `<h2>この席に署名の鍵を登録</h2>
+    <div class="panel"><p class="note" style="margin-top:0">入場が通ると、サーバーが 5 分間有効な一回限りの「チャレンジ」を返します。それにこの端末の鍵（σ2）で署名して返すと、席 ${esc(r.seat)} にあなたの公開鍵が登録されます。秘密鍵と単語は送りません。</p>
+      <p>使う鍵：<b class="mono" id="rKey">${Keys.key ? esc(Keys.key.id) : "なし（「署名の鍵」ページで作成・復元）"}</b></p>
+      <textarea id="rCh" class="mono" spellcheck="false" placeholder="サーバーからのチャレンジ（keyreg/1 トークン）"></textarea>
+      <div class="row"><button class="btn solid" type="button" id="rSign" ${Keys.key ? "" : "disabled"}>署名して登録リクエストを作る</button></div>
+      <p class="mono" id="rOut" aria-live="polite"></p></div>` : ""}`;
+}
+function mountLogin() {
+  const b = $("rSign"); if (!b) return;
+  b.onclick = async () => {
+    try {
+      const req = await Sigma2.keyregRequest($("rCh").value, Keys.key);
+      act({ action: "export" }); save(JSON.stringify(req, null, 2), "keyreg-request.json", "application/json");
+      $("rOut").textContent = `登録リクエストを作りました（鍵 ${Keys.key.id}）。サーバーへ送信してください。`;
+    } catch (e) { $("rOut").textContent = "NG  " + (e.message || e); }
+  };
 }
 
 function external(url) {
@@ -683,6 +699,7 @@ function navigate(raw, kind = "visit") {
   $("cmt").value = store.get("sonnet.comment." + current) || "";
   if (current === "sonnet://carnav/ocarina") Ocarina.mount();
   if (current === "sonnet://keys/") Keys.mount();
+  if (isLogin) mountLogin();
   act(kind === "login" ? { action: "login", ok: loginOk } : kind === "home" ? { action: "home" } : { action: "nav", url });
   redraw();
 }
