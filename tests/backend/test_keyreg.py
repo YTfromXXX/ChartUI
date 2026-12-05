@@ -182,7 +182,7 @@ const {chromium} = require('playwright');
   await p.fill('#kMn', d.legal); await p.click('#kRestore'); await p.waitForFunction(() => document.getElementById('kId').textContent !== 'なし');
   await p.fill('#addr', d.url); await p.press('#addr', 'Enter');
   out.keyShown = await p.textContent('#rKey');
-  await p.fill('#rCh', d.ch3); await p.click('#rSign');
+  await p.click('#rResult + details > summary'); await p.fill('#rCh', d.ch3); await p.click('#rSign');
   await p.waitForFunction(() => /"challenge"/.test(document.getElementById('exportOut').textContent));
   out.uiReq = JSON.parse(await p.textContent('#exportOut'));
   out.errs = errs;

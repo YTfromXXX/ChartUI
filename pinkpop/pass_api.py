@@ -24,6 +24,10 @@ PPC_PASS_SECRET     ticket + challenge secret (≥ 32 chars, required)
 PPC_GAME_HOSTS      allowed game hosts (comma separated)
 PINKPOP_DATA_ROOT   data dir; state lives in <root>/pass/ (keys.json, spent.json)
 PASS_RATE_LIMIT     requests per minute per client for POST endpoints (default 20)
+PASS_CORS_ORIGINS   origins allowed to call /api/v1/pass/* from a browser, comma
+                    separated exact origins (e.g. https://sonnet.example.test).
+                    Empty = same-origin only. "*" is refused: the player
+                    endpoints take tickets, so the caller must be a known page.
 """
 
 from __future__ import annotations
@@ -237,12 +241,47 @@ def pass_art(code: int) -> Response:
                     headers={"Cache-Control": "public, max-age=86400"})
 
 
+def cors_origins(env: dict | None = None) -> set[str]:
+    raw = (env if env is not None else os.environ).get("PASS_CORS_ORIGINS", "")
+    out = set()
+    for o in (x.strip().rstrip("/") for x in raw.split(",")):
+        if not o:
+            continue
+        if o == "*" or not (o.startswith("https://") or o.startswith("http://localhost") or o.startswith("http://127.0.0.1")):
+            raise ValueError(f"PASS_CORS_ORIGINS: {o!r} must be an exact https origin (or http on localhost)")
+        out.add(o)
+    return out
+
+
 def install(app) -> None:
-    """Mount the router and give pydantic's 422 on POST /keys its picture header too."""
+    """Mount the router, answer CORS for /api/v1/pass/* from the allowed origins only,
+    and give pydantic's 422 on POST /keys its picture header too."""
     from fastapi.exception_handlers import request_validation_exception_handler
     from fastapi.exceptions import RequestValidationError
+    from starlette.responses import Response as Plain
 
     app.include_router(router)
+    allowed = cors_origins()
+
+    @app.middleware("http")
+    async def _cors(request: Request, call_next):
+        origin = request.headers.get("origin")
+        ours = request.url.path.startswith(router.prefix + "/")
+        ok = ours and origin is not None and origin in allowed
+        if ours and request.method == "OPTIONS" and origin is not None:
+            if not ok:
+                return Plain(status_code=403)
+            resp = Plain(status_code=204)
+        else:
+            resp = await call_next(request)
+        if ok:
+            resp.headers.update({
+                "Access-Control-Allow-Origin": origin, "Vary": "Origin",
+                "Access-Control-Allow-Methods": "GET, POST",
+                "Access-Control-Allow-Headers": "content-type",
+                "Access-Control-Expose-Headers": "X-Pass-Art",
+                "Access-Control-Max-Age": "600"})
+        return resp
 
     @app.exception_handler(RequestValidationError)
     async def _validation(request: Request, exc: RequestValidationError):
