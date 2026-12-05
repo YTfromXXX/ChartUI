@@ -2,7 +2,9 @@
 
 Runs as a private Kaggle script with internet on. Reads, if attached
 (Add-ons → Secrets):
-    GEMINI_API_KEY         Google AI Studio key (generativelanguage.googleapis.com)
+    GEMINI_API_KEY         Google AI Studio key, or a Google Cloud API key with the
+                           Vertex AI API enabled (tried second, express mode).
+                           Not the ADC file: that holds a personal refresh token.
     IBM_QUANTUM_TOKEN      IBM Cloud API key
     IBM_QUANTUM_INSTANCE   instance (CRN)
     MAPBOX_ACCESS_TOKEN    Mapbox access token (public "pk." is enough; never the
@@ -28,6 +30,7 @@ from datetime import datetime, timezone
 
 OUT = "/kaggle/working" if os.path.isdir("/kaggle/working") else "."
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
+VERTEX = "https://aiplatform.googleapis.com/v1"     # Vertex AI API key (Google Cloud console), express mode
 GEMINI_MODEL = os.environ.get("CHECK_GEMINI_MODEL", "gemini-3.8-flash")
 MAPBOX = "https://api.mapbox.com"
 # one fixed baseline route for the car-nav timing log: Tokyo Station -> Koenji Station (lon,lat)
@@ -49,8 +52,8 @@ def scrub(text: str, *secrets: str | None) -> str:
     return text[:300]
 
 
-def gemini_call(key: str, method: str, path: str, body: dict | None = None) -> tuple[int, dict]:
-    req = urllib.request.Request(f"{GEMINI}/{path}", method=method,
+def gemini_call(key: str, method: str, path: str, body: dict | None = None, base: str = GEMINI) -> tuple[int, dict]:
+    req = urllib.request.Request(f"{base}/{path}", method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
                                  headers={"x-goog-api-key": key, "content-type": "application/json"})
     try:
@@ -68,11 +71,11 @@ def check_gemini(key: str | None) -> dict:
         return {"status": "skipped", "why": "secret GEMINI_API_KEY not attached"}
     code, doc = gemini_call(key, "GET", "models?pageSize=200")
     if code != 200:
-        return {"status": "error", "step": "list models", "http": code,
-                "message": scrub(str(doc.get("error", {}).get("message", "")), key)}
+        studio = {"http": code, "message": scrub(str(doc.get("error", {}).get("message", "")), key)}
+        return check_vertex(key, studio)
     names = sorted(m["name"].removeprefix("models/") for m in doc.get("models", [])
                    if "generateContent" in m.get("supportedGenerationMethods", []))
-    res = {"status": "ok", "models": names, "model": GEMINI_MODEL, "listed": GEMINI_MODEL in names, "attempts": []}
+    res = {"status": "ok", "endpoint": "ai_studio", "models": names, "model": GEMINI_MODEL, "listed": GEMINI_MODEL in names, "attempts": []}
     body = {"contents": [{"parts": [{"text": "Reply with the single word OK."}]}],
             "generationConfig": {"maxOutputTokens": 16}}
     for wait in (0, 10, 30):
@@ -123,6 +126,17 @@ def check_mapbox(token: str | None) -> dict:
                     "distance_m": route.get("distance"), "duration_s": route.get("duration"),
                     "request_s": round(secs, 3)}
     return res
+
+
+def check_vertex(key: str, studio: dict) -> dict:
+    """The key was refused by AI Studio: try it as a Google Cloud (Vertex AI) API key."""
+    body = {"contents": [{"role": "user", "parts": [{"text": "Reply with the single word OK."}]}],
+            "generationConfig": {"maxOutputTokens": 16}}
+    code, doc = gemini_call(key, "POST", f"publishers/google/models/{GEMINI_MODEL}:generateContent", body, VERTEX)
+    res = {"endpoint": "vertex_express", "model": GEMINI_MODEL, "http": code, "ai_studio": studio}
+    if code == 200:
+        return {"status": "ok", **res, "usage": doc.get("usageMetadata", {})}
+    return {"status": "error", **res, "message": scrub(str(doc.get("error", {}).get("message", "")), key)}
 
 
 def check_ibm(token: str | None, instance: str | None, taken_at: str) -> tuple[dict, dict | None]:
