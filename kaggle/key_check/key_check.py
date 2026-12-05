@@ -5,6 +5,8 @@ Runs as a private Kaggle script with internet on. Reads, if attached
     GEMINI_API_KEY         Google AI Studio key (generativelanguage.googleapis.com)
     IBM_QUANTUM_TOKEN      IBM Cloud API key
     IBM_QUANTUM_INSTANCE   instance (CRN)
+    MAPBOX_ACCESS_TOKEN    Mapbox access token (public "pk." is enough; never the
+                           account password)
 Writes to /kaggle/working:
     key_check.json   per service: ok / skipped / error, HTTP status, model list,
                      token usage of a one-line test call. Never a key or the CRN.
@@ -27,6 +29,9 @@ from datetime import datetime, timezone
 OUT = "/kaggle/working" if os.path.isdir("/kaggle/working") else "."
 GEMINI = "https://generativelanguage.googleapis.com/v1beta"
 GEMINI_MODEL = os.environ.get("CHECK_GEMINI_MODEL", "gemini-3.8-flash")
+MAPBOX = "https://api.mapbox.com"
+# one fixed baseline route for the car-nav timing log: Tokyo Station -> Koenji Station (lon,lat)
+MAPBOX_ROUTE = "139.7671,35.6812;139.6496,35.7056"
 
 
 def secret(name: str) -> str | None:
@@ -85,6 +90,41 @@ def check_gemini(key: str | None) -> dict:
     return res
 
 
+def mapbox_get(path: str, token: str) -> tuple[int, dict, float]:
+    sep = "&" if "?" in path else "?"
+    t0 = time.perf_counter()
+    try:
+        with urllib.request.urlopen(f"{MAPBOX}/{path}{sep}access_token={token}", timeout=30) as r:
+            return r.status, json.loads(r.read() or b"{}"), time.perf_counter() - t0
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read() or b"{}"), time.perf_counter() - t0
+        except ValueError:
+            return e.code, {}, time.perf_counter() - t0
+    except (urllib.error.URLError, TimeoutError) as e:     # network off / DNS: report, never the URL (it holds the token)
+        return 0, {"code": type(e).__name__}, time.perf_counter() - t0
+
+
+def check_mapbox(token: str | None) -> dict:
+    if not token:
+        return {"status": "skipped", "why": "secret MAPBOX_ACCESS_TOKEN not attached"}
+    code, doc, _ = mapbox_get("tokens/v2", token)
+    kind = doc.get("token", {}).get("usage")          # "pk" public / "sk" secret / "tk" temporary
+    res = {"status": "ok" if doc.get("code") == "TokenValid" else "error", "http": code,
+           "token_check": doc.get("code"), "kind": kind,
+           "scopes": sorted(doc.get("token", {}).get("scopes", []))}
+    if kind == "sk":
+        res["warning"] = "secret (sk) token: a public pk token is enough for routing; keep sk for uploads only"
+    if res["status"] != "ok":
+        return res
+    code, doc, secs = mapbox_get(f"directions/v5/mapbox/driving/{MAPBOX_ROUTE}?overview=false", token)
+    route = (doc.get("routes") or [{}])[0]
+    res["route"] = {"http": code, "code": doc.get("code"), "profile": "driving", "points": MAPBOX_ROUTE,
+                    "distance_m": route.get("distance"), "duration_s": route.get("duration"),
+                    "request_s": round(secs, 3)}
+    return res
+
+
 def check_ibm(token: str | None, instance: str | None, taken_at: str) -> tuple[dict, dict | None]:
     if not (token and instance):
         return {"status": "skipped", "why": "secrets IBM_QUANTUM_TOKEN and IBM_QUANTUM_INSTANCE not both attached"}, None
@@ -117,9 +157,11 @@ def main() -> None:
     taken_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     token, instance = secret("IBM_QUANTUM_TOKEN"), secret("IBM_QUANTUM_INSTANCE")
     ibm, snap = check_ibm(token, instance, taken_at)
-    report = {"taken_at": taken_at, "gemini": check_gemini(secret("GEMINI_API_KEY")), "ibm": ibm}
+    gemini_key, mapbox_token = secret("GEMINI_API_KEY"), secret("MAPBOX_ACCESS_TOKEN")
+    report = {"taken_at": taken_at, "gemini": check_gemini(gemini_key), "ibm": ibm,
+              "mapbox": check_mapbox(mapbox_token)}
     text = json.dumps(report, indent=2, ensure_ascii=False)
-    for s in (token, instance):  # last guard: nothing secret leaves the notebook
+    for s in (token, instance, gemini_key, mapbox_token):  # last guard: nothing secret leaves the notebook
         assert not s or s not in text
     with open(f"{OUT}/key_check.json", "w") as fh:
         fh.write(text + "\n")
