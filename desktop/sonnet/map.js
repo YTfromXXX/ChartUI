@@ -66,7 +66,7 @@ const MapView = (() => {
     }
     if (layers.labels) for (const [k, en, x, y] of DISTRICTS)
       b += `<text x="${x}" y="${y}" font-size="24" font-weight="700" letter-spacing="7" text-anchor="middle" fill="var(--ink)" opacity=".85">${k} ${en}</text>`;
-    if (layers.car && layers.drive) b += `<g>${ocarina(1.7)}<animateMotion dur="28s" repeatCount="indefinite" rotate="auto"><mpath href="#driveRoute"/></animateMotion></g>`;
+    if (layers.car && layers.drive) b += `<g>${ocarina(1.7)}<animateMotion dur="${(28 * (1 - (window.CARNAV_RATE || 0))).toFixed(1)}s" repeatCount="indefinite" rotate="auto"><mpath href="#driveRoute"/></animateMotion></g>`;
     else if (layers.car) b += `<g transform="translate(${P.hill[1]} ${P.hill[2]})">${ocarina(1.7)}</g>`;
     return `<svg id="mapSvg" viewBox="${view.x} ${view.y} ${view.w} ${view.h}" role="img" aria-label="サンドボックス都市の地図">${b}</svg>`;
   }

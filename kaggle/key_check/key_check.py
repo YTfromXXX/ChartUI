@@ -178,6 +178,8 @@ def check_candy(value: str | None) -> dict:
     v = value.strip()
     if v == "Placeholder":
         return {"status": "ok", "key": "placeholder", "mode": "synthetic"}
+    if v.startswith("candy1.") and v.count(".") == 2:
+        return {"status": "ok", "key": "token", "mode": "token", "note": "Sonnet-Score credential; checked offline, not sent anywhere"}
     if v.startswith("AIza") and len(v) == 39:
         return {"status": "ok", "key": "gemini", "mode": "live", "note": "live lane not wired yet; not called"}
     return {"status": "error", "key": "invalid", "mode": "synthetic"}

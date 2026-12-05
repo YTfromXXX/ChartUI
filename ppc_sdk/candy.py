@@ -36,15 +36,20 @@ VERSION = "2.0"                     # GEMINI_CANDY_FLASH_VERSION of the public e
 EVENTS = (None, "BENCHMARK_COMPLETE", "BANNER_CREATION_TRIGGERED")
 GEMINI_KEY = re.compile(r"^AIza[0-9A-Za-z_-]{35}$")
 KEY_ID = re.compile(r"^[0-9a-f]{16}$")
+TOKEN_SHAPE = re.compile(r"^candy1\.[A-Za-z0-9_-]{20,1024}\.[A-Za-z0-9_-]{86}$")
 
 
 def classify(value: str | None) -> str:
-    """missing | placeholder | gemini | invalid — the format only, nothing is called."""
+    """missing | placeholder | gemini | token | invalid — the format only, nothing is called.
+
+    ``token`` is a Sonnet-Score ``candy1.…`` credential (ppc_sdk/keysim.py), not a Google key."""
     if value is None or not value.strip():
         return "missing"
     v = value.strip()
     if v == PLACEHOLDER:
         return "placeholder"
+    if TOKEN_SHAPE.match(v):
+        return "token"
     return "gemini" if GEMINI_KEY.match(v) else "invalid"
 
 
@@ -53,6 +58,8 @@ def hint(value: str | None) -> str:
     if kind == "gemini":
         v = value.strip()
         return f"{v[:4]}…{v[-4:]}"
+    if kind == "token":
+        return f"candy1.…{value.strip()[-4:]}"
     return {"missing": "未設定", "placeholder": PLACEHOLDER, "invalid": "形式が違います"}[kind]
 
 
@@ -60,7 +67,7 @@ def lane(env: Mapping[str, str] | None = None) -> dict:
     """Mode of the two keys from the environment; never their values."""
     env = os.environ if env is None else env
     user, candy = classify(env.get(USER_ENV)), classify(env.get(CANDY_ENV))
-    mode = "live" if candy == "gemini" else "synthetic"
+    mode = {"gemini": "live", "token": "token"}.get(candy, "synthetic")
     return {"user_key": user, "candy_key": candy, "candy_mode": mode, "version": VERSION}
 
 

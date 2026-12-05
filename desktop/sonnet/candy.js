@@ -12,6 +12,7 @@
   const PLACEHOLDER = "Placeholder", VERSION = "2.0";
   const EVENTS = [null, "BENCHMARK_COMPLETE", "BANNER_CREATION_TRIGGERED"];
   const GEMINI_KEY = /^AIza[0-9A-Za-z_-]{35}$/;
+  const TOKEN_SHAPE = /^candy1\.[A-Za-z0-9_-]{20,1024}\.[A-Za-z0-9_-]{86}$/;   // a Sonnet-Score credential, not a Google key
   const GEMINI = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1";
   const CANDY_MODE = "synthetic";      // the server's lane; Placeholder for now
 
@@ -19,11 +20,13 @@
     if (v == null || !String(v).trim()) return "missing";
     v = String(v).trim();
     if (v === PLACEHOLDER) return "placeholder";
+    if (TOKEN_SHAPE.test(v)) return "token";
     return GEMINI_KEY.test(v) ? "gemini" : "invalid";
   }
   function hint(v) {
     const k = classify(v);
     if (k === "gemini") { v = String(v).trim(); return `${v.slice(0, 4)}…${v.slice(-4)}`; }
+    if (k === "token") return `candy1.…${String(v).trim().slice(-4)}`;
     return { missing: "未設定", placeholder: PLACEHOLDER, invalid: "形式が違います" }[k];
   }
   async function synthetic(keyId, n = 3, tick0 = 0) {
@@ -44,7 +47,12 @@
   /* ---- the player's own key: memory only ---- */
   let userKey = null;
   const UserKey = {
-    set(v) { const k = classify(v); if (k === "invalid" || k === "missing") throw new Error(k === "missing" ? "鍵が空です" : "Gemini の鍵の形式（AIza… 39 文字）ではありません"); userKey = String(v).trim(); return k; },
+    set(v) {
+      const k = classify(v);
+      if (k === "token") throw new Error("candy1 は Sonnet-Score の鍵です。ここには自分の Gemini 鍵（AIza…）を入れてください");
+      if (k === "invalid" || k === "missing") throw new Error(k === "missing" ? "鍵が空です" : "Gemini の鍵の形式（AIza… 39 文字）ではありません");
+      userKey = String(v).trim(); return k;
+    },
     clear() { userKey = null; },
     get kind() { return classify(userKey); },
     get hint() { return hint(userKey); },
