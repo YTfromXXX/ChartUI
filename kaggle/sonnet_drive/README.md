@@ -104,3 +104,10 @@
 - コミュニティ大会で、非公開の解答ファイルと Public / Private の分割が使えるか。
 - カスタム指標の `score(solution, submission, row_id_column_name)` の引数に `Usage` 列が含まれるか。
 - 規約・賞・審査の手順、1 日の提出回数。
+
+## v1 の決定（トラックB で開催）
+
+- v1 は **トラックB**（`target_sonnet_score` の RMSE）。トラックA（クイズ）は製品版、またはコンペ内の「発火イベントの計算リズム」として別途計画する。
+- 英語版の説明: `COMPETITION.en.md`（タイトルに商標を入れない。公開ラベルは `driver_a..d`）。
+- 生成オプション: `drive generate --random-seed`（本番データ用の非公開シード）、`--internal-names`（内部名を使う。公開には使わない）。
+  クイズは `drive quiz --lang en|ja`。日英で id・正解・許容誤差は一致する。

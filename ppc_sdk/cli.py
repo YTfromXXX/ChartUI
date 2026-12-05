@@ -782,18 +782,23 @@ def cmd_drive(args) -> int:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if args.action == "generate":
-        d = sonnetdrive.generate(args.seed, args.drives, args.steps)
+        seed = args.seed
+        if args.random_seed:
+            import secrets
+            seed = secrets.randbits(63)
+            print(f"seed {seed}  <- keep this private; with it anyone can regenerate the answers", file=sys.stderr)
+        d = sonnetdrive.generate(seed, args.drives, args.steps, neutral=not args.internal_names)
         files = {"train.csv": d["train"], "test.csv": d["test"], "solution.csv": d["solution"],
                  "sample_submission.csv": sonnetdrive.sample_submission(d["test"], sum(r["target_sonnet_score"] for r in d["train"]) / len(d["train"]))}
         if args.with_hidden:
             files["hidden_dev_only.csv"] = d["hidden"]
         for name, rows in files.items():
             (out / name).write_text(sonnetdrive.to_csv(rows), encoding="utf-8")
-        print(f"wrote {', '.join(files)} to {out} (synthetic; seed {args.seed})")
+        print(f"wrote {', '.join(files)} to {out} (synthetic{'' if args.random_seed else f'; seed {seed}'})")
     else:
         if not args.salt:
             raise SystemExit("--salt (a secret of 8+ characters, kept out of the repository) is required")
-        c = quiz.competition(args.salt, args.per_node)
+        c = quiz.competition(args.salt, args.per_node, args.lang)
         for name, rows in {"questions.csv": c["questions"], "sample_submission.csv": c["sample_submission"], "solution.csv": c["solution"]}.items():
             (out / name).write_text(sonnetdrive.to_csv(rows), encoding="utf-8")
         print(f"wrote questions.csv, sample_submission.csv, solution.csv (PRIVATE) to {out}")
@@ -974,7 +979,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--drives", type=int, default=120)
     p.add_argument("--steps", type=int, default=12)
     p.add_argument("--with-hidden", action="store_true", help="generate: also write the hidden latent values (development only)")
+    p.add_argument("--internal-names", action="store_true", help="generate: keep the internal driver names (development only; a public contest uses driver_a..d)")
+    p.add_argument("--random-seed", action="store_true", help="generate: use a fresh private seed (printed once to stderr) for a real contest")
     p.add_argument("--salt", help="quiz: the contest's secret salt")
+    p.add_argument("--lang", choices=("ja", "en"), default="ja", help="quiz: language of the questions")
     p.add_argument("--per-node", type=int, default=20)
     p.set_defaults(func=cmd_drive)
     p = sub.add_parser("keysim", help="simulate the three Gemini key designs (a model, not a measurement)")

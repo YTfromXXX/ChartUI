@@ -199,3 +199,9 @@ def test_cli_writes_the_files(tmp_path):
         main(["drive", "quiz", "--out", str(tmp_path / "a")])                                  # a salt is required
     assert main(["drive", "quiz", "--out", str(tmp_path / "a"), "--salt", "contest-salt-1"]) == 0
     assert sorted(p.name for p in (tmp_path / "a").iterdir()) == ["questions.csv", "sample_submission.csv", "solution.csv"]
+
+
+def test_neutral_driver_labels():
+    rows = S.generate(8017, 8, 4, neutral=True)
+    names = {r["driver_model"] for part in ("train", "test") for r in rows[part]}
+    assert names == {"driver_a", "driver_b", "driver_c", "driver_d"}

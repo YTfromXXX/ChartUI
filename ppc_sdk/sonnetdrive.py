@@ -58,6 +58,9 @@ DRIVERS = {
     "bold_baseline": dict(accuracy=0.60, creativity=0.70, risk=0.90),
 }
 DRIVER_NAMES = list(DRIVERS)
+# public contest files use neutral labels: the internal names echo real products, and the strategy
+# numbers here are a simulation's, not a measurement of any real model
+NEUTRAL = {name: f"driver_{chr(97 + i)}" for i, name in enumerate(DRIVER_NAMES)}
 MODES = ("OCARINA", "HARP")
 
 
@@ -229,8 +232,11 @@ def _finish_quiz_rates(visits: list[Visit]) -> None:
             v.hidden["quiz_accuracy_rate"], v.hidden["resonance"], v.hidden["stability"], v.hidden["reach"])
 
 
-def generate(seed: int = 8017, drives: int = 120, steps: int = 12, test_share: float = 0.25) -> dict[str, list[dict]]:
-    """train / test / solution / hidden. Drives are split, never rows, so no drive is in both."""
+def generate(seed: int = 8017, drives: int = 120, steps: int = 12, test_share: float = 0.25,
+             neutral: bool = False) -> dict[str, list[dict]]:
+    """train / test / solution / hidden. Drives are split, never rows, so no drive is in both.
+
+    ``neutral`` writes driver_a..driver_d instead of the internal driver names (use it for a public contest)."""
     n_test = max(1, round(drives * test_share))
     train, test, solution, hidden = [], [], [], []
     rid = 0
@@ -239,6 +245,8 @@ def generate(seed: int = 8017, drives: int = 120, steps: int = 12, test_share: f
         for v in simulate_drive(seed, drive, steps):
             rid += 1
             row = dict(v.row, row_id=rid)
+            if neutral:
+                row["driver_model"] = NEUTRAL[row["driver_model"]]
             target = row.pop("target_sonnet_score")
             hidden.append(dict(row_id=rid, **v.hidden))
             if is_test:

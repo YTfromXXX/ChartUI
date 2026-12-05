@@ -180,3 +180,20 @@ def test_browser_mirror_and_page_flow(tmp_path):
     assert r["run"] == {"octane": done.octane, "correct": 5} and abs(r["rate"] - done.rate) <= 1e-4
     assert r["dur"] == f"{28 * (1 - r['rate']):.1f}s" and float(r["dur"][:-1]) < 28.0
     assert r["keysRows"] >= 4                                  # the simulation table is on the page
+
+
+def test_english_bank_mirrors_japanese():
+    ja, en = Q.bank(6, "s", "ja"), Q.bank(6, "s", "en")
+    assert ja.keys() == en.keys()
+    jp = re.compile(r"[぀-ヿ一-鿿]")
+    for nid in ja:
+        for a, b in zip(ja[nid], en[nid]):
+            for k in ("id", "kind", "topic", "answer", "tol", "difficulty"):
+                assert a.get(k) == b.get(k), (nid, k)
+            text = " ".join([b["prompt"], b.get("explain", "")] + [str(c) for c in b.get("choices", [])])
+            assert not jp.search(text), (nid, text)
+
+
+def test_english_competition_has_same_solution():
+    ja, en = Q.competition("contest-salt-1", 5, "ja"), Q.competition("contest-salt-1", 5, "en")
+    assert [(q["id"], q.get("kind"), q.get("tol")) for n in ja for q in ja[n]] == [(q["id"], q.get("kind"), q.get("tol")) for n in en for q in en[n]]
