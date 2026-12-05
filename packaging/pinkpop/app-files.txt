@@ -3,6 +3,7 @@
 # imports the service from exactly this set, so a missing module fails the tests.
 cure_oracle
 pinkpop
+ppc_sdk
 docs/qpu_campaign
 # top-level repo modules imported by cure_oracle (incl. lazy imports)
 knot_crossings.py

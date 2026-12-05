@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C.E.O Commander</title>
+<!-- PinkPop OS / PPC — original C.E.O character (wireframe "Maestro" style).
+     Not based on any real person. Loadout: ppc_sdk.loadouts.ceo_commander -->
+<style>
+  :root { --pink:#FF69B4; --qpu:#00c8c0; --gold:#f5c518; --cream:#f5efe0; --bg:#040a1c; }
+  html,body { margin:0; height:100%; background:var(--bg); overflow:hidden;
+              font-family: "Noto Sans JP", system-ui, sans-serif; color:var(--cream); }
+  canvas { display:block; width:100vw; height:100vh; }
+  #hud { position:fixed; left:16px; bottom:16px; font-size:13px; line-height:1.7;
+         background:rgba(4,10,28,.65); border:1px solid rgba(0,200,192,.4);
+         border-radius:8px; padding:10px 14px; max-width:calc(100vw - 64px); }
+  #hud b { color:var(--gold); letter-spacing:.08em; }
+  #hud .k { color:var(--qpu); font-family:ui-monospace, monospace; }
+  #title { position:fixed; top:16px; left:16px; font-size:22px; letter-spacing:.3em; }
+  #title small { display:block; font-size:11px; letter-spacing:.2em; color:var(--pink); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">C.E.O<small>FLEET COMMANDER · PPC cure-S1-r57</small></div>
+<div id="hud">
+  <b>C.E.O 艦隊司令装備</b><br>
+  <span class="k">[0]</span> バトルフィールド・エナジーブレード → ignite (gold, 10)<br>
+  <span class="k">[1]</span> オリジナル・オイルライター → engrave_reveal<br>
+  <span class="k">[2]</span> ノートパソコン → show_mente<br>
+  <span class="k">[3]</span> 飛行機のおもちゃ → scout (会議中 range 8)
+</div>
+<script>
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const C = { pink:'#FF69B4', qpu:'#00c8c0', gold:'#f5c518', cream:'#f5efe0' };
+let W, H, S, dpr;
+function resize() {
+  dpr = window.devicePixelRatio || 1;
+  W = innerWidth; H = innerHeight; S = Math.min(W, H) / 900;
+  cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+addEventListener('resize', resize); resize();
+
+// deterministic RNG (seed 1968, Amagi founding year)
+let seed = 1968; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const stars = Array.from({length: 260}, () => ({x: rnd(), y: rnd(), r: rnd() * 1.4 + .2, p: rnd() * 6.28}));
+const drones = Array.from({length: 28}, (_, i) => {
+  const row = Math.floor(Math.sqrt(i * 2)), side = i % 2 ? 1 : -1;
+  return { row, side, k: i, lit: [C.pink, C.qpu, C.gold][i % 3] };
+});
+
+function line(pts, color, w = 1.4, alpha = 1) {
+  cx.globalAlpha = alpha; cx.strokeStyle = color; cx.lineWidth = w; cx.beginPath();
+  pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.stroke(); cx.globalAlpha = 1;
+}
+
+function background(t) {
+  const g = cx.createRadialGradient(W * .55, H * .35, 0, W * .5, H * .5, Math.max(W, H) * .8);
+  g.addColorStop(0, '#0d2a5c'); g.addColorStop(.5, '#071535'); g.addColorStop(1, '#02060f');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  for (const s of stars) {
+    cx.globalAlpha = .4 + .6 * Math.abs(Math.sin(t * .8 + s.p));
+    cx.fillStyle = C.cream; cx.fillRect(s.x * W, s.y * H, s.r, s.r);
+  }
+  cx.globalAlpha = 1;
+  // vector-field grid floor
+  cx.strokeStyle = 'rgba(0,200,192,.13)'; cx.lineWidth = 1;
+  const hy = H * .72;
+  for (let i = -20; i <= 20; i++) {
+    cx.beginPath(); cx.moveTo(W / 2 + i * 30 * S, hy); cx.lineTo(W / 2 + i * 160 * S, H); cx.stroke();
+  }
+  for (let j = 0; j < 10; j++) {
+    const y = hy + Math.pow(j / 10, 1.8) * (H - hy) + ((t * 18) % 30) * (j / 10);
+    cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke();
+  }
+}
+
+function fleet(t) {
+  // V-formation sweeping across the upper sky, behind the commander
+  const ax = W * .5 + Math.sin(t * .25) * W * .22, ay = H * .06 + Math.cos(t * .4) * 12 * S;
+  for (const d of drones) {
+    const x = ax + d.side * d.row * 34 * S + Math.sin(t * 2 + d.k) * 3;
+    const y = ay + d.row * 11 * S + Math.cos(t * 1.7 + d.k) * 3;
+    const s = 7 * S * (1 - d.row * .04);
+    line([[x - s, y + s * .4], [x, y - s * .5], [x + s, y + s * .4], [x, y + s * .1], [x - s, y + s * .4]], C.cream, 1, .85);
+    if (Math.sin(t * 5 + d.k * 1.3) > .2) {
+      cx.fillStyle = d.lit; cx.shadowColor = d.lit; cx.shadowBlur = 8;
+      cx.beginPath(); cx.arc(x, y + s * .2, 1.6 * S + .6, 0, 6.28); cx.fill(); cx.shadowBlur = 0;
+    }
+  }
+}
+
+function commander(t) {
+  const ox = W * .5, oy = H * .66, u = S * 1.15;
+  const P = (x, y) => [ox + x * u, oy + y * u];
+  const breathe = Math.sin(t * 1.4) * 2;
+  // coat / torso wireframe
+  const torso = [P(-120, 0), P(-95, -170 + breathe), P(-45, -205 + breathe), P(45, -205 + breathe),
+                 P(95, -170 + breathe), P(120, 0)];
+  line(torso, C.cream, 1.8);
+  for (let i = 1; i < 6; i++) {               // ribbing
+    const f = i / 6;
+    line([P(-120 + 25 * f, -170 * f + breathe * f), P(120 - 25 * f, -170 * f + breathe * f)], C.cream, .7, .35);
+  }
+  line([P(0, -205 + breathe), P(-20, -120), P(0, 0)], C.cream, .9, .5);     // lapel
+  line([P(0, -205 + breathe), P(20, -120), P(0, 0)], C.cream, .9, .5);
+  // head
+  const hx = 0, hy = -265 + breathe;
+  cx.globalAlpha = .9; cx.strokeStyle = C.cream; cx.lineWidth = 1.8; cx.beginPath();
+  cx.ellipse(ox + hx * u, oy + hy * u, 38 * u, 48 * u, 0, 0, 6.28); cx.stroke(); cx.globalAlpha = 1;
+  line([P(-14, -207 + breathe), P(-12, -222 + breathe)], C.cream, 1.4);
+  line([P(14, -207 + breathe), P(12, -222 + breathe)], C.cream, 1.4);
+  // flowing long mane — strands animated by wind
+  for (let i = 0; i < 26; i++) {
+    const side = i < 13 ? -1 : 1, j = i % 13;          // 13 strands per side, framing the face
+    const a = -Math.PI / 2 + side * (0.35 + j * 0.11);  // from the crown down each temple
+    const sx = hx + Math.cos(a) * 40, sy = hy + Math.sin(a) * 50;
+    const pts = [];
+    for (let k = 0; k <= 8; k++) {
+      const f = k / 8;
+      const wind = Math.sin(t * 1.6 + i * .5 + f * 3) * 8 * f;
+      pts.push(P(sx + side * (f * 22 + j * 1.5 * f + wind), sy + f * (120 + j * 4)));
+    }
+    line(pts, i % 5 ? C.cream : C.pink, i % 5 ? .8 : 1, .55 + .3 * (i % 2));
+  }
+  // glowing eyes
+  const blink = (t % 5) > 4.85 ? .1 : 1;
+  for (const ex of [-13, 13]) {
+    cx.fillStyle = '#7dffb0'; cx.shadowColor = '#3dff8a'; cx.shadowBlur = 14;
+    cx.beginPath(); cx.ellipse(ox + ex * u, oy + (hy - 6) * u, 5 * u, 2.2 * u * blink, 0, 0, 6.28); cx.fill();
+  }
+  cx.shadowBlur = 0;
+  // arm raising the blade
+  const swing = Math.sin(t * .9) * .12;
+  const shoulder = P(95, -170 + breathe), elbow = P(150, -110), hand = P(170 + swing * 40, -190);
+  line([shoulder, elbow, hand], C.cream, 2);
+  // hilt
+  const ang = -1.25 + swing;
+  const hdx = Math.cos(ang), hdy = Math.sin(ang);
+  const [hxp, hyp] = hand;
+  line([[hxp - hdx * 26 * u, hyp - hdy * 26 * u], [hxp + hdx * 14 * u, hyp + hdy * 14 * u]], C.qpu, 5 * u);
+  line([[hxp - hdx * 10 * u, hyp - hdy * 10 * u], [hxp - hdx * 4 * u, hyp - hdy * 4 * u]], C.pink, 6 * u);
+  // energy blade — ignites over the first 1.2 s, then hums
+  const ignite = Math.min(1, t / 1.2), len = 300 * u * ignite;
+  const hum = .85 + .15 * Math.sin(t * 40);
+  const bx = hxp + hdx * 14 * u, by = hyp + hdy * 14 * u;
+  const ex = bx + hdx * len, ey = by + hdy * len;
+  cx.lineCap = 'round';
+  cx.shadowColor = C.gold; cx.shadowBlur = 36 * hum;
+  line([[bx, by], [ex, ey]], C.gold, 12 * u * hum, .55);
+  cx.shadowBlur = 12;
+  line([[bx, by], [ex, ey]], '#fffbe6', 4 * u, 1);
+  cx.shadowBlur = 0; cx.lineCap = 'butt';
+  // laptop glow at the hip (MENTE) — small cream frame with teal screen
+  const lp = P(-150, -60);
+  line([[lp[0], lp[1]], [lp[0] + 50 * u, lp[1]], [lp[0] + 56 * u, lp[1] - 34 * u], [lp[0] + 6 * u, lp[1] - 34 * u], [lp[0], lp[1]]], C.qpu, 1.2);
+  cx.fillStyle = C.gold; cx.font = `${9 * u}px ui-monospace, monospace`;
+  cx.fillText('MENTE', lp[0] + 9 * u, lp[1] - 13 * u);
+}
+
+function frame(ms) {
+  const t = ms / 1000;
+  background(t); fleet(t); commander(t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

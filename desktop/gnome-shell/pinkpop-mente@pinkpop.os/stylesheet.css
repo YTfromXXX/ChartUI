@@ -1,0 +1,47 @@
+/* PinkPop OS theme: pink #FF69B4 × QPU-circuit blue #00c8c0 × gold #f5c518 */
+
+.pinkpop-panel-box {
+  spacing: 6px;
+}
+
+.pinkpop-panel-label {
+  color: #FF69B4;
+  font-weight: bold;
+}
+
+.pinkpop-panel-label.pinkpop-offline {
+  color: #9a9a9a;
+}
+
+/* width must match BAR_WIDTH in extension.js */
+.pinkpop-bar-track {
+  width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(0, 200, 192, 0.30);
+}
+
+.pinkpop-bar-fill {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #FF69B4;
+}
+
+.pinkpop-bar-fill.pinkpop-bar-reached {
+  background-color: #f5c518;
+}
+
+.pinkpop-menu-header {
+  color: #FF69B4;
+  font-weight: bold;
+}
+
+.pinkpop-menu-title {
+  color: #00c8c0;
+  font-weight: bold;
+}
+
+.pinkpop-menu-footer {
+  color: #9a9a9a;
+  font-size: 90%;
+}

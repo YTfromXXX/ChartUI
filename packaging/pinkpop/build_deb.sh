@@ -35,6 +35,8 @@ install -D -m 0644 "$HERE/systemd/cure-oracle.service" "$STAGE/lib/systemd/syste
 install -D -m 0644 "$HERE/sysusers.d/pinkpop-cure-oracle.conf" "$STAGE/usr/lib/sysusers.d/pinkpop-cure-oracle.conf"
 install -D -m 0644 "$HERE/cure-oracle.env.example" "$STAGE/usr/share/doc/$PKG/cure-oracle.env.example"
 install -D -m 0644 "$HERE/README.md" "$STAGE/usr/share/doc/$PKG/README.md"
+install -D -m 0644 "$HERE/applications/pinkpop-ppc-launcher.desktop" \
+    "$STAGE/usr/share/applications/pinkpop-ppc-launcher.desktop"
 
 # Control files
 mkdir -p "$STAGE/DEBIAN"
