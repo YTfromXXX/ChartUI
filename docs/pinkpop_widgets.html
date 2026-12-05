@@ -2307,20 +2307,53 @@ function phaseXActivate(){
   },1800);
 
   setTimeout(()=>{
-    tp(td('🔓 liberty_bridge.map — 解錠完了'));
-    // Update liberty_bridge content to full data
+    // ── Phase X: Vice_City 全ファイルをシャボン玉として自動生成 ──
     const vcIdx=ROOT.findIndex(f=>f.name==='Vice_City');
-    if(vcIdx>=0){
-      const lbIdx=ROOT[vcIdx].files.findIndex(f=>f.name==='liberty_bridge.map');
-      if(lbIdx>=0){
-        ROOT[vcIdx].files[lbIdx].content=
-          '🌉 Liberty Bridge — PHASE X\n橋長: 2.4km\n'+
-          '座標: 40.6892°N, 74.0445°W\n接続: Vice City ↔ Liberty City\n'+
-          'キラール Liberty City 支部: ACTIVE';
-        const old=document.getElementById(`fb-${vcIdx}-${lbIdx}`);if(old)old.remove();
-        spawnFileBubble(vcIdx,lbIdx);
-      }
-    }
+    if(vcIdx<0)return;
+    const vcFolder=ROOT[vcIdx];
+    // liberty_bridge コンテンツ更新 (解錠)
+    const lbFile=vcFolder.files.find(f=>f.name==='liberty_bridge.map');
+    if(lbFile)lbFile.content='🌉 Liberty Bridge — PHASE X\n橋長: 2.4km\n座標: 40.6892°N, 74.0445°W\n接続: Vice City ↔ Liberty City\nキラール Liberty City 支部: ACTIVE';
+    tp(td('🫧 Vice_City フォルダ — 全ファイルシャボン玉展開中…'));
+    // 各ファイルを160ms間隔で順番にスポーン
+    vcFolder.files.forEach((file,fj)=>{
+      setTimeout(()=>{
+        const bid=`fb-${vcIdx}-${fj}`;
+        const old=document.getElementById(bid);if(old)old.remove();
+        // VC フォルダ内をらせん状に配置
+        const angle=(fj/vcFolder.files.length)*Math.PI*2-Math.PI/2;
+        const rx=Math.min(innerWidth,innerHeight)*.28, ry=Math.min(innerWidth,innerHeight)*.16;
+        const cx=innerWidth*.5, cy=innerHeight*.45;
+        const tx=cx+Math.cos(angle)*rx, ty=cy+Math.sin(angle)*ry;
+        // 一時的にスポーン位置を制御
+        _fbSpawnOff=fj;
+        const prevSpawn=spawnFileBubble;
+        // 直接要素生成 (位置制御)
+        const lk=checkFileLock(file);
+        const col=vcFolder.color;
+        const ficon=fileIcon(file.type);
+        const contentHtml=lk.locked
+          ?`<div class="fb-locked">🔒<span>${lk.reason}</span></div>`
+          :`<div class="fb-content">${(file.content||file.preview||'').replace(/\n/g,'<br>')}</div>`;
+        const el=document.createElement('div');
+        el.className='bubble-panel file-bubble';
+        el.id=bid;
+        el.style.cssText=`left:${Math.max(10,Math.min(innerWidth-210,tx-95))}px;top:${Math.max(50,Math.min(innerHeight-210,ty-95))}px;--fb-col:${col};opacity:0;transition:opacity .5s;`;
+        el.innerHTML=
+          `<div id="fbbar-${vcIdx}-${fj}" style="position:absolute;inset:0;z-index:0;cursor:move;border-radius:inherit;"></div>`+
+          `<div class="fb-close" onclick="document.getElementById('${bid}').remove()">✕</div>`+
+          `<div class="fb-icon" style="color:${col}">${ficon}</div>`+
+          `<div class="fb-name" style="color:${col}">${file.name}</div>`+
+          `<div class="fb-mente" style="border-color:${col}44;color:${col}">MENTE ${file.mente.toFixed(2)}</div>`+
+          contentHtml;
+        document.body.appendChild(el);
+        bringToFront(el);
+        initDrag(bid,`fbbar-${vcIdx}-${fj}`);
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity='1';}));
+        BGE.trigger();
+        tp(td(`  🫧 ${file.name} ${lk.locked?'🔒':'✓'}`));
+      }, fj*160);
+    });
   },2600);
 
   setTimeout(()=>{
