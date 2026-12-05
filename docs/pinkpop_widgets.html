@@ -11,7 +11,7 @@
   --rc:#f5c518;--mc:#00c8c0;--mp:51%;--th:#ff9500;--fi:rgba(0,200,192,.06);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-b);font-size:13px;overflow:hidden;user-select:none;}
+html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--ff-b);font-size:13px;overflow:hidden;user-select:none;}
 #bcanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
 .sbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:36px;z-index:200;
   background:rgba(7,7,14,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--brd);
@@ -172,6 +172,22 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   background:linear-gradient(to right,transparent,var(--mc),transparent);animation:hbar 1s linear infinite;}
 @keyframes hbar{to{left:130%;}}
 
+/* ── BG layer (deepest — 星座/花) ── */
+#bg-cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+/* ── Sonnet-Dice ── */
+#sonnet-dice{position:fixed;left:14px;top:48px;z-index:202;cursor:pointer;width:52px;height:52px;
+  filter:drop-shadow(0 0 8px rgba(160,109,255,.5));transition:filter .3s,transform .4s;}
+#sonnet-dice:hover{filter:drop-shadow(0 0 22px rgba(160,109,255,.95)) drop-shadow(0 0 10px rgba(255,110,180,.6));transform:rotate(22deg) scale(1.1);}
+#sonnet-dice:active{transform:rotate(48deg) scale(.92);}
+/* ── Nav Orbit Button ── */
+#nav-orbit-btn{position:fixed;z-index:160;width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(10,5,25,.72);border:2px solid var(--pur);box-shadow:0 0 16px var(--pur);
+  animation:orb-pulse var(--orb-dur,1.11s) ease-in-out infinite;}
+#nav-orbit-btn.stealth{opacity:.06;}
+#nav-orbit-btn.stealth:hover{opacity:1;transition:opacity .2s;}
+@keyframes orb-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.13);}}
 /* ── scrollbar ── */
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -204,6 +220,7 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
 .nav-minimap-cv{width:100%;border-radius:10px;border:1px solid rgba(0,200,192,.18);background:rgba(0,8,20,.85);}
 </style>
 
+<canvas id="bg-cv"></canvas>
 <canvas id="bcanvas"></canvas>
 
 <header class="sbar">
@@ -217,10 +234,31 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   <div class="sbar-sep"></div>
   <div class="role-btn" id="rolebtn" onclick="cycleRole()">♔ C.E.O</div>
   <div class="sbar-sep"></div>
-  <div style="cursor:pointer;display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:10px;background:rgba(160,109,255,.14);border:1px solid rgba(160,109,255,.35);transition:background .18s" onclick="togglePanel('nav')" title="FIKU Nav HUD"><span style="font-size:13px">🗺️</span><span style="font-family:var(--ff-m);font-size:9px;color:var(--pur);letter-spacing:.06em">NAV</span></div>
-  <div class="sbar-sep"></div>
   <span class="sbar-time" id="sbtime"></span>
 </header>
+
+<!-- ⚂⚄ Sonnet-Dice + Nav Orbit Button -->
+<div id="sonnet-dice" onclick="bgeTrigger()" title="Sonnet-Dice — タッチで星座/花切替">
+  <svg viewBox="0 0 52 52" width="52" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="8" y1="8" x2="44" y2="44" stroke="#a06dff" stroke-width="2.8" stroke-linecap="round" opacity=".88"/>
+    <circle cx="8" cy="8" r="3.5" fill="#a06dff" opacity=".5"/>
+    <circle cx="44" cy="44" r="3.5" fill="#ff6eb4" opacity=".5"/>
+    <g transform="rotate(-18,20,20)">
+      <rect x="6" y="6" width="22" height="22" rx="4" fill="#0a0618" stroke="#a06dff" stroke-width="1.5"/>
+      <circle cx="11.5" cy="11.5" r="2" fill="#a06dff"/>
+      <circle cx="17" cy="17" r="2" fill="#a06dff"/>
+      <circle cx="22.5" cy="22.5" r="2" fill="#a06dff"/>
+    </g>
+    <g transform="rotate(18,34,34)">
+      <rect x="24" y="24" width="22" height="22" rx="4" fill="#0a0618" stroke="#ff6eb4" stroke-width="1.5"/>
+      <circle cx="29" cy="29" r="2" fill="#ff6eb4"/>
+      <circle cx="35" cy="29" r="2" fill="#ff6eb4"/>
+      <circle cx="29" cy="35" r="2" fill="#ff6eb4"/>
+      <circle cx="35" cy="35" r="2" fill="#ff6eb4"/>
+    </g>
+  </svg>
+</div>
+<div id="nav-orbit-btn" onclick="togglePanel('nav')" title="🗺️ FIKU NAV — クリックで開閉">🗺️</div>
 
 <!-- ===== GAME CANVAS (always-on background) ===== -->
 <canvas id="game-cv" tabindex="0"></canvas>
@@ -545,10 +583,21 @@ function setMente(v){
   const tc=document.getElementById('thrust-ctrl');if(tc)tc.value=OS.mente;
   refreshGauges();refreshYArray();
 }
-function setRole(k){OS.role=k;const r=ROLES[k];
+function setRole(k){
+  OS.role=k;const r=ROLES[k];
   document.documentElement.style.setProperty('--rc',r.color);
   document.getElementById('rolebtn').textContent=`${r.piece} ${r.name}`;
   document.getElementById('tprompt').textContent=`[${r.piece} ${r.name}@pinkpop ~]$`;
+  // MENTE auto-change per role
+  if(typeof ROLE_MENTE!=='undefined'&&ROLE_MENTE[k]!==undefined)setMente(ROLE_MENTE[k]);
+  // Nav mode label
+  const nml=document.getElementById('nav-mode-label');
+  if(nml){nml.textContent=r.piece+' '+r.name;nml.style.color=r.color;nml.style.borderColor=r.color;}
+  // Orbit btn: stealth for ninja, color update
+  const ob=document.getElementById('nav-orbit-btn');
+  if(ob){ob.classList.toggle('stealth',k==='ninja');ob.style.borderColor=r.color;ob.style.boxShadow='0 0 '+(k==='ninja'?'5':'18')+'px '+r.color;}
+  // Terminal feedback (after boot)
+  if(typeof termLines!=='undefined'&&termLines.length>0)tp(td(r.piece+' '+r.name+' — MENTE:'+(ROLE_MENTE&&ROLE_MENTE[k]!==undefined?ROLE_MENTE[k].toFixed(3):OS.mente.toFixed(3))+' | Nav連動'));
 }
 function cycleRole(){setRole(ROLE_KEYS[(ROLE_KEYS.indexOf(OS.role)+1)%ROLE_KEYS.length]);}
 
@@ -1583,6 +1632,188 @@ function navStart(){
 }
 
 /* ══════════════════════════════════════
+   ROLE_MENTE MAP
+   ══════════════════════════════════════ */
+const ROLE_MENTE={ceo:.820,cio:1.000,cto:1.200,hb:.650,ninja:.750,kiraru:1.420};
+
+/* ══════════════════════════════════════
+   BGE ENGINE — 背景星座 / 花
+   ══════════════════════════════════════ */
+const BGE=(function(){
+  const cv=document.getElementById('bg-cv');
+  const ctx=cv.getContext('2d');
+  let W=0,H=0,pts=[],raf=null;
+  const CONSTS=[
+    {s:[[.22,.30],[.26,.22],[.30,.28],[.23,.42],[.28,.42]],e:[[0,1],[1,2],[2,0],[0,3],[2,4]],h:220},
+    {s:[[.55,.12],[.60,.16],[.65,.12],[.70,.16],[.75,.12]],e:[[0,1],[1,2],[2,3],[3,4]],h:200},
+    {s:[[.62,.08],[.67,.12],[.72,.10],[.77,.08],[.75,.18],[.68,.22],[.63,.20]],e:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]],h:240},
+    {s:[[.10,.55],[.15,.48],[.20,.52],[.14,.62],[.18,.65]],e:[[0,1],[1,2],[2,0],[1,3],[2,4]],h:260},
+    {s:[[.80,.60],[.85,.55],[.90,.60],[.88,.70],[.82,.70]],e:[[0,1],[1,2],[2,0],[0,3],[2,4]],h:180},
+  ];
+  const FLOWERS=[
+    {n:5,c:'#ffb7c5'},{n:5,c:'#ffd6df'},{n:6,c:'#fff3aa'},{n:4,c:'#c8f5a0'},{n:8,c:'#b8d4ff'},{n:6,c:'#e8b4ff'}
+  ];
+
+  function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+
+  function drawFlower(x,y,r,n,color,rot,alpha){
+    ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rot);
+    ctx.fillStyle=color;
+    for(let i=0;i<n;i++){
+      ctx.save();ctx.rotate((Math.PI*2/n)*i);
+      ctx.beginPath();ctx.ellipse(0,-r*.6,r*.22,r*.5,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath();ctx.arc(0,0,r*.2,0,Math.PI*2);
+    ctx.fillStyle='#fff9';ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.fillStyle='#07070e';ctx.fillRect(0,0,W,H);
+    const now=performance.now();
+    // Draw constellations (faint always-on)
+    CONSTS.forEach(c=>{
+      // lines
+      ctx.strokeStyle=`hsla(${c.h},70%,70%,.045)`;ctx.lineWidth=1;
+      c.e.forEach(([a,b])=>{
+        const ax=c.s[a][0]*W,ay=c.s[a][1]*H,bx=c.s[b][0]*W,by=c.s[b][1]*H;
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();
+      });
+      // stars
+      c.s.forEach(([fx,fy])=>{
+        const tw=now*.0003,pulse=.5+.5*Math.sin(tw+fx*7);
+        ctx.beginPath();ctx.arc(fx*W,fy*H,1.5+pulse*.8,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${c.h},90%,92%,${.25+pulse*.35})`;ctx.fill();
+      });
+    });
+    // Animated particles
+    const alive=[];
+    pts.forEach(p=>{
+      p.life-=.012;
+      if(p.life<=0)return;
+      const a=Math.min(p.life,1)*p.maxA;
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vrot;
+      if(p.type==='star'){
+        const sz=p.sz*(1-.3*(1-p.life));
+        ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${p.h},90%,90%,${a})`;ctx.fill();
+        // twinkle lines
+        if(p.sz>2){
+          ctx.strokeStyle=`hsla(${p.h},90%,90%,${a*.4})`;ctx.lineWidth=.6;
+          [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{
+            ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+dx*sz*2.5,p.y+dy*sz*2.5);ctx.stroke();
+          });
+        }
+      } else if(p.type==='shoot'){
+        ctx.strokeStyle=`hsla(${p.h},80%,90%,${a*.7})`;ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*18,p.y-p.vy*18);ctx.stroke();
+      } else if(p.type==='flower'){
+        drawFlower(p.x,p.y,p.sz,p.petals,p.color,p.rot,a*.9);
+      }
+      alive.push(p);
+    });
+    pts.length=0;pts.push(...alive);
+    raf=requestAnimationFrame(draw);
+  }
+
+  function trigger(){
+    const h=new Date().getHours(),isNight=(h<6||h>=18);
+    if(isNight){
+      // spawn 18 stars + 2 shooting stars
+      for(let i=0;i<18;i++){
+        const cx=CONSTS[i%CONSTS.length],si=Math.floor(Math.random()*cx.s.length);
+        const bx=cx.s[si][0]*W,by=cx.s[si][1]*H;
+        pts.push({type:'star',x:bx+(Math.random()-.5)*W*.3,y:by+(Math.random()-.5)*H*.3,
+          vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,
+          sz:1.5+Math.random()*3.5,h:200+Math.random()*60,
+          life:1,maxA:.85,rot:0,vrot:0,petals:0,color:''});
+      }
+      for(let i=0;i<2;i++){
+        pts.push({type:'shoot',x:Math.random()*W*.6,y:Math.random()*H*.4,
+          vx:2.5+Math.random()*2,vy:1.2+Math.random()*1.5,
+          sz:0,h:210+Math.random()*40,life:1,maxA:.7,rot:0,vrot:0,petals:0,color:''});
+      }
+    } else {
+      // spawn 30 flower particles
+      for(let i=0;i<30;i++){
+        const fl=FLOWERS[Math.floor(Math.random()*FLOWERS.length)];
+        pts.push({type:'flower',
+          x:50+Math.random()*(W-100),y:50+Math.random()*(H-100),
+          vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6-0.2,
+          sz:8+Math.random()*18,h:0,petals:fl.n,color:fl.c,
+          life:1,maxA:.82,rot:Math.random()*Math.PI*2,vrot:(Math.random()-.5)*.04});
+      }
+    }
+  }
+
+  function init(){
+    resize();
+    window.addEventListener('resize',resize);
+    draw();
+  }
+
+  return {init,trigger};
+})();
+
+function bgeTrigger(){BGE.trigger();}
+
+/* ══════════════════════════════════════
+   ORBIT ENGINE — NAV ボタン FIKU 軌道
+   ══════════════════════════════════════ */
+const ORBT=(function(){
+  let t=0,raf=null;
+  const SPD={ceo:.007,cio:.009,cto:.011,hb:.008,ninja:.022,kiraru:.006};
+
+  function pos(role){
+    const W=innerWidth,H=innerHeight;
+    const cx=W*.5,cy=H*.5;
+    switch(role){
+      case 'ninja':{// small fast circle bottom-right stealth zone
+        const r=Math.min(W,H)*.11;
+        return{x:W-80+Math.cos(t)*r,y:H-80+Math.sin(t)*r*.6};
+      }
+      case 'kiraru':{// reverse large ellipse
+        const rx=Math.min(W,H)*.38,ry=Math.min(W,H)*.22;
+        return{x:cx+Math.cos(-t)*rx,y:cy+Math.sin(-t)*ry};
+      }
+      case 'hb':{// flower petal path
+        const r=Math.min(W,H)*.2,k=3;
+        const rp=r*(1+.4*Math.cos(k*t));
+        return{x:cx+Math.cos(t)*rp,y:cy+Math.sin(t)*rp};
+      }
+      case 'cto':{// hexagonal path
+        const r=Math.min(W,H)*.25,seg=Math.floor((t%(Math.PI*2))/(Math.PI*2/6));
+        const a0=(seg/6)*Math.PI*2,a1=((seg+1)/6)*Math.PI*2;
+        const f=(t%(Math.PI*2/6))/(Math.PI*2/6);
+        return{x:cx+(Math.cos(a0)*(1-f)+Math.cos(a1)*f)*r,y:cy+(Math.sin(a0)*(1-f)+Math.sin(a1)*f)*r};
+      }
+      default:{// ceo/cio ellipse
+        const rx=Math.min(W,H)*.30,ry=Math.min(W,H)*.18;
+        return{x:cx+Math.cos(t)*rx,y:cy+Math.sin(t)*ry};
+      }
+    }
+  }
+
+  function tick(){
+    const role=OS.role;
+    t+=(SPD[role]||.007);
+    const p=pos(role);
+    const ob=document.getElementById('nav-orbit-btn');
+    if(ob){
+      ob.style.left=(p.x-23)+'px';
+      ob.style.top=(p.y-23)+'px';
+      // BPM sync: orb-pulse duration
+      const bpm=NAV&&NAV.trackIdx!==undefined?NAV_TRACKS[NAV.trackIdx].bpm:108;
+      ob.style.setProperty('--orb-dur',(60/bpm).toFixed(3)+'s');
+    }
+    raf=requestAnimationFrame(tick);
+  }
+
+  return{start:tick};
+})();
+
+/* ══════════════════════════════════════
    BUBBLES
    ══════════════════════════════════════ */
 const cv=document.getElementById('bcanvas');
@@ -1614,6 +1845,10 @@ new ResizeObserver(resizeBubbles).observe(cv);
   initDrag('fp-nav','fpbar-nav');
   // Start Nav engine
   navStart();
+  // BGE: background star/flower canvas
+  BGE.init();
+  // ORBIT: nav button FIKU path
+  ORBT.start();
   requestAnimationFrame(animBubbles);
 })();
 </script>
