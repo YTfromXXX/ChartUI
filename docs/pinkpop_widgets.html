@@ -221,6 +221,36 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
 @keyframes bubble-iris{
   0%{opacity:.6;}50%{opacity:1;}100%{opacity:.6;}
 }
+/* ── File Bubble (Folder からスポーン) ── */
+.file-bubble{--fb-col:#a06dff;width:190px;height:190px;}
+.file-bubble::before{
+  background:conic-gradient(from 0deg at 30% 20%,
+    rgba(255,120,200,.22),rgba(100,180,255,.18),rgba(120,255,200,.12),
+    rgba(255,220,80,.14),rgba(200,100,255,.22),rgba(255,120,200,.22)) !important;
+}
+.fb-close{position:absolute;top:7px;right:11px;font-size:10px;cursor:pointer;
+  color:rgba(255,255,255,.5);z-index:10;line-height:1;}
+.fb-close:hover{color:var(--pink);}
+.fb-icon{position:absolute;top:26px;left:50%;transform:translateX(-50%);
+  font-size:22px;pointer-events:none;}
+.fb-name{position:absolute;top:56px;width:100%;text-align:center;
+  font-family:var(--ff-m);font-size:7.5px;padding:0 10px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;
+  letter-spacing:.06em;}
+.fb-mente{position:absolute;top:71px;left:50%;transform:translateX(-50%);
+  font-family:var(--ff-m);font-size:7px;padding:2px 7px;border-radius:4px;
+  border:1px solid;pointer-events:none;white-space:nowrap;
+  background:rgba(10,5,25,.5);}
+.fb-content{position:absolute;top:92px;left:11px;right:11px;bottom:11px;
+  font-family:var(--ff-m);font-size:7.5px;color:rgba(210,195,255,.82);
+  line-height:1.65;overflow:hidden;pointer-events:none;}
+.fb-locked{position:absolute;top:92px;left:0;right:0;bottom:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;font-size:15px;pointer-events:none;}
+.fb-locked span{font-family:var(--ff-m);font-size:7.5px;color:rgba(210,160,110,.85);
+  text-align:center;padding:0 11px;line-height:1.5;}
+.fb-unlock-flash{animation:fb-unlock .6s ease-out;}
+@keyframes fb-unlock{0%{filter:brightness(2) saturate(2);}100%{filter:none;}}
 /* ── MAP NAV panel inner ── */
 #fp-mapnav{width:300px;height:300px;left:540px;top:60px;}
 #fp-mapnav .bub-title{
@@ -828,6 +858,7 @@ const PATTERNS={
   AMAGI_Field:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40'><path d='M0 40 L20 20 L35 30 L50 10 L65 25 L80 40Z' fill='${encodeURIComponent(c)}' opacity='0.08'/></svg>")`,
   HDna_Archive:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='40'><path d='M5 0 Q15 10 5 20 Q-5 30 5 40' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1' opacity='0.14'/><path d='M15 0 Q5 10 15 20 Q25 30 15 40' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1' opacity='0.14'/></svg>")`,
   Public:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='1.5' fill='${encodeURIComponent(c)}' opacity='0.12'/></svg>")`,
+  Vice_City:(c)=>`url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='40'><path d='M0 32 Q10 20 20 28 Q30 36 40 24 Q50 12 60 20' fill='none' stroke='${encodeURIComponent(c)}' stroke-width='1.3' opacity='0.2'/><circle cx='14' cy='28' r='2' fill='${encodeURIComponent(c)}' opacity='0.18'/><circle cx='44' cy='22' r='2' fill='${encodeURIComponent(c)}' opacity='0.18'/></svg>")`,
 };
 function coverSVG(color,pattern,label){return`<svg viewBox="0 0 120 70" width="120" height="70" style="position:absolute;inset:0;width:100%;height:100%"><rect width="120" height="70" fill="${color}22"/>${pattern==='circuit'?`<path d="M15 35h12M73 35h12M55 15v10M55 50v10M27 35h56M55 25v20" stroke="${color}" stroke-width="1.5" opacity=".35"/><circle cx="55" cy="35" r="4" fill="none" stroke="${color}" stroke-width="2" opacity=".4"/>`:`<path d="M0 35 Q15 22 30 35 Q45 48 60 35 Q75 22 90 35 Q105 48 120 35" fill="none" stroke="${color}" stroke-width="1.8" opacity=".35"/>`}<text x="60" y="62" text-anchor="middle" font-size="9" fill="${color}" opacity=".55" font-family="monospace">${label}</text></svg>`;}
 const ROOT=[
@@ -837,11 +868,37 @@ const ROOT=[
   {name:'AMAGI_Field',color:'#a06dff',icon:'🏔',pattern:'mountain',perm:'hb',items:2,mente:0.76,files:[{name:'amagi_820m_params.json',size:'1.8KB',mente:0.76,type:'json'},{name:'fiku_mountain.svg',size:'2.4KB',mente:0.68,type:'svg'}]},
   {name:'HDna_Archive',color:'#4fffb0',icon:'🧬',pattern:'helix',perm:'ninja',items:2,mente:0.44,files:[{name:'hdna_r57_snapshot.hdna',size:'5.2KB',mente:0.44,type:'hdna'},{name:'bpm820_track.mid',size:'3.1KB',mente:0.38,type:'mid'}]},
   {name:'Public',color:'#5090d0',icon:'🌐',pattern:'dots',perm:'kiraru',items:3,mente:0.30,files:[{name:'README.md',size:'2.0KB',mente:0.30,type:'md'},{name:'license.txt',size:'0.4KB',mente:0.20,type:'txt'},{name:'pinkpop_logo.svg',size:'8KB',mente:0.25,type:'svg'}]},
+  {name:'Vice_City',color:'#ff9040',icon:'🏖',pattern:'vc',perm:'ceo',items:6,mente:0.95,files:[
+    {name:'VC_ENTRY_PASS.vc',   size:'0.8KB',mente:0.72,type:'vc',
+     locked:true,lockType:'arrival',
+     preview:'Vice City 入城パスポート',
+     content:'📍 25.7617°N, 80.1918°W\nエントリーコード: VC-AMAGI-820\n発行: QPU回路解錠後'},
+    {name:'marina_grid_alpha.fiku',size:'2.1KB',mente:0.88,type:'fiku',
+     locked:true,lockType:'mente',lockMente:0.88,
+     preview:'マリーナ FIKU グリッド',
+     content:'FIKU: SPIRAL\n海岸線座標系 — Leonida州\nキラール接近警告: ACTIVE'},
+    {name:'honey_signal_vc.hdna',size:'3.4KB',mente:0.65,type:'hdna',
+     locked:false,
+     preview:'ハニーバニー受信 .hdna',
+     content:'BPM: 126 — HONEY SIGNAL ◈\nVice City FM 受信中\nSNS監視: leonida_network'},
+    {name:'kiraru_next_move.enc',size:'1.2KB',mente:1.42,type:'enc',
+     locked:true,lockType:'role',lockRole:'kiraru',
+     preview:'キラール次手 暗号',
+     content:'HMAC-SHA1: VERIFIED\n白いテスラ → Leonida eSports\n次の裁き: 48時間以内'},
+    {name:'qpu_stage2_circuit.qasm',size:'4.8KB',mente:1.20,type:'qasm',
+     locked:true,lockType:'minigame',
+     preview:'QPU Stage 2 回路',
+     content:'Stage 2: KI×7 → 12拡張\n新トポロジー: 12n × 8e\nAMAGI係数: 0.820 → 1.000'},
+    {name:'liberty_bridge.map',size:'6.2KB',mente:1.60,type:'map',
+     locked:true,lockType:'future',
+     preview:'Liberty City 橋梁データ',
+     content:'PHASE X — cure-S2-r58\n橋長: 2.4km / Liberty Bridge\n解禁条件: 未到達'},
+  ]},
 ];
 function canAccess(p){return PERM.indexOf(OS.role)>=PERM.indexOf(p);}
 let curFolder=null,selItem=-1;
 function hexToRgb(hex){const n=parseInt(hex.slice(1),16);return`${n>>16},${(n>>8)&0xff},${n&0xff}`;}
-function fileIcon(t){const m={qasm:'⚛',json:'{}',conf:'⚙',md:'📝',py:'🐍',csv:'📊',ppc:'♟',hmac:'🔑',hdna:'🧬',mid:'🎵',svg:'🖼',txt:'📄'};return m[t]||'📄';}
+function fileIcon(t){const m={qasm:'⚛',json:'{}',conf:'⚙',md:'📝',py:'🐍',csv:'📊',ppc:'♟',hmac:'🔑',hdna:'🧬',mid:'🎵',svg:'🖼',txt:'📄',vc:'🏖',enc:'🔐',fiku:'◈',map:'🗺️'};return m[t]||'📄';}
 function renderFolderSidebar(){document.getElementById('ftree').innerHTML=ROOT.map((f,i)=>{const ok=canAccess(f.perm),sel=curFolder===i;return`<div class="f-titem${sel?' sel':''}" style="--fc:${f.color}" onclick="openFolder(${i})"><div class="f-titem-icon" style="background:${f.color}22;color:${f.color}">${f.icon}</div><div><div class="f-titem-name" style="color:${ok?'var(--fg)':'var(--fg2)'}">${f.name}${ok?'':'🔒'}</div><div class="f-titem-m">MENTE ${f.mente.toFixed(2)}</div></div></div>`;}).join('');}
 function openFolder(i){if(!canAccess(ROOT[i].perm)){tp(te('Permission denied: '+ROOT[i].name));return;}curFolder=i;selItem=-1;const f=ROOT[i];
   // ── Sync car wireframe color with folder ──
@@ -853,7 +910,58 @@ function setView(v){OS.view=v;document.getElementById('view-grid').classList.tog
 function toggleInfo(){document.getElementById('finfo').classList.toggle('open');document.getElementById('btn-info').classList.toggle('on');}
 function renderFolderContent(){const q=(document.getElementById('fsearch')?.value||'').toLowerCase(),cnt=document.getElementById('fcontent');const isRoot=curFolder===null;const items=isRoot?ROOT.filter(f=>!q||f.name.toLowerCase().includes(q)):(ROOT[curFolder]?.files||[]).filter(f=>!q||f.name.toLowerCase().includes(q));document.getElementById('f-count').textContent=items.length+(isRoot?' folders':' files');if(OS.view==='grid'){cnt.innerHTML=`<div class="f-grid">${items.map((f,i)=>{const ok=isRoot?canAccess(f.perm):true,c=ok?(isRoot?f.color:ROOT[curFolder].color):'#3a3a68',idx=isRoot?ROOT.indexOf(f):i;return`<div class="f-card${selItem===idx?' sel':''}" style="--fc:${c}" onclick="${isRoot?`selFolder(${idx})`:`selFile(${idx})`}"><div class="f-card-cover" style="background:${c}18">${isRoot?coverSVG(c,f.pattern,f.name):f.type}</div><div class="f-card-info"><div class="f-card-name" style="color:${ok?'var(--fg)':'var(--fg2)'}">${isRoot?(ok?f.icon+' ':'')+f.name+(ok?'':'🔒'):f.name}</div><div class="f-card-meta">${isRoot?f.items+' items':f.size}</div><div class="f-card-m" style="background:${c}22;color:${c};border:1px solid ${c}44">MENTE ${f.mente.toFixed(2)}</div></div></div>`;}).join('')}</div>`;}else{cnt.innerHTML=`<div class="f-list">${items.map((f,i)=>{const ok=isRoot?canAccess(f.perm):true,c=ok?(isRoot?f.color:ROOT[curFolder].color):'#3a3a68',idx=isRoot?ROOT.indexOf(f):i;return`<div class="f-lrow${selItem===idx?' sel':''}" style="--fc:${c}" onclick="${isRoot?`selFolder(${idx})`:`selFile(${idx})`}"><svg class="f-licon" viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="${c}22"/><text x="14" y="20" text-anchor="middle" font-size="13">${isRoot?(ok?f.icon:'🔒'):fileIcon(f.type)}</text></svg><div class="f-lname" style="color:${ok?'var(--fg)':'var(--fg2)'}">${f.name}</div><div class="f-lmeta">${isRoot?f.items+' items':f.size} · MENTE ${f.mente.toFixed(2)}</div></div>`;}).join('')}</div>`;}}
 function selFolder(idx){selItem=idx;renderFolderContent();renderInfoPanel(ROOT[idx]);}
-function selFile(idx){selItem=idx;renderFolderContent();if(curFolder!==null)renderInfoPanel(ROOT[curFolder].files[idx],true);}
+function selFile(idx){
+  selItem=idx;renderFolderContent();
+  if(curFolder!==null){
+    renderInfoPanel(ROOT[curFolder].files[idx],true);
+    spawnFileBubble(curFolder,idx);
+  }
+}
+
+function checkFileLock(file){
+  if(!file.locked)return{locked:false};
+  if(file.lockType==='arrival')return{locked:!MG.arrived,reason:'🏁 Vice City 到着で解錠'};
+  if(file.lockType==='minigame')return{locked:!MG.won,reason:'⚡ QPU Circuit Challenge クリアで解錠'};
+  if(file.lockType==='mente')return{locked:OS.mente<(file.lockMente||1),reason:'MENTE '+file.lockMente.toFixed(2)+' 以上で解錠'};
+  if(file.lockType==='role'){const r=ROLES[file.lockRole];return{locked:OS.role!==file.lockRole,reason:(r?r.piece+' '+r.name:'???')+' ロールで解錠'};}
+  if(file.lockType==='future')return{locked:true,reason:'⏳ Phase X: cure-S2 で解禁'};
+  return{locked:false};
+}
+
+let _fbSpawnOff=0;
+function spawnFileBubble(fi,fj){
+  const folder=ROOT[fi],file=folder.files[fj];
+  const bid='fb-'+fi+'-'+fj;
+  const existing=document.getElementById(bid);
+  if(existing){bringToFront(existing);existing.classList.add('fb-unlock-flash');return;}
+  const lk=checkFileLock(file);
+  const col=folder.color;
+  const W=innerWidth,H=innerHeight;
+  _fbSpawnOff=(_fbSpawnOff+1)%8;
+  const baseX=100+_fbSpawnOff*55, baseY=100+_fbSpawnOff*40;
+  const x=Math.min(W-220,Math.max(60,baseX+Math.random()*80));
+  const y=Math.min(H-220,Math.max(70,baseY+Math.random()*60));
+  const ficon=fileIcon(file.type);
+  const contentHtml=lk.locked
+    ?`<div class="fb-locked">🔒<span>${lk.reason}</span></div>`
+    :`<div class="fb-content">${(file.content||file.preview||'').replace(/\n/g,'<br>')}</div>`;
+  const el=document.createElement('div');
+  el.className='bubble-panel file-bubble';
+  el.id=bid;
+  el.style.cssText=`left:${x}px;top:${y}px;--fb-col:${col};`;
+  el.innerHTML=
+    `<div id="fbbar-${fi}-${fj}" style="position:absolute;inset:0;z-index:0;cursor:move;border-radius:inherit;"></div>`+
+    `<div class="fb-close" onclick="document.getElementById('${bid}').remove()">✕</div>`+
+    `<div class="fb-icon" style="color:${col}">${ficon}</div>`+
+    `<div class="fb-name" style="color:${col}">${file.name}</div>`+
+    `<div class="fb-mente" style="border-color:${col}44;color:${col}">MENTE ${file.mente.toFixed(2)}</div>`+
+    contentHtml;
+  document.body.appendChild(el);
+  bringToFront(el);
+  initDrag(bid,'fbbar-'+fi+'-'+fj);
+  // BGE触れる演出
+  BGE.trigger();
+}
 function renderInfoPanel(item,isFile=false){if(!item){document.getElementById('fipreview').innerHTML='<div style="color:var(--fg2);font-family:var(--ff-m);font-size:10px;padding:14px 0">No selection</div>';document.getElementById('fi-meta').innerHTML='';return;}const c=isFile?(ROOT[curFolder]?.color||'#5090d0'):(item.color||'#5090d0'),pct=item.mente/1.6*100;document.getElementById('fipreview').innerHTML=`<div style="font-size:38px;line-height:1">${isFile?fileIcon(item.type):(ROOT.find(f=>f===item)?.icon||'🧳')}</div><div class="fi-name" style="color:${c}">${item.name}</div><div class="fi-mval" style="color:${c}">${item.mente.toFixed(3)}</div>`;document.getElementById('fi-meta').innerHTML=`<div class="fi-row"><span class="fi-k">Type</span><span class="fi-v">${isFile?item.type.toUpperCase():'Folder'}</span></div><div class="fi-row"><span class="fi-k">${isFile?'Size':'Items'}</span><span class="fi-v">${isFile?item.size:(item.items||'—')}</span></div><div class="fi-row"><span class="fi-k">MENTE</span><span class="fi-v" style="color:${c}">${item.mente.toFixed(3)}</span></div><div class="fi-mbar"><div class="fi-mfill" style="width:${pct}%;background:${c}"></div></div>`;if(!isFile)document.getElementById('fi-swatches').innerHTML=FCOLORS.map(cl=>`<div class="fi-sw${cl.hex===c?' on':''}" style="background:${cl.hex}" onclick="changeColor(${ROOT.indexOf(item)},'${cl.hex}')" title="${cl.n}"></div>`).join('');else document.getElementById('fi-swatches').innerHTML='';}
 function changeColor(idx,hex){if(idx<0||idx>=ROOT.length)return;ROOT[idx].color=hex;if(curFolder===idx){document.documentElement.style.setProperty('--fi','rgba('+hexToRgb(hex)+',0.055)');document.getElementById('finterior').style.backgroundImage=PATTERNS[ROOT[idx].name]?PATTERNS[ROOT[idx].name](hex):'none';}renderFolderSidebar();renderFolderContent();renderInfoPanel(ROOT[idx]);}
 
@@ -2011,7 +2119,7 @@ function mapNavDraw(){
    MINIGAME — QPU Circuit Challenge
    目的地到着時に発火
    ══════════════════════════════════════ */
-const MG={active:false,seq:[],input:[],timer:null,timeLeft:15,raf:null,arrived:false};
+const MG={active:false,seq:[],input:[],timer:null,timeLeft:15,raf:null,arrived:false,won:false};
 
 function minigameStart(){
   if(MG.active||MG.arrived)return;
@@ -2076,13 +2184,23 @@ function mgTap(si){
 }
 
 function mgWin(){
-  clearInterval(MG.timer);MG.active=false;
+  clearInterval(MG.timer);MG.active=false;MG.won=true;
   document.getElementById('mg-result').innerHTML=
     '<span style="color:var(--gold)">✓ CIRCUIT VERIFIED<br>+820 MENTE</span>';
   setMente(Math.min(2.288, OS.mente+0.820));
   tp(td('⚡ QPU Circuit 解錠 — MENTE +820 | CHAIN_OF_TRUST: VERIFIED'));
+  tp(td('🔓 Vice_City/qpu_stage2_circuit.qasm — 解錠完了'));
   BGE.trigger();
-  setTimeout(()=>document.getElementById('mg-overlay').classList.add('hidden'),2500);
+  // Vice_City 鍵ファイルのシャボン玉を自動更新 (解錠後にリスポーン)
+  setTimeout(()=>{
+    document.getElementById('mg-overlay')?.classList.add('hidden');
+    // remove old bubble and respawn unlocked
+    const vcIdx=ROOT.findIndex(f=>f.name==='Vice_City');
+    if(vcIdx>=0){
+      const qIdx=ROOT[vcIdx].files.findIndex(f=>f.name==='qpu_stage2_circuit.qasm');
+      if(qIdx>=0){const old=document.getElementById(`fb-${vcIdx}-${qIdx}`);if(old)old.remove();spawnFileBubble(vcIdx,qIdx);}
+    }
+  },2500);
 }
 
 function mgTimerTick(){
