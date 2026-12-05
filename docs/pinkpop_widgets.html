@@ -176,6 +176,32 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--brd2);border-radius:2px;}
+
+/* ── Nav HUD ── */
+#nav-flash{position:fixed;inset:0;z-index:400;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
+  opacity:0;transition:opacity .12s;}
+#nav-flash.show{opacity:1;}
+.nav-hologram{border-radius:18px;padding:20px 28px;min-width:280px;text-align:center;
+  backdrop-filter:blur(36px);-webkit-backdrop-filter:blur(36px);}
+.nav-fire-icon{font-size:44px;display:block;
+  animation:nav-fire .28s ease-in-out infinite alternate;}
+@keyframes nav-fire{from{transform:scale(1) rotate(-3deg);}to{transform:scale(1.14) rotate(3deg);}}
+.nav-track-card{border-radius:10px;padding:10px 13px;border:1px solid;}
+.nav-skip-btn{width:100%;padding:7px;border-radius:8px;cursor:pointer;transition:all .18s;
+  font-family:var(--ff-m);font-size:10px;text-align:center;}
+.nav-skip-btn:hover{filter:brightness(1.3);}
+.nav-skip-btn:active{transform:scale(.96);}
+#nav-banner-popup{position:fixed;top:46px;left:50%;transform:translateX(-50%);z-index:300;
+  min-width:320px;border-radius:14px;padding:14px 18px;cursor:pointer;
+  background:rgba(0,8,20,.96);backdrop-filter:blur(28px);
+  box-shadow:0 0 36px rgba(0,255,200,.18);transition:opacity .3s;}
+.nav-banner-hack{color:#0f8;font-size:10px;letter-spacing:.1em;font-family:var(--ff-m);
+  border-top:1px solid rgba(0,255,0,.18);margin-top:9px;padding-top:9px;line-height:1.7;}
+@keyframes nav-banner-in{from{opacity:0;transform:translateX(-50%) translateY(-10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+#nav-banner-popup:not([hidden]){animation:nav-banner-in .25s ease;}
+.nav-minimap-cv{width:100%;border-radius:10px;border:1px solid rgba(0,200,192,.18);background:rgba(0,8,20,.85);}
 </style>
 
 <canvas id="bcanvas"></canvas>
@@ -363,6 +389,97 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   </div>
 </div>
 
+<!-- ===== NAV HUD (floating panel) ===== -->
+<div class="float-panel" id="fp-nav" hidden style="left:60px;top:56px;width:460px;height:380px">
+  <div class="fp-bar" id="fpbar-nav">
+    <div class="dots"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+    <span class="wintitle">🗺️ FIKU NAV <span style="color:var(--fg3);font-size:9px">Los Santos → Vice City</span></span>
+    <div class="win-ctrl">
+      <div class="wbtn on" id="nav-mode-label" style="color:var(--pur);border-color:var(--pur)">♘ NINJA</div>
+      <div class="wbtn" onclick="navSwitchTrack()">⚡ Switch</div>
+    </div>
+  </div>
+  <div style="display:flex;height:calc(100% - 36px)">
+    <!-- Left: map + route -->
+    <div style="flex:1;display:flex;flex-direction:column;padding:10px;gap:7px;min-width:0">
+      <canvas class="nav-minimap-cv" id="nav-map" height="150"></canvas>
+      <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2);line-height:1.9;padding:0 2px">
+        <div style="display:flex;justify-content:space-between">
+          <span>📍 Vinewood Hills</span>
+          <span style="color:var(--cyan)">Km <span id="nav-km">42</span> / 420</span>
+        </div>
+        <div style="display:flex;justify-content:space-between">
+          <span>🏁 Vice City</span>
+          <span style="color:var(--gold)" id="nav-eta">ETA 3h 58m</span>
+        </div>
+        <div id="nav-banner-zone" style="color:var(--lime)">🏪 バナーゾーン: 3.2km先</div>
+        <div style="color:rgba(255,80,120,.7);font-size:8px" id="nav-kiraru-status">👁️ 白いテスラ: 18km後方</div>
+      </div>
+      <div class="nav-skip-btn" id="nav-skip-btn" onclick="navSkip()"
+        style="background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.35);color:var(--gold)">
+        ⏭️ 早送り — <span id="nav-skip-cost">82</span> MENTEポイント
+      </div>
+    </div>
+    <!-- Right: music + pts -->
+    <div style="width:184px;flex-shrink:0;border-left:1px solid var(--brd);display:flex;flex-direction:column;padding:10px;gap:8px;overflow-y:auto">
+      <div style="text-align:center;border:1px solid rgba(245,197,24,.28);border-radius:9px;padding:7px 4px">
+        <div style="font-family:var(--ff-m);font-size:8px;color:var(--fg2);letter-spacing:.1em">MENTE PTS</div>
+        <div style="font-family:var(--ff-m);font-size:22px;font-weight:700;color:var(--gold);text-shadow:0 0 12px var(--gold)" id="nav-mente-pts">820</div>
+        <div style="font-family:var(--ff-m);font-size:8px;color:var(--fg2)">¥ FIKU-SHA1 wallet</div>
+      </div>
+      <!-- Track 1 -->
+      <div class="nav-track-card" id="nav-t1" style="border-color:rgba(160,109,255,.45)">
+        <div style="font-family:var(--ff-m);font-size:8px;color:var(--pur);letter-spacing:.1em">♩ NOW PLAYING</div>
+        <div style="font-family:var(--ff-h);font-size:11px;font-weight:700;color:var(--fg);margin-top:3px" id="nav-t1-title">PROXY GHOST</div>
+        <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)">HDNA_FX × DarkWave_LA</div>
+        <div style="font-family:var(--ff-m);font-size:9px;color:var(--pur);margin-top:3px">🗡️ 盗取 .hdna カード</div>
+        <div style="margin-top:5px;height:2px;border-radius:1px;background:rgba(255,255,255,.1)">
+          <div id="nav-t1-bar" style="height:100%;border-radius:1px;background:var(--pur);width:65%;transition:width 1s"></div>
+        </div>
+        <div style="font-family:var(--ff-m);font-size:8px;color:var(--fg2);margin-top:2px;display:flex;justify-content:space-between">
+          <span id="nav-t1-pos">2:47</span><span>4:12</span>
+        </div>
+      </div>
+      <!-- Track 2 -->
+      <div class="nav-track-card" id="nav-t2" style="border-color:rgba(255,110,180,.3);opacity:.7">
+        <div style="font-family:var(--ff-m);font-size:8px;color:var(--pink);letter-spacing:.1em">⏭️ NEXT UP</div>
+        <div style="font-family:var(--ff-h);font-size:11px;font-weight:700;color:var(--fg);margin-top:3px">HONEY SIGNAL ◈</div>
+        <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)">HB_Network × Leonida_FM</div>
+        <div style="font-family:var(--ff-m);font-size:9px;color:var(--pink);margin-top:3px">🍯 HBリモート挿入</div>
+        <div style="font-family:var(--ff-m);font-size:8px;color:rgba(255,80,80,.6);margin-top:3px">⚠️ TRAP SIGNAL</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Track switch fire flash -->
+<div id="nav-flash" hidden>
+  <div class="nav-hologram" id="nav-hologram-box" style="background:rgba(4,2,20,.92);border:1px solid var(--pur);box-shadow:0 0 60px var(--pur)">
+    <span class="nav-fire-icon" id="nav-flash-icon">⚡🔥</span>
+    <div style="font-family:var(--ff-m);font-size:9px;letter-spacing:.18em;color:var(--fg2);margin-top:6px" id="nav-flash-label">SWITCHING TRACK</div>
+    <div style="font-family:var(--ff-h);font-size:20px;font-weight:700;margin-top:10px" id="nav-flash-artist" style="color:var(--pink)">DOJA CAT</div>
+    <div style="font-family:var(--ff-m);font-size:9px;letter-spacing:.06em;margin-top:4px;color:var(--fg2)">HOLOGRAM SIGNAL — HB_Network</div>
+    <div style="font-family:var(--ff-h);font-size:13px;font-weight:600;margin-top:8px" id="nav-flash-track">HONEY SIGNAL ◈</div>
+    <div style="font-family:var(--ff-m);font-size:9px;color:var(--gold);margin-top:8px" id="nav-flash-pts">+82 MENTE pts 獲得</div>
+  </div>
+</div>
+
+<!-- Banner hack popup -->
+<div id="nav-banner-popup" hidden style="border:1px solid rgba(0,255,200,.35)">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="font-size:22px" id="nbp-icon">🏪</span>
+    <div style="flex:1;min-width:0">
+      <div style="font-family:var(--ff-h);font-size:12px;font-weight:700;color:var(--cyan)" id="nbp-name">天城コーヒー</div>
+      <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2)" id="nbp-role">♗ ハニーバニー / ♔ C.E.O</div>
+    </div>
+    <div style="font-family:var(--ff-m);font-size:9px;color:var(--lime)" id="nbp-dist">3.2km</div>
+  </div>
+  <div class="nav-banner-hack" id="nbp-hack">&gt; AUTO-HACK INITIATED...<br>&gt; BANNER_ID: SHOP_042<br>&gt; COORDS: X:420 Y:190 → MAP PIN追加</div>
+  <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2);margin-top:7px">
+    ♘ スーパーニンジャ: <span style="color:var(--pur);cursor:pointer" onclick="navNinjaSelect()">[TAP] 先物取引対象に追加</span>
+  </div>
+</div>
+
 <!-- ===== DOCK ===== -->
 <div class="dock" id="main-dock">
   <div class="dock-item" onclick="togglePanel('term')">
@@ -377,6 +494,11 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   <div class="dock-item" id="dock-view-btn" onclick="toggleViewPopup(event)">
     <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#5ec860,#2a8830)">🎮</div>
     <div class="dock-label">View</div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-item" onclick="togglePanel('nav')">
+    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#c060f0,#7020b0)">🗺️</div>
+    <div class="dock-label">Nav HUD</div>
   </div>
   <div class="dock-sep"></div>
   <div class="dock-item" onclick="togglePanel('hdna')">
@@ -541,7 +663,14 @@ ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
   qpu:(args)=>{const sub=args[0]||'status';if(sub==='connect')tp(`${tc('Connecting ibmq_tokyo…')}\n${tg('✓ ACTIVE')}  Gate err: 0.0124  Coherence: 98.2μs`);else tp(`${tc('QPU')} ibmq_tokyo: operational\n${td('Campaign day 1/31 — Task 1 ✓')}`);},
   view:(args)=>{const v=args[0];if(!['side','chase','aerial','notes'].includes(v)){tp(te('view: side | chase | aerial | notes'));return;}setGameView(v);tp(tg('→ View: '+v));},
   car:(args)=>{if(args[0]==='model'){cycleCar();tp(tg('→ Car: '+CAR_MODELS[G.carModel]));}else if(args[0]==='color'){const c=args[1];if(!c){tp(td('car color: '+G.carColor));return;}G.carColor=c;document.getElementById('btn-car-model').style.color=c;tp(tg('→ Car color: '+c));}else tp(td('car model: '+CAR_MODELS[G.carModel]+' color: '+G.carColor));},
-  launch:(args)=>{const app=args[0];if(app==='vectorfield'){tp(tg('→ VectorField常時稼働中 · view [side|chase|aerial|notes]'));}else if(app==='hdna'){tp(tg('→ Launching HDNA Browser…'));setTimeout(()=>togglePanel('hdna'),400);}else if(app==='terminal'){tp(tg('→ Launching Terminal…'));setTimeout(()=>togglePanel('term'),400);}else if(app==='folder'){tp(tg('→ Launching Folder…'));setTimeout(()=>togglePanel('fold'),400);}else tp(te('unknown app: '+app));},
+  launch:(args)=>{const app=args[0];if(app==='vectorfield'){tp(tg('→ VectorField常時稼働中 · view [side|chase|aerial|notes]'));}else if(app==='hdna'){tp(tg('→ Launching HDNA Browser…'));setTimeout(()=>togglePanel('hdna'),400);}else if(app==='terminal'){tp(tg('→ Launching Terminal…'));setTimeout(()=>togglePanel('term'),400);}else if(app==='folder'){tp(tg('→ Launching Folder…'));setTimeout(()=>togglePanel('fold'),400);}else if(app==='nav'||app==='navhud'){tp(tg('→ Launching FIKU NAV HUD…'));setTimeout(()=>togglePanel('nav'),400);}else tp(te('unknown app: '+app));},
+  nav:(args)=>{const sub=args[0]||'status';
+    if(sub==='status'){tp(`${tc('FIKU NAV')} Km ${NAV.km}/420  ETA ${document.getElementById('nav-eta')?.textContent||'—'}  MENTE:${NAV.mentePts}pts\n${td('キラール: 白いテスラ '+(NAV.km-NAV.kirarul_km)+'km後方')}`);}
+    else if(sub==='open'){togglePanel('nav');tp(tg('→ NAV HUD opened'));}
+    else if(sub==='skip'){navSkip();}
+    else if(sub==='switch'){navSwitchTrack();}
+    else tp(te('nav: status | open | skip | switch'));
+  },
 };
 function runCommand(raw){const r=ROLES[OS.role],parts=raw.trim().split(/\s+/),cmd=parts[0].toLowerCase();tp(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> ${tc(raw)}`);if(CMDS[cmd])CMDS[cmd](parts.slice(1));else tp(te(`not found: ${cmd}`));}
 function onKey(e){const inp=document.getElementById('tinput');if(e.key==='Enter'){const v=inp.value.trim();if(!v)return;cmdHist.unshift(v);histIdx=-1;inp.value='';runCommand(v);}else if(e.key==='ArrowUp'){histIdx=Math.min(histIdx+1,cmdHist.length-1);inp.value=cmdHist[histIdx]||'';e.preventDefault();}else if(e.key==='ArrowDown'){histIdx=Math.max(histIdx-1,-1);inp.value=histIdx>=0?cmdHist[histIdx]:'';e.preventDefault();}}
@@ -1274,6 +1403,189 @@ function hdnaBookmarks(){
 function initHdna(){if(HDNA.loaded)return;HDNA.loaded=true;hdnaNewTab('pinkpop://home');HDNA.hist=['pinkpop://home'];HDNA.histIdx=0;}
 
 /* ══════════════════════════════════════
+   NAV HUD ENGINE
+   ══════════════════════════════════════ */
+const NAV={
+  km:42, totalKm:420, mentePts:820,
+  kirarul_km:24, // 18km behind ninja
+  trackIdx:0, playing:false, t1pct:0.65,
+  bannerShown:false, bannerIdx:0,
+  skipCost:82,
+  _t1Interval:null, _etaInterval:null, _bannerTimer:null,
+};
+
+const NAV_TRACKS=[
+  {title:'PROXY GHOST',    artist:'HDNA_FX × DarkWave_LA',   src:'🗡️ 盗取 .hdna カード',  color:'var(--pur)',  flashIcon:'⚡🔥', flashArtist:'♘ KEITH APE', flashColor:'#a06dff', pts:64,  bpm:108},
+  {title:'HONEY SIGNAL ◈', artist:'HB_Network × Leonida_FM', src:'🍯 HBリモート挿入',       color:'var(--pink)', flashIcon:'🔥💎', flashArtist:'🎤 DOJA CAT', flashColor:'#ff6eb4', pts:82,  bpm:126},
+];
+
+const NAV_BANNERS=[
+  {icon:'🛡️', name:'NightWatch Security Co.',  role:'♔♕ アクセス専用',  hack:'CORP_SECURITY_01', coords:'X:88  Y:290', dist:3.2,  km:45,  ninjaOk:false},
+  {icon:'🚚', name:'ZenRoute Transport',        role:'♘ 先物取引対象可', hack:'TRANSPORT_NET_02', coords:'X:200 Y:220', dist:7.1,  km:120, ninjaOk:true},
+  {icon:'🏟️', name:'Leonida eSports Arena',    role:'全役職エントリー', hack:'ESPORTS_ARENA_03', coords:'X:310 Y:160', dist:14.5, km:200, ninjaOk:false},
+  {icon:'🏪', name:'South Beach SuperMart',     role:'♗ ハニーバニー監視', hack:'SUPERMART_HB_04', coords:'X:390 Y:110', dist:21.0, km:280, ninjaOk:false},
+  {icon:'☕', name:'天城コーヒー',              role:'♗ / ♔ アクセス可', hack:'SHOP_042',         coords:'X:420 Y:190', dist:3.2,  km:42,  ninjaOk:false},
+];
+
+function navDrawMap(){
+  const cv=document.getElementById('nav-map');if(!cv)return;
+  const W=cv.clientWidth||260, H=120;
+  cv.width=W*devicePixelRatio; cv.height=H*devicePixelRatio;
+  const ctx=cv.getContext('2d'); ctx.scale(devicePixelRatio,devicePixelRatio);
+  // bg
+  ctx.fillStyle='#000814'; ctx.fillRect(0,0,W,H);
+  // grid lines
+  ctx.strokeStyle='rgba(0,200,192,.07)'; ctx.lineWidth=1;
+  for(let x=0;x<W;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=20){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // route line
+  const p1={x:14,y:H-14}, p2={x:W-14,y:14};
+  const grad=ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
+  grad.addColorStop(0,'rgba(0,200,192,.8)'); grad.addColorStop(1,'rgba(160,109,255,.8)');
+  ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(p2.x,p2.y);
+  ctx.strokeStyle=grad; ctx.lineWidth=2; ctx.stroke();
+  // traveled portion
+  const prog=NAV.km/NAV.totalKm;
+  const mx=p1.x+(p2.x-p1.x)*prog, my=p1.y+(p2.y-p1.y)*prog;
+  ctx.beginPath(); ctx.moveTo(p1.x,p1.y); ctx.lineTo(mx,my);
+  ctx.strokeStyle='rgba(160,109,255,.95)'; ctx.lineWidth=3; ctx.stroke();
+  // banners on route
+  NAV_BANNERS.forEach(b=>{
+    const bp=b.km/NAV.totalKm;
+    const bx=p1.x+(p2.x-p1.x)*bp, by=p1.y+(p2.y-p1.y)*bp;
+    ctx.beginPath(); ctx.arc(bx,by,4,0,Math.PI*2);
+    ctx.fillStyle=bp<prog?'rgba(0,200,192,.5)':'rgba(245,197,24,.7)'; ctx.fill();
+  });
+  // キラール Tesla (white dot, behind ninja)
+  const kp=(NAV.kirarul_km)/NAV.totalKm;
+  const kx=p1.x+(p2.x-p1.x)*kp, ky=p1.y+(p2.y-p1.y)*kp;
+  ctx.beginPath(); ctx.arc(kx,ky,5,0,Math.PI*2);
+  ctx.fillStyle='rgba(255,80,100,.8)'; ctx.fill();
+  ctx.strokeStyle='rgba(255,80,100,.4)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(kx,ky,8,0,Math.PI*2); ctx.stroke();
+  // スーパーニンジャ (purple dot)
+  ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2);
+  ctx.fillStyle='var(--pur)'; ctx.fillStyle='#a06dff'; ctx.fill();
+  ctx.shadowColor='#a06dff'; ctx.shadowBlur=10;
+  ctx.beginPath(); ctx.arc(mx,my,5,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  // labels
+  ctx.font='bold 8px Space Mono,monospace'; ctx.textBaseline='middle';
+  ctx.fillStyle='rgba(0,200,192,.9)'; ctx.textAlign='center';
+  ctx.fillText('LS',p1.x,p1.y-9);
+  ctx.fillStyle='rgba(160,109,255,.9)';
+  ctx.fillText('VC',p2.x,p2.y-9);
+}
+
+function navUpdateUI(){
+  const pts=document.getElementById('nav-mente-pts'); if(pts) pts.textContent=NAV.mentePts;
+  const km=document.getElementById('nav-km'); if(km) km.textContent=NAV.km;
+  const remaining=NAV.totalKm-NAV.km, spd=120; // km/h
+  const minLeft=Math.round(remaining/spd*60);
+  const eta=document.getElementById('nav-eta');
+  if(eta) eta.textContent='ETA '+Math.floor(minLeft/60)+'h '+String(minLeft%60).padStart(2,'0')+'m';
+  const ks=document.getElementById('nav-kiraru-status');
+  if(ks){const d=NAV.km-NAV.kirarul_km; ks.textContent='👁️ 白いテスラ: '+(d>0?d:'??')+'km後方 ['+(d<10?'⚠️ 接近中':'追跡中')+']';}
+  navDrawMap();
+}
+
+function navT1Tick(){
+  NAV.t1pct+=0.004; if(NAV.t1pct>1) NAV.t1pct=0;
+  const bar=document.getElementById('nav-t1-bar');
+  if(bar) bar.style.width=(NAV.t1pct*100)+'%';
+  const totalSec=252; const cur=Math.round(NAV.t1pct*totalSec);
+  const pos=document.getElementById('nav-t1-pos');
+  if(pos) pos.textContent=Math.floor(cur/60)+':'+String(cur%60).padStart(2,'0');
+  if(NAV.t1pct>=1) navSwitchTrack();
+}
+
+function navSwitchTrack(){
+  const next=(NAV.trackIdx+1)%NAV_TRACKS.length;
+  const tr=NAV_TRACKS[next];
+  // fire flash
+  const fl=document.getElementById('nav-flash');
+  const hb=document.getElementById('nav-hologram-box');
+  const fi=document.getElementById('nav-flash-icon');
+  const fa=document.getElementById('nav-flash-artist');
+  const ft=document.getElementById('nav-flash-track');
+  const fp=document.getElementById('nav-flash-pts');
+  if(fl&&hb&&fi&&fa&&ft&&fp){
+    fi.textContent=tr.flashIcon;
+    fa.textContent=tr.flashArtist; fa.style.color=tr.flashColor;
+    ft.textContent=tr.title;
+    fp.textContent='+'+tr.pts+' MENTE pts 獲得';
+    hb.style.borderColor=tr.flashColor;
+    hb.style.boxShadow='0 0 60px '+tr.flashColor;
+    fl.hidden=false; fl.classList.add('show');
+    setTimeout(()=>{fl.classList.remove('show'); setTimeout(()=>{fl.hidden=true;},150);},820);
+  }
+  NAV.trackIdx=next; NAV.t1pct=0; NAV.mentePts+=tr.pts;
+  const t1=NAV_TRACKS[NAV.trackIdx], t2=NAV_TRACKS[(NAV.trackIdx+1)%NAV_TRACKS.length];
+  const ti=document.getElementById('nav-t1-title'); if(ti) ti.textContent=t1.title;
+  const t1a=document.getElementById('nav-t1'); if(t1a) t1a.style.borderColor=t1.color.includes('var')?'rgba(160,109,255,.45)':'rgba(255,110,180,.45)';
+  navUpdateUI();
+  // terminal log
+  tp(td('⚡ TRACK SWITCH: '+t1.title+' | +'+tr.pts+' MENTE pts | BPM:'+t1.bpm));
+}
+
+function navSkip(){
+  if(NAV.mentePts<NAV.skipCost){
+    tp(td('⛔ MENTEポイント不足: '+NAV.mentePts+' / '+NAV.skipCost+' 必要'));return;
+  }
+  NAV.mentePts-=NAV.skipCost;
+  NAV.km=Math.min(NAV.totalKm, NAV.km+40);
+  NAV.kirarul_km=Math.min(NAV.km-5, NAV.kirarul_km+38);
+  navUpdateUI();
+  tp(td('⏭️ 早送り: -'+NAV.skipCost+' MENTEポイント | Km '+NAV.km+' に移動'));
+  navCheckBanners();
+}
+
+function navNinjaSelect(){
+  const b=NAV_BANNERS[NAV.bannerIdx];
+  if(!b)return;
+  NAV.mentePts+=120;
+  document.getElementById('nav-banner-popup').hidden=true;
+  navUpdateUI();
+  tp(td('♘ 先物取引対象追加: '+b.name+' | COORDS:'+b.coords+' | +120 MENTE pts'));
+  tp(td('📊 FIKU先物: '+b.name+' → Los Santos Exchange に登録'));
+}
+
+function navBannerInteract(){
+  const b=NAV_BANNERS[NAV.bannerIdx];
+  if(!b)return;
+  if(OS.role==='ninja'&&b.ninjaOk){navNinjaSelect();}
+  else{document.getElementById('nav-banner-popup').hidden=true; navUpdateUI();}
+}
+
+function navCheckBanners(){
+  const nearby=NAV_BANNERS.filter(b=>Math.abs(b.km-NAV.km)<6);
+  if(nearby.length>0 && !NAV.bannerShown){
+    NAV.bannerShown=true;
+    const b=nearby[0]; NAV.bannerIdx=NAV_BANNERS.indexOf(b);
+    const pop=document.getElementById('nav-banner-popup');
+    document.getElementById('nbp-icon').textContent=b.icon;
+    document.getElementById('nbp-name').textContent=b.name;
+    document.getElementById('nbp-role').textContent=b.role;
+    document.getElementById('nbp-dist').textContent=b.dist+'km';
+    document.getElementById('nbp-hack').innerHTML=
+      '&gt; AUTO-HACK INITIATED...<br>&gt; BANNER_ID: '+b.hack+'<br>&gt; COORDS: '+b.coords+' → MAP PIN追加';
+    pop.hidden=false;
+    NAV._bannerTimer=setTimeout(()=>{pop.hidden=true; NAV.bannerShown=false;},7000);
+    tp(td('🏪 バナー検出: '+b.name+' | '+b.hack+' | AUTO-HACK実行中'));
+  }
+}
+
+function navStart(){
+  navDrawMap(); navUpdateUI();
+  NAV._t1Interval=setInterval(navT1Tick, 400);
+  NAV._etaInterval=setInterval(()=>{
+    NAV.km=Math.min(NAV.totalKm, NAV.km+1);
+    NAV.kirarul_km=Math.min(NAV.km-5, NAV.kirarul_km+1);
+    navUpdateUI(); navCheckBanners();
+  }, 3000);
+}
+
+/* ══════════════════════════════════════
    BUBBLES
    ══════════════════════════════════════ */
 const cv=document.getElementById('bcanvas');
@@ -1293,6 +1605,7 @@ new ResizeObserver(resizeBubbles).observe(cv);
   tp(tc('PinkPop OS v1.0 — cure-r57 · Virtual Unity Desktop'));
   tp(td('MENTE: '+OS.mente.toFixed(3)+' | ♔ C.E.O | Amagi Active'));
   tp(td('🎮 VectorField 常時稼働中 | Dockから各アプリを起動'));
+  tp(td('🗺️ FIKU NAV: ♘ Los Santos → Vice City | nav コマンドで起動'));
   tp(td('view [side|chase|aerial|notes] | car [model|color]'));
   tp(td('────────────────────────────'));
   // Start VectorField as background immediately
@@ -1301,6 +1614,9 @@ new ResizeObserver(resizeBubbles).observe(cv);
   initDrag('fp-term','fpbar-term');
   initDrag('fp-fold','fpbar-fold');
   initDrag('fp-hdna','fpbar-hdna');
+  initDrag('fp-nav','fpbar-nav');
+  // Start Nav engine
+  navStart();
   requestAnimationFrame(animBubbles);
 })();
 </script>
