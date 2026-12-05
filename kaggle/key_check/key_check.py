@@ -9,6 +9,10 @@ Runs as a private Kaggle script with internet on. Reads, if attached
     IBM_QUANTUM_INSTANCE   instance (CRN)
     MAPBOX_ACCESS_TOKEN    Mapbox access token (public "pk." is enough; never the
                            account password)
+    GEMINI_CANDY_FLASH__API_KEY
+                           the key Sonnet-Score maintains for the Candy Flash lane.
+                           For now its value is the literal "Placeholder": the lane
+                           runs on synthetic data and no call is made with it.
 Writes to /kaggle/working:
     key_check.json   per service: ok / skipped / error, HTTP status, model list,
                      token usage of a one-line test call. Never a key or the CRN.
@@ -167,15 +171,28 @@ def check_ibm(token: str | None, instance: str | None, taken_at: str) -> tuple[d
     return {"status": "ok", "backends": len(rows)}, snap
 
 
+def check_candy(value: str | None) -> dict:
+    """Mode only (same rule as ppc_sdk/candy.py); the Placeholder lane makes no call."""
+    if not value or not value.strip():
+        return {"status": "skipped", "why": "secret GEMINI_CANDY_FLASH__API_KEY not attached", "mode": "synthetic"}
+    v = value.strip()
+    if v == "Placeholder":
+        return {"status": "ok", "key": "placeholder", "mode": "synthetic"}
+    if v.startswith("AIza") and len(v) == 39:
+        return {"status": "ok", "key": "gemini", "mode": "live", "note": "live lane not wired yet; not called"}
+    return {"status": "error", "key": "invalid", "mode": "synthetic"}
+
+
 def main() -> None:
     taken_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     token, instance = secret("IBM_QUANTUM_TOKEN"), secret("IBM_QUANTUM_INSTANCE")
     ibm, snap = check_ibm(token, instance, taken_at)
     gemini_key, mapbox_token = secret("GEMINI_API_KEY"), secret("MAPBOX_ACCESS_TOKEN")
+    candy_key = secret("GEMINI_CANDY_FLASH__API_KEY")
     report = {"taken_at": taken_at, "gemini": check_gemini(gemini_key), "ibm": ibm,
-              "mapbox": check_mapbox(mapbox_token)}
+              "mapbox": check_mapbox(mapbox_token), "candy_flash": check_candy(candy_key)}
     text = json.dumps(report, indent=2, ensure_ascii=False)
-    for s in (token, instance, gemini_key, mapbox_token):  # last guard: nothing secret leaves the notebook
+    for s in (token, instance, gemini_key, mapbox_token, candy_key if candy_key != "Placeholder" else None):  # last guard: nothing secret leaves the notebook
         assert not s or s not in text
     with open(f"{OUT}/key_check.json", "w") as fh:
         fh.write(text + "\n")

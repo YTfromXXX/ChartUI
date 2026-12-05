@@ -8,16 +8,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root { --ink:#0b0b0b; --paper:#ffffff; --mute:#5c5c5c; --line:#d0d0d0; --soft:#f2f2f2;
-  --bar:#14212b; --bar-ink:#ffffff; --bar-mute:#9fb1bd; --bar-line:#2a3b47; --accent:#3f63f2; --map:#f3f3f1; --road:#f2a65e; --border:#c4c4c4; }
+  --bar:#ffffff; --bar-ink:#0b0b0b; --bar-mute:#5c5c5c; --bar-line:#d0d0d0; --accent:#3f63f2; --map:#f3f3f1; --road:#f2a65e; --border:#c4c4c4; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ink:#f4f4f4; --paper:#0b0b0b; --mute:#a3a3a3; --line:#3a3a3a; --soft:#191919;
-  --bar:#0c151b; --bar-line:#25333d; --accent:#7d96ff; --map:#1a1d20; --road:#c47c3c; --border:#4a4a4a; } }
+  --bar:#0b0b0b; --bar-ink:#f4f4f4; --bar-mute:#a3a3a3; --bar-line:#3a3a3a; --accent:#7d96ff; --map:#1a1d20; --road:#c47c3c; --border:#4a4a4a; } }
 :root[data-theme="dark"] { --ink:#f4f4f4; --paper:#0b0b0b; --mute:#a3a3a3; --line:#3a3a3a; --soft:#191919;
-  --bar:#0c151b; --bar-line:#25333d; --accent:#7d96ff; --map:#1a1d20; --road:#c47c3c; --border:#4a4a4a; }
+  --bar:#0b0b0b; --bar-ink:#f4f4f4; --bar-mute:#a3a3a3; --bar-line:#3a3a3a; --accent:#7d96ff; --map:#1a1d20; --road:#c47c3c; --border:#4a4a4a; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 "IBM Plex Sans JP", system-ui, sans-serif; }
 button, input, textarea { font:inherit; color:inherit; }
 .mono { font-family:"IBM Plex Mono", ui-monospace, monospace; }
-header { display:flex; gap:14px; align-items:center; padding:8px 16px; background:var(--bar); color:var(--bar-ink); flex-wrap:wrap; }
+header { display:flex; gap:14px; align-items:center; padding:8px 16px; background:var(--bar); color:var(--bar-ink); flex-wrap:wrap; border-bottom:1px solid var(--line); }
+/* a row of plaster moulds under the header (motif only) */
+.molds { height:9px; background:var(--line); border-bottom:1px solid var(--line);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9'%3E%3Crect x='1.5' y='1' width='23' height='7' rx='3.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M5 6 L8 3 L10 5 L13 2.5 L15 5 L18 3 L21 6' fill='none' stroke='%23000' stroke-width='.9'/%3E%3C/svg%3E") repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9'%3E%3Crect x='1.5' y='1' width='23' height='7' rx='3.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3Cpath d='M5 6 L8 3 L10 5 L13 2.5 L15 5 L18 3 L21 6' fill='none' stroke='%23000' stroke-width='.9'/%3E%3C/svg%3E") repeat-x; }
+.hkeys { order:4; display:flex; gap:6px; align-items:center; flex-wrap:wrap; min-width:0; }
+@media (max-width:520px) { #candyChip { display:none; } }
+.chip { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--bar-line); background:var(--bar); color:var(--bar-ink); border-radius:999px; padding:3px 10px; font-size:12.5px; white-space:nowrap; cursor:pointer; }
+.chip .dot { width:8px; height:8px; border-radius:50%; border:1.5px solid var(--bar-mute); }
+#gKeyBtn[data-state="gemini"] .dot { background:var(--accent); border-color:var(--accent); }
+#gKeyBtn[data-state="placeholder"] .dot { background:var(--bar-mute); }
+#candyChip { cursor:default; color:var(--bar-mute); border-style:dashed; }
+.keypanel { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; padding:14px 16px; border-bottom:1px solid var(--line); background:var(--soft); }
+.keypanel[hidden] { display:none; }
+.keypanel h3 { margin:0 0 4px; font:600 13px "IBM Plex Mono", monospace; overflow-wrap:anywhere; }
+.keypanel p { margin:4px 0 8px; font-size:13px; }
+.field { flex:1 1 180px; min-width:0; padding:5px 8px; border:1px solid var(--ink); background:var(--paper); }
+#gOut.bad::before, #bOut.bad::before { content:"NG  "; font-weight:700; }
+/* BIP-only entry */
+.steps { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:0; padding:0; margin:14px 0 6px; border:1px solid var(--line); }
+.steps li { padding:8px 10px; border-right:1px solid var(--line); font-size:12.5px; color:var(--mute); }
+.steps li:last-child { border-right:0; }
+.steps li b { display:block; font-size:14px; }
+.steps li.done { color:var(--ink); background:var(--soft); }
+.steps li.done b::after { content:" ✓"; }
+.steps li.active { color:var(--ink); box-shadow:inset 0 -3px 0 var(--accent); }
+.bipgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin:10px 0 14px; }
+.bipgrid h2 { margin-top:0; }
 .logo { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--bar-ink); }
 .logo svg { background:var(--accent); color:#fff; border-radius:6px; padding:3px; }
 .logo b { font:600 17px/1 "IBM Plex Sans JP", sans-serif; }
@@ -30,7 +57,7 @@ header { display:flex; gap:14px; align-items:center; padding:8px 16px; backgroun
 form.bar { order:2; flex:1 1 320px; display:flex; gap:6px; min-width:0; }
 form.bar input { flex:1; min-width:0; padding:6px 10px; border:1px solid var(--bar-line); background:#0000; color:var(--bar-ink); border-radius:4px; }
 form.bar .btn.solid { background:var(--accent); color:#fff; border-color:var(--accent); border-radius:4px; }
-#theme { order:4; background:none; color:var(--bar-ink); border:1px solid var(--bar-line); border-radius:4px; }
+#theme { order:5; background:none; color:var(--bar-ink); border:1px solid var(--bar-line); border-radius:4px; }
 /* sidebar: page list in the manner of a layer panel */
 .shell { display:grid; grid-template-columns:290px minmax(0,1fr); min-height:calc(100vh - 52px); }
 #side { border-right:1px solid var(--line); display:flex; flex-direction:column; min-width:0; background:var(--paper); }
@@ -141,10 +168,30 @@ dt { color:var(--mute); } dd { margin:0; }
   <nav class="hnav" aria-label="よく使うページ">
     <button type="button" data-go="sonnet://carnav/map">地図</button>
     <button type="button" data-go="sonnet://keys/">鍵</button>
-    <button type="button" data-go="sonnet://simulate/">入場</button>
+    <button type="button" data-go="sonnet://pass/bip">BIP 入場</button>
   </nav>
+  <div class="hkeys">
+    <button class="chip" id="gKeyBtn" type="button" aria-expanded="false" aria-controls="keyPanel" title="あなたの GEMINI_API_KEY（このページのメモリだけ）"><span class="dot"></span>Gemini 鍵 <span id="gKeyHint" class="mono">未設定</span></button>
+    <span class="chip mono" id="candyChip" title="GEMINI_CANDY_FLASH__API_KEY は Sonnet-Score 側で保守。値はブラウザに来ません">Candy Flash · Placeholder</span>
+  </div>
   <button class="btn" id="theme" type="button" aria-label="表示テーマを切り替え">◐</button>
 </header>
+<div class="keypanel" id="keyPanel" hidden>
+  <div>
+    <h3>GEMINI_API_KEY — あなたの鍵</h3>
+    <p>Sonnet を自分で拡張するための鍵です。このページのメモリにだけ置き、保存も楽譜への記録もしません（再読み込みで消えます）。身元の証明には使いません。身元は σ2 の鍵です。</p>
+    <div class="row"><input id="gKey" class="field mono" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… または Placeholder" aria-label="GEMINI_API_KEY">
+      <button class="btn solid" type="button" id="gUse">使う</button><button class="btn" type="button" id="gClear">消す</button><button class="btn" type="button" id="gCheck">接続確認</button></div>
+    <p class="mono note" id="gOut" aria-live="polite">「接続確認」を押したときだけ、Google の Gemini にだけ送ります。</p>
+  </div>
+  <div>
+    <h3>GEMINI_CANDY_FLASH__API_KEY — Sonnet-Score 管理</h3>
+    <p>Sonnet-Score 側で保守する鍵です。値はブラウザに届かず、ここには状態だけが出ます。</p>
+    <p class="mono">Placeholder · 合成データ · api v2.0</p>
+    <p class="note">Placeholder の間、Candy Flash の記録は σ2 の鍵 ID から作った合成データです（Python の <span class="mono">ppc_sdk/candy.py</span> と同じ値。計測値ではありません）。</p>
+  </div>
+</div>
+<div class="molds" aria-hidden="true"></div>
 <div class="shell">
 <nav id="side" aria-label="ページ一覧">
   <div class="stabs"><b>ページ</b><span>楽譜</span></div>
@@ -197,6 +244,7 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="sigma2.js" onerror="window.Sigma2=null"></script>
 <script src="status_art.data.js" onerror="window.SONNET_STATUS_ART=null"></script>
 <script src="map.js" onerror="window.MapView=null"></script>
+<script src="candy.js" onerror="window.Candy=null"></script>
 <script>
 "use strict";
 /* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
@@ -645,7 +693,7 @@ const Keys = (() => {
       say(`OK：鍵 ${await Sigma2.verifyScore(s, trust.length ? trust : null)} の署名です。`);
     });
   }
-  return { page, mount, get key() { return key; } };
+  return { page, mount, use(k) { key = k; }, get key() { return key; } };
 })();
 window.Keys = Keys;
 
@@ -659,6 +707,7 @@ const I = {
   door: '<path d="M5 17 V3 H14 V17 M3 17 H16" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11.5" cy="10" r="1" fill="currentColor"/>',
   ocarina: '<path d="M2 11 C4 6 13 5 18 9 C19 11 14 14 9 14 C5 14 1 13 2 11Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="10.5" r="1" fill="currentColor"/><circle cx="11" cy="9.5" r="1" fill="currentColor"/>',
   map: '<path d="M2 5 L7 3 L13 5 L18 3 V15 L13 17 L7 15 L2 17Z M7 3 V15 M13 5 V17" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+  bip: '<path d="M3 10 C5 5 14 4 18 8 C19 11 14 14 9 14 C5 14 2 13 3 10Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 17 H14" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.5"/>',
   key: '<circle cx="6.5" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 10 H18 M15 10 V13 M17 10 V12" stroke="currentColor" stroke-width="1.6"/>',
 };
 const SIDE = [
@@ -666,13 +715,13 @@ const SIDE = [
   ["sonnet://poppass/board", "Pop Pass", "poppass-board", I.seat], ["sonnet://league/", "リーグ", "campaign-league", I.trophy],
   ["sonnet://kaggle/notebook", "ノートブック", "kaggle-notebook", I.book], ["sonnet://simulate/", "入場シミュ", "pass-simulate", I.door],
   ["sonnet://carnav/ocarina", "オカリナ", "carnav-ocarina", I.ocarina], ["sonnet://carnav/map", "カーナビ地図", "carnav-map", I.map],
-  ["sonnet://keys/", "署名の鍵", "sigma2-keys", I.key],
+  ["sonnet://keys/", "署名の鍵", "sigma2-keys", I.key], ["sonnet://pass/bip", "BIP 入場", "bip-entry", I.bip],
 ];
 function drawSide() {
   $("pageList").innerHTML = SIDE.map(([u, n, id, ic]) => `<li><button type="button" data-go="${u}"><span class="car">▶</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg><span class="nm">${esc(n)}</span><span class="id mono">${id}</span></button></li>`).join("");
   $("pageCount").textContent = `${SIDE.length}/${SIDE.length}`;
   const data = [["entry_cases", window.SONNET_ENTRY_CASES], ["notebook", window.SONNET_NOTEBOOK], ["ocarina", window.SONNET_OCARINA],
-    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView]];
+    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["candy", window.Candy]];
   $("dataList").innerHTML = data.map(([n, v]) => `<span class="mono">${v ? "✓" : "—"} ${n}</span>`).join(" · ");
 }
 function sideState(cur) {
@@ -710,6 +759,7 @@ const PAGES = {
       ${tile("CAR-NAV", "オカリナ・モニター", "車輪と雨音に反応する 12 穴オカリナ", "sonnet://carnav/ocarina")}
       ${tile("σ2", "署名の鍵", "自分の端末で作る Ed25519 鍵と BIP39 バックアップ", "sonnet://keys/")}
       ${tile("MAP", "カーナビ地図", "サンドボックス都市と毎週の保守ルート（410）", "sonnet://carnav/map")}
+      ${tile("BIP", "BIP だけで入場", "チケットなし・12 語の鍵で練習モード", "sonnet://pass/bip")}
     </div>`,
   "sonnet://iqpar/scorecard": () => `
     <h1>IQ Par スコアカード</h1><p class="lede">本日の広告（TOTAL 16 / PAR 18）。ホール＝オンボーディング課題。</p>
@@ -729,6 +779,7 @@ const PAGES = {
   "sonnet://simulate/": simulatePage,
   "sonnet://carnav/ocarina": () => Ocarina.page(),
   "sonnet://keys/": () => Keys.page(),
+  "sonnet://pass/bip": () => window.Candy ? Candy.bip.page() : `<h1>BIP 入場</h1><p class="verdict">candy.js を読み込めませんでした。</p>`,
   "sonnet://carnav/map": () => window.MapView ? MapView.page() : `<h1>カーナビ地図</h1><p class="verdict">map.js を読み込めませんでした。</p>`,
 };
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
@@ -867,6 +918,7 @@ function navigate(raw, kind = "visit") {
   if (current === "sonnet://keys/") Keys.mount();
   if (isLogin) mountLogin(url);
   if (current === "sonnet://carnav/map" && window.MapView) MapView.mount();
+  if (current === "sonnet://pass/bip" && window.Candy) Candy.bip.mount();
   sideState(isLogin ? "login" : current);
   act(kind === "login" ? { action: "login", ok: loginOk } : kind === "home" ? { action: "home" } : { action: "nav", url });
   redraw();
@@ -954,6 +1006,7 @@ $("theme").addEventListener("click", () => {
 { const th = store.get("sonnet.theme"); if (th) document.documentElement.dataset.theme = th; }
 drawSide();
 setInterval(redraw, 2000);
+if (window.Candy) Candy.mountHeader();
 navigate("sonnet://home/");
 </script>
 </body>

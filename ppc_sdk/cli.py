@@ -748,6 +748,17 @@ def cmd_status_art(args) -> int:
     return 0
 
 
+def cmd_candy(args) -> int:
+    from . import candy
+    if args.action == "status":
+        print(json.dumps(candy.lane(), indent=2))
+    elif args.action == "synth":
+        print(json.dumps(candy.synthetic(args.key_id, args.n), indent=2, ensure_ascii=False))
+    else:
+        print(json.dumps(candy.practice_entry(args.key_id), indent=2, ensure_ascii=False))
+    return 0
+
+
 def sonnettab_dump_maintenance() -> str:
     from . import sonnettab, status_art
     return sonnettab.dumps(status_art.MAINTENANCE)
@@ -896,6 +907,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("action", choices=("data", "svg", "maintenance"))
     p.add_argument("--out", help="data: .js file · svg: directory")
     p.set_defaults(func=cmd_status_art)
+    p = sub.add_parser("candy", help="Gemini keys: lane mode, Placeholder synthetic records, BIP-only entry")
+    p.add_argument("action", choices=("status", "synth", "bip"))
+    p.add_argument("key_id", nargs="?", default="0000000000000000", help="σ2 key id (16 hex)")
+    p.add_argument("-n", type=int, default=3)
+    p.set_defaults(func=cmd_candy)
     p = sub.add_parser("input", help="check a ppcinput/1 document")
     p.add_argument("file", nargs="?")
     p.add_argument("--json", action="store_true")

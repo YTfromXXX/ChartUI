@@ -301,3 +301,31 @@
 - テスト：
   - `tests/backend/test_pass_browser.py`：CORS の許可と拒否、実サーバー 2 台を立てたブラウザ送信で 201 → 200 → 使用済み 403、許可外ホストの拒否。
   - `tests/backend/test_map_page.py`
+
+### 2 つの Gemini 鍵・白基調ヘッダー・BIP だけの入場（12/05）
+- 鍵の役割分担（`ppc_sdk/candy.py`、ブラウザ版 `desktop/sonnet/candy.js`）：
+  - `GEMINI_API_KEY`：プレイヤー自身の鍵（Sonnet を自分で拡張する用）。
+    - ヘッダーの「Gemini 鍵」から入れる。
+    - ページのメモリにだけ置く。localStorage・IndexedDB・楽譜・アドレス欄には書かない。再読み込みで消える。
+    - 外に出るのは「接続確認」を押したときだけで、送り先は Google の Gemini（`x-goog-api-key` ヘッダー）に限る。
+  - `GEMINI_CANDY_FLASH__API_KEY`：Sonnet-Score 側で保守する Candy Flash 用の鍵。
+    - 旧 ChartUI の `add_gemini_flash_key`（`cure_oracle/sonnet_score_public_engine.py`、api v2.0）の後継として置く。
+    - 値はブラウザに届かない。ブラウザに出るのは状態だけ。
+    - リポジトリ内にこの名前の環境変数は無かった（検索で確認）。今回新しく定めた。
+- Placeholder の規則：
+  - Candy Flash の鍵の値が `Placeholder`（または未設定）の間は、合成データで動かす。
+  - 合成データは σ2 の鍵 ID から `sha256("gemini-candy-flash/2.0\0<key_id>\0<i>")` で作る。
+  - 形式は GeminiFlashKey と同じ（key_id `synthetic-…`、player_id `bip:<key_id>`、benchmark_score 0.700–0.990、event_type、tick）に `synthetic: true` と `source: "Placeholder"` を加える。
+  - Python とブラウザで同じ値になる（テストで確認）。計測値ではない。
+- Kaggle：`key_check.py` に `candy_flash` を追加した。状態だけを出し、値は出さない。
+  - `Placeholder` なら mode=synthetic で、外部への呼び出しはしない。
+- CLI：`python -m ppc_sdk candy status|synth|bip <key_id>`
+- ヘッダー：
+  - 白基調に戻した。暗いテーマでは黒基調。
+  - 下端に石膏型の列をかたどった細い帯を入れた（オカリナ工房の写真から借りた模様の発想のみで、写真は使っていない）。
+- BIP だけの入場 `sonnet://pass/bip`（練習モード・席なし）：
+  - 工程：1 粘土（単語）→ 2 成形（鍵）→ 3 穴あけ（鍵 ID から決めた 10 穴の指紋）→ 4 型に並べる（端末への保存は任意）→ 5 試奏（署名・検証・Candy Flash の合成記録）→ 6 本番へ（チケットで席に登録）。
+  - 工程名はオカリナづくりにたとえたもので、暗号の処理そのものは σ2。
+  - できないこと：席に座る、POST /keys（チケットのチャレンジが必要）、ラウンドの成績。
+  - 作った鍵は「署名の鍵」ページとチケット入場にそのまま引き継ぐ。
+- テスト：`tests/backend/test_candy.py`（規則・形式・Python とブラウザの一致・自分の鍵が保存されないこと・送り先・BIP の工程）。
