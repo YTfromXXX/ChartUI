@@ -49,6 +49,21 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
   border:1px solid var(--brd2);border-radius:12px;
   backdrop-filter:blur(28px);padding:8px;display:flex;flex-direction:column;gap:4px;
   box-shadow:0 8px 32px rgba(0,0,0,.6);}
+/* ── Phase X ── */
+.phasex-btn{
+  background:linear-gradient(135deg,rgba(255,160,50,.18),rgba(255,80,120,.12))!important;
+  border:1px solid rgba(255,160,50,.5)!important;
+  color:var(--gold)!important;letter-spacing:.08em;
+  animation:phasex-pulse 2.2s ease-in-out infinite;
+}
+.phasex-btn.fired{opacity:.38;animation:none;cursor:default;pointer-events:none;}
+@keyframes phasex-pulse{0%,100%{box-shadow:0 0 5px rgba(255,160,50,.18);}50%{box-shadow:0 0 16px rgba(255,160,50,.65),0 0 6px rgba(255,80,120,.3);}}
+@keyframes phasex-flash{0%{opacity:.85;}100%{opacity:0;}}
+/* ── view-popup MAP NAV row ── */
+.vp-mapnav-btn{
+  background:radial-gradient(ellipse at 30% 25%,rgba(200,160,255,.14),rgba(10,5,25,.7))!important;
+  border:1px solid rgba(160,109,255,.35)!important;color:rgba(190,160,255,.9)!important;
+}
 /* ── Game overlays ── */
 #game-hint{position:fixed;bottom:84px;right:16px;z-index:3;
   font-family:var(--ff-m);font-size:9px;color:rgba(255,255,255,.4);
@@ -324,6 +339,7 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
 
 <header class="sbar">
   <span class="sbar-logo">🌸 PinkPop OS</span>
+  <span id="ver-badge" style="font-family:var(--ff-m);font-size:8px;color:var(--fg3);margin-left:2px;letter-spacing:.06em;transition:color .6s">cure-S1-r57</span>
   <div class="sbar-sep"></div>
   <div class="mente-wrap">
     <span class="mente-lbl">MENTE</span>
@@ -416,9 +432,24 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
     <div class="wbtn"    id="btn-view-notes"  onclick="setGameView('notes');updateViewBtns()" >📋 Notes</div>
   </div>
   <div style="height:1px;background:var(--brd);margin:4px 0"></div>
+  <!-- ── MAP NAV section ── -->
+  <div style="font-family:var(--ff-m);font-size:9px;color:var(--fg2);text-transform:uppercase;letter-spacing:.1em;padding:2px 4px 2px">Navigation</div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap">
+    <div class="wbtn vp-mapnav-btn" id="btn-vp-mapnav"
+      onclick="togglePanel('mapnav');document.getElementById('view-popup').hidden=true">◈ MAP NAV</div>
+    <div class="wbtn" id="btn-vp-fikunav"
+      onclick="togglePanel('nav');document.getElementById('view-popup').hidden=true">🗺️ FIKU NAV</div>
+  </div>
+  <div style="height:1px;background:var(--brd);margin:4px 0"></div>
   <div style="display:flex;gap:4px;align-items:center">
     <div class="wbtn" id="btn-car-model" onclick="cycleCar()" style="color:var(--mc)">🏎 Maestro</div>
     <div class="wbtn" id="btn-game-pause" onclick="toggleGamePause()">⏸ Pause</div>
+  </div>
+  <div style="height:1px;background:var(--brd);margin:4px 0"></div>
+  <!-- ── Phase X ── -->
+  <div style="display:flex;gap:4px">
+    <div class="wbtn phasex-btn" id="btn-phasex"
+      onclick="phaseXActivate();this.classList.add('fired')" title="Phase X: cure-S2 発火">❤️‍🔥 PHASE X</div>
   </div>
 </div>
 
@@ -667,7 +698,7 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
    OS Core
    ══════════════════════════════════════ */
 const PHI=1.6180339887, AMAGI=0.820, TARGET=PHI*Math.SQRT2;
-const OS={mente:0.82,role:'ceo',curApp:'term',folderPath:[],folderSel:-1,view:'grid',theme:'cockpit'};
+const OS={mente:0.82,role:'ceo',curApp:'term',folderPath:[],folderSel:-1,view:'grid',theme:'cockpit',phaseX:false};
 const ROLES={
   ceo:{piece:'♔',name:'C.E.O',color:'#f5c518'},cio:{piece:'♕',name:'C.I.O',color:'#ff6eb4'},
   cto:{piece:'♖',name:'C.T.O',color:'#00c8c0'},hb:{piece:'♗',name:'ハニーバニー',color:'#4fffb0'},
@@ -820,7 +851,8 @@ ${td('  fiku &lt;shape&gt;')}              ${td('  role [list|switch &lt;name&gt
 ${td('  qpu [connect|status]')}        ${td('  theme &lt;name&gt;')}
 ${td('  view [side|chase|aerial|notes]')} ${td('  car [color|model]')}
 ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}
-${td('  nav [status|open|skip|switch]')} ${td('  mapnav [open|game|status]')}`),
+${td('  nav [status|open|skip|switch]')} ${td('  mapnav [open|game|status]')}
+${td('  phasex')}                      ${td('  — cure-S2 Liberty Bridge 解禁')}`),
   whoami:()=>{const r=ROLES[OS.role];tp(`${tc(r.piece+' '+r.name)} ${td('MENTE:'+OS.mente.toFixed(3))}`);},
   clear:()=>{termLines=[];document.getElementById('termhist').innerHTML='';},
   mente:(args)=>{if(args[0]==='set'){const v=parseFloat(args[1]);if(isNaN(v)){tp(te('usage: mente set &lt;0–1.6&gt;'));return;}setMente(v);tp(tg('→ MENTE '+OS.mente.toFixed(3)+' ('+menteInfo(OS.mente).label+')'));}else{const mi=menteInfo(OS.mente),bar='█'.repeat(Math.round(OS.mente/1.6*14))+'░'.repeat(14-Math.round(OS.mente/1.6*14));tp(`${tc('MENTE')} ${OS.mente.toFixed(3)} — ${mi.label}\n${td('['+bar+']')}`);}},
@@ -838,6 +870,11 @@ ${td('  nav [status|open|skip|switch]')} ${td('  mapnav [open|game|status]')}`),
     else if(sub==='skip'){navSkip();}
     else if(sub==='switch'){navSwitchTrack();}
     else tp(te('nav: status | open | skip | switch'));
+  },
+  phasex:(args)=>{
+    if(OS.phaseX){tp(tg('✓ PHASE X: cure-S2-r58 は既に ACTIVE'));return;}
+    phaseXActivate();
+    document.getElementById('btn-phasex')?.classList.add('fired');
   },
   mapnav:(args)=>{const sub=args[0]||'open';
     if(sub==='open'||sub==='show'){togglePanel('mapnav');tp(tg('→ MAP NAV (QPU Circuits) 起動'));}
@@ -924,7 +961,7 @@ function checkFileLock(file){
   if(file.lockType==='minigame')return{locked:!MG.won,reason:'⚡ QPU Circuit Challenge クリアで解錠'};
   if(file.lockType==='mente')return{locked:OS.mente<(file.lockMente||1),reason:'MENTE '+file.lockMente.toFixed(2)+' 以上で解錠'};
   if(file.lockType==='role'){const r=ROLES[file.lockRole];return{locked:OS.role!==file.lockRole,reason:(r?r.piece+' '+r.name:'???')+' ロールで解錠'};}
-  if(file.lockType==='future')return{locked:true,reason:'⏳ Phase X: cure-S2 で解禁'};
+  if(file.lockType==='future')return{locked:!OS.phaseX,reason:'⏳ Phase X: cure-S2 で解禁'};
   return{locked:false};
 }
 
@@ -2213,6 +2250,88 @@ function mgTimerTick(){
     document.getElementById('mg-timer').textContent='⏱ 0s';
     MG.arrived=false; // allow retry
   }
+}
+
+/* ══════════════════════════════════════
+   PHASE X — cure-S2-r58
+   Liberty City Bridge Unlock Sequence
+   ══════════════════════════════════════ */
+function phaseXActivate(){
+  if(OS.phaseX)return;
+  OS.phaseX=true;
+
+  const lines=[
+    '','══════════════════════════════════════════',
+    '  ██████╗ ██╗  ██╗ █████╗ ███████╗███████╗  ██╗  ██╗',
+    '  ██╔══██╗██║  ██║██╔══██╗██╔════╝██╔════╝  ╚██╗██╔╝',
+    '  ██████╔╝███████║███████║███████╗█████╗      ╚███╔╝ ',
+    '  ██╔═══╝ ██╔══██║██╔══██║╚════██║██╔══╝      ██╔██╗ ',
+    '  ██║     ██║  ██║██║  ██║███████║███████╗   ██╔╝ ██╗',
+    '  ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝  ╚═╝  ╚═╝',
+    '  cure-S2-r58 ── Liberty City Bridge ── INITIALIZED',
+    '══════════════════════════════════════════','',
+  ];
+  lines.forEach((l,i)=>setTimeout(()=>tp(`<span style="color:${i===0||i===9||i===10?'var(--pur)':i===8?'var(--gold)':'var(--cyan)'}">${l}</span>`),i*90));
+
+  // Phase 1: BGE burst × 3 staggered
+  setTimeout(()=>{BGE.trigger();},400);
+  setTimeout(()=>{BGE.trigger();},900);
+
+  setTimeout(()=>{
+    // Body flash overlay
+    const fl=document.createElement('div');
+    fl.style.cssText='position:fixed;inset:0;z-index:999;pointer-events:none;'+
+      'background:linear-gradient(135deg,rgba(255,160,50,.07),rgba(160,109,255,.07));'+
+      'animation:phasex-flash 1.4s ease-out forwards;';
+    document.body.appendChild(fl);
+    setTimeout(()=>fl.remove(),1500);
+
+    tp(td('🌉 Liberty Bridge シーケンス起動 — Vice City ↔ Liberty City'));
+    tp(td('橋長: 2.4km | 座標: 40.6892°N, 74.0445°W'));
+  },1100);
+
+  setTimeout(()=>{
+    // version badge update
+    const vb=document.getElementById('ver-badge');
+    if(vb){
+      vb.textContent='cure-S2-r58';
+      vb.style.color='var(--gold)';
+      vb.style.textShadow='0 0 8px rgba(245,197,24,.6)';
+    }
+    // sbar logo color flash
+    const logo=document.querySelector('.sbar-logo');
+    if(logo){logo.style.textShadow='0 0 16px rgba(255,160,50,.9)';setTimeout(()=>logo.style.textShadow='',2000);}
+    tp(td('⬆ AMAGI_BONUS escalate: 0.820 → 1.000'));
+    setMente(Math.min(2.288, OS.mente+0.42));
+    BGE.trigger();
+  },1800);
+
+  setTimeout(()=>{
+    tp(td('🔓 liberty_bridge.map — 解錠完了'));
+    // Update liberty_bridge content to full data
+    const vcIdx=ROOT.findIndex(f=>f.name==='Vice_City');
+    if(vcIdx>=0){
+      const lbIdx=ROOT[vcIdx].files.findIndex(f=>f.name==='liberty_bridge.map');
+      if(lbIdx>=0){
+        ROOT[vcIdx].files[lbIdx].content=
+          '🌉 Liberty Bridge — PHASE X\n橋長: 2.4km\n'+
+          '座標: 40.6892°N, 74.0445°W\n接続: Vice City ↔ Liberty City\n'+
+          'キラール Liberty City 支部: ACTIVE';
+        const old=document.getElementById(`fb-${vcIdx}-${lbIdx}`);if(old)old.remove();
+        spawnFileBubble(vcIdx,lbIdx);
+      }
+    }
+  },2600);
+
+  setTimeout(()=>{
+    BGE.trigger();
+    tp(tg('✓ PHASE X: cure-S2-r58 FULLY ACTIVE'));
+    tp(td('Liberty City接続確立 | cure-S3計画 — TBD'));
+    tp(tc('──────────────────────────────────────'));
+    // Phase X btn update
+    const pb=document.getElementById('btn-phasex');
+    if(pb){pb.classList.add('fired');pb.textContent='✓ PHASE X ACTIVE';}
+  },3400);
 }
 
 /* ══ Boot ══ */
