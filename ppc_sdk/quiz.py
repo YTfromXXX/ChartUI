@@ -253,10 +253,13 @@ def _topic_for(node: dict, s: Stream) -> str:
     return bag[s.below(len(bag))]
 
 
-def make(node_id: str, index: int) -> dict:
-    """One question, fully determined by (node, index)."""
+def make(node_id: str, index: int, salt: str = "") -> dict:
+    """One question, fully determined by (node, index) and, for a contest, a secret ``salt``.
+
+    The default (no salt) is the public practice bank that ships with the browser.
+    A contest bank is made with a salt that is kept out of the repository."""
     node = next(n for n in NODES if n["id"] == node_id)
-    s = Stream(FORMAT, node_id, index)
+    s = Stream(FORMAT, salt, node_id, index) if salt else Stream(FORMAT, node_id, index)
     topic = _topic_for(node, s)
     pool = list(TEMPLATES[topic]) + (NODE_EXTRA.get(node_id, []) if index % 3 == 0 else [])
     q = pool[s.below(len(pool))](s, topic, node["kind"])
@@ -265,8 +268,8 @@ def make(node_id: str, index: int) -> dict:
     return q
 
 
-def bank(per_node: int = 24) -> dict[str, list[dict]]:
-    return {n["id"]: [make(n["id"], i) for i in range(per_node)] for n in NODES}
+def bank(per_node: int = 24, salt: str = "") -> dict[str, list[dict]]:
+    return {n["id"]: [make(n["id"], i, salt) for i in range(per_node)] for n in NODES}
 
 
 def validate(q: dict) -> None:
@@ -365,7 +368,7 @@ class Run:
         return round(R_MAX * (1 - math.exp(-x / TAU)), 4)
 
     def answer(self, q: dict, given) -> dict:
-        key = q["prompt"]                                  # no farming: a question counts once, by its text
+        key = q.get("key", q["prompt"])                    # no farming: a question counts once, by its text (a contest uses its id)
         if key in self.answered:
             return {"counted": False, "correct": self.answered[key], "gain": 0.0}
         ok = check(q, given)
@@ -402,3 +405,75 @@ def data_js(per_node: int = 24) -> dict:
 
 def schema_json() -> str:
     return json.dumps(SCHEMA, indent=2, ensure_ascii=False) + "\n"
+
+
+# ---------- Kaggle: contest files and metric ----------
+# questions.csv (public) · sample_submission.csv (public) · solution.csv (private, with Usage)
+
+CONTEST_COLUMNS = ("id", "node", "topic", "kind", "difficulty", "prompt", "choices", "unit", "tol")
+
+
+def competition(salt: str, per_node: int = 20) -> dict[str, list[dict]]:
+    """Contest files from a secret salt. Prompts are distinct across the whole contest.
+
+    ``salt`` must be kept out of the repository: with it anyone can regenerate the answers."""
+    if not isinstance(salt, str) or len(salt) < 8:
+        raise ValueError("a contest needs a secret salt of at least 8 characters")
+    seen: set[str] = set()
+    questions, solution = [], []
+    for n in NODES:
+        got, i = 0, 0
+        while got < per_node:
+            if i > 2000:
+                raise ValueError("could not find enough distinct questions")
+            q = make(n["id"], i, salt)
+            i += 1
+            if q["prompt"] in seen:
+                continue
+            seen.add(q["prompt"])
+            qid = f"{n['id']}-{got:02d}"
+            questions.append({"id": qid, "node": q["node"], "topic": q["topic"], "kind": q["kind"], "difficulty": q["difficulty"],
+                              "prompt": q["prompt"], "choices": json.dumps(q.get("choices", []), ensure_ascii=False) if q["kind"] == "mcq" else "",
+                              "unit": q.get("unit", ""), "tol": q.get("tol", "")})
+            solution.append({"id": qid, "answer": q["answer"], "kind": q["kind"], "difficulty": q["difficulty"],
+                             "tol": q.get("tol", ""), "Usage": "Public" if got % 2 == 0 else "Private"})
+            got += 1
+    return {"questions": questions, "sample_submission": [{"id": r["id"], "answer": 0} for r in solution], "solution": solution}
+
+
+def contest_score(solution: list[dict], submission: list[dict], usage: str | None = None) -> float:
+    """Score in [0, 1]: the octane gained, divided by what answering everything right would gain.
+
+    The in-game cap (160) is not applied, so that a long contest keeps telling people apart.
+    Answers are graded in id order, because the streak bonus depends on order.
+    Wrong or missing answers cost nothing but break the streak."""
+    rows = sorted((r for r in solution if usage is None or r["Usage"] == usage), key=lambda r: r["id"])
+    if not rows:
+        raise ValueError("no rows to score")
+    got = {}
+    for r in submission:
+        if r["id"] in got:
+            raise ValueError("duplicate id in submission")
+        got[r["id"]] = r["answer"]
+    if set(got) - {r["id"] for r in solution}:
+        raise ValueError("submission has ids that are not in the contest")
+    streak = best = 0
+    gain = top = 0
+    for i, r in enumerate(rows):
+        d = int(r["difficulty"])
+        top += GAIN_X10[d] * (10 + min(i, STREAK_STEPS))
+        q = {"kind": r["kind"], "answer": float(r["answer"]) if r["kind"] == "numeric" else int(float(r["answer"])),
+             "tol": float(r["tol"]) if r["tol"] != "" else 0.0}
+        given = got.get(r["id"])
+        if given not in (None, "") and q["kind"] == "mcq":
+            try:
+                f = float(given)
+                given = int(f) if f == int(f) else None
+            except (TypeError, ValueError):
+                given = None
+        if given not in (None, "") and check(q, given):
+            streak += 1
+            gain += GAIN_X10[d] * (10 + min(streak - 1, STREAK_STEPS))
+        else:
+            streak = 0
+    return round(gain / top, 4)

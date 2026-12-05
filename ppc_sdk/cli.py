@@ -777,6 +777,29 @@ def cmd_quiz(args) -> int:
     return 0
 
 
+def cmd_drive(args) -> int:
+    from . import quiz, sonnetdrive
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if args.action == "generate":
+        d = sonnetdrive.generate(args.seed, args.drives, args.steps)
+        files = {"train.csv": d["train"], "test.csv": d["test"], "solution.csv": d["solution"],
+                 "sample_submission.csv": sonnetdrive.sample_submission(d["test"], sum(r["target_sonnet_score"] for r in d["train"]) / len(d["train"]))}
+        if args.with_hidden:
+            files["hidden_dev_only.csv"] = d["hidden"]
+        for name, rows in files.items():
+            (out / name).write_text(sonnetdrive.to_csv(rows), encoding="utf-8")
+        print(f"wrote {', '.join(files)} to {out} (synthetic; seed {args.seed})")
+    else:
+        if not args.salt:
+            raise SystemExit("--salt (a secret of 8+ characters, kept out of the repository) is required")
+        c = quiz.competition(args.salt, args.per_node)
+        for name, rows in {"questions.csv": c["questions"], "sample_submission.csv": c["sample_submission"], "solution.csv": c["solution"]}.items():
+            (out / name).write_text(sonnetdrive.to_csv(rows), encoding="utf-8")
+        print(f"wrote questions.csv, sample_submission.csv, solution.csv (PRIVATE) to {out}")
+    return 0
+
+
 def cmd_keysim(args) -> int:
     from . import keysim
     print(json.dumps(keysim.simulate(args.seed), indent=2, ensure_ascii=False))
@@ -944,6 +967,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("-n", type=int, default=5)
     p.add_argument("--out")
     p.set_defaults(func=cmd_quiz)
+    p = sub.add_parser("drive", help="Kaggle files: Sonnet Drive simulated drives (Track B) or the quiz contest (Track A)")
+    p.add_argument("action", choices=("generate", "quiz"))
+    p.add_argument("--out", required=True)
+    p.add_argument("--seed", type=int, default=8017)
+    p.add_argument("--drives", type=int, default=120)
+    p.add_argument("--steps", type=int, default=12)
+    p.add_argument("--with-hidden", action="store_true", help="generate: also write the hidden latent values (development only)")
+    p.add_argument("--salt", help="quiz: the contest's secret salt")
+    p.add_argument("--per-node", type=int, default=20)
+    p.set_defaults(func=cmd_drive)
     p = sub.add_parser("keysim", help="simulate the three Gemini key designs (a model, not a measurement)")
     p.add_argument("--seed", type=int, default=8017)
     p.set_defaults(func=cmd_keysim)
