@@ -217,6 +217,8 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   <div class="sbar-sep"></div>
   <div class="role-btn" id="rolebtn" onclick="cycleRole()">♔ C.E.O</div>
   <div class="sbar-sep"></div>
+  <div style="cursor:pointer;display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:10px;background:rgba(160,109,255,.14);border:1px solid rgba(160,109,255,.35);transition:background .18s" onclick="togglePanel('nav')" title="FIKU Nav HUD"><span style="font-size:13px">🗺️</span><span style="font-family:var(--ff-m);font-size:9px;color:var(--pur);letter-spacing:.06em">NAV</span></div>
+  <div class="sbar-sep"></div>
   <span class="sbar-time" id="sbtime"></span>
 </header>
 
@@ -494,11 +496,6 @@ html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--ff-
   <div class="dock-item" id="dock-view-btn" onclick="toggleViewPopup(event)">
     <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#5ec860,#2a8830)">🎮</div>
     <div class="dock-label">View</div>
-  </div>
-  <div class="dock-sep"></div>
-  <div class="dock-item" onclick="togglePanel('nav')">
-    <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#c060f0,#7020b0)">🗺️</div>
-    <div class="dock-label">Nav HUD</div>
   </div>
   <div class="dock-sep"></div>
   <div class="dock-item" onclick="togglePanel('hdna')">
@@ -1415,8 +1412,8 @@ const NAV={
 };
 
 const NAV_TRACKS=[
-  {title:'PROXY GHOST',    artist:'HDNA_FX × DarkWave_LA',   src:'🗡️ 盗取 .hdna カード',  color:'var(--pur)',  flashIcon:'⚡🔥', flashArtist:'♘ KEITH APE', flashColor:'#a06dff', pts:64,  bpm:108},
-  {title:'HONEY SIGNAL ◈', artist:'HB_Network × Leonida_FM', src:'🍯 HBリモート挿入',       color:'var(--pink)', flashIcon:'🔥💎', flashArtist:'🎤 DOJA CAT', flashColor:'#ff6eb4', pts:82,  bpm:126},
+  {title:'PROXY GHOST',    artist:'HDNA_FX × DarkWave_LA',   src:'🗡️ 盗取 .hdna カード',  color:'var(--pur)',  flashIcon:'⚡🔥', flashArtist:'♘ スーパーニンジャ', flashColor:'#a06dff', pts:64,  bpm:108},
+  {title:'HONEY SIGNAL ◈', artist:'HB_Network × Leonida_FM', src:'🍯 HBリモート挿入',       color:'var(--pink)', flashIcon:'🔥💎', flashArtist:'♗ ハニーバニー', flashColor:'#ff6eb4', pts:82,  bpm:126},
 ];
 
 const NAV_BANNERS=[
