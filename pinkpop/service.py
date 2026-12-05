@@ -107,7 +107,7 @@ def validate_environment(env: Mapping[str, str]) -> list[str]:
 def create_app(enable_docs: bool = False) -> FastAPI:
     from cure_oracle.qpu_router import router as qpu_router
     from cure_oracle.security import SecurityAuditMiddleware
-    from pinkpop.pass_api import router as pass_router
+    from pinkpop import pass_api
     from pinkpop.ppc_store import router as ppc_router
     from pinkpop.status import router as status_router
 
@@ -121,7 +121,7 @@ def create_app(enable_docs: bool = False) -> FastAPI:
     app.add_middleware(SecurityAuditMiddleware)
     app.include_router(status_router)
     app.include_router(ppc_router)
-    app.include_router(pass_router)
+    pass_api.install(app)
     app.include_router(qpu_router)
     return app
 

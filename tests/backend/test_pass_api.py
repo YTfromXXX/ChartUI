@@ -164,3 +164,27 @@ def test_secrets_not_echoed(env):
     req = R.request(s["challenge"], G.generate())
     r = c.post("/api/v1/pass/keys", json=dict(req, sig="B" * 86))
     assert s["challenge"] not in r.text and req["pub"] not in r.text
+
+
+def test_every_keys_answer_names_its_picture(env):
+    c, state, clock, _ = env
+    s = _login(c, _tickets(clock.t)[0])
+    k = G.generate()
+    req = R.request(s["challenge"], k)
+    seen = {}
+    r = c.post("/api/v1/pass/keys", json=req); seen[r.status_code] = r.headers.get("x-pass-art")
+    r = c.post("/api/v1/pass/keys", json=req); seen[r.status_code] = r.headers.get("x-pass-art")
+    a = P.Admission(True, "", seat=s["seat"], backend=s["backend"], mode="play", round=s["round"])
+    r = c.post("/api/v1/pass/keys", json=R.request(R.challenge(a, SECRET, clock.t), k)); seen[r.status_code] = r.headers.get("x-pass-art")
+    r = c.post("/api/v1/pass/keys", json=dict(R.request(R.challenge(a, SECRET, clock.t), k), sig="A" * 86)); seen[r.status_code] = r.headers.get("x-pass-art")
+    r = c.post("/api/v1/pass/keys", json={"challenge": "x"}); seen[r.status_code] = r.headers.get("x-pass-art")
+    old = R.challenge(a, SECRET, clock.t); clock.t += R.TTL
+    r = c.post("/api/v1/pass/keys", json=R.request(old, k)); seen[r.status_code] = r.headers.get("x-pass-art")
+    assert set(seen) == {201, 409, 200, 400, 422, 410}
+    for code, path in seen.items():
+        assert path == f"/api/v1/pass/art/{code}.svg"
+        img = c.get(path)
+        assert img.status_code == 200 and img.headers["content-type"].startswith("image/svg+xml")
+        assert f'aria-label="{code} ' in img.text
+    assert c.get("/api/v1/pass/art/500.svg").status_code == 404
+    assert c.post("/api/v1/pass/login", json={}).headers.get("x-pass-art") is None   # only /keys

@@ -52,6 +52,8 @@ textarea { width:100%; min-height:90px; border:1.5px solid var(--ink); backgroun
 .verdict { font:600 15px "IBM Plex Mono", monospace; }
 #kOut.bad::before { content:"NG  "; font-weight:700; }
 #kOut.bad { text-decoration:underline wavy; }
+.arts { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+.art { margin:0; color:var(--ink); } .art svg { display:block; width:100%; height:auto; }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0; }
 dt { color:var(--mute); } dd { margin:0; }
 .holes { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
@@ -128,6 +130,7 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="ocarina.data.js" onerror="window.SONNET_OCARINA=null"></script>
 <script src="bip39_english.data.js" onerror="window.SONNET_BIP39=null"></script>
 <script src="sigma2.js" onerror="window.Sigma2=null"></script>
+<script src="status_art.data.js" onerror="window.SONNET_STATUS_ART=null"></script>
 <script>
 "use strict";
 /* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
@@ -508,6 +511,15 @@ const PassCheck = (() => {
 })();
 window.PassCheck = PassCheck;
 
+/* ---------- pictures for the POST /keys answers (ppc_sdk/status_art.py) ---------- */
+function statusGallery() {
+  const A = window.SONNET_STATUS_ART; if (!A) return "";
+  const figs = A.codes.map(c => `<figure class="art" data-code="${c}">${A.svg[c]}</figure>`).join("");
+  const steps = Object.entries(A.steps).map(([k, v]) => `<li><b class="mono">${esc(k)}</b> — ${esc(v)}</li>`).join("");
+  return `<h2>登録の結果（サーバーの応答コード）</h2><div class="arts">${figs}</div>
+    <h2>おすすめの保守スコア（毎週）</h2><div class="panel"><pre class="mono" style="white-space:pre-wrap;overflow-wrap:anywhere;margin:0">${esc(A.maintenance)}</pre><ol class="note">${steps}</ol></div>`;
+}
+
 /* ---------- σ2 key page (crypto in sigma2.js) ---------- */
 const Keys = (() => {
   let key = null;
@@ -537,6 +549,7 @@ const Keys = (() => {
         <div class="row"><input id="kTrust" class="mono" placeholder="登録済みの鍵 ID（任意・カンマ区切り）" style="flex:1;padding:4px;border:1px solid var(--ink);background:var(--paper)">
         <button class="btn" type="button" id="kVerify">検証</button></div>
         <p class="mono" id="kOut" aria-live="polite"></p></div>
+      ${statusGallery()}
       <p class="note">方式：Ed25519 署名、鍵の導出は BIP39 → SLIP-0010（m/${window.Sigma2.PURPOSE}'/0'/0'）。ウォレットの単語は使わず、Sonnet 専用の単語を作ってください。Python 版 <span class="mono">ppc_sdk/sigma2.py</span> と同じ署名になります。</p>`;
   }
   function mount() {

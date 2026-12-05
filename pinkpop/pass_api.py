@@ -12,6 +12,9 @@ POST   /api/v1/pass/verify                {round, seat, score}
     Checks a σ2-signed sonnetscore/1 against the seat's registered key.
 DELETE /api/v1/pass/keys/{round}/{seat}?reason=…
     Admin reset of a lost or leaked key. QPU_ADMIN role.
+GET    /api/v1/pass/art/{code}.svg
+    The monochrome picture for a /keys answer (201 200 409 410 400 422);
+    every /keys answer names its picture in the X-Pass-Art header.
 
 The player endpoints need no bearer token: a valid ticket or a valid
 challenge is the credential. They are rate limited per client address.
@@ -38,7 +41,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 
 from cure_oracle.security import Role, require_role
-from ppc_sdk import keyreg, passlogin, sigma2
+from ppc_sdk import keyreg, passlogin, sigma2, status_art
 from ppc_sdk.sonnetscore import ScoreError
 
 router = APIRouter(prefix="/api/v1/pass", tags=["pass"])
@@ -157,6 +160,10 @@ def pass_login(body: LoginIn, request: Request, state: PassState = Depends(get_s
     return out
 
 
+def _art(code: int) -> dict[str, str]:
+    return {"X-Pass-Art": f"{router.prefix}/art/{code}.svg"}
+
+
 def _status(msg: str) -> int:
     if "already used" in msg or "already has key" in msg:
         return 409
@@ -173,8 +180,9 @@ def pass_register_key(body: KeyIn, request: Request, response: Response,
         try:
             r = state.registry.register(body.model_dump(exclude_none=True), state.secret, state.now())
         except keyreg.RegError as e:
-            raise HTTPException(_status(str(e)), str(e)) from e
+            raise HTTPException(_status(str(e)), str(e), headers=_art(_status(str(e)))) from e
     response.status_code = 200 if r["action"] == "unchanged" else 201
+    response.headers.update(_art(response.status_code))
     _log.info("key %s %s for %s/%s", r["key_id"], r["action"], r["round"], r["seat"])
     return r
 
@@ -219,3 +227,26 @@ def pass_revoke_key(round_: str, seat: str, reason: str, state: PassState = Depe
             return state.registry.revoke(_slot(round_), seat, state.now(), reason)
         except keyreg.RegError as e:
             raise HTTPException(404, str(e)) from e
+
+
+@router.get("/art/{code}.svg")
+def pass_art(code: int) -> Response:
+    if code not in status_art.CODES:
+        raise HTTPException(404, "no picture for this code")
+    return Response(status_art.svg(code), media_type="image/svg+xml",
+                    headers={"Cache-Control": "public, max-age=86400"})
+
+
+def install(app) -> None:
+    """Mount the router and give pydantic's 422 on POST /keys its picture header too."""
+    from fastapi.exception_handlers import request_validation_exception_handler
+    from fastapi.exceptions import RequestValidationError
+
+    app.include_router(router)
+
+    @app.exception_handler(RequestValidationError)
+    async def _validation(request: Request, exc: RequestValidationError):
+        resp = await request_validation_exception_handler(request, exc)
+        if request.method == "POST" and request.url.path == f"{router.prefix}/keys":
+            resp.headers.update(_art(422))
+        return resp
