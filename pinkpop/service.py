@@ -23,6 +23,7 @@ PINKPOP_DATA_ROOT        dir holding docs/qpu_campaign/  (default .)
 PINKPOP_ALLOW_REMOTE=1   permit a non-loopback bind
 PINKPOP_ALLOW_DEV_MODE=1 permit running without CURE_API_TOKENS (dev only)
 PINKPOP_ENABLE_DOCS=1    serve /docs and /openapi.json
+PPC_PASS_SECRET          Pop Pass ticket/challenge secret; without it /api/v1/pass/* answers 503
 """
 
 from __future__ import annotations
@@ -106,6 +107,7 @@ def validate_environment(env: Mapping[str, str]) -> list[str]:
 def create_app(enable_docs: bool = False) -> FastAPI:
     from cure_oracle.qpu_router import router as qpu_router
     from cure_oracle.security import SecurityAuditMiddleware
+    from pinkpop.pass_api import router as pass_router
     from pinkpop.ppc_store import router as ppc_router
     from pinkpop.status import router as status_router
 
@@ -119,6 +121,7 @@ def create_app(enable_docs: bool = False) -> FastAPI:
     app.add_middleware(SecurityAuditMiddleware)
     app.include_router(status_router)
     app.include_router(ppc_router)
+    app.include_router(pass_router)
     app.include_router(qpu_router)
     return app
 

@@ -238,3 +238,22 @@
 - 未定：
   - 実サーバーの HTTP API（`POST /keys` など）とレート制限。
   - 登録簿を複数のサーバーで共有する方法。
+
+### サーバー API（12/05）— `/api/v1/pass/*`（`pinkpop/pass_api.py`）
+- `POST /login {url, referrer?}`：
+  - `passlogin.admit` を実行する。使用済みのチケットは `<data>/pass/spent.json` に残り、再起動後も有効。
+  - プレイ席の応答にはチャレンジを付ける。
+- `POST /keys {challenge, pub, sig, endorse?}`：鍵を登録する。
+  - 応答：201 登録・差し替え／200 変化なし／409 使用済み・別鍵あり／410 期限切れ／400 署名不正／422 形式不正。
+- `GET /keys/{round}/{seat}`：公開鍵と鍵 ID を返す（公開情報）。
+- `POST /verify {round, seat, score}`：σ2 署名がその席の登録鍵によるものか確かめる。
+- `DELETE /keys/{round}/{seat}?reason=`：管理者が登録を消す（QPU_ADMIN）。
+- 認証と制限：
+  - プレイヤー向けの窓口にはトークン不要。チケットまたはチャレンジそのものが認証になる。
+  - POST は送信元アドレスごとに毎分 20 回まで（`PASS_RATE_LIMIT`）。
+  - `PPC_PASS_SECRET` が未設定なら 503。
+- PinkPop サービスに組み込み済み。テスト：`tests/backend/test_pass_api.py`（9 件）。
+- 実サービスを起動し、HTTP で入場 → 登録 → 照会 → 検証 → 再入場拒否 → 管理者による無効化まで確認した。
+- 未定：
+  - ブラウザからの直接送信（同じオリジンで配信するか、CORS を許可するか）。
+  - レート制限を複数のプロセスで共有する方法。
