@@ -50,6 +50,8 @@ textarea { width:100%; min-height:90px; border:1.5px solid var(--ink); backgroun
 .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
 .note { color:var(--mute); font-size:12px; }
 .verdict { font:600 15px "IBM Plex Mono", monospace; }
+#kOut.bad::before { content:"NG  "; font-weight:700; }
+#kOut.bad { text-decoration:underline wavy; }
 dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:12px 0; }
 dt { color:var(--mute); } dd { margin:0; }
 .holes { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; }
@@ -118,12 +120,14 @@ dt { color:var(--mute); } dd { margin:0; }
       <h2>コメント — <span id="cmtFor" class="mono"></span></h2>
       <textarea id="cmt" placeholder="このページへのメモ（この端末のブラウザにだけ保存）"></textarea>
     </div>
-    <p class="note">楽譜には scheme://host/path だけを残し、クエリ（ログインチケットを含む）は記録しません。σ署名はサーバー側 <span class="mono">ppc_sdk.sonnetscore.sign</span> で付けます。</p>
+    <p class="note">楽譜には scheme://host/path だけを残し、クエリ（ログインチケットを含む）は記録しません。σ2 署名は「署名の鍵」ページで、この端末の鍵を使って付けます。</p>
   </aside>
 </main>
 <script src="entry_cases.data.js" onerror="window.SONNET_ENTRY_CASES=null"></script>
 <script src="notebook.data.js" onerror="window.SONNET_NOTEBOOK=null"></script>
 <script src="ocarina.data.js" onerror="window.SONNET_OCARINA=null"></script>
+<script src="bip39_english.data.js" onerror="window.SONNET_BIP39=null"></script>
+<script src="sigma2.js" onerror="window.Sigma2=null"></script>
 <script>
 "use strict";
 /* ---------- Sonnet-Score (mirror of ppc_sdk/sonnetscore.py) ---------- */
@@ -218,7 +222,30 @@ const SonnetTab = (() => {
     if (score.sigma) lines.push("#sigma " + score.sigma);
     return lines.join("\n") + "\n";
   }
-  return { dumps };
+  const CV = Object.fromEntries(Object.entries(V).map(([k, v]) => [v, k])), CM = Object.fromEntries(Object.entries(M).map(([k, v]) => [v, k]));
+  const TOKEN = /^([odqes])(\d*)(?:~([rRSDCK]+))?(?:@(\d+))?(?:\/([1-6])\.(\d{1,2}))?(?:%([0-9a-f]{3}))?(?:>([A-Za-z0-9_-]{1,16}))?$/;
+  function loads(text) {   /* mirror of ppc_sdk/sonnettab.loads (format checks only) */
+    const lines = text.trim().split(/\r?\n/).map(l => l.trimEnd()).filter(l => l.trim());
+    const head = /^SNTAB\/1 q=(\d+) (4\/4)$/.exec(lines[0] || "");
+    if (!head) throw new Error("first line must be 'SNTAB/1 q=<bpm> 4/4'");
+    const urls = [], notes = []; let sigma = null;
+    for (const ln of lines.slice(1)) {
+      if (ln.startsWith("@")) { const i = ln.indexOf(" "); if (Number(ln.slice(1, i)) !== urls.length) throw new Error("URL table out of order"); urls.push(ln.slice(i + 1)); }
+      else if (ln.startsWith("#sigma ")) sigma = ln.slice(7).trim();
+      else if (ln.startsWith("|")) for (const tok of ln.replace(/\|/g, " ").split(/\s+/).filter(Boolean)) {
+        const m = TOKEN.exec(tok); if (!m) throw new Error(`bad token ${tok}`);
+        const n = { marks: [...(m[3] || "")].map(c => CM[c]), value: CV[m[1]], ties: Number(m[2] || 0) };
+        if (m[4] !== undefined) { if (Number(m[4]) >= urls.length) throw new Error(`no URL @${m[4]}`); n.url = urls[Number(m[4])]; }
+        if (m[5]) n.tab = [Number(m[5]), Number(m[6])];
+        if (m[7]) n.fing = parseInt(m[7], 16);
+        if (m[8]) n.leg = m[8];
+        notes.push(n);
+      }
+      else if (!ln.startsWith("#")) throw new Error(`unexpected line ${ln}`);
+    }
+    return { format: "sonnetscore/1", bpm: Number(head[1]), time: head[2], notes, sigma };
+  }
+  return { dumps, loads };
 })();
 window.SonnetTab = SonnetTab;
 
@@ -481,6 +508,68 @@ const PassCheck = (() => {
 })();
 window.PassCheck = PassCheck;
 
+/* ---------- σ2 key page (crypto in sigma2.js) ---------- */
+const Keys = (() => {
+  let key = null;
+  const ok = () => window.Sigma2 && window.SONNET_BIP39 && globalThis.crypto && crypto.subtle;
+  const say = (t, bad) => { const o = $("kOut"); o.textContent = t; o.classList.toggle("bad", !!bad); };
+  const show = () => { $("kId").textContent = key ? key.id : "なし"; for (const b of ["kSignJ", "kSignT", "kSave"]) $(b).disabled = !key; };
+  async function guard(fn) { try { await fn(); } catch (e) { say(String(e.message || e), true); } show(); }
+  function page() {
+    if (!ok()) return `<h1>署名の鍵 (σ2)</h1><p class="verdict">この環境では使えません：安全な接続（https か localhost）と Ed25519 に対応したブラウザが必要です。</p>`;
+    return `<h1>署名の鍵 (σ2)</h1>
+      <p class="lede">楽譜にあなた自身の署名を付けます。鍵はこの端末の中で作り、秘密の側は外に出ません。サーバーに渡すのは公開鍵（鍵 ID）だけです。</p>
+      <div class="panel"><p>現在の鍵：<b class="mono" id="kId">なし</b></p>
+        <div class="row"><button class="btn solid" type="button" id="kNew">新しい鍵（12 語）</button>
+        <button class="btn" type="button" id="kLoad">この端末に保存した鍵</button>
+        <button class="btn" type="button" id="kSave">この端末に保存</button>
+        <button class="btn" type="button" id="kForget">保存した鍵を消す</button></div>
+        <div id="kWords" hidden><p class="verdict">この 12 語を紙に書いて、オフラインで保管してください。画面を閉じると二度と表示しません。この語を知る人は、あなたとして署名できます。チャット・Kaggle・サーバーには入力しないでください。</p><p class="mono" id="kWordsText" style="font-size:16px"></p></div>
+      </div>
+      <h2>単語から復元</h2>
+      <div class="panel"><textarea id="kMn" class="mono" autocomplete="off" spellcheck="false" placeholder="12〜24 語（この端末の中だけで使います）"></textarea>
+        <div class="row"><input id="kPass" type="password" autocomplete="off" placeholder="パスフレーズ（任意）" style="padding:4px;border:1px solid var(--ink);background:var(--paper)">
+        <button class="btn" type="button" id="kRestore">復元</button></div></div>
+      <h2>署名と検証</h2>
+      <div class="panel"><div class="row"><button class="btn" type="button" id="kSignJ">今の楽譜に署名 → JSON</button>
+        <button class="btn" type="button" id="kSignT">今の楽譜に署名 → .sntab</button></div>
+        <textarea id="kIn" class="mono" spellcheck="false" placeholder="検証する楽譜（sonnetscore/1 JSON か .sntab）を貼り付け"></textarea>
+        <div class="row"><input id="kTrust" class="mono" placeholder="登録済みの鍵 ID（任意・カンマ区切り）" style="flex:1;padding:4px;border:1px solid var(--ink);background:var(--paper)">
+        <button class="btn" type="button" id="kVerify">検証</button></div>
+        <p class="mono" id="kOut" aria-live="polite"></p></div>
+      <p class="note">方式：Ed25519 署名、鍵の導出は BIP39 → SLIP-0010（m/${window.Sigma2.PURPOSE}'/0'/0'）。ウォレットの単語は使わず、Sonnet 専用の単語を作ってください。Python 版 <span class="mono">ppc_sdk/sigma2.py</span> と同じ署名になります。</p>`;
+  }
+  function mount() {
+    if (!ok()) return;
+    show();
+    $("kNew").onclick = () => guard(async () => {
+      const m = await Sigma2.newMnemonic(12); key = await Sigma2.keyFromMnemonic(m);
+      $("kWordsText").textContent = m; $("kWords").hidden = false; say("新しい鍵を作りました。単語を控えたら「この端末に保存」もできます。");
+    });
+    $("kRestore").onclick = () => guard(async () => {
+      key = await Sigma2.keyFromMnemonic($("kMn").value, $("kPass").value); $("kMn").value = ""; $("kPass").value = "";
+      say("単語から鍵を復元しました（入力欄は消去済み）。");
+    });
+    $("kSave").onclick = () => guard(async () => { await Sigma2.save(key); say("この端末に保存しました（秘密鍵は取り出せない形で保存）。"); });
+    $("kLoad").onclick = () => guard(async () => { const k = await Sigma2.load(); if (!k) throw new Error("保存された鍵はありません"); key = k; say("保存した鍵を読み込みました。"); });
+    $("kForget").onclick = () => guard(async () => { await Sigma2.forget(); say("保存した鍵を消しました（今の画面の鍵はそのまま）。"); });
+    const sign = (asTab) => guard(async () => {
+      const s = await Sigma2.signScore(window.__lastScore, key); act({ action: "export" });
+      save(asTab ? SonnetTab.dumps(s) : JSON.stringify(s, null, 2), asTab ? "sonnet-score.sntab" : "sonnet-score.json", asTab ? "text/plain" : "application/json");
+      say(`署名しました：鍵 ${key.id}`);
+    });
+    $("kSignJ").onclick = () => sign(false);
+    $("kSignT").onclick = () => sign(true);
+    $("kVerify").onclick = () => guard(async () => {
+      const raw = $("kIn").value.trim(); const s = raw.startsWith("{") ? JSON.parse(raw) : SonnetTab.loads(raw);
+      const trust = $("kTrust").value.split(",").map(x => x.trim()).filter(Boolean);
+      say(`OK：鍵 ${await Sigma2.verifyScore(s, trust.length ? trust : null)} の署名です。`);
+    });
+  }
+  return { page, mount, get key() { return key; } };
+})();
+window.Keys = Keys;
+
 /* ---------- browser state ---------- */
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } },
                 set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
@@ -504,6 +593,7 @@ const PAGES = {
       ${tile("KAGGLE", "ノートブック", "出力のリプレイ（代用 URL）", "sonnet://kaggle/notebook")}
       ${tile("LOGIN", "入場シミュレーション", "19 の URL を Python と照合", "sonnet://simulate/")}
       ${tile("CAR-NAV", "オカリナ・モニター", "車輪と雨音に反応する 12 穴オカリナ", "sonnet://carnav/ocarina")}
+      ${tile("σ2", "署名の鍵", "自分の端末で作る Ed25519 鍵と BIP39 バックアップ", "sonnet://keys/")}
     </div>`,
   "sonnet://iqpar/scorecard": () => `
     <h1>IQ Par スコアカード</h1><p class="lede">本日の広告（TOTAL 16 / PAR 18）。ホール＝オンボーディング課題。</p>
@@ -522,6 +612,7 @@ const PAGES = {
   "sonnet://kaggle/notebook": notebookPage,
   "sonnet://simulate/": simulatePage,
   "sonnet://carnav/ocarina": () => Ocarina.page(),
+  "sonnet://keys/": () => Keys.page(),
 };
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
 
@@ -591,6 +682,7 @@ function navigate(raw, kind = "visit") {
   $("cmtFor").textContent = current;
   $("cmt").value = store.get("sonnet.comment." + current) || "";
   if (current === "sonnet://carnav/ocarina") Ocarina.mount();
+  if (current === "sonnet://keys/") Keys.mount();
   act(kind === "login" ? { action: "login", ok: loginOk } : kind === "home" ? { action: "home" } : { action: "nav", url });
   redraw();
 }

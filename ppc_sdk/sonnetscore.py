@@ -12,7 +12,8 @@ Navigation becomes the repeat and jump signs of the material:
     Pop Pass login (/play)      → Coda
 Privacy: only scheme://host/path is kept. Queries and fragments are dropped,
 so login tickets never reach a score.
-σ (sigma): HMAC-SHA256 over the canonical score, with SONNET_SIGMA_KEY.
+σ1 (sigma): HMAC-SHA256 over the canonical score, with SONNET_SIGMA_KEY — server
+side only, never handed to users. User signatures use σ2 (ppc_sdk/sigma2.py).
 The JS in desktop/sonnet/index.html builds the same score; tests keep both equal.
 """
 
