@@ -64,7 +64,7 @@
 | T5 | カーナビ試作：区画＝4 卓（東南西北）、経路＝ホール、PAR＝想定所要、ストローク＝実際の区間数 | IQ Par＋4 卓 | 経路計画 CLI | 古典ソルバで経路を出し、ホール表示 |
 | T6 | 経路最適化の「座席」：Pop Pass の座席ごとに解法を割当（既定は古典。QPU はスナップショットで稼働中の座席のみ） | Pop Pass 座席 | `qpu-check` 連携 | 稼働状態は Kaggle の `qpu.json` 由来のみ |
 | T7 | `LauncherAdapter` 境界：起動・終了・セーブ受け渡しの最小インターフェースと、自前ランチャー実装 | ― | `ppc_sdk/launcher_adapter.py` | 他社ランチャー実装は空（ライセンス待ち）と明記 |
-| T8 | ホワイトペーパー WP-02「チケットで入るカーナビ実験」：§1 の表と T5 の実測 | 全部 | `docs/whitepapers/WP-02_*` | 数値は実行ログ由来のみ |
+| T8 | ホワイトペーパー WP-02「ハープとピッキングハーモニクスで読む量子暗号」：§1 の表・弦の幾何・ランチャー | 全部 | `docs/whitepapers/WP-02_harp_pinch_bb84/` | 数値はコード出力（`numbers.json`）のみ。比喩の限界を併記 |
 
 ## 3. スケジュール（案）
 
@@ -166,3 +166,26 @@
   - マイクの音高 ±15¢；
   - 親指推定；
   - ブラウザと Python で、テンポ・音価・.sntab が一致。
+
+### W4（12/05 着手）— T7 ランチャー接続・T8 WP-02
+- **T7 `ppc_sdk/launcher_adapter.py`**：
+  - `LauncherAdapter` の 4 操作は available / launch / handoff / close。
+  - `LocalLauncher`（自前サンドボックス）の各操作：
+    - launch：passlogin.admit で URL を検査する。チケットは 1 回限り。
+    - handoff：notebook/1 の鎖と楽譜を検証し、`notebook.json`＋`score.sntab` を書く。
+    - close：handoff 後の改変を検出し、`manifest.json`（launchsession/1）を書く。
+  - `ThirdPartyLauncher` は licensed=False で、全操作を `NotLicensedError` で拒否する。登録は `local` だけ。
+  - `python -m ppc_sdk adapter list|demo`
+- **`ppc_sdk/harmonics.py`**：
+  - 理想弦の倍音、ピッキングハーモニクス（clarity と level_db の二つで評価）、ハープの幾何、BB84 模擬。
+  - `python -m ppc_sdk harmonics pinch|numbers|figures`
+- **T8 WP-02**：`docs/whitepapers/WP-02_harp_pinch_bb84/`
+  - 中身：paper.md、numbers.json、図 1（ピンチの節）、図 2（ハープ）。
+  - 譜例（3 弦 5 フ P.h → 7 フ P.h＋Cho）では、手の位置が同じだと倍音が小さすぎて鳴らない。1/4 点へずらすと E6 が戻る。
+  - 比喩が壊れる 5 点を本文に明記：古典系・複製可能・射影でない・チョーキングは基底でない・定数は仮置き。
+- **テスト** `tests/backend/test_harmonics_launcher.py`（16 件）：
+  - コミット済みの numbers.json・SVG・本文の数値がコードの出力と一致する。
+- **残り**：
+  - PLE dev 実行（図 2・図 3）。
+  - 録音による w・閾値の較正。
+  - 実機 QPU での BB84（Kaggle Secrets の設定後）。

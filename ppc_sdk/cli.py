@@ -621,6 +621,43 @@ def cmd_onboarding(args) -> int:
     return _emit(card, raw, args.out)
 
 
+def cmd_harmonics(args) -> int:
+    from . import harmonics as H
+    if args.action == "numbers":
+        text = json.dumps(H.numbers(), ensure_ascii=False, indent=1) + "\n"
+        if args.out:
+            Path(args.out).write_text(text, encoding="utf-8")
+            print(f"wrote {args.out}")
+        else:
+            print(text, end="")
+        return 0
+    if args.action == "figures":
+        d = Path(args.out or ".")
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "fig1_pinch.svg").write_text(H.figure_pinch([H.pinch(**c) for c in H.WP02_CASES]), encoding="utf-8")
+        (d / "fig2_harp.svg").write_text(H.figure_harp(H.harp_strings()), encoding="utf-8")
+        print(f"wrote {d / 'fig1_pinch.svg'} and {d / 'fig2_harp.svg'}")
+        return 0
+    r = H.pinch(args.string, args.fret, args.at, args.bend)
+    print(f"string {r['string']} fret {r['fret']}{' + ' + r['bend'] + ' bend' if r['bend'] else ''}: "
+          f"{r['fundamental']} → n={r['n']} {r['note']} ({r['cents']:+.1f}¢) "
+          f"clarity {r['clarity']}  level {r['level_db']:+.1f} dB{'' if r['audible'] else '  (too faint in this model)'}")
+    return 0
+
+
+def cmd_adapter(args) -> int:
+    from . import launcher_adapter as LA
+    if args.action == "list":
+        for name, cls in LA.REGISTRY.items():
+            print(f"{name:<12} licensed={cls.licensed}")
+        print("(any other name)  licensed=False — refuses until a licence is in place")
+        return 0
+    import tempfile
+    r = LA.demo(args.dir or tempfile.mkdtemp(prefix="launch-"))
+    print(json.dumps(r, ensure_ascii=False, indent=1))
+    return 0
+
+
 def cmd_ocarina(args) -> int:
     from . import ocarina, sonnettab
     if args.action == "chart":
@@ -731,6 +768,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--leg", default="L1")
     p.add_argument("--out")
     p.set_defaults(func=cmd_ocarina)
+    p = sub.add_parser("harmonics", help="pinch-harmonic / harp geometry and the WP-02 numbers and figures")
+    p.add_argument("action", choices=("pinch", "numbers", "figures"))
+    p.add_argument("--string", type=int, default=3)
+    p.add_argument("--fret", type=int, default=5)
+    p.add_argument("--at", type=float, default=97.1, help="thumb touch, mm from the bridge")
+    p.add_argument("--bend", choices=("half", "full"))
+    p.add_argument("--out", help="numbers: JSON file · figures: directory")
+    p.set_defaults(func=cmd_harmonics)
+    p = sub.add_parser("adapter", help="launcher connection (W4): list adapters or run a local demo session")
+    p.add_argument("action", choices=("list", "demo"))
+    p.add_argument("--dir", help="session root for the demo (default: a temp directory)")
+    p.set_defaults(func=cmd_adapter)
     p = sub.add_parser("input", help="check a ppcinput/1 document")
     p.add_argument("file", nargs="?")
     p.add_argument("--json", action="store_true")
