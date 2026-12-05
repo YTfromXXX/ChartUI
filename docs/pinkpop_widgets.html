@@ -188,6 +188,75 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
 #nav-orbit-btn.stealth{opacity:.06;}
 #nav-orbit-btn.stealth:hover{opacity:1;transition:opacity .2s;}
 @keyframes orb-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.13);}}
+/* ── Bubble Panel (MAP NAV / シャボン玉) ── */
+.bubble-panel{
+  position:fixed;border-radius:50% 48% 52% 50% / 48% 52% 50% 52%;
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  background:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.12) 0%,rgba(140,100,255,.07) 40%,rgba(10,5,25,.55) 100%);
+  border:1.5px solid transparent;
+  box-shadow:0 0 32px rgba(160,109,255,.22),inset 0 0 60px rgba(255,255,255,.04),
+             0 0 0 1px rgba(255,255,255,.08);
+  animation:bubble-float 4.2s ease-in-out infinite;
+  overflow:hidden;cursor:move;z-index:105;
+  background-clip:padding-box;
+}
+.bubble-panel::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:conic-gradient(from 0deg at 30% 20%,
+    rgba(255,120,200,.18),rgba(100,180,255,.18),rgba(120,255,200,.12),
+    rgba(255,220,80,.14),rgba(200,100,255,.18),rgba(255,120,200,.18));
+  animation:bubble-iris 6s linear infinite;pointer-events:none;
+}
+.bubble-panel::after{
+  content:'';position:absolute;top:12%;left:18%;width:38%;height:22%;
+  border-radius:50%;background:rgba(255,255,255,.18);
+  filter:blur(6px);pointer-events:none;
+}
+@keyframes bubble-float{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  25%{transform:translateY(-8px) rotate(.5deg);}
+  50%{transform:translateY(-14px) rotate(-.5deg);}
+  75%{transform:translateY(-6px) rotate(.3deg);}
+}
+@keyframes bubble-iris{
+  0%{opacity:.6;}50%{opacity:1;}100%{opacity:.6;}
+}
+/* ── MAP NAV panel inner ── */
+#fp-mapnav{width:300px;height:300px;left:540px;top:60px;}
+#fp-mapnav .bub-title{
+  position:absolute;top:12px;width:100%;text-align:center;
+  font-family:var(--ff-m);font-size:9px;letter-spacing:.12em;
+  color:rgba(200,180,255,.85);text-shadow:0 0 8px rgba(160,109,255,.8);
+  pointer-events:none;
+}
+#fp-mapnav .bub-close{
+  position:absolute;top:8px;right:14px;font-size:11px;cursor:pointer;
+  color:rgba(255,255,255,.5);line-height:1;z-index:1;
+}
+#fp-mapnav .bub-close:hover{color:var(--pink);}
+#qpu-cv{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;}
+/* ── Minigame overlay ── */
+#mg-overlay{
+  position:absolute;inset:0;z-index:300;border-radius:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:rgba(7,7,14,.88);backdrop-filter:blur(8px);
+}
+#mg-overlay.hidden{display:none;}
+#mg-title{font-family:var(--ff-m);font-size:10px;color:var(--gold);letter-spacing:.12em;text-align:center;}
+#mg-nodes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:200px;}
+.mg-node{
+  width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(160,109,255,.4);
+  display:flex;align-items:center;justify-content:center;font-size:9px;
+  font-family:var(--ff-m);color:rgba(180,160,255,.7);cursor:pointer;
+  transition:all .15s;background:rgba(10,5,25,.7);
+}
+.mg-node.lit{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px var(--gold);background:rgba(245,197,24,.12);}
+.mg-node.hit{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px var(--cyan);background:rgba(0,200,192,.12);}
+.mg-node.miss{border-color:var(--pink);color:var(--pink);animation:mg-shake .2s;}
+@keyframes mg-shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}
+}
+#mg-timer{font-family:var(--ff-m);font-size:9px;color:var(--cyan);}
+#mg-result{font-family:var(--ff-m);font-size:10px;text-align:center;padding:0 12px;}
 /* ── scrollbar ── */
 ::-webkit-scrollbar{width:4px;height:4px;}
 ::-webkit-scrollbar-track{background:transparent;}
@@ -521,6 +590,22 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
 </div>
 
 <!-- ===== DOCK ===== -->
+<!-- ── MAP NAV (QPU Circuits APP — シャボン玉) ── -->
+<div class="bubble-panel" id="fp-mapnav" hidden>
+  <!-- drag surface (whole bubble, behind interactive layers) -->
+  <div id="fpbar-mapnav" style="position:absolute;inset:0;z-index:0;cursor:move;border-radius:inherit;"></div>
+  <canvas id="qpu-cv"></canvas>
+  <div class="bub-title">◈ MAP NAV — QPU Circuits</div>
+  <div class="bub-close" onclick="togglePanel('mapnav')" style="z-index:10;position:absolute;">✕</div>
+  <!-- Minigame overlay -->
+  <div id="mg-overlay" class="hidden">
+    <div id="mg-title">🏁 VICE CITY ARRIVAL<br>QPU CIRCUIT CHALLENGE</div>
+    <div id="mg-timer">⏱ 15s</div>
+    <div id="mg-nodes"></div>
+    <div id="mg-result"></div>
+  </div>
+</div>
+
 <div class="dock" id="main-dock">
   <div class="dock-item" onclick="togglePanel('term')">
     <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#f07060,#c03828)">✈️</div>
@@ -539,6 +624,11 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
   <div class="dock-item" onclick="togglePanel('hdna')">
     <div class="dock-btn" style="background:radial-gradient(circle at 35% 35%,#6090d8,#2850a0)">🌐</div>
     <div class="dock-label">HDNA</div>
+  </div>
+  <div class="dock-sep"></div>
+  <div class="dock-item" onclick="togglePanel('mapnav')">
+    <div class="dock-btn" style="background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.25),rgba(160,109,255,.35),rgba(10,5,25,.7));border:1.5px solid rgba(200,160,255,.35);box-shadow:0 0 14px rgba(160,109,255,.4)">◈</div>
+    <div class="dock-label">MAP NAV</div>
   </div>
 </div>
 
@@ -611,6 +701,7 @@ function togglePanel(id){
     if(id==='fold'){renderFolderSidebar();renderFolderContent();}
     if(id==='hdna'){initHdna();}
     if(id==='term'){setTimeout(()=>{const t=document.getElementById('tinput');if(t)t.focus();},60);}
+    if(id==='mapnav'){requestAnimationFrame(mapNavDraw);}
   }else{p.hidden=true;}
 }
 function initDrag(panelId,barId){
@@ -698,7 +789,8 @@ ${td('  mente [status|set &lt;val&gt;]')}  ${td('  airplane [ascend|land|cruise]
 ${td('  fiku &lt;shape&gt;')}              ${td('  role [list|switch &lt;name&gt;]')}
 ${td('  qpu [connect|status]')}        ${td('  theme &lt;name&gt;')}
 ${td('  view [side|chase|aerial|notes]')} ${td('  car [color|model]')}
-${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
+${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}
+${td('  nav [status|open|skip|switch]')} ${td('  mapnav [open|game|status]')}`),
   whoami:()=>{const r=ROLES[OS.role];tp(`${tc(r.piece+' '+r.name)} ${td('MENTE:'+OS.mente.toFixed(3))}`);},
   clear:()=>{termLines=[];document.getElementById('termhist').innerHTML='';},
   mente:(args)=>{if(args[0]==='set'){const v=parseFloat(args[1]);if(isNaN(v)){tp(te('usage: mente set &lt;0–1.6&gt;'));return;}setMente(v);tp(tg('→ MENTE '+OS.mente.toFixed(3)+' ('+menteInfo(OS.mente).label+')'));}else{const mi=menteInfo(OS.mente),bar='█'.repeat(Math.round(OS.mente/1.6*14))+'░'.repeat(14-Math.round(OS.mente/1.6*14));tp(`${tc('MENTE')} ${OS.mente.toFixed(3)} — ${mi.label}\n${td('['+bar+']')}`);}},
@@ -716,6 +808,12 @@ ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}`),
     else if(sub==='skip'){navSkip();}
     else if(sub==='switch'){navSwitchTrack();}
     else tp(te('nav: status | open | skip | switch'));
+  },
+  mapnav:(args)=>{const sub=args[0]||'open';
+    if(sub==='open'||sub==='show'){togglePanel('mapnav');tp(tg('→ MAP NAV (QPU Circuits) 起動'));}
+    else if(sub==='game'){minigameStart();tp(tg('→ QPU Circuit Challenge 強制発動'));}
+    else if(sub==='status'){tp(`${tc('MAP NAV')} QPU 12nodes×6edges | KI×7 | AMAGI 0.820\n${td('到着時 minigame 自動発火')}`);}
+    else tp(te('mapnav: open | game | status'));
   },
 };
 function runCommand(raw){const r=ROLES[OS.role],parts=raw.trim().split(/\s+/),cmd=parts[0].toLowerCase();tp(`<span style="color:${r.color}">[${r.piece} ${r.name}@pinkpop ~]$</span> ${tc(raw)}`);if(CMDS[cmd])CMDS[cmd](parts.slice(1));else tp(te(`not found: ${cmd}`));}
@@ -1628,6 +1726,8 @@ function navStart(){
     NAV.km=Math.min(NAV.totalKm, NAV.km+1);
     NAV.kirarul_km=Math.min(NAV.km-5, NAV.kirarul_km+1);
     navUpdateUI(); navCheckBanners();
+    // 目的地到着判定
+    if(NAV.km>=NAV.totalKm&&typeof minigameStart==='function')minigameStart();
   }, 3000);
 }
 
@@ -1826,6 +1926,177 @@ function drawBubble(b,v){const{x,y,r,hue,label}=b,a=.07+v*.1;const gr=bctx.creat
 function animBubbles(ts){const W=cv.clientWidth,H=cv.clientHeight;bctx.clearRect(0,0,W,H);const v=OS.mente,sp=.4+v*.9;bubbles.forEach((b,i)=>{b.ph+=.011;b.x+=b.vx*sp+Math.sin(b.ph+i)*.1;b.y+=b.vy*sp+Math.cos(b.ph*.7+i)*.1;if(b.x<b.r){b.x=b.r;b.vx*=-1;}if(b.x>W-b.r){b.x=W-b.r;b.vx*=-1;}if(b.y<b.r){b.y=b.r;b.vy*=-1;}if(b.y>H-b.r){b.y=H-b.r;b.vy*=-1;}const rm=v>=TARGET?1+Math.sin(ts*.002+i)*.07:1;drawBubble({...b,r:b.r*rm},v);});requestAnimationFrame(animBubbles);}
 new ResizeObserver(resizeBubbles).observe(cv);
 
+/* ══════════════════════════════════════
+   MAP NAV — QPU Circuits APP
+   12 SanctuaryCircuit Nodes × 6 GalaxyRoute Edges
+   ══════════════════════════════════════ */
+const QPU_NODES=12, QPU_EDGES=[[0,2],[1,4],[2,7],[3,8],[5,10],[6,11]];
+const QPU_LABELS=['SC-0','SC-1','SC-2','SC-3','SC-4','SC-5','SC-6','SC-7','SC-8','SC-9','GR-A','GR-B'];
+const KERNEL_INSTANCES=[0,2,4,6,8,10,1]; // 7 KernelInstance node indices
+const QPU_HUE=[260,200,220,240,180,280,250,210,230,270,195,265];
+
+let _qpuRaf=null, _qpuT=0;
+
+function qpuNodePos(i,W,H){
+  const cx=W/2,cy=H/2,r=Math.min(W,H)*.32;
+  const a=(i/QPU_NODES)*Math.PI*2-Math.PI/2;
+  return{x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r};
+}
+
+function mapNavDraw(){
+  const qcv=document.getElementById('qpu-cv');
+  if(!qcv)return;
+  const W=qcv.width=qcv.offsetWidth,H=qcv.height=qcv.offsetHeight;
+  const ctx=qcv.getContext('2d');
+  _qpuT+=.018;
+  ctx.clearRect(0,0,W,H);
+
+  // faint background circuit ring
+  ctx.strokeStyle='rgba(160,109,255,.06)';ctx.lineWidth=.8;
+  ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.32,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.18,0,Math.PI*2);ctx.stroke();
+
+  // GalaxyRoute edges
+  QPU_EDGES.forEach(([a,b],ei)=>{
+    const pa=qpuNodePos(a,W,H),pb=qpuNodePos(b,W,H);
+    const pulse=.3+.3*Math.sin(_qpuT*1.4+ei*.9);
+    const gr=ctx.createLinearGradient(pa.x,pa.y,pb.x,pb.y);
+    gr.addColorStop(0,`hsla(${QPU_HUE[a]},80%,70%,${pulse})`);
+    gr.addColorStop(1,`hsla(${QPU_HUE[b]},80%,70%,${pulse})`);
+    ctx.strokeStyle=gr;ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke();
+    // data packet moving along edge
+    const f=(_qpuT*.4+ei*.7)%1;
+    const px=pa.x+(pb.x-pa.x)*f,py=pa.y+(pb.y-pa.y)*f;
+    ctx.beginPath();ctx.arc(px,py,2.2,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${QPU_HUE[a]},90%,90%,.8)`;ctx.fill();
+  });
+
+  // SanctuaryCircuit nodes
+  for(let i=0;i<QPU_NODES;i++){
+    const p=qpuNodePos(i,W,H);
+    const isKI=KERNEL_INSTANCES.includes(i);
+    const pulse=.5+.5*Math.sin(_qpuT+i*.7);
+    const r=isKI?5.5:3.5;
+    const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*2.5);
+    glow.addColorStop(0,`hsla(${QPU_HUE[i]},90%,85%,${.7+pulse*.3})`);
+    glow.addColorStop(1,`hsla(${QPU_HUE[i]},70%,60%,0)`);
+    ctx.beginPath();ctx.arc(p.x,p.y,r*2.5,0,Math.PI*2);
+    ctx.fillStyle=glow;ctx.fill();
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${QPU_HUE[i]},80%,${isKI?88:72}%,1)`;ctx.fill();
+    // label
+    ctx.fillStyle=`rgba(200,185,255,${isKI?.75:.45})`;
+    ctx.font=`${isKI?8:7}px 'Space Mono',monospace`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(QPU_LABELS[i],p.x,p.y+13);
+  }
+
+  // AMAGI trust threshold arc
+  const trustA=(AMAGI*Math.PI*2)-Math.PI/2;
+  ctx.strokeStyle='rgba(245,197,24,.3)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(W/2,H/2,Math.min(W,H)*.32,-Math.PI/2,trustA);ctx.stroke();
+  // center label
+  ctx.fillStyle='rgba(200,185,255,.55)';
+  ctx.font='8px Space Mono,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('AMAGI 0.820',W/2,H/2-6);
+  ctx.fillStyle='rgba(245,197,24,.7)';ctx.font='7px Space Mono,monospace';
+  ctx.fillText('⬡ KI×7 / SC×12',W/2,H/2+6);
+
+  if(!document.getElementById('fp-mapnav').hidden)
+    _qpuRaf=requestAnimationFrame(mapNavDraw);
+}
+
+/* ══════════════════════════════════════
+   MINIGAME — QPU Circuit Challenge
+   目的地到着時に発火
+   ══════════════════════════════════════ */
+const MG={active:false,seq:[],input:[],timer:null,timeLeft:15,raf:null,arrived:false};
+
+function minigameStart(){
+  if(MG.active||MG.arrived)return;
+  MG.arrived=true;
+  // Open MAP NAV bubble if hidden
+  const mn=document.getElementById('fp-mapnav');
+  if(mn&&mn.hidden){mn.hidden=false;mapNavDraw();}
+  // BGE burst
+  BGE.trigger();
+  // Terminal
+  tp(tc('🏁 VICE CITY 到着 — QPU Circuit Challenge 発動！'));
+  tp(td('MAP NAVパネルにてKernelInstanceを順番にタップせよ (+820 MENTE)'));
+  // Build node UI
+  const nodesDiv=document.getElementById('mg-nodes');
+  nodesDiv.innerHTML='';
+  MG.seq=shuffleKI();
+  MG.input=[];
+  MG.seq.forEach((ni,si)=>{
+    const btn=document.createElement('div');
+    btn.className='mg-node';
+    btn.id='mg-node-'+si;
+    btn.textContent=QPU_LABELS[ni];
+    btn.onclick=()=>mgTap(si);
+    nodesDiv.appendChild(btn);
+  });
+  document.getElementById('mg-result').textContent='';
+  document.getElementById('mg-overlay').classList.remove('hidden');
+  MG.active=true;
+  MG.timeLeft=15;
+  mgLightNext();
+  MG.timer=setInterval(mgTimerTick,1000);
+}
+
+function shuffleKI(){
+  return [...KERNEL_INSTANCES].sort(()=>Math.random()-.5).slice(0,5);
+}
+
+function mgLightNext(){
+  document.querySelectorAll('.mg-node').forEach(n=>n.classList.remove('lit'));
+  const si=MG.input.length;
+  if(si<MG.seq.length){
+    document.getElementById('mg-node-'+si)?.classList.add('lit');
+  }
+}
+
+function mgTap(si){
+  if(!MG.active)return;
+  const btn=document.getElementById('mg-node-'+si);
+  if(si!==MG.input.length){
+    // wrong order
+    btn?.classList.add('miss');
+    setTimeout(()=>{btn?.classList.remove('miss');mgLightNext();},400);
+    return;
+  }
+  btn?.classList.remove('lit');btn?.classList.add('hit');
+  MG.input.push(si);
+  if(MG.input.length===MG.seq.length){
+    mgWin();
+  } else {
+    mgLightNext();
+  }
+}
+
+function mgWin(){
+  clearInterval(MG.timer);MG.active=false;
+  document.getElementById('mg-result').innerHTML=
+    '<span style="color:var(--gold)">✓ CIRCUIT VERIFIED<br>+820 MENTE</span>';
+  setMente(Math.min(2.288, OS.mente+0.820));
+  tp(td('⚡ QPU Circuit 解錠 — MENTE +820 | CHAIN_OF_TRUST: VERIFIED'));
+  BGE.trigger();
+  setTimeout(()=>document.getElementById('mg-overlay').classList.add('hidden'),2500);
+}
+
+function mgTimerTick(){
+  MG.timeLeft--;
+  document.getElementById('mg-timer').textContent='⏱ '+MG.timeLeft+'s';
+  if(MG.timeLeft<=0){
+    clearInterval(MG.timer);MG.active=false;
+    document.getElementById('mg-result').innerHTML=
+      '<span style="color:var(--pink)">✗ TIME OVER<br><span style="color:var(--cyan);cursor:pointer" onclick="minigameStart()">↺ RETRY</span></span>';
+    document.getElementById('mg-timer').textContent='⏱ 0s';
+    MG.arrived=false; // allow retry
+  }
+}
+
 /* ══ Boot ══ */
 (function boot(){
   resizeBubbles();
@@ -1834,6 +2105,7 @@ new ResizeObserver(resizeBubbles).observe(cv);
   tp(td('MENTE: '+OS.mente.toFixed(3)+' | ♔ C.E.O | Amagi Active'));
   tp(td('🎮 VectorField 常時稼働中 | Dockから各アプリを起動'));
   tp(td('🗺️ FIKU NAV: ♘ Los Santos → Vice City | nav コマンドで起動'));
+  tp(td('◈ MAP NAV (QPU Circuits): Dockまたはmapnavコマンドで起動 | 到着でミニゲーム発動'));
   tp(td('view [side|chase|aerial|notes] | car [model|color]'));
   tp(td('────────────────────────────'));
   // Start VectorField as background immediately
@@ -1843,6 +2115,7 @@ new ResizeObserver(resizeBubbles).observe(cv);
   initDrag('fp-fold','fpbar-fold');
   initDrag('fp-hdna','fpbar-hdna');
   initDrag('fp-nav','fpbar-nav');
+  initDrag('fp-mapnav','fpbar-mapnav');
   // Start Nav engine
   navStart();
   // BGE: background star/flower canvas
