@@ -266,6 +266,55 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
   text-align:center;padding:0 11px;line-height:1.5;}
 .fb-unlock-flash{animation:fb-unlock .6s ease-out;}
 @keyframes fb-unlock{0%{filter:brightness(2) saturate(2);}100%{filter:none;}}
+/* ── File bubble touch / hover FX ── */
+.file-bubble{
+  transition:filter .35s,transform .4s;
+  filter:drop-shadow(0 0 6px color-mix(in srgb,var(--fb-col) 50%,transparent));
+}
+.file-bubble:hover{
+  filter:drop-shadow(0 0 22px var(--fb-col))
+         drop-shadow(0 0 8px rgba(255,255,255,.25));
+  transform:scale(1.06) translateY(-3px);
+}
+.file-bubble:hover::before{animation-duration:1.1s !important;opacity:.95 !important;}
+/* squish on touch */
+.file-bubble.fb-touching{
+  animation:fb-squish .52s cubic-bezier(.36,.07,.19,.97) !important;
+}
+@keyframes fb-squish{
+  0%  {transform:scale(1)       rotate(0);}
+  18% {transform:scale(.82,.95) rotate(-2deg);}
+  40% {transform:scale(1.1,1.05)rotate( 1.5deg);}
+  65% {transform:scale(.96,1.02)rotate(-.5deg);}
+  100%{transform:scale(1)       rotate(0);}
+}
+/* expanding ring */
+.fb-ring{position:fixed;border-radius:50%;border:1.5px solid;pointer-events:none;
+  animation:fb-ring-out .65s ease-out forwards;z-index:9998;}
+@keyframes fb-ring-out{
+  0%  {opacity:.85;transform:scale(.25);}
+  60% {opacity:.4;}
+  100%{opacity:0; transform:scale(2.8);}
+}
+/* particle dot */
+.fb-prt{position:fixed;border-radius:50%;pointer-events:none;width:5px;height:5px;
+  animation:fb-prt-fly var(--prt,.48s) ease-out forwards;z-index:9998;}
+@keyframes fb-prt-fly{
+  0%  {opacity:1;transform:translate(0,0) scale(1);}
+  70% {opacity:.6;}
+  100%{opacity:0;transform:translate(var(--px,0px),var(--py,0px)) scale(.15);}
+}
+/* shimmer flash on touch point */
+.fb-shimmer{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
+  background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),
+    rgba(255,255,255,.42) 0%,rgba(255,255,255,.12) 30%,transparent 65%);
+  animation:fb-shim-fade .55s ease-out forwards;}
+@keyframes fb-shim-fade{0%{opacity:1;}100%{opacity:0;}}
+/* inner color flare */
+.fb-flare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse at 30% 25%,rgba(255,255,255,.18),transparent 60%);
+  animation:fb-flare-out .8s ease-out forwards;}
+@keyframes fb-flare-out{0%{opacity:1;}100%{opacity:0;}}
 /* ── MAP NAV panel inner ── */
 #fp-mapnav{width:300px;height:300px;left:540px;top:60px;}
 #fp-mapnav .bub-title{
@@ -966,6 +1015,51 @@ function checkFileLock(file){
 }
 
 let _fbSpawnOff=0;
+/* ── File Bubble Touch FX ── */
+function fileBubbleTouchFX(el,e,col){
+  // squish
+  el.classList.remove('fb-touching');
+  void el.offsetWidth;
+  el.classList.add('fb-touching');
+  setTimeout(()=>el.classList.remove('fb-touching'),540);
+  // shimmer at pointer
+  const rect=el.getBoundingClientRect();
+  const sx=((e.clientX-rect.left)/rect.width*100).toFixed(1)+'%';
+  const sy=((e.clientY-rect.top)/rect.height*100).toFixed(1)+'%';
+  const sh=document.createElement('div');
+  sh.className='fb-shimmer';sh.style.setProperty('--sx',sx);sh.style.setProperty('--sy',sy);
+  el.appendChild(sh);setTimeout(()=>sh.remove(),700);
+  // inner flare
+  const fl=document.createElement('div');fl.className='fb-flare';
+  el.appendChild(fl);setTimeout(()=>fl.remove(),900);
+  // expanding rings × 2
+  for(let i=0;i<2;i++){
+    setTimeout(()=>{
+      const ring=document.createElement('div');ring.className='fb-ring';
+      const sz=el.offsetWidth*(0.95+i*.4);
+      ring.style.cssText=`left:${e.clientX-sz/2}px;top:${e.clientY-sz/2}px;width:${sz}px;height:${sz}px;border-color:${col};`;
+      document.body.appendChild(ring);setTimeout(()=>ring.remove(),750);
+    },i*130);
+  }
+  // particle burst × 8
+  for(let i=0;i<8;i++){
+    const a=(i/8)*Math.PI*2;
+    const dist=32+Math.random()*28;
+    const p=document.createElement('div');p.className='fb-prt';
+    p.style.cssText=`left:${e.clientX-2.5}px;top:${e.clientY-2.5}px;background:${col};`+
+      `--px:${(Math.cos(a)*dist).toFixed(1)}px;--py:${(Math.sin(a)*dist).toFixed(1)}px;`+
+      `--prt:${(.38+Math.random()*.28).toFixed(2)}s;`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),900);
+  }
+  BGE.trigger();
+}
+function attachBubbleTouchFX(el,col){
+  el.addEventListener('click',e=>{
+    if(e.target.classList.contains('fb-close'))return;
+    fileBubbleTouchFX(el,e,col);
+  });
+}
+
 function spawnFileBubble(fi,fj){
   const folder=ROOT[fi],file=folder.files[fj];
   const bid='fb-'+fi+'-'+fj;
@@ -996,7 +1090,7 @@ function spawnFileBubble(fi,fj){
   document.body.appendChild(el);
   bringToFront(el);
   initDrag(bid,'fbbar-'+fi+'-'+fj);
-  // BGE触れる演出
+  attachBubbleTouchFX(el,col);
   BGE.trigger();
 }
 function renderInfoPanel(item,isFile=false){if(!item){document.getElementById('fipreview').innerHTML='<div style="color:var(--fg2);font-family:var(--ff-m);font-size:10px;padding:14px 0">No selection</div>';document.getElementById('fi-meta').innerHTML='';return;}const c=isFile?(ROOT[curFolder]?.color||'#5090d0'):(item.color||'#5090d0'),pct=item.mente/1.6*100;document.getElementById('fipreview').innerHTML=`<div style="font-size:38px;line-height:1">${isFile?fileIcon(item.type):(ROOT.find(f=>f===item)?.icon||'🧳')}</div><div class="fi-name" style="color:${c}">${item.name}</div><div class="fi-mval" style="color:${c}">${item.mente.toFixed(3)}</div>`;document.getElementById('fi-meta').innerHTML=`<div class="fi-row"><span class="fi-k">Type</span><span class="fi-v">${isFile?item.type.toUpperCase():'Folder'}</span></div><div class="fi-row"><span class="fi-k">${isFile?'Size':'Items'}</span><span class="fi-v">${isFile?item.size:(item.items||'—')}</span></div><div class="fi-row"><span class="fi-k">MENTE</span><span class="fi-v" style="color:${c}">${item.mente.toFixed(3)}</span></div><div class="fi-mbar"><div class="fi-mfill" style="width:${pct}%;background:${c}"></div></div>`;if(!isFile)document.getElementById('fi-swatches').innerHTML=FCOLORS.map(cl=>`<div class="fi-sw${cl.hex===c?' on':''}" style="background:${cl.hex}" onclick="changeColor(${ROOT.indexOf(item)},'${cl.hex}')" title="${cl.n}"></div>`).join('');else document.getElementById('fi-swatches').innerHTML='';}
@@ -2349,6 +2443,7 @@ function phaseXActivate(){
         document.body.appendChild(el);
         bringToFront(el);
         initDrag(bid,`fbbar-${vcIdx}-${fj}`);
+        attachBubbleTouchFX(el,col);
         requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.opacity='1';}));
         BGE.trigger();
         tp(td(`  🫧 ${file.name} ${lk.locked?'🔒':'✓'}`));
