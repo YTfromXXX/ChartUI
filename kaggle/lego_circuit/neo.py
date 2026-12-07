@@ -9,8 +9,40 @@ from __future__ import annotations
 import math
 import random
 
-ENTER_STREAK = 4      # bars of agreement to enter the state
-EXIT_MISS = 1         # consecutive bars of disagreement to leave it
+ENTER_STREAK = 4      # bars of agreement to enter the state (kept for compatibility; PARAMS["enter_streak"] is the live value)
+EXIT_MISS = 1
+
+# Every tunable number of the six first-release chambers. Functions read PARAMS when they are called, so
+# `with_params(rsi_period=9)` changes a run and puts the defaults back afterwards.
+DEFAULTS = {
+    "enter_streak": 4, "exit_miss": 1,                     # rack: bars of agreement to enter, bars of miss to leave
+    "ma_fast": 5, "ma_slow": 20,                           # ma_cross
+    "rsi_period": 14, "rsi_hi": 60.0, "rsi_lo": 40.0,      # mt5_rsi_side (Wilder)
+    "roc_period": 10, "roc_scale": 4.0, "roc_enter": 0.25, # roc_side
+    "mfi_period": 14, "mfi_hi": 60.0, "mfi_lo": 40.0,      # mfi_side
+    "obv_window": 10, "obv_enter": 0.3,                    # obv_side
+    "bb_period": 20, "bb_dev": 2.0,                        # bollinger_side
+}
+PARAMS = dict(DEFAULTS)
+
+
+class with_params:
+    """Context manager: `with neo.with_params(rsi_period=9): neo.run(...)`. Unknown names are an error."""
+
+    def __init__(self, **kw):
+        bad = set(kw) - set(DEFAULTS)
+        if bad:
+            raise KeyError(f"unknown parameter(s): {sorted(bad)}")
+        self.kw, self.old = kw, {}
+
+    def __enter__(self):
+        self.old = dict(PARAMS)
+        PARAMS.update(self.kw)
+        return PARAMS
+
+    def __exit__(self, *exc):
+        PARAMS.clear()
+        PARAMS.update(self.old)
 
 
 def synth_prices(seed: int, n: int = 120) -> list[float]:
@@ -37,7 +69,7 @@ def rsi(xs: list[float], k: int, i: int) -> float:
 
 
 def ma_cross(xs, i, vs=None):
-    return 1 if sma(xs, 5, i) > sma(xs, 20, i) else -1
+    return 1 if sma(xs, PARAMS["ma_fast"], i) > sma(xs, PARAMS["ma_slow"], i) else -1
 
 
 def rsi_side(xs, i, vs=None):
@@ -53,7 +85,8 @@ def roc(xs: list[float], k: int, i: int) -> float:
 
 def roc_side(xs, i, vs=None):
     v = momentum_value(xs, i)
-    return 1 if v > 0.25 else -1 if v < -0.25 else 0
+    t = PARAMS["roc_enter"]
+    return 1 if v > t else -1 if v < -t else 0
 
 
 # The permanent Y axis: every curve is drawn on this fixed range and is never auto-rescaled.
@@ -66,11 +99,11 @@ def _clip(v: float) -> float:
 
 
 def momentum_value(xs, i, vs=None):
-    return _clip(math.tanh(roc(xs, 10, i) / 4))
+    return _clip(math.tanh(roc(xs, PARAMS["roc_period"], i) / PARAMS["roc_scale"]))
 
 
 def ma_value(xs, i, vs=None):
-    return _clip(math.tanh((sma(xs, 5, i) - sma(xs, 20, i)) / sma(xs, 20, i) * 100 / 2))
+    return _clip(math.tanh((sma(xs, PARAMS["ma_fast"], i) - sma(xs, PARAMS["ma_slow"], i)) / sma(xs, PARAMS["ma_slow"], i) * 100 / 2))
 
 
 def rsi_value(xs, i, vs=None):
@@ -100,19 +133,19 @@ def mfi(xs, vs, k, i):
 
 
 def mfi_value(xs, i, vs):
-    return _clip((mfi(xs, vs, 14, i) - 50) / 50)
+    return _clip((mfi(xs, vs, PARAMS["mfi_period"], i) - 50) / 50)
 
 
 def mfi_side(xs, i, vs):
-    v = mfi(xs, vs, 14, i)
-    return 1 if v > 60 else -1 if v < 40 else 0
+    v = mfi(xs, vs, PARAMS["mfi_period"], i)
+    return 1 if v > PARAMS["mfi_hi"] else -1 if v < PARAMS["mfi_lo"] else 0
 
 
 def obv_value(xs, i, vs):
     """Net signed volume over the last 10 bars divided by the total volume: already inside -1..+1
     (the On Balance Volume idea, normalised by a fixed rule instead of by the data's own range)."""
     net = tot = 0
-    for j in range(max(1, i - 9), i + 1):
+    for j in range(max(1, i - PARAMS["obv_window"] + 1), i + 1):
         tot += vs[j]
         net += vs[j] if xs[j] > xs[j - 1] else -vs[j] if xs[j] < xs[j - 1] else 0
     return _clip(net / tot) if tot else 0.0
@@ -120,16 +153,19 @@ def obv_value(xs, i, vs):
 
 def obv_side(xs, i, vs):
     v = obv_value(xs, i, vs)
-    return 1 if v > 0.3 else -1 if v < -0.3 else 0
+    t = PARAMS["obv_enter"]
+    return 1 if v > t else -1 if v < -t else 0
 
 
 # --- Bollinger bands and the MT5-style RSI (Wilder smoothing) ---
 BB_PERIOD, BB_DEV = 20, 2.0
 
 
-def bollinger(xs: list[float], i: int, k: int = BB_PERIOD, m: float = BB_DEV) -> dict:
+def bollinger(xs: list[float], i: int, k: int | None = None, m: float | None = None) -> dict:
     """Middle = simple average of the last k closes, bands = middle +/- m population standard deviations
     (the MT5 built-in Bollinger Bands definition). With fewer than k bars the window is shorter."""
+    k = PARAMS["bb_period"] if k is None else k
+    m = PARAMS["bb_dev"] if m is None else m
     w = xs[max(0, i - k + 1): i + 1]
     mid = sum(w) / len(w)
     sd = math.sqrt(sum((p - mid) ** 2 for p in w) / len(w))
@@ -151,9 +187,10 @@ def bollinger_side(xs, i, vs=None):
     return 1 if pb > 1 else -1 if pb < 0 else 0
 
 
-def mt5_rsi_series(xs: list[float], k: int = 14) -> list[float]:
+def mt5_rsi_series(xs: list[float], k: int | None = None) -> list[float]:
     """RSI as in the classic Wilder definition (MT5 iRSI): the first average is the plain mean of the first k
     changes, then avg = (avg * (k - 1) + new) / k. Before k changes exist the value is 50."""
+    k = PARAMS["rsi_period"] if k is None else k
     out = [50.0] * len(xs)
     if len(xs) <= k:
         return out
@@ -174,7 +211,7 @@ def mt5_rsi_value(xs, i, vs=None):
 
 def mt5_rsi_side(xs, i, vs=None):
     v = mt5_rsi_series(xs[: i + 1])[i]
-    return 1 if v > 60 else -1 if v < 40 else 0
+    return 1 if v > PARAMS["rsi_hi"] else -1 if v < PARAMS["rsi_lo"] else 0
 
 
 INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side, "roc_side": roc_side,
@@ -197,9 +234,9 @@ def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
         agree = sig[0] != 0 and all(s == sig[0] for s in sig)
         streak = streak + 1 if agree else 0
         miss = 0 if agree else miss + 1
-        if not on and streak >= ENTER_STREAK:
+        if not on and streak >= PARAMS["enter_streak"]:
             on = True
-        elif on and miss >= EXIT_MISS:
+        elif on and miss >= PARAMS["exit_miss"]:
             on = False
         bars.append({"i": i, "price": xs[i], "signals": sig, "kakuhen": on})
     return {"seed": seed, "attached": list(attached), "bars": bars,
@@ -223,3 +260,14 @@ def measure(n_handles: int, radius: float = 1.0) -> dict:
     cy = sum(h["mass"] * h["y"] for h in hs) / mass if mass else 0.0
     return {"handles": hs, "total_mass": mass, "area": round(area, 6),
             "density": round(mass / area, 6), "center_of_mass": [round(cx, 6), round(cy, 6)]}
+
+
+# --- the revolver: six first-release chambers ---
+CHAMBERS = ("ma_cross", "mt5_rsi_side", "roc_side", "mfi_side", "bollinger_side", "obv_side")
+
+
+def rotate(k: int, loaded: int = 3) -> tuple[str, ...]:
+    """Spin the cylinder: `loaded` consecutive chambers starting at chamber k (wraps around)."""
+    if not 1 <= loaded <= len(CHAMBERS):
+        raise ValueError("loaded must be 1..6")
+    return tuple(CHAMBERS[(k + j) % len(CHAMBERS)] for j in range(loaded))

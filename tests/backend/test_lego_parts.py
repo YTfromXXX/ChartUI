@@ -203,3 +203,27 @@ def test_mesh_page_built():
     html = (Path(__file__).parents[2] / "kaggle/lego_circuit/mesh.html").read_text()
     d = M.data()
     assert "__DATA__" not in html and "not trading advice" in html and len(d["z"]) == 90
+
+
+def test_params_and_cylinder():
+    import pytest
+    N = _load("neo")
+    C = _load("cylinder_report")
+    base = N.run(5, 90, N.rotate(0, 3))
+    with N.with_params(rsi_period=5, enter_streak=2):
+        changed = N.run(5, 90, N.rotate(0, 3))
+        assert N.PARAMS["rsi_period"] == 5
+    assert N.PARAMS == N.DEFAULTS and changed != base           # defaults are restored, and the change had an effect
+    assert N.run(5, 90, N.rotate(0, 3)) == base
+    with pytest.raises(KeyError):
+        N.with_params(nope=1)
+    assert N.rotate(5, 3) == ("obv_side", "ma_cross", "mt5_rsi_side")   # wraps around
+    with pytest.raises(ValueError):
+        N.rotate(0, 7)
+    assert C.parse_seeds("1-3") == [1, 2, 3] and C.parse_seeds("4,9") == [4, 9]
+    assert C.parse_sets(["rsi_period=9", "bb_dev=2.5"]) == {"rsi_period": 9, "bb_dev": 2.5}
+    with pytest.raises(KeyError):
+        C.parse_sets(["nope=1"])
+    rows = C.report(3, [1, 2], {})
+    assert len(rows) == 6 and rows == C.report(3, [1, 2], {}) and all(r["mass"] == 6 for r in rows)
+    assert "| pos |" in C.markdown(rows)

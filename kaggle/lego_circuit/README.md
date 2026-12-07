@@ -176,7 +176,14 @@ Two MT5-compatible indicators were added to `neo.INDICATORS` and drawn as shapes
 - The two MT5 screenshots were used only as a style idea (the first one's PowderBlue/Teal scheme sets the mesh page's colors). Nothing is copied from them.
 - Still a toy on synthetic prices: not a market signal and not advice.
 
-## 16. Still planned
+## 16. For traders: the NEO rack
+
+`NEO_RACK.md` lists the six first chambers (`neo.CHAMBERS`), their parameters (`neo.DEFAULTS`, changed with `neo.with_params` or
+`cylinder_report.py --set`), how to spin the cylinder (`neo.rotate`), what we already see, and a feedback form. One finding is written down there:
+Bollinger is an event indicator, so under the all-agree rule it nearly silences the rack. Whether it should be a voter or only the lightning trigger is the
+first question we ask.
+
+## 17. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
