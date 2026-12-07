@@ -9,7 +9,7 @@ p{text-align:center;color:var(--mut);padding:0 16px;margin:6px 0}</style>
 <script>
 const D=__DATA__, B=D.run?D.run:D, bars=D.bars, Y=D.y_axis, c=document.getElementById('c'), x=c.getContext('2d'), info=document.getElementById('info');
 const dk=matchMedia('(prefers-color-scheme: dark)').matches, fg=dk?'#eee':'#222', mut=dk?'#444':'#ccc';
-const L={ma_cross:['#37c','moving-average gap'],rsi_side:['#3a7','RSI-like'],roc_side:['#d63','momentum (new)']};
+const L={ma_cross:['#37c','moving-average gap'],rsi_side:['#3a7','RSI-like'],roc_side:['#d63','momentum'],mfi_side:['#a5c','money flow (new)']};
 const n=bars.length, X0=70, X1=880, YT=40, YB=380;
 const X=i=>X0+i*(X1-X0)/(n-1), YY=v=>YB-(v-Y[0])/(Y[1]-Y[0])*(YB-YT);   // permanent axis: fixed Y[0]..Y[1]
 function curve(vals,upto){x.beginPath();vals.slice(0,upto+1).forEach((v,i)=>{const px=X(i),py=YY(v);if(!i)x.moveTo(px,py);else{const qx=X(i-1),qy=YY(vals[i-1]);x.quadraticCurveTo(qx,qy,(qx+px)/2,(qy+py)/2)}});x.stroke()}
@@ -26,9 +26,9 @@ function draw(t){
   bars.slice(0,upto+1).forEach((b,i)=>{if(b.kakuhen){x.fillStyle=dk?'rgba(255,150,100,.14)':'rgba(220,100,50,.12)';x.fillRect(X(i)-4,YT,9,YB-YT)}});
   // curves
   x.lineWidth=2;let ly=412;
-  Object.keys(L).forEach(a=>{x.strokeStyle=L[a][0];curve(D.curves[a],upto);x.fillStyle=L[a][0];x.fillRect(X0+ (a=='ma_cross'?0:a=='rsi_side'?200:380),ly-9,14,6);x.fillStyle=fg;x.font='12px system-ui';x.fillText(L[a][1],X0+(a=='ma_cross'?20:a=='rsi_side'?220:400),ly-2)});
+  Object.keys(L).forEach(a=>{x.strokeStyle=L[a][0];curve(D.curves[a],upto);x.fillStyle=L[a][0];const lx=X0+Object.keys(L).indexOf(a)*200;x.fillRect(lx,ly-9,14,6);x.fillStyle=fg;x.font='12px system-ui';x.fillText(L[a][1],lx+20,ly-2)});
   const H=D.handles;
-  x.fillStyle=mut==='#ccc'?'#888':'#999';x.font='12px monospace';x.fillText('3 handles  mass '+H.total_mass+'  density '+H.density.toFixed(3),X0,448);
+  x.fillStyle=mut==='#ccc'?'#888':'#999';x.font='12px monospace';x.fillText(H.handles.length+' handles  mass '+H.total_mass+'  density '+H.density.toFixed(3),X0,448);
   info.textContent='bar '+upto+' · signals '+bars[upto].signals.join(' / ')+' · '+(bars[upto].kakuhen?'high-probability state':'normal');
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);

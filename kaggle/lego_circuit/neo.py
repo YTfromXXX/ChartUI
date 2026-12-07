@@ -36,11 +36,11 @@ def rsi(xs: list[float], k: int, i: int) -> float:
     return 50.0 if ups + dns == 0 else 100 * ups / (ups + dns)
 
 
-def ma_cross(xs, i):
+def ma_cross(xs, i, vs=None):
     return 1 if sma(xs, 5, i) > sma(xs, 20, i) else -1
 
 
-def rsi_side(xs, i):
+def rsi_side(xs, i, vs=None):
     v = rsi(xs, 14, i)
     return 1 if v > 62 else -1 if v < 38 else 0
 
@@ -51,7 +51,7 @@ def roc(xs: list[float], k: int, i: int) -> float:
     return 100 * (xs[i] - xs[j]) / xs[j]
 
 
-def roc_side(xs, i):
+def roc_side(xs, i, vs=None):
     v = momentum_value(xs, i)
     return 1 if v > 0.25 else -1 if v < -0.25 else 0
 
@@ -65,30 +65,79 @@ def _clip(v: float) -> float:
     return max(Y_MIN, min(Y_MAX, v))
 
 
-def momentum_value(xs, i):
+def momentum_value(xs, i, vs=None):
     return _clip(math.tanh(roc(xs, 10, i) / 4))
 
 
-def ma_value(xs, i):
+def ma_value(xs, i, vs=None):
     return _clip(math.tanh((sma(xs, 5, i) - sma(xs, 20, i)) / sma(xs, 20, i) * 100 / 2))
 
 
-def rsi_value(xs, i):
+def rsi_value(xs, i, vs=None):
     return _clip((rsi(xs, 14, i) - 50) / 50)
 
 
-INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side, "roc_side": roc_side}
-CURVES = {"ma_cross": ma_value, "rsi_side": rsi_value, "roc_side": momentum_value}
+def synth_volumes(seed: int, xs: list[float]) -> list[int]:
+    """Invented tick-volume-like series: bigger when the price moves more. Not real traded volume."""
+    rnd = random.Random(seed * 7919 + 1)
+    out = []
+    for i, p in enumerate(xs):
+        move = abs(p - xs[i - 1]) / xs[i - 1] * 100 if i else 0.0
+        out.append(int(800 * (1 + 2 * move) * rnd.uniform(0.6, 1.4)))
+    return out
+
+
+def mfi(xs, vs, k, i):
+    """Money Flow Index with the close as the typical price (the toy has no high/low)."""
+    pos = neg = 0.0
+    for j in range(max(1, i - k + 1), i + 1):
+        flow = xs[j] * vs[j]
+        if xs[j] > xs[j - 1]:
+            pos += flow
+        elif xs[j] < xs[j - 1]:
+            neg += flow
+    return 50.0 if pos + neg == 0 else 100 * pos / (pos + neg)
+
+
+def mfi_value(xs, i, vs):
+    return _clip((mfi(xs, vs, 14, i) - 50) / 50)
+
+
+def mfi_side(xs, i, vs):
+    v = mfi(xs, vs, 14, i)
+    return 1 if v > 60 else -1 if v < 40 else 0
+
+
+def obv_value(xs, i, vs):
+    """Net signed volume over the last 10 bars divided by the total volume: already inside -1..+1
+    (the On Balance Volume idea, normalised by a fixed rule instead of by the data's own range)."""
+    net = tot = 0
+    for j in range(max(1, i - 9), i + 1):
+        tot += vs[j]
+        net += vs[j] if xs[j] > xs[j - 1] else -vs[j] if xs[j] < xs[j - 1] else 0
+    return _clip(net / tot) if tot else 0.0
+
+
+def obv_side(xs, i, vs):
+    v = obv_value(xs, i, vs)
+    return 1 if v > 0.3 else -1 if v < -0.3 else 0
+
+
+INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side, "roc_side": roc_side,
+              "mfi_side": mfi_side, "obv_side": obv_side}
+CURVES = {"ma_cross": ma_value, "rsi_side": rsi_value, "roc_side": momentum_value,
+          "mfi_side": mfi_value, "obv_side": obv_value}
 
 
 def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
     """Slots are filled in order; the state needs every attached indicator to agree (all +1 or all -1)."""
     xs = synth_prices(seed, n)
+    vs = synth_volumes(seed, xs)
     streak = miss = 0
     on = False
     bars = []
     for i in range(n):
-        sig = [INDICATORS[a](xs, i) for a in attached]
+        sig = [INDICATORS[a](xs, i, vs) for a in attached]
         agree = sig[0] != 0 and all(s == sig[0] for s in sig)
         streak = streak + 1 if agree else 0
         miss = 0 if agree else miss + 1
@@ -98,7 +147,7 @@ def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
             on = False
         bars.append({"i": i, "price": xs[i], "signals": sig, "kakuhen": on})
     return {"seed": seed, "attached": list(attached), "bars": bars,
-            "curves": {a: [round(CURVES[a](xs, i), 5) for i in range(n)] for a in attached},
+            "curves": {a: [round(CURVES[a](xs, i, vs), 5) for i in range(n)] for a in attached},
             "y_axis": [Y_MIN, Y_MAX],
             "kakuhen_share": round(sum(b["kakuhen"] for b in bars) / n, 4),
             "handles": measure(len(attached))}

@@ -80,11 +80,32 @@ def test_permanent_y_axis_and_carpet():
     M = _load("make_carpet")
     d = M.data()
     assert d["y_axis"] == [N.Y_MIN, N.Y_MAX] == [-1.0, 1.0]
-    assert set(d["curves"]) == {"ma_cross", "rsi_side", "roc_side"}
+    assert set(d["curves"]) == {"ma_cross", "rsi_side", "roc_side", "mfi_side"}
     for vals in d["curves"].values():
         assert len(vals) == len(d["bars"]) and all(-1.0 <= v <= 1.0 for v in vals)
-    assert d["handles"]["total_mass"] == 6
+    assert d["handles"]["total_mass"] == 10 and len(d["handles"]["handles"]) == 4
     html = (Path(__file__).parents[2] / "kaggle/lego_circuit/carpet.html").read_text()
     assert "__DATA__" not in html and "never rescales" in html
     # extreme prices still stay on the fixed axis
     assert N.momentum_value([1.0] * 5 + [1000.0], 5) == 1.0
+
+
+def test_volume_style_indicators():
+    N = _load("neo")
+    xs = N.synth_prices(5, 90)
+    vs = N.synth_volumes(5, xs)
+    assert vs == N.synth_volumes(5, xs) and min(vs) > 0
+    # all-up bars with equal volume: MFI is 100, the volume-flow ratio is +1
+    up = [100 + i for i in range(30)]
+    ev = [1000] * 30
+    assert N.mfi(up, ev, 14, 29) == 100.0 and N.obv_value(up, 29, ev) == 1.0
+    down = up[::-1]
+    assert N.mfi(down, ev, 14, 29) == 0.0 and N.obv_value(down, 29, ev) == -1.0
+    flat = [100.0] * 30
+    assert N.mfi(flat, ev, 14, 29) == 50.0 and N.obv_value(flat, 29, ev) == 0.0
+    # all five indicators run and every curve stays on the permanent axis
+    r = N.run(5, 90, tuple(N.INDICATORS))
+    assert r["handles"]["total_mass"] == 15
+    assert all(-1 <= v <= 1 for c in r["curves"].values() for v in c)
+    # a volume spike cannot push the value off the axis
+    assert -1 <= N.obv_value(up, 29, [1] * 29 + [10 ** 9]) <= 1

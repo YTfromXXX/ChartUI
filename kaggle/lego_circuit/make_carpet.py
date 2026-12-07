@@ -5,7 +5,7 @@ from pathlib import Path
 here = Path(__file__).parent
 spec = importlib.util.spec_from_file_location("neo", here / "neo.py")
 N = importlib.util.module_from_spec(spec); spec.loader.exec_module(N)
-ATTACHED = ("ma_cross", "rsi_side", "roc_side")
+ATTACHED = ("ma_cross", "rsi_side", "roc_side", "mfi_side")
 
 
 def data(seed: int = 5, n: int = 90) -> dict:

@@ -114,7 +114,21 @@ Open choices to settle together: which types (trend, momentum, volatility, volum
 - Three handles: total mass 6, density 2.121. The momentum signal is +1 above 0.25, -1 below -0.25, otherwise 0.
 - Still a toy: not a market signal.
 
-## 12. Still planned
+## 12. Volume-style indicators: MFI attached, OBV registered
+
+- **4th handle: MFI** (`mfi_side`, curve `(MFI-50)/50`), 14 bars, the close used as the typical price. Signal +1 above 60, -1 below 40.
+- **OBV** (`obv_side`) is registered but not attached to the carpet; it waits for the selection discussion.
+  Our version divides the signed volume of the last 10 bars by their total volume, so it is bounded by -1..+1 without rescaling.
+- The volume series is invented (`synth_volumes`: larger when the price moves more). It is not traded volume.
+- Four handles: mass 10, density 3.536. All five together: mass 15 (the octagon holds up to 8).
+- Observation for the discussion: all curves come from one price series, so they move together. Extra
+  indicators add little independent information unless they respond to a different input. This is a property of the toy, not a finding about markets.
+
+## 13. Next: selection discussion in front of the Animal chart
+
+Agenda: keep MFI, OBV, or both; whether to add a volatility type; one LEGO part per indicator; the cap on handles.
+
+## 14. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
