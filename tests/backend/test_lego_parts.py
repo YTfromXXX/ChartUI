@@ -109,3 +109,32 @@ def test_volume_style_indicators():
     assert all(-1 <= v <= 1 for c in r["curves"].values() for v in c)
     # a volume spike cannot push the value off the axis
     assert -1 <= N.obv_value(up, 29, [1] * 29 + [10 ** 9]) <= 1
+
+
+def test_spring_and_engine():
+    E = _load("engine")
+    N = _load("neo")
+    # a step of the orange curve makes the underdamped spring overshoot, then settle
+    xs, x, v = [], 0.0, 0.0
+    for _ in range(60):
+        x, v = E.step_spring(x, v, 1.0)
+        xs.append(x)
+    assert max(xs) > 1.0 and abs(xs[-1] - 1.0) < 0.05
+    # no purple: no torque, the engine stays off
+    off = E.simulate([1.0] * 30, [0.0] * 30)
+    assert all(r["omega"] == 0 and not r["acceleration"] for r in off)
+    # purple confirms: the engine speeds up, and stays inside 0..OMEGA_MAX
+    on = E.simulate([0.0] * 5 + [1.0] * 40, [0.9] * 45)
+    assert on[-1]["omega"] > on[0]["omega"] and all(0 <= r["omega"] <= E.OMEGA_MAX for r in on)
+    # the spring energy only boosts while purple is above the gate
+    lo = E.simulate([0.0] * 5 + [1.0] * 40, [0.1] * 45)
+    hi = E.simulate([0.0] * 5 + [1.0] * 40, [0.25] * 45)
+    ratio = max(r["omega"] for r in hi) / max(r["omega"] for r in lo)
+    assert ratio > 2.5 * 0.9
+    # on the carpet's own run it is deterministic and bounded
+    run = N.run(5, 90, ("ma_cross", "rsi_side", "roc_side", "mfi_side"))
+    a, b = E.from_run(run), E.from_run(run)
+    assert a == b and len(a) == 90 and all(0 <= r["omega"] <= 4 and 0 <= r["energy"] <= 1 for r in a)
+    import pytest
+    with pytest.raises(ValueError):
+        E.simulate([0.0], [0.0, 0.0])

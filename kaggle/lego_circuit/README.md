@@ -128,7 +128,31 @@ Open choices to settle together: which types (trend, momentum, volatility, volum
 
 Agenda: keep MFI, OBV, or both; whether to add a volatility type; one LEGO part per indicator; the cap on handles.
 
-## 14. Still planned
+## 14. Orange spring, purple engine (`engine.py`)
+
+- **Orange = spring.** The momentum curve is the target of a damped spring (stiffness 0.5, damping 0.7, so it overshoots).
+  Its stored energy (scaled by 12, clipped to 0..1) is "how hard the spring is wound".
+- **Purple = engine.** Positive money flow is torque. The spring's energy is released as extra torque only while purple is above
+  0.2, so the engine fires when the money flow confirms the spring, and not otherwise. Speed `omega` is clipped to 0..4
+  (the same range as the Animal chart's `vortexSpeed` clamp). The acceleration flag is on when purple confirms and the energy is above 0.5.
+- On the carpet run (seed 5): top speed 1.86, the acceleration flag on for 1 bar; other seeds reach 2.1 to 2.3 with 2 to 3 bars.
+  Rare by design, so the lit moments mean something. Tests cover the overshoot, no torque without purple, the gate, bounds and determinism.
+
+### Where it plugs into the Animal chart (proposal, no ChartUI component changed yet)
+
+`components/3d/AnimalIndicators.tsx` already takes `vortexSpeed`, `vortexAcceleration` and `atrPulse` (set in
+`components/KnotChartWorkspace.tsx` around line 690). Mapping:
+
+| Toy model | Animal chart prop | Effect on the existing seven-point vortex |
+|---|---|---|
+| engine `omega` | `vortexSpeed` | the vortex spins faster |
+| engine `acceleration` | `vortexAcceleration` | the marked node grows and turns pale yellow |
+| spring `energy` | `atrPulse` | the vortex "breathes" harder while the spring is wound |
+
+This needs a decision on the live side: the chart's own inputs come from real series (RSI omega, ATR), so the toy values
+should be a separate demo mode and must not replace them silently.
+
+## 15. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
