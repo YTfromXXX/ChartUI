@@ -15,3 +15,13 @@ def test_sign_verify_replay_expiry_tamper():
     assert P.verify_part(s, 99, "n1") == "expired"
     s["rec"]["role"] = "wire"
     assert P.verify_part(s, 12, "n1") == "bad-signature"
+
+
+def test_frame_roundtrip_and_check():
+    f = P.frame_pack("CRYPTO", "CUT_THROUGH", 4242, coord=7)
+    assert len(f) == 6
+    r = P.frame_unpack(f, coord=7)
+    assert (r["lane"], r["phase"], r["intensity"], r["check_ok"]) == ("CRYPTO", "CUT_THROUGH", 4242, True)
+    assert not P.frame_unpack(f, coord=8)["check_ok"]
+    bad = bytes([f[0] ^ 1]) + f[1:]
+    assert not P.frame_unpack(bad, coord=7)["check_ok"]

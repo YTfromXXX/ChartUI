@@ -53,3 +53,30 @@ def verify_part(signed: dict, now: int, expect_nonce: str) -> str:
     if rec["nonce"] != expect_nonce:
         return "replay"
     return "expired" if now > rec["expires"] else "ok"
+
+
+# --- the 6-byte frame (48 bit): what passes through the "hole" of the octagon device ---
+LANES = {"METAL": 0, "ANIMAL": 1, "CRYPTO": 2, "META": 3}
+PHASES = {"PEG_IN": 0, "PEG_OUT": 1, "CUT_THROUGH": 2, "VERIFY_OK": 3, "VERIFY_WARN": 4}
+
+
+def frame_pack(lane: str, phase: str, intensity: int, coord: int = 0) -> bytes:
+    """Byte0 lane, Byte1 phase, Byte2-3 intensity (0..65535), Byte4-5 check.
+
+    ``coord`` (0..255) is folded into the check: check = sha256(b0..b3 + coord)[:2].
+    Only the check is sent, so the grid coordinate stays recoverable only by trying values."""
+    if not 0 <= intensity <= 0xFFFF or not 0 <= coord <= 0xFF:
+        raise ValueError("intensity 0..65535, coord 0..255")
+    head = bytes([LANES[lane], PHASES[phase]]) + intensity.to_bytes(2, "big")
+    return head + hashlib.sha256(head + bytes([coord])).digest()[:2]
+
+
+def frame_unpack(frame: bytes, coord: int = 0) -> dict:
+    if len(frame) != 6:
+        raise ValueError("a frame is exactly 6 bytes")
+    head = frame[:4]
+    ok = hashlib.sha256(head + bytes([coord])).digest()[:2] == frame[4:]
+    inv_l = {v: k for k, v in LANES.items()}
+    inv_p = {v: k for k, v in PHASES.items()}
+    return {"lane": inv_l.get(head[0]), "phase": inv_p.get(head[1]),
+            "intensity": int.from_bytes(head[2:], "big"), "check_ok": ok}

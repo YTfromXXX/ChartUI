@@ -1,8 +1,23 @@
 # LEGO circuit board — submission draft (Notebook + Writeup)
 
-An explanation, not chain data. The "6-byte circuit" is a toy model used to teach structure.
+An explanation, not chain data. The "6-byte circuit" is a story-and-toy model used to teach structure.
 Every figure and animation must carry the label: **illustration only, not real blockchain data**.
 Not affiliated with or endorsed by Litecoin, LEGO or any other brand.
+
+## 0. What "6-byte circuit" means here (from the author)
+
+After the physical **octagon device** is built (two binary devices in which cubes of different mass coexist),
+the 6-byte circuit is the **hole** where a quantum path intervenes. What passes through that hole is a
+48-bit frame. It is a fictional device in a story; no such hardware exists and nothing here is physics.
+
+| Byte | Meaning |
+|---|---|
+| 0 | Lane: METAL / ANIMAL / CRYPTO / META |
+| 1 | Phase: peg-in, peg-out, cut-through, verify OK, verify warning |
+| 2–3 | Intensity (density or tempo, normalized) |
+| 4–5 | Check (hash fragment; the grid coordinate is folded in, not sent) |
+
+`frame_pack` / `frame_unpack` in `parts.py` implement this layout and are tested.
 
 ## 1. Whiteboard: two ways to look at MWEB
 
@@ -33,7 +48,27 @@ Rule for the notebook: never present the proxy as if it were the real chain.
 - Signing uses the σ2 Ed25519 key already in `ppc_sdk/sigma2.py`; checking is offline.
 - Link to MWEB: real kernels also carry signatures that bind a transaction to its public fields. Ours is a simplified Ed25519 stand-in, not the real scheme.
 
-## 4. Planned (waiting for the 4-panel story)
+## 4. Four-panel story (from `4マスストーリー_2026.md`) mapped to this notebook
+
+The author's material is a staged "dive" animation through a skeleton watch. We keep the staging and use a
+generic skeleton-watch model, with no maker's name or logo in any public file.
+
+| Panel | Dive stage | Notebook content |
+|---|---|---|
+| 1 | Extreme long shot, then a fast zoom to the dial | The whole octagon device, with the LEGO board small in the corner |
+| 2 | First layer: through the skeleton movement | LEGO parts layer: each part with its role and signed record (section 3) |
+| 3 | Core: slow descent into the tourbillon | The hole: 6-byte frames flowing; hidden amounts shown as fog |
+| 4 | Beyond: abstract space, then a quiet end | MWEB view vs proxy view side by side (section 1); closing score |
+
+Secrecy is drawn as fog or transparency, never as a made-up number.
+
+## 5. Not used from the material, and why
+
+- "BCH raises the block size by *6-byte signatures*" mixes up two things. BCH raised the block size limit (to 32 MB); it is not a 6-byte signature scheme. The notebook does not repeat it.
+- The 2026 MWEB incident and the Litecoin organization details in the material are unverified here, so they stay out until checked against primary sources.
+- The ETH / Sol comparison is a separate topic and is not part of this submission.
+
+## 6. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
