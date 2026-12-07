@@ -44,7 +44,9 @@ Each name is `Inp` plus the Python name in CamelCase, with the same default as `
 | `InpBbPeriod` / `InpBbDev` | `bb_*` | 20 / 2.0 | Bollinger period and deviation |
 
 Spin the cylinder by changing `InpRotate` (positions 0-5 wrap around) and `InpLoaded`; the Python `cylinder_report.py` shows what each position does on synthetic prices.
-**Presets:** use the *Save* and *Load* buttons on the Inputs tab to keep your own settings. We do not ship a preset file until we have confirmed the format on a real terminal.
+**Presets:** `presets/*.set` holds six starting points (`default`, `quick_hands`, `steady`, `majority_four`, `lightning_eye`, `volume_focus`); `PRESETS.md` says what each is and how long
+the toy rack stayed in its state on synthetic prices. Load one with the *Load* button on the Inputs tab; keep your own with *Save*. The files are UTF-16 with a byte-order mark
+and the `Name=value` layout; **we have not yet confirmed that a real terminal loads them**. If Load refuses a file, type the values in and tell us.
 Plot colours are in the **Colors** tab; the fixed Y axis is set in the source and is not an input on purpose.
 
 ## 4. Where the MT5 numbers will differ from the toy, and how we will check
@@ -57,8 +59,17 @@ Plot colours are in the **Colors** tab; the fixed Y axis is set in the source an
 | OBV | net signed volume over total volume in a window | cumulative OBV | The rack uses the OBV change over the window divided by the window's tick volume |
 | Momentum | rate of change squeezed by tanh | ratio around 100 | The rack uses (momentum - 100) / scale |
 
-**Parity check (planned):** export closes and the built-in values for one symbol and period to a CSV, feed the same closes to `neo.py`, and list the maximum differences.
-Publish the table, whatever it shows.
+**Parity check (tools written, never run on a real export):**
+
+1. Compile `NeoExport.mq5` the same way, then run it from the Navigator (**Scripts**, double-click, or drag it onto a chart). It writes
+   `MQL5\Files\neo_export_<SYMBOL>_<PERIOD>.csv` with the bars (open, high, low, close, tick volume) and the built-in values. Keep the script's periods equal to the indicator's.
+2. Run `python kaggle/lego_circuit/mt5/compare_export.py <the csv>`.
+3. The table shows, per column, the largest difference against a **reference** (a plain Python version of the textbook definition, with typical price (H+L+C)/3 for MFI and cumulative OBV)
+   and against the **toy rack**. A flag in the first column means MT5 does something other than the definition we assumed, or the export is wrong: that must be understood before anything else.
+   Differences against the toy are expected where it simplifies (MFI above all).
+4. Publish the table, whatever it shows. The tool is tested on stand-in data built from the reference definitions (identical, and a deliberately wrong column is flagged); no real export has been compared yet.
+
+The rack's rule is now written the same in both places: **all** = every voter has the same non-zero side; **majority** = strictly more than half of the voters lean the same way (a zero vote does not lean).
 
 Note: on many FX and CFD symbols the "volume" in MT5 is the **tick count**, not traded volume. The volume chambers (MFI, OBV) therefore mean "activity", and the labels should say so.
 

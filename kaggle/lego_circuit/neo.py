@@ -222,8 +222,24 @@ CURVES = {"ma_cross": ma_value, "rsi_side": rsi_value, "roc_side": momentum_valu
           "bollinger_side": bollinger_z, "mt5_rsi_side": mt5_rsi_value}
 
 
-def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
-    """Slots are filled in order; the state needs every attached indicator to agree (all +1 or all -1)."""
+def agrees(votes: list[int], rule: str = "all") -> bool:
+    """rule "all": every voter gives the same non-zero side. rule "majority": strictly more than half of the voters lean the same way
+    (a zero vote counts as not leaning)."""
+    if rule not in ("all", "majority"):
+        raise ValueError("rule must be 'all' or 'majority'")
+    if not votes:
+        return False
+    if rule == "all":
+        return votes[0] != 0 and all(v == votes[0] for v in votes)
+    plus, minus = sum(v > 0 for v in votes), sum(v < 0 for v in votes)
+    return 2 * max(plus, minus) > len(votes)
+
+
+def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side"), rule: str = "all", bb_role: str = "voter") -> dict:
+    """Slots are filled in order. `rule` is how the voters combine; with bb_role="lightning" the Bollinger chamber does not vote
+    (it only triggers lightning in the shapes and alerts)."""
+    if bb_role not in ("voter", "lightning"):
+        raise ValueError("bb_role must be 'voter' or 'lightning'")
     xs = synth_prices(seed, n)
     vs = synth_volumes(seed, xs)
     streak = miss = 0
@@ -231,7 +247,8 @@ def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
     bars = []
     for i in range(n):
         sig = [INDICATORS[a](xs, i, vs) for a in attached]
-        agree = sig[0] != 0 and all(s == sig[0] for s in sig)
+        voters = [v for a, v in zip(attached, sig) if not (bb_role == "lightning" and a == "bollinger_side")]
+        agree = agrees(voters, rule)
         streak = streak + 1 if agree else 0
         miss = 0 if agree else miss + 1
         if not on and streak >= PARAMS["enter_streak"]:

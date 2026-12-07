@@ -190,6 +190,12 @@ first question we ask.
 MT5's built-in indicators through handles and only draws; it has been statically checked but **not compiled or run in MetaEditor**.
 Korean and Japanese strings are drafts that need a native reader.
 
+### Presets and export
+
+`mt5/presets.py` makes `mt5/presets/*.set` and `mt5/PRESETS.md` (six starting points, what each does on the toy prices). `mt5/NeoExport.mq5` dumps bars and built-in
+indicator values to CSV; `mt5/compare_export.py` compares them with a Python reference and with the toy rack. The `.set` format and both MQL5 files are unconfirmed on a real terminal.
+`neo.run` now takes `rule` ("all" or "majority") and `bb_role` ("voter" or "lightning"), matching the MT5 inputs.
+
 ## 18. Still planned
 
 - Story panels that expand sections 1–3.

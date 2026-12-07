@@ -273,3 +273,99 @@ def test_mql_generator_refuses_missing_translation():
     bad2 = dict(G.load_i18n()["en"]); bad2["params"] = {k: v for k, v in bad2["params"].items() if k != "bb_dev"}
     with pytest.raises(KeyError):
         G.render("xx", bad2)
+
+
+def test_rule_and_bollinger_role():
+    import pytest
+    N = _load("neo")
+    assert N.agrees([1, 1, 1]) and not N.agrees([1, 1, 0]) and not N.agrees([0, 0]) and not N.agrees([])
+    assert N.agrees([1, 1, -1], "majority") and not N.agrees([1, -1], "majority") and not N.agrees([1, 1, -1, -1], "majority")
+    assert not N.agrees([1, 1, 0, 0], "majority") and N.agrees([1, 1, 1, 0], "majority")
+    with pytest.raises(ValueError):
+        N.agrees([1], "any")
+    att = ("bollinger_side", "obv_side", "ma_cross")
+    a = N.run(5, 90, att, "all", "voter")
+    b = N.run(5, 90, att, "all", "lightning")
+    assert [x["signals"] for x in a["bars"]] == [x["signals"] for x in b["bars"]]      # same chambers, different voting
+    assert a["kakuhen_share"] != b["kakuhen_share"]
+    with pytest.raises(ValueError):
+        N.run(5, 30, att, "all", "boss")
+
+
+def test_presets_and_set_files():
+    P = _load_path("mt5/presets")
+    N = _load("neo")
+    root = Path(__file__).parents[2] / "kaggle/lego_circuit/mt5"
+    assert {"default", "quick_hands", "steady", "majority_four", "lightning_eye", "volume_focus"} <= set(P.PRESETS)
+    for name in P.PRESETS:
+        struct, params = P.resolve(name)
+        raw = (root / "presets" / f"{name}.set").read_bytes()
+        assert raw[:2] in (b"\xff\xfe", b"\xfe\xff")                                   # byte-order mark
+        assert raw == P.set_text(name).encode("utf-16")
+        parsed = P.parse_set(raw)
+        assert parsed["InpRotate"] == str(struct["rotate"]) and parsed["InpLoaded"] == str(struct["loaded"])
+        for k, v in params.items():
+            assert float(parsed[P.G.camel(k)]) == float(v)
+        assert 0 <= struct["rotate"] <= 5 and 1 <= struct["loaded"] <= 6
+        assert 0.0 <= P.share(name) <= 1.0
+    assert P.parse_set((root / "presets/default.set").read_bytes())["InpRule"] == "0"
+    assert P.parse_set((root / "presets/lightning_eye.set").read_bytes())["InpAlert"] == "true"
+    assert (root / "PRESETS.md").read_text(encoding="utf-8") == P.doc()
+    import pytest
+    P.PRESETS["_bad"] = ("x", {}, {"nope": 1})
+    try:
+        with pytest.raises(KeyError):
+            P.resolve("_bad")
+    finally:
+        del P.PRESETS["_bad"]
+
+
+def test_export_script_and_compare_tool(tmp_path):
+    import csv, re
+    X = _load_path("mt5/compare_export")
+    N = _load("neo")
+    root = Path(__file__).parents[2] / "kaggle/lego_circuit/mt5"
+    src = (root / "NeoExport.mq5").read_text()
+    assert "NOT COMPILED OR TESTED" in src and src.count("{") == src.count("}")
+    for bad in ("OrderSend", "CTrade", "PositionOpen", "#import"):
+        assert bad not in src
+    for k in ("ma_fast", "ma_slow", "rsi_period", "mfi_period", "bb_period", "bb_dev"):
+        m = re.search(r"input \w+\s+" + _camel(k) + r"\s*=\s*([\d.]+);", src)
+        assert m and float(m.group(1)) == float(N.DEFAULTS[k]), k
+    assert re.search(r"InpRocPeriod\s*=\s*10;", src) and N.DEFAULTS["roc_period"] == 10
+    # a stand-in "export" built from the reference definitions must compare as identical
+    xs = N.synth_prices(5, 200)
+    vs = N.synth_volumes(5, xs)
+    hi, lo = [p * (1 + 0.002 * (1 + i % 3)) for i, p in enumerate(xs)], [p * 0.999 for p in xs]
+    p = {k: N.DEFAULTS[k] for k in ("ma_fast", "ma_slow", "rsi_period", "roc_period", "mfi_period", "bb_period", "bb_dev")}
+    mid, up, low = X.ref_bands(xs, p["bb_period"], p["bb_dev"])
+    cols = {"time": list(range(200)), "open": xs, "high": hi, "low": lo, "close": xs, "tick_volume": vs,
+            "ma_fast": X.ref_sma(xs, 5), "ma_slow": X.ref_sma(xs, 20), "rsi": X.ref_rsi(xs, 14), "momentum": X.ref_momentum(xs, 10),
+            "mfi": X.ref_mfi(hi, lo, xs, vs, 14), "bb_mid": mid, "bb_up": up, "bb_lo": low, "obv": X.ref_obv(xs, vs)}
+
+    def write(path, cols):
+        with open(path, "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(X.COLUMNS)
+            for i in range(200):
+                w.writerow([0 if (isinstance(cols[c][i], float) and cols[c][i] != cols[c][i]) else cols[c][i] for c in X.COLUMNS])
+    good = tmp_path / "good.csv"
+    write(good, cols)
+    rows = {r["column"]: r for r in X.compare(X.read(good), p)}
+    assert all(r["vs_reference"] < 1e-9 for r in rows.values())
+    assert rows["rsi"]["vs_toy"] < 1e-9 and rows["bb_up"]["vs_toy"] < 1e-9     # the toy matches these two
+    assert rows["mfi"]["vs_toy"] > 1e-3                                         # the toy simplifies MFI (close as typical price)
+    # a wrong column is caught and flagged
+    cols2 = dict(cols); cols2["rsi"] = [v + 0.5 if v == v else v for v in cols["rsi"]]
+    bad = tmp_path / "bad.csv"
+    write(bad, cols2)
+    out = X.markdown(X.compare(X.read(bad), p))
+    assert "check" in out and X.compare(X.read(bad), p)[2]["vs_reference"] > 0.4
+    import pytest
+    (tmp_path / "short.csv").write_text("time,open\n1,2\n")
+    with pytest.raises(ValueError):
+        X.read(tmp_path / "short.csv")
+
+
+def _camel(name):
+    return "Inp" + "".join(p.capitalize() for p in name.split("_"))

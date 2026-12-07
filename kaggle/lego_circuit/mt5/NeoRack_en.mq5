@@ -113,7 +113,7 @@ int OnCalculate(const int rates_total, const int prev_calculated, const datetime
    bool on = false;
    for(int i = 0; i < rates_total; i++)
      {
-      int votes = 0, sum = 0;
+      int votes = 0, plus = 0, minus = 0;
       for(int j = 0; j < InpLoaded; j++)
         {
          int c = (InpRotate + j) % 6, v = 0;
@@ -140,16 +140,18 @@ int OnCalculate(const int rates_total, const int prev_calculated, const datetime
               }
            }
          votes++;
-         sum += v;
+         if(v > 0) plus++;
+         else
+            if(v < 0) minus++;
         }
-      double score = votes > 0 ? (double)sum / votes : 0.0;
+      double score = votes > 0 ? (double)(plus - minus) / votes : 0.0;
       bool agree = false;
       if(votes > 0)
         {
          if(InpRule == NEO_RULE_ALL)
-            agree = (sum == votes || sum == -votes);
+            agree = (plus == votes || minus == votes);
          else
-            agree = (2 * MathAbs(sum) > votes);
+            agree = (2 * MathMax(plus, minus) > votes);
         }
       streak = agree ? streak + 1 : 0;
       miss   = agree ? 0 : miss + 1;
