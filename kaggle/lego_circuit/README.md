@@ -76,7 +76,20 @@ Secrecy is drawn as fog or transparency, never as a made-up number.
 
 `memo_2page.md` is the draft memo for outside readers. Placeholders in [brackets] are for the team to fill in. It makes no claim of affiliation or vulnerability.
 
-## 8. Still planned
+## 8. Panel 4: two views side by side, with the NEO rack
+
+`panel4.html` (built by `make_panel4.py`) puts invented "public fields" on the left and the 6-byte proxy on the right,
+and below them a price line from `neo.py` with the rack's state shaded.
+
+- **Rack**: two attached indicators (a moving-average cross and an RSI-like one, both written here as textbook
+  formulas; no third-party MT5 indicator is copied). The "kakuhen" state starts after 4 bars where all attached
+  indicators agree and ends at the first disagreement.
+- **Handle measure** (`neo.measure`): handles sit on the octagon's vertices, handle k has mass 1+k, density = total mass
+  divided by the octagon's area (2·√2·R²). Two handles: mass 3, density 1.061. This is a rule of the game,
+  not a physical measurement.
+- All prices and fields are seeded inventions. Nothing is a market signal or advice.
+
+## 9. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).

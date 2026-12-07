@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Views</title>
+<style>:root{--bg:#fafafa;--fg:#222;--mut:#888}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#777}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}canvas{display:block;width:100%;max-width:900px;margin:0 auto}
+p{text-align:center;color:var(--mut);padding:0 16px;margin:6px 0}</style>
+<canvas id="c" width="900" height="460"></canvas>
+<p id="info">&nbsp;</p>
+<p>Illustration only. All numbers are invented by a seeded toy model; none is chain data and none is a market signal. The two indicators are simple textbook ones written for this demo. Not trading advice. Not affiliated with any foundation, company or brand.</p>
+<script>
+const D=__DATA__, B=D.run.bars, c=document.getElementById('c'), x=c.getContext('2d'), info=document.getElementById('info');
+const dk=matchMedia('(prefers-color-scheme: dark)').matches, fg=dk?'#eee':'#222', mut=dk?'#555':'#bbb', hot=dk?'#f96':'#d63';
+const pmin=Math.min(...B.map(b=>b.price)), pmax=Math.max(...B.map(b=>b.price));
+function T(s,px,py,al,f){x.fillStyle=f||fg;x.textAlign=al||'left';x.font='12px monospace';x.fillText(s,px,py)}
+function draw(t){
+  const n=B.length, k=Math.floor(t/350)%n, L=D.left[k], R=D.right[k], b=B[k];
+  x.clearRect(0,0,900,460);
+  // left panel: direct view of public fields (opaque)
+  x.strokeStyle=mut;x.strokeRect(20,20,420,200);T('MWEB public fields (invented)',30,40,'left',mut);
+  T('commitment  '+L.commit+'…',40,80);T('kernels     '+L.kernels,40,105);T('peg         '+(L.peg||'-'),40,130);
+  T('amount      ░░░░░░  (hidden)',40,170,'left',mut);T('recipient   ░░░░░░  (hidden)',40,195,'left',mut);
+  // right panel: 6-byte proxy
+  x.strokeRect(460,20,420,200);T('6-byte proxy frame',470,40,'left',mut);
+  R.match(/../g).forEach((v,j)=>{x.strokeStyle=b.kakuhen?hot:fg;x.strokeRect(475+j*64,70,58,28);T(v,504+j*64,89,'center')});
+  T(b.kakuhen?'phase: VERIFY_OK (rack in kakuhen state)':'phase: CUT_THROUGH',475,135,'left',b.kakuhen?hot:fg);
+  T('intensity bytes are fog to outsiders',475,170,'left',mut);
+  // bottom: price with kakuhen shading, the two indicator signals, handle measure
+  const X=i=>30+i*(840/(n-1)), Y=p=>400-(p-pmin)/(pmax-pmin)*120;
+  B.forEach((q,i)=>{if(q.kakuhen){x.fillStyle=dk?'rgba(255,150,100,.18)':'rgba(220,100,50,.15)';x.fillRect(X(i)-4,260,9,150)}});
+  x.strokeStyle=fg;x.beginPath();B.forEach((q,i)=>i?x.lineTo(X(i),Y(q.price)):x.moveTo(X(i),Y(q.price)));x.stroke();
+  x.fillStyle=hot;x.beginPath();x.arc(X(k),Y(b.price),5,0,7);x.fill();
+  const H=D.run.handles;
+  T('NEO rack: 2 handles  mass '+H.total_mass+'  density '+H.density.toFixed(3)+' per unit area  share in state '+Math.round(D.run.kakuhen_share*100)+'%',30,445,'left',mut);
+  info.textContent='bar '+k+' · signals '+b.signals.join(' / ')+' · '+(b.kakuhen?'kakuhen state':'normal');
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></html>

@@ -43,3 +43,33 @@ def test_hole_frames_are_valid_and_page_is_built():
         assert r["check_ok"] and r["phase"] == f["phase"] and r["lane"] == f["lane"]
     html = (Path(__file__).parents[2] / "kaggle/lego_circuit/frame_hole.html").read_text()
     assert "__FRAMES__" not in html and fr[0]["hex"] in html and "not chain data" in html
+
+
+def _load(name):
+    s = importlib.util.spec_from_file_location(name, Path(__file__).parents[2] / f"kaggle/lego_circuit/{name}.py")
+    m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    return m
+
+
+def test_neo_rack_and_measure():
+    N = _load("neo")
+    a, b = N.run(5, 90), N.run(5, 90)
+    assert a == b and 0 < a["kakuhen_share"] < 1
+    # state only while both attached indicators agree (entered after a streak)
+    first = next(x for x in a["bars"] if x["kakuhen"])
+    assert all(s == first["signals"][0] for s in first["signals"]) and first["signals"][0] != 0
+    m = N.measure(2)
+    assert m["total_mass"] == 3 and abs(m["density"] - 3 / (2 * 2 ** 0.5)) < 1e-5
+    assert N.measure(0)["total_mass"] == 0
+    import pytest
+    with pytest.raises(ValueError):
+        N.measure(9)
+
+
+def test_panel4_built_with_valid_frames():
+    M = _load("make_panel4")
+    d = M.data()
+    for i, h in enumerate(d["right"]):
+        assert P.frame_unpack(bytes.fromhex(h), coord=i % 256)["check_ok"]
+    html = (Path(__file__).parents[2] / "kaggle/lego_circuit/panel4.html").read_text()
+    assert "__DATA__" not in html and "Not trading advice" in html
