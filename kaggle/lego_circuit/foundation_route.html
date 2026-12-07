@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Route</title>
+<style>:root{--bg:#fff;--fg:#222;--mut:#777}@media(prefers-color-scheme:dark){:root{--bg:#161616;--fg:#eee;--mut:#999}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}canvas{display:block;width:100%;max-width:900px;margin:0 auto}
+p{text-align:center;color:var(--mut);padding:0 16px}</style>
+<canvas id="c" width="900" height="360"></canvas>
+<p>Illustration only. Not chain data. Not affiliated with any foundation or brand.</p>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const stops=['Draft','Sign','Check','Public','Private security','Reply'];
+const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+const fg=dark?'#eee':'#222',mut=dark?'#666':'#bbb';
+const pts=stops.map((s,i)=>({s,x:80+i*148,y:180+Math.sin(i*1.3)*70}));
+function frame(t){
+  x.clearRect(0,0,900,360);
+  x.strokeStyle=mut;x.lineWidth=2;x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p.x,p.y):x.moveTo(p.x,p.y));x.stroke();
+  pts.forEach((p,i)=>{x.fillStyle=i==4?mut:fg;x.fillRect(p.x-16,p.y-10,32,20);x.fillStyle=fg;x.textAlign='center';x.font='13px system-ui';x.fillText(p.s,p.x,p.y+34)});
+  const u=(t/2500)%(pts.length-1),i=Math.floor(u),f=u-i,a=pts[i],b=pts[i+1];
+  const px=a.x+(b.x-a.x)*f,py=a.y+(b.y-a.y)*f;
+  const hidden=i==3||i==4; x.globalAlpha=hidden?0.25:1;
+  x.fillStyle='#d33';x.fillRect(px-10,py-26,20,12);x.fillRect(px-6,py-30,4,4);x.fillRect(px+2,py-30,4,4);
+  x.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></html>

@@ -25,3 +25,10 @@ def test_frame_roundtrip_and_check():
     assert not P.frame_unpack(f, coord=8)["check_ok"]
     bad = bytes([f[0] ^ 1]) + f[1:]
     assert not P.frame_unpack(bad, coord=7)["check_ok"]
+
+
+def test_document_authorship():
+    k = sigma2.key_from_mnemonic(sigma2.new_mnemonic())
+    s = P.sign_document(k, b"paper v1", "Draft")
+    assert P.verify_document(s, b"paper v1")
+    assert not P.verify_document(s, b"paper v2")

@@ -80,3 +80,16 @@ def frame_unpack(frame: bytes, coord: int = 0) -> dict:
     inv_p = {v: k for k, v in PHASES.items()}
     return {"lane": inv_l.get(head[0]), "phase": inv_p.get(head[1]),
             "intensity": int.from_bytes(head[2:], "big"), "check_ok": ok}
+
+
+# --- authorship statement: sign the hash of a paper, publish the public key ---
+def sign_document(key, text: bytes, title: str) -> dict:
+    """Proves who wrote a document. It grants no access to anyone and is not an identity check."""
+    rec = {"title": title, "sha256": hashlib.sha256(text).hexdigest()}
+    return {"rec": rec, "pub": key.public.hex(), "sig": sigma2.sign_bytes(key, _msg(rec)).hex()}
+
+
+def verify_document(signed: dict, text: bytes) -> bool:
+    rec = signed["rec"]
+    return (rec["sha256"] == hashlib.sha256(text).hexdigest() and
+            sigma2.verify_bytes(bytes.fromhex(signed["pub"]), bytes.fromhex(signed["sig"]), _msg(rec)))
