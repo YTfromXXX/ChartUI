@@ -68,7 +68,11 @@ Secrecy is drawn as fog or transparency, never as a made-up number.
 - The 2026 MWEB incident and the Litecoin organization details in the material are unverified here, so they stay out until checked against primary sources.
 - The ETH / Sol comparison is a separate topic and is not part of this submission.
 
-## 6. Still planned
+## 6. Animation: through the hole
+
+`frame_hole.html` (built by `make_hole.py` from `frame_hole.template.html`): two octagon devices with cubes of different mass, a central hole, and 6-byte frames passing through. Inside the hole the frame fades and its intensity bytes show as fog. The frames are made by `frame_pack`, so each one verifies.
+
+## 7. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).

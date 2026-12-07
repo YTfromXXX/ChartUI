@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Through the Hole</title>
+<style>:root{--bg:#fafafa;--fg:#222;--mut:#888;--acc:#c33}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#777;--acc:#f66}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}canvas{display:block;width:100%;max-width:900px;margin:0 auto}
+p{text-align:center;color:var(--mut);padding:0 16px;margin:8px 0}</style>
+<canvas id="c" width="900" height="420"></canvas>
+<p id="info">&nbsp;</p>
+<p>Illustration only. A fictional device and a toy 6-byte frame; not chain data. Hidden amounts are drawn as fog, never as numbers.<br>Not affiliated with or endorsed by any foundation, company or brand.</p>
+<script>
+const F=__FRAMES__, c=document.getElementById('c'), x=c.getContext('2d'), info=document.getElementById('info');
+const dk=matchMedia('(prefers-color-scheme: dark)').matches, fg=dk?'#eee':'#222', mut=dk?'#555':'#bbb', acc=dk?'#f66':'#c33';
+const CX=450, CY=190, R=120;
+const col={PEG_IN:'#3a7',CUT_THROUGH:'#37c',VERIFY_OK:'#7a3',VERIFY_WARN:'#e90',PEG_OUT:'#a5c'};
+function oct(r,ph){x.beginPath();for(let k=0;k<8;k++){const a=ph+k*Math.PI/4;k?x.lineTo(CX+r*Math.cos(a),CY+r*Math.sin(a)):x.moveTo(CX+r*Math.cos(a),CY+r*Math.sin(a))}x.closePath()}
+function cell(px,py,w,v,on){x.strokeStyle=fg;x.strokeRect(px,py,w,24);x.fillStyle=on?fg:mut;x.font='12px monospace';x.textAlign='center';x.fillText(v,px+w/2,py+16)}
+function draw(t){
+  x.clearRect(0,0,900,420);
+  // two binary devices, cubes of different mass
+  x.strokeStyle=mut;x.lineWidth=2;oct(R,Math.PI/8);x.stroke();oct(R*0.55,Math.PI/8);x.stroke();
+  [[-70,0,14],[70,0,24]].forEach(([dx,dy,s])=>{x.fillStyle=fg;x.fillRect(CX+dx-s/2,CY+dy-s/2,s,s)});
+  // the hole: a dark ring with fog when frames are inside
+  const T=t/1800, i=Math.floor(T)%F.length, f=T-Math.floor(T), fr=F[i];
+  const g=x.createRadialGradient(CX,CY,4,CX,CY,34);g.addColorStop(0,dk?'#000':'#fff');g.addColorStop(1,mut);
+  x.fillStyle=g;x.beginPath();x.arc(CX,CY,34,0,7);x.fill();
+  // frame travels left -> hole -> right; fog while inside the hole
+  const px=60+(900-120)*f, inHole=Math.abs(px-CX)<44;
+  x.globalAlpha=inHole?0.15:1;
+  for(let b=0;b<6;b++){const bx=px-60+b*20;x.fillStyle=col[fr.phase];x.fillRect(bx,CY-8+Math.sin(T*6+b)*3,16,16)}
+  x.globalAlpha=1;
+  if(inHole){x.fillStyle=mut;for(let k=0;k<5;k++)x.fillRect(CX-30+k*12,CY-5+Math.sin(T*9+k)*5,8,3)}
+  // readout of the 6 bytes (the frame was made by frame_pack, so its check is valid)
+  const h=fr.hex.match(/../g), labels=['lane','phase','int','int','chk','chk'];
+  h.forEach((v,b)=>{cell(240+b*66,330,60,inHole&&b>=2&&b<4?'░░':v,true);x.fillStyle=mut;x.font='11px system-ui';x.textAlign='center';x.fillText(labels[b],270+b*66,372)});
+  info.textContent=fr.lane+' / '+fr.phase+(inHole?'  (inside the hole: contents hidden)':'');
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></html>

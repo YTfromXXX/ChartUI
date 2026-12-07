@@ -32,3 +32,14 @@ def test_document_authorship():
     s = P.sign_document(k, b"paper v1", "Draft")
     assert P.verify_document(s, b"paper v1")
     assert not P.verify_document(s, b"paper v2")
+
+
+def test_hole_frames_are_valid_and_page_is_built():
+    spec2 = importlib.util.spec_from_file_location("mh", Path(__file__).parents[2] / "kaggle/lego_circuit/make_hole.py")
+    M = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(M)
+    fr = M.frames()
+    for i, f in enumerate(fr):
+        r = P.frame_unpack(bytes.fromhex(f["hex"]), coord=i % 256)
+        assert r["check_ok"] and r["phase"] == f["phase"] and r["lane"] == f["lane"]
+    html = (Path(__file__).parents[2] / "kaggle/lego_circuit/frame_hole.html").read_text()
+    assert "__FRAMES__" not in html and fr[0]["hex"] in html and "not chain data" in html
