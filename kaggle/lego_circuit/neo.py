@@ -123,10 +123,66 @@ def obv_side(xs, i, vs):
     return 1 if v > 0.3 else -1 if v < -0.3 else 0
 
 
+# --- Bollinger bands and the MT5-style RSI (Wilder smoothing) ---
+BB_PERIOD, BB_DEV = 20, 2.0
+
+
+def bollinger(xs: list[float], i: int, k: int = BB_PERIOD, m: float = BB_DEV) -> dict:
+    """Middle = simple average of the last k closes, bands = middle +/- m population standard deviations
+    (the MT5 built-in Bollinger Bands definition). With fewer than k bars the window is shorter."""
+    w = xs[max(0, i - k + 1): i + 1]
+    mid = sum(w) / len(w)
+    sd = math.sqrt(sum((p - mid) ** 2 for p in w) / len(w))
+    up, lo = mid + m * sd, mid - m * sd
+    return {"mid": mid, "upper": up, "lower": lo, "sd": sd,
+            "percent_b": 0.5 if up == lo else (xs[i] - lo) / (up - lo),
+            "bandwidth": 0.0 if mid == 0 else (up - lo) / mid}
+
+
+def bollinger_z(xs, i, vs=None):
+    """Position of the close inside the bands as a z-score, on the permanent Y axis: +/-3 sigma = +/-1.
+    The bands themselves sit at +/- 2/3 (m / 3) and never move on this axis."""
+    b = bollinger(xs, i)
+    return _clip(0.0 if b["sd"] == 0 else (xs[i] - b["mid"]) / (b["sd"] * 3))
+
+
+def bollinger_side(xs, i, vs=None):
+    pb = bollinger(xs, i)["percent_b"]
+    return 1 if pb > 1 else -1 if pb < 0 else 0
+
+
+def mt5_rsi_series(xs: list[float], k: int = 14) -> list[float]:
+    """RSI as in the classic Wilder definition (MT5 iRSI): the first average is the plain mean of the first k
+    changes, then avg = (avg * (k - 1) + new) / k. Before k changes exist the value is 50."""
+    out = [50.0] * len(xs)
+    if len(xs) <= k:
+        return out
+    gains = [max(xs[j] - xs[j - 1], 0.0) for j in range(1, len(xs))]
+    losses = [max(xs[j - 1] - xs[j], 0.0) for j in range(1, len(xs))]
+    ag, al = sum(gains[:k]) / k, sum(losses[:k]) / k
+    for j in range(k, len(xs)):
+        if j > k:
+            ag = (ag * (k - 1) + gains[j - 1]) / k
+            al = (al * (k - 1) + losses[j - 1]) / k
+        out[j] = 100.0 if al == 0 and ag > 0 else 50.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+
+def mt5_rsi_value(xs, i, vs=None):
+    return _clip((mt5_rsi_series(xs[: i + 1])[i] - 50) / 50)
+
+
+def mt5_rsi_side(xs, i, vs=None):
+    v = mt5_rsi_series(xs[: i + 1])[i]
+    return 1 if v > 60 else -1 if v < 40 else 0
+
+
 INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side, "roc_side": roc_side,
-              "mfi_side": mfi_side, "obv_side": obv_side}
+              "mfi_side": mfi_side, "obv_side": obv_side,
+              "bollinger_side": bollinger_side, "mt5_rsi_side": mt5_rsi_side}
 CURVES = {"ma_cross": ma_value, "rsi_side": rsi_value, "roc_side": momentum_value,
-          "mfi_side": mfi_value, "obv_side": obv_value}
+          "mfi_side": mfi_value, "obv_side": obv_value,
+          "bollinger_side": bollinger_z, "mt5_rsi_side": mt5_rsi_value}
 
 
 def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:

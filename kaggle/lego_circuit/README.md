@@ -158,7 +158,25 @@ should be a separate demo mode and must not replace them silently.
 (with a tick for the momentum target and the stored energy) and a purple rotor whose speed is `omega`, with a gold ring and
 "ACCEL" while the acceleration flag is on. The rotor angle is the running sum of `omega`, so the GIF is repeatable.
 
-## 15. Still planned
+## 15. Bollinger and RSI shapes on the lattice mesh (`shapes.py`, `mesh.html`, `gif/mesh.gif`)
+
+Two MT5-compatible indicators were added to `neo.INDICATORS` and drawn as shapes. Both curves live on the permanent Y axis.
+
+- **`bollinger_side`** (curve `bollinger_z`): middle = 20-bar simple average, bands = middle +/- 2 population standard deviations
+  (the MT5 built-in definition). On the axis the close is its z-score (+/-3 sigma = +/-1), so the 2-sigma bands are the fixed lines +/-2/3.
+- **`mt5_rsi_side`** (curve `mt5_rsi_value`): Wilder-smoothed 14-bar RSI as in the classic definition. It matches the widely quoted textbook sample
+  (70.53, 66.32, 66.55, ...) to within 0.1; the small gap comes from the sample's rounded prices. The earlier simple-window `rsi_side` is a different
+  variant and is kept only for the first demos.
+- **Jagged cloud**: the band edges grow teeth, taller when the band width is changing fast (tooth = min(0.12, 1.5 x relative width change)).
+- **Barbed wire**: a wave that winds around the close and swings as wide as the band is relative to its recent widest; a barb marks each crossing.
+- **Lightning**: a bolt fires on the first bar a close leaves the bands, or when the bands release from a squeeze (width under 0.6 of its recent
+  average, then up more than 15 %). It runs across the cloud between lattice rows (40 rows over -1..+1) and fades over 7 bars.
+  The point is to flag the strike on the bar it happens; nothing is predicted.
+- **No look-ahead**: every shape at a bar uses only bars up to it; a test recomputes on a prefix and gets identical shapes.
+- The two MT5 screenshots were used only as a style idea (the first one's PowderBlue/Teal scheme sets the mesh page's colors). Nothing is copied from them.
+- Still a toy on synthetic prices: not a market signal and not advice.
+
+## 16. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).

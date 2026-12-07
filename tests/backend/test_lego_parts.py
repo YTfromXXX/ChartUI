@@ -106,7 +106,7 @@ def test_volume_style_indicators():
     assert N.mfi(flat, ev, 14, 29) == 50.0 and N.obv_value(flat, 29, ev) == 0.0
     # all five indicators run and every curve stays on the permanent axis
     r = N.run(5, 90, tuple(N.INDICATORS))
-    assert r["handles"]["total_mass"] == 15
+    assert r["handles"]["total_mass"] == sum(range(1, len(N.INDICATORS) + 1))
     assert all(-1 <= v <= 1 for c in r["curves"].values() for v in c)
     # a volume spike cannot push the value off the axis
     assert -1 <= N.obv_value(up, 29, [1] * 29 + [10 ** 9]) <= 1
@@ -148,3 +148,58 @@ def test_animal_demo_json_is_current():
     assert on_disk == json.loads(json.dumps(M.payload()))
     assert on_disk["yAxis"] == [-1.0, 1.0] and len(on_disk["engine"]) == len(on_disk["bars"])
     assert on_disk["note"].startswith("synthetic")
+
+
+def test_mt5_rsi_matches_wilder_sample():
+    N = _load("neo")
+    c = [44.34, 44.09, 44.15, 43.61, 44.33, 44.83, 45.10, 45.42, 45.84, 46.08, 45.89, 46.03, 45.61, 46.28, 46.28,
+         46.00, 46.03, 46.41, 46.22, 45.64]
+    r = N.mt5_rsi_series(c)
+    # the widely quoted textbook sample (70.53, 66.32, 66.55, 69.41, 66.36, 57.97); the sample prices are rounded, so allow 0.1
+    for got, want in zip(r[14:], [70.53, 66.32, 66.55, 69.41, 66.36, 57.97]):
+        assert abs(got - want) < 0.1
+    # independent check of the recursion
+    g = [max(c[j] - c[j - 1], 0) for j in range(1, 15)]
+    l = [max(c[j - 1] - c[j], 0) for j in range(1, 15)]
+    assert abs(r[14] - (100 - 100 / (1 + sum(g) / sum(l)))) < 1e-9
+    assert N.mt5_rsi_series([float(i) for i in range(30)])[-1] == 100.0
+    assert N.mt5_rsi_series([1.0] * 5) == [50.0] * 5
+
+
+def test_bollinger_definition_and_axis():
+    N = _load("neo")
+    flat = [100.0] * 30
+    b = N.bollinger(flat, 29)
+    assert b["mid"] == 100 and b["sd"] == 0 and b["bandwidth"] == 0 and N.bollinger_z(flat, 29) == 0
+    xs = [100.0 + (i % 2) for i in range(30)]               # alternates 100, 101: sd = 0.5, mid = 100.5
+    b = N.bollinger(xs, 29)
+    assert abs(b["sd"] - 0.5) < 1e-12 and abs(b["upper"] - 101.5) < 1e-12 and abs(b["lower"] - 99.5) < 1e-12
+    assert abs(N.bollinger_z([100.0] * 29 + [200.0], 29)) <= 1.0
+
+
+def test_shapes_stay_on_axis_and_never_look_ahead():
+    S = _load("shapes")
+    xs = S.N.synth_prices(5, 90)
+    b = S.build(xs)
+    for key in ("z", "rsi"):
+        assert all(-1 <= v <= 1 for v in b[key])
+    assert all(-1 <= c["upper"] <= 1 and -1 <= c["lower"] <= 1 for c in b["cloud"])
+    assert all(-1 <= w["y"] <= 1 for w in b["wire"])
+    step = 2 / S.ROWS
+    for bolt in b["bolts"]:
+        assert bolt["bar"] >= S.N.BB_PERIOD and abs(bolt["start"] / step - round(bolt["start"] / step)) < 1e-9
+        assert all(-1 <= p["y"] <= 1 for p in bolt["points"])
+    assert b["bolts"], "the seeded run should produce lightning"
+    # no look-ahead: shapes computed on a prefix equal the same bars of the full run
+    k = 60
+    pre = S.build(xs[:k])
+    assert pre["bolts"] == [x for x in b["bolts"] if x["bar"] < k]
+    assert pre["wire"] == b["wire"][:k]
+    assert pre["cloud"] == b["cloud"][:k] and pre["z"] == b["z"][:k]
+
+
+def test_mesh_page_built():
+    M = _load("make_mesh")
+    html = (Path(__file__).parents[2] / "kaggle/lego_circuit/mesh.html").read_text()
+    d = M.data()
+    assert "__DATA__" not in html and "not trading advice" in html and len(d["z"]) == 90
