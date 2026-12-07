@@ -3,7 +3,7 @@
 <style>:root{--bg:#fafafa;--fg:#222;--mut:#888}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#777}}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}canvas{display:block;width:100%;max-width:900px;margin:0 auto}
 p{text-align:center;color:var(--mut);padding:0 16px;margin:6px 0}</style>
-<canvas id="c" width="900" height="460"></canvas>
+<canvas id="c" width="900" height="570"></canvas>
 <p id="info">&nbsp;</p>
 <p>Illustration only. Seeded toy data; not chain data, not a market signal, not trading advice. The indicators are plain formulas written for this demo. The Y axis is fixed at -1 to +1 and never rescales. Not affiliated with any foundation, company or brand.</p>
 <script>
@@ -15,7 +15,7 @@ const X=i=>X0+i*(X1-X0)/(n-1), YY=v=>YB-(v-Y[0])/(Y[1]-Y[0])*(YB-YT);   // perma
 function curve(vals,upto){x.beginPath();vals.slice(0,upto+1).forEach((v,i)=>{const px=X(i),py=YY(v);if(!i)x.moveTo(px,py);else{const qx=X(i-1),qy=YY(vals[i-1]);x.quadraticCurveTo(qx,qy,(qx+px)/2,(qy+py)/2)}});x.stroke()}
 function draw(t){
   const k=Math.floor(t/150)%(n+12), upto=Math.min(k,n-1);
-  x.clearRect(0,0,900,460);
+  x.clearRect(0,0,900,570);
   // LEGO carpet: studs
   x.fillStyle=mut;for(let gx=X0;gx<=X1;gx+=18)for(let gy=YT;gy<=YB;gy+=18){x.beginPath();x.arc(gx,gy,2,0,7);x.fill()}
   // permanent Y axis
@@ -27,8 +27,25 @@ function draw(t){
   // curves
   x.lineWidth=2;let ly=412;
   Object.keys(L).forEach(a=>{x.strokeStyle=L[a][0];curve(D.curves[a],upto);x.fillStyle=L[a][0];const lx=X0+Object.keys(L).indexOf(a)*200;x.fillRect(lx,ly-9,14,6);x.fillStyle=fg;x.font='12px system-ui';x.fillText(L[a][1],lx+20,ly-2)});
+  // orange spring (left) and purple engine (right), driven by engine.py
+  const en=D.engine, e=en[upto], baseY=520;
+  x.fillStyle=fg;x.font='12px system-ui';x.textAlign='left';x.fillText('spring (orange)',X0,478);x.fillText('engine (purple)',560,478);
+  const wallX=X0, mx=X0+170+e.spring*60, om=D.curves.roc_side[upto]*60;
+  x.strokeStyle=fg;x.lineWidth=3;x.beginPath();x.moveTo(wallX,baseY-24);x.lineTo(wallX,baseY+24);x.stroke();
+  x.strokeStyle='#d63';x.lineWidth=2.5;x.beginPath();x.moveTo(wallX,baseY);
+  const coils=12,len=mx-14-wallX;for(let q=1;q<=coils;q++){x.lineTo(wallX+len*(q-0.5)/coils,baseY+(q%2?-14:14))}x.lineTo(mx-14,baseY);x.stroke();
+  x.fillStyle='#d63';x.fillRect(mx-14,baseY-14,28,28);
+  x.strokeStyle=fg;x.lineWidth=1;x.beginPath();x.moveTo(X0+170+D.curves.roc_side[upto]*60,baseY+26);x.lineTo(X0+170+D.curves.roc_side[upto]*60,baseY+36);x.stroke();
+  x.fillStyle=fg;x.font='11px monospace';x.fillText('energy '+e.energy.toFixed(2),X0+260,baseY-24);
+  // engine: rotor angle is the running sum of omega, so it is repeatable
+  let ang=0;for(let q=0;q<=upto;q++)ang+=en[q].omega*0.5;
+  const ex=640, ey=baseY;
+  x.strokeStyle=e.acceleration?'#fc3':'#a5c';x.lineWidth=e.acceleration?4:2;x.beginPath();x.arc(ex,ey,30,0,7);x.stroke();
+  x.strokeStyle='#a5c';x.lineWidth=3;for(let s=0;s<6;s++){const a=ang+s*Math.PI/3;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+26*Math.cos(a),ey+26*Math.sin(a));x.stroke()}
+  x.fillStyle=fg;x.font='11px monospace';x.textAlign='left';x.fillText('omega '+e.omega.toFixed(2)+(e.acceleration?'  ACCEL':''),ex+44,ey+4);
+  x.fillStyle=mut;x.fillRect(ex+44,ey+12,100,6);x.fillStyle='#a5c';x.fillRect(ex+44,ey+12,100*e.omega/4,6);
   const H=D.handles;
-  x.fillStyle=mut==='#ccc'?'#888':'#999';x.font='12px monospace';x.fillText(H.handles.length+' handles  mass '+H.total_mass+'  density '+H.density.toFixed(3),X0,448);
+  x.fillStyle=mut==='#ccc'?'#888':'#999';x.font='12px monospace';x.fillText(H.handles.length+' handles  mass '+H.total_mass+'  density '+H.density.toFixed(3),X0,566);
   info.textContent='bar '+upto+' · signals '+bars[upto].signals.join(' / ')+' · '+(bars[upto].kakuhen?'high-probability state':'normal');
   requestAnimationFrame(draw)}
 requestAnimationFrame(draw);

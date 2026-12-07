@@ -84,6 +84,7 @@ def test_permanent_y_axis_and_carpet():
     for vals in d["curves"].values():
         assert len(vals) == len(d["bars"]) and all(-1.0 <= v <= 1.0 for v in vals)
     assert d["handles"]["total_mass"] == 10 and len(d["handles"]["handles"]) == 4
+    assert len(d["engine"]) == len(d["bars"]) and all(0 <= r["omega"] <= 4 for r in d["engine"])
     html = (Path(__file__).parents[2] / "kaggle/lego_circuit/carpet.html").read_text()
     assert "__DATA__" not in html and "never rescales" in html
     # extreme prices still stay on the fixed axis

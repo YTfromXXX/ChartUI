@@ -1,7 +1,7 @@
 // node render_gifs.js  -> gif/*.gif (needs playwright + ffmpeg). Steps each page's animation clock by hand.
 const {chromium}=require('playwright'),{execFileSync}=require('child_process'),fs=require('fs'),os=require('os'),path=require('path');
 const here=__dirname, FPS=8;
-const jobs=[['foundation_route',12500,[900,420]],['frame_hole',10800,[900,520]],['panel4',14000,[900,600]],['carpet',15300,[900,600]]];
+const jobs=[['foundation_route',12500,[900,420]],['frame_hole',10800,[900,520]],['panel4',14000,[900,600]],['carpet',15300,[900,720]]];
 (async()=>{const b=await chromium.launch();
 for(const [name,ms,[w,h]] of jobs){
   const p=await b.newPage({viewport:{width:w,height:h}});

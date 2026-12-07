@@ -152,6 +152,12 @@ Agenda: keep MFI, OBV, or both; whether to add a volatility type; one LEGO part 
 This needs a decision on the live side: the chart's own inputs come from real series (RSI omega, ATR), so the toy values
 should be a separate demo mode and must not replace them silently.
 
+### Drawn on the carpet
+
+`carpet.html` and `gif/carpet.gif` now show, under the curves, an orange coil whose block follows the spring position
+(with a tick for the momentum target and the stored energy) and a purple rotor whose speed is `omega`, with a gold ring and
+"ACCEL" while the acceleration flag is on. The rotor angle is the running sum of `omega`, so the GIF is repeatable.
+
 ## 15. Still planned
 
 - Story panels that expand sections 1–3.
