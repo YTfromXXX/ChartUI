@@ -89,7 +89,20 @@ and below them a price line from `neo.py` with the rack's state shaded.
   not a physical measurement.
 - All prices and fields are seeded inventions. Nothing is a market signal or advice.
 
-## 9. Still planned
+## 9. GIFs
+
+`gif/foundation_route.gif`, `gif/frame_hole.gif`, `gif/panel4.gif` (640 px wide, 8 fps, about 35 to 190 KB each),
+made by `node render_gifs.js` (Playwright + ffmpeg). The script steps each page's clock by hand, so the output is repeatable.
+Each GIF keeps the on-screen "illustration only, not chain data" label.
+
+## 10. Adding indicator types on the LEGO circuit carpet (next session)
+
+To add a type, write one function `f(prices, i) -> -1 | 0 | 1` and register it in `neo.INDICATORS`; the rack then
+needs all attached indicators to agree, and `neo.measure` gives the handle mass and density for the new count.
+Open choices to settle together: which types (trend, momentum, volatility, volume-like), the cap of 8 handles
+(one per octagon vertex), and whether each type gets its own LEGO part. Only formulas we write ourselves.
+
+## 11. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
