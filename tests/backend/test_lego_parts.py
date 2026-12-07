@@ -139,3 +139,12 @@ def test_spring_and_engine():
     import pytest
     with pytest.raises(ValueError):
         E.simulate([0.0], [0.0, 0.0])
+
+
+def test_animal_demo_json_is_current():
+    import json
+    M = _load("make_demo_json")
+    on_disk = json.loads((Path(__file__).parents[2] / "lib/animalDemoRack.json").read_text())
+    assert on_disk == json.loads(json.dumps(M.payload()))
+    assert on_disk["yAxis"] == [-1.0, 1.0] and len(on_disk["engine"]) == len(on_disk["bars"])
+    assert on_disk["note"].startswith("synthetic")

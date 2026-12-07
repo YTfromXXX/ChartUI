@@ -270,6 +270,7 @@ export default function CandySpiralScene({
   const [spiralEyeMode, setSpiralEyeMode] = useState(false);
   const [isAutoRotate, setIsAutoRotate] = useState(true);
   const [physicsEnabled, setPhysicsEnabled] = useState(false);
+  const [animalDemo, setAnimalDemo] = useState(false);
   const [isCandyGrabbed, setIsCandyGrabbed] = useState(false);
   const [impactCount, setImpactCount] = useState(0);
   const [xrMode, setXRMode] = useState<XRSessionMode | null>(null);
@@ -489,6 +490,7 @@ export default function CandySpiralScene({
               hackLocked={(fieldStyle?.hackLocked ?? 0) > 0}
               limitCycle={fieldStyle?.lissajousLimitCycle ?? 1}
               atrPulse={fieldStyle?.atrPulse ?? 0}
+              demo={animalDemo}
               correlations={fieldStyle?.animalCorrelations ?? fieldDiagnostics?.animalCorrelationMatrix?.flat() ?? []}
             />
           )}
@@ -706,6 +708,17 @@ export default function CandySpiralScene({
         >
           Auto-Spin {isAutoRotate ? 'ON' : 'OFF'}
         </button>
+        {fieldName === 'animal' && (
+          <button
+            type="button"
+            onClick={() => setAnimalDemo((v) => !v)}
+            className={`rounded-lg border px-2.5 py-1.5 uppercase transition ${
+              animalDemo ? 'border-cyan-400/60 bg-cyan-500/10 text-cyan-200' : 'border-white/10 bg-black/50 text-stone-500'
+            }`}
+          >
+            MR Demo {animalDemo ? 'ON' : 'OFF'}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setOrbitSpeed((v) => (v > 0.4 ? 0.12 : v + 0.12))}

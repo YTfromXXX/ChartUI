@@ -1,8 +1,9 @@
 'use client';
 
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import MRMeasureScreen, { DEMO_BARS, DEMO_BARS_PER_SECOND, demoReading } from './MRMeasureScreen';
 
 export const ANIMAL_ASSETS = ['SOY', 'WHEAT', 'CORN', 'WTI', 'NG'] as const;
 const GOLDEN_ANGLE = 137.50776405 * Math.PI / 180;
@@ -22,6 +23,8 @@ type AnimalIndicatorsProps = {
   atrPulse?: number;
   hackLocked?: boolean;
   limitCycle?: number;
+  /** Demo mode: a large MR measurement screen, and the vortex is driven by the toy spring/engine model. */
+  demo?: boolean;
 };
 
 /** Central Kuramoto ring: radius follows r, turns gold above r = 0.85. */
@@ -194,11 +197,34 @@ function VortexSeven({ speed, highlight, acceleration, pulse, locked }: { speed:
   );
 }
 
-export default function AnimalIndicators({ order = 0, alert = false, phase = 0, correlations = [], vortexSpeed = 0, vortexHighlight = 0, vortexAcceleration = false, atrPulse = 0, hackLocked = false }: AnimalIndicatorsProps) {
+/** Steps the demo bar a few times a second (not every frame) so the vortex props stay cheap to update. */
+function DemoDriver({ onBar }: { onBar: (bar: number) => void }) {
+  const last = useRef(-1);
+  useFrame(({ clock }) => {
+    const bar = Math.min(Math.floor(clock.getElapsedTime() * DEMO_BARS_PER_SECOND) % (DEMO_BARS + 12), DEMO_BARS - 1);
+    if (bar !== last.current) {
+      last.current = bar;
+      onBar(bar);
+    }
+  });
+  return null;
+}
+
+export default function AnimalIndicators({ order = 0, alert = false, phase = 0, correlations = [], vortexSpeed = 0, vortexHighlight = 0, vortexAcceleration = false, atrPulse = 0, hackLocked = false, demo = false }: AnimalIndicatorsProps) {
+  const [demoBar, setDemoBar] = useState(0);
+  const reading = demo ? demoReading(demoBar) : undefined;
   return (
     <group>
+      {demo && <DemoDriver onBar={setDemoBar} />}
+      {demo && <MRMeasureScreen />}
       <KuramotoRing order={order} phase={phase} />
-      <VortexSeven speed={vortexSpeed} highlight={vortexHighlight} acceleration={vortexAcceleration} pulse={atrPulse} locked={hackLocked} />
+      <VortexSeven
+        speed={reading ? reading.vortexSpeed : vortexSpeed}
+        highlight={vortexHighlight}
+        acceleration={reading ? reading.acceleration : vortexAcceleration}
+        pulse={reading ? reading.energy : atrPulse}
+        locked={hackLocked}
+      />
       <SynapticArcRadar correlations={correlations} order={order} />
       <LogarithmicExpansionVector active={alert || order > 0.85} />
     </group>
