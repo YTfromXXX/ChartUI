@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Carpet</title>
+<style>:root{--bg:#fafafa;--fg:#222;--mut:#888}@media(prefers-color-scheme:dark){:root{--bg:#141414;--fg:#eee;--mut:#777}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}canvas{display:block;width:100%;max-width:900px;margin:0 auto}
+p{text-align:center;color:var(--mut);padding:0 16px;margin:6px 0}</style>
+<canvas id="c" width="900" height="460"></canvas>
+<p id="info">&nbsp;</p>
+<p>Illustration only. Seeded toy data; not chain data, not a market signal, not trading advice. The indicators are plain formulas written for this demo. The Y axis is fixed at -1 to +1 and never rescales. Not affiliated with any foundation, company or brand.</p>
+<script>
+const D=__DATA__, B=D.run?D.run:D, bars=D.bars, Y=D.y_axis, c=document.getElementById('c'), x=c.getContext('2d'), info=document.getElementById('info');
+const dk=matchMedia('(prefers-color-scheme: dark)').matches, fg=dk?'#eee':'#222', mut=dk?'#444':'#ccc';
+const L={ma_cross:['#37c','moving-average gap'],rsi_side:['#3a7','RSI-like'],roc_side:['#d63','momentum (new)']};
+const n=bars.length, X0=70, X1=880, YT=40, YB=380;
+const X=i=>X0+i*(X1-X0)/(n-1), YY=v=>YB-(v-Y[0])/(Y[1]-Y[0])*(YB-YT);   // permanent axis: fixed Y[0]..Y[1]
+function curve(vals,upto){x.beginPath();vals.slice(0,upto+1).forEach((v,i)=>{const px=X(i),py=YY(v);if(!i)x.moveTo(px,py);else{const qx=X(i-1),qy=YY(vals[i-1]);x.quadraticCurveTo(qx,qy,(qx+px)/2,(qy+py)/2)}});x.stroke()}
+function draw(t){
+  const k=Math.floor(t/150)%(n+12), upto=Math.min(k,n-1);
+  x.clearRect(0,0,900,460);
+  // LEGO carpet: studs
+  x.fillStyle=mut;for(let gx=X0;gx<=X1;gx+=18)for(let gy=YT;gy<=YB;gy+=18){x.beginPath();x.arc(gx,gy,2,0,7);x.fill()}
+  // permanent Y axis
+  x.strokeStyle=fg;x.lineWidth=1.5;x.beginPath();x.moveTo(X0,YT);x.lineTo(X0,YB);x.stroke();
+  [-1,-0.5,0,0.5,1].forEach(v=>{x.strokeStyle=v==0?fg:mut;x.beginPath();x.moveTo(X0-5,YY(v));x.lineTo(X1,YY(v));x.stroke();x.fillStyle=fg;x.font='11px monospace';x.textAlign='right';x.fillText((v>0?'+':'')+v.toFixed(1),X0-9,YY(v)+4)});
+  x.fillStyle=fg;x.textAlign='left';x.font='12px system-ui';x.fillText('permanent Y (fixed, no autoscale)',X0,YT-14);
+  // state shading
+  bars.slice(0,upto+1).forEach((b,i)=>{if(b.kakuhen){x.fillStyle=dk?'rgba(255,150,100,.14)':'rgba(220,100,50,.12)';x.fillRect(X(i)-4,YT,9,YB-YT)}});
+  // curves
+  x.lineWidth=2;let ly=412;
+  Object.keys(L).forEach(a=>{x.strokeStyle=L[a][0];curve(D.curves[a],upto);x.fillStyle=L[a][0];x.fillRect(X0+ (a=='ma_cross'?0:a=='rsi_side'?200:380),ly-9,14,6);x.fillStyle=fg;x.font='12px system-ui';x.fillText(L[a][1],X0+(a=='ma_cross'?20:a=='rsi_side'?220:400),ly-2)});
+  const H=D.handles;
+  x.fillStyle=mut==='#ccc'?'#888':'#999';x.font='12px monospace';x.fillText('3 handles  mass '+H.total_mass+'  density '+H.density.toFixed(3),X0,448);
+  info.textContent='bar '+upto+' · signals '+bars[upto].signals.join(' / ')+' · '+(bars[upto].kakuhen?'high-probability state':'normal');
+  requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script></html>

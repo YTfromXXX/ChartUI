@@ -73,3 +73,18 @@ def test_panel4_built_with_valid_frames():
         assert P.frame_unpack(bytes.fromhex(h), coord=i % 256)["check_ok"]
     html = (Path(__file__).parents[2] / "kaggle/lego_circuit/panel4.html").read_text()
     assert "__DATA__" not in html and "Not trading advice" in html
+
+
+def test_permanent_y_axis_and_carpet():
+    N = _load("neo")
+    M = _load("make_carpet")
+    d = M.data()
+    assert d["y_axis"] == [N.Y_MIN, N.Y_MAX] == [-1.0, 1.0]
+    assert set(d["curves"]) == {"ma_cross", "rsi_side", "roc_side"}
+    for vals in d["curves"].values():
+        assert len(vals) == len(d["bars"]) and all(-1.0 <= v <= 1.0 for v in vals)
+    assert d["handles"]["total_mass"] == 6
+    html = (Path(__file__).parents[2] / "kaggle/lego_circuit/carpet.html").read_text()
+    assert "__DATA__" not in html and "never rescales" in html
+    # extreme prices still stay on the fixed axis
+    assert N.momentum_value([1.0] * 5 + [1000.0], 5) == 1.0

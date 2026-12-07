@@ -45,7 +45,40 @@ def rsi_side(xs, i):
     return 1 if v > 62 else -1 if v < 38 else 0
 
 
-INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side}
+def roc(xs: list[float], k: int, i: int) -> float:
+    """Momentum as rate of change over k bars, in percent."""
+    j = max(0, i - k)
+    return 100 * (xs[i] - xs[j]) / xs[j]
+
+
+def roc_side(xs, i):
+    v = momentum_value(xs, i)
+    return 1 if v > 0.25 else -1 if v < -0.25 else 0
+
+
+# The permanent Y axis: every curve is drawn on this fixed range and is never auto-rescaled.
+# Values are squeezed into it by a fixed map (tanh or a fixed linear scale), then clipped.
+Y_MIN, Y_MAX = -1.0, 1.0
+
+
+def _clip(v: float) -> float:
+    return max(Y_MIN, min(Y_MAX, v))
+
+
+def momentum_value(xs, i):
+    return _clip(math.tanh(roc(xs, 10, i) / 4))
+
+
+def ma_value(xs, i):
+    return _clip(math.tanh((sma(xs, 5, i) - sma(xs, 20, i)) / sma(xs, 20, i) * 100 / 2))
+
+
+def rsi_value(xs, i):
+    return _clip((rsi(xs, 14, i) - 50) / 50)
+
+
+INDICATORS = {"ma_cross": ma_cross, "rsi_side": rsi_side, "roc_side": roc_side}
+CURVES = {"ma_cross": ma_value, "rsi_side": rsi_value, "roc_side": momentum_value}
 
 
 def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
@@ -65,6 +98,8 @@ def run(seed: int = 5, n: int = 120, attached=("ma_cross", "rsi_side")) -> dict:
             on = False
         bars.append({"i": i, "price": xs[i], "signals": sig, "kakuhen": on})
     return {"seed": seed, "attached": list(attached), "bars": bars,
+            "curves": {a: [round(CURVES[a](xs, i), 5) for i in range(n)] for a in attached},
+            "y_axis": [Y_MIN, Y_MAX],
             "kakuhen_share": round(sum(b["kakuhen"] for b in bars) / n, 4),
             "handles": measure(len(attached))}
 

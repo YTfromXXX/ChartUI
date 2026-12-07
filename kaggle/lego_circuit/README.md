@@ -102,7 +102,19 @@ needs all attached indicators to agree, and `neo.measure` gives the handle mass 
 Open choices to settle together: which types (trend, momentum, volatility, volume-like), the cap of 8 handles
 (one per octagon vertex), and whether each type gets its own LEGO part. Only formulas we write ourselves.
 
-## 11. Still planned
+## 11. Carpet: momentum indicator and the permanent Y axis
+
+`carpet.html` (built by `make_carpet.py`, GIF in `gif/carpet.gif`) attaches a third handle: a momentum indicator
+(rate of change over 10 bars, squeezed by `tanh`). Method chosen: fixed map, then clip.
+
+- **Permanent Y axis**: every curve lives on the fixed range -1 to +1 (`neo.Y_MIN`, `neo.Y_MAX`). The page never
+  rescales, so the same height always means the same value; extreme inputs are clipped at the edge, not stretched.
+  A test checks that all curves stay inside it and that the page uses the same constants.
+- Curves are drawn as smooth free curves (quadratic midpoints). The first 14 bars are a warm-up for the RSI-like line.
+- Three handles: total mass 6, density 2.121. The momentum signal is +1 above 0.25, -1 below -0.25, otherwise 0.
+- Still a toy: not a market signal.
+
+## 12. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
