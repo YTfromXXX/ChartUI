@@ -183,7 +183,14 @@ Two MT5-compatible indicators were added to `neo.INDICATORS` and drawn as shapes
 Bollinger is an event indicator, so under the all-agree rule it nearly silences the rack. Whether it should be a voter or only the lightning trigger is the
 first question we ask.
 
-## 17. Still planned
+## 17. MetaTrader 5 side (`mt5/`)
+
+`mt5/DESIGN.md` (English first) plans the install steps, the parameter entry and the language builds. `mt5/NeoRack.mq5.template` + `mt5/i18n.json` +
+`mt5/make_mql.py` generate `NeoRack_en.mq5`, `_ko.mq5` and `_ja.mq5`, with the inputs taken from `neo.DEFAULTS` so they cannot drift. The draft reads
+MT5's built-in indicators through handles and only draws; it has been statically checked but **not compiled or run in MetaEditor**.
+Korean and Japanese strings are drafts that need a native reader.
+
+## 18. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).

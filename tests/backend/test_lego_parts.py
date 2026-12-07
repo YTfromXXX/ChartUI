@@ -227,3 +227,49 @@ def test_params_and_cylinder():
     rows = C.report(3, [1, 2], {})
     assert len(rows) == 6 and rows == C.report(3, [1, 2], {}) and all(r["mass"] == 6 for r in rows)
     assert "| pos |" in C.markdown(rows)
+
+
+def test_mql_generation_matches_python_rack():
+    import re
+    G = _load_path("mt5/make_mql")
+    N = _load("neo")
+    built = G.build_all()
+    assert {"en", "ko", "ja"} <= set(built)
+    root = Path(__file__).parents[2] / "kaggle/lego_circuit/mt5"
+    design = (root / "DESIGN.md").read_text()
+    for code, text in built.items():
+        # the committed file is exactly what the generator makes (UTF-8 with BOM)
+        assert (root / f"NeoRack_{code}.mq5").read_bytes() == text.encode("utf-8-sig")
+        assert "{{" not in text and "NOT COMPILED OR TESTED" in text
+        assert text.count("{") == text.count("}") and text.count("(") == text.count(")")
+        found = dict((m.group(2), (m.group(1), m.group(3))) for m in
+                     re.finditer(r"^input (int|double)\s+(Inp\w+)\s*=\s*([-\d.]+);", text, re.M))
+        for name, default in N.DEFAULTS.items():
+            typ, val = found[G.camel(name)]
+            assert typ == ("int" if isinstance(default, int) else "double") and float(val) == float(default)
+        for forbidden in ("OrderSend", "CTrade", "PositionOpen", "#import"):
+            assert forbidden not in text
+    for name in N.DEFAULTS:
+        assert G.camel(name) in design, name
+    # every language has the same keys and the same parameter set
+    i18n = G.load_i18n()
+    for lang in i18n.values():
+        assert G.required_keys() <= set(lang) and set(lang["params"]) == set(N.DEFAULTS)
+
+
+def _load_path(rel):
+    s = importlib.util.spec_from_file_location(rel.replace("/", "_"), Path(__file__).parents[2] / f"kaggle/lego_circuit/{rel}.py")
+    m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    return m
+
+
+def test_mql_generator_refuses_missing_translation():
+    import pytest
+    G = _load_path("mt5/make_mql")
+    bad = dict(G.load_i18n()["en"])
+    del bad["alert"]
+    with pytest.raises(KeyError):
+        G.render("xx", bad)
+    bad2 = dict(G.load_i18n()["en"]); bad2["params"] = {k: v for k, v in bad2["params"].items() if k != "bb_dev"}
+    with pytest.raises(KeyError):
+        G.render("xx", bad2)
