@@ -369,3 +369,31 @@ def test_export_script_and_compare_tool(tmp_path):
 
 def _camel(name):
     return "Inp" + "".join(p.capitalize() for p in name.split("_"))
+
+
+def test_quipu_numbers_and_card():
+    import pytest
+    Q = _load("quipu")
+    assert Q.encode(0) == [None] and Q.encode(1) == [("eight", 1)] and Q.encode(7) == [("long", 7)]
+    assert Q.encode(23) == [("single", 2), ("long", 3)]
+    assert Q.encode(105) == [("single", 1), None, ("long", 5)]
+    assert Q.encode(41, places=4) == [None, None, ("single", 4), ("eight", 1)]
+    for n in list(range(0, 3000)) + [99999, 123456789]:
+        assert Q.decode(Q.encode(n)) == n
+        assert Q.decode(Q.encode(n, places=10 if n > 999999999 else 9)) == n
+    for bad in (-1, 1.5, True, 10 ** 9):
+        with pytest.raises(ValueError):
+            Q.encode(bad)
+    with pytest.raises(ValueError):
+        Q.encode(12345, places=3)
+    with pytest.raises(ValueError):
+        Q.decode([("long", 3), ("single", 2)])          # a long knot in the tens place, single knots in units
+    with pytest.raises(ValueError):
+        Q.decode([("eight", 1), ("eight", 1)])
+    assert Q.render(Q.encode(105)) == "o | - | ((((("
+    c = Q.card({"B": 42, "A": 7, "F": 1000})
+    assert list(c) == ["A", "B", "F"] and Q.read_card(c) == {"A": 7, "B": 42, "F": 1000}
+    with pytest.raises(ValueError):
+        Q.card({"ab": 1})
+    with pytest.raises(ValueError):
+        Q.card({"a": 1})

@@ -196,7 +196,12 @@ Korean and Japanese strings are drafts that need a native reader.
 indicator values to CSV; `mt5/compare_export.py` compares them with a Python reference and with the toy rack. The `.set` format and both MQL5 files are unconfirmed on a real terminal.
 `neo.run` now takes `rule` ("all" or "majority") and `bb_role` ("voter" or "lightning"), matching the MT5 inputs.
 
-## 18. Still planned
+## 18. Knot numbers and the hand-tracking plan
+
+`quipu.py` (tested) writes numbers as knots and builds letter-named cards; `docs/plans/2026-12_knot_punchcard_handtrack.md` records what the reference images show,
+the proposed mapping to the NEO rack and a BTCUSD crossing, the hand-tracking plan, and the questions we need answered. `mt5/README.md` is the English trader README for the MT5 files.
+
+## 19. Still planned
 
 - Story panels that expand sections 1–3.
 - Animation (HTML canvas, exported to a short MP4/GIF).
