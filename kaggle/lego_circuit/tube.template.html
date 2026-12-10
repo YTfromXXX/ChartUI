@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass tube knot</title>
+<style>
+:root{--bg:#070b14;--fg:#dbe6f5;--mut:#7d8aa3}
+@media(prefers-color-scheme:light){:root{--bg:#0b1020}}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:12px 16px}
+canvas{width:100%;height:auto;background:#050810;border-radius:10px;touch-action:none;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+button{background:#16213a;color:var(--fg);border:1px solid #2c3d63;border-radius:8px;padding:6px 12px;cursor:pointer}
+small{color:var(--mut)}
+</style></head><body><main>
+<h1 style="font-size:20px;margin:6px 0">Glass tube knot — six streams</h1>
+<canvas id="c" width="960" height="560"></canvas>
+<div class="row"><button id="pl">Pause</button><button id="sp">Auto-spin: on</button><span id="info"></span></div>
+<small>Toy data (seeded, not market data, not a signal, not advice). Drag to turn the tube. Each colored stream is one chamber; a lane drifts with that chamber's reading (-1..+1, fixed axis). Where two lanes meet, a flash marks a collision. No network, camera or storage code on this page.</small>
+</main><script>
+const D=__DATA__, W=960, H=560, cv=document.getElementById('c'), g=cv.getContext('2d');
+const COL=['#ffd54a','#ff6b6b','#ff9f43','#b57bff','#4fd1c5','#6fa8ff'];
+const NAMES=D.chambers;
+// trefoil centreline
+function P(u){const t=u*2*Math.PI;return [Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t),-Math.sin(3*t)]}
+const SEG=420, pts=[],tan=[],nor=[],bin=[];
+for(let i=0;i<=SEG;i++)pts.push(P(i/SEG));
+function sub(a,b){return[a[0]-b[0],a[1]-b[1],a[2]-b[2]]}
+function nrm(a){const l=Math.hypot(...a)||1;return a.map(x=>x/l)}
+function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+for(let i=0;i<=SEG;i++){tan.push(nrm(sub(pts[Math.min(i+1,SEG)],pts[Math.max(i-1,0)])))}
+let n0=nrm(cr(tan[0],[0,0,1]));
+for(let i=0;i<=SEG;i++){ // parallel transport
+  if(i>0){const b=cr(tan[i-1],tan[i]);const bl=Math.hypot(...b);
+    if(bl>1e-9){const ax=b.map(x=>x/bl),ang=Math.asin(Math.min(1,bl));
+      const c=Math.cos(ang),s=Math.sin(ang),d=ax[0]*n0[0]+ax[1]*n0[1]+ax[2]*n0[2],k=cr(ax,n0);
+      n0=n0.map((x,j)=>x*c+k[j]*s+ax[j]*d*(1-c));}}
+  nor.push(n0.slice()); bin.push(cr(tan[i],n0));}
+const R=0.38;
+let yaw=0.6,pitch=0.5,spin=true,play=true,drag=null,time=0;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointerleave=()=>drag=null;
+cv.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch+=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY]};
+document.getElementById('pl').onclick=e=>{play=!play;e.target.textContent=play?'Pause':'Play'};
+document.getElementById('sp').onclick=e=>{spin=!spin;e.target.textContent='Auto-spin: '+(spin?'on':'off')};
+function proj(p){let[x,y,z]=p;const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  let x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;const f=1/(1-z2*0.06);
+  return[W/2+x1*f*92,H/2-y1*f*92,z2,f]}
+function at(u,r,a){ // point on tube at centre param u, radius r, angle a
+  const f=((u%1)+1)%1*SEG,i=Math.floor(f),w=f-i,j=Math.min(i+1,SEG);
+  const c=[0,1,2].map(k=>pts[i][k]*(1-w)+pts[j][k]*w),nn=nor[i],bb=bin[i];
+  const ca=Math.cos(a)*r,sa=Math.sin(a)*r;return[c[0]+nn[0]*ca+bb[0]*sa,c[1]+nn[1]*ca+bb[1]*sa,c[2]+nn[2]*ca+bb[2]*sa]}
+function val(k,bar){const c=D.curves[NAMES[k]],i=Math.floor(bar),w=bar-i;
+  const a=c[Math.min(i,D.n-1)],b=c[Math.min(i+1,D.n-1)];return a*(1-w)+b*w}
+const BARS_PER_S=1.5, PARTS=26, flashes=[]; let collisions=0, last=[];
+function frame(dt){
+  if(play)time+=dt; if(spin&&!drag)yaw+=dt*0.25;
+  const bar=(time*BARS_PER_S)%(D.n-1);
+  g.clearRect(0,0,W,H);
+  const items=[];
+  // glass body: depth-sorted segments, wide translucent stroke + rim lines
+  const RS=200;
+  for(let s=0;s<RS;s++){const u0=s/RS,u1=(s+1)/RS;
+    items.push({z:(proj(at(u0,0,0))[2]+proj(at(u1,0,0))[2])/2,t:'seg',
+      a:proj(at(u0,0,0)),b:proj(at(u1,0,0)),l:proj(at(u0,R,0.9)),m:proj(at(u1,R,0.9)),r:proj(at(u0,-R,0.9)),q:proj(at(u1,-R,0.9))});}
+  // streams
+  const pos=[];
+  for(let k=0;k<6;k++){const v=val(k,bar);
+    for(let q=0;q<PARTS;q++){
+      const u=((q/PARTS)+time*(0.03+0.012*k)+k*0.07)%1;
+      const ang=k*Math.PI/3+u*6.0+v*Math.PI*0.9;   // lane drifts with the reading
+      const rr=R*(0.35+0.25*(v+1)/2);
+      const p=at(u,rr,ang),pr=proj(p);
+      items.push({z:pr[2],t:'p',k,pr,v});pos.push({k,p,pr,u});}}
+  // collisions: different streams meeting in 3D
+  let hits=0;
+  for(let i=0;i<pos.length;i+=1){for(let j=i+1;j<pos.length;j++){
+    if(pos[i].k===pos[j].k)continue;
+    const a=pos[i].p,b=pos[j].p,d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+    if(d<0.045){hits++;if(flashes.length<40)flashes.push({pr:pos[i].pr,life:1,k1:pos[i].k,k2:pos[j].k});}}}
+  collisions+=hits;
+  items.sort((a,b)=>a.z-b.z);
+  for(const it of items){
+    if(it.t==='seg'){const w=R*92*it.a[3]*2;
+      g.lineCap='round';g.strokeStyle='rgba(90,140,200,0.10)';g.lineWidth=w;g.beginPath();g.moveTo(it.a[0],it.a[1]);g.lineTo(it.b[0],it.b[1]);g.stroke();
+      g.strokeStyle='rgba(190,225,255,0.22)';g.lineWidth=1.3;
+      g.beginPath();g.moveTo(it.l[0],it.l[1]);g.lineTo(it.m[0],it.m[1]);g.stroke();
+      g.beginPath();g.moveTo(it.r[0],it.r[1]);g.lineTo(it.q[0],it.q[1]);g.stroke();}
+    else{const[x,y,z,f]=it.pr,r=2.2*f;g.globalCompositeOperation='lighter';
+      const gr=g.createRadialGradient(x,y,0,x,y,r*4);gr.addColorStop(0,COL[it.k]);gr.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=gr;g.globalAlpha=.85;g.beginPath();g.arc(x,y,r*4,0,7);g.fill();g.globalAlpha=1;g.globalCompositeOperation='source-over';}}
+  g.globalCompositeOperation='lighter';
+  for(let i=flashes.length-1;i>=0;i--){const f=flashes[i];f.life-=dt*2.5;if(f.life<=0){flashes.splice(i,1);continue}
+    const[x,y]=f.pr,r=(1-f.life)*26+4;g.strokeStyle='rgba(255,255,255,'+f.life.toFixed(2)+')';g.lineWidth=2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();}
+  g.globalCompositeOperation='source-over';
+  // legend
+  g.font='12px system-ui';
+  for(let k=0;k<6;k++){g.fillStyle=COL[k];g.fillRect(14,16+k*18,10,10);g.fillStyle='#cfd8e8';
+    g.fillText(NAMES[k]+'  '+val(k,bar).toFixed(2),30,25+k*18);}
+  document.getElementById('info').textContent='bar '+bar.toFixed(1)+' / '+D.n+' · collisions '+collisions;
+}
+let t0=performance.now();
+function loop(t){frame(Math.max(0,Math.min(.05,(t-t0)/1000)));t0=t;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

@@ -441,3 +441,15 @@ def test_holo_scene_and_page():
     assert "__DATA__" not in html and sc["vdna_hex"] in html and "not recorded, saved or sent anywhere" in html
     for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket", "MediaRecorder", "toDataURL", "sendBeacon"):
         assert forbidden not in html, forbidden                                 # the page cannot store or send the camera picture
+
+
+def test_tube_scene_and_page():
+    spec = importlib.util.spec_from_file_location("make_tube", Path(__file__).parents[2] / "kaggle/lego_circuit/make_tube.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    sc = m.scene()
+    assert sc == m.scene() and len(sc["chambers"]) == 6 and sc["n"] == 160
+    assert all(len(v) == sc["n"] and all(-1 <= x <= 1 for x in v) for v in sc["curves"].values())
+    page = m.build()
+    assert "__DATA__" not in page and "not market data" in page
+    for bad in ("fetch(", "XMLHttpRequest", "WebSocket", "getUserMedia", "localStorage", "sendBeacon"):
+        assert bad not in page
