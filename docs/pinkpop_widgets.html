@@ -2677,10 +2677,15 @@ function phaseXActivate(){
   initDrag('fp-mapnav','fpbar-mapnav');
   // Start Nav engine
   navStart();
-  // BGE: background star/flower canvas
   BGE.init();
-  // ORBIT: nav button FIKU path
   ORBT.start();
   requestAnimationFrame(animBubbles);
+  // MilWatch12 デモ展開
+  setTimeout(()=>{
+    mwInit(12);MW.active=true;
+    const btn=document.getElementById('btn-mw-toggle');if(btn)btn.classList.add('mw-on');
+    togglePanel('mapnav');
+    requestAnimationFrame(mapNavDraw);
+  },800);
 })();
 </script>
