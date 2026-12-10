@@ -855,3 +855,18 @@ def test_cli_slots_matches_python_policy_and_log_audit(tmp_path):
     bad.write_text("\n".join([lines[0].replace('"bytes":', '"bytes":9') if '"bytes":' in lines[0] else lines[0].replace("1000", "1001")] + lines[1:]) + "\n")
     assert _cli("verify-log", str(bad))[0] == 2
     bad.write_text("\n".join(lines[1:]) + "\n"); assert _cli("verify-log", str(bad))[0] == 2
+
+
+def test_dual_tattoo_is_optional_per_api():
+    dual, g = _mod("dual"), _mod("sendgate"); s = _scene()
+    key = sigma2.generate(); k1, k2 = "fake-gemini-key-12345", "fake-login-secret-6789"
+    g1, g2 = g.Gate(k1, key.public), g.Gate(k2, key.public)
+
+    def arm(gate, k, aud, tier, **extra):
+        m = g.build_manifest(s, tier, aud, "describe"); ch = g.challenge(aud, "describe")
+        return dict({"gate": gate, "manifest": m, "ticket": gate.sign_ticket(m, key), "ch": ch, "proof": g.respond(k, ch), "sender": lambda a, p: "ok"}, **extra)
+
+    r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves"), arm(g2, k2, "sonnet-score-api", "summary", tattoo=False)])
+    assert r[0]["ok"] and len(r[0]["tattoo"]) == 10 and r[1]["ok"] and "tattoo" not in r[1]      # on by default, off where the API says so
+    r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves", tattoo=False), arm(g2, k2, "sonnet-score-api", "summary", tattoo=False)])
+    assert all(x["ok"] and "tattoo" not in x for x in r)

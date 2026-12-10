@@ -166,3 +166,7 @@ Built (38 tests in `tests/backend/test_lego_parts.py`):
 Bugs found and fixed on the way: `torus_knot` used p = q = 3, which is three overlapping loops, not a knot (now q is chosen coprime to p; same fix in the viewer); the figure-eight tube at the default radius passes through itself slightly (`chartui mesh` now reports this, so use radius at most 0.35).
 
 Open interpretation, please confirm: you wrote "from `qpu.py`: after `gameloop.py` has two arms with a tattoo". There is no `qpu.py`; the closest is `cure_oracle/qpu_router.py`, which keeps a Keccak-256 audit chain. I read "two arms" as the two parallel APIs and "tattoo" as a per-arm mark, built as `Gate.tattoo` (a keyed hash over API, payload digest and tick, checked on each reply). Linking our digest log to the Keccak chain in `qpu_router.py` is not done.
+
+## 14. Eighth round: QPU layouts and tasks
+
+Moved to its own file: `docs/plans/2026-12_qpu_lego_tasks.md` (layouts v1 136 / v2 256 / flowering +6 / sonnet exercise 420 as LEGO cells, the algorithm paths, the task list with the GPU render check, the guessing simulation and the Keccak anchor, crypto ideas and honest marketing wording). Code: `cure_oracle/qpu_lego/`, tests: `tests/backend/test_qpu_lego.py`. The tattoo is now optional per API (`dual.py`).
