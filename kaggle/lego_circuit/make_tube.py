@@ -31,3 +31,11 @@ def build() -> str:
 
 if __name__ == "__main__":
     (here / "tube.html").write_text(build())
+
+
+def export_demo(path: Path) -> None:
+    """Writes the viewer's input (toy curves + meshmeta) as JSON for components/3d/GlassTubeKnot.tsx."""
+    mm = load("meshmeta")
+    d = scene()
+    d["meshmeta"] = mm.make()
+    path.write_text(json.dumps(d, separators=(",", ":")))

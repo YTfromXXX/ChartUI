@@ -453,3 +453,54 @@ def test_tube_scene_and_page():
     assert "__DATA__" not in page and "not market data" in page
     for bad in ("fetch(", "XMLHttpRequest", "WebSocket", "getUserMedia", "localStorage", "sendBeacon"):
         assert bad not in page
+
+
+def _mod(name):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).parents[2] / f"kaggle/lego_circuit/{name}.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_meshmeta_strict():
+    mm = _mod("meshmeta")
+    d = mm.make()
+    assert mm.decode(mm.encode(d)) == d and len(mm.encode(d)) < 400
+    for bad in (dict(d, extra=1), dict(d, radius=5), dict(d, kind="blob"), dict(d, lanes=7), dict(d, palette=["#fff"] * 6)):
+        try:
+            mm.validate(bad); assert False, bad
+        except mm.MeshMetaError:
+            pass
+    try:
+        mm.decode(mm.encode(d).replace(b'"bloom":1.2', b'"bloom": 1.2')); assert False
+    except mm.MeshMetaError:
+        pass
+
+
+def test_knotseal_roundtrip_and_refusals(monkeypatch):
+    ks, mm, V = _mod("knotseal"), _mod("meshmeta"), _mod("vdna")
+    key, other, secret = sigma2.generate(), sigma2.generate(), b"a-long-enough-test-secret"
+    payload = mm.encode(mm.make())
+    raw = ks.seal(payload, "meshmeta", key, secret)
+    assert ks.open_(raw, key.public, secret) == ("meshmeta", payload)
+    assert payload not in raw
+    assert ks.seal(payload, "meshmeta", key, secret) != raw                      # fresh nonce
+    for bad, args in ((raw[:-1], (key.public, secret)), (raw, (other.public, secret)), (raw, (key.public, b"x" * 24))):
+        try:
+            ks.open_(bad, *args); assert False
+        except ks.SealError:
+            pass
+    flipped = bytearray(raw); flipped[40] ^= 1
+    try:
+        ks.open_(bytes(flipped), key.public, secret); assert False
+    except ks.SealError:
+        pass
+    monkeypatch.delenv("KNOT_SEAL_SECRET", raising=False)
+    try:
+        ks.secret_from_env(); assert False
+    except ks.SealError as e:
+        assert "KNOT_SEAL_SECRET" in str(e)
+    monkeypatch.setenv("GEMINI_FLASH_API_KEY", "placeholder-not-a-real-key")
+    st = ks.gemini_flash_status()
+    assert st["configured"] is True and "placeholder-not-a-real-key" not in str(st)
+    monkeypatch.delenv("GEMINI_FLASH_API_KEY")
+    assert ks.gemini_flash_status()["configured"] is False

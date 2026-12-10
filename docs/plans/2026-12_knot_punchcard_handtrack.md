@@ -81,3 +81,17 @@ The "prediction" is only a rhythm to follow, not a forecast.
 - **Next step = glass-tube 3D streams fed by BTCUSD-style data.** First version: `kaggle/lego_circuit/tube.html` (built by `make_tube.py`): a glass tube tied as a trefoil, six streams (one per chamber), a lane drifts with the chamber's reading on the fixed -1..+1 axis, a flash where two lanes meet. It draws on a 2D canvas (no WebGL), is dragged to turn, and uses the seeded **toy** series. A live BTCUSD feed is not connected (the page has no network code on purpose); a feed would be a separate, explicit step. React Three Fiber version with real glass material is next.
 - **Names.** `.knot` = your original 2D **crypto (暗号)** file for the Gemini-Candy-Flash-API. So `.knot` is the name for the 2D card file, and `.vdna` stays only for video/hologram scenes. The prototype codec `vdna.py` is not renamed. **Not done:** the encryption itself. I will not invent a cipher; I propose Ed25519 signing (already in `ppc_sdk/sigma2`) for authenticity, and a vetted AEAD (for example AES-256-GCM from `cryptography`) for confidentiality, with key handling to be agreed first.
 - **Your proposal (player at a mirror, finger-tracing the candy mesh, assistants, scalping-indicator trajectory, sphere in weeks 1-2 then oracle-crystal prisms from week 3, "handling" and "diving" postures, timestamp icon at the rope knot)** is recorded as the design direction. Nothing in it is built yet beyond the pieces above; hand tracking, sound accents and the posture modes are separate future steps.
+
+## 8. Third round: `.vdna` + `.meshmeta` in a React Three Fiber glass tube, signed and encrypted
+
+From your two pasted images: the galaxy-cluster picture (lensing arcs, diffraction spikes) is a look reference for glow and bending light, and the translation screenshot states the task: *build the R3F glass version for `.vdna` and `.meshmeta` "DATA"; signed and encrypted through the Gemini-Candy-Flash-API, with a placeholder and `GEMINI_FLASH_API_KEY`.*
+
+Built:
+- `kaggle/lego_circuit/meshmeta.py`: the `.meshmeta` description (knot kind, radius, turns, at most 6 lanes, bloom, palette). Strict keys, at most 2048 bytes, canonical JSON, no pixels.
+- `kaggle/lego_circuit/knotseal.py`: the `.knot` envelope. AES-256-GCM encryption plus an Ed25519 signature (the sigma2 key type); the signature is checked before decrypting; the header is the GCM associated data.
+- `components/3d/GlassTubeKnot.tsx`: the R3F viewer (transmission glass, instanced streams, collision flashes, bloom), fed by `lib/glassTubeDemo.json` (toy data). Type-checks; **not yet looked at in a real GPU browser** (the headless one here draws 3D blank).
+- `.env.example` with empty placeholders.
+
+Decision to confirm: the **Gemini key is not the encryption key.** `.knot` encryption uses `KNOT_SEAL_SECRET`; `GEMINI_FLASH_API_KEY` is only checked for being set (`gemini_flash_status()`), and no call is made. Reason: a vendor key can be rotated or revoked, and that would lock you out of your own files. If you want Gemini to do something with a `.knot` (for example, comment on a scene), that is a separate, explicit step that sends only what you choose.
+
+Next: decrypt and verify in the browser (WebCrypto), mount the viewer in the Animal chart demo, check on a real GPU browser, CSV/JSON loader for your own BTCUSD export.
