@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Holograms</title>
+<style>:root{--bg:#06101c;--fg:#cfeaff;--mut:#6f8aa3;--acc:#57e6ff}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui}
+canvas{display:block;width:100%;max-width:960px;margin:0 auto}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 12px}
+button{background:#0b2237;color:var(--fg);border:1px solid #2b5a80;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+p{text-align:center;color:var(--mut);padding:0 16px;margin:6px auto;max-width:900px}#log{color:var(--acc);min-height:1.4em}</style>
+<canvas id="c" width="960" height="560"></canvas>
+<div class="row"><button id="cam">Start camera (stays on this device)</button><button id="tap">Tap on the beat (or press Space)</button></div>
+<p id="log">&nbsp;</p>
+<p>Prototype. The camera picture is drawn live in this page only: it is not recorded, saved or sent anywhere, and stopping the camera releases it. No hand or face is recognised; tapping stands in for input.
+The numbers are a seeded toy rack, the "prediction" is a damped straight-line continuation shown only as a rhythm to follow, and none of it is a market signal or advice.</p>
+<script>
+const D=__DATA__, c=document.getElementById('c'), x=c.getContext('2d'), log=document.getElementById('log');
+const beatMs=60000/D.bpm, CYCLE=8;                       // one cut-and-retie cycle = 8 beats
+const cardBytes=Uint8Array.from(D.vdna_hex.match(/../g).map(h=>parseInt(h,16)));
+const okMagic=String.fromCharCode(...cardBytes.slice(0,4))==='VDNA';
+// ---- knots (quipu rule): units place long knot / figure eight, tens and above single knots
+function digits(v){return String(v).padStart(3,'0').split('').map(Number)}
+function knot(px,py,d,units,a){x.globalAlpha=a;x.strokeStyle='#57e6ff';x.fillStyle='#57e6ff';x.lineWidth=2;
+  if(!d){x.globalAlpha=a*0.25;x.fillRect(px-1,py-1,3,3);x.globalAlpha=a;return}
+  if(units&&d===1){x.beginPath();x.ellipse(px,py,5,3.5,0.6,0,7);x.stroke();x.beginPath();x.ellipse(px,py,5,3.5,-0.6,0,7);x.stroke()}
+  else if(units){for(let k=0;k<d;k++){x.beginPath();x.ellipse(px,py+k*3.2,4.5,2,0,0,7);x.stroke()}}
+  else{for(let k=0;k<d;k++){x.beginPath();x.arc(px,py+k*5,2.2,0,7);x.fill()}}
+  x.globalAlpha=a}
+const letters='ABCDEF';
+function card(ox,oy,t){   // t = beat position within the cycle
+  const cut=t>=3, diffuse=t>=3&&t<6, newVals=t>=6, vals=newVals?D.after:D.before;
+  x.save();x.translate(ox,oy);
+  x.strokeStyle='#2b5a80';x.lineWidth=3;x.beginPath();x.moveTo(10,60);x.lineTo(290,60);x.stroke();            // main cord
+  // bagpipe: two bow loops (bag) on the main cord and a chanter, cut together at beat 3
+  function loop(cx,dir){const stub=t>=3&&t<4, full=t<3||t>=6;if(!stub&&!full)return;
+    x.strokeStyle=stub?'rgba(255,120,120,.6)':'#57e6ff';x.lineWidth=2.4;x.beginPath();x.moveTo(cx,60);
+    if(stub)x.bezierCurveTo(cx+dir*18,10,cx+dir*30,26,cx+dir*10,60);else x.bezierCurveTo(cx+dir*40,0,cx+dir*60,38,cx+dir*14,60);x.stroke()}
+  loop(110,-1);loop(190,1);
+  if(t>=3&&t<4){x.fillStyle='#fff';x.font='16px system-ui';x.fillText('✂ ✂',132,30)}
+  x.strokeStyle='#2b5a80';x.lineWidth=5;x.beginPath();x.moveTo(150,60);x.lineTo(150,95);x.stroke();            // chanter
+  for(let k=0;k<6;k++){
+    const px=30+k*48, spread=diffuse?(k-2.5)*14*Math.min(1,(t-3)/1.5):0, ty=newVals||!cut?0:0;
+    const topX=150+(k-2.5)*8, endX=px+spread*(diffuse?1:0)+(newVals?0:0);
+    x.strokeStyle='#2b5a80';x.lineWidth=2;x.beginPath();x.moveTo(topX,95);x.lineTo(px+(diffuse?spread:0),110);x.lineTo(px+(diffuse?spread:0),300);x.stroke();
+    const ds=digits(vals[letters[k]]);
+    const kx=px+(diffuse?spread:0);
+    knot(kx,150,ds[0],false,newVals||!cut?1:0.45);knot(kx,200,ds[1],false,newVals||!cut?1:0.45);knot(kx,250,ds[2],true,newVals||!cut?1:0.45);
+    x.globalAlpha=1;x.fillStyle='#cfeaff';x.font='13px monospace';x.textAlign='center';x.fillText(letters[k],kx,322);x.fillStyle='#6f8aa3';x.fillText(vals[letters[k]],kx,338)}
+  x.restore();x.textAlign='left'}
+// ---- camera (local only)
+const vid=document.createElement('video');vid.playsInline=true;vid.muted=true;let stream=null;
+document.getElementById('cam').onclick=async function(){
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;vid.srcObject=null;this.textContent='Start camera (stays on this device)';return}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});vid.srcObject=stream;await vid.play();this.textContent='Stop camera'}
+  catch(e){log.textContent='Camera not available here: '+(e&&e.name||'error')+'. The panel keeps showing the placeholder.'}}
+// ---- rhythm taps
+let taps=[], t0=performance.now();
+function tap(){const now=performance.now()-t0, k=Math.round(now/beatMs), err=now-k*beatMs;taps.push(err);if(taps.length>8)taps.shift();
+  const lock=taps.filter(e=>Math.abs(e)<=80).length/taps.length;log.textContent='tap error '+(err>=0?'+':'')+err.toFixed(0)+' ms · lock '+Math.round(lock*100)+'% (last '+taps.length+')'}
+document.getElementById('tap').onclick=tap;addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();tap()}});
+// ---- drawing
+function holo(ox,oy,w,h,title){x.fillStyle='rgba(20,60,90,.35)';x.fillRect(ox,oy,w,h);x.strokeStyle='#57e6ff';x.lineWidth=1.5;x.strokeRect(ox,oy,w,h);
+  x.fillStyle='#57e6ff';x.font='12px system-ui';x.fillText(title,ox+8,oy+16);
+  x.fillStyle='rgba(87,230,255,.07)';for(let y=oy;y<oy+h;y+=4)x.fillRect(ox,y,w,1)}
+function frame(now){
+  const t=((now-t0)/beatMs)%CYCLE, beat=Math.floor((now-t0)/beatMs), pulse=1-((now-t0)%beatMs)/beatMs;
+  x.clearRect(0,0,960,560);
+  x.fillStyle='#cfeaff';x.font='13px system-ui';x.fillText('2D knot card · 6 cords · '+D.kind.replace('_',' ')+' at bar '+D.bar+' · '+(t<3?'tied':t<6?'cut and diffusing':'re-tied'),20,22);
+  card(20,34,t);
+  // camera-side hologram
+  holo(350,34,280,200,'camera side');
+  if(stream&&vid.videoWidth){x.save();x.beginPath();x.rect(351,35,278,198);x.clip();x.globalAlpha=.75;x.drawImage(vid,351,35,278,198);x.globalCompositeOperation='multiply';x.fillStyle='#57e6ff';x.fillRect(351,35,278,198);x.restore()}
+  else{x.fillStyle='#6f8aa3';x.font='12px system-ui';x.fillText('placeholder: no camera picture',366,140);x.strokeStyle='#2b5a80';x.beginPath();x.arc(490,150,30+10*pulse,0,7);x.stroke()}
+  // subject-side hologram: predicted trajectory following the beat
+  holo(650,34,290,200,'subject side · predicted rhythm');
+  const pts=D.past.concat(D.future), n=pts.length, px=i=>664+i*(262/(n-1)), py=v=>134-v*80;
+  x.strokeStyle='#2b5a80';x.beginPath();x.moveTo(664,134);x.lineTo(926,134);x.stroke();
+  x.strokeStyle='#57e6ff';x.lineWidth=2;x.beginPath();pts.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke();
+  x.setLineDash([4,4]);x.strokeStyle='#ffd166';x.beginPath();x.moveTo(px(D.past.length-1),py(D.past[D.past.length-1]));D.future.forEach((v,i)=>x.lineTo(px(D.past.length+i),py(v)));x.stroke();x.setLineDash([]);
+  const idx=beat%n;x.fillStyle='#ffd166';x.beginPath();x.arc(px(idx),py(pts[idx]),4+5*pulse,0,7);x.fill();
+  // rhythm strip
+  x.fillStyle='#6f8aa3';x.font='12px system-ui';x.fillText(D.bpm+' BPM · the camera-side ring and the subject-side dot pulse on the same beat',20,420);
+  for(let k=0;k<16;k++){const bx=20+k*58,on=(beat%16)===k;x.fillStyle=on?'#57e6ff':'#12324a';x.fillRect(bx,432,50,26*(on?1:.5))}
+  x.fillStyle='#6f8aa3';x.fillText('.vdna card: '+D.vdna_bytes+' bytes · header '+(okMagic?'VDNA ok':'bad')+' · stores cords, cuts and rhythm only, no pictures',20,490);
+  requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+</script></html>

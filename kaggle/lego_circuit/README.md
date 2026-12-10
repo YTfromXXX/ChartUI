@@ -201,6 +201,11 @@ indicator values to CSV; `mt5/compare_export.py` compares them with a Python ref
 `quipu.py` (tested) writes numbers as knots and builds letter-named cards; `docs/plans/2026-12_knot_punchcard_handtrack.md` records what the reference images show,
 the proposed mapping to the NEO rack and a BTCUSD crossing, the hand-tracking plan, and the questions we need answered. `mt5/README.md` is the English trader README for the MT5 files.
 
+### Holograms and the `.vdna` card
+
+`holo.html` (made by `make_holo.py`) shows the 2D knot card (bagpipe shape, two loops cut at once, six cords at most), a camera-side and a subject-side hologram panel, and a beat strip.
+`vdna.py` is a prototype `.vdna` file codec (structure only, never pixels). See the plan doc, section 6.
+
 ## 19. Still planned
 
 - Story panels that expand sections 1–3.

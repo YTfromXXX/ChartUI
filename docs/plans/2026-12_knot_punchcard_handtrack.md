@@ -45,3 +45,33 @@ Rules to keep: the card is a *display and logging* format. It does not decide tr
 2. What does "100/10" on the third image mean to you?
 3. Should the card values be per chamber (six cords) or per indicator reading including shapes (more cords)?
 4. Which device first: headset hand tracking, phone camera, or a mouse/keyboard stand-in?
+
+## 6. Your answers (2026-12-10) and what changed
+
+1. **The 2D figure** is panel (4) of the first image: **two bow-knot loops cut at the same time**. Its outline resembles a **bagpipe** (a bag, a chanter, drones). `holo.html` draws it that way: two loops on a main cord, a chanter, and cords below.
+2. **Cords:** the 2D card is fixed at **at most six cords** (A to F), one per chamber. Enforced by `vdna.py` (a seventh cord is refused).
+3. **"100/10"** is recorded as your definition: *an angled, asymmetric line splits and forms a spiral, and the mark is the way the flat (plane) device is switched at that stage.* Our reading: it is the switch between the **2D card** and the **3D spiral**. Not implemented as a switch yet; the card and the spiral are still separate pieces.
+4. **Input devices:** a PC camera and a smartphone. Two hologram panels (a **camera side** and a **subject side**) show a predicted trajectory that keeps one beat; they are on screen in `holo.html`.
+
+### "Punch card" as the name of the Sonnet-Score API's media extensions
+
+What already exists: `.hdna` (music DNA card, `cure_oracle/hdna.py`: structure only, no audio samples, about 2 KB) and the score extensions `.cure`, `.imp`, `.hyb` (`sonnet_score_public_engine.py`).
+Nothing covers video. Proposal: call this whole family **punch cards**, keep every existing extension as it is, and add **`.vdna`** for video and hologram scenes, built the same way as `.hdna`:
+
+- it stores a *description* (six cords, the cut events, the rhythm points), never pixels, so a camera picture is **never stored** in a card;
+- unknown chunks are refused, so nothing else can be hidden in it;
+- prototype codec and tests: `kaggle/lego_circuit/vdna.py` (the page's card is 113 bytes). It is not wired into `cure_oracle` and changes no existing file or revision.
+
+Other names considered: `.knot` (only the 2D card). `.vdna` is recommended because it mirrors `.hdna` and covers the video side too. **Your sentence ended with "when the optimal extension is added..."; please finish it.**
+
+### 3D glass tube (idea, not built)
+
+The 2D card data is drawn **inside a transparent glass tube tied in a knot**; matter inside collides and the collisions glow.
+Plan: a tube along a knot curve (`TubeGeometry`), glass with transmission (drei's transmission material), the card's cords as streams of particles (a cord's knot count = how many), collisions where streams cross emit light, bloom from `@react-three/postprocessing` (already a dependency).
+The bow-loop cut becomes the moment the tube opens and the streams re-form. To be tried in the Animal chart's demo mode after the 2D card is settled.
+
+### What the prototype does and does not do
+
+`holo.html` (built by `make_holo.py`): the knot card cut and re-tied on an 8-beat cycle at 90 BPM, a camera-side panel (live camera picture, local only; a placeholder otherwise), a subject-side panel with the past bars and a damped straight-line continuation, and a 16-step beat strip.
+Tap or Space scores timing against the beat (lock = share of the last 8 taps within 80 ms). **No hand or face is recognised**; tapping stands in for input. The page has no code that sends, records or saves the camera picture (a test checks this), and Stop camera releases it.
+The "prediction" is only a rhythm to follow, not a forecast.

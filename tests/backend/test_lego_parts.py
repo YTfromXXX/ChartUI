@@ -397,3 +397,47 @@ def test_quipu_numbers_and_card():
         Q.card({"ab": 1})
     with pytest.raises(ValueError):
         Q.card({"a": 1})
+
+
+def test_vdna_roundtrip_and_refusals():
+    import struct, zlib, pytest
+    V = _load("vdna")
+    cuts = [{"bar": 21, "loops_cut": 2, "retied_mask": 0b111111}, {"bar": 40, "loops_cut": 1, "retied_mask": 0b000101}]
+    rhythm = [(0, 0.0), (1, 0.25), (2, -0.5), (3, 1.0)]
+    raw = V.encode(90, 5, {"A": 12, "C": 9999, "F": 0}, cuts, rhythm)
+    out = V.decode(raw)
+    assert out["bpm"] == 90 and out["seed"] == 5 and out["cords"] == {"A": 12, "C": 9999, "F": 0} and out["cuts"] == cuts
+    assert out["rhythm"] == rhythm
+    assert len(raw) < 100 and V.encode(90, 5, {"A": 12, "C": 9999, "F": 0}, cuts, rhythm) == raw      # tiny and deterministic
+    for bad in (
+        lambda: V.encode(20, 0, {}, [], []), lambda: V.encode(90, 0, {"G": 1}, [], []),
+        lambda: V.encode(90, 0, {k: 1 for k in "ABCDEF"} | {"A": 10000}, [], []), lambda: V.encode(90, 0, {"A": True}, [], []),
+        lambda: V.encode(90, 0, {}, [{"bar": 1, "loops_cut": 3, "retied_mask": 0}], []),
+        lambda: V.encode(90, 0, {}, [], [(0, 1.5)]), lambda: V.encode(90, 2 ** 32, {}, [], []),
+    ):
+        with pytest.raises(V.VdnaError):
+            bad()
+    flipped = bytearray(raw); flipped[10] ^= 1
+    for broken in (bytes(flipped), raw[:-1], b"VDNA", b"XXXX" + raw[4:]):
+        with pytest.raises(V.VdnaError):
+            V.decode(broken)
+    # an extra chunk (for example a smuggled frame) is refused even with a valid checksum
+    body = raw[:-4] + b"FRAM" + struct.pack(">H", 3) + b"abc"
+    with pytest.raises(V.VdnaError):
+        V.decode(body + struct.pack(">I", zlib.crc32(body)))
+
+
+def test_holo_scene_and_page():
+    H = _load("make_holo")
+    V = _load("vdna")
+    sc = H.scene()
+    card = V.decode(bytes.fromhex(sc["vdna_hex"]))
+    assert card["bpm"] == 90 and card["cuts"] == [{"bar": sc["bar"], "loops_cut": 2, "retied_mask": 63}]
+    assert card["cords"] == sc["after"] and len(sc["after"]) == 6 and sc["vdna_bytes"] == len(bytes.fromhex(sc["vdna_hex"]))
+    assert all(0 <= v <= 100 for v in sc["before"].values()) and len(sc["future"]) == 8
+    assert all(-1 <= v <= 1 for v in sc["past"] + sc["future"])
+    assert H.scene() == sc                                                     # deterministic
+    html = (Path(__file__).parents[2] / "kaggle/lego_circuit/holo.html").read_text()
+    assert "__DATA__" not in html and sc["vdna_hex"] in html and "not recorded, saved or sent anywhere" in html
+    for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket", "MediaRecorder", "toDataURL", "sendBeacon"):
+        assert forbidden not in html, forbidden                                 # the page cannot store or send the camera picture
