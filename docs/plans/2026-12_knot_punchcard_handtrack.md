@@ -95,3 +95,18 @@ Built:
 Decision to confirm: the **Gemini key is not the encryption key.** `.knot` encryption uses `KNOT_SEAL_SECRET`; `GEMINI_FLASH_API_KEY` is only checked for being set (`gemini_flash_status()`), and no call is made. Reason: a vendor key can be rotated or revoked, and that would lock you out of your own files. If you want Gemini to do something with a `.knot` (for example, comment on a scene), that is a separate, explicit step that sends only what you choose.
 
 Next: decrypt and verify in the browser (WebCrypto), mount the viewer in the Animal chart demo, check on a real GPU browser, CSV/JSON loader for your own BTCUSD export.
+
+## 9. Fourth round: browser open step, send gate, key handle and two steps
+
+Your direction: add a Gemini API step at the browser decrypt/verify stage with an explicit choice of what is sent, and treat the Gemini key like an e-mail address or phone number: an account identifier with two-step authentication across several APIs (Sonnet-Score-API and others).
+
+One design correction, to confirm: an API key is a **secret**, not an identifier. E-mail and phone are shown and sent; a key must never be. So the identifier is a **key handle** (`kh1-XXXX-XXXX-XXXX-XXXX`, a one-way derivation, safe to show and log), and the second step proves you hold the key by answering a short challenge, so the key is never sent. This is the same shape as e-mail/phone 2FA, without exposing the key.
+
+Built:
+- `knot_open.html` (`make_open.py`): paste or load a knot, then WebCrypto verifies the Ed25519 signature first, derives the key with HKDF and decrypts with AES-GCM. Tested in headless Chromium: demo opens; a wrong secret and a flipped byte are refused. Then a panel lets you tick exactly which fields may be sent (or a tier: none / summary / curves / scene), choose the bar range and a purpose, and shows the exact JSON and its SHA-256. "Send" is a disabled placeholder; the page has no network code.
+- `sendgate.py`: the same manifest in Python, plus the two steps. Factor 1 = an approval ticket signed with the Ed25519 key, bound to the payload digest, the audience and the purpose, valid 60 seconds, once. Factor 2 = an HMAC answer to a challenge made from the API key, bound to the same audience and purpose. Audiences are a fixed list (`gemini-flash`, `sonnet-score-api`), so a proof for one API cannot be replayed to another. `release()` calls a sender you pass in; with none it refuses. Tests cover wrong key, wrong signer, other payload, other API, tampering, expiry, replay.
+- The browser and Python compute the **same digest** for the same selection (pinned in a test), so a ticket made for what you saw is the one that is checked.
+
+Format proposals for "what is sent" (you asked for several): (A) checklist of fields, built; (B) tiers, built; (C) a per-send ticket that names the digest, built; (D) not built yet: a dry-run mode that shows what Gemini would receive and an estimated size before approval, and a local log of digests only (never contents).
+
+Limits: the key proof is symmetric, so the verifier must be your own process that holds the key (not a third-party server). No call to Gemini or Sonnet-Score-API is made anywhere. Not a security audit.

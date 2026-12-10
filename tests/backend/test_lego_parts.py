@@ -504,3 +504,79 @@ def test_knotseal_roundtrip_and_refusals(monkeypatch):
     assert st["configured"] is True and "placeholder-not-a-real-key" not in str(st)
     monkeypatch.delenv("GEMINI_FLASH_API_KEY")
     assert ks.gemini_flash_status()["configured"] is False
+
+
+def _scene():
+    t, mm = _mod("make_tube"), _mod("meshmeta")
+    s = t.scene(); s["meshmeta"] = mm.make()
+    return s
+
+
+def test_sendgate_selection():
+    g = _mod("sendgate"); s = _scene()
+    m = g.build_manifest(s, "summary", "gemini-flash", "describe the scene")
+    assert m["fields"] == ["chambers", "counts"] and "curves" not in m["payload"] and m["bytes"] < 300
+    assert g.build_manifest(s, ["curves"], "gemini-flash", "x", bars=(10, 20))["payload"]["curves"][s["chambers"][0]] == s["curves"][s["chambers"][0]][10:20]
+    assert g.build_manifest(s, "none", "gemini-flash", "x")["payload"] == {}
+    assert m["digest"] == g.build_manifest(s, "summary", "gemini-flash", "describe the scene")["digest"]
+    for bad in (["camera"], ["email"], ["curves", "curves"], ["nonsense"], "everything"):
+        try:
+            g.build_manifest(s, bad, "gemini-flash", "x"); assert False, bad
+        except g.GateError:
+            pass
+    for args in (("other-api", "x"), ("gemini-flash", ""), ("gemini-flash", "y" * 81)):
+        try:
+            g.build_manifest(s, "none", *args); assert False
+        except g.GateError:
+            pass
+
+
+def test_sendgate_two_steps():
+    g = _mod("sendgate"); s = _scene()
+    key, api = sigma2.generate(), "fake-test-key-123456"
+    assert g.key_handle(api).startswith("kh1-") and api not in g.key_handle(api) and g.key_handle(api) == g.key_handle(api) != g.key_handle(api + "x")
+    gate = g.Gate(api, key.public)
+    sent = []
+    send = lambda aud, p: sent.append((aud, p)) or "ok"
+
+    def attempt(m, tk=None, ch=None, key_for_proof=api, sender=send, now=None):
+        ch = ch or g.challenge(m["audience"], m["purpose"])
+        return gate.release(m, tk or gate.sign_ticket(m, key), ch, g.respond(key_for_proof, ch), sender, now)
+
+    m = g.build_manifest(s, "summary", "gemini-flash", "describe")
+    assert attempt(m) == "ok" and sent == [("gemini-flash", m["payload"])]
+    for label, fn in (
+        ("wrong key proof", lambda: attempt(m, key_for_proof="another-key-9999999")),
+        ("wrong signer", lambda: attempt(m, tk=gate.sign_ticket(m, sigma2.generate()))),
+        ("other payload", lambda: attempt(g.build_manifest(s, "curves", "gemini-flash", "describe"), tk=gate.sign_ticket(m, key))),
+        ("other api proof", lambda: attempt(m, ch=g.challenge("sonnet-score-api", "describe"))),
+        ("tampered payload", lambda: attempt(dict(m, payload={"chambers": ["x"]}))),
+        ("expired", lambda: attempt(m, now=10**12)),
+        ("no sender", lambda: attempt(m, sender=None)),
+    ):
+        try:
+            fn(); assert False, label
+        except g.GateError:
+            pass
+    tk, ch = gate.sign_ticket(m, key), g.challenge("gemini-flash", "describe")
+    gate.release(m, tk, ch, g.respond(api, ch), send)
+    try:
+        gate.release(m, tk, ch, g.respond(api, ch), send); assert False
+    except g.GateError as e:
+        assert "already used" in str(e)
+    assert len(sent) == 2
+
+
+def test_digest_matches_browser_and_page_is_offline():
+    g = _mod("sendgate"); s = _scene()
+    # these digests were also computed by knot_open.html in a real browser (JSON text must match byte for byte)
+    want = {"summary": "5ee01767ce293d21920dc8264363ffbf48c71d0d082c6888bf3fe7fac7f6c301",
+            "curves": "2a0724447e85b5506898d0536e42e02720693773e5bedc4c64e87489bbd3bd13",
+            "scene": "8f9cf0f9c0ccab237a8616c5381d847ec3c1c35ea61798d88cf6638013b9e6a8"}
+    for tier, d in want.items():
+        assert g.build_manifest(s, tier, "gemini-flash", "describe this scene")["digest"] == d
+    assert g.canon({"a": 1.0, "b": [-1.0, 0.5], "é": "é"}) == '{"a":1,"b":[-1,0.5],"é":"é"}'.encode()
+    page = _mod("make_open").build()
+    assert "__DATA__" not in page and "No network call" in page
+    for bad in ("fetch(", "XMLHttpRequest", "WebSocket", "getUserMedia", "localStorage", "sessionStorage", "sendBeacon", "indexedDB"):
+        assert bad not in page

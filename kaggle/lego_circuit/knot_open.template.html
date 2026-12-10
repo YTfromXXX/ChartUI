@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open a knot</title>
+<style>
+:root{--bg:#0b1020;--fg:#dbe6f5;--mut:#8b98b0;--card:#121a30;--ln:#2c3d63;--ok:#5fd39a;--bad:#ff7a7a}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:12px 16px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
+h1{font-size:20px;margin:8px 0}h2{font-size:15px;margin:0 0 8px}
+textarea,input[type=password],input[type=text]{width:100%;box-sizing:border-box;background:#0a1124;color:var(--fg);border:1px solid var(--ln);border-radius:6px;padding:6px;font:12px ui-monospace,monospace}
+button{background:#16213a;color:var(--fg);border:1px solid var(--ln);border-radius:8px;padding:6px 12px;cursor:pointer;margin:6px 6px 0 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ok{color:var(--ok)}.bad{color:var(--bad)}small,.mut{color:var(--mut)}
+pre{background:#0a1124;border:1px solid var(--ln);border-radius:6px;padding:8px;overflow:auto;max-height:220px;font-size:12px;white-space:pre-wrap;word-break:break-all}
+label{display:block;margin:3px 0}
+</style></head><body><main>
+<h1>Open a knot, then choose what may leave</h1>
+<small>Everything runs in this page. No network call, no storage, no camera. Demo data is toy data, not market data, not advice.</small>
+
+<section><h2>1. Verify and decrypt (WebCrypto)</h2>
+<label>Knot (hex) <textarea id="knot" rows="3"></textarea></label>
+<label>Signer public key (hex, 32 bytes) <input type="text" id="pub"></label>
+<label>Secret (16+ characters; typed here, never saved) <input type="password" id="sec" autocomplete="off"></label>
+<button id="demo">Load demo</button><button id="open">Verify and decrypt</button>
+<div id="res" class="mut" role="status">Nothing opened yet.</div><pre id="plain" hidden></pre></section>
+
+<section><h2>2. Choose what may be sent to an outside API</h2>
+<small>Only what you tick is in the payload. Camera pictures, audio, secrets, e-mail and phone numbers cannot be selected.</small>
+<label>Where to <select id="aud"><option value="gemini-flash">gemini-flash</option><option value="sonnet-score-api">sonnet-score-api</option></select></label>
+<label>Quick tier <select id="tier"><option value="">(custom)</option><option>none</option><option>summary</option><option>curves</option><option>scene</option></select></label>
+<div id="fields"></div>
+<label>Bars from <input type="text" id="lo" value="0" style="width:60px"> to <input type="text" id="hi" value="160" style="width:60px"></label>
+<label>Purpose (max 80 characters) <input type="text" id="why" maxlength="80" value="describe this scene"></label>
+<pre id="manifest"></pre>
+<div id="digest" class="mut"></div>
+<button id="send" disabled>Send (placeholder: no call is made)</button>
+<div class="mut" id="gate">The approval ticket and key proof are checked by <code>sendgate.py</code> on your own machine, not by this page.</div></section>
+</main><script>
+const D=__DATA__, $=id=>document.getElementById(id), enc=new TextEncoder();
+const hex=s=>{s=s.trim().toLowerCase();if(!/^([0-9a-f]{2})*$/.test(s))throw new Error('not hex');return Uint8Array.from(s.match(/../g)||[],h=>parseInt(h,16))};
+const toHex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const say=(t,c)=>{$('res').className=c;$('res').textContent=t};
+async function sha(b){return toHex(await crypto.subtle.digest('SHA-256',b))}
+async function openKnot(raw,pub,secret){
+  const H=30; if(raw.length<H+16+64)throw new Error('too short');
+  const dv=new DataView(raw.buffer,raw.byteOffset), magic=String.fromCharCode(...raw.slice(0,4)), ver=raw[4], kind=raw[5];
+  const kid=raw.slice(6,14), nonce=raw.slice(14,26), ctLen=dv.getUint32(26);
+  if(magic!=='KNOT'||ver!==1||(kind!==1&&kind!==2)||raw.length!==H+ctLen+64)throw new Error('bad header or length');
+  const want=(await crypto.subtle.digest('SHA-256',cat(enc.encode('knot-key-id'),pub))).slice(0,8);
+  if(toHex(want)!==toHex(kid))throw new Error('signed by a different key');
+  let ok=false; try{const k=await crypto.subtle.importKey('raw',pub,{name:'Ed25519'},false,['verify']);
+    ok=await crypto.subtle.verify('Ed25519',k,raw.slice(-64),raw.slice(0,-64))}
+  catch(e){throw new Error('this browser cannot verify Ed25519 signatures ('+e.name+'); use a current Chrome, Firefox or Safari')}
+  if(!ok)throw new Error('bad signature');
+  if(secret.length<16)throw new Error('secret too short');
+  const base=await crypto.subtle.importKey('raw',enc.encode(secret),'HKDF',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:kid,info:enc.encode('knotseal/1 aes-256-gcm')},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  let pt; try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:raw.slice(0,H)},key,raw.slice(H,-64))}
+  catch(e){throw new Error('wrong secret or damaged data')}
+  return {kind:kind===1?'vdna':'meshmeta',plain:new Uint8Array(pt),signer:toHex(kid)};
+}
+$('demo').onclick=()=>{$('knot').value=D.knot_hex;$('pub').value=D.public_hex;$('sec').value=D.demo_secret;say('Demo loaded (published demo secret; protects nothing).','mut')};
+$('open').onclick=async()=>{ $('plain').hidden=true;
+  try{const r=await openKnot(hex($('knot').value),hex($('pub').value),$('sec').value);
+    say('Signature verified (signer '+r.signer+'), decrypted as '+r.kind+', '+r.plain.length+' bytes.','ok');
+    $('plain').hidden=false;$('plain').textContent=r.kind==='meshmeta'?new TextDecoder().decode(r.plain):toHex(r.plain);
+  }catch(e){say('Refused: '+e.message,'bad')}};
+// selection
+const FIELDS=['chambers','counts','curves','meshmeta'], NOTE={chambers:'chamber names',counts:'how many chambers and bars',curves:'the curve readings (-1..+1)',meshmeta:'how the tube is drawn'};
+$('fields').innerHTML=FIELDS.map(f=>`<label><input type="checkbox" data-f="${f}"> <b>${f}</b> <small>${NOTE[f]}</small></label>`).join('');
+const boxes=[...document.querySelectorAll('[data-f]')];
+$('tier').onchange=()=>{const t=D.tiers[$('tier').value];if(t)boxes.forEach(b=>b.checked=t.includes(b.dataset.f));render()};
+boxes.forEach(b=>b.onchange=()=>{$('tier').value='';render()});['aud','lo','hi','why'].forEach(i=>$(i).oninput=render);
+function canon(o){if(Array.isArray(o))return'['+o.map(canon).join(',')+']';if(o&&typeof o==='object')return'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}';return JSON.stringify(o)}
+async function render(){
+  const lo=+$('lo').value,hi=+$('hi').value,S=D.scene,sel=boxes.filter(b=>b.checked).map(b=>b.dataset.f),p={};
+  if(!(lo>=0&&lo<hi&&hi<=S.n)||!$('why').value||$('why').value.length>80){$('manifest').textContent='(fix the bar range or the purpose)';$('digest').textContent='';return}
+  for(const f of sel){if(f==='chambers')p[f]=S.chambers;if(f==='counts')p[f]={bars:hi-lo,chambers:S.chambers.length};
+    if(f==='curves')p[f]=Object.fromEntries(S.chambers.map(c=>[c,S.curves[c].slice(lo,hi)]));if(f==='meshmeta')p[f]=S.meshmeta}
+  const body=canon(p);$('manifest').textContent=sel.length?JSON.stringify({audience:$('aud').value,purpose:$('why').value,fields:sel,payload:p},null,1):'Nothing selected: nothing would be sent.';
+  $('digest').textContent=sel.length?'payload '+enc.encode(body).length+' bytes · SHA-256 '+await sha(enc.encode(body)):'';
+}
+$('send').onclick=()=>{};render();
+</script></body></html>
