@@ -143,3 +143,9 @@ Built (33 tests green):
 - `docs/whitepaper/api_catalog_slots_outline.md`: outline with a built/tested/hypothesis label on every part, a threat model, and the "quantum" wording rule.
 
 Two honest notes on your idea. (1) "More Gemini-Candy-Flash slots give more speed and mass in the space" is a *game design* hypothesis; it is not a security property, and it needs a fairness answer (what do free players get). (2) The cryptography here is classical (Ed25519, AES-GCM, HMAC). It should not be described as quantum-secure; "quantum decision" can stay as design language, labeled as metaphor.
+
+## 12. Correction: `.meshmeta` is the repo's own format; my tube description is now `.tubespec`
+
+While planning the next step I found that the repo already has a `.meshmeta` (`mesh_meta.py`: STL triangle pointers, emoji byte pointers, Ed25519 signature; `meshmeta_v2.py`: Keccak Merkle tree and signature array; TypeScript mirror `lib/meshMetaV2.ts`). That is almost certainly the "DATA" in your screenshot. The tube-drawing description I had called `.meshmeta` in sections 8-11 reused its name by mistake.
+
+Fix (commit "Rename tube description to .tubespec"): my format is now **`.tubespec`** (`tubespec.py`, kind 3 in a `.knot`). A `.knot` envelope can now also carry the real **`.meshmeta`** (kind 2) as opaque bytes. Sections 8-11 above say "meshmeta" where `.tubespec` is meant. I did not touch `mesh_meta.py` or `meshmeta_v2.py`. Digests of the "scene" tier changed because a field name changed; the browser and Python agree on the new value.

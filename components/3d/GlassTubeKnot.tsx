@@ -2,7 +2,7 @@
 /**
  * Glass tube tied in a knot with one stream of matter per chamber (up to 6).
  * Input is a decoded scene: per-chamber curve readings on the fixed -1..+1 axis (see kaggle/lego_circuit/make_tube.py)
- * plus a `.meshmeta` description. It draws structure only; it never takes pixels, never calls a network, never stores anything.
+ * plus a `.tubespec` description. It draws structure only; it never takes pixels, never calls a network, never stores anything.
  * Toy data unless you supply your own series. Not a signal, not advice.
  */
 import { useMemo, useRef } from 'react';
@@ -11,17 +11,17 @@ import { MeshTransmissionMaterial, OrbitControls } from '@react-three/drei';
 import { Bloom, EffectComposer } from '@react-three/postprocessing';
 import * as THREE from 'three';
 
-export interface MeshMeta {
+export interface TubeSpec {
   kind: 'trefoil' | 'figure_eight' | 'torus_knot';
   radius: number; turns: number; lanes: number; bloom: number; samples: number; palette: string[];
 }
-export interface GlassTubeScene { chambers: string[]; curves: Record<string, number[]>; n: number; meshmeta: MeshMeta }
+export interface GlassTubeScene { chambers: string[]; curves: Record<string, number[]>; n: number; tubespec: TubeSpec }
 
 const PARTS = 26;
 const HIT = 0.045 / 2.6; // collision distance in scene units (tube is scaled below)
 
 class KnotCurve extends THREE.Curve<THREE.Vector3> {
-  constructor(private kind: MeshMeta['kind'], private turns: number) { super(); }
+  constructor(private kind: TubeSpec['kind'], private turns: number) { super(); }
   getPoint(u: number, target = new THREE.Vector3()) {
     const t = u * Math.PI * 2;
     if (this.kind === 'figure_eight') {
@@ -43,7 +43,7 @@ function reading(curve: number[] | undefined, bar: number) {
 }
 
 function Tube({ scene, playing, barsPerSecond }: { scene: GlassTubeScene; playing: boolean; barsPerSecond: number }) {
-  const mm = scene.meshmeta;
+  const mm = scene.tubespec;
   const lanes = Math.min(6, mm.lanes, scene.chambers.length);
   const curve = useMemo(() => new KnotCurve(mm.kind, mm.turns), [mm.kind, mm.turns]);
   const frames = useMemo(() => curve.computeFrenetFrames(mm.samples, true), [curve, mm.samples]);
@@ -120,7 +120,7 @@ export default function GlassTubeKnot({ scene, playing = true, barsPerSecond = 1
         <Tube scene={scene} playing={playing} barsPerSecond={barsPerSecond} />
         <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.8} />
         <EffectComposer>
-          <Bloom intensity={scene.meshmeta.bloom} luminanceThreshold={0.6} mipmapBlur />
+          <Bloom intensity={scene.tubespec.bloom} luminanceThreshold={0.6} mipmapBlur />
         </EffectComposer>
       </Canvas>
     </div>

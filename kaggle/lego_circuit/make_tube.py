@@ -34,8 +34,8 @@ if __name__ == "__main__":
 
 
 def export_demo(path: Path) -> None:
-    """Writes the viewer's input (toy curves + meshmeta) as JSON for components/3d/GlassTubeKnot.tsx."""
-    mm = load("meshmeta")
+    """Writes the viewer's input (toy curves + tubespec) as JSON for components/3d/GlassTubeKnot.tsx."""
+    mm = load("tubespec")
     d = scene()
-    d["meshmeta"] = mm.make()
+    d["tubespec"] = mm.make()
     path.write_text(json.dumps(d, separators=(",", ":")))

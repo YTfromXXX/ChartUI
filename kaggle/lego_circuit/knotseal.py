@@ -1,6 +1,6 @@
-"""`.knot` envelope: a `.vdna` or `.meshmeta` payload, encrypted (AES-256-GCM) and signed (Ed25519, the sigma2 key type).
+"""`.knot` envelope: a `.vdna`, `.meshmeta` (the signed STL-pointer format in mesh_meta.py / meshmeta_v2.py; sealed as opaque bytes) or `.tubespec` (tube drawing parameters, tubespec.py) payload, encrypted (AES-256-GCM) and signed (Ed25519, the sigma2 key type).
 
-Layout: b"KNOT" | version u8=1 | kind u8 (1 vdna, 2 meshmeta) | signer key id (8 bytes) | nonce (12) | ct_len u32 | ciphertext+tag | signature (64).
+Layout: b"KNOT" | version u8=1 | kind u8 (1 vdna, 2 meshmeta, 3 tubespec) | signer key id (8 bytes) | nonce (12) | ct_len u32 | ciphertext+tag | signature (64).
 The signature covers everything before it. The header is also the GCM associated data, so it cannot be swapped.
 Encryption key = HKDF-SHA256 of a secret you hold (env var KNOT_SEAL_SECRET, or passed in) and the signer's key id. It is NOT the Gemini API key:
 an API key belongs to a vendor account, can be rotated or revoked, and must never decide whether your files can be read.
@@ -9,7 +9,7 @@ Nothing here prints, logs or stores a secret. This is a prototype; get a securit
 import hashlib, os, struct
 
 MAGIC, VERSION = b"KNOT", 1
-KINDS = {"vdna": 1, "meshmeta": 2}
+KINDS = {"vdna": 1, "meshmeta": 2, "tubespec": 3}
 HEAD = struct.Struct(">4sBB8s12sI")
 
 

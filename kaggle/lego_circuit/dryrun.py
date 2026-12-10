@@ -13,7 +13,7 @@ def _load(name):
 
 SL = _load("slots")
 MAX_BYTES = {"gemini-flash": 20_000, "sonnet-score-api": 8_000}
-NEEDS = {"chambers": "summary", "counts": "summary", "curves": "curves", "meshmeta": "scene"}
+NEEDS = {"chambers": "summary", "counts": "summary", "curves": "curves", "tubespec": "scene"}
 
 
 def tier_needed(fields) -> str:

@@ -12,10 +12,10 @@ Nothing here makes a network call: `release` hands the payload to a sender you p
 import base64, hashlib, hmac, json, os, time
 
 AUDIENCES = ("gemini-flash", "sonnet-score-api")
-FIELDS = ("chambers", "counts", "curves", "meshmeta")
+FIELDS = ("chambers", "counts", "curves", "tubespec")
 NEVER = {"camera", "pixels", "audio", "secret", "api_key", "email", "phone"}
 TIERS = {"none": (), "summary": ("chambers", "counts"), "curves": ("chambers", "counts", "curves"),
-         "scene": ("chambers", "counts", "curves", "meshmeta")}
+         "scene": ("chambers", "counts", "curves", "tubespec")}
 TTL = 60
 
 
@@ -64,8 +64,8 @@ def build_manifest(scene: dict, selected, audience: str, purpose: str, bars: tup
             payload[f] = {"chambers": len(scene["chambers"]), "bars": hi - lo}
         elif f == "curves":
             payload[f] = {c: v[lo:hi] for c, v in scene["curves"].items()}
-        elif f == "meshmeta":
-            payload[f] = scene["meshmeta"]
+        elif f == "tubespec":
+            payload[f] = scene["tubespec"]
     body = canon(payload)
     return {"audience": audience, "purpose": purpose, "fields": list(names), "payload": payload,
             "bytes": len(body), "digest": hashlib.sha256(body).hexdigest()}

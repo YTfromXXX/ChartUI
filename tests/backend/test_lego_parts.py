@@ -461,29 +461,29 @@ def _mod(name):
     return m
 
 
-def test_meshmeta_strict():
-    mm = _mod("meshmeta")
+def test_tubespec_strict():
+    mm = _mod("tubespec")
     d = mm.make()
     assert mm.decode(mm.encode(d)) == d and len(mm.encode(d)) < 400
     for bad in (dict(d, extra=1), dict(d, radius=5), dict(d, kind="blob"), dict(d, lanes=7), dict(d, palette=["#fff"] * 6)):
         try:
             mm.validate(bad); assert False, bad
-        except mm.MeshMetaError:
+        except mm.TubeSpecError:
             pass
     try:
         mm.decode(mm.encode(d).replace(b'"bloom":1.2', b'"bloom": 1.2')); assert False
-    except mm.MeshMetaError:
+    except mm.TubeSpecError:
         pass
 
 
 def test_knotseal_roundtrip_and_refusals(monkeypatch):
-    ks, mm, V = _mod("knotseal"), _mod("meshmeta"), _mod("vdna")
+    ks, mm, V = _mod("knotseal"), _mod("tubespec"), _mod("vdna")
     key, other, secret = sigma2.generate(), sigma2.generate(), b"a-long-enough-test-secret"
     payload = mm.encode(mm.make())
-    raw = ks.seal(payload, "meshmeta", key, secret)
-    assert ks.open_(raw, key.public, secret) == ("meshmeta", payload)
+    raw = ks.seal(payload, "tubespec", key, secret)
+    assert ks.open_(raw, key.public, secret) == ("tubespec", payload)
     assert payload not in raw
-    assert ks.seal(payload, "meshmeta", key, secret) != raw                      # fresh nonce
+    assert ks.seal(payload, "tubespec", key, secret) != raw                      # fresh nonce
     for bad, args in ((raw[:-1], (key.public, secret)), (raw, (other.public, secret)), (raw, (key.public, b"x" * 24))):
         try:
             ks.open_(bad, *args); assert False
@@ -507,8 +507,8 @@ def test_knotseal_roundtrip_and_refusals(monkeypatch):
 
 
 def _scene():
-    t, mm = _mod("make_tube"), _mod("meshmeta")
-    s = t.scene(); s["meshmeta"] = mm.make()
+    t, mm = _mod("make_tube"), _mod("tubespec")
+    s = t.scene(); s["tubespec"] = mm.make()
     return s
 
 
@@ -572,7 +572,7 @@ def test_digest_matches_browser_and_page_is_offline():
     # these digests were also computed by knot_open.html in a real browser (JSON text must match byte for byte)
     want = {"summary": "5ee01767ce293d21920dc8264363ffbf48c71d0d082c6888bf3fe7fac7f6c301",
             "curves": "2a0724447e85b5506898d0536e42e02720693773e5bedc4c64e87489bbd3bd13",
-            "scene": "8f9cf0f9c0ccab237a8616c5381d847ec3c1c35ea61798d88cf6638013b9e6a8"}
+            "scene": "914a47bf57245d8210cd166fdb92e72f8318b54637833a27b828be36e54acb08"}
     for tier, d in want.items():
         assert g.build_manifest(s, tier, "gemini-flash", "describe this scene")["digest"] == d
     assert g.canon({"a": 1.0, "b": [-1.0, 0.5], "é": "é"}) == '{"a":1,"b":[-1,0.5],"é":"é"}'.encode()

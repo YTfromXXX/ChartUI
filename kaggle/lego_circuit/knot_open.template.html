@@ -45,7 +45,7 @@ async function openKnot(raw,pub,secret){
   const H=30; if(raw.length<H+16+64)throw new Error('too short');
   const dv=new DataView(raw.buffer,raw.byteOffset), magic=String.fromCharCode(...raw.slice(0,4)), ver=raw[4], kind=raw[5];
   const kid=raw.slice(6,14), nonce=raw.slice(14,26), ctLen=dv.getUint32(26);
-  if(magic!=='KNOT'||ver!==1||(kind!==1&&kind!==2)||raw.length!==H+ctLen+64)throw new Error('bad header or length');
+  if(magic!=='KNOT'||ver!==1||(kind<1||kind>3)||raw.length!==H+ctLen+64)throw new Error('bad header or length');
   const want=(await crypto.subtle.digest('SHA-256',cat(enc.encode('knot-key-id'),pub))).slice(0,8);
   if(toHex(want)!==toHex(kid))throw new Error('signed by a different key');
   let ok=false; try{const k=await crypto.subtle.importKey('raw',pub,{name:'Ed25519'},false,['verify']);
@@ -57,16 +57,16 @@ async function openKnot(raw,pub,secret){
   const key=await crypto.subtle.deriveKey({name:'HKDF',hash:'SHA-256',salt:kid,info:enc.encode('knotseal/1 aes-256-gcm')},base,{name:'AES-GCM',length:256},false,['decrypt']);
   let pt; try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:raw.slice(0,H)},key,raw.slice(H,-64))}
   catch(e){throw new Error('wrong secret or damaged data')}
-  return {kind:kind===1?'vdna':'meshmeta',plain:new Uint8Array(pt),signer:toHex(kid)};
+  return {kind:['','vdna','meshmeta','tubespec'][kind],plain:new Uint8Array(pt),signer:toHex(kid)};
 }
 $('demo').onclick=()=>{$('knot').value=D.knot_hex;$('pub').value=D.public_hex;$('sec').value=D.demo_secret;say('Demo loaded (published demo secret; protects nothing).','mut')};
 $('open').onclick=async()=>{ $('plain').hidden=true;
   try{const r=await openKnot(hex($('knot').value),hex($('pub').value),$('sec').value);
     say('Signature verified (signer '+r.signer+'), decrypted as '+r.kind+', '+r.plain.length+' bytes.','ok');
-    $('plain').hidden=false;$('plain').textContent=r.kind==='meshmeta'?new TextDecoder().decode(r.plain):toHex(r.plain);
+    $('plain').hidden=false;$('plain').textContent=r.kind!=='vdna'?new TextDecoder().decode(r.plain):toHex(r.plain);
   }catch(e){say('Refused: '+e.message,'bad')}};
 // selection
-const FIELDS=['chambers','counts','curves','meshmeta'], NOTE={chambers:'chamber names',counts:'how many chambers and bars',curves:'the curve readings (-1..+1)',meshmeta:'how the tube is drawn'};
+const FIELDS=['chambers','counts','curves','tubespec'], NOTE={chambers:'chamber names',counts:'how many chambers and bars',curves:'the curve readings (-1..+1)',tubespec:'how the tube is drawn'};
 $('fields').innerHTML=FIELDS.map(f=>`<label><input type="checkbox" data-f="${f}"> <b>${f}</b> <small>${NOTE[f]}</small></label>`).join('');
 const boxes=[...document.querySelectorAll('[data-f]')];
 $('tier').onchange=()=>{const t=D.tiers[$('tier').value];if(t)boxes.forEach(b=>b.checked=t.includes(b.dataset.f));render()};
@@ -76,7 +76,7 @@ async function render(){
   const lo=+$('lo').value,hi=+$('hi').value,S=D.scene,sel=boxes.filter(b=>b.checked).map(b=>b.dataset.f),p={};
   if(!(lo>=0&&lo<hi&&hi<=S.n)||!$('why').value||$('why').value.length>80){$('manifest').textContent='(fix the bar range or the purpose)';$('digest').textContent='';return}
   for(const f of sel){if(f==='chambers')p[f]=S.chambers;if(f==='counts')p[f]={bars:hi-lo,chambers:S.chambers.length};
-    if(f==='curves')p[f]=Object.fromEntries(S.chambers.map(c=>[c,S.curves[c].slice(lo,hi)]));if(f==='meshmeta')p[f]=S.meshmeta}
+    if(f==='curves')p[f]=Object.fromEntries(S.chambers.map(c=>[c,S.curves[c].slice(lo,hi)]));if(f==='tubespec')p[f]=S.tubespec}
   const body=canon(p);$('manifest').textContent=sel.length?JSON.stringify({audience:$('aud').value,purpose:$('why').value,fields:sel,payload:p},null,1):'Nothing selected: nothing would be sent.';
   $('digest').textContent=sel.length?'payload '+enc.encode(body).length+' bytes · SHA-256 '+await sha(enc.encode(body)):'';
 }

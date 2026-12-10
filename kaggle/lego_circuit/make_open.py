@@ -20,13 +20,13 @@ def load(name):
 
 
 def data() -> dict:
-    ks, mm, tube = load("knotseal"), load("meshmeta"), load("make_tube")
+    ks, mm, tube = load("knotseal"), load("tubespec"), load("make_tube")
     key = sigma2.key_from_private(hashlib.sha256(b"knot-open-demo-key").digest())
     meta = mm.make()
-    raw = ks.seal(mm.encode(meta), "meshmeta", key, DEMO_SECRET.encode())
-    sc = tube.scene(); sc["meshmeta"] = meta
+    raw = ks.seal(mm.encode(meta), "tubespec", key, DEMO_SECRET.encode())
+    sc = tube.scene(); sc["tubespec"] = meta
     return {"knot_hex": raw.hex(), "public_hex": key.public.hex(), "demo_secret": DEMO_SECRET, "scene": sc,
-            "tiers": {"none": [], "summary": ["chambers", "counts"], "curves": ["chambers", "counts", "curves"], "scene": ["chambers", "counts", "curves", "meshmeta"]}}
+            "tiers": {"none": [], "summary": ["chambers", "counts"], "curves": ["chambers", "counts", "curves"], "scene": ["chambers", "counts", "curves", "tubespec"]}}
 
 
 def build() -> str:
