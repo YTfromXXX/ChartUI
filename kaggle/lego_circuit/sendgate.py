@@ -117,8 +117,19 @@ class Gate:
         sig = ed25519.Ed25519PrivateKey.from_private_bytes(signing_key.private).sign(b"knot-ticket/1" + canon(t))
         return dict(t, sig=base64.urlsafe_b64encode(sig).decode().rstrip("="))
 
-    def release(self, manifest: dict, ticket: dict, ch: dict, proof: str, sender=None, now: float | None = None):
-        """Both factors must pass; then the payload goes to `sender` (default: refuse, no network here)."""
+    def release(self, manifest: dict, ticket: dict, ch: dict, proof: str, sender=None, now: float | None = None, log=None):
+        """Both factors must pass; then the payload goes to `sender` (default: refuse, no network here). `log` (digestlog.DigestLog) records the outcome, digest only."""
+        try:
+            out = self._release(manifest, ticket, ch, proof, sender, now)
+        except GateError as e:
+            if log is not None:
+                log.add(now, manifest, "refused", str(e)[:60])
+            raise
+        if log is not None:
+            log.add(now, manifest, "sent", "")
+        return out
+
+    def _release(self, manifest, ticket, ch, proof, sender, now):
         from cryptography.hazmat.primitives.asymmetric import ed25519
         from cryptography.exceptions import InvalidSignature
         now = now or time.time()

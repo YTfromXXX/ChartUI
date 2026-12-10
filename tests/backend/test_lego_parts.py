@@ -628,3 +628,87 @@ def test_slots_signed_and_route():
     assert sl.plan_route("price-input", "none", {"benchmark"}) == []                   # disabled entry
     cat = {"a": dict(sl.CATALOG["gemini-flash"], role="r", slot=None), "b": dict(sl.CATALOG["local-engine"], role="r")}
     assert sl.plan_route("r", "curves", set(), cat) == ["b", "a"]                      # sends nothing beats sends something
+
+
+def test_digestlog_chain_and_dryrun(tmp_path):
+    dl, dr, g = _mod("digestlog"), _mod("dryrun"), _mod("sendgate"); s = _scene()
+    log = dl.DigestLog()
+    m = g.build_manifest(s, "scene", "gemini-flash", "describe")
+    p = dr.preview(m, set(), log=log, now=1000)
+    assert p["allowed"] is False and any("at most 'curves'" in x for x in p["problems"]) and any("indicator slot" in x for x in p["problems"])
+    m2 = g.build_manifest(s, "curves", "gemini-flash", "describe")
+    p2 = dr.preview(m2, {"indicator"}, log=log, now=1001)
+    assert p2["allowed"] and p2["bytes"] == m2["bytes"] and p2["approx_tokens"] == m2["bytes"] // 4
+    assert dr.preview(g.build_manifest(s, "curves", "sonnet-score-api", "x"), {"benchmark"})["problems"] == ["this API may receive at most 'summary' data"]
+    big = g.build_manifest(dict(s, curves={c: v * 4 for c, v in s["curves"].items()}), "summary", "gemini-flash", "x")
+    big = dict(big, bytes=30_000)
+    assert dr.preview(big, {"indicator"})["problems"] == ["payload is over the size cap"]
+    assert dr.preview(g.build_manifest(s, "none", "gemini-flash", "x"), {"indicator"})["allowed"] is True
+    assert [e["decision"] for e in log.entries] == ["dry_run", "dry_run"]
+    blob = str(log.entries)
+    assert "ma_cross" not in blob and str(s["curves"]["ma_cross"][5]) not in blob          # digests only, never contents
+    assert dl.verify(log.entries) and log.head() == log.entries[-1]["h"]
+    path = tmp_path / "log.jsonl"; log.save(path); assert dl.DigestLog.load(path).head() == log.head()
+    for tweak in (lambda e: e[0].update(bytes=1), lambda e: e.reverse(), lambda e: e.pop(0), lambda e: e[1].update(extra=1)):
+        bad = [dict(x) for x in log.entries]; tweak(bad)
+        try:
+            dl.verify(bad); assert False
+        except dl.LogError:
+            pass
+    try:
+        dl.verify(log.entries[:1], expect_head=log.head()); assert False                   # cut off the end, caught with an outside head
+    except dl.LogError:
+        pass
+    # release logs sent/refused with digest only
+    key, api = sigma2.generate(), "fake-test-key-123456"
+    gate = g.Gate(api, key.public); out = dl.DigestLog()
+    ch = g.challenge("gemini-flash", "describe")
+    gate.release(m2, gate.sign_ticket(m2, key), ch, g.respond(api, ch), lambda a, p: "ok", now=None, log=out)
+    try:
+        gate.release(m2, gate.sign_ticket(m2, key), ch, "bad", lambda a, p: "ok", log=out); assert False
+    except g.GateError:
+        pass
+    assert [e["decision"] for e in out.entries] == ["sent", "refused"] and dl.verify(out.entries)
+
+
+def test_gameloop_policy():
+    gl, sl, g = _mod("gameloop"), _mod("slots"), _mod("sendgate"); T = 1_800_000_000
+    h = g.key_handle("fake-test-key-123456")
+    op = gl.Operator("maintenance")
+    op.enroll(sl.new_claims(h, T, mente=0.82, cpup=["sora"], indicator_slots=2, benchmark_slots=1))
+    try:
+        op.login(h, "00000000", 0.82, T); assert False
+    except gl.LoopError as e:
+        assert str(e) == "maintenance"
+    assert op.claims(h)["value"] == "placeholder"
+    phrases = op.set_state("open")
+    assert set(phrases) == {h} and len(phrases[h].split()) == 6 and phrases[h] not in str(op.claims(h))
+    now = T + 100
+    ok = op.login(h, op.player_code(h, now), 0.82, now)
+    assert ok["indicator_slots"] == 2 and ok["state"] == "open" and ok["cpup"] == ["sora"]
+    for label, fn in (("replay", lambda: op.login(h, op.player_code(h, now), 0.82, now)),
+                      ("other mente", lambda: op.login(h, op.player_code(h, now + 30), 0.50, now + 30)),
+                      ("unknown", lambda: op.login("kh1-NOPE-NOPE-NOPE-NOPE", "1", 0.82, now))):
+        try:
+            fn(); assert False, label
+        except gl.LoopError:
+            pass
+    assert op.set_state("live") == {} and op.login(h, op.player_code(h, now + 60), 0.82, now + 60)["state"] == "live"   # no new phrase live<->open
+    old = phrases[h]
+    op.set_state("maintenance"); assert op.claims(h)["value"] == "placeholder"
+    new = op.set_state("open")[h]
+    assert new != old
+    n2 = now + 200
+    for _ in range(5):
+        try:
+            op.login(h, "12345678", 0.82, n2); assert False
+        except gl.LoopError:
+            pass
+    try:
+        op.login(h, op.player_code(h, n2), 0.82, n2); assert False
+    except gl.LoopError as e:
+        assert "locked" in str(e)
+    assert op.login(h, op.player_code(h, n2 + 400), 0.82, n2 + 400)["state"] == "open"
+    # the code is bound to mente: a client using the wrong coefficient derives a different code
+    sec = sl.login_secret(new, op.claims(h))
+    assert sl.rolling_code(sec, 5, 0.82) != sl.rolling_code(sec, 5, 0.83) and sl.rolling_code(sec, 5) == sl.rolling_code(sec, 5, None)

@@ -89,15 +89,17 @@ def login_secret(phrase: str, claims: dict) -> str:
     return f"{phrase}|{c['iat0']}|{c['handle']}"
 
 
-def rolling_code(secret: str, tick: int) -> str:
-    d = hmac.new(secret.encode(), b"knot-roll/1" + str(int(tick)).encode(), hashlib.sha256).digest()
+def rolling_code(secret: str, tick: int, mente: float | None = None) -> str:
+    """mente (0..1) is bound in when given, to 3 decimals, so a client that claims another MENTE value gets another code."""
+    extra = b"" if mente is None else b"|m" + f"{float(mente):.3f}".encode()
+    d = hmac.new(secret.encode(), b"knot-roll/1" + str(int(tick)).encode() + extra, hashlib.sha256).digest()
     return f"{int.from_bytes(d[:4], 'big') % 10**8:08d}"
 
 
-def check_code(secret: str, code: str, now: float, skew: int = 1, used: set | None = None) -> bool:
+def check_code(secret: str, code: str, now: float, skew: int = 1, used: set | None = None, mente: float | None = None) -> bool:
     t = int(now) // TICK
     for k in range(t - skew, t + skew + 1):
-        if hmac.compare_digest(code, rolling_code(secret, k)):
+        if hmac.compare_digest(code, rolling_code(secret, k, mente)):
             if used is not None:
                 if (secret, k) in used:
                     return False

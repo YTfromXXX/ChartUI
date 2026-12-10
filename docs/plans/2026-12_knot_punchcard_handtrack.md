@@ -130,3 +130,16 @@ Boundaries I set (please confirm):
 4. The operator's signing key and issued phrases need real storage (an HSM or a secrets manager). The operator must keep each issued phrase as a shared secret to verify rolling codes; that store is the crown jewel.
 
 APIs beyond the two (roles, no vendors picked): `local-engine` (offline compute, always first), `market-data-feed` (price input, your own provider), `notify` (alerts), `storage` (backups of signed `.knot` files only), `score-verify` (third-party verification of σ2 scores). Only roles you approve go in `CATALOG`; each starts disabled.
+
+## 11. Sixth round: dry run, digest log, game-loop policy, white-paper outline
+
+You confirmed: the company never holds players' real keys; maintenance keeps the placeholder and open/live distributes; work on the paper while continuing the dry run and digest log, as API-device security work.
+
+Built (33 tests green):
+- `dryrun.py`: `preview()` shows exactly what would be sent, its size, an approximate token count (bytes / 4, a rough guide) and every reason it would be refused (API not enabled, data tier above that API's ceiling, missing slot, size cap). No ticket, no proof, no network.
+- `digestlog.py`: hash-chained log of previews, sends and refusals. Digests, sizes and short reasons only, never contents. Editing, deleting, reordering or adding a key is caught. A cut-off end is only caught if the latest `head()` is kept somewhere else.
+- `sendgate.Gate.release(..., log=)` writes `sent` / `refused` entries.
+- `gameloop.py`: the operator-side manager. Maintenance refuses all logins; entering open from maintenance rotates every phrase; back to maintenance revokes; login needs the rolling code bound to first-signature time, key handle and **MENTE** (a client with another coefficient derives another code); single use; 5 failures lock a handle for 5 minutes; what a session may use comes from the claims.
+- `docs/whitepaper/api_catalog_slots_outline.md`: outline with a built/tested/hypothesis label on every part, a threat model, and the "quantum" wording rule.
+
+Two honest notes on your idea. (1) "More Gemini-Candy-Flash slots give more speed and mass in the space" is a *game design* hypothesis; it is not a security property, and it needs a fairness answer (what do free players get). (2) The cryptography here is classical (Ed25519, AES-GCM, HMAC). It should not be described as quantum-secure; "quantum decision" can stay as design language, labeled as metaphor.
