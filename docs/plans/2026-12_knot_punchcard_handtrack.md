@@ -110,3 +110,23 @@ Built:
 Format proposals for "what is sent" (you asked for several): (A) checklist of fields, built; (B) tiers, built; (C) a per-send ticket that names the digest, built; (D) not built yet: a dry-run mode that shows what Gemini would receive and an estimated size before approval, and a local log of digests only (never contents).
 
 Limits: the key proof is symmetric, so the verifier must be your own process that holds the key (not a third-party server). No call to Gemini or Sonnet-Score-API is made anywhere. Not a security audit.
+
+## 10. Fifth round: Sonnet-Score-API claims, distributed login value, slots, API catalog
+
+From your spec: 8+ claim items; the default `"placeholder"` is replaced by a distributed arbitrary value (BIP-style) depending on maintenance state; the first signature's timestamp and that value together are a dynamic login; the cipher rides in the game loop next to the MENTE coefficient and CPUP characters; the operator sells "a few dollars" extension slots (indicator slots, benchmark-parameter extension); the API catalog / "API slot machine" is the next white-paper topic.
+
+Built in `kaggle/lego_circuit/slots.py` (31 tests green):
+- **12 claims** (`iss, aud, handle, iat0, exp, state, value, mente, cpup, indicator_slots, benchmark_slots, nonce`), exact set, validated. `iat0` is the first signature's timestamp.
+- **Placeholder rule.** `value` starts as `"placeholder"`. In `maintenance` it stays; in `open`/`live` the operator replaces it with a commitment `v1:<hash prefix>` of a random 6-word phrase (BIP-39 word list) given to the player once. The claims never contain the phrase, so they are safe to log. The literal placeholder can never log in (tested). *Assumption: maintenance keeps the placeholder and open/live distribute; tell me if you meant the opposite.*
+- **Dynamic login.** secret = phrase | `iat0` | key handle. Changing `iat0` changes the secret.
+- **Game loop.** `rolling_code(secret, tick)`: an 8-digit code per 30-second tick, one use, one tick of clock skew. A captured code goes stale.
+- **Slots.** `issue_slot` / `verify_slot`: operator-signed permissions (Ed25519), bound to the player's **key handle**, with expiry. Tamper, wrong operator, wrong handle and expiry are refused.
+- **Catalog and route chooser.** `CATALOG` holds `local-engine`, `sonnet-score-api`, `gemini-flash`, and a disabled `market-data-feed` (a role slot, no vendor chosen). `plan_route(role, tier, slots_owned)` ranks usable entries: sends nothing first, then fewer keys, then lower cost; entries needing a slot you do not own are skipped.
+
+Boundaries I set (please confirm):
+1. **No key custody.** Sonnet-Score and the operating company should not store or relay a player's real Gemini key. The player keeps it; the company sells and verifies *slots* (permissions) against the key handle. A custodial vault of customer keys is a breach target and a terms-of-service risk with the key's vendor.
+2. **No payment code.** Prices ("a few dollars") live outside this code. Payment, tax, refunds and consumer rules are for a payment provider and a lawyer.
+3. **Slot machine = display only.** If slots are *sold*, a random draw deciding what a buyer gets can fall under loot-box / gambling rules in some countries. The route chooser here is deterministic; the "slot machine" can be the picture, not the pricing logic.
+4. The operator's signing key and issued phrases need real storage (an HSM or a secrets manager). The operator must keep each issued phrase as a shared secret to verify rolling codes; that store is the crown jewel.
+
+APIs beyond the two (roles, no vendors picked): `local-engine` (offline compute, always first), `market-data-feed` (price input, your own provider), `notify` (alerts), `storage` (backups of signed `.knot` files only), `score-verify` (third-party verification of σ2 scores). Only roles you approve go in `CATALOG`; each starts disabled.

@@ -580,3 +580,51 @@ def test_digest_matches_browser_and_page_is_offline():
     assert "__DATA__" not in page and "No network call" in page
     for bad in ("fetch(", "XMLHttpRequest", "WebSocket", "getUserMedia", "localStorage", "sessionStorage", "sendBeacon", "indexedDB"):
         assert bad not in page
+
+
+def test_slots_claims_login_and_rolling_code():
+    sl = _mod("slots"); T = 1_800_000_000
+    api = "fake-test-key-123456"
+    h = _mod("sendgate").key_handle(api)
+    c = sl.new_claims(h, T, "maintenance", mente=0.82, cpup=["sora"], indicator_slots=2)
+    assert len(sl.CLAIMS) >= 8 and c["value"] == "placeholder"
+    c1, phrase = sl.distribute(c, "maintenance")
+    assert phrase is None and c1["value"] == "placeholder"
+    for ph in ("placeholder", "Placeholder", "", "anything"):
+        try:
+            sl.login_secret(ph, c1); assert False, ph
+        except sl.SlotError:
+            pass
+    c2, phrase = sl.distribute(c, "open")
+    assert len(phrase.split()) == 6 and c2["value"].startswith("v1:") and phrase not in str(c2)
+    sec = sl.login_secret(phrase, c2)
+    code = sl.rolling_code(sec, 100)
+    assert len(code) == 8 and code != sl.rolling_code(sec, 101)
+    used = set()
+    assert sl.check_code(sec, sl.rolling_code(sec, T // 30), T, used=used) is True
+    assert sl.check_code(sec, sl.rolling_code(sec, T // 30), T, used=used) is False         # one use
+    assert sl.check_code(sec, sl.rolling_code(sec, T // 30 + 5), T) is False                # too far off
+    other = dict(c2, iat0=T + 1)                                                            # first-signature time is part of the secret
+    assert sl.login_secret(phrase, other) != sec
+    for bad in (dict(c, extra=1), dict(c, value=phrase), dict(c, mente=2), dict(c, state="x"), dict(c, cpup=["a"] * 9), dict(c, indicator_slots=-1)):
+        try:
+            sl.validate_claims(bad); assert False, bad
+        except sl.SlotError:
+            pass
+
+
+def test_slots_signed_and_route():
+    sl = _mod("slots"); op = sigma2.generate(); T = 1_800_000_000; h = "kh1-AAAA-BBBB-CCCC-DDDD"
+    s = sl.issue_slot(op, h, "indicator", 3, T)
+    assert sl.verify_slot(s, op.public, h, T + 10)["no"] == 3
+    for args in ((dict(s, no=4), op.public, h, T), (s, sigma2.generate().public, h, T), (s, op.public, "kh1-ZZZZ-BBBB-CCCC-DDDD", T), (s, op.public, h, T + 10**8)):
+        try:
+            sl.verify_slot(*args); assert False
+        except sl.SlotError:
+            pass
+    assert sl.plan_route("describe-explain", "curves", set()) == []                    # needs an indicator slot
+    assert sl.plan_route("describe-explain", "curves", {"indicator"}) == ["gemini-flash"]
+    assert sl.plan_route("indicator-compute", "scene", set()) == ["local-engine"]
+    assert sl.plan_route("price-input", "none", {"benchmark"}) == []                   # disabled entry
+    cat = {"a": dict(sl.CATALOG["gemini-flash"], role="r", slot=None), "b": dict(sl.CATALOG["local-engine"], role="r")}
+    assert sl.plan_route("r", "curves", set(), cat) == ["b", "a"]                      # sends nothing beats sends something
