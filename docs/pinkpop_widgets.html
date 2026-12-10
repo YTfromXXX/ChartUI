@@ -329,6 +329,12 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
 }
 #fp-mapnav .bub-close:hover{color:var(--pink);}
 #qpu-cv{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;}
+.bub-mode-btn{
+  font-size:11px;cursor:pointer;color:rgba(255,255,255,.45);
+  line-height:1;transition:color .25s,text-shadow .25s;user-select:none;
+}
+.bub-mode-btn:hover{color:var(--gold);}
+.bub-mode-btn.mw-on{color:var(--gold);text-shadow:0 0 8px rgba(245,197,24,.7);}
 /* ── Minigame overlay ── */
 #mg-overlay{
   position:absolute;inset:0;z-index:300;border-radius:inherit;
@@ -705,8 +711,14 @@ html,body{height:100%;background:transparent;color:var(--fg);font-family:var(--f
   <!-- drag surface (whole bubble, behind interactive layers) -->
   <div id="fpbar-mapnav" style="position:absolute;inset:0;z-index:0;cursor:move;border-radius:inherit;"></div>
   <canvas id="qpu-cv"></canvas>
-  <div class="bub-title">◈ MAP NAV — QPU Circuits</div>
+  <div class="bub-title" id="mapnav-title">◈ MAP NAV — QPU Circuits</div>
   <div class="bub-close" onclick="togglePanel('mapnav')" style="z-index:10;position:absolute;">✕</div>
+  <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:11;display:flex;gap:8px;align-items:center;">
+    <span class="bub-mode-btn" id="btn-mw-toggle" onclick="mwToggle()" title="⚙ Mill Watch モード切替">⚙</span>
+    <span style="font-family:var(--ff-m);font-size:8px;color:rgba(255,255,255,.3);letter-spacing:.05em;" id="mw-count-label"></span>
+    <span class="bub-mode-btn" onclick="mwToggle(MW.count+1)" title="+1歯車" style="font-size:9px;">＋</span>
+    <span class="bub-mode-btn" onclick="mwToggle(Math.max(2,MW.count-1))" title="-1歯車" style="font-size:9px;">－</span>
+  </div>
   <!-- Minigame overlay -->
   <div id="mg-overlay" class="hidden">
     <div id="mg-title">🏁 VICE CITY ARRIVAL<br>QPU CIRCUIT CHALLENGE</div>
@@ -901,7 +913,34 @@ ${td('  qpu [connect|status]')}        ${td('  theme &lt;name&gt;')}
 ${td('  view [side|chase|aerial|notes]')} ${td('  car [color|model]')}
 ${td('  launch [vectorfield|hdna]')}   ${td('  whoami | clear')}
 ${td('  nav [status|open|skip|switch]')} ${td('  mapnav [open|game|status]')}
+${td('  milwatch [n|off]')}            ${td('  — QPU→歯車模型 任意数')}
+${td('  helix')}                       ${td('  — 螺旋レース会場 設計書')}
 ${td('  phasex')}                      ${td('  — cure-S2 Liberty Bridge 解禁')}`),
+  milwatch:(args)=>{
+    if(args[0]==='off'){MW.active=false;const btn=document.getElementById('btn-mw-toggle');if(btn)btn.classList.remove('mw-on');const title=document.getElementById('mapnav-title');if(title)title.textContent='◈ MAP NAV — QPU Circuits';tp(td('⚙ Mill Watch → off'));return;}
+    const n=parseInt(args[0])||MW.count||7;
+    mwInit(n);MW.active=true;
+    const btn=document.getElementById('btn-mw-toggle');if(btn)btn.classList.add('mw-on');
+    if(document.getElementById('fp-mapnav').hidden)togglePanel('mapnav');
+    BGE.trigger();
+    tp(tg(`⚙ MILL WATCH ×${n} 起動 | BPM sync: ${(typeof NAV!=='undefined'?NAV.bpm:126)} | AMAGI ×0.820`));
+    tp(td('  ＋/－ ボタンまたは milwatch [n] で歯車数を変更'));
+  },
+  helix:(args)=>{
+    tp(`${tc('⬡ QPU Circuit Helix Aquarium Arena — 設計書 (cure-S3 TBD)')}`);
+    tp(td('コンセプト: ジャイロスコープ鑑賞UI × 魚たちの螺旋レース会場'));
+    tp(td('─────────────────────────────────────────'));
+    tp(td('【レンズ層】QPU 12ノードリング → 螺旋水槽の照準ゲート'));
+    tp(td('  端末傾き/ドラッグで位相回転 → タツノオトシゴ・クリオネ周回と同期'));
+    tp(td('【ナビ層】FIKU NAV グラフ → 高度プロファイル × レースイベントゲージ'));
+    tp(td('  バナーゾーン: 天使ラッパ共鳴エリア | 後方追跡アラート: ペナルティ波'));
+    tp(td('【解析層】C.E.O(白/クリーム)= タツノオトシゴ骨格 ワイヤーフレーム'));
+    tp(td('          C.I.O(ピンク)= クリオネ流体軌道 ワイヤーフレーム'));
+    tp(td('【操作】ダイヤル電話 → 双六シード × MENTEポイント倍率ロック'));
+    tp(td('【音響】ダイヤル戻りパルス / ラッパ倍音 / タンバリン × GLSL共鳴シェーダー'));
+    tp(td('─────────────────────────────────────────'));
+    tp(tg('milwatch 12 → 12歯車展開 | Phase X → cure-S3 Helix Arena 解禁'));
+  },
   whoami:()=>{const r=ROLES[OS.role];tp(`${tc(r.piece+' '+r.name)} ${td('MENTE:'+OS.mente.toFixed(3))}`);},
   clear:()=>{termLines=[];document.getElementById('termhist').innerHTML='';},
   mente:(args)=>{if(args[0]==='set'){const v=parseFloat(args[1]);if(isNaN(v)){tp(te('usage: mente set &lt;0–1.6&gt;'));return;}setMente(v);tp(tg('→ MENTE '+OS.mente.toFixed(3)+' ('+menteInfo(OS.mente).label+')'));}else{const mi=menteInfo(OS.mente),bar='█'.repeat(Math.round(OS.mente/1.6*14))+'░'.repeat(14-Math.round(OS.mente/1.6*14));tp(`${tc('MENTE')} ${OS.mente.toFixed(3)} — ${mi.label}\n${td('['+bar+']')}`);}},
@@ -2182,6 +2221,159 @@ function qpuNodePos(i,W,H){
   return{x:cx+Math.cos(a)*r, y:cy+Math.sin(a)*r};
 }
 
+/* ══════════════════════════════════════
+   MILL WATCH — 2D歯車模型
+   QPU Circuitsシャボン玉を任意数の歯車時計に変換
+   ══════════════════════════════════════ */
+const MW={active:false,gears:[],count:7};
+const MW_COLS=['#00e5cc','#a06dff','#f5c518','#ff9040','#3cffa0','#ff4060','#60b8ff','#ff9fdf','#c0ff60','#ff6060'];
+
+function mwInit(n){
+  n=Math.max(2,Math.min(16,Math.round(n)||7));
+  MW.count=n;MW.gears=[];
+  const baseR=n<=4?52:n<=8?40:28;
+  const baseTooth=10;
+  // Drive gear (center)
+  MW.gears.push({x:0,y:0,r:baseR,teeth:baseTooth,ang:0,dir:1,
+    col:MW_COLS[0],label:'DRIVE',spokes:4});
+  // Satellite gears arranged radially
+  for(let i=0;i<n-1;i++){
+    const a=(i/(n-1))*Math.PI*2+(Math.PI/(n-1));
+    const rSat=Math.max(13,Math.round(baseR*(0.38+Math.sin(i*1.9+0.8)*0.22)));
+    const teeth=Math.max(5,Math.round(rSat/baseR*baseTooth));
+    const dist=baseR+rSat+1.5;
+    // alternating dir by parity of tooth count ratio (approximate)
+    const dir=(i%2===0)?-1:1;
+    MW.gears.push({
+      x:Math.cos(a)*dist,y:Math.sin(a)*dist,
+      r:rSat,teeth:teeth,ang:(i%2)*Math.PI/teeth,
+      dir,col:MW_COLS[(i+1)%MW_COLS.length],
+      label:`SC-${i}`,spokes:i%3===0?3:2
+    });
+  }
+  // update UI
+  const lbl=document.getElementById('mw-count-label');
+  if(lbl)lbl.textContent=`×${n}`;
+  const title=document.getElementById('mapnav-title');
+  if(title)title.textContent=`⚙ MILL WATCH ×${n}`;
+}
+
+function mwDrawGear(ctx,g,bpm){
+  const speed=(bpm/60)*0.015*g.dir*(10/g.teeth);
+  g.ang+=speed;
+  const {x,y,r,teeth,ang,col,spokes}=g;
+  const th=r*0.3;
+  const twh=(Math.PI*2/teeth)*0.38;
+
+  ctx.save();ctx.translate(x,y);
+
+  // gear outline with teeth
+  ctx.beginPath();
+  for(let i=0;i<teeth;i++){
+    const a0=(i/teeth)*Math.PI*2+ang;
+    const a1=a0-twh,a2=a0+twh;
+    const a1o=a0-twh*.65,a2o=a0+twh*.65;
+    ctx.lineTo(Math.cos(a1)*r,Math.sin(a1)*r);
+    ctx.lineTo(Math.cos(a1o)*(r+th),Math.sin(a1o)*(r+th));
+    ctx.lineTo(Math.cos(a2o)*(r+th),Math.sin(a2o)*(r+th));
+    ctx.lineTo(Math.cos(a2)*r,Math.sin(a2)*r);
+  }
+  ctx.closePath();
+  ctx.fillStyle=col+'1a';ctx.strokeStyle=col;ctx.lineWidth=1.3;
+  ctx.shadowColor=col;ctx.shadowBlur=4;
+  ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+
+  // hub ring
+  const hub=r*.35;
+  ctx.beginPath();ctx.arc(0,0,hub,0,Math.PI*2);
+  ctx.strokeStyle=col+'55';ctx.lineWidth=.9;ctx.stroke();
+  // inner detail ring
+  ctx.beginPath();ctx.arc(0,0,hub*.55,0,Math.PI*2);
+  ctx.strokeStyle=col+'30';ctx.lineWidth=.7;ctx.stroke();
+
+  // spokes
+  for(let s=0;s<spokes;s++){
+    const sa=ang+s*Math.PI*2/spokes;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(sa)*hub*1.1,Math.sin(sa)*hub*1.1);
+    ctx.lineTo(Math.cos(sa)*r*.75,Math.sin(sa)*r*.75);
+    ctx.strokeStyle=col+'40';ctx.lineWidth=.9;ctx.stroke();
+  }
+
+  // center pivot
+  ctx.beginPath();ctx.arc(0,0,2.5,0,Math.PI*2);
+  ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=6;ctx.fill();ctx.shadowBlur=0;
+
+  // label (only on larger gears)
+  if(r>=18){
+    ctx.fillStyle=col+'bb';
+    ctx.font=`${Math.min(7,r*.18)}px Space Mono,monospace`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(g.label,0,0);
+  }
+  ctx.restore();
+}
+
+function mapNavDrawMW(ctx,W,H){
+  const cx=W/2,cy=H/2;
+  const bpm=(typeof NAV!=='undefined'&&NAV.bpm)?NAV.bpm:126;
+  ctx.save();ctx.translate(cx,cy);
+
+  // watch plate
+  const plateR=Math.min(W,H)*.44;
+  const gr=ctx.createRadialGradient(0,0,0,0,0,plateR);
+  gr.addColorStop(0,'rgba(20,10,40,.55)');
+  gr.addColorStop(1,'rgba(5,2,15,.75)');
+  ctx.beginPath();ctx.arc(0,0,plateR,0,Math.PI*2);
+  ctx.fillStyle=gr;ctx.fill();
+  // plate rim
+  ctx.strokeStyle='rgba(160,109,255,.15)';ctx.lineWidth=1;ctx.stroke();
+  ctx.strokeStyle='rgba(0,229,204,.08)';ctx.lineWidth=.5;
+  ctx.beginPath();ctx.arc(0,0,plateR-.5,0,Math.PI*2);ctx.stroke();
+
+  // tick marks (12)
+  for(let i=0;i<12;i++){
+    const a=(i/12)*Math.PI*2-Math.PI/2;
+    const r0=plateR-.5,r1=r0-(i%3===0?6:3);
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);
+    ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1);
+    ctx.strokeStyle=i%3===0?'rgba(245,197,24,.5)':'rgba(160,109,255,.25)';
+    ctx.lineWidth=i%3===0?1.2:.7;ctx.stroke();
+  }
+
+  MW.gears.forEach(g=>mwDrawGear(ctx,g,bpm));
+
+  // BPM indicator arc
+  const bpmFrac=(bpm-80)/100;
+  ctx.beginPath();ctx.arc(0,0,plateR+3,-Math.PI/2,-Math.PI/2+bpmFrac*Math.PI*2);
+  ctx.strokeStyle='rgba(245,197,24,.35)';ctx.lineWidth=1.5;ctx.stroke();
+
+  ctx.restore();
+
+  // bottom label
+  ctx.fillStyle='rgba(200,185,255,.45)';
+  ctx.font='7px Space Mono,monospace';ctx.textAlign='center';ctx.textBaseline='top';
+  ctx.fillText(`BPM ${bpm}  AMAGI ×0.820  KI×${Math.min(MW.count,7)}`,W/2,H-18);
+}
+
+function mwToggle(n){
+  if(typeof n==='number'){
+    // count change
+    mwInit(n);MW.active=true;
+  } else {
+    MW.active=!MW.active;
+    if(MW.active&&MW.gears.length===0)mwInit(MW.count);
+    const title=document.getElementById('mapnav-title');
+    if(title)title.textContent=MW.active?`⚙ MILL WATCH ×${MW.count}`:'◈ MAP NAV — QPU Circuits';
+    const lbl=document.getElementById('mw-count-label');
+    if(lbl)lbl.textContent=MW.active?`×${MW.count}`:'';
+  }
+  const btn=document.getElementById('btn-mw-toggle');
+  if(btn)btn.classList.toggle('mw-on',MW.active);
+  if(MW.active)BGE.trigger();
+}
+
 function mapNavDraw(){
   const qcv=document.getElementById('qpu-cv');
   if(!qcv)return;
@@ -2189,6 +2381,8 @@ function mapNavDraw(){
   const ctx=qcv.getContext('2d');
   _qpuT+=.018;
   ctx.clearRect(0,0,W,H);
+
+  if(MW.active){mapNavDrawMW(ctx,W,H);if(!document.getElementById('fp-mapnav').hidden)_qpuRaf=requestAnimationFrame(mapNavDraw);return;}
 
   // faint background circuit ring
   ctx.strokeStyle='rgba(160,109,255,.06)';ctx.lineWidth=.8;
