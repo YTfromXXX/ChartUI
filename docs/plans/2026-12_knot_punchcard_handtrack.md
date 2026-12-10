@@ -149,3 +149,20 @@ Two honest notes on your idea. (1) "More Gemini-Candy-Flash slots give more spee
 While planning the next step I found that the repo already has a `.meshmeta` (`mesh_meta.py`: STL triangle pointers, emoji byte pointers, Ed25519 signature; `meshmeta_v2.py`: Keccak Merkle tree and signature array; TypeScript mirror `lib/meshMetaV2.ts`). That is almost certainly the "DATA" in your screenshot. The tube-drawing description I had called `.meshmeta` in sections 8-11 reused its name by mistake.
 
 Fix (commit "Rename tube description to .tubespec"): my format is now **`.tubespec`** (`tubespec.py`, kind 3 in a `.knot`). A `.knot` envelope can now also carry the real **`.meshmeta`** (kind 2) as opaque bytes. Sections 8-11 above say "meshmeta" where `.tubespec` is meant. I did not touch `mesh_meta.py` or `meshmeta_v2.py`. Digests of the "scene" tier changed because a field name changed; the browser and Python agree on the new value.
+
+## 13. Seventh round: free slots, two-API security, crypto choice, researcher commands, studio
+
+Your answers: the second slot of each kind is paid; Gemini slots for gamers/benchmark users, Sonnet-Score for education and research; spend the effort on running two APIs in parallel securely; pick crypto that keeps scalping speed; put the glass-tube viewer into the Animal chart as a golden-ratio phone relay and a Yamato-ratio flip-book, in English; commands for researchers after install; "point === triangle", "point === car" style definitions.
+
+Built (38 tests in `tests/backend/test_lego_parts.py`):
+- `slots.py`: `FREE_SLOTS` (1 indicator, 1 benchmark), `paid_slots_needed`, `effective_slots`, `PROFILE`. No price and no payment in code; the profile is a stated intent, not a check of who someone is.
+- `sendgate.py`: `Gate.check` (no side effects), `Gate.consume`, `Gate.tattoo`.
+- `dual.py`: `release_pair`: both arms checked before either sends; separate challenge, ticket and payload per arm; parallel with timeout; independent failure (only the exception class name is returned); results accepted only with the arm's own tattoo; each outcome in the digest log.
+- `bench_crypto.py` and the numbers in `docs/RESEARCHERS.md`: every step is well under a millisecond here, so the design keeps HMAC for per-tick work and Ed25519 for approvals only.
+- `lib/chartuiGeometry.mjs` + `bin/chartui.mjs` (+ `"bin"` in `package.json`): `mesh`, `equal`, `slots`, `verify-log`. Tests (needs node) check: STL is watertight (every edge shared by two triangles, Euler characteristic 0), the repo's `mesh_meta` reads it and builds a `.meshmeta`, equality exit codes, slot policy equals the Python one, and the JS log audit agrees with the Python chain including non-ASCII text.
+- `components/3d/GlassTubeStudio.tsx`, `flipbookLayout.ts`, a **Glass Tube** button on the Animal chart. Type-checked; layout maths checked; **not yet seen rendering on a GPU browser**.
+- `docs/RESEARCHERS.md` (English).
+
+Bugs found and fixed on the way: `torus_knot` used p = q = 3, which is three overlapping loops, not a knot (now q is chosen coprime to p; same fix in the viewer); the figure-eight tube at the default radius passes through itself slightly (`chartui mesh` now reports this, so use radius at most 0.35).
+
+Open interpretation, please confirm: you wrote "from `qpu.py`: after `gameloop.py` has two arms with a tattoo". There is no `qpu.py`; the closest is `cure_oracle/qpu_router.py`, which keeps a Keccak-256 audit chain. I read "two arms" as the two parallel APIs and "tattoo" as a per-arm mark, built as `Gate.tattoo` (a keyed hash over API, payload digest and tick, checked on each reply). Linking our digest log to the Keccak chain in `qpu_router.py` is not done.

@@ -142,6 +142,22 @@ CATALOG = {
     "gemini-flash": {"role": "describe-explain", "tier": "curves", "player_key": True, "slot": "indicator", "enabled": True, "cost": 2, "sends": True},
     "market-data-feed": {"role": "price-input", "tier": "none", "player_key": True, "slot": "benchmark", "enabled": False, "cost": 2, "sends": False},
 }
+FREE_SLOTS = {"indicator": 1, "benchmark": 1}   # the first slot of each kind is free; the second and later are paid (price is not in this code)
+PROFILE = {"gemini-flash": "gamers and benchmark users", "sonnet-score-api": "education and research"}   # who the API is meant for; not verified here
+
+
+def paid_slots_needed(kind: str, wanted: int) -> int:
+    if kind not in FREE_SLOTS or not isinstance(wanted, int) or wanted < 0:
+        raise SlotError("bad slot request")
+    return max(0, wanted - FREE_SLOTS[kind])
+
+
+def effective_slots(claims: dict) -> dict:
+    """What a player may use: at least the free slots, or the number the signed claims say, whichever is larger."""
+    c = validate_claims(claims)
+    return {"indicator": max(FREE_SLOTS["indicator"], c["indicator_slots"]), "benchmark": max(FREE_SLOTS["benchmark"], c["benchmark_slots"])}
+
+
 TIER_RANK = {"none": 0, "summary": 1, "curves": 2, "scene": 3}
 
 

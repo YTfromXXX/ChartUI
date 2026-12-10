@@ -20,6 +20,8 @@ export interface GlassTubeScene { chambers: string[]; curves: Record<string, num
 const PARTS = 26;
 const HIT = 0.045 / 2.6; // collision distance in scene units (tube is scaled below)
 
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+
 class KnotCurve extends THREE.Curve<THREE.Vector3> {
   constructor(private kind: TubeSpec['kind'], private turns: number) { super(); }
   getPoint(u: number, target = new THREE.Vector3()) {
@@ -27,9 +29,11 @@ class KnotCurve extends THREE.Curve<THREE.Vector3> {
     if (this.kind === 'figure_eight') {
       return target.set((2 + Math.cos(2 * t)) * Math.cos(3 * t) * 0.6, (2 + Math.cos(2 * t)) * Math.sin(3 * t) * 0.6, Math.sin(4 * t));
     }
-    if (this.kind === 'torus_knot') {
-      const p = Math.max(2, Math.round(this.turns)), q = 3, r = 1.6 + Math.cos(q * t);
-      return target.set(r * Math.cos(p * t) * 0.9, r * Math.sin(p * t) * 0.9, -Math.sin(q * t));
+    if (this.kind === 'torus_knot') { // T(p, q), q = smallest number >= 2 sharing no factor with p, so it is one closed knot
+      const p = Math.max(2, Math.round(this.turns)); let q = 2;
+      while (gcd(p, q) !== 1) q++;
+      const r = 2 + Math.cos(q * t);
+      return target.set(r * Math.cos(p * t) * 0.6, r * Math.sin(p * t) * 0.6, Math.sin(q * t));
     }
     return target.set(Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t), -Math.sin(3 * t));
   }
@@ -109,11 +113,11 @@ function Tube({ scene, playing, barsPerSecond }: { scene: GlassTubeScene; playin
   );
 }
 
-export default function GlassTubeKnot({ scene, playing = true, barsPerSecond = 1.5, height = 480 }:
-  { scene: GlassTubeScene; playing?: boolean; barsPerSecond?: number; height?: number }) {
+export default function GlassTubeKnot({ scene, playing = true, barsPerSecond = 1.5, height = 480, aspect, onCanvas }:
+  { scene: GlassTubeScene; playing?: boolean; barsPerSecond?: number; height?: number; aspect?: number; onCanvas?: (el: HTMLCanvasElement) => void }) {
   return (
-    <div style={{ width: '100%', height, background: '#050810', borderRadius: 10 }}>
-      <Canvas camera={{ position: [0, 0, 11], fov: 45 }} dpr={[1, 2]}>
+    <div style={{ width: '100%', ...(aspect ? { aspectRatio: String(aspect) } : { height }), background: '#050810', borderRadius: 10 }}>
+      <Canvas camera={{ position: [0, 0, 11], fov: 45 }} dpr={[1, 2]} gl={{ preserveDrawingBuffer: true }} onCreated={({ gl }) => onCanvas?.(gl.domElement)}>
         <color attach="background" args={['#050810']} />
         <ambientLight intensity={0.4} />
         <pointLight position={[6, 6, 8]} intensity={40} />

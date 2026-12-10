@@ -712,3 +712,146 @@ def test_gameloop_policy():
     # the code is bound to mente: a client using the wrong coefficient derives a different code
     sec = sl.login_secret(new, op.claims(h))
     assert sl.rolling_code(sec, 5, 0.82) != sl.rolling_code(sec, 5, 0.83) and sl.rolling_code(sec, 5) == sl.rolling_code(sec, 5, None)
+
+
+def test_free_slots_and_profiles():
+    sl, g = _mod("slots"), _mod("sendgate"); T = 1_800_000_000
+    assert sl.paid_slots_needed("indicator", 1) == 0 and sl.paid_slots_needed("indicator", 3) == 2 and sl.paid_slots_needed("benchmark", 2) == 1
+    for bad in (("other", 1), ("indicator", -1), ("indicator", "2")):
+        try:
+            sl.paid_slots_needed(*bad); assert False
+        except sl.SlotError:
+            pass
+    c = sl.new_claims(g.key_handle("fake-test-key-123456"), T)
+    assert sl.effective_slots(c) == {"indicator": 1, "benchmark": 1}                      # first slot of each kind is free
+    assert sl.effective_slots(dict(c, indicator_slots=3, benchmark_slots=0)) == {"indicator": 3, "benchmark": 1}
+    assert "education" in sl.PROFILE["sonnet-score-api"] and "gamers" in sl.PROFILE["gemini-flash"]
+
+
+def test_dual_arms():
+    import time as _t
+    dl, dual, g = _mod("digestlog"), _mod("dual"), _mod("sendgate"); s = _scene()
+    key = sigma2.generate(); k1, k2 = "fake-gemini-key-12345", "fake-login-secret-6789"
+    g1, g2 = g.Gate(k1, key.public), g.Gate(k2, key.public)
+
+    def arm(gate, k, aud, tier, sender, purpose="describe"):
+        m = g.build_manifest(s, tier, aud, purpose); ch = g.challenge(aud, purpose)
+        return {"gate": gate, "manifest": m, "ticket": gate.sign_ticket(m, key), "ch": ch, "proof": g.respond(k, ch), "sender": sender}
+
+    got = []
+    ok1 = lambda a, p: got.append(a) or {"said": "hello"}
+    ok2 = lambda a, p: got.append(a) or {"score": 1}
+    log = dl.DigestLog()
+    r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves", ok1), arm(g2, k2, "sonnet-score-api", "summary", ok2)], log=log)
+    assert [x["ok"] for x in r] == [True, True] and sorted(got) == ["gemini-flash", "sonnet-score-api"] and r[0]["value"] == {"said": "hello"}
+    assert [e["decision"] for e in log.entries] == ["sent", "sent"] and dl.verify(log.entries)
+
+    # one bad arm stops both, and nothing is sent or consumed
+    got.clear(); bad = arm(g2, k2, "sonnet-score-api", "summary", ok2); bad["proof"] = "0" * 64
+    try:
+        dual.release_pair([arm(g1, k1, "gemini-flash", "curves", ok1), bad]); assert False
+    except dual.PairError as e:
+        assert "sonnet-score-api" in str(e)
+    assert got == []
+    a1 = arm(g1, k1, "gemini-flash", "curves", ok1); a2 = arm(g2, k2, "sonnet-score-api", "summary", ok2)
+    assert [x["ok"] for x in dual.release_pair([a1, a2])] == [True, True]                      # still usable: preflight consumed nothing
+
+    # arms fail independently; error text never leaks
+    def boom(a, p): raise RuntimeError("secret-token-abc123 leaked in message")
+    r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves", boom), arm(g2, k2, "sonnet-score-api", "summary", ok2)])
+    assert r[0] == {"audience": "gemini-flash", "ok": False, "error": "RuntimeError"} and r[1]["ok"] and "secret-token" not in str(r)
+    def slow(a, p): _t.sleep(0.6); return 1
+    r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves", slow), arm(g2, k2, "sonnet-score-api", "summary", ok2)], timeout=0.1)
+    assert r[0]["error"] == "timeout" and r[1]["ok"]
+
+    # structural refusals: same API twice, shared challenge, wrong arm count
+    x, y = arm(g1, k1, "gemini-flash", "curves", ok1), arm(g1, k1, "gemini-flash", "curves", ok1)
+    for pair in ([x, y], [x], [x, dict(a2, ch=x["ch"])]):
+        try:
+            dual.release_pair(pair); assert False
+        except dual.PairError:
+            pass
+    # tattoo: depends on arm, digest, tick and key
+    m = a1["manifest"]
+    assert g1.tattoo(m, 5) == g1.tattoo(m, 5) != g1.tattoo(m, 6) and g1.tattoo(m, 5) != g2.tattoo(m, 5) and len(g1.tattoo(m, 5)) == 10
+
+
+# ---- chartui CLI (needs node; skipped without it) ------------------------------------------------------------------
+import json as _json, shutil, subprocess
+import pytest
+
+_ROOT = Path(__file__).parents[2]
+needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+
+
+def _cli(*args):
+    r = subprocess.run([shutil.which("node"), str(_ROOT / "bin/chartui.mjs"), *args], capture_output=True, text=True, timeout=60)
+    return r.returncode, r.stdout, r.stderr
+
+
+def _mesh_meta():
+    spec = importlib.util.spec_from_file_location("mesh_meta_t", _ROOT / "mesh_meta.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+@needs_node
+def test_cli_mesh_is_watertight_and_reads_in_mesh_meta(tmp_path):
+    mm = _mesh_meta()
+    for kind in ("trefoil", "figure_eight", "torus_knot"):
+        out = tmp_path / f"{kind}.stl"
+        code, so, _ = _cli("mesh", kind, "--samples", "64", "--sides", "8", "--radius", "0.3", "--out", str(out))
+        assert code == 0
+        info = _json.loads(so)
+        V, F = mm.read_stl(out.read_bytes())
+        assert len(F) == info["triangles"] == 64 * 8 * 2
+        V, F = mm.weld(V, F)
+        edges = {}
+        for a, b, c in F:
+            for e in ((a, b), (b, c), (c, a)):
+                key = tuple(sorted(e)); edges[key] = edges.get(key, 0) + 1
+        assert set(edges.values()) == {2}                                   # every edge shared by exactly two triangles
+        assert len(V) - len(edges) + len(F) == 0                            # Euler characteristic of a torus
+        stl, meta = mm.build_meshmeta(V, F)                                 # the repo's own .meshmeta tool accepts it
+        assert len(stl) == 84 + 50 * len(F) and info["volume"] > 0
+    assert _json.loads(_cli("mesh", "trefoil", "--out", str(tmp_path / "a.stl"))[1])["selfIntersects"] is False
+    assert _json.loads(_cli("mesh", "figure_eight", "--out", str(tmp_path / "b.stl"))[1])["selfIntersects"] is True       # default radius too fat for this knot
+    assert _json.loads(_cli("mesh", "figure_eight", "--radius", "0.3", "--out", str(tmp_path / "c.stl"))[1])["selfIntersects"] is False
+    assert _json.loads(_cli("mesh", "torus_knot", "--out", str(tmp_path / "d.stl"))[1])["clearance"] > 0.5                # one real knot, not overlapping loops
+    for bad in (["mesh", "blob", "--out", str(tmp_path / "e.stl")], ["mesh", "trefoil"], ["mesh", "trefoil", "--radius", "5", "--out", str(tmp_path / "f.stl")]):
+        assert _cli(*bad)[0] == 2
+
+
+@needs_node
+def test_cli_named_equality_rules():
+    P0 = '{"kind":"point","at":[0,0,0]}'
+    T0 = '{"kind":"triangle","v":[[0,0,0],[0,0,0],[0,0,0]]}'
+    T1 = '{"kind":"triangle","v":[[0,0,0],[1,0,0],[0,1,0]]}'
+    C0 = '{"kind":"car","anchor":[0,0,0],"size":[4,2,1.5]}'
+    assert _cli("equal", P0, T0, "--rule", "degenerate")[0] == 0              # point === triangle only once it has collapsed
+    assert _cli("equal", P0, T1, "--rule", "degenerate")[0] == 1
+    assert _cli("equal", P0, C0, "--rule", "anchor")[0] == 0                  # point === car through the car's reference point...
+    assert _cli("equal", P0, C0, "--rule", "location")[0] == 1                # ...but not through its centre, which sits half a height up
+    assert _cli("equal", P0, P0, "--rule", "strict")[0] == 0 and _cli("equal", P0, T0, "--rule", "strict")[0] == 1
+    assert _cli("equal", P0, T0, "--rule", "location", "--tol", "0")[0] == 0
+    for bad in (("equal", P0, T0), ("equal", P0, T0, "--rule", "made-up"), ("equal", "{", T0, "--rule", "strict"), ("equal", '{"kind":"blob"}', P0, "--rule", "location")):
+        assert _cli(*bad)[0] == 2
+
+
+@needs_node
+def test_cli_slots_matches_python_policy_and_log_audit(tmp_path):
+    sl, dl, g = _mod("slots"), _mod("digestlog"), _mod("sendgate")
+    pol = _json.loads(_cli("slots")[1])
+    assert pol["free"] == sl.FREE_SLOTS and pol["for"] == sl.PROFILE
+    s = _scene(); log = dl.DigestLog()
+    for i, why in enumerate(("", "ticket not signed", "ok é 日本 😀")):
+        log.add(1000 + i, g.build_manifest(s, "summary", "gemini-flash", "x"), ("sent", "refused", "dry_run")[i], why)
+    f = tmp_path / "log.jsonl"; log.save(f)
+    code, so, _ = _cli("verify-log", str(f))
+    assert code == 0 and _json.loads(so) == {"ok": True, "entries": 3, "head": log.head()}       # JS and Python agree on the chain, even with non-ASCII text
+    assert _cli("verify-log", str(f), "--head", log.head())[0] == 0
+    assert _cli("verify-log", str(f), "--head", "0" * 64)[0] == 2
+    lines = f.read_text().splitlines(); bad = tmp_path / "bad.jsonl"
+    bad.write_text("\n".join([lines[0].replace('"bytes":', '"bytes":9') if '"bytes":' in lines[0] else lines[0].replace("1000", "1001")] + lines[1:]) + "\n")
+    assert _cli("verify-log", str(bad))[0] == 2
+    bad.write_text("\n".join(lines[1:]) + "\n"); assert _cli("verify-log", str(bad))[0] == 2

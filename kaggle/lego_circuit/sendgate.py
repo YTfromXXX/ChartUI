@@ -129,7 +129,8 @@ class Gate:
             log.add(now, manifest, "sent", "")
         return out
 
-    def _release(self, manifest, ticket, ch, proof, sender, now):
+    def check(self, manifest, ticket, ch, proof, now=None) -> dict:
+        """Both factors, with no side effects: nothing is marked used. Returns the verified ticket fields."""
         from cryptography.hazmat.primitives.asymmetric import ed25519
         from cryptography.exceptions import InvalidSignature
         now = now or time.time()
@@ -149,10 +150,25 @@ class Gate:
             raise GateError("proof is bound to a different API or purpose")
         if not hmac.compare_digest(proof or "", _mac(self._key, ch)):
             raise GateError("factor 2 failed: key proof does not match")
+        if ("t", t["tid"]) in self._seen or ("n", ch["nonce"]) in self._seen:
+            raise GateError("already used")
+        return t
+
+    def consume(self, t: dict, ch: dict) -> None:
+        """Marks the ticket and the challenge as used. Raises if either was used before."""
         for used in (("t", t["tid"]), ("n", ch["nonce"])):
             if used in self._seen:
                 raise GateError("already used")
         self._seen.update({("t", t["tid"]), ("n", ch["nonce"])})
+
+    def tattoo(self, manifest: dict, tick: int) -> str:
+        """A short mark for one arm (one API route): a keyed hash of the audience, the payload digest and the tick. Not secret, but only this key can make it."""
+        d = hmac.new(_hk(self._key, b"tattoo", 32), f"{manifest['audience']}|{manifest['digest']}|{int(tick)}".encode(), hashlib.sha256).hexdigest()
+        return d[:10]
+
+    def _release(self, manifest, ticket, ch, proof, sender, now):
+        t = self.check(manifest, ticket, ch, proof, now)
+        self.consume(t, ch)
         if sender is None:
             raise GateError("no sender configured: this module makes no network call")
         return sender(manifest["audience"], manifest["payload"])

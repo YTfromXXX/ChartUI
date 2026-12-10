@@ -17,6 +17,9 @@ import {
   type CandyPointsResponse,
 } from '@/lib/candyPoints';
 import AnimalIndicators from './AnimalIndicators';
+import GlassTubeStudio from './GlassTubeStudio';
+import glassTubeDemo from '@/lib/glassTubeDemo.json';
+import type { GlassTubeScene } from './GlassTubeKnot';
 import { AnimalVoxelBackdrop, GravityWellShader, KumoBand, MetalHoneycombBackdrop } from './FieldBackdrop';
 import { CryptoOrbitalShell } from './CryptoOrbital';
 import CandyXRPhysics from './CandyXRPhysics';
@@ -271,6 +274,7 @@ export default function CandySpiralScene({
   const [isAutoRotate, setIsAutoRotate] = useState(true);
   const [physicsEnabled, setPhysicsEnabled] = useState(false);
   const [animalDemo, setAnimalDemo] = useState(false);
+  const [glassStudio, setGlassStudio] = useState(false);
   const [isCandyGrabbed, setIsCandyGrabbed] = useState(false);
   const [impactCount, setImpactCount] = useState(0);
   const [xrMode, setXRMode] = useState<XRSessionMode | null>(null);
@@ -719,6 +723,17 @@ export default function CandySpiralScene({
             MR Demo {animalDemo ? 'ON' : 'OFF'}
           </button>
         )}
+        {fieldName === 'animal' && (
+          <button
+            type="button"
+            onClick={() => setGlassStudio((v) => !v)}
+            className={`rounded-lg border px-2.5 py-1.5 uppercase transition ${
+              glassStudio ? 'border-cyan-400/60 bg-cyan-500/10 text-cyan-200' : 'border-white/10 bg-black/50 text-stone-500'
+            }`}
+          >
+            Glass Tube {glassStudio ? 'ON' : 'OFF'}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => setOrbitSpeed((v) => (v > 0.4 ? 0.12 : v + 0.12))}
@@ -727,6 +742,11 @@ export default function CandySpiralScene({
           Orbit: {orbitSpeed.toFixed(2)}x
         </button>
       </div>
+      {fieldName === 'animal' && glassStudio && (
+        <div className="absolute right-3 top-3 z-20 max-h-[92%] w-[min(92vw,380px)] overflow-y-auto rounded-xl border border-cyan-500/30 bg-black/80 p-3 backdrop-blur">
+          <GlassTubeStudio scene={glassTubeDemo as unknown as GlassTubeScene} />
+        </div>
+      )}
     </div>
   );
 }
