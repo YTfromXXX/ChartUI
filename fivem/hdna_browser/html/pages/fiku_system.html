@@ -1,1152 +1,709 @@
 <title>FIKU システム</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="FIKU shape system PPC character popup panels GIF slots drag drop manga comic viewer. ハニーバニー スーパーニンジャ T-President von Neumann billiards cybernetics feedback loop sugoroku CEO maintenance board. AMAGI PRECISION dark neon interactive.">
+<meta name="claude:search" content="FIKU cybernetics era system four stages genesis nurturing youth adolescence. GIF slots 5+ drag drop manga panels 3D model AI access rights blender game engine. ハニーバニー スーパーニンジャ T-President sugoroku CEO board locked eras PPC AMAGI.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&family=Noto+Serif+JP:wght@400;700&display=swap">
-
 <style>
 :root {
-  --bg:       #080910;
-  --bg2:      #0f1120;
-  --bg3:      #161928;
-  --panel:    #121524;
-  --border:   #1e2440;
-  --fg:       #c8d0e8;
-  --fg-dim:   #4a5070;
-  --pink:     #ff9fdf;
-  --pink-dim: #6a2a50;
-  --cyan:     #7de8e8;
-  --cyan-dim: #1e5a5a;
-  --gold:     #ffd580;
-  --gold-dim: #4a3800;
-  --purple:   #c09aff;
-  --green:    #6effa0;
-  --red:      #ff7a8a;
-  color-scheme: dark;
+  --bg:#080910;--bg2:#0f1120;--bg3:#161928;--border:#1e2440;
+  --fg:#c8d0e8;--fg-dim:#4a5070;
+  --pink:#ff9fdf;--pink-dim:#6a2a50;
+  --cyan:#7de8e8;--cyan-dim:#1e5a5a;
+  --gold:#ffd580;--gold-dim:#4a3800;
+  --purple:#c09aff;--green:#6effa0;--red:#ff7a8a;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { color-scheme: dark; }
-}
-:root[data-theme="light"]  { color-scheme: dark; }
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',sans-serif;font-size:14px;
+  min-height:100svh;display:flex;flex-direction:column;overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg2)}
 
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding-left:  max(16px, env(safe-area-inset-left,  0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-}
+/* ── Top bar ── */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 0;
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.topbar-logo{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.18em;color:var(--fg-dim)}
+.topbar-logo span{color:var(--gold)}
+.topbar-ver{margin-left:auto;font-size:10px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;letter-spacing:.08em}
 
-/* ── Header ── */
-.hdr {
-  background: var(--bg2);
-  border-bottom: 1px solid var(--border);
-  padding: 10px 0;
-  display: flex; align-items: center; gap: 12px;
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  flex-shrink: 0;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px); z-index: 21; background: var(--bg2);
-}
-.hdr-logo {
-  font-family: 'Share Tech Mono', monospace;
-  font-size: 11px; letter-spacing: .2em; color: var(--fg-dim);
-}
-.hdr-logo span { color: var(--gold); }
-.fiku-pill {
-  background: linear-gradient(135deg, var(--pink-dim), var(--gold-dim));
-  border: 1px solid var(--gold); border-radius: 20px;
-  padding: 2px 12px; font-size: 11px; color: var(--gold);
-  letter-spacing: .15em; font-family: 'Share Tech Mono', monospace;
-}
-.era-tags { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-.era-tag {
-  font-size: 9px; letter-spacing: .1em; border-radius: 4px;
-  padding: 2px 7px; border: 1px solid;
-  font-family: 'Share Tech Mono', monospace;
-}
-.era-tag.c0 { border-color: var(--fg-dim);  color: var(--fg-dim);  }
-.era-tag.c1 { border-color: var(--gold);    color: var(--gold);    }
-.era-tag.c2 { border-color: var(--pink);    color: var(--pink);    }
-.era-tag.c3 { border-color: var(--cyan);    color: var(--cyan);    }
+/* ── Era tabs ── */
+.era-nav{background:var(--bg2);border-bottom:2px solid var(--border);display:flex;flex-shrink:0;overflow-x:auto}
+.era-tab{flex:1;min-width:100px;padding:10px 8px;text-align:center;cursor:pointer;
+  border-right:1px solid var(--border);position:relative;
+  transition:background .2s,color .2s;user-select:none}
+.era-tab:last-child{border-right:none}
+.era-tab-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  font-family:'Share Tech Mono',monospace;display:flex;align-items:center;justify-content:center;gap:5px}
+.era-tab-name{font-size:12px;font-weight:600;margin-top:2px}
+.era-tab.active{border-bottom:2px solid var(--gold);margin-bottom:-2px}
+.era-tab.active .era-tab-label{color:var(--gold)}
+.era-tab.active .era-tab-name{color:var(--gold)}
+.era-tab.locked{cursor:not-allowed;opacity:.7}
+.era-tab.locked .era-tab-label{color:var(--fg-dim)}
+.era-tab.locked .era-tab-name{color:var(--fg-dim)}
+.era-tab.locked:hover{background:rgba(255,255,255,.02)}
+.era-tab:not(.locked):not(.active):hover{background:rgba(255,255,255,.04)}
+.lock-icon{font-size:12px;color:var(--fg-dim)}
+/* era color accent lines */
+.era-tab[data-era="0"] .era-tab-label{color:var(--fg-dim)}
+.era-tab[data-era="0"].active .era-tab-label{color:var(--gold)}
+.era-tab[data-era="1"].active .era-tab-label{color:var(--gold)}
+.era-tab[data-era="2"] .era-tab-label{color:var(--pink-dim)}
+.era-tab[data-era="3"] .era-tab-label{color:var(--cyan-dim)}
 
-/* ── Main layout ── */
-.main-wrap {
-  flex: 1; display: flex; flex-direction: column; gap: 0;
-  overflow: hidden; min-height: 0;
-}
+/* ── Main content ── */
+.era-content{flex:1;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.era-panel{display:none;flex:1;overflow-y:auto;overflow-x:hidden;
+  padding:16px 0;flex-direction:column;min-height:0}
+.era-panel.active{display:flex}
 
-/* ── Char columns ── */
-.char-columns {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 1px; background: var(--border);
-  border-bottom: 1px solid var(--border);
-  flex-shrink: 0;
+/* ── Lock overlay ── */
+.lock-overlay{
+  position:absolute;inset:0;background:rgba(8,9,16,.85);backdrop-filter:blur(2px);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+  z-index:5;border-radius:inherit;pointer-events:none
 }
-@media (max-width: 600px) { .char-columns { grid-template-columns: 1fr; } }
+.lock-overlay-icon{font-size:36px;opacity:.6}
+.lock-overlay-text{font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--fg-dim);letter-spacing:.12em;text-align:center;line-height:1.6}
+/* Global top-left page lock badge (for 創世期 era) */
+.page-lock-badge{
+  position:fixed;top:calc(env(safe-area-inset-top,0px) + 90px);left:max(16px,env(safe-area-inset-left,0px));
+  z-index:30;background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:6px 12px;display:none;align-items:center;gap:6px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--fg-dim);
+  box-shadow:0 2px 12px rgba(0,0,0,.5)
+}
+.page-lock-badge.show{display:flex}
+.page-lock-badge .lk{font-size:14px}
 
-.char-col {
-  background: var(--bg2);
-  padding: 14px 16px;
-}
+/* ── Section titles ── */
+.sec-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-dim);
+  font-family:'Share Tech Mono',monospace;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px}
+.sec-title::after{content:"";flex:1;height:1px;background:var(--border)}
 
-.char-popup-header {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+/* ── GIF slots ── */
+.gif-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.gif-slot{position:relative;border-radius:10px;overflow:hidden;
+  border:2px solid var(--border);transition:border-color .2s,transform .15s;
+  cursor:grab;user-select:none;flex-shrink:0}
+.gif-slot:hover:not(.locked-slot){border-color:var(--fg-dim);transform:scale(1.03)}
+.gif-slot.locked-slot{cursor:not-allowed;filter:saturate(.3) brightness(.6)}
+.gif-slot.dragging{opacity:.5;transform:scale(.96)}
+.gif-slot canvas{display:block}
+.gif-slot-label{position:absolute;bottom:0;left:0;right:0;
+  background:rgba(8,9,16,.85);backdrop-filter:blur(4px);
+  font-size:9px;font-family:'Share Tech Mono',monospace;color:var(--fg-dim);
+  padding:3px 7px;letter-spacing:.04em;line-height:1.4}
+.gif-slot-link{font-size:8px;color:var(--cyan);display:block;margin-top:1px}
+/* empty slot placeholder */
+.gif-slot-empty{
+  width:130px;height:100px;border-radius:10px;
+  border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:4px;color:var(--fg-dim);font-size:10px;
+  font-family:'Share Tech Mono',monospace;letter-spacing:.06em
 }
-.char-avatar {
-  width: 44px; height: 44px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; flex-shrink: 0; border: 2px solid;
-}
-.char-avatar.hb { border-color: var(--pink); background: var(--pink-dim); }
-.char-avatar.sn { border-color: var(--cyan); background: var(--cyan-dim); }
-.char-info-name { font-weight: 700; font-size: 14px; }
-.char-info-name.hb { color: var(--pink); }
-.char-info-name.sn { color: var(--cyan); }
-.char-info-sub {
-  font-size: 10px; color: var(--fg-dim);
-  font-family: 'Share Tech Mono', monospace; letter-spacing: .05em;
-}
-.fiku-shape {
-  margin-left: auto; font-size: 11px; border: 1px solid;
-  border-radius: 4px; padding: 2px 8px;
-  font-family: 'Share Tech Mono', monospace; letter-spacing: .08em;
-}
-.fiku-shape.circle { border-color: var(--pink);  color: var(--pink);  }
-.fiku-shape.spiral { border-color: var(--cyan);  color: var(--cyan);  }
+.gif-slot-empty .plus{font-size:22px;opacity:.3}
 
-/* ── GIF Slots ── */
-.gif-slots { display: flex; gap: 10px; flex-wrap: wrap; }
-.gif-slot {
-  position: relative; cursor: grab;
-  border-radius: 10px; overflow: hidden;
-  border: 2px solid var(--border);
-  transition: border-color .2s, transform .15s;
-  user-select: none; flex-shrink: 0;
-}
-.gif-slot:hover { border-color: var(--fg-dim); transform: scale(1.03); }
-.gif-slot:active { cursor: grabbing; }
-.gif-slot.dragging { opacity: .5; transform: scale(.97); }
-.gif-slot canvas { display: block; }
-.gif-slot-label {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  background: rgba(8,9,16,.82); backdrop-filter: blur(4px);
-  font-size: 9px; font-family: 'Share Tech Mono', monospace;
-  color: var(--fg-dim); padding: 3px 7px; letter-spacing: .05em;
-  line-height: 1.3;
-}
-.drag-hint {
-  font-size: 9px; color: var(--fg-dim); margin-top: 8px;
-  font-family: 'Share Tech Mono', monospace; letter-spacing: .06em;
-}
-.drag-hint span { color: var(--gold); }
+/* ── 3D file slots ── */
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.file-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px;position:relative;overflow:hidden}
+.file-card-ext{font-family:'Share Tech Mono',monospace;font-size:16px;font-weight:700;
+  letter-spacing:.05em;margin-bottom:4px}
+.file-card-name{font-size:11px;color:var(--fg-dim);margin-bottom:6px;line-height:1.3}
+.file-card-tag{font-size:9px;border-radius:4px;padding:2px 7px;border:1px solid;
+  font-family:'Share Tech Mono',monospace;letter-spacing:.06em;display:inline-block}
+.file-card-ai{border-color:var(--cyan);color:var(--cyan)}
+.file-card-link{border-color:var(--pink);color:var(--pink);margin-left:4px}
+.file-card-engine{border-color:var(--gold);color:var(--gold)}
+.file-card-blend{border-color:var(--purple);color:var(--purple)}
+.file-card-info{font-size:9px;color:var(--fg-dim);margin-top:5px;
+  font-family:'Share Tech Mono',monospace;line-height:1.5}
+.file-card-lock-strip{position:absolute;top:0;left:0;right:0;height:3px}
 
-/* ── Drop Zone + Manga ── */
-.bottom-row {
-  flex: 1; display: grid; grid-template-columns: 1fr 320px;
-  gap: 1px; background: var(--border);
-  overflow: hidden; min-height: 0;
-}
-@media (max-width: 700px) {
-  .bottom-row { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-}
+/* ── Link map (創世期↔少年期) ── */
+.link-map{background:var(--bg3);border:1px solid var(--border);border-radius:10px;
+  padding:12px;margin-bottom:16px;font-family:'Share Tech Mono',monospace}
+.link-map-title{font-size:10px;color:var(--gold);letter-spacing:.12em;margin-bottom:8px;text-transform:uppercase}
+.link-row{display:flex;align-items:center;gap:8px;padding:4px 0;
+  border-bottom:1px solid var(--border);font-size:11px}
+.link-row:last-child{border-bottom:none}
+.link-src{color:var(--pink-dim);flex:1}
+.link-arrow{color:var(--fg-dim);font-size:10px}
+.link-dst{color:var(--cyan-dim);flex:1;text-align:right}
+.link-status{font-size:9px;border-radius:4px;padding:1px 6px;border:1px solid;margin-left:6px}
+.link-status.ok{border-color:var(--green);color:var(--green)}
+.link-status.pending{border-color:var(--gold);color:var(--gold)}
 
-.manga-area {
-  background: var(--bg);
-  overflow-y: auto;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 20px 16px;
-}
+/* ── Bottom row: Manga + Sugoroku ── */
+.bottom-row{display:grid;grid-template-columns:1fr 300px;gap:1px;background:var(--border);
+  flex-shrink:0;border-top:1px solid var(--border)}
+@media(max-width:680px){.bottom-row{grid-template-columns:1fr}}
 
-.drop-zone {
-  border: 2px dashed var(--border);
-  border-radius: 14px;
-  width: 100%; max-width: 560px;
-  min-height: 120px;
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column; gap: 8px;
-  transition: border-color .2s, background .2s;
-  margin-bottom: 20px;
-}
-.drop-zone.over { border-color: var(--gold); background: var(--gold-dim); }
-.drop-hint-text {
-  font-family: 'Share Tech Mono', monospace; font-size: 12px;
-  color: var(--fg-dim); letter-spacing: .1em; text-align: center;
-}
-.drop-hint-text span { color: var(--gold); }
+.manga-area{background:var(--bg);padding:16px;overflow-y:auto;max-height:280px}
+.drop-zone{border:2px dashed var(--border);border-radius:12px;min-height:60px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:12px;
+  transition:border-color .2s,background .2s}
+.drop-zone.over{border-color:var(--gold);background:var(--gold-dim)}
+.drop-hint{font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--fg-dim);
+  letter-spacing:.08em;text-align:center}
+.drop-hint span{color:var(--gold)}
+.manga-title-line{font-family:'Noto Serif JP',serif;font-size:12px;color:var(--gold);
+  margin-bottom:8px;text-align:center;display:none}
+.manga-title-line.show{display:block}
+.manga-panels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media(max-width:420px){.manga-panels{grid-template-columns:1fr}}
+.manga-panel{background:#fff;border-radius:6px;overflow:hidden;
+  border:2px solid #111;opacity:0;transform:translateY(8px);
+  transition:opacity .4s,transform .4s;position:relative}
+.manga-panel.show{opacity:1;transform:none}
+.manga-panel canvas{display:block;width:100%}
+.manga-cap{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.85);
+  font-family:'Noto Serif JP',serif;font-size:9px;color:#fff;padding:3px 7px;line-height:1.4}
 
-/* Manga panels */
-.manga-title {
-  font-family: 'Noto Serif JP', serif;
-  font-size: 15px; color: var(--gold); margin-bottom: 14px;
-  text-align: center; letter-spacing: .08em;
-  display: none;
-}
-.manga-title.show { display: block; }
-.manga-panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  width: 100%; max-width: 560px;
-}
-@media (max-width: 480px) { .manga-panels { grid-template-columns: 1fr; } }
-.manga-panel {
-  background: #fff;
-  border-radius: 8px; overflow: hidden;
-  border: 2px solid #111;
-  opacity: 0; transform: translateY(12px);
-  transition: opacity .4s ease, transform .4s ease;
-  position: relative;
-}
-.manga-panel.show { opacity: 1; transform: none; }
-.manga-panel canvas { display: block; width: 100%; }
-.manga-caption {
-  position: absolute; bottom: 0; left: 0; right: 0;
-  background: rgba(0,0,0,.85);
-  font-family: 'Noto Serif JP', serif;
-  font-size: 10px; color: #fff; padding: 4px 8px;
-  line-height: 1.4;
-}
+.sugoroku-col{background:var(--bg2);padding:12px 14px;overflow-y:auto;max-height:280px;min-width:0}
+.sq-title{font-size:10px;letter-spacing:.15em;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin-bottom:10px;text-transform:uppercase}
+.sq-era-block{border-left:2px solid var(--border);padding-left:10px;margin-bottom:4px}
+.sq-era-lbl{font-size:9px;font-family:'Share Tech Mono',monospace;letter-spacing:.1em;
+  margin-bottom:3px;display:flex;align-items:center;gap:5px}
+.sq-row{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:8px}
+.sq{width:32px;height:32px;border-radius:5px;border:1px solid var(--border);background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;font-size:10px;cursor:pointer;
+  font-family:'Share Tech Mono',monospace;color:var(--fg-dim);transition:all .2s;position:relative}
+.sq:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.sq.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);
+  animation:sq-pulse 1.2s ease-in-out infinite}
+@keyframes sq-pulse{0%,100%{box-shadow:0 0 4px var(--gold-dim)}50%{box-shadow:0 0 12px var(--gold)}}
+.sq.ev::after{content:'★';position:absolute;top:-5px;right:-5px;font-size:7px;color:var(--pink);
+  background:var(--bg2);border-radius:50%;width:10px;height:10px;display:flex;align-items:center;justify-content:center}
+.ceo-row{display:flex;gap:8px;margin-top:8px}
+.ceo-box{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:7px;
+  padding:7px;text-align:center;cursor:pointer;transition:border-color .2s}
+.ceo-box:hover{border-color:var(--cyan)}
+.ceo-box canvas{display:block;margin:0 auto}
+.ceo-box-name{font-size:8px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin-top:3px}
+.ceo-box-role{font-size:10px;font-weight:700;margin-top:1px}
+.ceo-box-role.ceo{color:#fff}.ceo-box-role.cio{color:var(--pink)}
+.ceo-mente{font-size:9px;color:var(--gold);font-family:'Share Tech Mono',monospace;margin-top:2px}
+.link-status-line{font-size:9px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;
+  margin-top:8px;border-top:1px solid var(--border);padding-top:6px;line-height:1.5}
+.link-status-line span{color:var(--green)}
 
-/* ── Sugoroku Board ── */
-.sugoroku-col {
-  background: var(--bg2);
-  border-left: 1px solid var(--border);
-  padding: 16px 14px;
-  overflow-y: auto;
-}
-.sugoroku-title {
-  font-size: 10px; letter-spacing: .15em; color: var(--fg-dim);
-  font-family: 'Share Tech Mono', monospace; margin-bottom: 12px;
-  text-transform: uppercase;
-}
-.sugoroku-board { position: relative; }
-.sugoroku-track {
-  display: flex; flex-direction: column; gap: 0;
-}
-.sq-era-block {
-  border-left: 2px solid var(--border);
-  padding: 0 0 0 14px; margin-bottom: 4px;
-}
-.sq-era-label {
-  font-size: 9px; color: var(--fg-dim); letter-spacing: .12em;
-  font-family: 'Share Tech Mono', monospace; text-transform: uppercase;
-  margin-bottom: 4px; margin-left: -14px; padding-left: 10px;
-  border-left: 2px solid; display: inline-block;
-}
-.sq-era-label.c0 { border-left-color: var(--fg-dim);  color: var(--fg-dim);  }
-.sq-era-label.c1 { border-left-color: var(--gold);    color: var(--gold);    }
-.sq-era-label.c2 { border-left-color: var(--pink);    color: var(--pink);    }
-.sq-era-label.c3 { border-left-color: var(--cyan);    color: var(--cyan);    }
-.sq-squares { display: flex; gap: 5px; flex-wrap: wrap; padding-bottom: 10px; }
-.sq {
-  width: 36px; height: 36px; border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg3);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 11px; cursor: pointer; position: relative;
-  transition: border-color .2s, background .2s;
-  font-family: 'Share Tech Mono', monospace; color: var(--fg-dim);
-}
-.sq:hover { border-color: var(--gold); background: var(--gold-dim); color: var(--gold); }
-.sq.active { border-color: var(--gold); background: var(--gold-dim); animation: sq-pulse 1.2s ease-in-out infinite; }
-@keyframes sq-pulse {
-  0%,100% { box-shadow: 0 0 6px var(--gold-dim); }
-  50%      { box-shadow: 0 0 16px var(--gold); }
-}
-.sq.event { border-color: var(--pink-dim); }
-.sq.event::after {
-  content: '★'; position: absolute; top: -5px; right: -5px;
-  font-size: 8px; color: var(--pink); background: var(--bg2);
-  border-radius: 50%; width: 12px; height: 12px;
-  display: flex; align-items: center; justify-content: center;
-}
-
-/* CEO Devices */
-.ceo-row {
-  display: flex; gap: 8px; margin-top: 12px;
-}
-.ceo-device {
-  flex: 1; background: var(--bg3); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px; text-align: center;
-  cursor: pointer; transition: border-color .2s;
-}
-.ceo-device:hover { border-color: var(--cyan); }
-.ceo-device canvas { display: block; margin: 0 auto; }
-.ceo-device-name { font-size: 9px; color: var(--fg-dim); font-family: 'Share Tech Mono', monospace; margin-top: 4px; letter-spacing: .05em; }
-.ceo-device-title { font-size: 10px; font-weight: 700; margin-top: 2px; }
-.ceo-device-title.ceo  { color: #fff; }
-.ceo-device-title.cio  { color: var(--pink); }
-.ceo-mente {
-  font-size: 9px; font-family: 'Share Tech Mono', monospace;
-  color: var(--gold); margin-top: 3px;
-}
-.device-link-line {
-  font-size: 9px; color: var(--fg-dim); font-family: 'Share Tech Mono', monospace;
-  margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px;
-  letter-spacing: .05em;
-}
-.device-link-line span { color: var(--green); }
+/* drag hint row */
+.drag-hint-row{font-size:9px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;
+  letter-spacing:.06em;margin-bottom:0}
+.drag-hint-row span{color:var(--gold)}
 </style>
 
-<!-- HEADER -->
-<div class="hdr">
-  <div class="hdr-logo">FIKU SYS / <span>PPC v2</span></div>
-  <div class="fiku-pill">■ FIKU ACTIVE</div>
-  <div class="era-tags">
-    <span class="era-tag c0">創世期</span>
-    <span class="era-tag c1">養成期</span>
-    <span class="era-tag c2">少年期</span>
-    <span class="era-tag c3">青年期</span>
+<!-- Global top-left lock badge (shows when 創世期 is active) -->
+<div class="page-lock-badge" id="pageLockBadge">
+  <span class="lk">🔒</span>
+  <span>創世期 — FIKU CORE LOCKED</span>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">FIKU SYS / <span>PPC v2</span> — cure-S2-r58</div>
+  <div class="topbar-ver" id="menteDisp">MENTE —.—</div>
+</div>
+
+<!-- ERA NAVIGATION -->
+<div class="era-nav">
+  <div class="era-tab locked" data-era="0" onclick="switchEra(0)">
+    <div class="era-tab-label"><span class="lock-icon">🔒</span>創世期</div>
+    <div class="era-tab-name">Genesis</div>
+  </div>
+  <div class="era-tab active" data-era="1" onclick="switchEra(1)">
+    <div class="era-tab-label">▶ 養成期</div>
+    <div class="era-tab-name">Nurturing</div>
+  </div>
+  <div class="era-tab locked" data-era="2" onclick="switchEra(2)">
+    <div class="era-tab-label"><span class="lock-icon">🔒</span>少年期</div>
+    <div class="era-tab-name">3D AI Model</div>
+  </div>
+  <div class="era-tab locked" data-era="3" onclick="switchEra(3)">
+    <div class="era-tab-label"><span class="lock-icon">🔒</span>青年期</div>
+    <div class="era-tab-name">3D Engine</div>
   </div>
 </div>
 
-<div class="main-wrap">
+<!-- CONTENT AREA -->
+<div class="era-content">
 
-  <!-- CHARACTER COLUMNS -->
-  <div class="char-columns">
-    <!-- ハニーバニー -->
-    <div class="char-col">
-      <div class="char-popup-header">
-        <div class="char-avatar hb">🌸</div>
-        <div>
-          <div class="char-info-name hb">ハニーバニー</div>
-          <div class="char-info-sub">BabyFace · flow · Famidance</div>
-        </div>
-        <div class="fiku-shape circle">◎ CIRCLE</div>
-      </div>
-      <div class="gif-slots">
-        <div class="gif-slot" draggable="true" id="gif-vulcan" data-manga="vulcan"
-             title="ドラッグして漫画を表示">
-          <canvas id="cv-vulcan" width="130" height="100"></canvas>
-          <div class="gif-slot-label">養成期 — VulcanRail<br>T-President × ビッグピンク</div>
-        </div>
-        <div class="gif-slot" draggable="true" id="gif-hb2" data-manga="fairy"
-             title="ドラッグして漫画を表示">
-          <canvas id="cv-hb2" width="130" height="100"></canvas>
-          <div class="gif-slot-label">創世期 — CIRCLE起動<br>ハニーバニー証拠収集</div>
-        </div>
-      </div>
-      <div class="drag-hint">↑ GIFを下のゾーンへ <span>ドラッグ＆ドロップ</span> → 漫画展開</div>
+  <!-- ════ 創世期 (locked) ════ -->
+  <div class="era-panel" id="panel-0">
+    <div class="sec-title" style="color:var(--fg-dim)">🔒 創世期 — FIKU CORE (LOCKED)</div>
+    <p style="font-size:12px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;line-height:1.7;max-width:540px">
+      このエリアはFIKUの性格・思考判断力に値する中核データを格納します。<br>
+      現在はアクセスロック中です。解錠条件: MENTE ≥ 2.288 + CEO承認。
+    </p>
+    <!-- locked GIF slots -->
+    <div class="sec-title">GIFスロット × 5+ — ロック中</div>
+    <div class="gif-grid" style="filter:saturate(.15) brightness(.4);pointer-events:none">
+      <div class="gif-slot locked-slot"><canvas id="cv-g0a" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [0]<span class="gif-slot-link">→ .glb AIアクセス</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-g0b" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [1]<span class="gif-slot-link">→ .gltf AIアクセス</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-g0c" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [2]<span class="gif-slot-link">→ .fbx AIアクセス</span></div></div>
+      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [3]</div>
+      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [4]</div>
+      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [5+]</div>
     </div>
-    <!-- スーパーニンジャ -->
-    <div class="char-col">
-      <div class="char-popup-header">
-        <div class="char-avatar sn">🌀</div>
-        <div>
-          <div class="char-info-name sn">スーパーニンジャ</div>
-          <div class="char-info-sub">NightSafari · freezing · SPIRAL</div>
-        </div>
-        <div class="fiku-shape spiral">◌ SPIRAL</div>
-      </div>
-      <div class="gif-slots">
-        <div class="gif-slot" draggable="true" id="gif-billiard" data-manga="billiard"
-             title="ドラッグして漫画を表示">
-          <canvas id="cv-billiard" width="130" height="100"></canvas>
-          <div class="gif-slot-label">青年期 — デジタルワイン<br>T-President × ノイマン教授</div>
-        </div>
-        <div class="gif-slot" draggable="true" id="gif-sn2" data-manga="spiral"
-             title="ドラッグして漫画を表示">
-          <canvas id="cv-sn2" width="130" height="100"></canvas>
-          <div class="gif-slot-label">少年期 — SPIRAL邂逅<br>スーパーニンジャ潜伏</div>
-        </div>
-      </div>
-      <div class="drag-hint">↑ GIFを下のゾーンへ <span>ドラッグ＆ドロップ</span> → 漫画展開</div>
+    <!-- 創世期 → 少年期 link map -->
+    <div class="sec-title">3Dモデル連携設定 (初期設定済み)</div>
+    <div class="link-map">
+      <div class="link-map-title">創世期 GIF → 少年期 3Dモデル 連携マップ</div>
+      <div class="link-row"><span class="link-src">GIF[0] 養成期VulcanRail</span><span class="link-arrow">──▶</span><span class="link-dst">.glb (AI:READ)</span><span class="link-status ok">初期設定済</span></div>
+      <div class="link-row"><span class="link-src">GIF[1] CIRCLE起動</span><span class="link-arrow">──▶</span><span class="link-dst">.gltf (AI:WRITE)</span><span class="link-status ok">初期設定済</span></div>
+      <div class="link-row"><span class="link-src">GIF[2] デジタルワイン</span><span class="link-arrow">──▶</span><span class="link-dst">.fbx (AI:GENERATE)</span><span class="link-status ok">初期設定済</span></div>
+      <div class="link-row"><span class="link-src">GIF[3] SPIRAL邂逅</span><span class="link-arrow">──▶</span><span class="link-dst">.obj (AI:READ)</span><span class="link-status ok">初期設定済</span></div>
+      <div class="link-row"><span class="link-src">GIF[4+] 未格納</span><span class="link-arrow">──▶</span><span class="link-dst">.usd (AI:PENDING)</span><span class="link-status pending">待機中</span></div>
     </div>
   </div>
 
-  <!-- BOTTOM ROW: Manga + Sugoroku -->
-  <div class="bottom-row">
-
-    <!-- Manga Area -->
-    <div class="manga-area" id="mangaArea">
-      <div class="drop-zone" id="dropZone">
-        <div class="drop-hint-text">
-          <span>GIFスロット</span>をここへドロップ<br>
-          3〜4コマ漫画が展開します
+  <!-- ════ 養成期 (active / initial) ════ -->
+  <div class="era-panel active" id="panel-1">
+    <div class="sec-title" style="color:var(--gold)">▶ 養成期 — GIFスロット (ACTIVE)</div>
+    <!-- Character columns -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px">
+      <!-- ハニーバニー -->
+      <div style="background:var(--bg2);padding:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid var(--pink);background:var(--pink-dim);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🌸</div>
+          <div>
+            <div style="font-weight:700;color:var(--pink);font-size:13px">ハニーバニー</div>
+            <div style="font-size:9px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace">BabyFace · flow · ◎ CIRCLE</div>
+          </div>
         </div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="vulcan"><canvas id="cv-vulcan" width="130" height="100"></canvas><div class="gif-slot-label">養成期 — VulcanRail<span class="gif-slot-link">創世期GIF[0] → .glb</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="fairy"><canvas id="cv-hb2" width="130" height="100"></canvas><div class="gif-slot-label">創世期 — CIRCLE起動<span class="gif-slot-link">創世期GIF[1] → .gltf</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="hb3"><canvas id="cv-hb3" width="130" height="100"></canvas><div class="gif-slot-label">養成期 — AMAGI BEATⅰ<span class="gif-slot-link">創世期GIF[+] → .usd</span></div></div>
+        </div>
+        <div class="drag-hint-row">↑ <span>ドラッグ</span> → 下へドロップ → 漫画展開</div>
       </div>
-      <div class="manga-title" id="mangaTitle"></div>
-      <div class="manga-panels" id="mangaPanels"></div>
-    </div>
-
-    <!-- Sugoroku Sidebar -->
-    <div class="sugoroku-col">
-      <div class="sugoroku-title">双六ボード — CEO連結</div>
-      <div class="sugoroku-track" id="sugorokuTrack"></div>
-
-      <!-- CEO Devices -->
-      <div class="ceo-row">
-        <div class="ceo-device" onclick="pingSq(0)">
-          <canvas id="cv-seahorse" width="50" height="50"></canvas>
-          <div class="ceo-device-name">C.E.O</div>
-          <div class="ceo-device-title ceo">タツノオトシゴ</div>
-          <div class="ceo-mente" id="ceo-mente">MENTE —</div>
+      <!-- スーパーニンジャ -->
+      <div style="background:var(--bg2);padding:12px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <div style="width:38px;height:38px;border-radius:50%;border:2px solid var(--cyan);background:var(--cyan-dim);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🌀</div>
+          <div>
+            <div style="font-weight:700;color:var(--cyan);font-size:13px">スーパーニンジャ</div>
+            <div style="font-size:9px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace">NightSafari · freezing · ◌ SPIRAL</div>
+          </div>
         </div>
-        <div class="ceo-device" onclick="pingSq(1)">
-          <canvas id="cv-clione" width="50" height="50"></canvas>
-          <div class="ceo-device-name">C.I.O</div>
-          <div class="ceo-device-title cio">クリオネ</div>
-          <div class="ceo-mente" id="cio-mente">BPM —</div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="billiard"><canvas id="cv-billiard" width="130" height="100"></canvas><div class="gif-slot-label">青年期 — デジタルワイン<span class="gif-slot-link">創世期GIF[2] → .fbx</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="spiral"><canvas id="cv-sn2" width="130" height="100"></canvas><div class="gif-slot-label">少年期 — SPIRAL邂逅<span class="gif-slot-link">創世期GIF[3] → .obj</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="sn3"><canvas id="cv-sn3" width="130" height="100"></canvas><div class="gif-slot-label">養成期 — 氷結待機<span class="gif-slot-link">創世期GIF[+] → .usd</span></div></div>
         </div>
-      </div>
-      <div class="device-link-line">
-        OS連結: <span id="linkStatus">待機中</span><br>
-        FIKU → sugoroku → CEO maintenance
+        <div class="drag-hint-row">↑ <span style="color:var(--gold)">ドラッグ</span> → 下へドロップ → 漫画展開</div>
       </div>
     </div>
+    <!-- Drop zone + manga -->
+    <div class="drop-zone" id="dropZone">
+      <div class="drop-hint">GIFスロットをここへ <span>ドロップ</span> → 3〜4コマ漫画展開</div>
+    </div>
+    <div class="manga-title-line" id="mangaTitle"></div>
+    <div class="manga-panels" id="mangaPanels"></div>
+  </div>
+
+  <!-- ════ 少年期 (locked) ════ -->
+  <div class="era-panel" id="panel-2">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="font-size:22px">🔒</span>
+      <div>
+        <div class="sec-title" style="margin-bottom:0;color:var(--pink-dim)">少年期 — 3DモデルAIアクセス権限付拡張子</div>
+        <div style="font-size:10px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin-top:3px">解錠条件: 養成期GIF全スロット完走 + MENTE ≥ 2.0</div>
+      </div>
+    </div>
+    <div class="file-grid" style="filter:saturate(.15) brightness(.4);pointer-events:none">
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--pink)"></div><div class="file-card-ext" style="color:var(--cyan)">.glb</div><div class="file-card-name">GL Transmission Format Binary</div><span class="file-card-tag file-card-ai">AI:READ</span><div class="file-card-info">創世記GIF[0]連携<br>Threejs · Babylon.js対応</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--cyan)"></div><div class="file-card-ext" style="color:var(--cyan)">.gltf</div><div class="file-card-name">GL Transmission Format</div><span class="file-card-tag file-card-ai">AI:WRITE</span><div class="file-card-info">創世期GIF[1]連携<br>JSONベース・外部参照</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--gold)"></div><div class="file-card-ext" style="color:var(--gold)">.fbx</div><div class="file-card-name">Filmbox — Autodesk</div><span class="file-card-tag file-card-ai">AI:GENERATE</span><div class="file-card-info">創世期GIF[2]連携<br>アニメーションリグ対応</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--purple)"></div><div class="file-card-ext" style="color:var(--purple)">.obj</div><div class="file-card-name">Wavefront OBJ</div><span class="file-card-tag file-card-ai">AI:READ</span><div class="file-card-info">創世期GIF[3]連携<br>汎用メッシュ形式</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--green)"></div><div class="file-card-ext" style="color:var(--green)">.usd</div><div class="file-card-name">Universal Scene Description</div><span class="file-card-tag file-card-ai">AI:PENDING</span><span class="file-card-tag file-card-link">創世記GIF[4+]</span><div class="file-card-info">Pixar形式 · AR対応</div></div>
+      <div class="file-card" style="border-style:dashed;opacity:.4"><div class="file-card-ext" style="color:var(--fg-dim)">+</div><div class="file-card-name">追加スロット待機</div><div class="file-card-info">養成期GIF追加で解放</div></div>
+    </div>
+  </div>
+
+  <!-- ════ 青年期 (locked) ════ -->
+  <div class="era-panel" id="panel-3">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+      <span style="font-size:22px">🔒</span>
+      <div>
+        <div class="sec-title" style="margin-bottom:0;color:var(--cyan-dim)">青年期 — 複数3D拡張子 / ゲームエンジン形式</div>
+        <div style="font-size:10px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin-top:3px">解錠条件: 少年期3Dモデル全連携 + 双六GOAL到達</div>
+      </div>
+    </div>
+    <div class="file-grid" style="filter:saturate(.15) brightness(.4);pointer-events:none">
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--purple)"></div><div class="file-card-ext" style="color:var(--purple)">.blend</div><div class="file-card-name">Blender ネイティブ形式</div><span class="file-card-tag file-card-blend">Blender</span><div class="file-card-info">マテリアル・リグ・シーン全保存<br>AMAGI QPU トポロジー対応</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--red)"></div><div class="file-card-ext" style="color:var(--red)">.uasset</div><div class="file-card-name">Unreal Engine Asset</div><span class="file-card-tag file-card-engine">UE5</span><div class="file-card-info">Blueprint · Nanite対応<br>HDNA Browser NUI連携</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--green)"></div><div class="file-card-ext" style="color:var(--green)">.glb</div><div class="file-card-name">WebGL / Three.js出力</div><span class="file-card-tag file-card-engine">Runtime</span><div class="file-card-info">FiveM NUI · HDNA Browser<br>リアルタイム描画</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--cyan)"></div><div class="file-card-ext" style="color:var(--cyan)">.fbx</div><div class="file-card-name">FBX エクスポート</div><span class="file-card-tag file-card-engine">UE5/Unity</span><div class="file-card-info">リグ・アニメーション付<br>少年期.fbxからの昇格</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--gold)"></div><div class="file-card-ext" style="color:var(--gold)">.unity</div><div class="file-card-name">Unity Scene / Prefab</div><span class="file-card-tag file-card-engine">Unity</span><div class="file-card-info">C# Script連携<br>VR/AR対応シーン</div></div>
+      <div class="file-card"><div class="file-card-lock-strip" style="background:var(--pink)"></div><div class="file-card-ext" style="color:var(--pink)">.tscn</div><div class="file-card-name">Godot Scene</div><span class="file-card-tag file-card-engine">Godot 4</span><div class="file-card-info">GDScript · VisualShader<br>オープンソース対応</div></div>
+      <div class="file-card" style="border-style:dashed;opacity:.35"><div class="file-card-ext" style="color:var(--fg-dim)">+</div><div class="file-card-name">カスタム形式スロット</div><div class="file-card-info">青年期到達後に解放</div></div>
+    </div>
+  </div>
+
+</div><!-- /era-content -->
+
+<!-- BOTTOM: Manga + Sugoroku (always visible in 養成期) -->
+<div class="bottom-row" id="bottomRow">
+  <div class="manga-area">
+    <div class="drop-zone" id="dropZoneB">
+      <div class="drop-hint" style="font-size:10px">養成期GIFをここへ <span>ドロップ</span> → 漫画</div>
+    </div>
+    <div class="manga-title-line" id="mangaTitleB"></div>
+    <div class="manga-panels" id="mangaPanelsB"></div>
+  </div>
+  <div class="sugoroku-col">
+    <div class="sq-title">双六ボード — CEO連結</div>
+    <div id="sqTrack"></div>
+    <div class="ceo-row">
+      <div class="ceo-box" onclick="advSq(0)">
+        <canvas id="cv-sea" width="44" height="44"></canvas>
+        <div class="ceo-box-name">C.E.O</div>
+        <div class="ceo-box-role ceo">タツノオトシゴ</div>
+        <div class="ceo-mente" id="ceo-m">MENTE —</div>
+      </div>
+      <div class="ceo-box" onclick="advSq(1)">
+        <canvas id="cv-cl" width="44" height="44"></canvas>
+        <div class="ceo-box-name">C.I.O</div>
+        <div class="ceo-box-role cio">クリオネ</div>
+        <div class="ceo-mente" id="cio-m">BPM —</div>
+      </div>
+    </div>
+    <div class="link-status-line">OS連結: <span id="sqLink">待機中</span></div>
   </div>
 </div>
 
 <script>
-/* ══════════════════════════════════════
-   GIF slot canvas animations
-   ══════════════════════════════════════ */
-function makeLoop(fn) {
-  let t = 0, raf;
-  function tick() { fn(t); t += 0.04; raf = requestAnimationFrame(tick); }
-  tick();
-  return () => cancelAnimationFrame(raf);
+/* ══ Era switching ══ */
+function switchEra(n) {
+  document.querySelectorAll('.era-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.era-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.getElementById('pageLockBadge').classList.toggle('show', n===0);
+  document.getElementById('bottomRow').style.display = n===1 ? '' : 'none';
 }
+switchEra(1); // initial
 
-/* -- GIF 1: Vulcan Rail (養成期) -- */
-(function() {
-  const cv = document.getElementById('cv-vulcan');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    const W = cv.width, H = cv.height;
-    c.clearRect(0,0,W,H);
-    // dark bg with grid
-    c.fillStyle = '#050710'; c.fillRect(0,0,W,H);
-    // rail lines
-    c.strokeStyle = '#1a2040'; c.lineWidth = 1;
-    for (let x = 0; x <= W; x += 10) {
-      c.beginPath(); c.moveTo(x,0); c.lineTo(x,H); c.stroke();
-    }
-    // rail track
-    c.strokeStyle = '#3a4a7a'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(0,60); c.lineTo(W,60); c.stroke();
-    c.beginPath(); c.moveTo(0,70); c.lineTo(W,70); c.stroke();
-    // bowling pins along rail
-    for (let i = 0; i < 7; i++) {
-      const px = (i * 20 + (t * 15) % W + W) % W;
-      const py = 56 - Math.sin(t * 2 + i) * 3;
-      c.fillStyle = '#c8d0e8';
-      c.beginPath(); c.ellipse(px, py+6, 3, 5, 0, 0, Math.PI*2); c.fill();
-      c.fillStyle = '#ff9fdf';
-      c.beginPath(); c.arc(px, py, 3.5, 0, Math.PI*2); c.fill();
-    }
-    // T-President youth figure (small)
-    const tx = 40 + Math.sin(t*0.5)*3;
-    // body
-    c.fillStyle = '#ffd580'; c.beginPath(); c.arc(tx, 48, 6, 0, Math.PI*2); c.fill(); // head
-    c.fillStyle = '#1a2a6a'; c.fillRect(tx-5, 55, 10, 10); // body
-    // legs walk
-    const lk = Math.sin(t*4);
-    c.strokeStyle = '#1a2a6a'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(tx-2, 65); c.lineTo(tx-4+lk*3, 72); c.stroke();
-    c.beginPath(); c.moveTo(tx+2, 65); c.lineTo(tx+4-lk*3, 72); c.stroke();
-    // Big Pink Cyborg Vulcans (2 flanking)
-    for (let v = 0; v < 2; v++) {
-      const vx = v === 0 ? tx - 28 : tx + 28;
-      const vy = 44 + Math.sin(t*2+v)*2;
-      // body
-      c.fillStyle = v===0?'#ff9fdf':'#cc70bf';
-      c.fillRect(vx-8, vy-5, 16, 20);
-      // head
-      c.fillStyle = '#e8b4ff';
-      c.fillRect(vx-7, vy-15, 14, 12);
-      // visor
-      c.fillStyle = '#1af0ff';
-      c.fillRect(vx-5, vy-12, 10, 4);
-      // legs
-      const lv = Math.sin(t*4+v*1.5)*3;
-      c.fillStyle = '#8a3faf';
-      c.fillRect(vx-7, vy+15, 5, 8+lv); c.fillRect(vx+2, vy+15, 5, 8-lv);
-      // glow
-      c.shadowColor = '#ff9fdf'; c.shadowBlur = 8;
-      c.strokeStyle = '#ff9fdf'; c.lineWidth = 1;
-      c.strokeRect(vx-8, vy-5, 16, 20);
-      c.shadowBlur = 0;
-    }
-    // era label
-    c.fillStyle = '#ffd58088'; c.font = '7px Share Tech Mono,monospace';
-    c.fillText('養成期', 4, 10);
+/* ══ Canvas loop helper ══ */
+function loop(fn){let t=0;(function tick(){fn(t);t+=0.04;requestAnimationFrame(tick)})()}
+
+/* ══ GIF animations ══ */
+// VulcanRail
+loop(t=>{
+  const cv=document.getElementById('cv-vulcan'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#050710';c.fillRect(0,0,W,H);
+  c.strokeStyle='#1a2040';c.lineWidth=1;
+  for(let x=0;x<=W;x+=10){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}
+  c.strokeStyle='#3a4a7a';c.lineWidth=2;
+  c.beginPath();c.moveTo(0,60);c.lineTo(W,60);c.stroke();
+  c.beginPath();c.moveTo(0,70);c.lineTo(W,70);c.stroke();
+  for(let i=0;i<7;i++){
+    const px=(i*20+(t*15)%W+W)%W,py=56-Math.sin(t*2+i)*3;
+    c.fillStyle='#c8d0e8';c.beginPath();c.ellipse(px,py+6,3,5,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#ff9fdf';c.beginPath();c.arc(px,py,3.5,0,Math.PI*2);c.fill();
+  }
+  const tx=40+Math.sin(t*.5)*3;
+  c.fillStyle='#ffd580';c.beginPath();c.arc(tx,48,6,0,Math.PI*2);c.fill();
+  c.fillStyle='#1a2a6a';c.fillRect(tx-5,55,10,10);
+  const lk=Math.sin(t*4);
+  c.strokeStyle='#1a2a6a';c.lineWidth=2;
+  c.beginPath();c.moveTo(tx-2,65);c.lineTo(tx-4+lk*3,72);c.stroke();
+  c.beginPath();c.moveTo(tx+2,65);c.lineTo(tx+4-lk*3,72);c.stroke();
+  [tx-28,tx+28].forEach((vx,i)=>{
+    const vy=44+Math.sin(t*2+i)*2;
+    c.fillStyle=i===0?'#ff9fdf':'#cc70bf';c.fillRect(vx-8,vy-5,16,20);
+    c.fillStyle='#e8b4ff';c.fillRect(vx-7,vy-15,14,12);
+    c.fillStyle='#1af0ff';c.fillRect(vx-5,vy-12,10,4);
+    c.shadowColor='#ff9fdf';c.shadowBlur=8;
+    c.strokeStyle='#ff9fdf';c.lineWidth=1;c.strokeRect(vx-8,vy-5,16,20);c.shadowBlur=0;
   });
-})();
-
-/* -- GIF 2: Fairy CIRCLE (創世期) -- */
-(function() {
-  const cv = document.getElementById('cv-hb2');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    const W = cv.width, H = cv.height;
-    c.clearRect(0,0,W,H);
-    c.fillStyle = '#05060f'; c.fillRect(0,0,W,H);
-    // CIRCLE FIKU shape
-    const cx = W/2, cy = H/2+5, r = 32;
-    c.strokeStyle = '#ff9fdf'; c.lineWidth = 1.5;
-    c.setLineDash([4,3]); c.globalAlpha = .5;
-    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI*2); c.stroke();
-    c.setLineDash([]); c.globalAlpha = 1;
-    // evidence dots on circle
-    for (let i = 0; i < 6; i++) {
-      const a = (i/6)*Math.PI*2 + t;
-      const ex = cx + Math.cos(a)*r, ey = cy + Math.sin(a)*r;
-      c.fillStyle = i < 3 ? '#ff9fdf' : '#3a1a3a';
-      c.beginPath(); c.arc(ex, ey, 4, 0, Math.PI*2); c.fill();
-    }
-    // HB figure center
-    c.fillStyle = '#ffd580'; c.beginPath(); c.arc(cx, cy-16, 7, 0, Math.PI*2); c.fill(); // head
-    c.fillStyle = '#ff9fdf'; c.fillRect(cx-6, cy-9, 12, 12); // body
-    // sparkles
-    for (let s = 0; s < 5; s++) {
-      const sa = t*2 + s*1.26, sr = 20+Math.sin(t*3+s)*8;
-      const sx = cx+Math.cos(sa)*sr, sy = cy+Math.sin(sa)*sr;
-      c.fillStyle = '#ffd580'; c.font = '8px serif';
-      c.fillText('✦', sx-4, sy+4);
-    }
-    c.fillStyle = '#ff9fdf88'; c.font = '7px Share Tech Mono,monospace';
-    c.fillText('創世期', 4, 10);
+  c.fillStyle='#ffd58088';c.font='7px Share Tech Mono,monospace';c.fillText('養成期',4,10);
+});
+// CIRCLE
+loop(t=>{
+  const cv=document.getElementById('cv-hb2'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#05060f';c.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2+5,r=32;
+  c.strokeStyle='#ff9fdf';c.lineWidth=1.5;c.setLineDash([4,3]);c.globalAlpha=.5;
+  c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();
+  c.setLineDash([]);c.globalAlpha=1;
+  for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2+t,ex=cx+Math.cos(a)*r,ey=cy+Math.sin(a)*r;c.fillStyle=i<3?'#ff9fdf':'#3a1a3a';c.beginPath();c.arc(ex,ey,4,0,Math.PI*2);c.fill();}
+  c.fillStyle='#ffd580';c.beginPath();c.arc(cx,cy-16,7,0,Math.PI*2);c.fill();
+  c.fillStyle='#ff9fdf';c.fillRect(cx-6,cy-9,12,12);
+  for(let s=0;s<5;s++){const sa=t*2+s*1.26,sr=20+Math.sin(t*3+s)*8;c.fillStyle='#ffd580';c.font='8px serif';c.fillText('✦',cx+Math.cos(sa)*sr-4,cy+Math.sin(sa)*sr+4);}
+  c.fillStyle='#ff9fdf88';c.font='7px Share Tech Mono,monospace';c.fillText('創世期',4,10);
+});
+// HB3 (AMAGI BEAT)
+loop(t=>{
+  const cv=document.getElementById('cv-hb3'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#060509';c.fillRect(0,0,W,H);
+  // dance floor grid
+  for(let gx=0;gx<W;gx+=15)for(let gy=0;gy<H;gy+=15){
+    const v=(Math.sin(gx*.1+t)+Math.sin(gy*.1+t*.7))*.5+.5;
+    c.fillStyle=`hsla(${300+gx},60%,${20+v*20}%,.6)`;
+    c.fillRect(gx,gy,14,14);
+  }
+  // HB figure dancing
+  const bx=W/2,by=H*0.5+Math.sin(t*3)*6;
+  c.fillStyle='#ffd580';c.beginPath();c.arc(bx,by-18,8,0,Math.PI*2);c.fill();
+  c.fillStyle='#ff9fdf';c.fillRect(bx-7,by-10,14,13);
+  const ak=Math.sin(t*3)*0.5;
+  c.strokeStyle='#ff9fdf';c.lineWidth=2;
+  c.beginPath();c.moveTo(bx-7,by-6);c.lineTo(bx-14+Math.cos(ak)*6,by+2);c.stroke();
+  c.beginPath();c.moveTo(bx+7,by-6);c.lineTo(bx+14+Math.cos(-ak)*6,by+2);c.stroke();
+  c.fillStyle='#ffd58099';c.font='7px Share Tech Mono,monospace';c.fillText('養成期ⅱ',4,10);
+});
+// Billiard
+loop(t=>{
+  const cv=document.getElementById('cv-billiard'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#06080e';c.fillRect(0,0,W,H);
+  c.fillStyle='#0d3020';c.beginPath();c.roundRect(10,20,W-20,H-30,6);c.fill();
+  c.strokeStyle='#1a5a3a';c.lineWidth=2;c.stroke();
+  [[10,20],[W-10,20],[10,H-10],[W-10,H-10],[W/2,22],[W/2,H-10]].forEach(([px,py])=>{c.fillStyle='#040608';c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();});
+  [{x:65+Math.cos(t*.3)*2,y:55,col:'#fff'},{x:80,y:52,col:'#ff6b7a'},{x:72,y:62,col:'#ffd580'}].forEach(b=>{c.fillStyle=b.col;c.beginPath();c.arc(b.x,b.y,5,0,Math.PI*2);c.fill();});
+  c.save();c.translate(30,65);c.rotate(-0.3+Math.sin(t)*.08);c.strokeStyle='#c8b080';c.lineWidth=2.5;c.beginPath();c.moveTo(0,0);c.lineTo(60,0);c.stroke();c.restore();
+  c.fillStyle='#ffd580';c.beginPath();c.arc(20,30,6,0,Math.PI*2);c.fill();
+  c.fillStyle='#e8c8c0';c.beginPath();c.arc(W-22,30,6,0,Math.PI*2);c.fill();
+  for(let ny=37;ny<48;ny++)for(let nx=W-29;nx<W-15;nx++){c.fillStyle=Math.random()<.15?'#ff9fdf':'#d8d8e8';c.fillRect(nx,ny,1,1);}
+  const wt=Math.sin(t*2)*2;
+  c.strokeStyle='#c8a0d8';c.lineWidth=1;
+  c.beginPath();c.moveTo(W-18+wt,70);c.lineTo(W-24+wt,80);c.lineTo(W-12+wt,80);c.closePath();c.stroke();
+  c.fillStyle='#8a2a5a44';c.fill();
+  for(let d=0;d<4;d++){c.fillStyle=`hsla(${280+d*20},70%,70%,.6)`;c.fillRect(W-22+d*2+wt,73+d,2,1);}
+  c.fillStyle='#7de8e888';c.font='7px Share Tech Mono,monospace';c.fillText('青年期',4,10);
+});
+// Spiral
+loop(t=>{
+  const cv=document.getElementById('cv-sn2'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#040810';c.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2+5;
+  c.strokeStyle='#7de8e8';c.lineWidth=1;c.globalAlpha=.6;
+  c.beginPath();for(let a=0;a<Math.PI*5;a+=.1){const sr=a*5,sx=cx+Math.cos(a+t)*sr,sy=cy+Math.sin(a+t)*sr;a<.1?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.stroke();c.globalAlpha=1;
+  const nx=cx+Math.cos(t*.4)*10,ny=cy+Math.sin(t*.4)*10;
+  c.fillStyle='#1a3a3a';c.beginPath();c.arc(nx,ny-16,6,0,Math.PI*2);c.fill();
+  c.fillStyle='#1a5050';c.fillRect(nx-5,ny-10,10,12);
+  c.strokeStyle='#7de8e8';c.lineWidth=2;
+  c.beginPath();c.moveTo(nx-5,ny-8);c.quadraticCurveTo(nx-14,ny-4,nx-18,ny+2);c.stroke();
+  c.fillStyle='#7de8e888';c.font='7px Share Tech Mono,monospace';c.fillText('少年期',4,10);
+});
+// SN3 (freeze standby)
+loop(t=>{
+  const cv=document.getElementById('cv-sn3'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#030508';c.fillRect(0,0,W,H);
+  // ice crystal pattern
+  const cx=W/2,cy=H/2;
+  c.strokeStyle='#7de8e8';c.lineWidth=1;c.globalAlpha=.4;
+  for(let a=0;a<6;a++){const ang=a*Math.PI/3+t*.2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(ang)*35,cy+Math.sin(ang)*35);c.stroke();}
+  c.globalAlpha=1;
+  // ninja silhouette frozen
+  c.fillStyle='#1a4040';c.beginPath();c.arc(cx,cy-15,8,0,Math.PI*2);c.fill();
+  c.fillStyle='#0a2a2a';c.fillRect(cx-7,cy-7,14,15);
+  // frozen particles
+  for(let p=0;p<8;p++){
+    const pa=(p/8)*Math.PI*2,pr=20+Math.sin(t*.5+p)*4;
+    const px2=cx+Math.cos(pa)*pr,py2=cy+Math.sin(pa)*pr;
+    const alpha=0.3+Math.sin(t*2+p)*.2;
+    c.fillStyle=`rgba(125,232,232,${alpha})`;c.beginPath();c.arc(px2,py2,2,0,Math.PI*2);c.fill();
+  }
+  c.fillStyle='#7de8e888';c.font='7px Share Tech Mono,monospace';c.fillText('養成期ⅱ',4,10);
+});
+// Locked ghost GIFs (창세기)
+['cv-g0a','cv-g0b','cv-g0c'].forEach((id,idx)=>{
+  loop(t=>{
+    const cv=document.getElementById(id); if(!cv)return;
+    const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+    c.clearRect(0,0,W,H);c.fillStyle='#060608';c.fillRect(0,0,W,H);
+    c.fillStyle='#0f1020';c.font='28px serif';
+    c.textAlign='center';c.fillText('🔒',W/2,H/2+10);c.textAlign='left';
+    c.fillStyle='#1a2040';c.font='7px Share Tech Mono,monospace';
+    c.fillText(`創世期 GIF[${idx}]`,4,10);
   });
-})();
+});
+// CEO seahorse
+loop(t=>{
+  const cv=document.getElementById('cv-sea'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#0a0d1a';c.fillRect(0,0,W,H);
+  const sy=H/2+Math.sin(t)*2;
+  c.strokeStyle='#fff';c.lineWidth=2;
+  c.beginPath();c.moveTo(W/2,10);c.bezierCurveTo(W/2+7,15,W/2+7,22,W/2,sy);
+  c.bezierCurveTo(W/2-7,sy+8,W/2-5,sy+16,W/2,sy+15);c.stroke();
+  c.fillStyle='#fff';c.beginPath();c.arc(W/2,10,4,0,Math.PI*2);c.fill();
+  c.fillStyle='#ffd580';c.beginPath();c.moveTo(W/2-4,7);c.lineTo(W/2-2,4);c.lineTo(W/2,7);c.lineTo(W/2+2,4);c.lineTo(W/2+4,7);c.closePath();c.fill();
+});
+// CEO clione
+loop(t=>{
+  const cv=document.getElementById('cv-cl'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#0a0d1a';c.fillRect(0,0,W,H);
+  const cy=H/2+Math.sin(t*1.2)*3;
+  c.fillStyle='rgba(255,120,200,.8)';c.beginPath();c.ellipse(W/2,cy,8,13,0,0,Math.PI*2);c.fill();
+  const wa=Math.sin(t*3)*.4;
+  c.fillStyle='rgba(255,160,220,.5)';
+  c.save();c.translate(W/2,cy-5);c.rotate(-wa);c.beginPath();c.ellipse(-6,0,8,4,Math.PI/4,0,Math.PI*2);c.fill();c.restore();
+  c.save();c.translate(W/2,cy-5);c.rotate(wa);c.beginPath();c.ellipse(6,0,8,4,-Math.PI/4,0,Math.PI*2);c.fill();c.restore();
+  c.fillStyle='#1a0510';c.beginPath();c.arc(W/2-2,cy-6,1.5,0,Math.PI*2);c.fill();
+  c.beginPath();c.arc(W/2+2,cy-6,1.5,0,Math.PI*2);c.fill();
+});
 
-/* -- GIF 3: Billiard (青年期) -- */
-(function() {
-  const cv = document.getElementById('cv-billiard');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    const W = cv.width, H = cv.height;
-    c.clearRect(0,0,W,H);
-    c.fillStyle = '#06080e'; c.fillRect(0,0,W,H);
-    // billiard table felt
-    c.fillStyle = '#0d3020';
-    c.beginPath();
-    c.roundRect(10, 20, W-20, H-30, 6);
-    c.fill();
-    c.strokeStyle = '#1a5a3a'; c.lineWidth = 2;
-    c.stroke();
-    // pocket circles
-    const pockets = [[10,20],[W-10,20],[10,H-10],[W-10,H-10],[W/2,22],[W/2,H-10]];
-    pockets.forEach(([px,py]) => {
-      c.fillStyle = '#040608'; c.beginPath(); c.arc(px,py,5,0,Math.PI*2); c.fill();
-    });
-    // balls
-    const balls = [
-      {x:65+Math.cos(t*0.3)*2, y:55, col:'#fff'},
-      {x:80, y:52, col:'#ff6b7a'},
-      {x:72, y:62, col:'#ffd580'},
-      {x:88, y:60, col:'#7de8e8'},
-    ];
-    balls.forEach(b => {
-      c.fillStyle = b.col; c.beginPath(); c.arc(b.x,b.y,5,0,Math.PI*2); c.fill();
-      c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = .5; c.stroke();
-    });
-    // cue stick anim
-    const cueAngle = -0.3 + Math.sin(t)*0.08;
-    c.save(); c.translate(30, 65); c.rotate(cueAngle);
-    c.strokeStyle = '#c8b080'; c.lineWidth = 2.5;
-    c.beginPath(); c.moveTo(0,0); c.lineTo(60,0); c.stroke();
-    c.restore();
-    // T-President silhouette (left)
-    c.fillStyle = '#ffd580'; c.beginPath(); c.arc(20,30,6,0,Math.PI*2); c.fill();
-    c.fillStyle = '#1a3a7a'; c.fillRect(14,37,12,10);
-    // Professor silhouette (right) — white coat with pink noise
-    const pnx = W-22, pny = 30;
-    c.fillStyle = '#e8c8c0'; c.beginPath(); c.arc(pnx,pny,6,0,Math.PI*2); c.fill();
-    // white coat with pink pixel noise
-    for (let ny = 37; ny < 48; ny++) {
-      for (let nx = pnx-7; nx < pnx+7; nx++) {
-        c.fillStyle = Math.random() < .15 ? '#ff9fdf' : '#d8d8e8';
-        c.fillRect(nx, ny, 1, 1);
-      }
-    }
-    // wine glass
-    const wt = Math.sin(t*2)*2;
-    c.strokeStyle = '#c8a0d8'; c.lineWidth = 1;
-    c.beginPath(); c.moveTo(W-18+wt, 70); c.lineTo(W-24+wt, 80); c.lineTo(W-12+wt, 80);
-    c.closePath(); c.stroke();
-    c.fillStyle = '#8a2a5a44';
-    c.beginPath(); c.moveTo(W-18+wt, 70); c.lineTo(W-24+wt, 80); c.lineTo(W-12+wt, 80);
-    c.closePath(); c.fill();
-    // digital sublitical pattern on wine
-    for (let d = 0; d < 4; d++) {
-      const da = t + d;
-      c.fillStyle = `hsla(${280+d*20}, 70%, 70%, .6)`;
-      c.fillRect(W-22+d*2+wt, 73+d, 2, 1);
-    }
-    c.fillStyle = '#7de8e888'; c.font = '7px Share Tech Mono,monospace';
-    c.fillText('青年期', 4, 10);
-  });
-})();
+/* ══ MENTE ticker ══ */
+setInterval(()=>{
+  const h=new Date().getHours(),m=new Date().getMinutes();
+  const mente=Math.min(((h/12)*1.618+m/60)*.820,2.288).toFixed(3);
+  const bpm=90+Math.floor((m/60)*50);
+  document.getElementById('menteDisp').textContent='MENTE '+mente;
+  document.getElementById('ceo-m').textContent='MENTE '+mente;
+  document.getElementById('cio-m').textContent='BPM '+bpm;
+},1000);
 
-/* -- GIF 4: Spiral (少年期) -- */
-(function() {
-  const cv = document.getElementById('cv-sn2');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    const W = cv.width, H = cv.height;
-    c.clearRect(0,0,W,H);
-    c.fillStyle = '#040810'; c.fillRect(0,0,W,H);
-    // SPIRAL FIKU
-    const cx = W/2, cy = H/2+5;
-    c.strokeStyle = '#7de8e8'; c.lineWidth = 1;
-    c.globalAlpha = .6;
-    c.beginPath();
-    for (let a = 0; a < Math.PI*5; a += 0.1) {
-      const sr = a * 5, sx = cx + Math.cos(a+t)*sr, sy = cy + Math.sin(a+t)*sr;
-      a < 0.1 ? c.moveTo(sx,sy) : c.lineTo(sx,sy);
-    }
-    c.stroke(); c.globalAlpha = 1;
-    // ninja figure
-    const nx = cx + Math.cos(t*0.4)*10, ny = cy + Math.sin(t*0.4)*10;
-    c.fillStyle = '#1a3a3a'; c.beginPath(); c.arc(nx,ny-16,6,0,Math.PI*2); c.fill();
-    c.fillStyle = '#1a5050'; c.fillRect(nx-5,ny-10,10,12);
-    // scarf
-    c.strokeStyle = '#7de8e8'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(nx-5,ny-8); c.quadraticCurveTo(nx-14,ny-4,nx-18,ny+2); c.stroke();
-    c.fillStyle = '#7de8e888'; c.font = '7px Share Tech Mono,monospace';
-    c.fillText('少年期', 4, 10);
-  });
-})();
-
-/* ══════════════════════════════════════
-   CEO canvas (タツノオトシゴ / クリオネ)
-   ══════════════════════════════════════ */
-(function() {
-  const cv = document.getElementById('cv-seahorse');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    c.clearRect(0,0,50,50);
-    c.fillStyle = '#0a0d1a'; c.fillRect(0,0,50,50);
-    // seahorse simplified
-    const sy = 25 + Math.sin(t)*2;
-    c.strokeStyle = '#fff'; c.lineWidth = 2;
-    c.beginPath();
-    c.moveTo(25, 10); c.bezierCurveTo(32,15, 32,22, 25,sy);
-    c.bezierCurveTo(18,sy+8, 20,sy+16, 25,sy+15); c.stroke();
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(25,10,4,0,Math.PI*2); c.fill();
-    // crown
-    c.fillStyle = '#ffd580';
-    c.beginPath(); c.moveTo(21,7); c.lineTo(23,4); c.lineTo(25,7);
-    c.lineTo(27,4); c.lineTo(29,7); c.closePath(); c.fill();
-  });
-})();
-(function() {
-  const cv = document.getElementById('cv-clione');
-  const c = cv.getContext('2d');
-  makeLoop(t => {
-    c.clearRect(0,0,50,50);
-    c.fillStyle = '#0a0d1a'; c.fillRect(0,0,50,50);
-    // clione simplified
-    const cy = 25 + Math.sin(t*1.2)*3;
-    c.fillStyle = 'rgba(255,120,200,.8)';
-    c.beginPath(); c.ellipse(25,cy,8,13,0,0,Math.PI*2); c.fill();
-    // wings
-    const wa = Math.sin(t*3)*0.4;
-    c.fillStyle = 'rgba(255,160,220,.5)';
-    c.save(); c.translate(25,cy-5); c.rotate(-wa);
-    c.beginPath(); c.ellipse(-6,0,8,4,Math.PI/4,0,Math.PI*2); c.fill(); c.restore();
-    c.save(); c.translate(25,cy-5); c.rotate(wa);
-    c.beginPath(); c.ellipse(6,0,8,4,-Math.PI/4,0,Math.PI*2); c.fill(); c.restore();
-    // eyes
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(22,cy-6,2,0,Math.PI*2); c.fill();
-    c.beginPath(); c.arc(28,cy-6,2,0,Math.PI*2); c.fill();
-    c.fillStyle = '#1a0510'; c.beginPath(); c.arc(23,cy-6,1,0,Math.PI*2); c.fill();
-    c.beginPath(); c.arc(29,cy-6,1,0,Math.PI*2); c.fill();
-  });
-})();
-
-/* ══════════════════════════════════════
-   MENTE / BPM ticker
-   ══════════════════════════════════════ */
-setInterval(() => {
-  const h = new Date().getHours(), m = new Date().getMinutes();
-  const phi = 1.618, bonus = 0.820;
-  const mente = Math.min(((h/12)*phi + m/60)*bonus, 2.288).toFixed(3);
-  const bpm = 90 + Math.floor((m/60)*50);
-  document.getElementById('ceo-mente').textContent = 'MENTE ' + mente;
-  document.getElementById('cio-mente').textContent = 'BPM ' + bpm;
-}, 1000);
-
-/* ══════════════════════════════════════
-   Sugoroku Board
-   ══════════════════════════════════════ */
-const ERAS = [
-  { label: '創世期', cls: 'c0', squares: ['S1','S2','S3','★','S4','S5'] },
-  { label: '養成期', cls: 'c1', squares: ['Y1','Y2','★','Y3','Y4','Y5','★'] },
-  { label: '少年期', cls: 'c2', squares: ['N1','N2','N3','N4','★','N5'] },
-  { label: '青年期', cls: 'c3', squares: ['A1','★','A2','A3','A4','A5','GOAL'] },
+/* ══ Sugoroku ══ */
+const ERAS=[
+  {l:'創世期',cls:'#5a6080',sqs:['S1','S2','★','S3','S4']},
+  {l:'養成期',cls:'#ffd580',sqs:['Y1','Y2','★','Y3','Y4','Y5','★']},
+  {l:'少年期',cls:'#ff9fdf',sqs:['N1','N2','★','N3','N4']},
+  {l:'青年期',cls:'#7de8e8',sqs:['A1','★','A2','A3','GOAL']},
 ];
-let activeSqIdx = { era:0, sq:0 };
-function buildBoard() {
-  const track = document.getElementById('sugorokuTrack');
-  ERAS.forEach((era, ei) => {
-    const block = document.createElement('div');
-    block.className = 'sq-era-block';
-    const lbl = document.createElement('div');
-    lbl.className = `sq-era-label ${era.cls}`; lbl.textContent = era.label;
-    block.appendChild(lbl);
-    const row = document.createElement('div');
-    row.className = 'sq-squares';
-    era.squares.forEach((sq, si) => {
-      const el = document.createElement('div');
-      el.className = 'sq' + (sq.startsWith('★') ? ' event' : '') + (sq==='GOAL'?' goal':'');
-      el.textContent = sq === 'GOAL' ? '🏁' : (sq.startsWith('★') ? '★' : sq.replace(/[A-Z]+/,''));
-      el.dataset.era = ei; el.dataset.sq = si;
-      if (ei===0 && si===0) el.classList.add('active');
-      el.addEventListener('click', () => {
+let sqActive={e:1,s:0};
+(function buildSq(){
+  const tr=document.getElementById('sqTrack');
+  ERAS.forEach((era,ei)=>{
+    const blk=document.createElement('div');blk.className='sq-era-block';
+    const lbl=document.createElement('div');lbl.className='sq-era-lbl';
+    lbl.style.color=era.cls;lbl.textContent=era.l;blk.appendChild(lbl);
+    const row=document.createElement('div');row.className='sq-row';
+    era.sqs.forEach((sq,si)=>{
+      const el=document.createElement('div');el.className='sq'+(sq.startsWith('★')?' ev':'');
+      el.textContent=sq==='GOAL'?'🏁':(sq.startsWith('★')?'★':sq.replace(/[A-Z]+/,''));
+      el.style.borderColor=era.cls+'44';
+      if(ei===1&&si===0)el.classList.add('active');
+      el.addEventListener('click',()=>{
         document.querySelectorAll('.sq.active').forEach(e=>e.classList.remove('active'));
-        el.classList.add('active');
-        activeSqIdx = {era:ei, sq:si};
-        linkCeo(ei, sq);
+        el.classList.add('active');sqActive={e:ei,s:si};
+        document.getElementById('sqLink').textContent=`${era.l} ${sq} → ${ei<2?'タツノオトシゴ':'クリオネ'} 連結`;
       });
       row.appendChild(el);
     });
-    block.appendChild(row);
-    track.appendChild(block);
+    blk.appendChild(row);tr.appendChild(blk);
   });
-}
-buildBoard();
-function pingSq(ceoIdx) {
-  const ei = activeSqIdx.era, si = activeSqIdx.sq;
-  const next = ceoIdx === 0 ? si+1 : si+2;
-  document.querySelectorAll('.sq').forEach(el => {
-    if (parseInt(el.dataset.era)===ei && parseInt(el.dataset.sq)===next) {
+})();
+function advSq(ceoIdx){
+  const ei=sqActive.e,ns=sqActive.s+(ceoIdx===0?1:2);
+  document.querySelectorAll('.sq').forEach(el=>{
+    if(parseInt(el.dataset&&el.dataset.e||0)===ei)return;
+  });
+  const all=document.querySelectorAll('.sq-row');
+  if(all[ei]){
+    const sqs=all[ei].querySelectorAll('.sq');
+    if(sqs[ns]){
       document.querySelectorAll('.sq.active').forEach(e=>e.classList.remove('active'));
-      el.classList.add('active');
-      activeSqIdx.sq = next;
-      linkCeo(ei, ERAS[ei].squares[next] || '—');
+      sqs[ns].classList.add('active');sqActive.s=ns;
+      document.getElementById('sqLink').textContent=`${ERAS[ei].l} sq${ns} → ${ei<2?'タツノオトシゴ':'クリオネ'} 連結 ✦`;
     }
-  });
-}
-function linkCeo(ei, sq) {
-  document.getElementById('linkStatus').textContent =
-    `${ERAS[ei].label} ${sq} → ${ei===0||ei===1?'タツノオトシゴ':'クリオネ'} 連結`;
+  }
 }
 
-/* ══════════════════════════════════════
-   Manga panel definitions
-   ══════════════════════════════════════ */
-const MANGA_DATA = {
-  vulcan: {
-    title: '養成期 — ビッグピンクサイボーグバルカン',
-    panels: [
-      { cap: '｢このレール、どこまで続くんだ？｣　T-Presidentは前を向いた。', draw: drawVulcan1 },
-      { cap: 'ビッグピンクサイボーグバルカン達が現れた。静かに、しかし確実に。', draw: drawVulcan2 },
-      { cap: '3人はピンの並ぶレールを歩き始めた。バルカンの足音が共鳴する。', draw: drawVulcan3 },
-      { cap: 'レールの果てに量子ゲートが光る。これが養成期の始まりだった。', draw: drawVulcan4 },
-    ]
-  },
-  billiard: {
-    title: '青年期 — デジタルワインとノイマン教授',
-    panels: [
-      { cap: 'ビリヤード台を挟んで二人は向き合った。', draw: drawBilliard1 },
-      { cap: 'ノイマン教授の白衣にピンクロマンのノイズが滲む。', draw: drawBilliard2 },
-      { cap: 'クリックサブリティカ模様のワインが揺れる。', draw: drawBilliard3 },
-      { cap: 'T-Presidentは笑った。これが青年期の記憶だ。', draw: drawBilliard4 },
-    ]
-  },
-  fairy: {
-    title: '創世期 — ハニーバニーCIRCLE起動',
-    panels: [
-      { cap: '静寂の中でFIKU CIRCLEが浮かび上がった。', draw: drawFairy1 },
-      { cap: 'ハニーバニーは証拠を一つずつ点灯させた。', draw: drawFairy2 },
-      { cap: '三つ目の証拠が輝いた瞬間、フェイズが変わった。', draw: drawFairy3 },
-    ]
-  },
-  spiral: {
-    title: '少年期 — スーパーニンジャ邂逅',
-    panels: [
-      { cap: '少年期のT-Presidentはまだ、ニンジャの存在を知らなかった。', draw: drawSpiral1 },
-      { cap: 'SPIRAL動線が静かに少年の周りを描き始めた。', draw: drawSpiral2 },
-      { cap: '振り返ると、そこには影だけが残っていた。', draw: drawSpiral3 },
-      { cap: '｢いつか、お前と共に戦う｣ — 青年期への伏線。', draw: drawSpiral4 },
-    ]
-  }
+/* ══ Drag & Drop manga ══ */
+const MANGA={
+  vulcan:{title:'養成期 — ビッグピンクサイボーグバルカン×レール',panels:[
+    {cap:'T-Presidentは前を向いた。「このレール、どこまで続くんだ？」',d:dV1},
+    {cap:'ビッグピンクサイボーグバルカン達が現れた。静かに、しかし確実に。',d:dV2},
+    {cap:'3人はピンの並ぶレールを歩き始めた。バルカンの足音が共鳴する。',d:dV3},
+    {cap:'レールの果てに量子ゲートが光る。これが養成期の始まりだった。',d:dV4},
+  ]},
+  billiard:{title:'青年期 — ノイマン教授とデジタルワイン',panels:[
+    {cap:'ビリヤード台を挟んで二人は向き合った。',d:dB1},
+    {cap:'ノイマン教授の白衣にピンクロマンのノイズが滲む。',d:dB2},
+    {cap:'クリックサブリティカ模様のワインが揺れる。',d:dB3},
+    {cap:'T-Presidentは笑った。これが青年期の記憶だ。',d:dB4},
+  ]},
+  fairy:{title:'創世期 — ハニーバニー CIRCLE起動',panels:[
+    {cap:'静寂の中でFIKU CIRCLEが浮かび上がった。',d:dF1},
+    {cap:'ハニーバニーは証拠を一つずつ点灯させた。',d:dF2},
+    {cap:'三つ目の証拠が輝いた瞬間、フェイズが変わった。',d:dF3},
+  ]},
+  spiral:{title:'少年期 — スーパーニンジャ邂逅',panels:[
+    {cap:'少年期のT-Presidentはまだ、ニンジャの存在を知らなかった。',d:dS1},
+    {cap:'SPIRAL動線が静かに少年の周りを描き始めた。',d:dS2},
+    {cap:'振り返ると、そこには影だけが残っていた。',d:dS3},
+    {cap:'「いつか、お前と共に戦う」— 青年期への伏線。',d:dS4},
+  ]},
+  hb3:{title:'養成期ⅱ — ハニーバニー AMAGI BEATフロア',panels:[
+    {cap:'AMAGI BEATのフロアに降り立つハニーバニー。',d:dHB3a},
+    {cap:'BPM108のリズムに合わせてFIKU CIRCLEが展開する。',d:dHB3b},
+    {cap:'証拠カウンターが回転する。養成期の任務は続く。',d:dHB3c},
+  ]},
+  sn3:{title:'養成期ⅱ — スーパーニンジャ氷結待機',panels:[
+    {cap:'スーパーニンジャはフロアに溶け込んだ。氷のように静止する。',d:dSN3a},
+    {cap:'FIKUの形状がSPIRALを描く。待機、そして臨戦。',d:dSN3b},
+    {cap:'「カバー展開完了。トランシーバーON。」',d:dSN3c},
+  ]},
 };
+function sc(cv){const c=cv.getContext('2d');cv.width=cv.offsetWidth||240;cv.height=170;c.fillStyle='#f8f4ee';c.fillRect(0,0,cv.width,cv.height);return[c,cv.width,cv.height];}
+function dV1(cv){const[c,W,H]=sc(cv);for(let i=0;i<8;i++){c.strokeStyle='#ddd';c.lineWidth=1;c.beginPath();c.moveTo(W/2,H*.6);c.lineTo(i*(W/7),H);c.stroke();}for(let i=0;i<5;i++){const px=25+i*32,py=H*.72;c.fillStyle='#eee';c.strokeStyle='#222';c.lineWidth=1;c.beginPath();c.ellipse(px,py+8,5,8,0,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#ff9fdf';c.beginPath();c.arc(px,py,5,0,Math.PI*2);c.fill();c.stroke();}c.fillStyle='#222';c.beginPath();c.arc(W/2,H*.55,8,0,Math.PI*2);c.fill();c.fillStyle='#3a4a9a';c.fillRect(W/2-7,H*.55+9,14,16);c.fillStyle='#333';c.font='bold 8px Noto Serif JP,serif';c.fillText('「このレール…どこまで？」',8,16);}
+function dV2(cv){const[c,W,H]=sc(cv);c.fillStyle='#1a0a2a';c.fillRect(0,H*.4,W,H*.6);[[W*.25,H*.5],[W*.75,H*.5]].forEach(([vx,vy])=>{c.fillStyle='#ff9fdf';c.fillRect(vx-18,vy-30,36,50);c.fillStyle='#e8b4ff';c.fillRect(vx-16,vy-52,32,24);c.fillStyle='#1af0ff';c.fillRect(vx-12,vy-48,24,8);c.shadowColor='#ff9fdf';c.shadowBlur=8;c.strokeStyle='#ff9fdf';c.lineWidth=2;c.strokeRect(vx-18,vy-30,36,50);c.shadowBlur=0;});c.fillStyle='#ffd580';c.font='bold 9px Noto Serif JP,serif';c.fillText('‼ バルカン現る',8,18);c.fillStyle='#ffd580';c.beginPath();c.arc(W/2,H*.72,7,0,Math.PI*2);c.fill();}
+function dV3(cv){const[c,W,H]=sc(cv);for(let i=0;i<12;i++){c.strokeStyle='#ddd';c.lineWidth=1;c.beginPath();c.moveTo(0,i*(H/12));c.lineTo(W,i*(H/12)+5);c.stroke();}[[W*.2,'#ff9fdf'],[W*.5,'#ffd580'],[W*.8,'#ff9fdf']].forEach(([fx,col])=>{c.fillStyle=col+'88';c.fillRect(fx-12,H*.4,24,32);c.fillStyle=col;c.beginPath();c.arc(fx,H*.4-8,9,0,Math.PI*2);c.fill();c.fillStyle='#eee';c.strokeStyle='#222';c.lineWidth=1;c.beginPath();c.ellipse(fx+20,H*.3,4,7,0.5,0,Math.PI*2);c.fill();c.stroke();});c.fillStyle='#222';c.font='bold 8px Noto Serif JP,serif';c.fillText('共鳴する足音。',8,16);}
+function dV4(cv){const[c,W,H]=sc(cv);c.fillStyle='#05020f';c.fillRect(0,0,W,H);const gx=W/2,gy=H*.5,gr=c.createRadialGradient(gx,gy,5,gx,gy,60);gr.addColorStop(0,'#ffffff');gr.addColorStop(.3,'#b87af8');gr.addColorStop(1,'transparent');c.fillStyle=gr;c.fillRect(0,0,W,H);c.strokeStyle='#ffd580';c.lineWidth=3;c.beginPath();c.moveTo(gx-24,H*.72);c.lineTo(gx-24,H*.35);c.arc(gx,H*.35,24,Math.PI,0);c.lineTo(gx+24,H*.72);c.stroke();for(let n=0;n<6;n++){const na=(n/6)*Math.PI*2;c.fillStyle=n%2===0?'#ffd580':'#b87af8';c.beginPath();c.arc(gx+Math.cos(na)*40,H*.5+Math.sin(na)*20,4,0,Math.PI*2);c.fill();}c.fillStyle='#ffd580';c.font='bold 9px Noto Serif JP,serif';c.fillText('養成期の扉。',gx-25,H*.88);}
+function dB1(cv){const[c,W,H]=sc(cv);c.fillStyle='#2a6040';c.fillRect(W*.1,H*.2,W*.8,H*.6);c.strokeStyle='#1a4a30';c.lineWidth=2;c.strokeRect(W*.1,H*.2,W*.8,H*.6);[{x:W*.35,y:H*.45,col:'#fff'},{x:W*.4,y:H*.5,col:'#ff7a8a'},{x:W*.45,y:H*.42,col:'#ffd580'}].forEach(b=>{c.fillStyle=b.col;c.beginPath();c.arc(b.x,b.y,6,0,Math.PI*2);c.fill();});c.fillStyle='#ffd580';c.beginPath();c.arc(W/2,H*.1,8,0,Math.PI*2);c.fill();c.fillStyle='#e8c8c0';c.beginPath();c.arc(W/2,H*.9,8,0,Math.PI*2);c.fill();c.fillStyle='#222';c.font='bold 8px Noto Serif JP,serif';c.fillText('二人はビリヤード台を挟んだ。',8,16);}
+function dB2(cv){const[c,W,H]=sc(cv);c.fillStyle='#e8e8f0';c.fillRect(W*.15,H*.05,W*.7,H*.85);for(let ny=H*.1;ny<H*.85;ny+=2)for(let nx=W*.15;nx<W*.85;nx+=2){if(Math.random()<.07){c.fillStyle=`rgba(255,${120+Math.random()*80},${200+Math.random()*55},.7)`;c.fillRect(nx,ny,2,2);}}c.strokeStyle='#666';c.lineWidth=1.5;c.beginPath();c.moveTo(W*.4,H*.05);c.lineTo(W*.5,H*.3);c.lineTo(W*.6,H*.05);c.stroke();c.fillStyle='#ff9fdf';c.font='bold 9px Noto Serif JP,serif';c.fillText('ピンクロマンの',10,20);c.fillText('ノイズが漂う白衣。',10,32);c.strokeStyle='#222';c.lineWidth=3;c.strokeRect(1,1,W-2,H-2);}
+function dB3(cv){const[c,W,H]=sc(cv);c.fillStyle='#0a0515';c.fillRect(0,0,W,H);const wx=W/2,wy=H*.5;c.strokeStyle='#c8a0d8';c.lineWidth=2;c.beginPath();c.moveTo(wx,wy-30);c.lineTo(wx-25,wy+10);c.lineTo(wx+25,wy+10);c.closePath();const wg=c.createLinearGradient(wx-25,wy-10,wx+25,wy+10);wg.addColorStop(0,'#4a1060');wg.addColorStop(.5,'#8a2080');wg.addColorStop(1,'#2a0840');c.fillStyle=wg;c.fill();c.stroke();for(let d=0;d<20;d++){c.fillStyle=`hsl(${250+d*8},80%,${50+d*2}%)`;c.fillRect(wx-20+d*2.1,wy-20+Math.sin(d)*10,2,2);}c.fillStyle='#c09aff';c.font='bold 8px Noto Serif JP,serif';c.fillText('クリックサブリティカ模様。',5,15);c.fillStyle='#ff9fdf';c.font='7px Share Tech Mono,monospace';c.fillText('digital·wine·sublitical',5,H-8);}
+function dB4(cv){const[c,W,H]=sc(cv);c.fillStyle='#f8f2ee';c.fillRect(0,0,W,H);c.fillStyle='#f4e090';c.beginPath();c.arc(W*.28,H*.4,14,0,Math.PI*2);c.fill();c.strokeStyle='#222';c.lineWidth=1;c.stroke();c.strokeStyle='#222';c.lineWidth=1.5;c.beginPath();c.arc(W*.28,H*.42,8,.2,Math.PI-.2);c.stroke();c.fillStyle='#3a4a9a';c.fillRect(W*.18,H*.55,20,22);c.strokeStyle='#8a6020';c.lineWidth=2;c.beginPath();c.moveTo(W*.35,H*.42);c.lineTo(W*.65,H*.65);c.stroke();c.fillStyle='#e8c0b8';c.beginPath();c.arc(W*.72,H*.4,14,0,Math.PI*2);c.fill();c.strokeStyle='#222';c.lineWidth=1;c.stroke();c.beginPath();c.arc(W*.72,H*.42,8,.2,Math.PI-.2);c.stroke();c.fillStyle='#e8e8f0';c.fillRect(W*.62,H*.55,20,22);for(let n=0;n<8;n++){c.fillStyle='#ff9fdf';c.fillRect(W*.63+Math.random()*18,H*.56+Math.random()*20,2,2);}c.fillStyle='#fff';c.strokeStyle='#222';c.lineWidth=1.5;c.beginPath();c.roundRect(W*.35,H*.08,W*.3,24,8);c.fill();c.stroke();c.fillStyle='#222';c.font='7px Noto Serif JP,serif';c.fillText('これが青年期の記憶だ。',W*.37,H*.08+15);}
+function dF1(cv){const[c,W,H]=sc(cv);c.fillStyle='#05020f';c.fillRect(0,0,W,H);const cx=W/2,cy=H/2;c.strokeStyle='#ff9fdf';c.lineWidth=2;c.globalAlpha=.3;c.beginPath();c.arc(cx,cy,45,0,Math.PI*2);c.stroke();c.globalAlpha=1;for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;c.fillStyle='#1a0a1a';c.strokeStyle='#3a1a3a';c.lineWidth=1;c.beginPath();c.arc(cx+Math.cos(a)*45,cy+Math.sin(a)*45,5,0,Math.PI*2);c.fill();c.stroke();}c.fillStyle='#ff9fdf';c.font='bold 8px Noto Serif JP,serif';c.fillText('静寂。CIRCLE、浮かぶ。',6,15);}
+function dF2(cv){const[c,W,H]=sc(cv);c.fillStyle='#080310';c.fillRect(0,0,W,H);const cx=W/2,cy=H/2;for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;c.fillStyle=i<3?'#ff9fdf':'#2a0a2a';if(i<3){c.shadowColor='#ff9fdf';c.shadowBlur=8;}c.beginPath();c.arc(cx+Math.cos(a)*40,cy+Math.sin(a)*40,6,0,Math.PI*2);c.fill();c.shadowBlur=0;}c.fillStyle='#ffd580';c.beginPath();c.arc(cx,cy-15,7,0,Math.PI*2);c.fill();c.fillStyle='#ff9fdf';c.fillRect(cx-6,cy-8,12,12);c.fillStyle='#ff9fdf';c.font='bold 8px Noto Serif JP,serif';c.fillText('証拠×1…×2…',6,15);}
+function dF3(cv){const[c,W,H]=sc(cv);c.fillStyle='#0a0318';c.fillRect(0,0,W,H);const cx=W/2,cy=H/2,gr=c.createRadialGradient(cx,cy,10,cx,cy,55);gr.addColorStop(0,'rgba(255,159,223,.3)');gr.addColorStop(1,'transparent');c.fillStyle=gr;c.fillRect(0,0,W,H);c.strokeStyle='#ff9fdf';c.lineWidth=2;c.beginPath();c.arc(cx,cy,42,0,Math.PI*2);c.stroke();for(let i=0;i<6;i++){const a=(i/6)*Math.PI*2-Math.PI/2;c.fillStyle='#ff9fdf';c.shadowColor='#ff9fdf';c.shadowBlur=10;c.beginPath();c.arc(cx+Math.cos(a)*42,cy+Math.sin(a)*42,6,0,Math.PI*2);c.fill();c.shadowBlur=0;}c.fillStyle='#ffd580';c.font='bold 9px Noto Serif JP,serif';c.fillText('フェイズが変わった。✦',6,16);}
+function dS1(cv){const[c,W,H]=sc(cv);c.fillStyle='#f4f0ea';c.fillRect(0,0,W,H);c.fillStyle='#f4e090';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.strokeStyle='#222';c.lineWidth=1;c.stroke();c.fillStyle='#222';c.beginPath();c.arc(W/2-4,H*.44,2.5,0,Math.PI*2);c.fill();c.beginPath();c.arc(W/2+4,H*.44,2.5,0,Math.PI*2);c.fill();c.fillStyle='#3a3a7a';c.fillRect(W/2-9,H*.56,18,16);c.strokeStyle='#7de8e8';c.lineWidth=1;c.globalAlpha=.2;c.beginPath();for(let a=0;a<Math.PI*3;a+=.15){const r=a*4,sx=W-30+Math.cos(a)*r*.5,sy=H*.5+Math.sin(a)*r*.3;a<.15?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.stroke();c.globalAlpha=1;c.fillStyle='#222';c.font='bold 8px Noto Serif JP,serif';c.fillText('少年はまだ知らない。',6,16);}
+function dS2(cv){const[c,W,H]=sc(cv);c.fillStyle='#03060f';c.fillRect(0,0,W,H);const cx=W*.4,cy=H*.5;c.strokeStyle='#7de8e8';c.lineWidth=1.5;c.beginPath();for(let a=0;a<Math.PI*6;a+=.08){const r=a*3.5,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;a<.08?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.shadowColor='#7de8e8';c.shadowBlur=6;c.stroke();c.shadowBlur=0;c.fillStyle='#ffd580';c.beginPath();c.arc(cx,cy-10,7,0,Math.PI*2);c.fill();c.fillStyle='#3a3a7a';c.fillRect(cx-6,cy-3,12,12);c.fillStyle='#7de8e8';c.font='bold 8px Noto Serif JP,serif';c.fillText('SPIRAL、描き始めた。',5,15);}
+function dS3(cv){const[c,W,H]=sc(cv);c.fillStyle='#f4f0ea';c.fillRect(0,0,W,H);c.fillStyle='#f4e090';c.beginPath();c.arc(W*.35,H*.45,10,0,Math.PI*2);c.fill();c.strokeStyle='#222';c.lineWidth=1;c.stroke();c.fillStyle='rgba(0,0,0,.8)';c.beginPath();c.ellipse(W*.68,H*.55,18,30,.3,0,Math.PI*2);c.fill();c.strokeStyle='#888';c.lineWidth=.5;for(let i=0;i<8;i++){const sa=(i/8)*Math.PI*2;c.beginPath();c.moveTo(W*.68,H*.55);c.lineTo(W*.68+Math.cos(sa)*40,H*.55+Math.sin(sa)*40);c.stroke();}c.fillStyle='#222';c.font='bold 8px Noto Serif JP,serif';c.fillText('影だけが、残った。',6,16);}
+function dS4(cv){const[c,W,H]=sc(cv);c.fillStyle='#05020e';c.fillRect(0,0,W,H);c.fillStyle='#0f1a2a';c.strokeStyle='#7de8e8';c.lineWidth=1.5;c.beginPath();c.roundRect(W*.1,H*.1,W*.8,H*.4,10);c.fill();c.stroke();c.fillStyle='#7de8e8';c.font='8px Noto Serif JP,serif';c.fillText('「いつか、お前と共に戦う。」',W*.13,H*.28);c.fillStyle='#ff9fdf';c.font='7px Share Tech Mono,monospace';c.fillText('― スーパーニンジャ, 少年期',W*.2,H*.42);c.strokeStyle='#ffd580';c.lineWidth=1;c.setLineDash([2,4]);c.beginPath();c.moveTo(W*.1,H*.6);c.lineTo(W*.9,H*.9);c.stroke();c.setLineDash([]);c.fillStyle='#ffd58088';c.font='7px Share Tech Mono,monospace';c.fillText('→ 青年期への伏線',W*.4,H*.88);}
+function dHB3a(cv){const[c,W,H]=sc(cv);for(let gx=0;gx<W;gx+=15)for(let gy=0;gy<H;gy+=15){c.fillStyle=`hsl(${290+gx*.5},50%,${18+(Math.sin(gx*.12+gy*.08)*.5+.5)*15}%)`;c.fillRect(gx,gy,14,14);}c.fillStyle='#ffd580';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.fillStyle='#ff9fdf';c.fillRect(W/2-8,H*.45+10,16,15);c.fillStyle='#ff9fdf';c.font='bold 8px Noto Serif JP,serif';c.fillText('AMAGI BEATへ降り立つ。',6,15);}
+function dHB3b(cv){const[c,W,H]=sc(cv);c.fillStyle='#060509';c.fillRect(0,0,W,H);const cx=W/2,cy=H/2,r=38;c.strokeStyle='#ff9fdf';c.lineWidth=2;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();for(let i=0;i<8;i++){const a=(i/8)*Math.PI*2;c.fillStyle=i%2===0?'#ff9fdf':'#ff9fdf44';c.beginPath();c.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5,0,Math.PI*2);c.fill();}c.fillStyle='#ffd580';c.font='7px Share Tech Mono,monospace';c.fillText('BPM108 × CIRCLE展開',6,15);}
+function dHB3c(cv){const[c,W,H]=sc(cv);c.fillStyle='#f8f4ee';c.fillRect(0,0,W,H);c.fillStyle='#ff9fdf';c.font='bold 32px serif';c.textAlign='center';c.fillText('×3',W/2,H*.5);c.textAlign='left';c.fillStyle='#222';c.font='bold 9px Noto Serif JP,serif';c.fillText('証拠カウンター回転。',8,20);c.fillStyle='#5a6080';c.font='7px Share Tech Mono,monospace';c.fillText('養成期の任務は続く…',8,H-10);}
+function dSN3a(cv){const[c,W,H]=sc(cv);c.fillStyle='#030508';c.fillRect(0,0,W,H);c.fillStyle='#1a4040';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.fillStyle='#0a2a2a';c.fillRect(W/2-8,H*.45+10,16,15);for(let p=0;p<12;p++){const pa=(p/12)*Math.PI*2,pr=28;c.fillStyle='rgba(125,232,232,.4)';c.beginPath();c.arc(W/2+Math.cos(pa)*pr,H*.45+10+Math.sin(pa)*pr,2.5,0,Math.PI*2);c.fill();}c.fillStyle='#7de8e888';c.font='bold 8px Noto Serif JP,serif';c.fillText('フロアに溶け込む。',6,15);}
+function dSN3b(cv){const[c,W,H]=sc(cv);c.fillStyle='#040810';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.55;c.strokeStyle='#7de8e8';c.lineWidth=1;c.beginPath();for(let a=0;a<Math.PI*6;a+=.1){const r=a*3,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;a<.1?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.stroke();c.fillStyle='#7de8e8';c.font='bold 8px Noto Serif JP,serif';c.fillText('SPIRAL形成。待機、臨戦。',6,15);}
+function dSN3c(cv){const[c,W,H]=sc(cv);c.fillStyle='#030610';c.fillRect(0,0,W,H);c.fillStyle='#0f2a2a';c.strokeStyle='#7de8e8';c.lineWidth=1.5;c.beginPath();c.roundRect(W*.08,H*.2,W*.84,H*.45,10);c.fill();c.stroke();c.fillStyle='#7de8e8';c.font='8px Noto Serif JP,serif';c.fillText('「カバー展開完了。',W*.12,H*.37);c.fillText('トランシーバーON。」',W*.12,H*.52);c.fillStyle='#ffd580';c.font='7px Share Tech Mono,monospace';c.fillText('ninja:coverChanged → ACTIVE',W*.12,H*.78);}
 
-/* ── Manga drawing functions ── */
-function setupMangaCtx(cv) {
-  const c = cv.getContext('2d');
-  cv.width = cv.offsetWidth || 250; cv.height = 180;
-  c.fillStyle = '#f8f4ee'; c.fillRect(0,0,cv.width,cv.height);
-  return [c, cv.width, cv.height];
-}
-
-function drawVulcan1(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  // horizon perspective
-  c.strokeStyle = '#222'; c.lineWidth = 1;
-  for (let i = 0; i < 8; i++) {
-    c.beginPath(); c.moveTo(W/2, H*0.6);
-    c.lineTo(i*(W/7), H); c.stroke();
-  }
-  c.fillStyle = '#222'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('レール…', 10, 20);
-  // bowling pins
-  for (let i = 0; i < 5; i++) {
-    const px = 30 + i*32, py = H*0.72;
-    c.fillStyle = '#eee'; c.strokeStyle = '#222'; c.lineWidth = 1;
-    c.beginPath(); c.ellipse(px,py+8,5,8,0,0,Math.PI*2); c.fill(); c.stroke();
-    c.beginPath(); c.arc(px,py,5,0,Math.PI*2); c.fill(); c.stroke();
-    c.fillStyle = '#ff9fdf'; c.beginPath(); c.arc(px,py,2.5,0,Math.PI*2); c.fill();
-  }
-  // T-President back view
-  c.fillStyle = '#222'; c.beginPath(); c.arc(W/2,H*0.55,8,0,Math.PI*2); c.fill();
-  c.fillStyle = '#3a4a9a'; c.fillRect(W/2-7,H*0.55+9,14,16);
-  c.strokeStyle = '#888'; c.lineWidth = .5; c.font = '7px serif';
-  for (let i=0;i<30;i++) {
-    c.fillStyle='#aaa'; c.fillRect(Math.random()*W, Math.random()*H, 1, 1);
-  }
-}
-function drawVulcan2(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#1a0a2a';
-  c.fillRect(0,H*0.4,W,H*0.6);
-  // two big pink vulcans
-  [[W*0.25, H*0.5],[W*0.75, H*0.5]].forEach(([vx,vy],i) => {
-    c.fillStyle = '#ff9fdf';
-    c.fillRect(vx-18,vy-30,36,50);
-    c.fillStyle = '#e8b4ff';
-    c.fillRect(vx-16,vy-52,32,24);
-    c.fillStyle = '#1af0ff';
-    c.fillRect(vx-12,vy-48,24,8);
-    c.strokeStyle = '#ff9fdf'; c.lineWidth = 2;
-    c.strokeRect(vx-18,vy-30,36,50);
-    c.shadowColor='#ff9fdf'; c.shadowBlur=8; c.stroke(); c.shadowBlur=0;
-  });
-  c.fillStyle = '#ffd580'; c.font = 'bold 9px Noto Serif JP,serif';
-  c.fillText('‼ バルカン現る', 8, 18);
-  // T-President small center
-  c.fillStyle = '#ffd580'; c.beginPath(); c.arc(W/2,H*0.72,7,0,Math.PI*2); c.fill();
-  c.fillStyle = '#2a3a7a'; c.fillRect(W/2-6,H*0.72+7,12,12);
-  c.fillStyle = '#fff'; c.font = '6px serif';
-  c.fillText('!', W/2-2, H*0.72+5);
-}
-function drawVulcan3(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  // walking scene with motion lines
-  c.fillStyle = '#f0ede8'; c.fillRect(0,0,W,H);
-  // motion lines
-  c.strokeStyle = '#ddd'; c.lineWidth = 1;
-  for (let i=0;i<12;i++) {
-    c.beginPath(); c.moveTo(0,i*(H/12)); c.lineTo(W,i*(H/12)+5); c.stroke();
-  }
-  // three figures walking
-  const figs = [[W*0.2,'#ff9fdf'],[W*0.5,'#ffd580'],[W*0.8,'#ff9fdf']];
-  figs.forEach(([fx,col]) => {
-    c.fillStyle = col==='#ffd580'?'#f4e090':col+'88';
-    c.fillRect(fx-12,H*0.4,24,32);
-    c.fillStyle = col; c.beginPath(); c.arc(fx,H*0.4-8,9,0,Math.PI*2); c.fill();
-    // pin flying
-    c.fillStyle = '#eee'; c.strokeStyle = '#222'; c.lineWidth = 1;
-    c.beginPath(); c.ellipse(fx+20,H*0.3,4,7,0.5,0,Math.PI*2); c.fill(); c.stroke();
-  });
-  c.fillStyle = '#222'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('共鳴する足音。', 8, 16);
-}
-function drawVulcan4(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#05020f'; c.fillRect(0,0,W,H);
-  // quantum gate glow
-  const gx = W/2, gy = H*0.5;
-  const grad = c.createRadialGradient(gx,gy,5,gx,gy,60);
-  grad.addColorStop(0,'#ffffff'); grad.addColorStop(.3,'#b87af8'); grad.addColorStop(1,'transparent');
-  c.fillStyle = grad; c.fillRect(0,0,W,H);
-  // gate arch
-  c.strokeStyle = '#ffd580'; c.lineWidth = 3;
-  c.beginPath(); c.moveTo(gx-24,H*0.72); c.lineTo(gx-24,H*0.35);
-  c.arc(gx,H*0.35,24,Math.PI,0); c.lineTo(gx+24,H*0.72); c.stroke();
-  // QPU nodes
-  for (let n=0;n<6;n++) {
-    const na = (n/6)*Math.PI*2;
-    c.fillStyle = n%2===0?'#ffd580':'#b87af8';
-    c.beginPath(); c.arc(gx+Math.cos(na)*40, H*0.5+Math.sin(na)*20, 4, 0, Math.PI*2); c.fill();
-  }
-  c.fillStyle = '#ffd580'; c.font = 'bold 9px Noto Serif JP,serif';
-  c.fillText('養成期の扉。', gx-30, H*0.88);
-}
-
-function drawBilliard1(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  // billiard table top view
-  c.fillStyle = '#2a6040'; c.fillRect(W*0.1,H*0.2,W*0.8,H*0.6);
-  c.strokeStyle = '#1a4a30'; c.lineWidth = 2; c.strokeRect(W*0.1,H*0.2,W*0.8,H*0.6);
-  // center line
-  c.strokeStyle = '#3a7050'; c.lineWidth = 1; c.setLineDash([4,4]);
-  c.beginPath(); c.moveTo(W/2,H*0.2); c.lineTo(W/2,H*0.8); c.stroke();
-  c.setLineDash([]);
-  // balls
-  [[W*0.35,H*0.45,'#fff'],[W*0.4,H*0.5,'#ff7a8a'],[W*0.45,H*0.42,'#ffd580']].forEach(([bx,by,bc]) => {
-    c.fillStyle=bc; c.beginPath(); c.arc(bx,by,6,0,Math.PI*2); c.fill();
-    c.strokeStyle='#000'; c.lineWidth=.5; c.stroke();
-  });
-  // figures top/bottom
-  c.fillStyle='#ffd580'; c.beginPath(); c.arc(W/2,H*0.1,8,0,Math.PI*2); c.fill();
-  c.fillStyle='#e8c8c0'; c.beginPath(); c.arc(W/2,H*0.9,8,0,Math.PI*2); c.fill();
-  c.fillStyle='#222'; c.font='bold 8px Noto Serif JP,serif';
-  c.fillText('二人はビリヤード台を挟んだ。', 8, 16);
-}
-function drawBilliard2(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#f8f4ee'; c.fillRect(0,0,W,H);
-  // white coat with pink noise close-up
-  c.fillStyle = '#e8e8f0'; c.fillRect(W*0.15, H*0.05, W*0.7, H*0.85);
-  // pixel pink noise on coat
-  for (let ny=H*0.1; ny<H*0.85; ny+=2) {
-    for (let nx=W*0.15; nx<W*0.85; nx+=2) {
-      if (Math.random() < 0.07) {
-        c.fillStyle = `rgba(255,${120+Math.random()*80},${200+Math.random()*55},.7)`;
-        c.fillRect(nx,ny,2,2);
-      }
-    }
-  }
-  // collar
-  c.strokeStyle = '#666'; c.lineWidth = 1.5;
-  c.beginPath(); c.moveTo(W*0.4,H*0.05); c.lineTo(W*0.5,H*0.3); c.lineTo(W*0.6,H*0.05); c.stroke();
-  // label
-  c.fillStyle = '#ff9fdf'; c.font = 'bold 9px Noto Serif JP,serif';
-  c.fillText('ピンクロマンの', 10, 20);
-  c.fillText('ノイズが漂う白衣。', 10, 32);
-  // frame border manga style
-  c.strokeStyle = '#222'; c.lineWidth = 3; c.strokeRect(1,1,W-2,H-2);
-}
-function drawBilliard3(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#0a0515'; c.fillRect(0,0,W,H);
-  // wine glass large
-  const wx = W/2, wy = H*0.5;
-  c.strokeStyle = '#c8a0d8'; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(wx,wy-30); c.lineTo(wx-25,wy+10); c.lineTo(wx+25,wy+10); c.closePath(); c.stroke();
-  c.fillStyle = 'rgba(100,20,80,.7)'; c.fill();
-  c.beginPath(); c.moveTo(wx-25,wy+10); c.lineTo(wx-10,wy+30); c.lineTo(wx+10,wy+30); c.lineTo(wx+25,wy+10); c.stroke();
-  // digital sublitical pattern IN the wine
-  const wineGrad = c.createLinearGradient(wx-25,wy-10,wx+25,wy+10);
-  wineGrad.addColorStop(0,'#4a1060'); wineGrad.addColorStop(.5,'#8a2080'); wineGrad.addColorStop(1,'#2a0840');
-  c.fillStyle = wineGrad;
-  c.beginPath(); c.moveTo(wx,wy-30); c.lineTo(wx-25,wy+10); c.lineTo(wx+25,wy+10); c.closePath(); c.fill();
-  // pixel pattern inside wine
-  for (let d=0;d<20;d++) {
-    c.fillStyle = `hsl(${250+d*8},80%,${50+d*2}%)`;
-    c.fillRect(wx-20+d*2.1, wy-20+Math.sin(d)*10, 2, 2);
-  }
-  c.fillStyle = '#c09aff'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('クリックサブリティカ模様。', 5, 15);
-  c.fillStyle = '#ff9fdf'; c.font = '7px Share Tech Mono,monospace';
-  c.fillText('digital·wine·sublitical', 5, H-8);
-}
-function drawBilliard4(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#f8f2ee'; c.fillRect(0,0,W,H);
-  // two figures laughing, cue sticks
-  // T-President (left)
-  c.fillStyle = '#f4e090'; c.beginPath(); c.arc(W*0.28,H*0.4,14,0,Math.PI*2); c.fill();
-  c.strokeStyle = '#222'; c.lineWidth = 1; c.stroke();
-  // laugh expression
-  c.strokeStyle = '#222'; c.lineWidth = 1.5;
-  c.beginPath(); c.arc(W*0.28,H*0.42,8,0.2,Math.PI-0.2); c.stroke();
-  c.fillStyle = '#3a4a9a'; c.fillRect(W*0.18,H*0.55,20,22);
-  // cue
-  c.strokeStyle = '#8a6020'; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(W*0.35,H*0.42); c.lineTo(W*0.65,H*0.65); c.stroke();
-  // Professor (right)
-  c.fillStyle = '#e8c0b8'; c.beginPath(); c.arc(W*0.72,H*0.4,14,0,Math.PI*2); c.fill();
-  c.strokeStyle = '#222'; c.lineWidth = 1; c.stroke();
-  c.beginPath(); c.arc(W*0.72,H*0.42,8,0.2,Math.PI-0.2); c.stroke();
-  // white coat on prof
-  c.fillStyle = '#e8e8f0'; c.fillRect(W*0.62,H*0.55,20,22);
-  for (let n=0;n<8;n++) {
-    c.fillStyle='#ff9fdf'; c.fillRect(W*0.63+Math.random()*18,H*0.56+Math.random()*20,2,2);
-  }
-  // speech bubble
-  c.fillStyle = '#fff'; c.strokeStyle = '#222'; c.lineWidth = 1.5;
-  c.beginPath(); c.roundRect(W*0.4,H*0.08,W*0.3,24,8); c.fill(); c.stroke();
-  c.fillStyle = '#222'; c.font = '7px Noto Serif JP,serif';
-  c.fillText('これが青年期の記憶だ。', W*0.41, H*0.08+15);
-}
-
-function drawFairy1(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#05020f'; c.fillRect(0,0,W,H);
-  // empty circle in darkness
-  const cx=W/2,cy=H/2;
-  c.strokeStyle = '#ff9fdf'; c.lineWidth = 2; c.globalAlpha = .3;
-  c.beginPath(); c.arc(cx,cy,45,0,Math.PI*2); c.stroke();
-  c.globalAlpha = 1;
-  // 6 unlit nodes
-  for (let i=0;i<6;i++) {
-    const a = (i/6)*Math.PI*2 - Math.PI/2;
-    c.fillStyle = '#1a0a1a'; c.strokeStyle = '#3a1a3a'; c.lineWidth = 1;
-    c.beginPath(); c.arc(cx+Math.cos(a)*45,cy+Math.sin(a)*45,5,0,Math.PI*2); c.fill(); c.stroke();
-  }
-  c.fillStyle = '#ff9fdf'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('静寂。CIRCLE、浮かぶ。', 6, 15);
-}
-function drawFairy2(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#080310'; c.fillRect(0,0,W,H);
-  const cx=W/2,cy=H/2;
-  // lit nodes one by one
-  for (let i=0;i<6;i++) {
-    const a = (i/6)*Math.PI*2 - Math.PI/2;
-    c.fillStyle = i<3?'#ff9fdf':'#2a0a2a';
-    c.beginPath(); c.arc(cx+Math.cos(a)*40,cy+Math.sin(a)*40,6,0,Math.PI*2); c.fill();
-    if (i<3) { c.shadowColor='#ff9fdf'; c.shadowBlur=8; c.fill(); c.shadowBlur=0; }
-  }
-  // HB figure
-  c.fillStyle = '#ffd580'; c.beginPath(); c.arc(cx,cy-15,7,0,Math.PI*2); c.fill();
-  c.fillStyle = '#ff9fdf'; c.fillRect(cx-6,cy-8,12,12);
-  c.fillStyle = '#ff9fdf'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('証拠×1…×2…', 6, 15);
-}
-function drawFairy3(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#0a0318'; c.fillRect(0,0,W,H);
-  const cx=W/2,cy=H/2;
-  // all nodes lit, full circle glow
-  const grad = c.createRadialGradient(cx,cy,10,cx,cy,55);
-  grad.addColorStop(0,'rgba(255,159,223,.3)'); grad.addColorStop(1,'transparent');
-  c.fillStyle = grad; c.fillRect(0,0,W,H);
-  c.strokeStyle = '#ff9fdf'; c.lineWidth = 2;
-  c.beginPath(); c.arc(cx,cy,42,0,Math.PI*2); c.stroke();
-  for (let i=0;i<6;i++) {
-    const a=(i/6)*Math.PI*2-Math.PI/2;
-    c.fillStyle='#ff9fdf'; c.shadowColor='#ff9fdf'; c.shadowBlur=10;
-    c.beginPath(); c.arc(cx+Math.cos(a)*42,cy+Math.sin(a)*42,6,0,Math.PI*2); c.fill(); c.shadowBlur=0;
-  }
-  c.fillStyle = '#ffd580'; c.font = 'bold 9px Noto Serif JP,serif';
-  c.fillText('フェイズが変わった。✦', 6, 16);
-}
-
-function drawSpiral1(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#f4f0ea'; c.fillRect(0,0,W,H);
-  // young T-President (smaller)
-  c.fillStyle = '#f4e090'; c.beginPath(); c.arc(W/2,H*0.45,10,0,Math.PI*2); c.fill();
-  c.strokeStyle = '#222'; c.lineWidth = 1; c.stroke();
-  // wide eyes
-  c.fillStyle = '#222'; c.beginPath(); c.arc(W/2-4,H*0.44,2.5,0,Math.PI*2); c.fill();
-  c.beginPath(); c.arc(W/2+4,H*0.44,2.5,0,Math.PI*2); c.fill();
-  c.fillStyle = '#3a3a7a'; c.fillRect(W/2-9,H*0.56,18,16);
-  // shadow hint of spiral far right
-  c.strokeStyle = '#7de8e8'; c.lineWidth = 1; c.globalAlpha=.2;
-  c.beginPath(); for (let a=0;a<Math.PI*3;a+=.15) { const r=a*4,sx=W-30+Math.cos(a)*r*0.5,sy=H*0.5+Math.sin(a)*r*0.3; a<.15?c.moveTo(sx,sy):c.lineTo(sx,sy); }
-  c.stroke(); c.globalAlpha=1;
-  c.fillStyle = '#222'; c.font = 'bold 8px Noto Serif JP,serif'; c.fillText('少年はまだ知らない。', 6, 16);
-}
-function drawSpiral2(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#03060f'; c.fillRect(0,0,W,H);
-  // spiral tightening around figure
-  const cx=W*0.4,cy=H*0.5;
-  c.strokeStyle = '#7de8e8'; c.lineWidth = 1.5;
-  c.beginPath(); for (let a=0;a<Math.PI*6;a+=.08) { const r=a*3.5,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r; a<.08?c.moveTo(sx,sy):c.lineTo(sx,sy); }
-  c.shadowColor='#7de8e8'; c.shadowBlur=6; c.stroke(); c.shadowBlur=0;
-  // small figure inside
-  c.fillStyle = '#ffd580'; c.beginPath(); c.arc(cx,cy-10,7,0,Math.PI*2); c.fill();
-  c.fillStyle = '#3a3a7a'; c.fillRect(cx-6,cy-3,12,12);
-  c.fillStyle = '#7de8e8'; c.font = 'bold 8px Noto Serif JP,serif';
-  c.fillText('SPIRAL、描き始めた。', 5, 15);
-}
-function drawSpiral3(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#f4f0ea'; c.fillRect(0,0,W,H);
-  // T-President turned, sees only shadow
-  c.fillStyle = '#f4e090'; c.beginPath(); c.arc(W*0.35,H*0.45,10,0,Math.PI*2); c.fill();
-  c.strokeStyle = '#222'; c.lineWidth = 1; c.stroke();
-  // shadow on right
-  c.fillStyle = 'rgba(0,0,0,.8)';
-  c.beginPath(); c.ellipse(W*0.68,H*0.55,18,30,0.3,0,Math.PI*2); c.fill();
-  // speed lines from shadow
-  c.strokeStyle = '#888'; c.lineWidth = .5;
-  for (let i=0;i<8;i++) { const sa = (i/8)*Math.PI*2; c.beginPath(); c.moveTo(W*0.68,H*0.55); c.lineTo(W*0.68+Math.cos(sa)*40,H*0.55+Math.sin(sa)*40); c.stroke(); }
-  c.fillStyle = '#222'; c.font = 'bold 8px Noto Serif JP,serif'; c.fillText('影だけが、残った。', 6, 16);
-}
-function drawSpiral4(cv) {
-  const [c,W,H] = setupMangaCtx(cv);
-  c.fillStyle = '#05020e'; c.fillRect(0,0,W,H);
-  // speech bubble from darkness
-  c.fillStyle = '#0f1a2a'; c.strokeStyle = '#7de8e8'; c.lineWidth = 1.5;
-  c.beginPath(); c.roundRect(W*0.1,H*0.1,W*0.8,H*0.4,10); c.fill(); c.stroke();
-  // text
-  c.fillStyle = '#7de8e8'; c.font = '8px Noto Serif JP,serif';
-  c.fillText('｢いつか、お前と共に戦う。｣', W*0.13, H*0.28);
-  c.fillStyle = '#ff9fdf'; c.font = '7px Share Tech Mono,monospace';
-  c.fillText('― スーパーニンジャ, 少年期', W*0.2, H*0.42);
-  // foreshadow line
-  c.strokeStyle = '#ffd580'; c.lineWidth = 1; c.setLineDash([2,4]);
-  c.beginPath(); c.moveTo(W*0.1,H*0.6); c.lineTo(W*0.9,H*0.9); c.stroke();
-  c.setLineDash([]);
-  c.fillStyle = '#ffd58088'; c.font = '7px Share Tech Mono,monospace';
-  c.fillText('→ 青年期への伏線', W*0.4, H*0.88);
-}
-
-/* ══════════════════════════════════════
-   Drag & Drop
-   ══════════════════════════════════════ */
-let draggedManga = null;
-
-document.querySelectorAll('.gif-slot').forEach(slot => {
-  slot.addEventListener('dragstart', e => {
-    draggedManga = slot.dataset.manga;
-    slot.classList.add('dragging');
-    e.dataTransfer.setData('text/plain', draggedManga);
-    e.dataTransfer.effectAllowed = 'copy';
-  });
-  slot.addEventListener('dragend', () => slot.classList.remove('dragging'));
+let draggedKey=null;
+document.querySelectorAll('.gif-slot[data-manga]').forEach(sl=>{
+  sl.addEventListener('dragstart',e=>{draggedKey=sl.dataset.manga;sl.classList.add('dragging');e.dataTransfer.setData('text',draggedKey);e.dataTransfer.effectAllowed='copy';});
+  sl.addEventListener('dragend',()=>sl.classList.remove('dragging'));
+  sl.addEventListener('touchstart',()=>{draggedKey=sl.dataset.manga;},{passive:true});
 });
-
-const dz = document.getElementById('dropZone');
-dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
-dz.addEventListener('dragleave', () => dz.classList.remove('over'));
-dz.addEventListener('drop', e => {
-  e.preventDefault(); dz.classList.remove('over');
-  const key = e.dataTransfer.getData('text/plain') || draggedManga;
-  if (key && MANGA_DATA[key]) showManga(key);
+[document.getElementById('dropZone'),document.getElementById('dropZoneB')].forEach(dz=>{
+  if(!dz)return;
+  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');const k=e.dataTransfer.getData('text')||draggedKey;if(k&&MANGA[k])showManga(k);});
 });
+document.getElementById('mangaArea')?.addEventListener('touchend',()=>{if(draggedKey&&MANGA[draggedKey]){showManga(draggedKey);draggedKey=null;}});
 
-function showManga(key) {
-  const data = MANGA_DATA[key];
-  const titleEl = document.getElementById('mangaTitle');
-  const panelsEl = document.getElementById('mangaPanels');
-  titleEl.textContent = data.title; titleEl.classList.add('show');
-  panelsEl.innerHTML = '';
-  data.panels.forEach((p, i) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'manga-panel';
-    const cv = document.createElement('canvas');
-    cv.style.width = '100%'; cv.height = 180;
-    const cap = document.createElement('div');
-    cap.className = 'manga-caption'; cap.textContent = p.cap;
-    wrap.appendChild(cv); wrap.appendChild(cap);
-    panelsEl.appendChild(wrap);
-    setTimeout(() => {
-      cv.width = cv.offsetWidth || 250;
-      p.draw(cv);
-      wrap.classList.add('show');
-    }, i * 220);
+function showManga(key){
+  const data=MANGA[key];
+  ['mangaTitle','mangaTitleB'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=data.title;el.classList.add('show');}});
+  ['mangaPanels','mangaPanelsB'].forEach(id=>{
+    const el=document.getElementById(id);if(!el)return;
+    el.innerHTML='';
+    data.panels.forEach((p,i)=>{
+      const wrap=document.createElement('div');wrap.className='manga-panel';
+      const cv=document.createElement('canvas');cv.style.width='100%';cv.height=170;
+      const cap=document.createElement('div');cap.className='manga-cap';cap.textContent=p.cap;
+      wrap.appendChild(cv);wrap.appendChild(cap);el.appendChild(wrap);
+      setTimeout(()=>{cv.width=cv.offsetWidth||240;p.d(cv);wrap.classList.add('show');},i*220);
+    });
   });
-  // sugoroku advance
-  linkCeo(activeSqIdx.era, key);
-  document.getElementById('linkStatus').textContent = `${key} → 漫画展開 → CEO連結 ✦`;
-  document.getElementById('dropZone').style.minHeight = '36px';
-  document.getElementById('dropZone').querySelector('.drop-hint-text').style.fontSize = '9px';
+  document.getElementById('sqLink').textContent=`${key} → 漫画展開 → CEO連結 ✦`;
+  document.getElementById('dropZone').style.minHeight='40px';
+  document.getElementById('dropZone').querySelector('.drop-hint').style.fontSize='9px';
 }
-
-/* Touch fallback for mobile */
-document.querySelectorAll('.gif-slot').forEach(slot => {
-  slot.addEventListener('touchstart', e => { draggedManga = slot.dataset.manga; }, {passive:true});
-});
-document.getElementById('mangaArea').addEventListener('touchend', e => {
-  if (draggedManga && MANGA_DATA[draggedManga]) { showManga(draggedManga); draggedManga=null; }
-});
 </script>
