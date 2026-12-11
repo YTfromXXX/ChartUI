@@ -4,8 +4,163 @@
 <meta charset="UTF-8">
 <title>AMAGI QPU Clock</title>
 <link rel="stylesheet" href="style.css">
+<style>
+/* ── R-18 Age Verification Gate ── */
+#age-gate {
+  position: fixed; inset: 0; z-index: 9999;
+  background: #05060d;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+#age-gate.hidden { display: none; }
+.ag-logo {
+  font-size: 11px; letter-spacing: .25em; color: #5a6080;
+  margin-bottom: 32px; text-transform: uppercase;
+}
+.ag-logo span { color: #ffd580; }
+.ag-badge {
+  width: 72px; height: 72px; border-radius: 50%;
+  border: 3px solid #ff6b7a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; font-weight: 700; color: #ff6b7a;
+  margin-bottom: 24px;
+  box-shadow: 0 0 24px #ff6b7a44;
+  animation: ag-glow 2s ease-in-out infinite;
+}
+@keyframes ag-glow {
+  0%,100% { box-shadow: 0 0 24px #ff6b7a44; }
+  50%      { box-shadow: 0 0 40px #ff6b7a88; }
+}
+.ag-title {
+  font-size: 15px; color: #c8d0e8; letter-spacing: .08em;
+  margin-bottom: 8px; text-align: center;
+}
+.ag-sub {
+  font-size: 11px; color: #5a6080; margin-bottom: 32px;
+  text-align: center; line-height: 1.6; max-width: 300px;
+}
+.ag-year-row {
+  display: flex; gap: 8px; align-items: center; margin-bottom: 24px;
+}
+.ag-year-row label { font-size: 11px; color: #5a6080; }
+.ag-input {
+  background: #111320; border: 1px solid #2a3060;
+  border-radius: 6px; color: #c8d0e8;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px; padding: 8px 12px; width: 100px;
+  text-align: center; outline: none;
+  transition: border-color .2s;
+}
+.ag-input:focus { border-color: #ffd580; }
+.ag-btn {
+  background: #1a1d2e; border: 1px solid #2a3060;
+  border-radius: 8px; color: #c8d0e8;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px; padding: 10px 28px; cursor: pointer;
+  letter-spacing: .1em; margin-bottom: 16px;
+  transition: border-color .2s, color .2s;
+}
+.ag-btn:hover { border-color: #ffd580; color: #ffd580; }
+.ag-err {
+  font-size: 11px; color: #ff6b7a; min-height: 16px;
+  margin-bottom: 16px; letter-spacing: .05em;
+}
+.ag-notice {
+  font-size: 10px; color: #2a3060; text-align: center;
+  max-width: 280px; line-height: 1.5;
+}
+/* ── Fairylife Popup ── */
+#fl-popup {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .4s;
+}
+#fl-popup.show { opacity: 1; pointer-events: all; }
+.fl-card {
+  background: #0e1020; border: 1px solid #3a1a4a;
+  border-radius: 16px; padding: 28px 32px; max-width: 340px; width: 90%;
+  text-align: center; position: relative;
+  box-shadow: 0 0 60px #b87af844;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+}
+.fl-orb {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: radial-gradient(circle, #e8b4ff, #7a3faf);
+  margin: 0 auto 16px;
+  animation: fl-float 3s ease-in-out infinite;
+  box-shadow: 0 0 24px #b87af866;
+}
+@keyframes fl-float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.fl-title { font-size: 14px; color: #e8b4ff; margin-bottom: 6px; letter-spacing: .1em; }
+.fl-body { font-size: 12px; color: #8a90b0; line-height: 1.6; margin-bottom: 20px; }
+.fl-task { background: #1a1030; border: 1px solid #3a1a4a; border-radius: 8px; padding: 10px 14px; margin-bottom: 20px; text-align: left; }
+.fl-task-item { font-size: 11px; color: #c8d0e8; padding: 3px 0; }
+.fl-task-item::before { content: '◇ '; color: #b87af8; }
+.fl-btn {
+  background: linear-gradient(135deg, #3a1a4a, #1a1a3a);
+  border: 1px solid #b87af8; border-radius: 8px;
+  color: #e8b4ff; font-family: 'Share Tech Mono', monospace;
+  font-size: 12px; padding: 8px 24px; cursor: pointer;
+  letter-spacing: .1em; transition: background .2s;
+}
+.fl-btn:hover { background: linear-gradient(135deg, #5a2a6a, #2a2a5a); }
+.fl-close {
+  position: absolute; top: 12px; right: 14px;
+  color: #3a2a4a; cursor: pointer; font-size: 14px;
+  background: none; border: none;
+  transition: color .2s;
+}
+.fl-close:hover { color: #b87af8; }
+</style>
 </head>
 <body>
+
+<!-- ── R-18 Age Verification Gate ── -->
+<div id="age-gate">
+  <div class="ag-logo">AMAGI PRECISION SYSTEMS / <span>INTERNAL COMM</span></div>
+  <div class="ag-badge">R-18</div>
+  <div class="ag-title">年齢確認 — Age Verification</div>
+  <div class="ag-sub">
+    本システムはAMAGI PRECISION SYSTEMS社内通信ツールです。<br>
+    アクセスには18歳以上であることの確認が必要です。
+  </div>
+  <div class="ag-year-row">
+    <label>生年（西暦）</label>
+    <input class="ag-input" id="ag-year" type="number" min="1900" max="2099"
+      placeholder="例: 1990" maxlength="4"
+      onkeydown="if(event.key==='Enter')agVerify()">
+  </div>
+  <div class="ag-err" id="ag-err"></div>
+  <button class="ag-btn" onclick="agVerify()">認証してログイン</button>
+  <div class="ag-notice">
+    本認証結果はセッション中のみ保持されます。<br>
+    虚偽の申告は利用規約違反となります。<br>
+    AMAGI QPU Internal Auth v1.0 / cure-S2-r58
+  </div>
+</div>
+
+<!-- ── Fairylife Popup ── -->
+<div id="fl-popup">
+  <div class="fl-card">
+    <button class="fl-close" onclick="closeFairylife()">✕</button>
+    <div class="fl-orb"></div>
+    <div class="fl-title">✦ FAIRYLIFE POP-UP EVENT ✦</div>
+    <div class="fl-body">フェアリーライフ緊急イベントが発生しました。<br>限定タスクを完了してPPCフェイズを進めてください。</div>
+    <div class="fl-task">
+      <div class="fl-task-item">UPDATE-01: キャラクター役職を更新する</div>
+      <div class="fl-task-item">UPDATE-02: AMaGI BEATへの報告書を提出する</div>
+    </div>
+    <button class="fl-btn" onclick="acceptFairylife()">タスクを受け取る</button>
+  </div>
+</div>
+
+<!-- ── Main Clock Panel ── -->
 <div id="clock-panel" class="hidden">
   <div id="clock-header">
     <span id="company-label">AMAGI PRECISION SYSTEMS</span>
@@ -27,6 +182,54 @@
   </div>
 </div>
 
+<script>
+/* Age Verification */
+(function() {
+  try {
+    if (sessionStorage.getItem('amagi_r18_ok') === '1') {
+      document.getElementById('age-gate').classList.add('hidden');
+      return;
+    }
+  } catch(e) {}
+})();
+
+function agVerify() {
+  const y = parseInt(document.getElementById('ag-year').value, 10);
+  const err = document.getElementById('ag-err');
+  const now = new Date().getFullYear();
+  if (!y || y < 1900 || y > now) {
+    err.textContent = '有効な生年を入力してください。'; return;
+  }
+  if (now - y < 18) {
+    err.textContent = '申し訳ありませんが、18歳未満の方はアクセスできません。'; return;
+  }
+  err.textContent = '';
+  try { sessionStorage.setItem('amagi_r18_ok', '1'); } catch(e) {}
+  document.getElementById('age-gate').classList.add('hidden');
+}
+
+/* Fairylife Popup */
+function showFairylife() {
+  document.getElementById('fl-popup').classList.add('show');
+}
+function closeFairylife() {
+  document.getElementById('fl-popup').classList.remove('show');
+}
+function acceptFairylife() {
+  closeFairylife();
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'FL_TASK_ACCEPTED' }, '*');
+  }
+}
+
+/* NUI message routing — extend existing handler */
+window.addEventListener('message', function(e) {
+  const d = e.data;
+  if (!d || !d.type) return;
+  if (d.type === 'FL_POPUP_SHOW') showFairylife();
+  if (d.type === 'FL_POPUP_HIDE') closeFairylife();
+});
+</script>
 <script src="script.js"></script>
 </body>
 </html>
