@@ -1,0 +1,124 @@
+/* AMAGI PRECISION — QPU Clock NUI */
+:root {
+  --bg:       #0a0a12;
+  --glass:    rgba(10,10,30,0.82);
+  --gold:     #f5c518;
+  --cyan:     #00e5cc;
+  --pink:     #ff9fdf;
+  --fg:       rgba(255,255,255,0.88);
+  --fg-dim:   rgba(255,255,255,0.42);
+  --ff-m:     'Courier New', monospace;
+  --r:        12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: transparent;
+  font-family: var(--ff-m);
+  user-select: none;
+  overflow: hidden;
+}
+
+.hidden { display: none !important; }
+
+#clock-panel {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  width: 320px;
+  background: var(--glass);
+  border: 1px solid rgba(0,229,204,0.25);
+  border-radius: var(--r);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 32px rgba(0,229,204,0.12), 0 2px 24px rgba(0,0,0,0.6);
+  overflow: hidden;
+  animation: panel-in .3s cubic-bezier(.22,.88,.46,1.02);
+}
+
+@keyframes panel-in {
+  from { opacity:0; transform:translateY(20px) scale(.96); }
+  to   { opacity:1; transform:translateY(0)    scale(1);   }
+}
+
+#clock-header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(0,229,204,0.14);
+  gap: 8px;
+}
+
+#company-label {
+  font-size: 9px;
+  letter-spacing: .12em;
+  color: var(--cyan);
+  flex: 1;
+}
+
+#cure-label {
+  font-size: 8px;
+  color: var(--fg-dim);
+}
+
+#btn-close {
+  background: none;
+  border: none;
+  color: var(--fg-dim);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 2px 4px;
+  transition: color .2s;
+}
+#btn-close:hover { color: var(--pink); }
+
+#qpu-clock {
+  display: block;
+  margin: 0 auto;
+  width: 300px;
+  height: 300px;
+}
+
+#clock-readout {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-top: 1px solid rgba(0,229,204,0.10);
+}
+
+#time-display {
+  font-size: 18px;
+  color: var(--gold);
+  letter-spacing: .08em;
+}
+
+#mente-display {
+  font-size: 9px;
+  color: var(--cyan);
+  align-self: flex-end;
+}
+
+#bpm-display {
+  font-size: 9px;
+  color: var(--pink);
+  align-self: flex-end;
+}
+
+#arena-status {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: rgba(0,229,204,0.06);
+  border-top: 1px solid rgba(0,229,204,0.10);
+}
+
+#arena-label {
+  font-size: 9px;
+  color: var(--cyan);
+  letter-spacing: .1em;
+}
+
+#arena-gates {
+  font-size: 9px;
+  color: var(--gold);
+}

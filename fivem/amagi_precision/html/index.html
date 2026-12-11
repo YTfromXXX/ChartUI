@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>AMAGI QPU Clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="clock-panel" class="hidden">
+  <div id="clock-header">
+    <span id="company-label">AMAGI PRECISION SYSTEMS</span>
+    <span id="cure-label">cure-S2-r58</span>
+    <button id="btn-close" onclick="closeClock()">✕</button>
+  </div>
+
+  <canvas id="qpu-clock" width="300" height="300"></canvas>
+
+  <div id="clock-readout">
+    <span id="time-display">--:--:--</span>
+    <span id="mente-display">MENTE: 0.000</span>
+    <span id="bpm-display">BPM: 108</span>
+  </div>
+
+  <div id="arena-status" class="hidden">
+    <span id="arena-label">⬡ HELIX ARENA</span>
+    <span id="arena-gates">GATES: 0/12</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
