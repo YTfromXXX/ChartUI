@@ -216,6 +216,53 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .era-tab-cond{font-size:8px;font-family:'Share Tech Mono',monospace;
   color:var(--fg-dim);letter-spacing:.05em;margin-top:2px;line-height:1.3}
 .era-tab.active .era-tab-cond{color:var(--gold);opacity:.7}
+
+/* ── Photo card slots (smartphone-style) ── */
+.photo-section-title{font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin:14px 0 10px;
+  display:flex;align-items:center;gap:8px}
+.photo-section-title::after{content:"";flex:1;height:1px;background:var(--border)}
+.photo-card-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.photo-card-scroll::-webkit-scrollbar{height:3px}
+.photo-card-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.photo-card{flex-shrink:0;width:160px;border-radius:14px;overflow:hidden;
+  border:1.5px solid var(--border);background:var(--bg2);
+  scroll-snap-align:start;display:flex;flex-direction:column;
+  transition:border-color .2s,box-shadow .2s}
+.photo-card:hover{border-color:var(--pink);box-shadow:0 0 12px var(--pink-dim)}
+.photo-card-img-area{width:100%;height:140px;background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:6px;cursor:pointer;position:relative;overflow:hidden}
+.photo-card-img-area img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:none}
+.photo-card-img-area img.loaded{display:block}
+.photo-card-img-icon{font-size:26px;opacity:.35;pointer-events:none}
+.photo-card-img-hint{font-size:8px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;
+  letter-spacing:.06em;pointer-events:none;text-align:center;line-height:1.5}
+.photo-card-img-area input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.photo-card-body{padding:9px 10px 10px;display:flex;flex-direction:column;gap:5px}
+.photo-card-title-inp{background:transparent;border:none;border-bottom:1px solid var(--border);
+  color:var(--fg);font-size:11px;font-family:'Space Grotesk',sans-serif;font-weight:600;
+  width:100%;outline:none;padding:2px 0;transition:border-color .2s}
+.photo-card-title-inp:focus{border-color:var(--gold)}
+.photo-card-title-inp::placeholder{color:var(--fg-dim);font-weight:400}
+.photo-card-caption-inp{background:transparent;border:none;border:1px solid var(--border);
+  border-radius:6px;color:var(--fg-dim);font-size:10px;font-family:'Space Grotesk',sans-serif;
+  width:100%;outline:none;padding:5px 7px;resize:none;line-height:1.5;
+  transition:border-color .2s;min-height:48px}
+.photo-card-caption-inp:focus{border-color:var(--pink);color:var(--fg)}
+.photo-card-caption-inp::placeholder{color:var(--fg-dim)}
+.photo-card-meta{font-size:8px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;
+  display:flex;justify-content:space-between;margin-top:2px}
+.photo-card-add{flex-shrink:0;width:160px;border-radius:14px;border:2px dashed var(--border);
+  background:transparent;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;cursor:pointer;min-height:220px;
+  transition:border-color .2s,background .2s;color:var(--fg-dim);scroll-snap-align:start}
+.photo-card-add:hover{border-color:var(--gold);background:rgba(255,213,128,.04);color:var(--gold)}
+.photo-card-add-icon{font-size:28px;opacity:.4}
+.photo-card-add-label{font-size:9px;font-family:'Share Tech Mono',monospace;
+  letter-spacing:.08em;text-transform:uppercase}
 </style>
 
 <!-- Global top-left lock badge (shows when 創世期 is active) -->
@@ -239,8 +286,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
   <div class="era-tab active" data-era="1" onclick="switchEra(1)">
     <div class="era-tab-label">▶ 養成期</div>
-    <div class="era-tab-name">Nurturing</div>
-    <div class="era-tab-cond">● ACTIVE — GIF×7稼働</div>
+    <div class="era-tab-name">AI Wig Models</div>
+    <div class="era-tab-cond">● ACTIVE — GIF×7 + Photo</div>
   </div>
   <div class="era-tab locked" data-era="2" onclick="switchEra(2)">
     <div class="era-tab-label"><span class="lock-icon">🔒</span>少年期</div>
@@ -261,8 +308,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="era-status-cond">解錠: MENTE ≥ 2.288 + CEO承認<br>役割: FIKU性格・思考判断 → 少年期3D連携初期設定</div>
   </div>
   <div class="era-status-cell s-active" data-cell="1">
-    <div class="era-status-name">▶ 養成期 / Nurturing</div>
-    <div class="era-status-cond">ACTIVE — GIF×7スロット稼働中<br>創世期GIF → 少年期3Dモデル 初期リンク済</div>
+    <div class="era-status-name">▶ 養成期 / AI Wig Models</div>
+    <div class="era-status-cond">ACTIVE — GIF×7稼働 + Photo Cardsスロット<br>創世期GIF複製済 ／ 写真+テキスト入力対応</div>
   </div>
   <div class="era-status-cell s-locked" data-cell="2">
     <div class="era-status-name">🔒 少年期 / Youth</div>
@@ -284,25 +331,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       このエリアはFIKUの性格・思考判断力に値する中核データを格納します。<br>
       現在はアクセスロック中です。解錠条件: MENTE ≥ 2.288 + CEO承認。
     </p>
-    <!-- locked GIF slots -->
-    <div class="sec-title">GIFスロット × 5+ — ロック中</div>
-    <div class="gif-grid" style="filter:saturate(.15) brightness(.4);pointer-events:none">
-      <div class="gif-slot locked-slot"><canvas id="cv-g0a" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [0]<span class="gif-slot-link">→ .glb AIアクセス</span></div></div>
-      <div class="gif-slot locked-slot"><canvas id="cv-g0b" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [1]<span class="gif-slot-link">→ .gltf AIアクセス</span></div></div>
-      <div class="gif-slot locked-slot"><canvas id="cv-g0c" width="130" height="100"></canvas><div class="gif-slot-label">創世期 GIF [2]<span class="gif-slot-link">→ .fbx AIアクセス</span></div></div>
-      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [3]</div>
-      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [4]</div>
-      <div class="gif-slot-empty locked-slot"><span class="plus">+</span>GIF [5+]</div>
+    <!-- locked GIF slots — mirrored from 養成期 -->
+    <div class="sec-title">GIFスロット × 7 — 養成期より複製 (ロック中)</div>
+    <div class="gif-grid" style="filter:saturate(.18) brightness(.45);pointer-events:none">
+      <div class="gif-slot locked-slot"><canvas id="cv-c0" width="130" height="100"></canvas><div class="gif-slot-label">創世期[0] VulcanRail<span class="gif-slot-link">→ .glb AI:READ</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c1" width="130" height="100"></canvas><div class="gif-slot-label">創世期[1] CIRCLE起動<span class="gif-slot-link">→ .gltf AI:WRITE</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c2" width="130" height="100"></canvas><div class="gif-slot-label">創世期[2] AMAGI BEATⅰ<span class="gif-slot-link">→ .usd AI:PENDING</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c3" width="130" height="100"></canvas><div class="gif-slot-label">創世期[3] BPM820頂上<span class="gif-slot-link">→ .usd AI:PENDING</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c4" width="130" height="100"></canvas><div class="gif-slot-label">創世期[4] デジタルワイン<span class="gif-slot-link">→ .fbx AI:GENERATE</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c5" width="130" height="100"></canvas><div class="gif-slot-label">創世期[5] SPIRAL邂逅<span class="gif-slot-link">→ .obj AI:READ</span></div></div>
+      <div class="gif-slot locked-slot"><canvas id="cv-c6" width="130" height="100"></canvas><div class="gif-slot-label">創世期[6] 氷結待機<span class="gif-slot-link">→ .usd AI:PENDING</span></div></div>
     </div>
     <!-- 創世期 → 少年期 link map -->
     <div class="sec-title">3Dモデル連携設定 (初期設定済み)</div>
     <div class="link-map">
       <div class="link-map-title">創世期 GIF → 少年期 3Dモデル 連携マップ</div>
-      <div class="link-row"><span class="link-src">GIF[0] 養成期VulcanRail</span><span class="link-arrow">──▶</span><span class="link-dst">.glb (AI:READ)</span><span class="link-status ok">初期設定済</span></div>
-      <div class="link-row"><span class="link-src">GIF[1] CIRCLE起動</span><span class="link-arrow">──▶</span><span class="link-dst">.gltf (AI:WRITE)</span><span class="link-status ok">初期設定済</span></div>
-      <div class="link-row"><span class="link-src">GIF[2] デジタルワイン</span><span class="link-arrow">──▶</span><span class="link-dst">.fbx (AI:GENERATE)</span><span class="link-status ok">初期設定済</span></div>
-      <div class="link-row"><span class="link-src">GIF[3] SPIRAL邂逅</span><span class="link-arrow">──▶</span><span class="link-dst">.obj (AI:READ)</span><span class="link-status ok">初期設定済</span></div>
-      <div class="link-row"><span class="link-src">GIF[4+] 未格納</span><span class="link-arrow">──▶</span><span class="link-dst">.usd (AI:PENDING)</span><span class="link-status pending">待機中</span></div>
+      <div class="link-row"><span class="link-src">[0] VulcanRail</span><span class="link-arrow">──▶</span><span class="link-dst">.glb (AI:READ)</span><span class="link-status ok">設定済</span></div>
+      <div class="link-row"><span class="link-src">[1] CIRCLE起動</span><span class="link-arrow">──▶</span><span class="link-dst">.gltf (AI:WRITE)</span><span class="link-status ok">設定済</span></div>
+      <div class="link-row"><span class="link-src">[2] AMAGI BEATⅰ</span><span class="link-arrow">──▶</span><span class="link-dst">.usd (AI:PENDING)</span><span class="link-status pending">待機中</span></div>
+      <div class="link-row"><span class="link-src">[3] BPM820頂上</span><span class="link-arrow">──▶</span><span class="link-dst">.usd (AI:PENDING)</span><span class="link-status pending">待機中</span></div>
+      <div class="link-row"><span class="link-src">[4] デジタルワイン</span><span class="link-arrow">──▶</span><span class="link-dst">.fbx (AI:GENERATE)</span><span class="link-status ok">設定済</span></div>
+      <div class="link-row"><span class="link-src">[5] SPIRAL邂逅</span><span class="link-arrow">──▶</span><span class="link-dst">.obj (AI:READ)</span><span class="link-status ok">設定済</span></div>
+      <div class="link-row"><span class="link-src">[6] 氷結待機</span><span class="link-arrow">──▶</span><span class="link-dst">.usd (AI:PENDING)</span><span class="link-status pending">待機中</span></div>
     </div>
   </div>
 
@@ -345,6 +395,72 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
         <div class="drag-hint-row">↑ <span style="color:var(--gold)">ドラッグ</span> → 下へドロップ → 漫画展開</div>
       </div>
     </div>
+    <!-- Photo card slots -->
+    <div class="photo-section-title">📱 Photo + Text Cards — スマートフォン対応スロット</div>
+    <div class="photo-card-scroll" id="photoCardScroll">
+      <!-- Card 1 -->
+      <div class="photo-card">
+        <div class="photo-card-img-area" title="写真を選択">
+          <span class="photo-card-img-icon">📷</span>
+          <span class="photo-card-img-hint">タップして<br>写真を選択</span>
+          <img alt="" class="photo-card-preview">
+          <input type="file" accept="image/*" onchange="loadPhoto(this)">
+        </div>
+        <div class="photo-card-body">
+          <input type="text" class="photo-card-title-inp" placeholder="タイトル">
+          <textarea class="photo-card-caption-inp" placeholder="キャプションをここに…" rows="3"></textarea>
+          <div class="photo-card-meta"><span id="pc-tag-0">AI Wig [1]</span><span>養成期</span></div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="photo-card">
+        <div class="photo-card-img-area" title="写真を選択">
+          <span class="photo-card-img-icon">🌸</span>
+          <span class="photo-card-img-hint">タップして<br>写真を選択</span>
+          <img alt="" class="photo-card-preview">
+          <input type="file" accept="image/*" onchange="loadPhoto(this)">
+        </div>
+        <div class="photo-card-body">
+          <input type="text" class="photo-card-title-inp" placeholder="タイトル">
+          <textarea class="photo-card-caption-inp" placeholder="キャプションをここに…" rows="3"></textarea>
+          <div class="photo-card-meta"><span>AI Wig [2]</span><span>養成期</span></div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="photo-card">
+        <div class="photo-card-img-area" title="写真を選択">
+          <span class="photo-card-img-icon">🌀</span>
+          <span class="photo-card-img-hint">タップして<br>写真を選択</span>
+          <img alt="" class="photo-card-preview">
+          <input type="file" accept="image/*" onchange="loadPhoto(this)">
+        </div>
+        <div class="photo-card-body">
+          <input type="text" class="photo-card-title-inp" placeholder="タイトル">
+          <textarea class="photo-card-caption-inp" placeholder="キャプションをここに…" rows="3"></textarea>
+          <div class="photo-card-meta"><span>AI Wig [3]</span><span>養成期</span></div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="photo-card">
+        <div class="photo-card-img-area" title="写真を選択">
+          <span class="photo-card-img-icon">✦</span>
+          <span class="photo-card-img-hint">タップして<br>写真を選択</span>
+          <img alt="" class="photo-card-preview">
+          <input type="file" accept="image/*" onchange="loadPhoto(this)">
+        </div>
+        <div class="photo-card-body">
+          <input type="text" class="photo-card-title-inp" placeholder="タイトル">
+          <textarea class="photo-card-caption-inp" placeholder="キャプションをここに…" rows="3"></textarea>
+          <div class="photo-card-meta"><span>AI Wig [4]</span><span>養成期</span></div>
+        </div>
+      </div>
+      <!-- Add button -->
+      <div class="photo-card-add" onclick="addPhotoCard()">
+        <span class="photo-card-add-icon">＋</span>
+        <span class="photo-card-add-label">カードを追加</span>
+      </div>
+    </div>
+
     <!-- Drop zone + manga -->
     <div class="drop-zone" id="dropZone">
       <div class="drop-hint">GIFスロットをここへ <span>ドロップ</span> → 3〜4コマ漫画展開</div>
@@ -596,18 +712,18 @@ loop(t=>{
   }
   c.fillStyle='#7de8e888';c.font='7px Share Tech Mono,monospace';c.fillText('養成期ⅱ',4,10);
 });
-// Locked ghost GIFs (창세기)
-['cv-g0a','cv-g0b','cv-g0c'].forEach((id,idx)=>{
-  loop(t=>{
-    const cv=document.getElementById(id); if(!cv)return;
-    const c=cv.getContext('2d'),W=cv.width,H=cv.height;
-    c.clearRect(0,0,W,H);c.fillStyle='#060608';c.fillRect(0,0,W,H);
-    c.fillStyle='#0f1020';c.font='28px serif';
-    c.textAlign='center';c.fillText('🔒',W/2,H/2+10);c.textAlign='left';
-    c.fillStyle='#1a2040';c.font='7px Share Tech Mono,monospace';
-    c.fillText(`創世期 GIF[${idx}]`,4,10);
+// 創世期 canvases — mirror 養成期 canvases (locked view)
+(function mirrorLoop(){
+  const pairs=[
+    ['cv-vulcan','cv-c0'],['cv-hb2','cv-c1'],['cv-hb3','cv-c2'],['cv-hb4','cv-c3'],
+    ['cv-billiard','cv-c4'],['cv-sn2','cv-c5'],['cv-sn3','cv-c6']
+  ];
+  pairs.forEach(([s,d])=>{
+    const src=document.getElementById(s),dst=document.getElementById(d);
+    if(src&&dst){dst.getContext('2d').drawImage(src,0,0,dst.width,dst.height);}
   });
-});
+  requestAnimationFrame(mirrorLoop);
+})();
 // CEO seahorse
 loop(t=>{
   const cv=document.getElementById('cv-sea'); if(!cv)return;
@@ -757,6 +873,37 @@ function dHB4c(cv){const[c,W,H]=sc(cv);c.fillStyle='#040810';c.fillRect(0,0,W,H)
 function dSN3a(cv){const[c,W,H]=sc(cv);c.fillStyle='#030508';c.fillRect(0,0,W,H);c.fillStyle='#1a4040';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.fillStyle='#0a2a2a';c.fillRect(W/2-8,H*.45+10,16,15);for(let p=0;p<12;p++){const pa=(p/12)*Math.PI*2,pr=28;c.fillStyle='rgba(125,232,232,.4)';c.beginPath();c.arc(W/2+Math.cos(pa)*pr,H*.45+10+Math.sin(pa)*pr,2.5,0,Math.PI*2);c.fill();}c.fillStyle='#7de8e888';c.font='bold 8px Noto Serif JP,serif';c.fillText('フロアに溶け込む。',6,15);}
 function dSN3b(cv){const[c,W,H]=sc(cv);c.fillStyle='#040810';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.55;c.strokeStyle='#7de8e8';c.lineWidth=1;c.beginPath();for(let a=0;a<Math.PI*6;a+=.1){const r=a*3,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;a<.1?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.stroke();c.fillStyle='#7de8e8';c.font='bold 8px Noto Serif JP,serif';c.fillText('SPIRAL形成。待機、臨戦。',6,15);}
 function dSN3c(cv){const[c,W,H]=sc(cv);c.fillStyle='#030610';c.fillRect(0,0,W,H);c.fillStyle='#0f2a2a';c.strokeStyle='#7de8e8';c.lineWidth=1.5;c.beginPath();c.roundRect(W*.08,H*.2,W*.84,H*.45,10);c.fill();c.stroke();c.fillStyle='#7de8e8';c.font='8px Noto Serif JP,serif';c.fillText('「カバー展開完了。',W*.12,H*.37);c.fillText('トランシーバーON。」',W*.12,H*.52);c.fillStyle='#ffd580';c.font='7px Share Tech Mono,monospace';c.fillText('ninja:coverChanged → ACTIVE',W*.12,H*.78);}
+
+/* ══ Photo card functions ══ */
+function loadPhoto(inp){
+  const file=inp.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=inp.closest('.photo-card-img-area').querySelector('img');
+    img.src=e.target.result; img.classList.add('loaded');
+    inp.closest('.photo-card-img-area').querySelectorAll('.photo-card-img-icon,.photo-card-img-hint').forEach(el=>el.style.display='none');
+  };
+  reader.readAsDataURL(file);
+}
+let _pcCount=5;
+function addPhotoCard(){
+  const scroll=document.getElementById('photoCardScroll');
+  const addBtn=scroll.querySelector('.photo-card-add');
+  const card=document.createElement('div'); card.className='photo-card';
+  card.innerHTML=`<div class="photo-card-img-area" title="写真を選択">
+    <span class="photo-card-img-icon">📷</span>
+    <span class="photo-card-img-hint">タップして<br>写真を選択</span>
+    <img alt="" class="photo-card-preview">
+    <input type="file" accept="image/*" onchange="loadPhoto(this)">
+  </div>
+  <div class="photo-card-body">
+    <input type="text" class="photo-card-title-inp" placeholder="タイトル">
+    <textarea class="photo-card-caption-inp" placeholder="キャプションをここに…" rows="3"></textarea>
+    <div class="photo-card-meta"><span>AI Wig [${_pcCount++}]</span><span>養成期</span></div>
+  </div>`;
+  scroll.insertBefore(card,addBtn);
+  card.scrollIntoView({behavior:'smooth',inline:'start'});
+}
 
 let draggedKey=null;
 document.querySelectorAll('.gif-slot[data-manga]').forEach(sl=>{
