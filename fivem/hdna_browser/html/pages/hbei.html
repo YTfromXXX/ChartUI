@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<title>Human body exe Indicator</title>
+<style>
+:root{--c:#ff9fdf;--g:#f5c518;--bg:#0d060f;--ff:'Courier New',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:rgba(255,255,255,.88);font-family:var(--ff);overflow-x:hidden;}
+header{padding:28px 28px 14px;border-bottom:1px solid rgba(255,159,223,.18);}
+.logo{font-size:20px;color:var(--c);letter-spacing:.12em;}
+.sub{font-size:8px;color:rgba(255,159,223,.4);letter-spacing:.12em;margin-top:3px;}
+.hero{display:flex;gap:24px;padding:28px;align-items:flex-start;}
+.demo-box{width:160px;flex-shrink:0;background:rgba(255,159,223,.04);border:1px solid rgba(255,159,223,.18);border-radius:12px;padding:14px;}
+.db-title{font-size:8px;color:rgba(255,159,223,.6);letter-spacing:.1em;margin-bottom:12px;}
+.vbar{margin-bottom:10px;}
+.vb-label{font-size:7px;color:rgba(255,255,255,.4);margin-bottom:3px;display:flex;justify-content:space-between;}
+.vb-track{height:5px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.vb-fill{height:100%;border-radius:3px;transition:width .4s;}
+.inv-sec{margin-top:12px;}
+.inv-label{font-size:7px;color:rgba(255,159,223,.5);margin-bottom:4px;}
+#inv-track{height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;position:relative;}
+#inv-fill{height:100%;background:linear-gradient(90deg,#ff9fdf,#f5c518);border-radius:4px;width:0%;transition:width .6s;}
+.hero-text{flex:1;}
+h1{font-size:16px;color:var(--g);line-height:1.5;margin-bottom:10px;}
+p{font-size:10px;color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:9px;}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:16px;}
+.feat-item{background:rgba(255,159,223,.05);border:1px solid rgba(255,159,223,.12);border-radius:8px;padding:9px 11px;}
+.fi-k{font-size:7px;color:rgba(255,159,223,.55);margin-bottom:2px;}
+.fi-v{font-size:9px;color:var(--c);}
+.role-band{margin:0 28px 24px;padding:12px 16px;background:rgba(255,159,223,.06);border:1px solid rgba(255,159,223,.14);border-radius:10px;font-size:9px;color:rgba(255,255,255,.6);line-height:1.8;}
+.role-band span{color:var(--c);}
+footer{padding:14px 28px;border-top:1px solid rgba(255,159,223,.08);font-size:8px;color:rgba(255,255,255,.22);text-align:center;}
+</style></head><body>
+<header>
+  <div class="logo">◈ Human body exe Indicator</div>
+  <div class="sub">HbeI v2.0 — BODY STATUS RUNTIME | PPC Role: ハニーバニー</div>
+</header>
+<div class="hero">
+  <div class="demo-box">
+    <div class="db-title">LIVE DEMO</div>
+    <div class="vbar">
+      <div class="vb-label"><span>HEALTH</span><span id="hval">84</span></div>
+      <div class="vb-track"><div class="vb-fill" id="hbar" style="width:84%;background:#ff9fdf;"></div></div>
+    </div>
+    <div class="vbar">
+      <div class="vb-label"><span>STAMINA</span><span id="sval">67</span></div>
+      <div class="vb-track"><div class="vb-fill" id="sbar" style="width:67%;background:#3cffa0;"></div></div>
+    </div>
+    <div class="vbar">
+      <div class="vb-label"><span>ARMOR</span><span id="aval">45</span></div>
+      <div class="vb-track"><div class="vb-fill" id="abar" style="width:45%;background:#60b8ff;"></div></div>
+    </div>
+    <div class="inv-sec">
+      <div class="inv-label">捜査進捗</div>
+      <div id="inv-track"><div id="inv-fill"></div></div>
+    </div>
+    <div style="font-size:8px;color:#f5c518;margin-top:6px;">◈ <span id="evcount">3</span> evidence</div>
+  </div>
+  <div class="hero-text">
+    <h1>身体状態を<br>リアルタイム可視化</h1>
+    <p>HbeI（Human body exe Indicator）は、GTA V内のプレイヤー身体データを継続監視し、捜査進捗・体力・スタミナ・防具をリアルタイムでオーバーレイ表示します。</p>
+    <p>AMAGI_BONUS=0.820を採用した進捗係数により、天城フィールド効果を捜査フェーズに反映。PPCロール「ハニーバニー」専用設計。</p>
+    <div class="feat">
+      <div class="feat-item"><div class="fi-k">FIKU SHAPE</div><div class="fi-v">CIRCLE</div></div>
+      <div class="feat-item"><div class="fi-k">DANCE STYLE</div><div class="fi-v">flow</div></div>
+      <div class="feat-item"><div class="fi-k">PROGRESS COEFF</div><div class="fi-v">×0.820</div></div>
+      <div class="feat-item"><div class="fi-k">MAX EVIDENCE</div><div class="fi-v">∞</div></div>
+    </div>
+  </div>
+</div>
+<div class="role-band">
+  <span>◈ ハニーバニー</span> はタスクをこなして捜査進捗を進め証拠を集める基本役職です。<br>
+  HbeIはその身体状態と捜査データをリアルタイムで管理し、<span>Fairylife</span>と連携してタスク完了を証拠化します。
+</div>
+<footer>© HbeI — Human body exe Indicator | hdna://humanbody-exe.ind</footer>
+<script>
+let p=12;
+function tick(){
+  p=Math.min(100,p+Math.random()*0.4);
+  document.getElementById('inv-fill').style.width=p+'%';
+  document.getElementById('hval').textContent=Math.floor(76+Math.sin(Date.now()/2000)*8);
+  document.getElementById('sval').textContent=Math.floor(60+Math.cos(Date.now()/1500)*12);
+  document.getElementById('abar').style.width=(45+Math.sin(Date.now()/3000)*5)+'%';
+}
+setInterval(tick,1200);
+</script>
+</body></html>

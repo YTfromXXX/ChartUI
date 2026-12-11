@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<title>UpDoll — AI Wig Generator</title>
+<style>
+:root{--c:#a06dff;--pink:#ff9fdf;--g:#f5c518;--cyan:#00e5cc;--bg:#09060e;--ff:'Courier New',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:rgba(255,255,255,.88);font-family:var(--ff);overflow-x:hidden;}
+header{padding:28px 28px 14px;border-bottom:1px solid rgba(160,109,255,.18);}
+.logo{font-size:20px;color:var(--pink);letter-spacing:.14em;}
+.sub{font-size:8px;color:rgba(255,159,223,.4);letter-spacing:.1em;margin-top:3px;}
+.hero{display:flex;gap:24px;padding:24px 28px;}
+.preview-wrap{flex-shrink:0;text-align:center;}
+canvas#wig-hero{border:1px solid rgba(160,109,255,.2);border-radius:12px;background:#050308;}
+.pv-label{font-size:8px;color:rgba(160,109,255,.5);margin-top:6px;letter-spacing:.08em;}
+.hero-text{flex:1;}
+h1{font-size:16px;color:var(--g);line-height:1.5;margin-bottom:10px;}
+p{font-size:9px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:8px;}
+.wig-gallery{padding:0 28px 20px;}
+.gal-title{font-size:9px;color:var(--g);letter-spacing:.1em;margin-bottom:12px;}
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.wig-item{background:rgba(160,109,255,.06);border:1px solid rgba(160,109,255,.14);border-radius:9px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;}
+.wig-item:hover{background:rgba(160,109,255,.16);border-color:rgba(160,109,255,.35);}
+.wi-swatch{height:6px;border-radius:3px;margin-bottom:6px;}
+.wi-name{font-size:8px;color:rgba(255,255,255,.75);}
+.wi-tier{font-size:7px;color:rgba(255,255,255,.35);margin-top:2px;}
+.ninja-note{margin:0 28px 20px;padding:11px 14px;background:rgba(160,109,255,.07);border:1px solid rgba(160,109,255,.15);border-radius:9px;font-size:9px;color:rgba(255,255,255,.58);line-height:1.8;}
+.ninja-note span{color:var(--c);}
+footer{padding:14px 28px;border-top:1px solid rgba(160,109,255,.08);font-size:8px;color:rgba(255,255,255,.22);text-align:center;}
+</style></head><body>
+<header>
+  <div class="logo">✦ UpDoll — AI Wig Generator</div>
+  <div class="sub">外見生成AI × アイデンティティスワップ | PPC role: スーパーニンジャ変装</div>
+</header>
+<div class="hero">
+  <div class="preview-wrap">
+    <canvas id="wig-hero" width="120" height="140"></canvas>
+    <div class="pv-label" id="hero-label">— SHADOW CUT —</div>
+  </div>
+  <div class="hero-text">
+    <h1>AIがあなたの<br>ウィッグを設計する</h1>
+    <p>UpDoll AIは、IDM Club Catalogのカバーティアに最適化されたウィッグスタイルを自動推薦します。スーパーニンジャのアイデンティティスワップをシームレスにサポート。</p>
+    <p>GTA Vネイティブ <code style="color:#a06dff">SetPedComponentVariation</code> と <code style="color:#a06dff">SetPedPropIndex</code> によりリアルタイム外見変更を実現。</p>
+  </div>
+</div>
+<div class="wig-gallery">
+  <div class="gal-title">▸ コレクション</div>
+  <div class="gal-grid">
+    <div class="wig-item" onclick="previewWig('#ff9fdf','SAKURA WAVE')"><div class="wi-swatch" style="background:#ff9fdf"></div><div class="wi-name">SAKURA WAVE</div><div class="wi-tier">Lv1</div></div>
+    <div class="wig-item" onclick="previewWig('#a06dff','SHADOW CUT')"><div class="wi-swatch" style="background:#a06dff"></div><div class="wi-name">SHADOW CUT</div><div class="wi-tier">Lv2</div></div>
+    <div class="wig-item" onclick="previewWig('#f5c518','GOLD STREAM')"><div class="wi-swatch" style="background:#f5c518"></div><div class="wi-name">GOLD STREAM</div><div class="wi-tier">Lv2</div></div>
+    <div class="wig-item" onclick="previewWig('#00e5cc','CYBER TWIN')"><div class="wi-swatch" style="background:#00e5cc"></div><div class="wi-name">CYBER TWIN</div><div class="wi-tier">Lv3</div></div>
+    <div class="wig-item" onclick="previewWig('#ffffff','WHITE NOBLE')"><div class="wi-swatch" style="background:#fff;border:1px solid rgba(255,255,255,.3)"></div><div class="wi-name">WHITE NOBLE</div><div class="wi-tier">Lv4</div></div>
+    <div class="wig-item" onclick="previewWig('#2a1a4a','NINJA DARK')"><div class="wi-swatch" style="background:#2a1a4a;border:1px solid rgba(160,109,255,.3)"></div><div class="wi-name">NINJA DARK</div><div class="wi-tier">Lv3</div></div>
+  </div>
+</div>
+<div class="ninja-note">
+  <span>スーパーニンジャ</span> はプレイヤーに接近して身分証を盗み出し、トランシーバーでキラールと連携します。<br>
+  UpDollのウィッグ変装は、IDM Club Catalogのカバーティアと自動同期され、<span>AI推薦</span>機能で最適スタイルを提示します。
+</div>
+<footer>© UpDoll — AI Wig Generator | hdna://up-doll.ai</footer>
+<script>
+const c=document.getElementById('wig-hero'),ctx=c.getContext('2d');
+let currentCol='#a06dff',ph=0;
+function drawWig(){
+  ctx.clearRect(0,0,120,140);
+  ctx.beginPath();ctx.ellipse(60,78,28,36,0,0,Math.PI*2);
+  ctx.fillStyle='rgba(50,30,70,.7)';ctx.fill();
+  ctx.strokeStyle='rgba(160,109,255,.35)';ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(60,52+Math.sin(ph)*1.5,33,21,0,Math.PI,Math.PI*2);
+  ctx.fillStyle=currentCol+'cc';ctx.shadowBlur=14;ctx.shadowColor=currentCol;ctx.fill();ctx.shadowBlur=0;
+  for(let i=0;i<5;i++){
+    const x=32+i*13,len=12+Math.sin(i*1.3+ph)*7;
+    ctx.beginPath();ctx.moveTo(x,64);ctx.lineTo(x-2,64+len);
+    ctx.strokeStyle=currentCol+'77';ctx.lineWidth=1.4;ctx.stroke();
+  }
+  ctx.beginPath();ctx.ellipse(50,80,3.5,2.5,0,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.3)';ctx.fill();
+  ctx.beginPath();ctx.ellipse(70,80,3.5,2.5,0,0,Math.PI*2);ctx.fill();
+  ph+=0.04;requestAnimationFrame(drawWig);
+}
+drawWig();
+function previewWig(col,name){
+  currentCol=col;
+  document.getElementById('hero-label').textContent='— '+name+' —';
+  document.getElementById('hero-label').style.color=col;
+}
+</script>
+</body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<title>AMAGI PRECISION SYSTEMS</title>
+<style>
+:root{--c:#00e5cc;--g:#f5c518;--bg:#050d18;--ff:'Courier New',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:rgba(255,255,255,.88);font-family:var(--ff);overflow-x:hidden;}
+header{padding:32px 28px 16px;border-bottom:1px solid rgba(0,229,204,.2);}
+.logo{font-size:22px;color:var(--c);letter-spacing:.18em;}
+.tagline{font-size:9px;color:rgba(0,229,204,.5);letter-spacing:.14em;margin-top:4px;}
+nav{display:flex;gap:16px;padding:10px 28px;border-bottom:1px solid rgba(0,229,204,.1);}
+nav a{font-size:9px;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.08em;cursor:pointer;}
+nav a:hover{color:var(--c);}
+.hero{padding:40px 28px;display:flex;gap:32px;align-items:flex-start;}
+canvas#qpu-mini{border:1px solid rgba(0,229,204,.2);border-radius:8px;background:#020810;}
+.hero-text{flex:1;}
+h1{font-size:18px;color:var(--g);line-height:1.4;margin-bottom:12px;}
+p{font-size:10px;color:rgba(255,255,255,.6);line-height:1.8;margin-bottom:10px;}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;}
+.spec{background:rgba(0,229,204,.05);border:1px solid rgba(0,229,204,.15);border-radius:8px;padding:10px 12px;}
+.spec-k{font-size:7px;color:rgba(0,229,204,.6);letter-spacing:.1em;margin-bottom:3px;}
+.spec-v{font-size:11px;color:var(--c);}
+.products{padding:24px 28px;border-top:1px solid rgba(0,229,204,.1);}
+.prod-title{font-size:10px;color:var(--g);letter-spacing:.12em;margin-bottom:14px;}
+.prod-row{display:flex;gap:10px;}
+.prod-card{flex:1;background:rgba(0,229,204,.04);border:1px solid rgba(0,229,204,.12);border-radius:10px;padding:14px;}
+.prod-name{font-size:10px;color:var(--c);margin-bottom:5px;}
+.prod-desc{font-size:8px;color:rgba(255,255,255,.5);line-height:1.7;}
+footer{padding:16px 28px;border-top:1px solid rgba(0,229,204,.08);font-size:8px;color:rgba(255,255,255,.25);text-align:center;}
+</style></head><body>
+<header>
+  <div class="logo">⚙ AMAGI PRECISION SYSTEMS</div>
+  <div class="tagline">QPU RESEARCH LAB — 天城ホームステッド 標高820m | cure-S2-r58</div>
+</header>
+<nav>
+  <a>製品情報</a><a>QPU技術</a><a>研究所</a><a>採用情報</a><a>お問い合わせ</a>
+</nav>
+<div class="hero">
+  <canvas id="qpu-mini" width="140" height="140"></canvas>
+  <div class="hero-text">
+    <h1>量子処理ユニット搭載<br>デジタル精密時計</h1>
+    <p>AMAGI PRECISION SYSTEMSは、天城ホームステッド（標高820m）を研究拠点に、QPU（量子処理ユニット）を搭載したデジタル精密時計を開発します。</p>
+    <p>12ノード位相同期トポロジーにより、MENTE値 φ×√2≈2.288 の精度を実現。Famidance Kit対応BPMクロック（90〜140）搭載。</p>
+    <div class="specs">
+      <div class="spec"><div class="spec-k">QPU NODES</div><div class="spec-v">12</div></div>
+      <div class="spec"><div class="spec-k">AMAGI BONUS</div><div class="spec-v">×0.820</div></div>
+      <div class="spec"><div class="spec-k">BPM RANGE</div><div class="spec-v">90–140</div></div>
+      <div class="spec"><div class="spec-k">MENTE TARGET</div><div class="spec-v">2.288</div></div>
+    </div>
+  </div>
+</div>
+<div class="products">
+  <div class="prod-title">▸ 製品ラインナップ</div>
+  <div class="prod-row">
+    <div class="prod-card">
+      <div class="prod-name">⚙ QPU Digital Clock</div>
+      <div class="prod-desc">12ノードMill Watchモデル。QPU回路トポロジーを2D歯車模型で可視化。BPM同期回転。</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-name">⬡ Helix Aquarium Arena</div>
+      <div class="prod-desc">ジャイロスコープ鑑賞UI × 魚たちの螺旋レース会場。cure-S3実装予定。</div>
+    </div>
+    <div class="prod-card">
+      <div class="prod-name">◈ ORBIT Nav</div>
+      <div class="prod-desc">FIKUパス浮動型ナビゲーションボタン。PROXY GHOST / HONEY SIGNAL ◈ トラック搭載。</div>
+    </div>
+  </div>
+</div>
+<footer>© AMAGI PRECISION SYSTEMS — 天城ホームステッド | hdna://amagi-precision.qpu</footer>
+<script>
+const c=document.getElementById('qpu-mini'),ctx=c.getContext('2d');
+const N=12,R=48,CX=70,CY=70;
+let ang=0;
+function draw(){
+  ctx.clearRect(0,0,140,140);
+  const g=ctx.createRadialGradient(CX,CY,0,CX,CY,R+8);
+  g.addColorStop(0,'rgba(0,20,40,.8)');g.addColorStop(1,'rgba(0,5,15,.98)');
+  ctx.beginPath();ctx.arc(CX,CY,R+8,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.strokeStyle='rgba(0,229,204,.2)';ctx.lineWidth=1;ctx.stroke();
+  [[0,2],[1,4],[2,7],[3,8],[5,10],[6,11]].forEach(([a,b])=>{
+    const ax=CX+Math.cos(a/N*Math.PI*2)*R,ay=CY+Math.sin(a/N*Math.PI*2)*R;
+    const bx=CX+Math.cos(b/N*Math.PI*2)*R,by=CY+Math.sin(b/N*Math.PI*2)*R;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);
+    ctx.strokeStyle='rgba(0,229,204,.22)';ctx.lineWidth=.7;ctx.stroke();
+  });
+  for(let i=0;i<N;i++){
+    const a=i/N*Math.PI*2+ang;
+    const x=CX+Math.cos(a)*R,y=CY+Math.sin(a)*R;
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=[0,2,4,6,8,10,1].includes(i)?'#f5c518':'#00e5cc';ctx.fill();
+  }
+  ctx.beginPath();ctx.arc(CX,CY,3,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
+  ang+=0.012;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body></html>

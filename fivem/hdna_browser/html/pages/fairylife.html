@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8">
+<title>Fairylife — フェアリーライフ</title>
+<style>
+:root{--c:#ff9fdf;--g:#f5c518;--cyan:#00e5cc;--bg:#0a0610;--ff:'Courier New',monospace;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:rgba(255,255,255,.88);font-family:var(--ff);overflow-x:hidden;}
+header{padding:28px 28px 14px;border-bottom:1px solid rgba(255,159,223,.18);display:flex;align-items:center;gap:14px;}
+canvas#fairy-logo{flex-shrink:0;}
+.hd{flex:1;}
+.logo{font-size:20px;color:var(--c);letter-spacing:.12em;}
+.sub{font-size:8px;color:rgba(255,159,223,.4);letter-spacing:.1em;margin-top:3px;}
+.hero{padding:24px 28px;display:flex;gap:24px;}
+.phase-demo{flex-shrink:0;width:160px;}
+.pd-title{font-size:8px;color:rgba(255,159,223,.55);letter-spacing:.1em;margin-bottom:10px;}
+.phase-flow{display:flex;flex-direction:column;gap:4px;}
+.pf-row{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;border:1px solid transparent;}
+.pf-row.a{background:rgba(255,159,223,.08);border-color:rgba(255,159,223,.2);}
+.pf-row.m{background:rgba(0,229,204,.05);border-color:rgba(0,229,204,.15);}
+.pf-row.u{background:rgba(245,197,24,.05);border-color:rgba(245,197,24,.12);}
+.pf-dot{width:7px;height:7px;border-radius:50%;}
+.pf-label{font-size:8px;color:rgba(255,255,255,.65);}
+.pf-tasks{font-size:7px;color:rgba(255,255,255,.35);margin-left:auto;}
+.hero-text{flex:1;}
+h1{font-size:16px;color:var(--g);line-height:1.5;margin-bottom:10px;}
+p{font-size:9px;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:8px;}
+.tasks-section{padding:0 28px 20px;}
+.ts-title{font-size:9px;color:var(--g);letter-spacing:.1em;margin-bottom:10px;}
+.task-item{display:flex;align-items:center;gap:9px;padding:8px 11px;background:rgba(255,159,223,.04);border:1px solid rgba(255,159,223,.1);border-radius:8px;margin-bottom:5px;}
+.ti-check{width:13px;height:13px;border-radius:50%;border:1.5px solid rgba(255,159,223,.4);flex-shrink:0;}
+.ti-check.done{background:var(--c);border-color:var(--c);}
+.ti-name{font-size:9px;color:rgba(255,255,255,.75);flex:1;}
+.ti-phase{font-size:7px;color:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.12);padding:1px 4px;border-radius:4px;}
+.hb-note{margin:0 28px 20px;padding:11px 14px;background:rgba(255,159,223,.06);border:1px solid rgba(255,159,223,.14);border-radius:9px;font-size:9px;color:rgba(255,255,255,.58);line-height:1.8;}
+.hb-note span{color:var(--c);}
+footer{padding:14px 28px;border-top:1px solid rgba(255,159,223,.08);font-size:8px;color:rgba(255,255,255,.22);text-align:center;}
+</style></head><body>
+<header>
+  <canvas id="fairy-logo" width="44" height="44"></canvas>
+  <div class="hd">
+    <div class="logo">🌸 Fairylife — フェアリーライフ</div>
+    <div class="sub">ハニーバニー タスクコンパニオン | FIKU:CIRCLE | Famidance:flow</div>
+  </div>
+</header>
+<div class="hero">
+  <div class="phase-demo">
+    <div class="pd-title">PPC フェーズ進行</div>
+    <div class="phase-flow">
+      <div class="pf-row a"><div class="pf-dot" style="background:#ff9fdf"></div><div class="pf-label">ACTION</div><div class="pf-tasks">2 tasks</div></div>
+      <div style="font-size:8px;color:rgba(255,255,255,.2);text-align:center;padding:2px 0;">↓</div>
+      <div class="pf-row m"><div class="pf-dot" style="background:#00e5cc"></div><div class="pf-label">MEETING</div><div class="pf-tasks">2 tasks</div></div>
+      <div style="font-size:8px;color:rgba(255,255,255,.2);text-align:center;padding:2px 0;">↓</div>
+      <div class="pf-row u"><div class="pf-dot" style="background:#f5c518"></div><div class="pf-label">UPDATE</div><div class="pf-tasks">2 tasks</div></div>
+    </div>
+    <div style="margin-top:12px;font-size:7px;color:rgba(255,159,223,.4);text-align:center;">AMAGI_BONUS ×0.820</div>
+  </div>
+  <div class="hero-text">
+    <h1>フェアリーがあなたの<br>捜査を導く</h1>
+    <p>Fairylifeは、PPCロール「ハニーバニー」専用のタスクコンパニオンアプリです。アニメーション妖精オーブが常時フロートし、捜査フェーズ（ACTION→MEETING→UPDATE）の進行を管理します。</p>
+    <p>タスク完了はHbeIの証拠カウントと自動連携。サーバーブロードキャストにより全プレイヤーの捜査フェーズをリアルタイム同期します。</p>
+  </div>
+</div>
+<div class="tasks-section">
+  <div class="ts-title">▸ タスクリスト（全6件）</div>
+  <div class="task-item"><div class="ti-check done"></div><div class="ti-name">監視カメラ確認</div><div class="ti-phase">ACTION</div></div>
+  <div class="task-item"><div class="ti-check"></div><div class="ti-name">スパイへの接触</div><div class="ti-phase">ACTION</div></div>
+  <div class="task-item"><div class="ti-check"></div><div class="ti-name">身分証の照合</div><div class="ti-phase">MEETING</div></div>
+  <div class="task-item"><div class="ti-check"></div><div class="ti-name">トランシーバー傍受</div><div class="ti-phase">MEETING</div></div>
+  <div class="task-item"><div class="ti-check"></div><div class="ti-name">キラールの動線記録</div><div class="ti-phase">UPDATE</div></div>
+  <div class="task-item"><div class="ti-check"></div><div class="ti-name">ノートの受け渡し追跡</div><div class="ti-phase">UPDATE</div></div>
+</div>
+<div class="hb-note">
+  <span>ハニーバニー</span> はタスクをこなして捜査進捗を進め証拠を集める基本役職です。<br>
+  Fairylifeのフェアリーオーブはリアルタイムで表示され、各タスク完了時に<span>ppc:collectEvidence</span>を発火してHbeIと連携します。
+</div>
+<footer>© Fairylife — フェアリーライフ | hdna://fairylife.hb</footer>
+<script>
+const c=document.getElementById('fairy-logo'),ctx=c.getContext('2d');
+let ph=0;
+function draw(){
+  ctx.clearRect(0,0,44,44);
+  const g=ctx.createRadialGradient(22,22,0,22,22,18);
+  g.addColorStop(0,'rgba(255,159,223,.85)');g.addColorStop(1,'rgba(255,159,223,0)');
+  ctx.beginPath();ctx.arc(22,22,18,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.arc(22,22,6,0,Math.PI*2);ctx.fillStyle='#ff9fdf';ctx.fill();
+  const wa=ph*.12;
+  ctx.save();ctx.translate(22,22);
+  ctx.beginPath();ctx.ellipse(-10,-3+Math.sin(wa)*2.5,8,4.5,Math.PI*.3,0,Math.PI*2);
+  ctx.fillStyle='rgba(220,240,255,.5)';ctx.fill();
+  ctx.beginPath();ctx.ellipse(10,-3+Math.sin(wa+Math.PI)*2.5,8,4.5,-Math.PI*.3,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  ph++;requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body></html>

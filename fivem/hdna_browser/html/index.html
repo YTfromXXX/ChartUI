@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>HDNA Browser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="browser" class="hidden">
+  <!-- Chrome bar -->
+  <div id="chrome">
+    <div id="chrome-left">
+      <button class="chrome-btn" id="btn-back" onclick="navBack()" title="戻る">◁</button>
+      <button class="chrome-btn" id="btn-fwd"  onclick="navFwd()"  title="進む">▷</button>
+      <button class="chrome-btn" onclick="reload()" title="更新">↺</button>
+    </div>
+    <div id="url-bar">
+      <span id="url-scheme">hdna://</span><span id="url-host"></span>
+    </div>
+    <div id="chrome-right">
+      <button class="chrome-btn" onclick="toggleBookmarks()" title="ブックマーク">☆</button>
+      <button class="chrome-btn" id="btn-close" onclick="closeBrowser()">✕</button>
+    </div>
+  </div>
+
+  <!-- Tab bar -->
+  <div id="tab-bar">
+    <div class="tab" id="tab-amagi"    onclick="navigate('amagi')"    >⚙ AMAGI</div>
+    <div class="tab" id="tab-hbei"     onclick="navigate('hbei')"     >◈ HbeI</div>
+    <div class="tab active" id="tab-idm" onclick="navigate('idm')"    >♫ IDM</div>
+    <div class="tab" id="tab-updoll"   onclick="navigate('updoll')"   >✦ UpDoll</div>
+    <div class="tab" id="tab-fairylife" onclick="navigate('fairylife')">🌸 Fairy</div>
+  </div>
+
+  <!-- Page area -->
+  <div id="page-area">
+    <iframe id="page-frame" src="pages/idm.html" sandbox="allow-scripts allow-same-origin"></iframe>
+  </div>
+
+  <!-- Status bar -->
+  <div id="status-bar">
+    <span id="status-text">HDNA Browser v1.0 | cure-S2-r58</span>
+    <span id="invest-badge">investor's / カメラGT</span>
+    <span id="status-bpm">BPM: 108</span>
+  </div>
+</div>
+
+<!-- Bookmarks drawer -->
+<div id="bk-drawer" class="hidden">
+  <div class="bk-title">☆ ブックマーク</div>
+  <div class="bk-row" onclick="navigate('amagi');toggleBookmarks()"><span>⚙</span>hdna://amagi-precision.qpu</div>
+  <div class="bk-row" onclick="navigate('hbei');toggleBookmarks()"><span>◈</span>hdna://humanbody-exe.ind</div>
+  <div class="bk-row investor" onclick="navigate('idm');toggleBookmarks()"><span>♫</span>hdna://idm-club.catalog <em>investor's</em></div>
+  <div class="bk-row" onclick="navigate('updoll');toggleBookmarks()"><span>✦</span>hdna://up-doll.ai</div>
+  <div class="bk-row" onclick="navigate('fairylife');toggleBookmarks()"><span>🌸</span>hdna://fairylife.hb</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
