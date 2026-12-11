@@ -198,6 +198,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .drag-hint-row{font-size:9px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;
   letter-spacing:.06em;margin-bottom:0}
 .drag-hint-row span{color:var(--gold)}
+
+/* ── Era status strip ── */
+.era-status-strip{background:var(--bg3);border-bottom:1px solid var(--border);
+  display:flex;overflow-x:auto;flex-shrink:0}
+.era-status-cell{flex:1;min-width:120px;padding:6px 10px 7px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;gap:2px;transition:background .2s}
+.era-status-cell:last-child{border-right:none}
+.era-status-name{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;
+  display:flex;align-items:center;gap:4px;text-transform:uppercase;font-weight:600}
+.era-status-cond{font-family:'Share Tech Mono',monospace;font-size:8px;color:var(--fg-dim);
+  line-height:1.5;letter-spacing:.03em}
+.era-status-cell.s-active{background:rgba(255,213,128,.05)}
+.era-status-cell.s-active .era-status-name{color:var(--gold)}
+.era-status-cell.s-locked .era-status-name{color:var(--fg-dim)}
+/* era tab condition line */
+.era-tab-cond{font-size:8px;font-family:'Share Tech Mono',monospace;
+  color:var(--fg-dim);letter-spacing:.05em;margin-top:2px;line-height:1.3}
+.era-tab.active .era-tab-cond{color:var(--gold);opacity:.7}
 </style>
 
 <!-- Global top-left lock badge (shows when 創世期 is active) -->
@@ -217,18 +235,42 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="era-tab locked" data-era="0" onclick="switchEra(0)">
     <div class="era-tab-label"><span class="lock-icon">🔒</span>創世期</div>
     <div class="era-tab-name">Genesis</div>
+    <div class="era-tab-cond">MENTE≥2.288 + CEO承認</div>
   </div>
   <div class="era-tab active" data-era="1" onclick="switchEra(1)">
     <div class="era-tab-label">▶ 養成期</div>
     <div class="era-tab-name">Nurturing</div>
+    <div class="era-tab-cond">● ACTIVE — GIF×7稼働</div>
   </div>
   <div class="era-tab locked" data-era="2" onclick="switchEra(2)">
     <div class="era-tab-label"><span class="lock-icon">🔒</span>少年期</div>
     <div class="era-tab-name">3D AI Model</div>
+    <div class="era-tab-cond">全完走 + MENTE≥2.0</div>
   </div>
   <div class="era-tab locked" data-era="3" onclick="switchEra(3)">
     <div class="era-tab-label"><span class="lock-icon">🔒</span>青年期</div>
     <div class="era-tab-name">3D Engine</div>
+    <div class="era-tab-cond">3D全連携 + 双六GOAL</div>
+  </div>
+</div>
+
+<!-- ERA STATUS STRIP -->
+<div class="era-status-strip" id="eraStatusStrip">
+  <div class="era-status-cell s-locked" data-cell="0">
+    <div class="era-status-name">🔒 創世期 / Genesis</div>
+    <div class="era-status-cond">解錠: MENTE ≥ 2.288 + CEO承認<br>役割: FIKU性格・思考判断 → 少年期3D連携初期設定</div>
+  </div>
+  <div class="era-status-cell s-active" data-cell="1">
+    <div class="era-status-name">▶ 養成期 / Nurturing</div>
+    <div class="era-status-cond">ACTIVE — GIF×7スロット稼働中<br>創世期GIF → 少年期3Dモデル 初期リンク済</div>
+  </div>
+  <div class="era-status-cell s-locked" data-cell="2">
+    <div class="era-status-name">🔒 少年期 / Youth</div>
+    <div class="era-status-cond">解錠: 養成期GIF全スロット完走<br>+ MENTE ≥ 2.0 ／ .glb .gltf .fbx .obj .usd</div>
+  </div>
+  <div class="era-status-cell s-locked" data-cell="3">
+    <div class="era-status-name">🔒 青年期 / Adolescence</div>
+    <div class="era-status-cond">解錠: 少年期3D全連携 + 双六GOAL到達<br>.blend .uasset .unity .tscn .fbx .glb</div>
   </div>
 </div>
 
@@ -282,6 +324,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="gif-slot" draggable="true" data-manga="vulcan"><canvas id="cv-vulcan" width="130" height="100"></canvas><div class="gif-slot-label">養成期 — VulcanRail<span class="gif-slot-link">創世期GIF[0] → .glb</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="fairy"><canvas id="cv-hb2" width="130" height="100"></canvas><div class="gif-slot-label">創世期 — CIRCLE起動<span class="gif-slot-link">創世期GIF[1] → .gltf</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="hb3"><canvas id="cv-hb3" width="130" height="100"></canvas><div class="gif-slot-label">養成期 — AMAGI BEATⅰ<span class="gif-slot-link">創世期GIF[+] → .usd</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="hb4"><canvas id="cv-hb4" width="130" height="100"></canvas><div class="gif-slot-label">養成期ⅳ — BPM820頂上<span class="gif-slot-link">創世期GIF[+] → .usd</span></div></div>
         </div>
         <div class="drag-hint-row">↑ <span>ドラッグ</span> → 下へドロップ → 漫画展開</div>
       </div>
@@ -388,6 +431,11 @@ function switchEra(n) {
   document.querySelectorAll('.era-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
   document.getElementById('pageLockBadge').classList.toggle('show', n===0);
   document.getElementById('bottomRow').style.display = n===1 ? '' : 'none';
+  // update status strip
+  document.querySelectorAll('.era-status-cell').forEach((c,i)=>{
+    c.classList.toggle('s-active', i===n);
+    c.classList.toggle('s-locked', i!==n);
+  });
 }
 switchEra(1); // initial
 
@@ -497,6 +545,34 @@ loop(t=>{
   c.strokeStyle='#7de8e8';c.lineWidth=2;
   c.beginPath();c.moveTo(nx-5,ny-8);c.quadraticCurveTo(nx-14,ny-4,nx-18,ny+2);c.stroke();
   c.fillStyle='#7de8e888';c.font='7px Share Tech Mono,monospace';c.fillText('少年期',4,10);
+});
+// HB4 (BPM820 mountaintop)
+loop(t=>{
+  const cv=document.getElementById('cv-hb4'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height;
+  c.clearRect(0,0,W,H);c.fillStyle='#040610';c.fillRect(0,0,W,H);
+  // mountain silhouette
+  c.fillStyle='#0a1428';c.beginPath();c.moveTo(0,H);c.lineTo(W*.3,H*.35);c.lineTo(W*.5,H*.18);c.lineTo(W*.7,H*.35);c.lineTo(W,H);c.closePath();c.fill();
+  // snow peak
+  c.fillStyle='#c8d0e8';c.beginPath();c.moveTo(W*.5,H*.18);c.lineTo(W*.44,H*.3);c.lineTo(W*.56,H*.3);c.closePath();c.fill();
+  // altitude label
+  c.fillStyle='#ffd580';c.font='bold 9px Share Tech Mono,monospace';c.textAlign='center';c.fillText('820m',W*.5,H*.14);c.textAlign='left';
+  // HB on peak dancing
+  const bx=W*.5,by=H*.32+Math.sin(t*3)*3;
+  c.fillStyle='#ffd580';c.beginPath();c.arc(bx,by-10,5,0,Math.PI*2);c.fill();
+  c.fillStyle='#ff9fdf';c.fillRect(bx-5,by-5,10,10);
+  // arms waving
+  const ak=Math.sin(t*3)*.6;
+  c.strokeStyle='#ff9fdf';c.lineWidth=1.5;
+  c.beginPath();c.moveTo(bx-5,by-2);c.lineTo(bx-11+Math.cos(ak)*5,by-6+Math.sin(ak)*3);c.stroke();
+  c.beginPath();c.moveTo(bx+5,by-2);c.lineTo(bx+11+Math.cos(-ak)*5,by-6+Math.sin(-ak)*3);c.stroke();
+  // stars / BPM particles
+  for(let s=0;s<6;s++){
+    const sa=t*1.2+s*1.05,sr=18+Math.sin(t*2+s)*6;
+    c.fillStyle='rgba(255,213,128,'+(.3+Math.sin(t*3+s)*.2)+')';
+    c.font='7px serif';c.fillText('✦',bx+Math.cos(sa)*sr-3,by-10+Math.sin(sa)*sr+3);
+  }
+  c.fillStyle='#ff9fdf88';c.font='7px Share Tech Mono,monospace';c.fillText('養成期ⅳ',4,10);
 });
 // SN3 (freeze standby)
 loop(t=>{
@@ -645,6 +721,11 @@ const MANGA={
     {cap:'BPM108のリズムに合わせてFIKU CIRCLEが展開する。',d:dHB3b},
     {cap:'証拠カウンターが回転する。養成期の任務は続く。',d:dHB3c},
   ]},
+  hb4:{title:'養成期ⅳ — ハニーバニー BPM820 頂上へ',panels:[
+    {cap:'標高820m。ハニーバニーは山頂に立った。',d:dHB4a},
+    {cap:'BPM820のビートが大気に溶ける。AMAGI BONUSが発動。',d:dHB4b},
+    {cap:'「ここから全てが見える。」証拠の光が麓まで広がった。',d:dHB4c},
+  ]},
   sn3:{title:'養成期ⅱ — スーパーニンジャ氷結待機',panels:[
     {cap:'スーパーニンジャはフロアに溶け込んだ。氷のように静止する。',d:dSN3a},
     {cap:'FIKUの形状がSPIRALを描く。待機、そして臨戦。',d:dSN3b},
@@ -670,6 +751,9 @@ function dS4(cv){const[c,W,H]=sc(cv);c.fillStyle='#05020e';c.fillRect(0,0,W,H);c
 function dHB3a(cv){const[c,W,H]=sc(cv);for(let gx=0;gx<W;gx+=15)for(let gy=0;gy<H;gy+=15){c.fillStyle=`hsl(${290+gx*.5},50%,${18+(Math.sin(gx*.12+gy*.08)*.5+.5)*15}%)`;c.fillRect(gx,gy,14,14);}c.fillStyle='#ffd580';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.fillStyle='#ff9fdf';c.fillRect(W/2-8,H*.45+10,16,15);c.fillStyle='#ff9fdf';c.font='bold 8px Noto Serif JP,serif';c.fillText('AMAGI BEATへ降り立つ。',6,15);}
 function dHB3b(cv){const[c,W,H]=sc(cv);c.fillStyle='#060509';c.fillRect(0,0,W,H);const cx=W/2,cy=H/2,r=38;c.strokeStyle='#ff9fdf';c.lineWidth=2;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();for(let i=0;i<8;i++){const a=(i/8)*Math.PI*2;c.fillStyle=i%2===0?'#ff9fdf':'#ff9fdf44';c.beginPath();c.arc(cx+Math.cos(a)*r,cy+Math.sin(a)*r,5,0,Math.PI*2);c.fill();}c.fillStyle='#ffd580';c.font='7px Share Tech Mono,monospace';c.fillText('BPM108 × CIRCLE展開',6,15);}
 function dHB3c(cv){const[c,W,H]=sc(cv);c.fillStyle='#f8f4ee';c.fillRect(0,0,W,H);c.fillStyle='#ff9fdf';c.font='bold 32px serif';c.textAlign='center';c.fillText('×3',W/2,H*.5);c.textAlign='left';c.fillStyle='#222';c.font='bold 9px Noto Serif JP,serif';c.fillText('証拠カウンター回転。',8,20);c.fillStyle='#5a6080';c.font='7px Share Tech Mono,monospace';c.fillText('養成期の任務は続く…',8,H-10);}
+function dHB4a(cv){const[c,W,H]=sc(cv);c.fillStyle='#060a18';c.fillRect(0,0,W,H);c.fillStyle='#0a1428';c.beginPath();c.moveTo(0,H);c.lineTo(W*.25,H*.4);c.lineTo(W*.5,H*.2);c.lineTo(W*.75,H*.4);c.lineTo(W,H);c.closePath();c.fill();c.fillStyle='#c8d0e8';c.beginPath();c.moveTo(W*.5,H*.2);c.lineTo(W*.43,H*.32);c.lineTo(W*.57,H*.32);c.closePath();c.fill();c.fillStyle='#ffd580';c.beginPath();c.arc(W*.5,H*.38,8,0,Math.PI*2);c.fill();c.strokeStyle='#222';c.lineWidth=1;c.stroke();c.fillStyle='#ff9fdf';c.fillRect(W*.43,H*.46,14,12);c.fillStyle='#ffd580';c.font='bold 9px Noto Serif JP,serif';c.textAlign='center';c.fillText('標高820m。頂上に立つ。',W/2,H*.9);c.textAlign='left';}
+function dHB4b(cv){const[c,W,H]=sc(cv);c.fillStyle='#f8f0e8';c.fillRect(0,0,W,H);for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2,r=50+Math.sin(i*1.3)*20;c.fillStyle=`hsla(${330+i*8},60%,65%,.4)`;c.beginPath();c.arc(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,4,0,Math.PI*2);c.fill();}c.fillStyle='#1a0a2a';c.font='bold 22px Share Tech Mono,monospace';c.textAlign='center';c.fillText('BPM 820',W/2,H*.45);c.fillStyle='#ff9fdf';c.font='bold 10px Noto Serif JP,serif';c.fillText('×0.820',W/2,H*.58);c.fillStyle='#5a5080';c.font='8px Share Tech Mono,monospace';c.fillText('AMAGI BONUS ACTIVATED',W/2,H*.73);c.textAlign='left';}
+function dHB4c(cv){const[c,W,H]=sc(cv);c.fillStyle='#040810';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.35;const gr=c.createRadialGradient(cx,cy,5,cx,cy,80);gr.addColorStop(0,'rgba(255,213,128,.6)');gr.addColorStop(.5,'rgba(255,159,223,.2)');gr.addColorStop(1,'transparent');c.fillStyle=gr;c.fillRect(0,0,W,H);c.fillStyle='#0a1428';c.beginPath();c.moveTo(0,H);c.lineTo(W*.3,H*.5);c.lineTo(cx,H*.35);c.lineTo(W*.7,H*.5);c.lineTo(W,H);c.closePath();c.fill();for(let p=0;p<10;p++){const pa=(p/10)*Math.PI*2,pr=55+p*3;c.fillStyle='rgba(255,213,128,.5)';c.beginPath();c.arc(cx+Math.cos(pa)*pr,cy+Math.sin(pa)*pr,3,0,Math.PI*2);c.fill();}c.fillStyle='#ffd580';c.font='bold 8px Noto Serif JP,serif';c.textAlign='center';c.fillText('証拠の光が麓まで広がった。',cx,H*.9);c.textAlign='left';}
 function dSN3a(cv){const[c,W,H]=sc(cv);c.fillStyle='#030508';c.fillRect(0,0,W,H);c.fillStyle='#1a4040';c.beginPath();c.arc(W/2,H*.45,10,0,Math.PI*2);c.fill();c.fillStyle='#0a2a2a';c.fillRect(W/2-8,H*.45+10,16,15);for(let p=0;p<12;p++){const pa=(p/12)*Math.PI*2,pr=28;c.fillStyle='rgba(125,232,232,.4)';c.beginPath();c.arc(W/2+Math.cos(pa)*pr,H*.45+10+Math.sin(pa)*pr,2.5,0,Math.PI*2);c.fill();}c.fillStyle='#7de8e888';c.font='bold 8px Noto Serif JP,serif';c.fillText('フロアに溶け込む。',6,15);}
 function dSN3b(cv){const[c,W,H]=sc(cv);c.fillStyle='#040810';c.fillRect(0,0,W,H);const cx=W/2,cy=H*.55;c.strokeStyle='#7de8e8';c.lineWidth=1;c.beginPath();for(let a=0;a<Math.PI*6;a+=.1){const r=a*3,sx=cx+Math.cos(a)*r,sy=cy+Math.sin(a)*r;a<.1?c.moveTo(sx,sy):c.lineTo(sx,sy);}c.stroke();c.fillStyle='#7de8e8';c.font='bold 8px Noto Serif JP,serif';c.fillText('SPIRAL形成。待機、臨戦。',6,15);}
 function dSN3c(cv){const[c,W,H]=sc(cv);c.fillStyle='#030610';c.fillRect(0,0,W,H);c.fillStyle='#0f2a2a';c.strokeStyle='#7de8e8';c.lineWidth=1.5;c.beginPath();c.roundRect(W*.08,H*.2,W*.84,H*.45,10);c.fill();c.stroke();c.fillStyle='#7de8e8';c.font='8px Noto Serif JP,serif';c.fillText('「カバー展開完了。',W*.12,H*.37);c.fillText('トランシーバーON。」',W*.12,H*.52);c.fillStyle='#ffd580';c.font='7px Share Tech Mono,monospace';c.fillText('ninja:coverChanged → ACTIVE',W*.12,H*.78);}
