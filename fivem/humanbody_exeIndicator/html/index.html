@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>HbeI — Body Indicator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Mini HUD (always visible) -->
+<div id="mini-hud">
+  <div id="mini-label">HbeI</div>
+  <div id="mini-bar-wrap"><div id="mini-bar"></div></div>
+  <div id="mini-evidence">◈0</div>
+</div>
+
+<!-- Full panel -->
+<div id="hbei-panel" class="hidden">
+  <div id="hbei-header">
+    <span class="role-tag">◈ ハニーバニー</span>
+    <span class="fiku-tag" id="fiku-label">FIKU: CIRCLE</span>
+    <button id="btn-close" onclick="closePanel()">✕</button>
+  </div>
+
+  <div id="vitals-grid">
+    <div class="vital-row">
+      <span class="v-label">HEALTH</span>
+      <div class="v-bar-wrap"><div class="v-bar" id="bar-health"></div></div>
+      <span class="v-val" id="val-health">200</span>
+    </div>
+    <div class="vital-row">
+      <span class="v-label">STAMINA</span>
+      <div class="v-bar-wrap"><div class="v-bar" id="bar-stamina" style="--bc:#3cffa0"></div></div>
+      <span class="v-val" id="val-stamina">100</span>
+    </div>
+    <div class="vital-row">
+      <span class="v-label">ARMOR</span>
+      <div class="v-bar-wrap"><div class="v-bar" id="bar-armor" style="--bc:#60b8ff"></div></div>
+      <span class="v-val" id="val-armor">0</span>
+    </div>
+  </div>
+
+  <div id="investigation-section">
+    <div class="sec-label">捜査進捗 INVESTIGATION_PROGRESS</div>
+    <div id="inv-bar-wrap"><div id="inv-bar"></div><div id="inv-pulse"></div></div>
+    <div id="inv-pct">0.000</div>
+  </div>
+
+  <div id="evidence-section">
+    <div class="sec-label">証拠 EVIDENCE</div>
+    <div id="evidence-list"></div>
+    <div id="evidence-count">0 items</div>
+  </div>
+
+  <div id="mente-row">
+    <span>MENTE</span>
+    <span id="mente-val">0.000</span>
+    <span>AMAGI ×0.820</span>
+  </div>
+</div>
+
+<!-- Evidence flash -->
+<div id="evidence-flash" class="hidden">◈ 証拠取得</div>
+
+<script src="script.js"></script>
+</body>
+</html>

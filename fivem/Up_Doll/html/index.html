@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>UpDoll — AI Wig</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="updoll-panel" class="hidden">
+  <div id="ud-header">
+    <span class="role-tag">◈ スーパーニンジャ</span>
+    <span id="ud-title">UP DOLL</span>
+    <button id="btn-close" onclick="closePanel()">✕</button>
+  </div>
+
+  <div id="preview-area">
+    <canvas id="wig-preview" width="120" height="140"></canvas>
+    <div id="preview-info">
+      <div id="preview-name">— SELECT WIG —</div>
+      <div id="preview-tier"></div>
+      <div id="suggest-box" class="hidden">
+        <span id="suggest-label">AI推薦</span>
+        <span id="suggest-name"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="wig-grid"></div>
+
+  <div id="ud-footer">
+    <button class="ud-btn" id="btn-restore" onclick="restoreOriginal()">↩ RESTORE</button>
+    <button class="ud-btn primary" id="btn-apply" onclick="applySelected()" disabled>APPLY</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

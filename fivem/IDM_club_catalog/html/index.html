@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>IDM Club Catalog</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="catalog-panel" class="hidden">
+  <div id="cat-header">
+    <span class="role-tag ninja">◈ スーパーニンジャ</span>
+    <span id="cover-status">COVER: OFF</span>
+    <button id="btn-close" onclick="closePanel()">✕</button>
+  </div>
+
+  <div id="cat-title">IDM CLUB CATALOG</div>
+  <div id="cat-subtitle">潜入カバー選択 — Famidance: freezing</div>
+
+  <div id="club-list"></div>
+
+  <div id="transceiver-panel" class="hidden">
+    <div class="sec-label">📡 TRANSCEIVER — スーパーニンジャ ↔ キラール</div>
+    <canvas id="signal-canvas" width="260" height="60"></canvas>
+    <div id="signal-label">BPM SYNC: —</div>
+  </div>
+
+  <div id="cat-footer">
+    <button class="cat-btn" id="btn-transceiver" onclick="toggleTransceiver()">📡 TRANSCEIVER</button>
+    <button class="cat-btn" onclick="closePanel()">EXIT</button>
+  </div>
+</div>
+
+<!-- Cover badge (mini) -->
+<div id="cover-badge" class="hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

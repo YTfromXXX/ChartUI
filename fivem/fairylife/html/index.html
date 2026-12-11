@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Fairylife</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Fairy companion floating -->
+<div id="fairy-orb">
+  <canvas id="fairy-canvas" width="52" height="52"></canvas>
+</div>
+
+<!-- Full panel -->
+<div id="fairy-panel" class="hidden">
+  <div id="fl-header">
+    <div id="fl-logo">🌸 FAIRYLIFE</div>
+    <span class="role-tag hb">◈ ハニーバニー</span>
+    <button id="btn-close" onclick="closePanel()">✕</button>
+  </div>
+
+  <div id="phase-bar">
+    <span class="phase-item" id="ph-action">ACTION</span>
+    <span class="phase-sep">›</span>
+    <span class="phase-item" id="ph-meeting">MEETING</span>
+    <span class="phase-sep">›</span>
+    <span class="phase-item" id="ph-update">UPDATE</span>
+  </div>
+
+  <div id="progress-row">
+    <span class="pr-label">捜査進捗</span>
+    <div id="fl-bar-wrap"><div id="fl-bar"></div></div>
+    <span id="fl-pct">0/6</span>
+  </div>
+
+  <div id="task-list"></div>
+
+  <div id="fl-footer">
+    <span id="fiku-info">FIKU: CIRCLE | flow</span>
+    <span id="amagi-info">AMAGI ×0.820</span>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
