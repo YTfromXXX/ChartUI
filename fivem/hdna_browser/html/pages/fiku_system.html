@@ -309,7 +309,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
   <div class="era-status-cell s-active" data-cell="1">
     <div class="era-status-name">▶ 養成期 / AI Wig Models</div>
-    <div class="era-status-cond">ACTIVE — GIF×7 + Ref×7稼働 + Photo Cards<br>Gen-2参照学習7枚追加 ／ 写真+テキスト入力対応</div>
+    <div class="era-status-cond">ACTIVE — GIF×7 + Ref×14稼働 + Photo Cards<br>Gen-2/3参照学習14枚追加 ／ 写真+テキスト入力対応</div>
   </div>
   <div class="era-status-cell s-locked" data-cell="2">
     <div class="era-status-name">🔒 少年期 / Youth</div>
@@ -413,6 +413,27 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="gif-slot" draggable="true" data-manga="ref5"><canvas id="cv-ref5" width="130" height="100"></canvas><div class="gif-slot-label">参照E — 蛾ウィング<span class="gif-slot-link">Gen-2 AI:LEARN</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="ref6"><canvas id="cv-ref6" width="130" height="100"></canvas><div class="gif-slot-label">参照F — 黒巻き彩眉<span class="gif-slot-link">Gen-2 AI:LEARN</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="ref7"><canvas id="cv-ref7" width="130" height="100"></canvas><div class="gif-slot-label">参照G — グリーン多色<span class="gif-slot-link">Gen-2 AI:LEARN</span></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- AI Wig Reference Series Gen-3 -->
+    <div class="photo-section-title">🧬 AI Wig Reference Series — Gen-3 学習データ×7</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px">
+      <div style="background:var(--bg2);padding:12px">
+        <div style="font-size:9px;color:var(--pink);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;margin-bottom:10px">▶ GEN-3 BATCH A — 参照H〜K</div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="ref8"><canvas id="cv-ref8" width="130" height="100"></canvas><div class="gif-slot-label">参照H — レインボーツイン<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref9"><canvas id="cv-ref9" width="130" height="100"></canvas><div class="gif-slot-label">参照I — チョコカッパーバン<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref10"><canvas id="cv-ref10" width="130" height="100"></canvas><div class="gif-slot-label">参照J — ゴシックゴールド<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref11"><canvas id="cv-ref11" width="130" height="100"></canvas><div class="gif-slot-label">参照K — ロープブレイドピンク<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:12px">
+        <div style="font-size:9px;color:var(--purple);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;margin-bottom:10px">▶ GEN-3 BATCH B — 参照L〜N</div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="ref12"><canvas id="cv-ref12" width="130" height="100"></canvas><div class="gif-slot-label">参照L — バロックブルーウィッグ<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref13"><canvas id="cv-ref13" width="130" height="100"></canvas><div class="gif-slot-label">参照M — プラチナティール渦<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref14"><canvas id="cv-ref14" width="130" height="100"></canvas><div class="gif-slot-label">参照N — ブロンドウィング<span class="gif-slot-link">Gen-3 AI:LEARN</span></div></div>
         </div>
       </div>
     </div>
@@ -933,6 +954,180 @@ loop(t=>{
   // orange paint splatter marks
   c.fillStyle='rgba(220,120,40,.35)';[[-6,fy-10],[7,fy-8],[-10,fy+3]].forEach(([dx,dy])=>{c.beginPath();c.arc(fx+dx,dy,2.5,0,Math.PI*2);c.fill();});
   c.fillStyle='rgba(100,200,100,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照G',4,10);
+});
+
+/* ══ AI Wig Reference Series — Gen-3 (7 reference portraits) ══ */
+// cv-ref8 — レインボーツインバン＋LEGO (IMG_0507)
+loop(t=>{
+  const cv=document.getElementById('cv-ref8'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.5;
+  c.clearRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#1a90d8');bg.addColorStop(1,'#5ac8fa');
+  c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // LEGO bricks at bottom
+  const brickC=['#ff3030','#2060ff','#ffcc00','#20c060','#ff60a0','#ff8800'];
+  const bricks=[{x:5,y:78,w:14,h:9},{x:20,y:82,w:11,h:8},{x:35,y:76,w:13,h:9},{x:50,y:80,w:12,h:8},{x:65,y:77,w:14,h:9},{x:80,y:83,w:11,h:8},{x:95,y:79,w:13,h:9},{x:108,y:75,w:14,h:9},{x:12,y:88,w:12,h:8},{x:28,y:87,w:11,h:8},{x:45,y:89,w:13,h:7},{x:62,y:86,w:12,h:8},{x:78,y:88,w:14,h:7}];
+  bricks.forEach((b,i)=>{c.fillStyle=brickC[i%brickC.length];c.fillRect(b.x,b.y,b.w,b.h);c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(b.x+b.w*.35,b.y+2,2,0,Math.PI*2);c.fill();});
+  _pNk(c,fx,fy,'#f0d8d0');_pF(c,fx,fy,'#fde8de','#e8c0b0');
+  const bunC=[['#ff80c0','#ff40a0'],['#ffe040','#ffcc00'],['#60d060','#40b040'],['#4080ff','#2060e0'],['#ff80ff','#c040c0']];
+  // left bunch
+  const lx=fx-28,ly=fy-42;
+  bunC.forEach(([ca,cb],i)=>{const a=i*(Math.PI*2/5)+t*.3,bx=lx+Math.cos(a)*10,by=ly+Math.sin(a)*8;const g=c.createRadialGradient(bx,by,1,bx,by,8);g.addColorStop(0,ca);g.addColorStop(1,cb);c.fillStyle=g;c.beginPath();c.arc(bx,by,7+Math.sin(t+i)*1.5,0,Math.PI*2);c.fill();});
+  // right bunch
+  const rx2=fx+28,ry2=fy-42;
+  bunC.forEach(([ca,cb],i)=>{const a=i*(Math.PI*2/5)+t*.25+1,bx=rx2+Math.cos(a)*10,by=ry2+Math.sin(a)*8;const g=c.createRadialGradient(bx,by,1,bx,by,8);g.addColorStop(0,ca);g.addColorStop(1,cb);c.fillStyle=g;c.beginPath();c.arc(bx,by,7+Math.sin(t+i+1)*1.5,0,Math.PI*2);c.fill();});
+  c.fillStyle='#ffd0e8';c.beginPath();c.ellipse(lx,ly+5,5,12,-.3,0,Math.PI*2);c.fill();
+  c.beginPath();c.ellipse(rx2,ry2+5,5,12,.3,0,Math.PI*2);c.fill();
+  _pE(c,fx,fy,'#604040');_pB(c,fx,fy,'#8060a0');_pL(c,fx,fy,'#e06080');_pN(c,fx,fy);
+  c.fillStyle='rgba(100,160,255,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照H',4,10);
+});
+
+// cv-ref9 — チョコ＋カッパー二色カーリーバン＋黒フリルカラー (IMG_0508)
+loop(t=>{
+  const cv=document.getElementById('cv-ref9'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.54;
+  c.clearRect(0,0,W,H);c.fillStyle='#1a1216';c.fillRect(0,0,W,H);
+  // black ruffled collar
+  c.fillStyle='#111';
+  for(let i=0;i<12;i++){const a=i*(Math.PI/6),rx3=28+Math.sin(a*2+t*.2)*3,ry3=7+Math.sin(a*3+t*.2)*2;c.beginPath();c.ellipse(fx+Math.cos(a)*20,fy+16+Math.sin(a)*6,rx3,ry3,a*.5,0,Math.PI*2);c.fill();}
+  c.fillStyle='#1e1e1e';c.strokeStyle='#333';c.lineWidth=.5;c.beginPath();c.ellipse(fx,fy+18,30,10,0,0,Math.PI*2);c.fill();c.stroke();
+  _pNk(c,fx,fy,'#f0e8e0');_pF(c,fx,fy,'#faf0e8','#ecdac8');
+  // left bun
+  const lbx=fx-22,lby=fy-38;
+  for(let i=0;i<9;i++){const a=i*(Math.PI*2/9)+t*.15,r=12+Math.sin(t*.5+i)*2;const bx=lbx+Math.cos(a)*r*.6,by=lby+Math.sin(a)*r*.45;const isC=i%3===0;const g=c.createRadialGradient(bx,by,1,bx,by,8);g.addColorStop(0,isC?'#c06030':'#5c2a10');g.addColorStop(1,isC?'#8a3a10':'#381806');c.fillStyle=g;c.beginPath();c.arc(bx,by,8+Math.sin(t+i)*1,0,Math.PI*2);c.fill();}
+  // right bun
+  const rbx=fx+22,rby=fy-38;
+  for(let i=0;i<9;i++){const a=i*(Math.PI*2/9)+t*.12+.5,r=12+Math.sin(t*.5+i)*2;const bx=rbx+Math.cos(a)*r*.6,by=rby+Math.sin(a)*r*.45;const isC=i%3===1;const g=c.createRadialGradient(bx,by,1,bx,by,8);g.addColorStop(0,isC?'#c06030':'#5c2a10');g.addColorStop(1,isC?'#8a3a10':'#381806');c.fillStyle=g;c.beginPath();c.arc(bx,by,8+Math.sin(t+i)*1,0,Math.PI*2);c.fill();}
+  c.fillStyle='#3a1808';c.beginPath();c.ellipse(fx,fy-26,24,8,0,0,Math.PI*2);c.fill();
+  _pE(c,fx,fy,'#504040');_pB(c,fx,fy,'#604050');_pL(c,fx,fy,'#c06878');_pN(c,fx,fy);
+  c.fillStyle='rgba(80,40,60,.4)';c.beginPath();c.ellipse(fx-10,fy-7,8,2.5,0,0,Math.PI);c.fill();c.beginPath();c.ellipse(fx+10,fy-7,8,2.5,0,0,Math.PI);c.fill();
+  c.fillStyle='rgba(180,120,80,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照I',4,10);
+});
+
+// cv-ref10 — ゴシックブラック＋ゴールドワイルドアップ＋黒バラ (IMG_0510)
+loop(t=>{
+  const cv=document.getElementById('cv-ref10'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2-5,fy=H*.58;
+  c.clearRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#101828');bg.addColorStop(1,'#1e2840');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // black flowing collar
+  c.fillStyle='#0a0a0a';c.beginPath();c.moveTo(fx-40,fy+20);c.bezierCurveTo(fx-50,fy+10,fx-50,H,fx-20,H);c.lineTo(fx+30,H);c.bezierCurveTo(fx+50,H,fx+45,fy+10,fx+35,fy+20);c.closePath();c.fill();
+  // black base hair sides
+  c.fillStyle='#0d0d0d';c.beginPath();c.moveTo(fx-25,fy-28);c.bezierCurveTo(fx-40,fy-10,fx-45,fy+10,fx-38,fy+22);c.bezierCurveTo(fx-30,fy+15,fx-20,fy+5,fx-18,fy-15);c.closePath();c.fill();
+  c.beginPath();c.moveTo(fx+15,fy-30);c.bezierCurveTo(fx+30,fy-15,fx+32,fy+5,fx+28,fy+22);c.bezierCurveTo(fx+18,fy+15,fx+10,fy+5,fx+8,fy-15);c.closePath();c.fill();
+  _pNk(c,fx,fy,'#ece8e0');_pF(c,fx,fy,'#faf4ec','#e8d8c0');
+  // wild golden upswept wisp strands
+  const wisp=Math.sin(t*.3)*4;
+  for(let i=0;i<16;i++){const a=(i/16)*Math.PI+.1,len=20+Math.sin(t*.4+i)*8;const ex=fx-10+Math.cos(a-Math.PI/2)*len,ey=fy-30+Math.sin(a-Math.PI/2)*len-wisp;c.strokeStyle=`rgba(${200+Math.sin(i)*20|0},${160+Math.sin(i*.7)*20|0},${40+i*2},.7)`;c.lineWidth=1.5+Math.sin(t+i)*.5;c.beginPath();c.moveTo(fx-10+Math.cos(a-Math.PI/2)*5,fy-30);c.quadraticCurveTo(ex+Math.sin(t*.5+i)*6,ey-5,ex,ey);c.stroke();}
+  const gm=c.createRadialGradient(fx-10,fy-40,2,fx-10,fy-40,22);gm.addColorStop(0,'rgba(255,220,80,.7)');gm.addColorStop(1,'rgba(180,130,20,0)');c.fillStyle=gm;c.beginPath();c.ellipse(fx-10,fy-42,20,16,-.3,0,Math.PI*2);c.fill();
+  // black roses
+  [[fx-14,fy-26],[fx-5,fy-32],[fx-20,fy-34]].forEach(([rx,ry])=>{for(let p=0;p<5;p++){const pa=p*(Math.PI*2/5)+t*.05;c.fillStyle='rgba(20,10,15,.9)';c.beginPath();c.ellipse(rx+Math.cos(pa)*5,ry+Math.sin(pa)*5,5,3.5,pa,0,Math.PI*2);c.fill();}c.fillStyle='#1a0810';c.beginPath();c.arc(rx,ry,3,0,Math.PI*2);c.fill();});
+  // closed eyes
+  c.strokeStyle='#705040';c.lineWidth=1.5;c.beginPath();c.moveTo(fx-13,fy-7);c.quadraticCurveTo(fx-9,fy-5,fx-5,fy-7);c.stroke();c.beginPath();c.moveTo(fx+5,fy-7);c.quadraticCurveTo(fx+9,fy-5,fx+13,fy-7);c.stroke();
+  _pB(c,fx,fy,'#403030');_pL(c,fx,fy,'#8c3040');_pN(c,fx,fy);
+  c.fillStyle='rgba(100,160,200,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照J',4,10);
+});
+
+// cv-ref11 — ロープブレイド＋ピンクリボンループ＋ガーゼ首巻き (IMG_0509)
+loop(t=>{
+  const cv=document.getElementById('cv-ref11'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.5;
+  c.clearRect(0,0,W,H);c.fillStyle='#f0ece4';c.fillRect(0,0,W,H);
+  // white gauze neck wrap
+  for(let i=0;i<4;i++){c.fillStyle=`rgba(240,236,230,${.6-i*.1})`;c.beginPath();c.ellipse(fx,fy+22-i*2,22+i*2,7-i,0,0,Math.PI*2);c.fill();}
+  c.strokeStyle='rgba(200,195,188,.5)';c.lineWidth=.6;for(let i=0;i<6;i++){c.beginPath();c.moveTo(fx-20,fy+15+i*2);c.lineTo(fx+20,fy+16+i*2);c.stroke();}
+  _pNk(c,fx,fy,'#f0d8c8');_pF(c,fx,fy,'#fde8d8','#eac8b0');
+  // rope braids left and right
+  const brC=[['#d4b060','#a08030'],['#f0d080','#c0a040']];
+  [-1,1].forEach(side=>{const bx=fx+side*22,by=fy-18;for(let seg=0;seg<10;seg++){const sy=by+seg*8;const tw=Math.sin(seg*Math.PI+t*.3)*.4;brC.forEach(([ca,cb],bi)=>{c.fillStyle=bi===0?ca:cb;c.beginPath();c.ellipse(bx+side*bi*2,sy+bi*4+tw*4,3.5,4,.2*bi,0,Math.PI*2);c.fill();});}c.strokeStyle='rgba(220,120,160,.6)';c.lineWidth=1.2;c.beginPath();c.moveTo(bx,by);for(let s=0;s<10;s++){c.lineTo(bx+Math.sin(s*Math.PI+t*.2)*2,by+s*8);}c.stroke();});
+  // pink ribbon loops across forehead
+  for(let i=0;i<3;i++){const lx2=fx-16+i*16,arcy=fy-30-Math.sin(i*.8)*6;c.strokeStyle='rgba(220,100,150,.85)';c.lineWidth=2.5;c.beginPath();c.moveTo(lx2-8,fy-20);c.quadraticCurveTo(lx2,arcy,lx2+8,fy-20);c.stroke();c.fillStyle='rgba(240,120,170,.8)';c.beginPath();c.ellipse(lx2,arcy+3,4,3,0,0,Math.PI*2);c.fill();}
+  // top braid crown
+  c.strokeStyle='#c0a040';c.lineWidth=3;c.beginPath();c.moveTo(fx-22,fy-20);c.bezierCurveTo(fx-18,fy-38,fx+18,fy-38,fx+22,fy-20);c.stroke();
+  // pink/lavender eye shadow closed
+  c.fillStyle='rgba(200,120,180,.55)';c.beginPath();c.ellipse(fx-10,fy-7,10,5,0,Math.PI,Math.PI*2);c.fill();c.beginPath();c.ellipse(fx+10,fy-7,10,5,0,Math.PI,Math.PI*2);c.fill();
+  c.strokeStyle='#704060';c.lineWidth=1.5;c.beginPath();c.moveTo(fx-18,fy-7);c.quadraticCurveTo(fx-10,fy-4,fx-2,fy-7);c.stroke();c.beginPath();c.moveTo(fx+2,fy-7);c.quadraticCurveTo(fx+10,fy-4,fx+18,fy-7);c.stroke();
+  _pB(c,fx,fy,'#c08080');_pL(c,fx,fy,'#d08098');_pN(c,fx,fy);
+  c.fillStyle='rgba(180,100,120,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照K',4,10);
+});
+
+// cv-ref12 — バロックパウダーブルーウィッグ＋彩色テンドリル (IMG_0506)
+loop(t=>{
+  const cv=document.getElementById('cv-ref12'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.6;
+  c.clearRect(0,0,W,H);c.fillStyle='#0d0d14';c.fillRect(0,0,W,H);
+  // black collar/jacket
+  c.fillStyle='#0a0a0c';c.beginPath();c.moveTo(fx-35,fy+18);c.lineTo(fx-50,H);c.lineTo(fx+50,H);c.lineTo(fx+35,fy+18);c.bezierCurveTo(fx+28,fy+22,fx-28,fy+22,fx-35,fy+18);c.fill();
+  c.fillStyle='#111';c.strokeStyle='#2a2a2a';c.lineWidth=1;c.beginPath();c.ellipse(fx,fy+15,20,5,0,0,Math.PI*2);c.fill();c.stroke();
+  _pNk(c,fx,fy,'#f0ece4');_pF(c,fx,fy,'#fefaf4','#ecdcc8');
+  // baroque blue wig body
+  const wg=c.createRadialGradient(fx,fy-42,5,fx,fy-42,42);wg.addColorStop(0,'#80c8f0');wg.addColorStop(.5,'#5aacdc');wg.addColorStop(1,'#3080b0');c.fillStyle=wg;c.beginPath();c.ellipse(fx,fy-38,36,30,0,0,Math.PI*2);c.fill();
+  // top lighter highlight
+  const wt=c.createRadialGradient(fx,fy-55,2,fx,fy-55,18);wt.addColorStop(0,'rgba(180,220,255,.7)');wt.addColorStop(1,'rgba(100,180,230,0)');c.fillStyle=wt;c.beginPath();c.ellipse(fx,fy-55,16,12,0,0,Math.PI*2);c.fill();
+  // side puffs
+  [-1,1].forEach(side=>{const sg=c.createRadialGradient(fx+side*30,fy-30,2,fx+side*30,fy-30,16);sg.addColorStop(0,'#70c0e8');sg.addColorStop(1,'#3a80b0');c.fillStyle=sg;c.beginPath();c.ellipse(fx+side*30,fy-30,14,18,side*.2,0,Math.PI*2);c.fill();});
+  // colorful curling tendrils
+  const tnd=[{x:fx-25,col:'#c060f0',amp:6},{x:fx-10,col:'#f060a0',amp:-5},{x:fx+8,col:'#40d0c0',amp:7},{x:fx+22,col:'#8060f8',amp:-6},{x:fx-18,col:'#f0a0d0',amp:4}];
+  tnd.forEach(({x,col,amp})=>{c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x,fy-15);for(let i=0;i<6;i++){c.lineTo(x+Math.sin(i*1.2+t*.4+amp*.2)*amp,fy-15+i*8);}c.stroke();c.beginPath();c.arc(x+Math.sin(6*1.2+t*.4+amp*.2)*amp,fy+33,3,0,Math.PI*2);c.stroke();});
+  _pE(c,fx,fy,'#504840');_pB(c,fx,fy,'#504840');_pL(c,fx,fy,'#c08080');_pN(c,fx,fy);
+  c.fillStyle='rgba(100,180,220,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照L',4,10);
+});
+
+// cv-ref13 — プラチナホワイト＋ティール螺旋カール (IMG_0504)
+loop(t=>{
+  const cv=document.getElementById('cv-ref13'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2-5,fy=H*.52;
+  c.clearRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#c8dce8');bg.addColorStop(1,'#a0c0d8');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // pin/needle array at bottom
+  c.strokeStyle='#808080';c.lineWidth=.8;for(let i=0;i<9;i++){const px=fx-16+i*4,py=fy+28;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.sin(i*.5)*.5,py+12+i%3*2);c.stroke();c.fillStyle='#aaa';c.beginPath();c.arc(px,py,1,0,Math.PI*2);c.fill();}
+  _pNk(c,fx,fy,'#ece8e2');_pF(c,fx,fy,'#fefdf8','#eee4d4');
+  // platinum flowing hair left wide sweep
+  const ph=c.createLinearGradient(fx-50,0,fx+20,H);ph.addColorStop(0,'rgba(248,248,255,.9)');ph.addColorStop(.5,'rgba(220,230,245,.7)');ph.addColorStop(1,'rgba(190,210,235,.5)');c.fillStyle=ph;c.beginPath();c.moveTo(fx-20,fy-35);c.bezierCurveTo(fx-55,fy-20,fx-60,fy+10,fx-45,fy+30);c.bezierCurveTo(fx-35,fy+25,fx-25,fy+15,fx-18,fy-10);c.closePath();c.fill();
+  // right hair
+  c.fillStyle='rgba(235,240,250,.8)';c.beginPath();c.moveTo(fx+10,fy-32);c.bezierCurveTo(fx+30,fy-20,fx+28,fy+5,fx+20,fy+22);c.bezierCurveTo(fx+12,fy+18,fx+8,fy+5,fx+6,fy-15);c.closePath();c.fill();
+  // top hair mass
+  const th=c.createRadialGradient(fx,fy-42,2,fx,fy-42,20);th.addColorStop(0,'rgba(255,255,255,.95)');th.addColorStop(1,'rgba(220,230,248,.6)');c.fillStyle=th;c.beginPath();c.ellipse(fx,fy-40,22,18,0,0,Math.PI*2);c.fill();
+  // animated shimmer strands
+  for(let i=0;i<5;i++){const hx=fx-45+i*15,sw=Math.sin(t*.5+i)*.5;c.strokeStyle=`rgba(255,255,255,${.4+Math.sin(t+i)*.2})`;c.lineWidth=.8;c.beginPath();c.moveTo(hx,fy-30);c.bezierCurveTo(hx+sw*8,fy-15,hx-sw*6,fy+5,hx+sw*4,fy+20);c.stroke();}
+  // teal spiral curls right accent
+  const tealC=['#20c0a0','#30d8b8','#10a888','#40e0c0'];
+  [[fx+22,fy-15],[fx+30,fy-5],[fx+26,fy+8],[fx+18,fy-25]].forEach(([sx,sy],i)=>{const r=5+Math.sin(t*.4+i)*1.5,sT=t*.3+i;c.strokeStyle=tealC[i];c.lineWidth=2;c.beginPath();for(let a=0;a<Math.PI*3;a+=.2){const cr=r*(a/(Math.PI*3));const px=sx+Math.cos(a+sT)*cr,py=sy+Math.sin(a+sT)*cr;a===0?c.moveTo(px,py):c.lineTo(px,py);}c.stroke();});
+  _pE(c,fx,fy,'#506880');_pB(c,fx,fy,'#507090');_pL(c,fx,fy,'#c09090');_pN(c,fx,fy);
+  c.fillStyle='rgba(60,120,160,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照M',4,10);
+});
+
+// cv-ref14 — ブロンドウィングスプレッド＋パープルピンクハイライト (IMG_0503)
+loop(t=>{
+  const cv=document.getElementById('cv-ref14'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.48;
+  c.clearRect(0,0,W,H);c.fillStyle='#060608';c.fillRect(0,0,W,H);
+  // fluffy cloud collar
+  for(let i=0;i<8;i++){const a=i*(Math.PI/4)-.5;c.fillStyle=`rgba(220,235,250,${.6+Math.sin(i)*.15})`;c.beginPath();c.ellipse(fx+Math.cos(a)*14,fy+22+Math.sin(a)*5,12+Math.sin(a*2)*.3,9,a*.3,0,Math.PI*2);c.fill();}
+  c.fillStyle='rgba(200,220,245,.8)';c.beginPath();c.ellipse(fx,fy+22,20,8,0,0,Math.PI*2);c.fill();
+  _pNk(c,fx,fy,'#f0e8dc');_pF(c,fx,fy,'#fdf8f0','#ecdcc8');
+  // LEFT wing — blonde
+  c.save();c.translate(fx,fy-12);c.rotate(-.25);
+  const lw=c.createLinearGradient(-55,0,0,0);lw.addColorStop(0,'rgba(240,200,80,0)');lw.addColorStop(.5,'rgba(230,190,70,.85)');lw.addColorStop(1,'rgba(220,180,60,.9)');
+  c.fillStyle=lw;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-15,-5,-35,-15,-55,-8);c.bezierCurveTo(-45,-2,-25,8,-5,12);c.closePath();c.fill();
+  c.strokeStyle='rgba(140,60,200,.6)';c.lineWidth=1.8;c.beginPath();c.moveTo(-8,4);c.bezierCurveTo(-20,-2,-38,-12,-52,-6);c.stroke();
+  c.strokeStyle='rgba(200,80,180,.5)';c.lineWidth=1.2;c.beginPath();c.moveTo(-6,8);c.bezierCurveTo(-18,3,-36,-6,-50,0);c.stroke();
+  c.restore();
+  // RIGHT wing
+  c.save();c.translate(fx,fy-12);c.rotate(.25);
+  const rw2=c.createLinearGradient(0,0,55,0);rw2.addColorStop(0,'rgba(220,180,60,.9)');rw2.addColorStop(.5,'rgba(230,190,70,.85)');rw2.addColorStop(1,'rgba(240,200,80,0)');
+  c.fillStyle=rw2;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(15,-5,35,-15,55,-8);c.bezierCurveTo(45,-2,25,8,5,12);c.closePath();c.fill();
+  c.strokeStyle='rgba(140,60,200,.6)';c.lineWidth=1.8;c.beginPath();c.moveTo(8,4);c.bezierCurveTo(20,-2,38,-12,52,-6);c.stroke();
+  c.strokeStyle='rgba(200,80,180,.5)';c.lineWidth=1.2;c.beginPath();c.moveTo(6,8);c.bezierCurveTo(18,3,36,-6,50,0);c.stroke();
+  c.restore();
+  // animated gentle sway glow
+  const sw3=Math.sin(t*.5)*.015;
+  c.save();c.translate(fx,fy-12);c.rotate(-sw3);c.fillStyle='rgba(240,200,80,.12)';c.beginPath();c.ellipse(-28,-4,25,8,-.3,0,Math.PI*2);c.fill();c.restore();
+  c.save();c.translate(fx,fy-12);c.rotate(sw3);c.fillStyle='rgba(240,200,80,.12)';c.beginPath();c.ellipse(28,-4,25,8,.3,0,Math.PI*2);c.fill();c.restore();
+  // crown tuft
+  const tf=c.createRadialGradient(fx,fy-30,1,fx,fy-30,12);tf.addColorStop(0,'#f0d870');tf.addColorStop(1,'rgba(200,160,40,0)');c.fillStyle=tf;c.beginPath();c.ellipse(fx,fy-30,10,10,0,0,Math.PI*2);c.fill();
+  _pE(c,fx,fy,'#605040');_pB(c,fx,fy,'#706050');_pL(c,fx,fy,'#c09080');_pN(c,fx,fy);
+  c.fillStyle='rgba(140,80,200,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照N',4,10);
 });
 
 // 創世期 canvases — mirror 養成期 canvases (locked view)
