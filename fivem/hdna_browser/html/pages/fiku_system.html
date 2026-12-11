@@ -309,7 +309,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
   <div class="era-status-cell s-active" data-cell="1">
     <div class="era-status-name">▶ 養成期 / AI Wig Models</div>
-    <div class="era-status-cond">ACTIVE — GIF×7 + Ref×28稼働 + Photo Cards<br>Gen-2〜5参照学習28枚追加 ／ 写真+テキスト入力対応</div>
+    <div class="era-status-cond">ACTIVE — GIF×7 + Ref×35稼働 + Photo Cards<br>Gen-2〜6参照学習35枚追加 ／ 写真+テキスト入力対応</div>
   </div>
   <div class="era-status-cell s-locked" data-cell="2">
     <div class="era-status-name">🔒 少年期 / Youth</div>
@@ -485,6 +485,37 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           <div class="gif-slot" draggable="true" data-manga="ref26"><canvas id="cv-ref26" width="130" height="100"></canvas><div class="gif-slot-label">参照Z — グリーンカールプリューム<span class="gif-slot-link">Gen-5 AI:LEARN</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="ref27"><canvas id="cv-ref27" width="130" height="100"></canvas><div class="gif-slot-label">参照AA — ダークチュールミックス<span class="gif-slot-link">Gen-5 AI:LEARN</span></div></div>
           <div class="gif-slot" draggable="true" data-manga="ref28"><canvas id="cv-ref28" width="130" height="100"></canvas><div class="gif-slot-label">参照AB — コッパーネットカラー<span class="gif-slot-link">Gen-5 AI:LEARN</span></div></div>
+        </div>
+      </div>
+    </div>
+    <!-- AI Wig Reference Series Gen-6 -->
+    <!-- BATCH MEMO Gen-6: アニマル・ファンシー・ボタニカルデコパージュ混在バッチ。
+         注: IMG_0536(参照AF)はGen-5参照AAと同一素材 → 白チュールカラーの描写バリエーションとして再実装。
+         参照AHのデコパージュコラージュ(新聞テキスト×植物)は本シリーズ初の"紙素材"表現。
+         参照ACのアニマルマスクは顔面の代替構造として重要な学習データ。
+         参照AIのピエロ系フェイスペイントとオルガンザカラーはシアター方面の新次元。
+         Reviewed: cure-S2-r58 / 2026-12 -->
+    <div class="photo-section-title">🧬 AI Wig Reference Series — Gen-6 学習データ×7</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-bottom:10px;font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--fg-dim);line-height:1.6">
+      📋 Gen-6 Batch Notes: アニマルマスク(AC)・レインボーアフロ(AD)・パステルアフロ(AE)・チュール再解釈(AF/重複)・シルクスカーフ(AG)・デコパージュコラージュ(AH)・ピエロフェイスペイント(AI)。<br>
+      ⚠️ 参照AF=Gen-5 参照AA同一素材 — 白チュールのレイヤーを強調したバリエーション実装。初登場: アニマルマスク・新聞コラージュ紙素材・ピエロフェイスペイント。
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:16px">
+      <div style="background:var(--bg2);padding:12px">
+        <div style="font-size:9px;color:var(--pink);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;margin-bottom:10px">▶ GEN-6 BATCH A — 参照AC〜AF</div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="ref29"><canvas id="cv-ref29" width="130" height="100"></canvas><div class="gif-slot-label">参照AC — アニマルマスク格子<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref30"><canvas id="cv-ref30" width="130" height="100"></canvas><div class="gif-slot-label">参照AD — レインボーアフロ<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref31"><canvas id="cv-ref31" width="130" height="100"></canvas><div class="gif-slot-label">参照AE — パープルオレンジアフロ<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref32"><canvas id="cv-ref32" width="130" height="100"></canvas><div class="gif-slot-label">参照AF — チュールvar.2 (重複)<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+        </div>
+      </div>
+      <div style="background:var(--bg2);padding:12px">
+        <div style="font-size:9px;color:var(--cyan);font-family:'Share Tech Mono',monospace;letter-spacing:.1em;margin-bottom:10px">▶ GEN-6 BATCH B — 参照AG〜AI</div>
+        <div class="gif-grid">
+          <div class="gif-slot" draggable="true" data-manga="ref33"><canvas id="cv-ref33" width="130" height="100"></canvas><div class="gif-slot-label">参照AG — ピンク紫シルクスカーフ<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref34"><canvas id="cv-ref34" width="130" height="100"></canvas><div class="gif-slot-label">参照AH — ボタニカルデコパージュ<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
+          <div class="gif-slot" draggable="true" data-manga="ref35"><canvas id="cv-ref35" width="130" height="100"></canvas><div class="gif-slot-label">参照AI — ピエロフェイスペイント<span class="gif-slot-link">Gen-6 AI:LEARN</span></div></div>
         </div>
       </div>
     </div>
@@ -1624,6 +1655,224 @@ loop(t=>{
   [-1,1].forEach(side=>{const tx=fx+side*22,ty=fy-18;for(let i=0;i<6;i++){const a=(i/6)*Math.PI*.8-Math.PI*.4+side*.3;c.strokeStyle=tealT[i%tealT.length];c.lineWidth=1.8;c.beginPath();c.moveTo(tx,ty);c.bezierCurveTo(tx+Math.cos(a)*6+Math.sin(t*.3+i)*2,ty+Math.sin(a)*6,tx+Math.cos(a)*12,ty+Math.sin(a)*12-4);c.stroke();}});
   _pE(c,fx,fy,'#507060');_pB(c,fx,fy,'#406050');_pL(c,fx,fy,'#c88060');_pN(c,fx,fy);
   c.fillStyle='rgba(130,50,20,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AB',3,10);
+});
+
+/* ══ AI Wig Reference Series — Gen-6 (7 reference portraits) ══
+   Batch theme: Animal Mask × Fancy Curly × Botanical Decoupage × Theatre Pierrot
+   New primitives: fox/animal mask overlay, plaid pattern, newspaper text texture,
+   botanical collage layering, pierrot face paint marks, organza drape collar
+   NOTE: 参照AF is a duplicate of Gen-5参照AA — implemented as tulle-layer variation
+   ── Reviewed cure-S2-r58 / 2026-12 */
+
+// cv-ref29 — アニマルマスク(狐)＋流れる茶金髪＋格子スカーフ (IMG_0538)
+// NOTE: animal mask replaces face with fur-textured ellipse; pointed ears at top
+loop(t=>{
+  const cv=document.getElementById('cv-ref29'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.54;
+  c.clearRect(0,0,W,H);c.fillStyle='#060606';c.fillRect(0,0,W,H);
+  // long flowing brown/golden hair (surrounding)
+  const hairSway=Math.sin(t*.3)*3;
+  c.fillStyle='#6a3808';
+  // left hair fall
+  c.beginPath();c.moveTo(fx-18,fy-30);c.bezierCurveTo(fx-40,fy-10+hairSway,fx-50,fy+15,fx-42,fy+40);c.bezierCurveTo(fx-30,fy+32,fx-18,fy+15,fx-14,fy-10);c.closePath();c.fill();
+  // right hair fall
+  c.beginPath();c.moveTo(fx+18,fy-30);c.bezierCurveTo(fx+40,fy-10-hairSway,fx+50,fy+15,fx+42,fy+40);c.bezierCurveTo(fx+30,fy+32,fx+18,fy+15,fx+14,fy-10);c.closePath();c.fill();
+  // golden highlights on hair
+  c.strokeStyle='rgba(180,120,40,.5)';c.lineWidth=1.5;
+  [-22,-12,-4,4,14,24].forEach(dx=>{c.beginPath();c.moveTo(fx+dx,fy-28);c.bezierCurveTo(fx+dx+hairSway*.5,fy,fx+dx-hairSway*.3,fy+20,fx+dx+hairSway*.4,fy+38);c.stroke();});
+  // pointed fox ears
+  c.fillStyle='#7a4010';[-1,1].forEach(side=>{c.beginPath();c.moveTo(fx+side*12,fy-32);c.lineTo(fx+side*22,fy-52+Math.sin(t*.4)*2);c.lineTo(fx+side*2,fy-42);c.closePath();c.fill();c.fillStyle='rgba(180,80,60,.6)';c.beginPath();c.moveTo(fx+side*14,fy-34);c.lineTo(fx+side*20,fy-50+Math.sin(t*.4)*2);c.lineTo(fx+side*4,fy-42);c.closePath();c.fill();c.fillStyle='#7a4010';});
+  // animal/fox mask (fur-textured face overlay)
+  const mg=c.createRadialGradient(fx,fy-6,2,fx,fy-6,22);mg.addColorStop(0,'#c08840');mg.addColorStop(.5,'#9a6020');mg.addColorStop(1,'#6a3808');c.fillStyle=mg;c.beginPath();c.ellipse(fx,fy-6,22,20,0,0,Math.PI*2);c.fill();
+  // fur texture strokes
+  c.strokeStyle='rgba(80,40,10,.4)';c.lineWidth=.6;for(let i=0;i<16;i++){const a=(i/16)*Math.PI*2;c.beginPath();c.moveTo(fx+Math.cos(a)*14,fy-6+Math.sin(a)*12);c.lineTo(fx+Math.cos(a)*18+Math.sin(t+i)*.5,fy-6+Math.sin(a)*16);c.stroke();}
+  // animal eyes (narrowed/fierce)
+  c.fillStyle='#e8c040';c.beginPath();c.ellipse(fx-8,fy-10,6,3.5,-.2,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(fx+8,fy-10,6,3.5,.2,0,Math.PI*2);c.fill();
+  c.fillStyle='#1a0808';c.beginPath();c.ellipse(fx-8,fy-10,2.5,3,0,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(fx+8,fy-10,2.5,3,0,0,Math.PI*2);c.fill();
+  // plaid scarf/bandana across face (diagonal pattern)
+  c.save();c.beginPath();c.rect(fx-22,fy-2,44,14);c.clip();
+  c.fillStyle='rgba(180,60,80,.7)';c.fillRect(fx-22,fy-2,44,14);
+  c.strokeStyle='rgba(255,255,200,.3)';c.lineWidth=1.5;for(let i=0;i<8;i++){c.beginPath();c.moveTo(fx-22+i*6,fy-2);c.lineTo(fx-22+i*6,fy+12);c.stroke();}
+  for(let i=0;i<4;i++){c.beginPath();c.moveTo(fx-22,fy-2+i*5);c.lineTo(fx+22,fy-2+i*5);c.stroke();}
+  c.strokeStyle='rgba(80,20,20,.4)';c.lineWidth=2.5;for(let i=0;i<4;i++){c.beginPath();c.moveTo(fx-22+i*12,fy-2);c.lineTo(fx-22+i*12,fy+12);c.stroke();}
+  c.restore();
+  c.fillStyle='rgba(180,120,40,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AC',3,10);
+});
+
+// cv-ref30 — レインボーマルチカラーワイルドカーリーアフロ＋白レースカラー (IMG_0525)
+// NOTE: 6-color sector afro — each color zone is a cluster of arc-based curls
+loop(t=>{
+  const cv=document.getElementById('cv-ref30'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.56;
+  c.clearRect(0,0,W,H);c.fillStyle='#f8f6f4';c.fillRect(0,0,W,H);
+  // white lace collar
+  for(let i=0;i<16;i++){const a=i*(Math.PI/8);c.fillStyle=`rgba(252,250,248,${.8+Math.sin(a*2)*.08})`;c.beginPath();c.ellipse(fx+Math.cos(a)*18,fy+20+Math.sin(a)*7,17,7,a*.35,0,Math.PI*2);c.fill();}
+  c.fillStyle='rgba(252,250,248,.9)';c.beginPath();c.ellipse(fx,fy+22,22,7,0,0,Math.PI*2);c.fill();
+  // lace detail dots
+  c.fillStyle='rgba(220,215,210,.6)';for(let i=0;i<12;i++){c.beginPath();c.arc(fx-20+i*3.6,fy+22+Math.sin(i*.5)*2,1,0,Math.PI*2);c.fill();}
+  _pNk(c,fx,fy,'#f0dcc8');_pF(c,fx,fy,'#fde8d4','#eccab0');
+  // rainbow 6-zone curly afro
+  const afroC=[['#2060c0','#1840a0'],['#8020a0','#601880'],['#e0a020','#c08010'],['#e04080','#c02060'],['#20a040','#188030'],['#20b8c0','#1890a0']];
+  for(let zone=0;zone<6;zone++){
+    const za=(zone/6)*Math.PI*2;
+    const zr=20;const zcx=fx+Math.cos(za)*zr*.6,zcy=fy-30+Math.sin(za)*zr*.5;
+    const [ca,cb]=afroC[zone];
+    for(let curl=0;curl<5;curl++){const cr=zr*.4,ca2=(curl/5)*Math.PI*2+t*.2+zone;const cx=zcx+Math.cos(ca2)*cr,cy=zcy+Math.sin(ca2)*cr*.7;const g=c.createRadialGradient(cx,cy,1,cx,cy,7);g.addColorStop(0,ca);g.addColorStop(1,cb);c.fillStyle=g;c.beginPath();c.arc(cx,cy,6+Math.sin(t*.3+zone+curl)*1.5,0,Math.PI*2);c.fill();}
+  }
+  // center hair mass
+  c.fillStyle='#1a1040';c.beginPath();c.ellipse(fx,fy-30,10,10,0,0,Math.PI*2);c.fill();
+  // wispy stray curls
+  afroC.forEach(([ca],i)=>{const wx=fx-20+i*8,wy=fy-48+Math.sin(i)*.3;c.strokeStyle=ca;c.lineWidth=1.2;c.beginPath();c.moveTo(wx,wy);c.quadraticCurveTo(wx+Math.sin(t*.4+i)*8,wy-10,wx+Math.cos(t*.3+i)*6,wy-18);c.stroke();});
+  _pE(c,fx,fy,'#605040');_pB(c,fx,fy,'#504030');_pL(c,fx,fy,'#c09070');_pN(c,fx,fy);
+  c.fillStyle='rgba(100,60,160,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AD',3,10);
+});
+
+// cv-ref31 — パープル×オレンジ大型ふわふわ二色アフロ＋白チュールカラー (IMG_0537)
+// NOTE: two-tone fluffy afro blended at center; tulle collar larger and more transparent than Gen-5
+loop(t=>{
+  const cv=document.getElementById('cv-ref31'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.6;
+  c.clearRect(0,0,W,H);
+  const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#1a3038');bg.addColorStop(1,'#102028');c.fillStyle=bg;c.fillRect(0,0,W,H);
+  // large white tulle collar (layered, transparent)
+  for(let i=0;i<12;i++){const a=i*(Math.PI/6);c.fillStyle=`rgba(252,250,248,${.3+Math.sin(a*2+t*.08)*.12})`;c.beginPath();c.ellipse(fx+Math.cos(a)*24,fy+18+Math.sin(a)*9,24+Math.sin(a*3)*4,10,a*.4,0,Math.PI*2);c.fill();}
+  c.fillStyle='rgba(252,250,248,.5)';c.beginPath();c.ellipse(fx,fy+22,28,9,0,0,Math.PI*2);c.fill();
+  _pNk(c,fx,fy,'#dcc8a8');_pF(c,fx,fy,'#f0d8b8','#d8b898');
+  // downcast/closed eyes
+  c.strokeStyle='#806050';c.lineWidth=1.3;c.beginPath();c.moveTo(fx-12,fy-8);c.quadraticCurveTo(fx-7,fy-6,fx-2,fy-8);c.stroke();c.beginPath();c.moveTo(fx+2,fy-8);c.quadraticCurveTo(fx+7,fy-6,fx+12,fy-8);c.stroke();
+  // large fluffy afro — purple zone (left/top) and orange zone (right/bottom), blended center
+  for(let i=0;i<28;i++){
+    const a=(i/28)*Math.PI*2,r=26+Math.sin(t*.25+i)*5;
+    const hx=fx+Math.cos(a)*r*.75,hy=fy-30+Math.sin(a)*r*.6;
+    const isOrange=Math.sin(a+Math.PI*.3)>0;
+    const g=c.createRadialGradient(hx,hy,1,hx,hy,10);
+    g.addColorStop(0,isOrange?'rgba(220,120,30,.8)':'rgba(140,40,180,.8)');
+    g.addColorStop(.5,isOrange?'rgba(200,80,20,.5)':'rgba(100,20,140,.5)');
+    g.addColorStop(1,'rgba(60,20,80,0)');
+    c.fillStyle=g;c.beginPath();c.ellipse(hx,hy,10+Math.sin(t*.3+i)*2,8+Math.cos(t*.2+i)*1.5,a*.3,0,Math.PI*2);c.fill();
+  }
+  // center blend highlight
+  const blend=c.createRadialGradient(fx,fy-30,2,fx,fy-30,15);blend.addColorStop(0,'rgba(240,160,80,.5)');blend.addColorStop(1,'rgba(160,60,120,0)');c.fillStyle=blend;c.beginPath();c.ellipse(fx,fy-30,14,14,0,0,Math.PI*2);c.fill();
+  _pB(c,fx,fy,'#604050');_pL(c,fx,fy,'#c09070');_pN(c,fx,fy);
+  c.fillStyle='rgba(140,40,180,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AE',3,10);
+});
+
+// cv-ref32 — チュールミックスvar.2 / 白チュールカラー強調 [重複:Gen-5参照AA] (IMG_0536)
+// NOTE: duplicate source image — reimplemented emphasizing tulle collar volume + lighter base hair
+loop(t=>{
+  const cv=document.getElementById('cv-ref32'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.57;
+  c.clearRect(0,0,W,H);c.fillStyle='#8a8888';c.fillRect(0,0,W,H);
+  // white tulle collar — fuller, more layers this time
+  for(let i=0;i<14;i++){const a=i*(Math.PI/7);const r=20+Math.sin(a*3+t*.07)*4;c.fillStyle=`rgba(252,250,248,${.35+Math.sin(a*2+t*.1)*.12})`;c.beginPath();c.ellipse(fx+Math.cos(a)*20,fy+16+Math.sin(a)*8,r,10,a*.4,0,Math.PI*2);c.fill();}
+  c.fillStyle='rgba(252,250,248,.6)';c.beginPath();c.ellipse(fx,fy+20,26,9,0,0,Math.PI*2);c.fill();
+  _pNk(c,fx,fy,'#dcd0c0');_pF(c,fx,fy,'#eee4d4','#d8c8b0');
+  // dramatic eye shadow
+  c.fillStyle='rgba(180,60,40,.55)';c.beginPath();c.ellipse(fx-10,fy-7,10,5,-.1,0,Math.PI);c.fill();
+  c.fillStyle='rgba(60,80,160,.45)';c.beginPath();c.ellipse(fx+10,fy-7,10,5,.1,0,Math.PI);c.fill();
+  // dark base hair upswept (lighter touch this variation)
+  c.fillStyle='#282018';c.beginPath();c.moveTo(fx-16,fy-24);c.bezierCurveTo(fx-28,fy-12,fx-26,fy+6,fx-20,fy+15);c.bezierCurveTo(fx-12,fy+9,fx-6,fy,fx-4,fy-16);c.closePath();c.fill();
+  c.fillStyle='#201808';c.beginPath();c.moveTo(fx+10,fy-26);c.bezierCurveTo(fx+22,fy-12,fx+20,fy+6,fx+16,fy+15);c.bezierCurveTo(fx+8,fy+9,fx+4,fy,fx+2,fy-16);c.closePath();c.fill();
+  c.fillStyle='#181008';c.beginPath();c.ellipse(fx+2,fy-36,14,18,-.1,0,Math.PI*2);c.fill();
+  // colorful tulle patches — slightly different arrangement
+  [['rgba(180,30,30,.6)','rgba(200,50,50,.35)',fx,fy-40],['rgba(180,140,20,.55)','rgba(200,160,40,.3)',fx+10,fy-32],['rgba(80,30,160,.5)','rgba(100,50,180,.25)',fx-12,fy-32]].forEach(([ca,cb,tx,ty])=>{c.fillStyle=ca;c.beginPath();c.ellipse(tx,ty,11+Math.sin(t*.3)*2,15+Math.cos(t*.2)*2,Math.sin(tx)*.4,0,Math.PI*2);c.fill();c.fillStyle=cb;c.beginPath();c.ellipse(tx+5,ty-5,9,11,.4,0,Math.PI*2);c.fill();});
+  c.strokeStyle='#705040';c.lineWidth=1.5;c.beginPath();c.moveTo(fx-13,fy-7);c.quadraticCurveTo(fx-9,fy-5,fx-5,fy-7);c.stroke();c.beginPath();c.moveTo(fx+5,fy-7);c.quadraticCurveTo(fx+9,fy-5,fx+13,fy-7);c.stroke();
+  _pB(c,fx,fy,'#504030');_pL(c,fx,fy,'#c08060');_pN(c,fx,fy);
+  c.fillStyle='rgba(100,70,180,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('AF v2',3,10);
+});
+
+// cv-ref33 — ピンク紫ショートチョッピー＋モーブシルクスカーフ (IMG_0523)
+// NOTE: silk scarf = layered semi-transparent bezier fills with soft gradient edges; muted pink-mauve palette
+loop(t=>{
+  const cv=document.getElementById('cv-ref33'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.5;
+  c.clearRect(0,0,W,H);c.fillStyle='#f8f4f0';c.fillRect(0,0,W,H);
+  // silky mauve/pink scarf draped at neck (soft layered)
+  const scarfSway=Math.sin(t*.25)*3;
+  for(let i=0;i<4;i++){
+    const sg=c.createLinearGradient(fx-30+i*4,fy+10,fx+30+i*4,fy+40);
+    sg.addColorStop(0,`rgba(200,160,180,${.35-i*.05})`);sg.addColorStop(.5,`rgba(180,140,160,${.3-i*.05})`);sg.addColorStop(1,`rgba(160,120,140,${.15})`);
+    c.fillStyle=sg;c.beginPath();c.moveTo(fx-28+i*2,fy+14);c.bezierCurveTo(fx-30+i*2+scarfSway,fy+24,fx-20+i*2,fy+36,fx-10+i*2+scarfSway*.5,fy+45);c.bezierCurveTo(fx+i*2,fy+42,fx+10+i*2,fy+36,fx+28+i*2-scarfSway,fy+20);c.bezierCurveTo(fx+22+i*2,fy+14,fx-18+i*2,fy+14,fx-28+i*2,fy+14);c.closePath();c.fill();
+  }
+  // scarf knot/fold at throat
+  c.fillStyle='rgba(180,140,160,.5)';c.beginPath();c.ellipse(fx+scarfSway*.3,fy+16,10,5,Math.sin(t*.2)*.1,0,Math.PI*2);c.fill();
+  _pNk(c,fx,fy,'#ece4dc');_pF(c,fx,fy,'#f8f0e8','#e8dcd0');
+  // pink-purple short choppy hair
+  for(let i=0;i<22;i++){
+    const a=(i/22)*Math.PI*2,len=10+Math.sin(t*.3+i*1.1)*2.5+i%4*1.5;
+    const isP=i%3===0;c.strokeStyle=isP?`rgba(140,80,160,${.7+Math.sin(i)*.15})`:`rgba(180,100,130,${.65+Math.sin(i*.7)*.15})`;
+    c.lineWidth=1.8+Math.sin(i*.4)*.4;c.beginPath();c.moveTo(fx+Math.cos(a)*5,fy-20+Math.sin(a)*4);c.quadraticCurveTo(fx+Math.cos(a)*len*.6+Math.sin(t*.4+i)*2,fy-20+Math.sin(a)*len*.5,fx+Math.cos(a)*len,fy-20+Math.sin(a)*len*.65);c.stroke();
+  }
+  c.fillStyle='rgba(120,60,100,.8)';c.beginPath();c.ellipse(fx,fy-24,10,12,0,0,Math.PI*2);c.fill();
+  _pE(c,fx,fy,'#706070');_pB(c,fx,fy,'#605060');_pL(c,fx,fy,'#c098a0');_pN(c,fx,fy);
+  c.fillStyle='rgba(140,80,120,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AG',3,10);
+});
+
+// cv-ref34 — ブロンドウェーブ＋ボタニカルデコパージュ(シダ/薔薇/多肉/新聞)＋茶フェザー (IMG_0531)
+// NOTE: newspaper text texture = tiny gray strokes in patch; botanical collage layered on face region
+loop(t=>{
+  const cv=document.getElementById('cv-ref34'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.54;
+  c.clearRect(0,0,W,H);c.fillStyle='#060608';c.fillRect(0,0,W,H);
+  _pNk(c,fx,fy,'#dcc8a8');_pF(c,fx,fy,'#f0d8b8','#d8b898');
+  // newspaper text collage patch on left cheek
+  c.fillStyle='rgba(220,210,180,.7)';c.beginPath();c.ellipse(fx-10,fy+2,12,9,.2,0,Math.PI*2);c.fill();
+  c.strokeStyle='rgba(80,70,50,.4)';c.lineWidth=.4;for(let i=0;i<6;i++){c.beginPath();c.moveTo(fx-20,fy-2+i*2);c.lineTo(fx+2,fy-2+i*2+Math.sin(i*.5)*.3);c.stroke();}for(let i=0;i<3;i++){c.beginPath();c.moveTo(fx-18+i*6,fy-4);c.lineTo(fx-18+i*6,fy+8);c.stroke();}
+  // blonde wavy hair
+  const waveY=Math.sin(t*.3)*2;
+  c.fillStyle='#c89830';
+  c.beginPath();c.moveTo(fx-16,fy-32);c.bezierCurveTo(fx-30,fy-15+waveY,fx-32,fy+8,fx-26,fy+20);c.bezierCurveTo(fx-18,fy+14,fx-10,fy+2,fx-8,fy-18);c.closePath();c.fill();
+  c.fillStyle='#dab040';c.beginPath();c.moveTo(fx+10,fy-30);c.bezierCurveTo(fx+22,fy-15-waveY,fx+24,fy+6,fx+20,fy+18);c.bezierCurveTo(fx+12,fy+12,fx+6,fy+2,fx+4,fy-18);c.closePath();c.fill();
+  // top hair
+  c.fillStyle='#c09028';c.beginPath();c.ellipse(fx,fy-34,18,16,0,0,Math.PI*2);c.fill();
+  // botanical elements layered on hair/top
+  // green fern fronds
+  c.strokeStyle='rgba(40,100,30,.85)';c.lineWidth=1.2;for(let i=0;i<5;i++){const fx2=fx-10+i*5,fy2=fy-42-i*2;c.beginPath();c.moveTo(fx2,fy2);for(let s=0;s<6;s++){const sx=fx2+Math.sin(s*.8+i)*.3*s*4,sy=fy2-s*4;c.lineTo(sx,sy);c.beginPath();c.moveTo(sx,sy);c.lineTo(sx+Math.cos(s+i)*6,sy+2);c.stroke();c.beginPath();c.moveTo(sx,sy);c.lineTo(sx-Math.cos(s+i)*6,sy+2);c.stroke();c.beginPath();c.moveTo(sx,sy);}c.stroke();}
+  // dried roses (small circular)
+  [[fx+8,fy-44],[fx-5,fy-48],[fx+16,fy-40]].forEach(([rx,ry],i)=>{for(let p=0;p<4;p++){const pa=p*(Math.PI/2)+t*.04+i;c.fillStyle=`rgba(${130-i*10},${60+i*8},${50+i*5},.7)`;c.beginPath();c.ellipse(rx+Math.cos(pa)*4,ry+Math.sin(pa)*4,4,2.5,pa,0,Math.PI*2);c.fill();}c.fillStyle='rgba(100,40,30,.8)';c.beginPath();c.arc(rx,ry,2.5,0,Math.PI*2);c.fill();});
+  // succulents (rounded petal clusters)
+  c.fillStyle='rgba(60,120,50,.75)';[[fx+18,fy-38],[fx-14,fy-42]].forEach(([sx,sy])=>{for(let p=0;p<5;p++){const pa=p*(Math.PI*2/5);c.beginPath();c.ellipse(sx+Math.cos(pa)*5,sy+Math.sin(pa)*5,5,3.5,pa,0,Math.PI*2);c.fill();}c.fillStyle='rgba(80,160,60,.7)';c.beginPath();c.arc(sx,sy,3,0,Math.PI*2);c.fill();c.fillStyle='rgba(60,120,50,.75)';});
+  // brown feather plume (right side)
+  c.save();c.translate(fx+22,fy-30);c.rotate(.4+Math.sin(t*.2)*.03);c.fillStyle='rgba(100,60,20,.8)';c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-3,-10,3,-22,1,-32);c.bezierCurveTo(5,-24,7,-12,4,0);c.closePath();c.fill();for(let b=0;b<5;b++){c.strokeStyle='rgba(140,80,30,.4)';c.lineWidth=.6;c.beginPath();c.moveTo(1,-6-b*5);c.lineTo(8,-4-b*5);c.stroke();}c.restore();
+  _pE(c,fx,fy,'#706050');_pB(c,fx,fy,'#605040');_pL(c,fx,fy,'#c09070');_pN(c,fx,fy);
+  c.fillStyle='rgba(60,100,30,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AH',3,10);
+});
+
+// cv-ref35 — パステルピンク青紫メッシュ＋青フェイスペイント＋白オルガンザカラー (IMG_0533)
+// NOTE: pierrot/clown aesthetic — diagonal blue marks on brow/forehead; organza = multi-layer transparent collar
+loop(t=>{
+  const cv=document.getElementById('cv-ref35'); if(!cv)return;
+  const c=cv.getContext('2d'),W=cv.width,H=cv.height,fx=W/2,fy=H*.5;
+  c.clearRect(0,0,W,H);c.fillStyle='#f8f6f4';c.fillRect(0,0,W,H);
+  // white organza collar with blue-teal draping element
+  for(let i=0;i<12;i++){const a=i*(Math.PI/6);c.fillStyle=`rgba(252,250,248,${.5+Math.sin(a*2+t*.08)*.15})`;c.beginPath();c.ellipse(fx+Math.cos(a)*20,fy+18+Math.sin(a)*7,20+Math.sin(a*3)*3,9,a*.38,0,Math.PI*2);c.fill();}
+  c.fillStyle='rgba(252,250,248,.75)';c.beginPath();c.ellipse(fx,fy+20,24,8,0,0,Math.PI*2);c.fill();
+  // blue-teal scarf/drape element (left side of collar)
+  const tDrape=c.createLinearGradient(fx-30,fy+10,fx-10,fy+45);tDrape.addColorStop(0,'rgba(60,160,180,.55)');tDrape.addColorStop(1,'rgba(40,120,140,.25)');c.fillStyle=tDrape;c.beginPath();c.moveTo(fx-25,fy+14);c.bezierCurveTo(fx-32,fy+22+Math.sin(t*.2)*2,fx-28,fy+36,fx-20,fy+46);c.bezierCurveTo(fx-12,fy+40,fx-10,fy+28,fx-15,fy+16);c.closePath();c.fill();
+  _pNk(c,fx,fy,'#eee4d4');_pF(c,fx,fy,'#faf2e8','#e8dac8');
+  // blue face paint marks (diagonal stripes on brow/forehead area — pierrot signature)
+  c.strokeStyle='rgba(80,160,200,.75)';c.lineWidth=2.5;c.lineCap='round';
+  // left brow mark
+  c.beginPath();c.moveTo(fx-16,fy-14);c.lineTo(fx-8,fy-10);c.stroke();
+  // right brow mark
+  c.beginPath();c.moveTo(fx+8,fy-14);c.lineTo(fx+16,fy-10);c.stroke();
+  c.lineWidth=1.5;c.strokeStyle='rgba(60,140,180,.5)';
+  c.beginPath();c.moveTo(fx-14,fy-12);c.lineTo(fx-6,fy-16);c.stroke();
+  c.beginPath();c.moveTo(fx+6,fy-12);c.lineTo(fx+14,fy-16);c.stroke();
+  c.lineCap='butt';
+  // pastel pink-blue-purple short messy hair
+  for(let i=0;i<24;i++){
+    const a=(i/24)*Math.PI*2,len=11+Math.sin(t*.3+i*1.1)*2.5+i%3*1.8;
+    const phase=i%3;const col=phase===0?'rgba(200,120,140,.75)':phase===1?'rgba(100,130,200,.7)':'rgba(140,100,170,.7)';
+    c.strokeStyle=col;c.lineWidth=1.8+Math.sin(i*.5)*.4;
+    c.beginPath();c.moveTo(fx+Math.cos(a)*5,fy-22+Math.sin(a)*4);c.quadraticCurveTo(fx+Math.cos(a)*len*.5+Math.sin(t*.4+i)*2,fy-22+Math.sin(a)*len*.5,fx+Math.cos(a)*len,fy-22+Math.sin(a)*len*.65);c.stroke();
+  }
+  c.fillStyle='rgba(120,80,120,.85)';c.beginPath();c.ellipse(fx,fy-26,9,12,0,0,Math.PI*2);c.fill();
+  // big expressive eyes (pierot style — with lashes)
+  _pE(c,fx,fy,'#406060');
+  c.strokeStyle='#304050';c.lineWidth=1;[-8,8].forEach(dx=>{for(let l=0;l<4;l++){const la=(l/4-.5)*.6;c.beginPath();c.moveTo(fx+dx+Math.cos(la)*4,fy-9+Math.sin(la)*2);c.lineTo(fx+dx+Math.cos(la)*7,fy-9+Math.sin(la)*5-4);c.stroke();}});
+  _pB(c,fx,fy,'#606080');_pL(c,fx,fy,'#c09898');_pN(c,fx,fy);
+  c.fillStyle='rgba(60,140,160,.7)';c.font='7px Share Tech Mono,monospace';c.fillText('参照AI',3,10);
 });
 
 // 創世期 canvases — mirror 養成期 canvases (locked view)
