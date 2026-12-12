@@ -1,0 +1,14 @@
+# FairyLife_OS launcher dependencies
+# Minimal — cure-bridge uses stdlib only (zero deps for fastest startup)
+
+# cure-oracle (local wheel — mesh metadata + BMI Merkle receipt)
+# pip install ../../quantum/dist/cure_oracle-0.3.1-py3-none-any.whl
+cure-oracle>=0.3.1
+
+# cure-api (FastAPI server on :8700)
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+
+# Optional: Python-native webview (lighter alternative to full Tauri build)
+# pywebview>=5.0.0
