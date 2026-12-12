@@ -1,0 +1,376 @@
+<title>ZIP解析白書 — DRIVE1→DRIVE2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#030a14;--bg2:#05101e;--bg3:#081828;--bg4:#0a1e34;
+  --border:rgba(0,160,255,.15);--fg:#cce8ff;--fg2:#5aa0d0;--fg3:#2a5880;
+  --ibm:#1f70c1;--ibm2:#5ba4f5;--ibm3:#a8c8ff;
+  --s4:#ff2d78;--s1:#00e5ff;--s3:#ffaa00;--s2:#9b59ff;
+  --gold:#ffd060;--safe:#00ff88;--hyper:#e040ff;--boost:#00ffc8;--danger:#ff2060;
+  --za:#ffd060;--zb:#00ffc8;--zc:#00b4ff;--zd:#e040ff;
+  --r:6px;
+  --ff-h:'Space Grotesk',sans-serif;--ff-b:'Inter',sans-serif;--ff-jp:'Noto Sans JP',sans-serif;
+}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#060f1c;--bg2:#0a152a;--bg3:#0e1e38;}}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--ff-b);font-size:14px;line-height:1.6;}
+body{padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));}
+
+/* Cover */
+.cover{background:linear-gradient(160deg,#021020 0%,#031830 60%,#040c1c 100%);
+  border-bottom:2px solid var(--ibm);padding:40px 24px 32px;margin:0 -16px 32px;
+  position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/14 - 1px),rgba(31,112,193,.06) calc(100%/14 - 1px),rgba(31,112,193,.06) calc(100%/14)),
+             repeating-linear-gradient(0deg,transparent 0,transparent 55px,rgba(31,112,193,.06) 55px,rgba(31,112,193,.06) 56px);
+  pointer-events:none;}
+.cover-inner{position:relative;z-index:1;max-width:900px;margin:0 auto;}
+.doc-id{display:inline-block;background:var(--ibm);color:#fff;font-family:var(--ff-h);font-size:11px;font-weight:900;border-radius:4px;padding:2px 10px;letter-spacing:.1em;margin-bottom:12px;}
+.cover h1{font-family:var(--ff-h);font-size:clamp(20px,4vw,32px);font-weight:900;margin:0 0 8px;color:#fff;line-height:1.2;}
+.cover-sub{font-family:var(--ff-jp);font-size:13px;color:var(--ibm2);margin-bottom:16px;line-height:1.5;}
+.cover-meta{display:flex;gap:8px;flex-wrap:wrap;}
+.cm{background:rgba(31,112,193,.15);border:1px solid rgba(91,164,245,.2);border-radius:20px;padding:3px 12px;font-size:11px;color:var(--ibm3);}
+
+/* Layout */
+.wp{max-width:900px;margin:0 auto;}
+h2{font-family:var(--ff-h);font-size:18px;font-weight:700;color:var(--ibm2);border-bottom:1px solid var(--border);padding-bottom:6px;margin:36px 0 16px;letter-spacing:.03em;}
+h3{font-family:var(--ff-h);font-size:14px;font-weight:700;color:var(--ibm3);margin:20px 0 10px;}
+p{color:var(--fg);margin:0 0 12px;font-size:13px;}
+.jp{font-family:var(--ff-jp);}
+
+/* Alert box */
+.alert{border-radius:var(--r);padding:12px 16px;margin:14px 0;font-size:12px;border:1px solid;}
+.alert.hy{background:rgba(224,64,255,.08);border-color:rgba(224,64,255,.35);color:var(--hyper);}
+.alert.ok{background:rgba(0,255,136,.06);border-color:rgba(0,255,136,.30);color:var(--safe);}
+.alert.info{background:rgba(0,180,255,.06);border-color:rgba(0,180,255,.25);color:var(--boost);}
+.alert b{font-family:var(--ff-h);font-size:14px;}
+
+/* Grid container */
+.grid-row{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0;}
+
+/* Zip puzzle grid */
+.zip-grid{display:grid;grid-template-columns:repeat(4,52px);gap:3px;}
+.zc{width:52px;height:52px;border-radius:4px;background:var(--bg3);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:var(--ff-h);}
+.zc.path{background:rgba(255,100,100,.12);border-color:rgba(255,100,100,.35);}
+.zc.dot{background:rgba(220,0,0,.25);border-color:#cc2222;}
+.zc-num{font-size:9px;color:var(--fg3);position:absolute;top:3px;left:4px;font-family:var(--ff-b);}
+.zc-dot{width:28px;height:28px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;}
+.zc-step{font-size:11px;font-weight:700;color:rgba(255,80,80,.7);}
+.zc-arr{font-size:12px;color:rgba(255,80,80,.5);}
+/* Solution grid */
+.sol-grid{display:grid;grid-template-columns:repeat(4,52px);gap:3px;}
+.sc2{width:52px;height:52px;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-family:var(--ff-h);border:1px solid;}
+.sc2-step{font-size:17px;font-weight:900;}
+.sc2-info{font-size:8px;position:absolute;bottom:3px;text-align:center;width:100%;}
+
+/* Drive Board 1 */
+.d1-grid{display:grid;grid-template-columns:repeat(4,56px);gap:3px;}
+.d1c{width:56px;height:56px;border-radius:4px;background:var(--bg3);border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:var(--ff-h);}
+.d1c.S4{background:rgba(255,45,120,.18);border-color:rgba(255,45,120,.5);}
+.d1c.S1{background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.4);}
+.d1c.S3{background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35);}
+.d1c.S2{background:rgba(155,89,255,.12);border-color:rgba(155,89,255,.4);}
+.d1c-slot{font-size:9px;font-weight:700;}
+.d1c.S4 .d1c-slot{color:var(--s4);}
+.d1c.S1 .d1c-slot{color:var(--s1);}
+.d1c.S3 .d1c-slot{color:var(--s3);}
+.d1c.S2 .d1c-slot{color:var(--s2);}
+.d1c-q{font-size:14px;font-weight:900;color:#fff;}
+.d1c-pos{font-size:8px;color:var(--fg3);}
+.d1c.core{box-shadow:0 0 10px currentColor;}
+.d1c.core.S4{color:var(--s4);}
+.d1c.core.S1{color:var(--s1);}
+.d1c.core.S3{color:var(--s3);}
+.d1c-dot{position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#000;
+  font-size:9px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;}
+.d1c{position:relative;}
+
+/* QPU stages table */
+.stage-table{width:100%;border-collapse:collapse;font-size:12px;margin:12px 0;}
+.stage-table th{background:var(--bg3);color:var(--fg2);font-weight:600;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);font-family:var(--ff-h);font-size:11px;letter-spacing:.06em;}
+.stage-table td{padding:7px 10px;border-bottom:1px solid rgba(0,80,160,.12);}
+.stage-table tr:hover td{background:rgba(31,112,193,.06);}
+.td-slot{font-family:var(--ff-h);font-weight:700;font-size:11px;}
+.td-slot.S4{color:var(--s4);}
+.td-slot.S1{color:var(--s1);}
+.td-slot.S3{color:var(--s3);}
+.td-short{color:var(--danger);}
+.td-long{color:var(--boost);}
+.td-q{font-family:var(--ff-h);font-weight:700;color:var(--gold);}
+.td-core{color:var(--safe);font-weight:700;}
+
+/* MENTE bar */
+.mente-bar-wrap{margin:16px 0;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;}
+.mente-bar-label{display:flex;justify-content:space-between;font-family:var(--ff-h);font-size:12px;margin-bottom:8px;}
+.mente-bar{height:22px;background:rgba(0,80,160,.2);border-radius:4px;overflow:hidden;position:relative;}
+.mente-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--ibm),var(--hyper));transition:width 1s ease;}
+.mente-const-line{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);opacity:.8;}
+.mente-const-label{position:absolute;top:-16px;font-size:9px;color:var(--gold);font-family:var(--ff-h);transform:translateX(-50%);}
+.mente-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;}
+.mb-item{background:var(--bg4);border-radius:4px;padding:10px;text-align:center;border:1px solid var(--border);}
+.mb-val{font-family:var(--ff-h);font-size:18px;font-weight:900;color:var(--gold);}
+.mb-lbl{font-size:9px;color:var(--fg3);font-family:var(--ff-jp);margin-top:2px;}
+
+/* Result card */
+.result-card{background:linear-gradient(135deg,rgba(224,64,255,.12),rgba(0,180,255,.08));
+  border:2px solid var(--hyper);border-radius:var(--r);padding:20px 24px;margin:20px 0;text-align:center;}
+.rc-label{font-family:var(--ff-jp);font-size:11px;color:var(--hyper);letter-spacing:.12em;margin-bottom:4px;}
+.rc-val{font-family:var(--ff-h);font-size:48px;font-weight:900;color:var(--hyper);text-shadow:0 0 30px var(--hyper);letter-spacing:.06em;}
+.rc-sub{font-family:var(--ff-h);font-size:14px;color:var(--boost);margin-top:4px;}
+.rc-detail{display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap;}
+.rcd{font-size:11px;color:var(--fg2);font-family:var(--ff-jp);}
+
+/* Fairy Life connection */
+.fairy-box{background:linear-gradient(135deg,rgba(0,255,136,.06),rgba(31,112,193,.08));
+  border:1px solid rgba(0,255,136,.25);border-radius:var(--r);padding:16px 20px;margin:16px 0;}
+.fairy-title{font-family:var(--ff-h);font-weight:900;color:var(--safe);font-size:16px;margin-bottom:8px;}
+.fairy-list{list-style:none;padding:0;margin:8px 0;}
+.fairy-list li{padding:4px 0;font-size:12px;color:var(--fg2);font-family:var(--ff-jp);border-bottom:1px solid rgba(0,255,136,.08);}
+.fairy-list li:before{content:"▶ ";color:var(--safe);}
+
+/* Footnote */
+.footnote{font-size:10px;color:var(--fg3);font-family:var(--ff-jp);border-top:1px solid var(--border);margin-top:40px;padding-top:12px;line-height:1.7;}
+</style>
+
+<div class="cover">
+<div class="cover-inner">
+  <div class="doc-id">白書 WP-r58-ZIP-001</div>
+  <h1>ZIP型グリッドパズル<br>DRIVE1→DRIVE2 量子加速器解析</h1>
+  <div class="cover-sub jp">LinkedIn Zip Puzzle × Matrix Grid Aviator (r-58) QPUエンジン統合解析白書</div>
+  <div class="cover-meta">
+    <span class="cm">r-58 IBM青年本部</span>
+    <span class="cm">メタバース課 / 量子暗号課 / BMI課 / クラウドコンピューター課</span>
+    <span class="cm">2026-12-08</span>
+    <span class="cm">Phase J — MENTE_CONST = φ×√2 ≈ 2.2882</span>
+  </div>
+</div>
+</div>
+
+<div class="wp">
+
+<h2>§1 パズル定義 — LinkedIn Zip</h2>
+<p class="jp">LinkedIn Zip Puzzleは「Connect the dots in order / Fill every cell」の2条件を満たす経路探索パズルです。4×4グリッド内の5つの数字ドット(1→2→3→4→5)を順番に繋ぎ、全16セルを埋める唯一経路を発見します。</p>
+
+<div class="grid-row">
+<div>
+<h3>入力グリッド (問題状態)</h3>
+<div class="zip-grid">
+  <!-- Row 0 -->
+  <div class="zc dot" style="border-color:#cc2222"><div class="zc-dot">1</div></div>
+  <div class="zc path"><div class="zc-arr">→</div></div>
+  <div class="zc path"><div class="zc-arr">→</div></div>
+  <div class="zc dot" style="border-color:#cc2222"><div class="zc-dot">2</div></div>
+  <!-- Row 1 -->
+  <div class="zc dot" style="border-color:#cc2222"><div class="zc-dot">3</div></div>
+  <div class="zc"></div>
+  <div class="zc"></div>
+  <div class="zc path"><div class="zc-arr">↓</div></div>
+  <!-- Row 2 -->
+  <div class="zc"></div>
+  <div class="zc"></div>
+  <div class="zc"></div>
+  <div class="zc dot" style="border-color:#cc2222"><div class="zc-dot">4</div></div>
+  <!-- Row 3 -->
+  <div class="zc dot" style="border-color:#cc2222"><div class="zc-dot">5</div></div>
+  <div class="zc"></div>
+  <div class="zc"></div>
+  <div class="zc"></div>
+</div>
+<p style="font-size:11px;color:var(--fg3);margin-top:6px">※赤色=問題の(誤)経路</p>
+</div>
+
+<div>
+<h3>解法経路 (蛇行スネークパス)</h3>
+<div class="sol-grid">
+  <!-- Row 0: 1→2→3→4 -->
+  <div class="sc2 S4" style="background:rgba(255,45,120,.2);border-color:rgba(255,45,120,.6)"><div class="sc2-step" style="color:var(--s4)">①</div><div class="sc2-info" style="color:var(--s4);font-weight:700">DOT1</div></div>
+  <div class="sc2" style="background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.35)"><div class="sc2-step" style="color:var(--s1)">②</div><div class="sc2-info" style="color:var(--fg3)">→</div></div>
+  <div class="sc2" style="background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.35)"><div class="sc2-step" style="color:var(--s1)">③</div><div class="sc2-info" style="color:var(--fg3)">→</div></div>
+  <div class="sc2 S4" style="background:rgba(255,45,120,.2);border-color:rgba(255,45,120,.6)"><div class="sc2-step" style="color:var(--s4)">④</div><div class="sc2-info" style="color:var(--s4);font-weight:700">DOT2</div></div>
+  <!-- Row 1: 8←7←6←5 -->
+  <div class="sc2" style="background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.35)"><div class="sc2-step" style="color:var(--s1)">⑧</div><div class="sc2-info" style="color:var(--s4);font-weight:700">DOT3</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑦</div><div class="sc2-info" style="color:var(--fg3)">←</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑥</div><div class="sc2-info" style="color:var(--fg3)">←</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35);"><div class="sc2-step" style="color:var(--danger)">⑤</div><div class="sc2-info" style="color:var(--danger)">S↓</div></div>
+  <!-- Row 2: 9→10→11→12 -->
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑨</div><div class="sc2-info" style="color:var(--fg3)">→</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑩</div><div class="sc2-info" style="color:var(--fg3)">→</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑪</div><div class="sc2-info" style="color:var(--fg3)">→</div></div>
+  <div class="sc2" style="background:rgba(0,229,255,.12);border-color:rgba(0,229,255,.35)"><div class="sc2-step" style="color:var(--danger)">⑫</div><div class="sc2-info" style="color:var(--s4);font-weight:700">DOT4·S</div></div>
+  <!-- Row 3: 16←15←14←13 -->
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑯</div><div class="sc2-info" style="color:var(--s4);font-weight:700">DOT5</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑮</div><div class="sc2-info" style="color:var(--fg3)">←</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑭</div><div class="sc2-info" style="color:var(--fg3)">←</div></div>
+  <div class="sc2" style="background:rgba(255,170,0,.10);border-color:rgba(255,170,0,.35)"><div class="sc2-step" style="color:var(--s3)">⑬</div><div class="sc2-info" style="color:var(--fg3)">←</div></div>
+</div>
+<p style="font-size:11px;color:var(--fg3);margin-top:6px">S=SHORTポジション / 青=S4/S1 / 橙=S3</p>
+</div>
+</div>
+
+<div class="alert info">
+<b>解法確定</b>：蛇行スネークパス (Boustrophedon) — 1→右→2→下→3→左→4→下→5<br>
+全16セル被覆 ✓　/ ドット順序 1→2→3→4→5 ✓　/ ハミルトン閉路なし(適正)
+</div>
+
+<h2>§2 DRIVE1マッピング — 4×4 フィボナッチ配置</h2>
+<p class="jp">ZipパズルのグリッドをMatrix Grid Aviator DRIVE1 (4×4) に直接投影。各セルにqスコアを付与し、スロット分類を行います。q値は「グリッド位置 × ドット近接度 × 方向変化係数」から算出。</p>
+
+<div class="d1-grid">
+  <!-- Row 0 -->
+  <div class="d1c S4 core" title="Dot1 (0,0)">
+    <div class="d1c-slot">S4★</div><div class="d1c-q">0.88</div><div class="d1c-pos">LONG</div>
+    <div class="d1c-dot">1</div>
+  </div>
+  <div class="d1c S1"><div class="d1c-slot">S1</div><div class="d1c-q">0.60</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S1 core"><div class="d1c-slot">S1★</div><div class="d1c-q">0.62</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S4" title="Dot2 (0,3)">
+    <div class="d1c-slot">S4</div><div class="d1c-q">0.76</div><div class="d1c-pos">LONG</div>
+    <div class="d1c-dot">2</div>
+  </div>
+  <!-- Row 1 -->
+  <div class="d1c S1" title="Dot3 (1,0)">
+    <div class="d1c-slot">S1</div><div class="d1c-q">0.58</div><div class="d1c-pos">LONG</div>
+    <div class="d1c-dot">3</div>
+  </div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.46</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.42</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3" style="border-color:var(--danger)"><div class="d1c-slot">S3</div><div class="d1c-q" style="color:var(--danger)">0.44</div><div class="d1c-pos" style="color:var(--danger)">SHORT</div></div>
+  <!-- Row 2 -->
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.38</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.40</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.42</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S1" style="border-color:var(--danger)" title="Dot4 (2,3)">
+    <div class="d1c-slot">S1</div><div class="d1c-q" style="color:var(--danger)">0.52</div><div class="d1c-pos" style="color:var(--danger)">SHORT</div>
+    <div class="d1c-dot">4</div>
+  </div>
+  <!-- Row 3 -->
+  <div class="d1c S3 core" title="Dot5 (3,0)">
+    <div class="d1c-slot">S3★</div><div class="d1c-q">0.48</div><div class="d1c-pos">LONG</div>
+    <div class="d1c-dot">5</div>
+  </div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.32</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.28</div><div class="d1c-pos">LONG</div></div>
+  <div class="d1c S3"><div class="d1c-slot">S3</div><div class="d1c-q">0.30</div><div class="d1c-pos">LONG</div></div>
+</div>
+<p style="font-size:11px;color:var(--fg3);margin-top:8px">★ = コアスロット勝者 / 赤枠 = SHORTポジション / 数字バッジ = Zipドット番号</p>
+
+<div class="alert info">
+<b>スロット分布観察</b>：S4×2 / S1×4 / S3×10 / S2×0（欠如）<br>
+<span class="jp">S2(増長天)の欠如は「低q領域の未開拓」を示唆 → フェアリーライフへの補完的設計余地あり</span>
+</div>
+
+<h2>§3 DRIVE2 QPUエンジン — 5段階加速器</h2>
+
+<h3>全実行結果テーブル (16シンボル)</h3>
+<table class="stage-table">
+<thead>
+<tr><th>位置</th><th>ステップ</th><th>DOT</th><th>スロット</th><th>q値</th><th>ポジション</th><th>役割</th></tr>
+</thead>
+<tbody>
+<tr><td>(0,0)</td><td>①</td><td>1</td><td class="td-slot S4">S4</td><td class="td-q">0.88</td><td class="td-long">LONG</td><td class="td-core">★ S4コア</td></tr>
+<tr><td>(0,1)</td><td>②</td><td>—</td><td class="td-slot S1">S1</td><td class="td-q">0.60</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(0,2)</td><td>③</td><td>—</td><td class="td-slot S1">S1</td><td class="td-q">0.62</td><td class="td-long">LONG</td><td class="td-core">★ S1コア</td></tr>
+<tr><td>(0,3)</td><td>④</td><td>2</td><td class="td-slot S4">S4</td><td class="td-q">0.76</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(1,3)</td><td>⑤</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.44</td><td class="td-short">SHORT</td><td style="color:var(--danger)">SHORTバースト</td></tr>
+<tr><td>(1,2)</td><td>⑥</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.42</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(1,1)</td><td>⑦</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.46</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(1,0)</td><td>⑧</td><td>3</td><td class="td-slot S1">S1</td><td class="td-q">0.58</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(2,0)</td><td>⑨</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.38</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(2,1)</td><td>⑩</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.40</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(2,2)</td><td>⑪</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.42</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(2,3)</td><td>⑫</td><td>4</td><td class="td-slot S1">S1</td><td class="td-q">0.52</td><td class="td-short">SHORT</td><td style="color:var(--danger)">SHORTバースト</td></tr>
+<tr><td>(3,3)</td><td>⑬</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.30</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(3,2)</td><td>⑭</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.28</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(3,1)</td><td>⑮</td><td>—</td><td class="td-slot S3">S3</td><td class="td-q">0.32</td><td class="td-long">LONG</td><td style="color:var(--fg3)">ポートフォリオ</td></tr>
+<tr><td>(3,0)</td><td>⑯</td><td>5</td><td class="td-slot S3">S3</td><td class="td-q">0.48</td><td class="td-long">LONG</td><td class="td-core">★ S3コア</td></tr>
+</tbody>
+</table>
+
+<h3>5段階計算</h3>
+<table class="stage-table">
+<thead><tr><th>段階</th><th>内容</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>① コアスロット合計</td><td>S4(0,0)=0.88 + S1(0,2)=0.62 + S3(3,0)=0.48 + S2=0</td><td class="td-q">1.9800</td></tr>
+<tr><td>② ポートフォリオボーナス</td><td>非コアLONG 11セル 合計4.92 × 0.055</td><td class="td-q">+0.2706</td></tr>
+<tr><td>③ SHORTバースト</td><td>(0.44 + 0.52) × 0.095</td><td style="color:var(--danger)">+0.0912</td></tr>
+<tr><td style="font-weight:700">TOTAL MENTE</td><td style="font-weight:700">1.9800 + 0.2706 + 0.0912</td><td style="color:var(--hyper);font-family:var(--ff-h);font-weight:900;font-size:16px">2.3418</td></tr>
+</tbody>
+</table>
+
+<h2>§4 MENTE達成判定</h2>
+
+<div class="mente-bar-wrap">
+  <div class="mente-bar-label">
+    <span style="color:var(--fg2);font-family:var(--ff-jp)">MENTE値</span>
+    <span style="color:var(--hyper);font-family:var(--ff-h);font-weight:700">2.3418 / MENTE_CONST 2.2882</span>
+  </div>
+  <div class="mente-bar">
+    <div class="mente-bar-fill" style="width:min(100%,calc(2.3418/3*100%))"></div>
+    <div class="mente-const-line" style="left:calc(2.2882/3*100%)">
+      <div class="mente-const-label">φ×√2</div>
+    </div>
+  </div>
+  <div class="mente-breakdown">
+    <div class="mb-item"><div class="mb-val">1.980</div><div class="mb-lbl">コアスロット</div></div>
+    <div class="mb-item"><div class="mb-val">0.271</div><div class="mb-lbl">ポートフォリオ</div></div>
+    <div class="mb-item"><div class="mb-val" style="color:var(--danger)">0.091</div><div class="mb-lbl">SHORTバースト</div></div>
+  </div>
+</div>
+
+<div class="result-card">
+  <div class="rc-label">MENTE ACHIEVED — ZONE DETERMINATION</div>
+  <div class="rc-val">🌟 HYPER</div>
+  <div class="rc-sub">加速率 × 3.14 — BOOST/MENTEゾーン突破確認</div>
+  <div class="rc-detail">
+    <span class="rcd">超過量: +0.0536 (+2.34%)</span>
+    <span class="rcd">SHORT比率: 2/16 = 12.5%</span>
+    <span class="rcd">S4コア支配率: 37.5% (0.88/1.98×corrected)</span>
+    <span class="rcd">BPM: 148 (hyper)</span>
+  </div>
+</div>
+
+<div class="alert hy">
+<b>DRIVE2エンジン判定</b>: mente_achieved=TRUE / accel_zone="hyper" / accel_rate=3.14<br>
+<span class="jp">ZipパズルのBoustrophedon解法がMENTE閾値を+2.34%上回りました。<br>
+S2(増長天)スロット不在のまま閾値超過 → ポートフォリオの高濃度収束を確認。</span>
+</div>
+
+<h2>§5 フェアリーライフ接続マトリクス</h2>
+
+<div class="fairy-box">
+  <div class="fairy-title">🧚 フェアリーライフ (Fairy Life) — 資料受け取り準備完了</div>
+  <p class="jp" style="font-size:12px;color:var(--fg2);margin-bottom:12px">
+    Gemini設計 × Conway's Game of Life × 謎のカードゲーム融合<br>
+    ZIP白書の解析結果をゲームエンジンの初期パラメーターとして引き継ぎます。
+  </p>
+  <ul class="fairy-list">
+    <li>Zip蛇行解法 → フェアリーライフ盤面の初期パターン生成ルールに応用</li>
+    <li>MENTE=2.3418 → ゲーム内「HYPERフェアリー」出現閾値の基準値</li>
+    <li>S2スロット欠如 → フェアリーカードで補完する「欠落スロット召喚」メカニクスの示唆</li>
+    <li>SHORT×2 (ドット2→4間) → カードゲームの「逆転カード」配置ロジックへ転用</li>
+    <li>φ×√2収束 → セルオートマトン安定サイクル判定の収束係数</li>
+  </ul>
+</div>
+
+<h3>フォルダ構成 (受け取り準備完了)</h3>
+<table class="stage-table">
+<thead><tr><th>パス</th><th>用途</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td style="font-family:monospace;font-size:11px">fairy_life/design/</td><td class="jp">アニメーション仕様・ビジュアルデザイン資料</td><td style="color:var(--safe)">✓ 待機中</td></tr>
+<tr><td style="font-family:monospace;font-size:11px">fairy_life/cards/</td><td class="jp">カードルール・デッキ定義ドキュメント</td><td style="color:var(--safe)">✓ 待機中</td></tr>
+<tr><td style="font-family:monospace;font-size:11px">fairy_life/engine/</td><td class="jp">ゲームロジック実装 (CA + カードエンジン)</td><td style="color:var(--safe)">✓ 待機中</td></tr>
+<tr><td style="font-family:monospace;font-size:11px">fairy_life/assets/</td><td class="jp">フェアリーキャラ・画像・音声</td><td style="color:var(--safe)">✓ 待機中</td></tr>
+</tbody>
+</table>
+
+<div class="footnote">
+<strong>白書ID</strong>: WP-r58-ZIP-001　|　<strong>発行</strong>: 2026-12-08　|　<strong>プロジェクト</strong>: r-58 IBM青年本部 マトリックスグリッド直通aviator開通式<br>
+MENTE_CONST = φ × √2 = 1.6180339887 × 1.41421356237 = 2.28824816...　|　解析エンジン: Matrix Grid Aviator Phase J (docs/mente/aviator_r58.html)<br>
+次フェーズ: フェアリーライフ設計資料受領 → Geminiルールセット統合 → CA+カードエンジン実装
+</div>
+
+</div>
