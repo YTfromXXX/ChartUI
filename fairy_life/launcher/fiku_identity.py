@@ -5,9 +5,11 @@ Each FIKU instance holds:
   - A QPU punch-card fingerprint (card_id + bitstring hash) as its soul-mark
   - A list of service coordinate refs (sha256[:16] only — never actual keys/emails)
   - A MENTE tier that gates what services it may access
+  - A BMI VQC profile (per-FIKU calibrated parameters — no raw neural data stored)
 
 Actual credentials live only in the user's real auth managers.
 This file stores WHERE things are registered, not WHAT they are.
+Raw neural/biometric data is never stored here (only derived parameters).
 """
 import hashlib, json, time
 from pathlib import Path
@@ -113,22 +115,96 @@ def list_delegates(fiku_id: str) -> dict:
     return entry["delegates"] if entry else {}
 
 
+def save_vqc_profile(
+    fiku_id: str,
+    band: str,
+    vqc_params: list[float],
+    coherence: float,
+    auth_sign: list[float],
+) -> dict:
+    """
+    per-FIKU BMI VQCプロファイルを保存する。
+    生の神経信号データは一切保存しない。
+    保存内容: 支配バンド名、導出済みVQCパラメータ、コヒーレンス値、認証サイン。
+    """
+    data = _load()
+    if fiku_id not in data:
+        raise KeyError(f"FIKU '{fiku_id}' not registered. Call register_fiku first.")
+
+    profile = {
+        "band":         band,
+        "vqc_params":   vqc_params,
+        "coherence":    coherence,
+        "auth_sign":    auth_sign,
+        "calibrated_at": int(time.time()),
+        "qubit_config": "192q-data + 64q-ancilla = 256q",
+    }
+    data[fiku_id]["vqc_profile"] = profile
+    data[fiku_id]["updated_at"]  = int(time.time())
+    _save(data)
+    return profile
+
+
+def get_vqc_profile(fiku_id: str) -> Optional[dict]:
+    """FIKU固有のVQCプロファイルを取得。未設定の場合はNone。"""
+    entry = get_identity(fiku_id)
+    return entry.get("vqc_profile") if entry else None
+
+
+def calibrate_fiku_bmi(
+    fiku_id: str,
+    raw_powers: dict | None = None,
+) -> dict:
+    """
+    Cure-OSでFIKU固有のBMIキャリブレーションを実行しプロファイルを保存。
+    raw_powers未指定の場合はデモ値を使用。
+    戻り値: 保存されたvqc_profile
+    """
+    from cure_os import vqc_profile as cure_vqc_profile
+
+    entry = get_identity(fiku_id)
+    if not entry:
+        raise KeyError(f"FIKU '{fiku_id}' not registered.")
+
+    sm = entry["soul_mark"]
+    result = cure_vqc_profile(fiku_id=fiku_id, soul_mark=sm, raw_powers=raw_powers)
+
+    return save_vqc_profile(
+        fiku_id    = fiku_id,
+        band       = result["band"],
+        vqc_params = result["vqc_params"],
+        coherence  = result["coherence"],
+        auth_sign  = result["auth_sign"],
+    )
+
+
 def export_identity_card(fiku_id: str) -> dict:
     """
     Safe export for display in CarNav / UI.
     Shows soul mark, tier, service list — no actual credential values.
+    VQC profile summary included if available.
     """
     entry = get_identity(fiku_id)
     if not entry:
         return {}
-    return {
-        "fiku_id":      entry["fiku_id"],
-        "display_name": entry["display_name"],
-        "soul_mark":    entry["soul_mark"],
-        "mente_tier":   entry["mente_tier"],
-        "services":     list(entry["delegates"].keys()),
+    card = {
+        "fiku_id":        entry["fiku_id"],
+        "display_name":   entry["display_name"],
+        "soul_mark":      entry["soul_mark"],
+        "mente_tier":     entry["mente_tier"],
+        "services":       list(entry["delegates"].keys()),
         "delegate_count": len(entry["delegates"]),
     }
+    # BMIプロファイルが存在する場合、安全な要約のみ追加
+    vqc = entry.get("vqc_profile")
+    if vqc:
+        card["bmi_profile"] = {
+            "band":       vqc["band"],
+            "coherence":  vqc["coherence"],
+            "calibrated": True,
+            "calibrated_at": vqc.get("calibrated_at"),
+        }
+    return card
 
 
 if __name__ == "__main__":

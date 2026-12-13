@@ -7,7 +7,7 @@
     "card_id": "72c9af8ec0b3",
     "bitstring": "0100110011111",
     "created_at": 1797134611,
-    "updated_at": 1797134611,
+    "updated_at": 1797166993,
     "delegates": {
       "github-ssh": {
         "vault_ref": "c3c17e9e28c350bc",
@@ -19,6 +19,30 @@
         "hint": "g***@gmail.com",
         "granted_at": 1797134611
       }
+    },
+    "vqc_profile": {
+      "band": "ALPHA",
+      "vqc_params": [
+        0.776373,
+        0.673706,
+        0.855588,
+        0.912451,
+        0.55551,
+        0.819118,
+        0.916765,
+        0.914333
+      ],
+      "coherence": 0.3,
+      "auth_sign": [
+        -0.150587,
+        -0.26785,
+        -0.444166,
+        -0.619581,
+        -0.300172,
+        -0.463814
+      ],
+      "calibrated_at": 1797166993,
+      "qubit_config": "192q-data + 64q-ancilla = 256q"
     }
   }
 }
