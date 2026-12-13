@@ -135,6 +135,74 @@ def vqc_classify(qft_state: list[complex], params: list[float]) -> list[float]:
 # VQCパラメータ (ユーザー脳波パターンで古典最適化される)
 _DEFAULT_VQC_PARAMS = [0.314, 0.628, 0.471, 0.157, 0.785, 1.047, 0.524, 0.262]
 
+# ─────────────────────────────────────────────
+#  Cure-BMI 個別化 (per-FIKU VQCキャリブレーション)
+# ─────────────────────────────────────────────
+import hashlib as _hashlib
+
+_BAND_ANGLES = {
+    "GAMMA": 0.628,  # γ: 高周波注意 → Ry大
+    "BETA":  0.471,  # β: 集中/覚醒
+    "ALPHA": 0.785,  # α: リラックス
+    "THETA": 0.314,  # θ: 瞑想/創造
+    "DELTA": 0.157,  # δ: 深睡眠
+}
+
+
+def calibrate_vqc(
+    fiku_id:   str,
+    band_sig:  str = "ALPHA",
+    soul_mark: str = "",
+) -> list[float]:
+    """
+    per-FIKU VQCパラメータを導出する。
+    fiku_id + soul_mark のハッシュ → 個人固有のRy角オフセットを計算。
+    band_sig: 支配的なEEGバンド (Cure-OS decode_bmi().band)
+    """
+    seed = _hashlib.sha256(f"{fiku_id}:{soul_mark}:{band_sig}".encode()).hexdigest()
+    base_angle = _BAND_ANGLES.get(band_sig, 0.471)
+
+    # 8パラメータをシードから生成 (各2バイト → 0〜2π)
+    params = []
+    for i in range(8):
+        raw = int(seed[i*2 : i*2+2], 16)          # 0–255
+        offset = (raw / 255.0) * 0.4 - 0.2        # -0.2〜+0.2 ラジアン
+        angle  = base_angle + offset * (1 + i * 0.1)
+        params.append(round(angle % (2 * math.pi), 6))
+
+    return params
+
+
+def vqc_profile(
+    fiku_id:    str,
+    soul_mark:  str = "",
+    raw_powers: dict | None = None,
+) -> dict:
+    """
+    FIKU固有のBMIプロファイルを生成。
+    個別化されたVQCパラメータでdecode_bmiを実行し、
+    auth_signとband情報をプロファイルとして返す。
+    """
+    # 一旦デフォルトパラメータでband検出
+    base = decode_bmi(raw_powers=raw_powers)
+    # FIKU固有パラメータでキャリブレーション
+    personalized_params = calibrate_vqc(fiku_id, base.band, soul_mark)
+    # 個別化パラメータで再デコード
+    result = decode_bmi(raw_powers=raw_powers, vqc_params=personalized_params)
+
+    return {
+        "fiku_id":           fiku_id,
+        "band":              result.band,
+        "band_powers":       result.band_powers,
+        "auth_sign":         result.auth_sign,
+        "vqc_params":        personalized_params,
+        "coherence":         result.coherence,
+        "syndrome":          result.syndrome,
+        "phase_vector":      result.phase_vector,
+        "personalized":      True,
+        "qubit_config":      "192q-data + 64q-ancilla = 256q",
+    }
+
 
 def decode_bmi(
     raw_powers: dict[str, float] | None = None,
