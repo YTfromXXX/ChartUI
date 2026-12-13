@@ -1,0 +1,24 @@
+{
+  "FIKU-0": {
+    "fiku_id": "FIKU-0",
+    "display_name": "スハル",
+    "soul_mark": "983c0018c6ba5ce9",
+    "mente_tier": "blossom",
+    "card_id": "72c9af8ec0b3",
+    "bitstring": "0100110011111",
+    "created_at": 1797134611,
+    "updated_at": 1797134611,
+    "delegates": {
+      "github-ssh": {
+        "vault_ref": "c3c17e9e28c350bc",
+        "hint": "ssh-ed25519 AAAA...",
+        "granted_at": 1797134611
+      },
+      "github-email": {
+        "vault_ref": "d7a958355acbf6f7",
+        "hint": "g***@gmail.com",
+        "granted_at": 1797134611
+      }
+    }
+  }
+}
