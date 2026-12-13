@@ -1,6 +1,11 @@
 """
 FairyLife_OS — MENTE Session
-3-layer MENTE score: φ×√2 × gta_mod × genshin_mod × bmi_mod
+4-layer MENTE score:
+  φ×√2 × gta_mod × genshin_mod × bmi_mod × popkivy_mod
+
+Layer 4 (PopKivy-OS): 量子ウォーク深度 × シグマ検証 × フラグ
+  coin_angle = MENTE_3layer × π/4  → 多面体座標回転角
+  popkivy_mod ∈ [0.90, 1.07]
 
 Shares _MENTE_CONST with cure_oracle/bmi.py
 """
@@ -78,38 +83,78 @@ def calc_mente(
     gta: dict | None = None,
     genshin: dict | None = None,
     bmi: dict | None = None,
+    popkivy: dict | None = None,     # PopKivy-OS出力 (省略可)
+    punch_bits: list[int] | None = None,
 ) -> dict:
     gta_mod     = calc_gta_mod(gta or {})
     genshin_mod = calc_genshin_mod(genshin or {})
     bmi_mod     = calc_bmi_mod(bmi or {})
 
-    value = MENTE_BASE * gta_mod * genshin_mod * bmi_mod
-    value = round(value, 6)
+    # 3-layer値 (PopKivy coin_angle計算のベース)
+    value_3layer = MENTE_BASE * gta_mod * genshin_mod * bmi_mod
 
-    tier = next((t for t in TIERS if value < t["max"]), TIERS[-1])
+    # Layer 4: PopKivy-OS モディファイア
+    popkivy_mod = 1.0
+    popkivy_detail: dict = {}
+    if popkivy is not None:
+        popkivy_mod = popkivy.get("popkivy_mod", 1.0)
+        popkivy_detail = popkivy
+    elif punch_bits:
+        # punch_bitsが渡されたら自動計算
+        try:
+            from popkivy_os import calc_popkivy_mod
+            bmi_auth = None
+            if bmi:
+                try:
+                    from cure_os import decode_bmi
+                    band_powers = {}
+                    if bmi.get("band"):
+                        band_powers = {bmi["band"]: 0.4, "ALPHA": 0.3}
+                    bmi_result  = decode_bmi(band_powers or None)
+                    bmi_auth    = bmi_result.auth_sign
+                except Exception:
+                    pass
+            pk = calc_popkivy_mod(value_3layer, punch_bits, bmi_auth)
+            popkivy_mod    = pk["popkivy_mod"]
+            popkivy_detail = pk
+        except Exception:
+            pass
+
+    value = round(value_3layer * popkivy_mod, 6)
+    tier  = next((t for t in TIERS if value < t["max"]), TIERS[-1])
 
     return {
         "value":        value,
+        "value_3layer": round(value_3layer, 6),
         "base":         round(MENTE_BASE, 6),
         "gta_mod":      round(gta_mod, 4),
         "genshin_mod":  round(genshin_mod, 4),
         "bmi_mod":      round(bmi_mod, 4),
+        "popkivy_mod":  round(popkivy_mod, 4),
         "bmi_band":     (bmi or {}).get("band", "ALPHA"),
         "bmi_sig":      (bmi or {}).get("sig", "ALPHA-π.785-ε.010"),
         "tier":         tier["name"],
         "tier_emoji":   tier["emoji"],
         "model":        tier["model"],
         "civ":          (gta or {}).get("civ", "green"),
+        "popkivy":      popkivy_detail,
     }
 
 
 if __name__ == "__main__":
+    REF_BITS = [0,1,0,0,1,1,0,0,1,1,1,1,1]  # ibm_marrakesh
     demo = calc_mente(
         gta={"money": 2_000_000, "wanted": 0, "civ": "purple"},
         genshin={"resin": 35},
         bmi={"band": "GAMMA", "sig": "GAMMA-φ.618-ε.005"},
+        punch_bits=REF_BITS,
     )
     print(f"MENTE = {demo['value']:.4f}  [{demo['tier_emoji']} {demo['tier']}]")
-    print(f"  base={demo['base']}  gta×{demo['gta_mod']}  gs×{demo['genshin_mod']}  bmi×{demo['bmi_mod']}")
+    print(f"  3-layer base : {demo['value_3layer']}")
+    print(f"  gta×{demo['gta_mod']}  gs×{demo['genshin_mod']}  bmi×{demo['bmi_mod']}  popkivy×{demo['popkivy_mod']}")
     print(f"  EEG band: {demo['bmi_band']}  sig: {demo['bmi_sig']}")
     print(f"  → route to: {demo['model']}")
+    if demo['popkivy']:
+        pk = demo['popkivy']
+        print(f"  coin_angle={pk.get('coin_angle')}  walk={pk.get('walk_steps')}steps  sigma={pk.get('sigma',{}).get('passed')}")
+        print(f"  merkle_root={pk.get('merkle_root')}")
