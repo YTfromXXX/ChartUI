@@ -3,7 +3,7 @@
 Run by systemd as ``python -m pinkpop.service`` (see
 packaging/pinkpop/systemd/cure-oracle.service).
 
-Only the QPU router and the PinkPop status router are mounted — not the
+Only the QPU router, the PinkPop status, story-pack, Pop Pass and sonnet-exercise routers are mounted — not the
 full ChartUI app in main.py, which pulls in MT5 and market-data
 dependencies the OS service does not need.
 
@@ -109,6 +109,7 @@ def create_app(enable_docs: bool = False) -> FastAPI:
     from cure_oracle.security import SecurityAuditMiddleware
     from pinkpop import pass_api
     from pinkpop.ppc_store import router as ppc_router
+    from pinkpop.sonnet_exercise_api import router as exercise_router
     from pinkpop.status import router as status_router
 
     app = FastAPI(
@@ -122,6 +123,7 @@ def create_app(enable_docs: bool = False) -> FastAPI:
     app.include_router(status_router)
     app.include_router(ppc_router)
     pass_api.install(app)
+    app.include_router(exercise_router)
     app.include_router(qpu_router)
     return app
 

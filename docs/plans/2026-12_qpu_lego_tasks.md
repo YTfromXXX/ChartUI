@@ -80,6 +80,22 @@ Totals per layout also include: hologram points = qubits, MENTE coefficients = c
 Good, true angles: *"Build a 136-qubit map out of LEGO: every 8-qubit brick is a real circuit you can run on your own laptop."* · *"Slots, not keys: you keep your key."* · *"See exactly what leaves your machine before it leaves."* · a classroom kit: the sonnet exercise sheet, the knot meshes (`chartui mesh`), the layout ledger.
 Avoid: "quantum computer", "136-qubit processor", "quantum-secure", "unbreakable"; any logo or implied endorsement from IBM, Google, Anthropic or others; showing a hardware result unless a real job ran (then show the job ID and date). Make the 1024 / 2024 bricks a **cosmetic detail level**, not an advantage in play, and keep any random draw out of paid items (loot-box rules). Prices, tax and refunds are for your payment provider and a lawyer.
 
+## 7b. Sonnet exercise on PinkPop OS (built 2026-12-14)
+
+`pinkpop/sonnet_exercise_api.py`, mounted in `pinkpop/service.py`, prefix `/api/v1/sonnet-exercise`. The signed claim is `sonnetexercise/1`
+(`cure_oracle/qpu_lego/exercise_claim.py`): integer-only canonical JSON (MENTE as permille), σ2 Ed25519 over
+`b"sonnetexercise/1 sigma2\0" + claim without sigma`. It is separate from `sonnetscore/1`, which is unchanged.
+
+- `/layout`, `/sheet`: public computation, rate limited (`EXERCISE_RATE_LIMIT`, default 20/min per address). `/sheet` needs numpy (503 without).
+- `/verify`: the key comes from the Pop Pass registry for that round and seat; the player's private key never reaches the server.
+  Verification itself needs no numpy. `regenerated` says whether the sheet was recomputed from the seed and MENTE (None without numpy).
+- `store=true`: appends `{i, t, round, seat, key_id, claim_digest, layout, prev, h}` to `<PINKPOP_DATA_ROOT>/sonnet_exercise/log.jsonl`.
+  Digests only. The same claim from the same key is stored once. `/log` (operator) shows the last 50 entries and the chain check.
+- Checked live on loopback: Pop Pass login, key registration, sheet (about 270 ms), local signing, verify and store, repeat (not stored again),
+  tampered claim (refused), `/log` without token (403).
+- Not done: no external URL was given, so nothing was fetched. "Fairy" does not exist in this repo. Putting the MENTE fingerprint into the
+  12-claim `slots.py` set and a `gameloop.py` check is still open.
+
 ## 8. Questions for you
 
 1. Is "skeleton 19 / epidermis 3" what I found (`cure_initial` split and `round_circuit` events)?

@@ -146,3 +146,89 @@ def test_mente_vector_fingerprint_and_rolling_code():
     for bad in ("mv1:xyz", "mv2:" + "0" * 16, "mv1:" + "G" * 16, "mv1:" + "0" * 15):
         with pytest.raises(sl.SlotError):
             sl.rolling_code(secret, 7, bad)
+
+
+# ---- sonnetexercise/1 signed claim ---------------------------------------------------------------------------------
+from cure_oracle.qpu_lego import exercise_claim as xc
+from cure_oracle.qpu_lego import layout as lay
+
+
+def _claim(seed=4, mente=None, iat=1_800_000_000, score_digest=None):
+    m = mente if mente is not None else [i / 27 for i in range(28)]
+    return xc.make(sx.sheet(seed=seed, mente=[round(x, 3) for x in m]), m, iat, score_digest), m
+
+
+def test_claim_roundtrip_signature_and_refusals():
+    cryptography = pytest.importorskip("cryptography")
+    from ppc_sdk import sigma2
+    key, other = sigma2.generate(), sigma2.generate()
+    c, m = _claim(score_digest="ab" * 32)
+    assert c["format"] == "sonnetexercise/1" and len(c["mente"]) == 28 and all(isinstance(p, int) for p in c["mente"])
+    assert c["mente_commit"] == qpu.mente_commit(sx.SPEC, [p / 1000 for p in c["mente"]])
+    signed = xc.sign(c, key)
+    assert xc.verify(signed) == key.id and xc.verify(signed, {key.id}) == key.id
+    assert xc.sign(c, key) == signed                                              # Ed25519 is deterministic: same claim, same signature
+    with pytest.raises(xc.ClaimError):
+        xc.verify(signed, {other.id})                                             # signer not registered
+    with pytest.raises(xc.ClaimError):
+        xc.verify(c)                                                              # unsigned
+    import copy
+    def tampered(fn):
+        t = copy.deepcopy(signed); fn(t); return t
+    for label, fn in (("seed", lambda t: t.update(seed=t["seed"] + 1)),
+                      ("mente", lambda t: t["mente"].__setitem__(3, (t["mente"][3] + 1) % 1000)),
+                      ("stress", lambda t: t["sheet"][0].update(stress="x" * 10)),
+                      ("steps", lambda t: t["sheet"][0]["steps"].__setitem__(0, (t["sheet"][0]["steps"][0] + 1) % 4)),
+                      ("iat", lambda t: t.update(iat=t["iat"] + 1)),
+                      ("extra key", lambda t: t.update(note="hi")),
+                      ("score_digest", lambda t: t.update(score_digest=None))):
+        with pytest.raises(xc.ClaimError):
+            xc.verify(tampered(fn))
+    # swapping in another signer's signature over the same claim is just another valid signature, bound to that key
+    assert xc.verify(xc.sign(c, other)) == other.id != key.id
+    with pytest.raises(xc.ClaimError):
+        xc.verify({**signed, "sigma": "s2:bad"})
+
+
+def test_claim_validation_is_strict_and_recomputed():
+    c, _ = _claim()
+    import copy
+    def bad(fn):
+        t = copy.deepcopy(c); fn(t); return t
+    cases = {
+        "layout": lambda t: t.update(layout="sonnet-exercise:000000000000"),
+        "format": lambda t: t.update(format="sonnetexercise/2"),
+        "seed neg": lambda t: t.update(seed=-1), "seed big": lambda t: t.update(seed=2**32), "seed bool": lambda t: t.update(seed=True),
+        "mente count": lambda t: t.update(mente=t["mente"][:-1]),
+        "mente range": lambda t: t["mente"].__setitem__(0, 1001),
+        "mente float": lambda t: t["mente"].__setitem__(0, 0.5),
+        "commit": lambda t: t.update(mente_commit="mv1:" + "0" * 16),
+        "lines": lambda t: t.update(sheet=t["sheet"][:-1]),
+        "stress chars": lambda t: t["sheet"][0].update(stress="y" * 10),
+        "stress len": lambda t: t["sheet"][0].update(stress="x/"),
+        "steps range": lambda t: t["sheet"][0]["steps"].__setitem__(0, 4),
+        "iambic": lambda t: t["sheet"][0].update(iambic_distance=t["sheet"][0]["iambic_distance"] + 1),
+        "digest": lambda t: t.update(sheet_digest="0" * 64),
+        "score digest": lambda t: t.update(score_digest="ABC"),
+        "missing key": lambda t: t.pop("iat"),
+    }
+    for label, fn in cases.items():
+        with pytest.raises(xc.ClaimError):
+            xc.validate(bad(fn)), label
+    assert xc.validate(c) is c
+    with pytest.raises(ValueError):
+        xc.make(sx.sheet(seed=1), [0.5] * 27, 0)                                  # 27 coefficients: not one per cell
+    # the claim module works without numpy; regeneration (which needs it) agrees on this machine
+    assert xc.regenerates(c) is True
+    c2 = dict(c, seed=c["seed"] + 1)
+    assert xc.regenerates(c2) is False                                           # digest no longer matches that seed's sheet
+
+
+def test_claim_module_needs_no_numpy():
+    import subprocess, sys
+    code = ("import sys; sys.modules['numpy']=None\n"
+            "from cure_oracle.qpu_lego import exercise_claim as x, layout as l\n"
+            "assert l.SONNET.qubits == 420 and x.FORMAT == 'sonnetexercise/1'\n"
+            "print('ok')")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=str(__import__("pathlib").Path(__file__).parents[2]))
+    assert r.returncode == 0 and r.stdout.strip() == "ok", r.stderr

@@ -4,3 +4,4 @@ fastapi>=0.110,<1
 uvicorn>=0.29,<1
 pydantic>=2.5,<3
 cryptography>=42
+numpy>=1.26    # sonnet exercise sheets (/api/v1/sonnet-exercise/sheet); layout and verify work without it

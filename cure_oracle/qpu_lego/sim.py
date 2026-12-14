@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-MAX_CELL = 16
+from .layout import MAX_CELL
 
 
 class State:

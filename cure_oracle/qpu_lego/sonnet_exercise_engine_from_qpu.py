@@ -9,8 +9,7 @@ import numpy as np
 
 from . import qpu
 
-LINES, SYLLABLES, BITS = 14, 10, 3
-SPEC = qpu.uniform("sonnet-exercise", 1, LINES * SYLLABLES * BITS, 15)      # 420 qubits, 28 cells
+from .layout import BITS, LINES, SONNET as SPEC, SYLLABLES                  # 420 qubits, 28 cells (numpy-free layout)
 IAMBIC = [i % 2 for i in range(SYLLABLES)]                                  # weak, strong, weak, strong ...
 
 

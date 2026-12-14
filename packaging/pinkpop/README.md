@@ -46,6 +46,10 @@ curl -s http://127.0.0.1:8739/api/v1/pinkpop/status
 | --- | --- | --- | --- |
 | GET | `/api/v1/pinkpop/health` | none | liveness |
 | GET | `/api/v1/pinkpop/status` | viewer (no token needed) | MENTE progress, AMAGI bonus, IBM session usage, campaign — for widgets |
+| GET | `/api/v1/sonnet-exercise/layout` | none | the 420-qubit sonnet exercise layout (28 cells, one MENTE slot per cell) |
+| POST | `/api/v1/sonnet-exercise/sheet` | none, rate limited | a practice sheet plus an unsigned `sonnetexercise/1` claim; the player signs it on their own device |
+| POST | `/api/v1/sonnet-exercise/verify` | registered σ2 key | checks the signed claim against the seat's Pop Pass key; `store=true` appends its digest to a hash-chained log |
+| GET | `/api/v1/sonnet-exercise/log` | operator | last 50 log entries and a chain check |
 | * | `/api/v1/qpu/*` | per endpoint | the existing cure-oracle QPU API |
 
 ## Security
