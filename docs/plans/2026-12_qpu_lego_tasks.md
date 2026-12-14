@@ -13,6 +13,8 @@ Status key: **built** (code + tests) · **plan** (designed, not built) · **need
 
 Two arms and the tattoo: you said this is entirely optional per API. **Built:** `kaggle/lego_circuit/dual.py` now takes `arm["tattoo"]` per API (default on, switchable off, tested).
 
+**Decision (2026-12-14): one MENTE coefficient per cell.** v1 has 17, v2 has 32, v1 + flowering 23, v2 + flowering 38, the sonnet engine 28 (each petal is its own one-qubit cell, so each petal has its own coefficient). Per-qubit lists are refused. The whole per-cell vector can be fingerprinted (`qpu.mente_commit`, "mv1:" + 16 hex) and bound into the rolling code, so changing any single cell's coefficient changes the code.
+
 ## 2. What is built (tests: `tests/backend/test_qpu_lego.py`, 8 tests)
 
 Package `cure_oracle/qpu_lego/` (no existing file changed, repo revision not bumped):
@@ -52,7 +54,7 @@ Totals per layout also include: hologram points = qubits, MENTE coefficients = c
 | P2 Bridges | Link neighbouring cells (a CX between two cells) so the register is no longer a product. Whole-register simulation is impossible; options are stabiliser or matrix-product-state simulation for limited entanglement (needs Qiskit Aer or similar), or real hardware. | **plan** |
 | P3 Hardware jobs | Run each packed job on a real device, compare counts with the exact cell simulation. Needs a device account, a coupling-map check and a shot budget. | **needs you** (access) |
 | P4 Error mitigation | Compare device counts with the cell model; estimate bias per qubit. | **plan** |
-| P5 MENTE schedule | Feed per-cell MENTE coefficients from the game loop (one per cell per tick) into `sample`. | **plan** |
+| P5 MENTE schedule | Feed per-cell MENTE coefficients from the game loop (one per cell per tick) into `sample`. The vector check (`validate_mente`) and fingerprint exist; the schedule itself does not. | **plan** |
 
 ## 5. Task list (the three "next steps" folded in)
 
@@ -61,7 +63,7 @@ Totals per layout also include: hologram points = qubits, MENTE coefficients = c
 | T1 | **Studio render check on a real GPU** | needs you / plan | Open the Animal chart, press Glass Tube, record 12 frames, download the PNG, and send me a screenshot (or run on a machine with a GPU browser). The headless browser here draws 3D blank, so I cannot do this part. |
 | T2 | **Replay and guessing simulation against `gameloop.py`** | plan | Replay captured codes (must fail: single use), clock-skew limits, wrong-MENTE codes, lockout. Back-of-envelope (to be confirmed by the simulation): a code has 10^8 values, 3 ticks are accepted, and a handle is locked for 300 s after 5 failures, so at most 1,440 guesses a day: about 4 x 10^-5 chance per day, roughly 60 years on average for one handle. This ignores a stolen phrase or a compromised operator. |
 | T3 | **Link the digest log to the Keccak audit chain** | plan | Recommended: do not touch `qpu_router.py`'s chain. Periodically write one entry, `AuditLogger.get().log(role, "digestlog.anchor", resource=<our head hash>, "success")`. That anchors our log's head (catching cut-off ends) without merging the two chains. Needs your decision on the role name and how often. |
-| T4 | Cell-level MENTE binding in the rolling code | plan | Today the rolling code binds one MENTE value; per-cell values would bind a vector (hash of the 17/32/28 coefficients). |
+| T4 | Cell-level MENTE binding in the rolling code | **partly built** | Built and tested: `mente_commit` (fingerprint of the per-cell vector; any one cell, the order or the layout changes it) and `slots.rolling_code` / `check_code` accept it. Not built: the signed claims in `slots.py` still carry one `mente` number (0..1); to carry the vector, the claim would hold the "mv1:" fingerprint instead, and `gameloop.py` would check the player's vector against it. Not done because it changes the exact 12-item claim set. |
 | T5 | Bridges (P2) with a stabiliser/MPS simulator | plan | Needs Qiskit Aer (optional dependency). |
 | T6 | Hardware job runner (P3) | needs you | Your account, your shot budget; I will not add credentials to the repo. |
 | T7 | Hologram view of the layouts | plan | Draw `hologram()` points as bricks; bricks per qubit are the **visual detail level** (1024 free, 2024 optional). 430,080 to 850,080 bricks need instancing and a level-of-detail step on phones. |
@@ -81,6 +83,5 @@ Avoid: "quantum computer", "136-qubit processor", "quantum-secure", "unbreakable
 ## 8. Questions for you
 
 1. Is "skeleton 19 / epidermis 3" what I found (`cure_initial` split and `round_circuit` events)?
-2. MENTE coefficients: one per cell (built), or one per qubit?
-3. For T3, which audit role name and how often should the anchor be written?
-4. Is 8 qubits per cell for v1/v2 and 15 for the sonnet engine fine, or do you want other cell sizes (any size up to 16 works)?
+2. For T3, which audit role name and how often should the anchor be written?
+3. Is 8 qubits per cell for v1/v2 and 15 for the sonnet engine fine, or do you want other cell sizes (any size up to 16 works)?

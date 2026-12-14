@@ -89,14 +89,20 @@ def login_secret(phrase: str, claims: dict) -> str:
     return f"{phrase}|{c['iat0']}|{c['handle']}"
 
 
-def rolling_code(secret: str, tick: int, mente: float | None = None) -> str:
-    """mente (0..1) is bound in when given, to 3 decimals, so a client that claims another MENTE value gets another code."""
-    extra = b"" if mente is None else b"|m" + f"{float(mente):.3f}".encode()
+def rolling_code(secret: str, tick: int, mente: "float | str | None" = None) -> str:
+    """mente is bound in when given, so a client that claims another MENTE value gets another code. It is either one coefficient (0..1, to 3 decimals)
+    or a per-cell vector fingerprint ("mv1:..." from cure_oracle.qpu_lego.qpu.mente_commit, one coefficient per cell)."""
+    if isinstance(mente, str):
+        if not (mente.startswith("mv1:") and len(mente) == 20 and all(c in "0123456789abcdef" for c in mente[4:])):
+            raise SlotError("a MENTE vector fingerprint looks like mv1: plus 16 hex characters")
+        extra = b"|m" + mente.encode()
+    else:
+        extra = b"" if mente is None else b"|m" + f"{float(mente):.3f}".encode()
     d = hmac.new(secret.encode(), b"knot-roll/1" + str(int(tick)).encode() + extra, hashlib.sha256).digest()
     return f"{int.from_bytes(d[:4], 'big') % 10**8:08d}"
 
 
-def check_code(secret: str, code: str, now: float, skew: int = 1, used: set | None = None, mente: float | None = None) -> bool:
+def check_code(secret: str, code: str, now: float, skew: int = 1, used: set | None = None, mente: "float | str | None" = None) -> bool:
     t = int(now) // TICK
     for k in range(t - skew, t + skew + 1):
         if hmac.compare_digest(code, rolling_code(secret, k, mente)):

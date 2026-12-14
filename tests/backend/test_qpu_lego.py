@@ -102,3 +102,47 @@ def test_sonnet_exercise_sheet():
         assert line["iambic_distance"] == want
     mean = np.mean([sx.sheet(seed=s)["mean_iambic_distance"] for s in range(30)])
     assert 3.5 < mean < 6.5                                         # random stress is about 5 away from iambic
+
+
+def _slots():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("slots_t", Path(__file__).parents[2] / "kaggle/lego_circuit/slots.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_one_mente_coefficient_per_cell():
+    for spec, n in ((qpu.V1, 17), (qpu.V2, 32), (fl.flower(qpu.V1), 23), (fl.flower(qpu.V2), 38), (sx.SPEC, 28)):
+        assert len(qpu.mente_slots(spec)) == n == spec.cells == qpu.ledger(spec)["mente_coefficients"]
+        assert len(set(qpu.mente_slots(spec))) == n                                      # every cell has its own slot name
+        assert len(qpu.validate_mente(spec, [0.5] * n)) == n
+        for bad in ([0.5] * (n - 1), [0.5] * (n + 1), [0.5] * (n - 1) + [1.5], [0.5] * (n - 1) + [float("nan")], [0.5] * (n - 1) + [True], [0.5] * (n - 1) + ["x"]):
+            with pytest.raises(ValueError):
+                qpu.validate_mente(spec, bad)
+    with pytest.raises(ValueError):
+        qpu.sample(qpu.V1, [0.5] * 136)                                                  # per-qubit lists are refused: the unit is the cell
+    with pytest.raises(ValueError):
+        qpu.sample(qpu.V1, [0.5] * 16 + [float("nan")])
+
+
+def test_mente_vector_fingerprint_and_rolling_code():
+    sl = _slots(); v = [i / 16 for i in range(17)]
+    c = qpu.mente_commit(qpu.V1, v)
+    assert c.startswith("mv1:") and len(c) == 20 and c == qpu.mente_commit(qpu.V1, list(v))
+    for i in range(17):                                                                   # changing any single cell changes the fingerprint
+        w = list(v); w[i] = min(1.0, w[i] + 0.01) if w[i] < 0.99 else w[i] - 0.01
+        assert qpu.mente_commit(qpu.V1, w) != c
+    assert qpu.mente_commit(qpu.V1, v[::-1]) != c                                        # order matters
+    assert qpu.mente_commit(qpu.V1, [0.5] * 17) != qpu.mente_commit(fl.flower(qpu.V1), [0.5] * 23)     # layout matters
+    assert qpu.mente_commit(qpu.V1, [0.5] * 17) == qpu.mente_commit(qpu.V1, [0.5004] * 17)             # below 3 decimals is not told apart (documented)
+    secret = "phrase one two|1800000000|kh1-AAAA-BBBB-CCCC-DDDD"
+    code = sl.rolling_code(secret, 7, c)
+    assert code == sl.rolling_code(secret, 7, c) and code != sl.rolling_code(secret, 7, qpu.mente_commit(qpu.V1, [0.5] * 17))
+    assert code != sl.rolling_code(secret, 7, 0.5) and sl.rolling_code(secret, 7) == sl.rolling_code(secret, 7, None)   # single value and vector stay different
+    now = 1_800_000_000
+    assert sl.check_code(secret, sl.rolling_code(secret, now // 30, c), now, mente=c) is True
+    assert sl.check_code(secret, sl.rolling_code(secret, now // 30, c), now, mente=qpu.mente_commit(qpu.V1, [0.5] * 17)) is False
+    for bad in ("mv1:xyz", "mv2:" + "0" * 16, "mv1:" + "G" * 16, "mv1:" + "0" * 15):
+        with pytest.raises(sl.SlotError):
+            sl.rolling_code(secret, 7, bad)

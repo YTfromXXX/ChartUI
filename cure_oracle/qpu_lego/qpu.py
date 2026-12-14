@@ -116,8 +116,27 @@ def hologram(spec: QpuSpec, q: int) -> tuple[float, float, float]:
 
 
 def mente_slots(spec: QpuSpec) -> list[str]:
-    """One MENTE coefficient (0..1) per cell. A design choice: use per-qubit coefficients instead if you want finer control."""
+    """One MENTE coefficient (0..1) per cell (decided): v1 has 17, v2 has 32, flowering adds one per petal, the sonnet engine has 28."""
     return [f"m{c:03d}" for c in range(spec.cells)]
+
+
+def validate_mente(spec: QpuSpec, values) -> list[float]:
+    """Exactly one finite number in 0..1 per cell, in cell order."""
+    v = list(values)
+    if len(v) != spec.cells:
+        raise ValueError(f"{spec.name} needs {spec.cells} MENTE coefficients (one per cell), got {len(v)}")
+    for c, x in enumerate(v):
+        if isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 <= x <= 1:
+            raise ValueError(f"MENTE coefficient of cell {c} must be a number in 0..1")
+    return [float(x) for x in v]
+
+
+def mente_commit(spec: QpuSpec, values) -> str:
+    """Fingerprint of the whole per-cell vector ("mv1:" + 16 hex), for binding into a login code or a signed claim. It names the layout, the cell numbers
+    and every coefficient rounded to 3 decimals, so changing any one cell, reordering cells or using another layout changes it."""
+    v = validate_mente(spec, values)
+    body = layout_id(spec) + "|" + ",".join(f"{c:03d}:{x:.3f}" for c, x in enumerate(v))
+    return "mv1:" + hashlib.sha256(body.encode()).hexdigest()[:16]
 
 
 def ledger(spec: QpuSpec, shots_per_cell: int = 4096) -> dict:
@@ -167,9 +186,7 @@ def run_cell(size: int, mente: float, shots: int, rng: np.random.Generator) -> n
 
 def sample(spec: QpuSpec, mente: list[float] | None = None, shots: int = 1024, seed: int = 0) -> np.ndarray:
     """shots x qubits array. Each cell gets its own random stream from `seed`, so cells are independent and the run is repeatable."""
-    mente = mente if mente is not None else [0.5] * spec.cells
-    if len(mente) != spec.cells:
-        raise ValueError("one MENTE coefficient per cell")
+    mente = validate_mente(spec, mente if mente is not None else [0.5] * spec.cells)
     streams = np.random.SeedSequence(seed).spawn(spec.cells)
     return np.concatenate([run_cell(sz, m, shots, np.random.default_rng(ss)) for sz, m, ss in zip(spec.cell_sizes, mente, streams)], axis=1)
 
