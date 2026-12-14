@@ -37,6 +37,12 @@ def _unb64(s):
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
+def is_fingerprint(x) -> bool:
+    """A per-cell MENTE vector fingerprint: "mv1:" + 16 hex (cure_oracle.qpu_lego.layout.mente_commit). The claim set stays 12 items; its "mente" item
+    is either one coefficient or this fingerprint of one coefficient per cell."""
+    return isinstance(x, str) and len(x) == 20 and x.startswith("mv1:") and all(ch in "0123456789abcdef" for ch in x[4:])
+
+
 def validate_claims(c: dict) -> dict:
     if not isinstance(c, dict) or set(c) != set(CLAIMS):
         raise SlotError("claims must have exactly these items: " + ", ".join(CLAIMS))
@@ -46,8 +52,8 @@ def validate_claims(c: dict) -> dict:
         raise SlotError("bad times")
     if not (isinstance(c["value"], str) and (c["value"] == "placeholder" or c["value"].startswith("v1:"))):
         raise SlotError("value must be 'placeholder' or a v1 commitment, never the phrase itself")
-    if not (isinstance(c["mente"], (int, float)) and 0 <= c["mente"] <= 1):
-        raise SlotError("mente must be 0..1")
+    if not (is_fingerprint(c["mente"]) or (isinstance(c["mente"], (int, float)) and not isinstance(c["mente"], bool) and 0 <= c["mente"] <= 1)):
+        raise SlotError("mente must be 0..1 or a per-cell fingerprint (mv1:...)")
     if not (isinstance(c["cpup"], list) and len(c["cpup"]) <= 8 and all(isinstance(x, str) and 0 < len(x) <= 24 for x in c["cpup"])):
         raise SlotError("cpup: at most 8 short names")
     for k in ("indicator_slots", "benchmark_slots"):
@@ -56,7 +62,7 @@ def validate_claims(c: dict) -> dict:
     return c
 
 
-def new_claims(handle: str, now: int, state: str = "maintenance", days: int = 30, mente: float = 0.0, cpup=(), indicator_slots=0, benchmark_slots=0) -> dict:
+def new_claims(handle: str, now: int, state: str = "maintenance", days: int = 30, mente: "float | str" = 0.0, cpup=(), indicator_slots=0, benchmark_slots=0) -> dict:
     return validate_claims({"iss": "sonnet-score-api", "aud": "player", "handle": handle, "iat0": int(now), "exp": int(now) + days * 86400,
                             "state": state, "value": "placeholder", "mente": mente, "cpup": list(cpup),
                             "indicator_slots": indicator_slots, "benchmark_slots": benchmark_slots, "nonce": secrets.token_hex(8)})

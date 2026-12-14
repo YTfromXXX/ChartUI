@@ -870,3 +870,35 @@ def test_dual_tattoo_is_optional_per_api():
     assert r[0]["ok"] and len(r[0]["tattoo"]) == 10 and r[1]["ok"] and "tattoo" not in r[1]      # on by default, off where the API says so
     r = dual.release_pair([arm(g1, k1, "gemini-flash", "curves", tattoo=False), arm(g2, k2, "sonnet-score-api", "summary", tattoo=False)])
     assert all(x["ok"] and "tattoo" not in x for x in r)
+
+
+def test_claims_carry_the_per_cell_mente_fingerprint():
+    """The 12-item claim set is unchanged; its "mente" item may be the fingerprint of one coefficient per cell."""
+    from cure_oracle.qpu_lego import layout as L
+    gl, sl, g = _mod("gameloop"), _mod("slots"), _mod("sendgate"); T = 1_800_000_000
+    h = g.key_handle("fake-test-key-123456")
+    vec = [0.5] * 28; vec[3] = 0.9
+    fp = L.mente_commit(L.SONNET, vec)
+    assert sl.is_fingerprint(fp) and len(sl.CLAIMS) == 12
+    c = sl.new_claims(h, T, mente=fp, indicator_slots=1)
+    assert c["mente"] == fp and set(c) == set(sl.CLAIMS)
+    for bad in ("mv1:xyz", "mv1:" + "0" * 15, "0.5", True, "mv2:" + "0" * 16, None):
+        try:
+            sl.validate_claims(dict(c, mente=bad)); assert False, bad
+        except sl.SlotError:
+            pass
+    op = gl.Operator("maintenance"); op.enroll(c); op.set_state("open")
+    now = T + 100
+    assert op.login(h, op.player_code(h, now), fp, now)["mente"] == fp
+    other = L.mente_commit(L.SONNET, [0.5] * 28)
+    for label, given in (("other vector", other), ("single number", 0.5), ("missing", None)):
+        try:
+            op.login(h, op.player_code(h, now + 30), given, now + 30); assert False, label
+        except gl.LoopError:
+            pass
+    # right fingerprint but a code derived from another fingerprint is refused too
+    wrong = sl.rolling_code(sl.login_secret(op._phrase[h], op.claims(h)), (now + 60) // sl.TICK, other)
+    try:
+        op.login(h, wrong, fp, now + 60); assert False
+    except gl.LoopError:
+        pass

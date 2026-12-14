@@ -93,8 +93,14 @@ Avoid: "quantum computer", "136-qubit processor", "quantum-secure", "unbreakable
   Digests only. The same claim from the same key is stored once. `/log` (operator) shows the last 50 entries and the chain check.
 - Checked live on loopback: Pop Pass login, key registration, sheet (about 270 ms), local signing, verify and store, repeat (not stored again),
   tampered claim (refused), `/log` without token (403).
-- Not done: no external URL was given, so nothing was fetched. "Fairy" does not exist in this repo. Putting the MENTE fingerprint into the
-  12-claim `slots.py` set and a `gameloop.py` check is still open.
+- Not done: no external URL was given, so nothing was fetched. "Fairy" does not exist in this repo. The MENTE fingerprint is now in the 12-claim
+  `slots.py` set (see below).
+
+Fingerprint in the signed slot claims (built 2026-12-14): the 12 claim items are unchanged. The `mente` item is now either one coefficient
+(0..1, as before) or `mv1:` + 16 hex, the fingerprint of one coefficient per cell (`layout.mente_commit`). `validate_claims` accepts both and refuses
+anything else (bool, wrong prefix or length). `gameloop.Operator.login` matches a fingerprint claim only with the same fingerprint (exact,
+constant-time); a single number, a different vector or nothing is refused, and the rolling code is derived from it, so a code made for another vector fails.
+Old claims with a number keep working.
 
 ## 8. Questions for you
 
