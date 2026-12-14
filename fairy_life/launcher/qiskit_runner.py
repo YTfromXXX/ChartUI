@@ -36,7 +36,7 @@ def _get_ibm_backend(token: str, backend_name: str = "ibm_sherbrooke"):
     ibm_marrakesh (27q) / ibm_sherbrooke (127q) / simulator_statevector
     """
     from qiskit_ibm_runtime import QiskitRuntimeService
-    service = QiskitRuntimeService(token=token, channel="ibm_quantum")
+    service = QiskitRuntimeService(token=token, channel="ibm_quantum_platform")
     # 利用可能な最小キュービット数のバックエンドを選択
     try:
         backend = service.backend(backend_name)
