@@ -64,6 +64,7 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 magic_ledger.db
+cure_oracle/data/space_receipts.db
 
 # Flask stuff:
 instance/
