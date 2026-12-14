@@ -64,6 +64,47 @@ _DEFAULT_SENSOR = {
     "ground_station":   "Sig2-GS-01",
 }
 
+# ── 四天王 q-band presets ──────────────────────────────────────────────────────
+# cross_cal_q must fall in the backend band to obtain the target slot:
+#   S1 多聞天  q ∈ [0.50, 0.75)  ibm_sherbrooke  φ.618
+#   S2 増長天  q ∈ [0.00, 0.25)  ibm_brisbane    √.414
+#   S3 持国天  q ∈ [0.25, 0.50)  ibm_kyoto       π.785
+#   S4 広目天  q ∈ [0.75, 1.00]  ibm_marrakesh   π.785
+FOUR_KINGS_SENSORS: dict[str, dict] = {
+    "S1": {
+        "sensor_id":        "sig2-magnet-SN001",
+        "cross_cal_q":      0.62,    # 多聞天  q ∈ [0.50, 0.75)
+        "thermal_noise_db": -105.0,
+        "integration_s":    60.0,
+        "orbit_id":         "NORAD-00000/TLE-2026-12-14T00:00:00Z/orbit-0001",
+        "ground_station":   "Sig2-GS-01",
+    },
+    "S2": {
+        "sensor_id":        "sig2-accel-SN001",
+        "cross_cal_q":      0.18,    # 増長天  q ∈ [0.00, 0.25)
+        "thermal_noise_db": -102.0,
+        "integration_s":    60.0,
+        "orbit_id":         "NORAD-00000/TLE-2026-12-14T00:00:00Z/orbit-0001",
+        "ground_station":   "Sig2-GS-01",
+    },
+    "S3": {
+        "sensor_id":        "sig2-gyro-SN001",
+        "cross_cal_q":      0.38,    # 持国天  q ∈ [0.25, 0.50)
+        "thermal_noise_db": -98.0,
+        "integration_s":    60.0,
+        "orbit_id":         "NORAD-00000/TLE-2026-12-14T00:00:00Z/orbit-0001",
+        "ground_station":   "Sig2-GS-01",
+    },
+    "S4": {
+        "sensor_id":        "sig2-gravity-SN001",
+        "cross_cal_q":      0.82,    # 広目天  q ∈ [0.75, 1.00]
+        "thermal_noise_db": -115.0,
+        "integration_s":    60.0,
+        "orbit_id":         "NORAD-00000/TLE-2026-12-14T00:00:00Z/orbit-0001",
+        "ground_station":   "Sig2-GS-01",
+    },
+}
+
 _PUNCH_BITS = [int(b) for b in "0100110011111"]   # 13-bit cure-os demo
 
 
@@ -283,6 +324,51 @@ def issue_sigma_space(
     # ── 8. single-slot Mente check ────────────────────────────────────────────
     partial["mente"] = check_sigma_mente([partial])
     return partial
+
+
+def issue_four_kings(
+    emails: list[str],
+    *,
+    sensor_overrides: dict[str, dict] | None = None,
+    shots_verify: int = 256,
+    shots_issue:  int = 512,
+    skip_qpu:     bool = False,
+) -> dict:
+    """Issue Space-receipt/1 for all four 四天王 slots and run check_sigma_mente().
+
+    Parameters
+    ----------
+    emails           : exactly 4 email addresses [S1, S2, S3, S4]
+    sensor_overrides : per-slot overrides keyed by S1/S2/S3/S4
+    shots_verify     : shots for marrakesh validation pass
+    shots_issue      : shots for fez issuance pass
+    skip_qpu         : use local statevector fallback
+
+    Returns
+    -------
+    {
+        "receipts": {S1: result, S2: result, S3: result, S4: result},
+        "mente":    check_sigma_mente() result,
+    }
+    """
+    if len(emails) != 4:
+        raise ValueError("exactly 4 emails required (one per 四天王 slot)")
+
+    slots   = ["S1", "S2", "S3", "S4"]
+    results = {}
+
+    for slot, email in zip(slots, emails):
+        sp = {**FOUR_KINGS_SENSORS[slot], **(sensor_overrides or {}).get(slot, {})}
+        results[slot] = issue_sigma_space(
+            email,
+            sensor_params = sp,
+            shots_verify  = shots_verify,
+            shots_issue   = shots_issue,
+            skip_qpu      = skip_qpu,
+        )
+
+    mente = check_sigma_mente(list(results.values()))
+    return {"receipts": results, "mente": mente}
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
