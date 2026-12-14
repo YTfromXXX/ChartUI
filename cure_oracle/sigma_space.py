@@ -1,5 +1,19 @@
 """Sigma Space — orchestrator for Space-receipt/1 issuance.
 
+MENTE integration
+-----------------
+  metal_slot_to_mente_triangle(result)
+      Converts an issue_sigma_space() result into {q, label} for check_mente().
+      Sensor tiers map to triangle labels: MAGNET→A, ACCEL→B, GYRO→C,
+      GRAVITY→D, ATOMIC→A (highest fidelity, treated as the seed triangle).
+
+  check_sigma_mente(results)
+      Accepts 1–4 issue_sigma_space() results and runs check_mente() on them.
+      Returns a serialisable dict of the MenteCheckResult (slots, mente_total,
+      mente_achieved, missing_kings).  Useful for assembling the 四天王 batch
+      from several sensors before the full METAL_SLOT distribution.
+
+
 Flow
 ----
   1. make_space_ticket(email)              — build ticket (sha72, uuid, rsi…)
@@ -27,6 +41,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "fairy_life" / "launcher"))
 
+import math
+
 from cure_oracle.space_ticket import make_space_ticket, metal_slot_url
 from cure_oracle.space_receipt_gate import check_quota, record_receipt
 from cure_oracle.space_sensor import (
@@ -49,6 +65,96 @@ _DEFAULT_SENSOR = {
 }
 
 _PUNCH_BITS = [int(b) for b in "0100110011111"]   # 13-bit cure-os demo
+
+
+# Sensor name → triangle label (A/B/C/D) for the 四天王 Mente batch.
+# ATOMIC is the highest-fidelity tier and seeds the A (S1 多聞天) slot.
+_SENSOR_LABEL: dict[str, str] = {
+    "MAGNET":  "A",
+    "ACCEL":   "B",
+    "GYRO":    "C",
+    "GRAVITY": "D",
+    "ATOMIC":  "A",
+}
+
+_MENTE_CONST = 1.618 * math.sqrt(2)   # φ×√2 ≈ 2.2882
+
+
+def metal_slot_to_mente_triangle(result: dict) -> dict:
+    """Convert an issue_sigma_space() result into a {q, label} triangle dict.
+
+    ``cross_cal_score = cross_cal_q × sensor_pts × MENTE_CONST``
+    so we recover  q = score / (pts × MENTE_CONST)  to stay in [0, 1].
+
+    Parameters
+    ----------
+    result : dict returned by issue_sigma_space()
+
+    Returns
+    -------
+    {"q": float, "label": str}  ready for check_mente()
+    """
+    sensor = result.get("sensor", {})
+    score  = float(sensor.get("score", 0.0))
+    pts    = int(sensor.get("pts", 1))
+    name   = str(sensor.get("name", "ATOMIC")).upper()
+
+    q     = round(score / (pts * _MENTE_CONST), 6) if pts else 0.0
+    q     = max(0.0, min(1.0, q))
+    label = _SENSOR_LABEL.get(name, "A")
+
+    return {"q": q, "label": label}
+
+
+def check_sigma_mente(results: list[dict]) -> dict:
+    """Run check_mente() across 1–4 issue_sigma_space() results.
+
+    Assembles the 四天王 Mente batch and returns a serialisable dict.
+
+    Parameters
+    ----------
+    results : list of dicts returned by issue_sigma_space()
+
+    Returns
+    -------
+    {
+        "slots":          list of slot dicts,
+        "mente_total":    float,
+        "mente_achieved": bool,
+        "mente_const":    float,
+        "missing_kings":  list[str],
+    }
+    """
+    from cure_oracle.mente import check_mente
+
+    triangles = [metal_slot_to_mente_triangle(r) for r in results if r.get("ok")]
+    if not triangles:
+        return {
+            "slots":          [],
+            "mente_total":    0.0,
+            "mente_achieved": False,
+            "mente_const":    round(_MENTE_CONST, 6),
+            "missing_kings":  ["S1", "S2", "S3", "S4"],
+        }
+
+    check = check_mente(triangles)
+    return {
+        "slots": [
+            {
+                "label": sl.label,
+                "slot":  sl.slot,
+                "king":  sl.king,
+                "sig":   sl.sig,
+                "mente": sl.mente,
+                "shape": sl.shape,
+            }
+            for sl in check.slots
+        ],
+        "mente_total":    check.mente_total,
+        "mente_achieved": check.mente_achieved,
+        "mente_const":    check.mente_const,
+        "missing_kings":  check.missing_kings,
+    }
 
 
 def _run_qpu(backend_name: str, shots: int = 512) -> dict:
@@ -150,7 +256,7 @@ def issue_sigma_space(
     )
 
     # ── 7. result ─────────────────────────────────────────────────────────────
-    return {
+    partial = {
         "ok":          True,
         "version":     SPACE_RECEIPT_VERSION,
         "metal_slot":  metal_slot,
@@ -173,6 +279,10 @@ def issue_sigma_space(
             "score":  receipt["cross_cal_score"],
         },
     }
+
+    # ── 8. single-slot Mente check ────────────────────────────────────────────
+    partial["mente"] = check_sigma_mente([partial])
+    return partial
 
 
 # ── CLI ───────────────────────────────────────────────────────────────────────
