@@ -60,7 +60,7 @@ def _get_ibm_backend(token: str, backend_name: str = "ibm_sherbrooke"):
     ibm_marrakesh (27q) / ibm_sherbrooke (127q) / simulator_statevector
     """
     from qiskit_ibm_runtime import QiskitRuntimeService
-    service = QiskitRuntimeService(token=token, channel="ibm_quantum")
+    service = QiskitRuntimeService(token=token, channel="ibm_quantum_platform")
     # 利用可能な最小キュービット数のバックエンドを選択
     try:
         backend = service.backend(backend_name)
@@ -71,9 +71,10 @@ def _get_ibm_backend(token: str, backend_name: str = "ibm_sherbrooke"):
     return backend, service
 
 
-def get_backend():
+def get_backend(backend_name: str | None = None):
     """
     バックエンドを自動選択して返す。
+    backend_name: 'ibm_marrakesh', 'ibm_fez' など明示指定可能。
     戻り値: (backend_or_sampler, backend_type, info_dict)
 
     優先順位:
@@ -82,6 +83,9 @@ def get_backend():
       3. なし                  → StatevectorSampler (ローカル)
     """
     token = os.environ.get("IBM_QUANTUM_TOKEN", "").strip()
+    # 環境変数での上書きも受け付ける
+    if backend_name is None:
+        backend_name = os.environ.get("IBM_QUANTUM_BACKEND", "ibm_sherbrooke")
 
     # ── 1. 合成 BOTANICAL:CRN ──────────────────────────────────────────
     if token.startswith(_BOTANICAL_CRN_PREFIX):
@@ -93,7 +97,7 @@ def get_backend():
     # ── 2. IBM Quantum 実機トークン ───────────────────────────────────
     if token:
         try:
-            backend, service = _get_ibm_backend(token)
+            backend, service = _get_ibm_backend(token, backend_name=backend_name)
             return backend, "ibm_quantum", {
                 "type":    "ibm_quantum",
                 "name":    backend.name,
@@ -362,14 +366,16 @@ def _dominant_band(probs6: list[float]) -> str:
 # ══════════════════════════════════════════════════════════════════════════
 
 def run_cure_os(
-    punch_bits: list[int],
-    shots:      int = 1024,
+    punch_bits:   list[int],
+    shots:        int = 1024,
+    backend_name: str | None = None,
 ) -> dict:
     """
     Cure-OS BMI 回路を実行。
+    backend_name: 'ibm_marrakesh' / 'ibm_fez' など明示指定可能。
     戻り値: cure_os.BMIDecodeResult 互換 dict
     """
-    backend_obj, btype, binfo = get_backend()
+    backend_obj, btype, binfo = get_backend(backend_name)
     coin_angle = math.pi / 4  # blossom 基準 (MENTE≈2.5)
     qc = build_cure_os_circuit(punch_bits, coin_angle)
 
