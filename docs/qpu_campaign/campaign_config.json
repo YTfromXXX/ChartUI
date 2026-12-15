@@ -1,0 +1,9 @@
+{
+  "campaign_name": "IBM Quantum Network × MENTE RESEARCH",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "daily_limit_minutes": 10,
+  "daily_limit_seconds": 0,
+  "qpu_backend": "ibmq_tokyo",
+  "note": "end_date を変更することでキャンペーン期間を調整できます"
+}
