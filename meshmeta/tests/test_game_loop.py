@@ -96,3 +96,14 @@ def test_long_run_bankroll_never_negative_and_loop_survives():
             g.cashout(rd, now=rd.window + 10); g.settle(rd)
             assert g.bank["a"] >= 0
     assert g.ledger.verify()
+
+def test_cards_numerals_and_doors():
+    import cards
+    assert [cards.roman(n) for n in (0, 4, 9, 14, 19, 21)] == ["N", "IV", "IX", "XIV", "XIX", "XXI"]
+    assert cards.cuneiform(0) == "" and cards.cuneiform(21) == cards.TEN * 2 + cards.UNIT
+    assert len(cards.MAJOR) == 22 and [c.n for c in cards.MAJOR] == list(range(22))
+    d = cards.by_door()
+    assert set(d) == set(cards.DOORS) and all(d.values()) and sum(map(len, d.values())) == 22
+    assert cards.minor("Pentacles", 7)["roman"] == "VII"
+    for f in cards.ANIMATIONS.values():
+        assert f[0][0] == 0.0 and f[-1][0] == 1.0
