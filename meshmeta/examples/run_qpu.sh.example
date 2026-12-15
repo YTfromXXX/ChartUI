@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Encrypt this as secrets/run_qpu.sh.age. Secrets arrive via env (mm-run --env), never hard-coded.
+set -euo pipefail
+: "${IBM_QUANTUM_TOKEN:?}" "${IBM_QUANTUM_INSTANCE:?}" "${IBM_BACKEND:=ibm_kingston}"
+python3 - <<'PY'
+import os
+from qiskit import QuantumCircuit
+from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
+from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+svc = QiskitRuntimeService(channel="ibm_cloud", token=os.environ["IBM_QUANTUM_TOKEN"],
+                           instance=os.environ["IBM_QUANTUM_INSTANCE"])
+be = svc.backend(os.environ.get("IBM_BACKEND", "ibm_kingston"))
+qc = QuantumCircuit(2); qc.h(0); qc.cx(0, 1); qc.measure_all()
+isa = generate_preset_pass_manager(optimization_level=1, backend=be).run(qc)
+job = Sampler(mode=be).run([isa], shots=1024)
+print("job id:", job.job_id())
+PY

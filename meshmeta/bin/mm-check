@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Pre-flight before QPU launch + guards against leaking plaintext.
+set -uo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"; rc=0
+command -v age >/dev/null || { echo "FAIL age not installed"; rc=1; }
+[[ -r "${MESHMETA_IDENTITY:-$HOME/.config/meshmeta/identity.txt}" ]] && echo "ok   identity present" || { echo "FAIL no identity"; rc=1; }
+[[ -s "$here/secrets/recipients.txt" ]] && echo "ok   recipients listed" || { echo "FAIL no recipients"; rc=1; }
+if git -C "$here" ls-files | grep -Eq '\.(key)$|identity\.txt|\.env$'; then echo "FAIL secret-like file tracked by git"; rc=1; else echo "ok   no secret files tracked"; fi
+if grep -rEl 'AGE-SECRET-KEY-|IBM_QUANTUM_TOKEN=[A-Za-z0-9_-]{20,}' "$here" --exclude-dir=.git --exclude=mm-check --exclude=HANDOFF_PROMPT.md --exclude=README.md 2>/dev/null | grep -q .; then echo "FAIL plaintext secret found in tree"; rc=1; else echo "ok   no plaintext secrets in tree"; fi
+exit $rc
