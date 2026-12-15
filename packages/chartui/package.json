@@ -1,13 +1,31 @@
 {
   "name": "chartui",
   "version": "0.1.0",
-  "description": "ChartUI / METADOGG ORACLE core for the browser and Node: knot crossings, knot ladder, .meshmeta pointers and signatures, colour rules, card slots, FX orientation.",
-  "license": "MIT",
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "description": "Sig2 / Pinkpop-OS UI component library — HDNA Browser, Mill Watch, Mente, FIKU",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "files": ["dist"],
-  "sideEffects": false,
-  "scripts": { "build": "node build.mjs" }
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts --out-dir dist",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  },
+  "keywords": ["chartui", "pinkpop", "hdna", "mente", "fiku", "quantum", "visualization"],
+  "license": "MIT"
 }
