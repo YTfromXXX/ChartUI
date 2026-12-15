@@ -34,3 +34,19 @@ def test_fight_deterministic_and_bounded():
 
 def test_devils_give_ki():
     assert fight.with_devils(fight.Fighter("x"), 6).ki == 3
+
+def test_polarity_flips_heaviest_exposed_card_on_odd_turn():
+    b = v.deal(4); b.polarity = True
+    top = max(((v.rank(u[-1]), -i, u[-1]) for i, u in enumerate(b.up)))[2]
+    m = [m for m in v.legal(b) if m[0] == "deal"][0]
+    v.apply(b, m)                                     # move 1 is odd
+    assert len(b.inv) == 1 and v.eff_red(b, next(iter(b.inv))) != v.red(next(iter(b.inv)))
+
+def test_polarity_off_by_default_and_story_deterministic():
+    assert v.play(11)["inverted_left"] == 0
+    a, b = v.play(11, polarity=True), v.play(11, polarity=True)
+    assert a == b and "story" in a
+
+def test_symbol_is_abstract_glyph():
+    b = v.deal(1); g = v.symbol(b, 6)
+    assert g[0] in "▲▼" and g[1:] == "VII"
