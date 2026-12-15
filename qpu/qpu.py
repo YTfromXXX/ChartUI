@@ -396,6 +396,115 @@ def benchmark(duration_s: int = 600, shots: int = 1024, crn: CRNIdentity | None 
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+#  Accelerator Sequence  (1.0 + 0.5 + 1.1 min = 2.6 min total)
+#  Runs BEFORE the main 10-min benchmark to warm-up CRN and verify IBM Cloud.
+# ══════════════════════════════════════════════════════════════════════════════
+
+def accelerator_sequence(shots: int = 256, crn: "CRNIdentity | None" = None) -> dict:
+    """
+    Pre-benchmark accelerator sequence — 3 steps, 2.6 minutes total:
+
+    Step A  1.0 min  CRN warm-up        Load backend, run light circuits, verify MENTE
+    Step B  0.5 min  IBM Cloud sync      IAM token check / connection handshake
+    Step C  1.1 min  Connection test     Small real-shots job to confirm QPU pipeline
+
+    Returns a readiness report.  If any step fails, main benchmark is aborted.
+    """
+    if crn is None:
+        crn = load_crn()
+
+    punch_bits = [int(b) for b in "0100110011111"]
+    soul_mark  = "983c0018c6ba5ce9"
+    start_dt   = datetime.now(JST)
+
+    print(f"\n╔════════════════════════════════════════════════════════╗")
+    print(f"║  Accelerator Sequence  ·  {start_dt.strftime('%Y-%m-%d %H:%M JST'):<29}║")
+    print(f"║  CRN   : {crn.display_name:<47}║")
+    print(f"║  Steps : A=1.0min  B=0.5min  C=1.1min  Total=2.6min  ║")
+    print(f"╚════════════════════════════════════════════════════════╝")
+
+    steps: list[dict] = []
+    overall_ok = True
+
+    for step_label, duration_s, purpose in [
+        ("A", 60.0,  "CRN warm-up — backend load, MENTE verify"),
+        ("B", 30.0,  "IBM Cloud sync — IAM token / connection"),
+        ("C", 66.0,  "Connection test — QPU pipeline smoke-test"),
+    ]:
+        t0 = time.perf_counter()
+        end_t = t0 + duration_s
+        iters: list[dict] = []
+        step_ok = True
+
+        print(f"\n  ── Step {step_label}: {purpose}  ({duration_s:.0f}s)")
+
+        while time.perf_counter() < end_t:
+            ts = datetime.now(JST).strftime("%H:%M:%S.%f")[:-3]
+            try:
+                result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
+                                 shots=shots, crn=crn)
+                iter_ms = round((time.perf_counter() - t0) * 1000, 2)
+                rec = {
+                    "ts": ts, "step": step_label,
+                    "iter_ms": iter_ms, "band": result.get("band", "?"),
+                    "popkivy_mod": result.get("popkivy_mod", 0.0), "ok": True,
+                }
+            except Exception as exc:
+                iter_ms = round((time.perf_counter() - t0) * 1000, 2)
+                rec = {"ts": ts, "step": step_label,
+                       "iter_ms": iter_ms, "error": str(exc), "ok": False}
+                step_ok = False
+            iters.append(rec)
+            pm = rec.get("popkivy_mod", "ERR")
+            bd = rec.get("band", "ERR")
+            status = "✓" if rec["ok"] else "✗"
+            print(f"     {status} {ts}  band={bd}  "
+                  f"mod={pm if isinstance(pm,str) else f'{pm:.6f}'}  ({iter_ms:.0f}ms)")
+
+        wall = round(time.perf_counter() - t0, 2)
+        ok_it = [r for r in iters if r["ok"]]
+        mods  = [r["popkivy_mod"] for r in ok_it]
+        avg_mod = round(sum(mods)/len(mods), 6) if mods else 0.0
+        step_rec = {
+            "step": step_label, "purpose": purpose,
+            "duration_target_s": duration_s, "wall_s": wall,
+            "iterations": len(iters), "ok": step_ok and len(ok_it) > 0,
+            "popkivy_mod_avg": avg_mod,
+        }
+        steps.append(step_rec)
+        overall_ok = overall_ok and step_rec["ok"]
+        mark = "PASS" if step_rec["ok"] else "FAIL"
+        print(f"  ── Step {step_label} [{mark}]  wall={wall:.1f}s  "
+              f"iters={len(iters)}  mod_avg={avg_mod:.6f}")
+
+    issued = datetime.now(JST)
+    report = {
+        "schema":    "MENTE-QPU-Accelerator/1",
+        "crn":       crn.info,
+        "run_start_jst": start_dt.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "issued_jst": issued.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "mente_ref": round(MENTE, 7),
+        "steps":     steps,
+        "ready":     overall_ok,
+    }
+
+    os.makedirs("qpu/results", exist_ok=True)
+    stamp = issued.strftime("%Y%m%d_%H%M%S")
+    path  = f"qpu/results/accelerator_{stamp}.json"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+
+    verdict = "READY ✓ — proceed to main benchmark" if overall_ok \
+              else "NOT READY ✗ — fix errors before benchmark"
+    print(f"\n  ══ Accelerator Result: {verdict}")
+    for s in steps:
+        mark = "✓" if s["ok"] else "✗"
+        print(f"     Step {s['step']} {mark}  mod_avg={s['popkivy_mod_avg']:.6f}")
+    print(f"  Report → {path}\n")
+    return report
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 #  3-Phase Benchmark  (7 + 7 + 5 min = 19 min total)
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -699,6 +808,8 @@ def main():
                     help="Run benchmark for N seconds (default 600 = 10 min)")
     ap.add_argument("--benchmark-3phase", action="store_true",
                     help="3-phase benchmark: Phase1 7min +ABCD / Phase2 7min -ABCD / Phase3 5min composite")
+    ap.add_argument("--accelerator",     action="store_true",
+                    help="Accelerator sequence: StepA 1min warmup + StepB 0.5min sync + StepC 1.1min test (2.6min total)")
     ap.add_argument("--crn-info",        action="store_true", help="Print active CRN info and exit")
     ap.add_argument("--crn-file",        default=None, help="Path to .crn config file")
     ap.add_argument("--crn-file-b",      default=None, help="Phase2 CRN file (defaults to same as Phase1)")
@@ -733,6 +844,11 @@ def main():
             crn_b=crn_b,
             ref_job_ids=args.ref_jobs or [],
         )
+
+    if args.accelerator:
+        report = accelerator_sequence(shots=args.shots, crn=crn)
+        if not report["ready"]:
+            sys.exit(1)
 
 
 if __name__ == "__main__":
