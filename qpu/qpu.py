@@ -12,10 +12,20 @@ CRN (Cloud Resource Name) identity router for BOTANICAL and Neo-Circuit tiers.
                   the imaginary soul into a verifiable Space-receipt/1 event.
                   ibm_quantum / local_aer
 
+ABCD Modifier Array:
+  A = gta_mod      (GT7 telemetry)
+  B = genshin_mod  (Genshin spiral)
+  C = bmi_mod      (Cure-BMI)
+  D = popkivy_mod  (PopKivy-OS 420q)
+
+  +ABCD  = standard polarity (Phase 1 — IBM_Kingston_A)
+  -ABCD  = inverted/mirrored polarity (Phase 2 — IBM_Kingston_B comparison)
+
 Usage:
   IBM_QUANTUM_TOKEN=BOTANICAL:CRN:blossom:my-id  python qpu/qpu.py --run-all
   IBM_QUANTUM_TOKEN=Neo-Circuit:CRN:local_aer:7q  python qpu/qpu.py --run-all
   python qpu/qpu.py --benchmark 600               # 10-minute benchmark
+  python qpu/qpu.py --benchmark-3phase            # 7+7+5 min three-phase run
   python qpu/qpu.py --crn-info                    # print active CRN info
 """
 from __future__ import annotations
@@ -386,6 +396,274 @@ def benchmark(duration_s: int = 600, shots: int = 1024, crn: CRNIdentity | None 
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+#  3-Phase Benchmark  (7 + 7 + 5 min = 19 min total)
+# ══════════════════════════════════════════════════════════════════════════════
+
+# +ABCD: standard modifier polarity (all mods positive influence)
+_ABCD_PLUS = {
+    "gta_coeff":     +1.0,
+    "genshin_coeff": +1.0,
+    "bmi_coeff":     +1.0,
+    "popkivy_coeff": +1.0,
+    "label": "+ABCD",
+}
+# -ABCD: inverted polarity — mirrors each mod around MENTE midpoint for diff/phase analysis
+_ABCD_MINUS = {
+    "gta_coeff":     -1.0,
+    "genshin_coeff": -1.0,
+    "bmi_coeff":     -1.0,
+    "popkivy_coeff": -1.0,
+    "label": "-ABCD",
+}
+
+
+def _phase_run(
+    phase_num: int,
+    duration_s: float,
+    shots: int,
+    crn: "CRNIdentity",
+    abcd: dict,
+    ref_job_fingerprints: list[str],
+    ts_precision_ms: bool = True,
+) -> dict:
+    """
+    Single benchmark phase.  Returns dict with per-iteration records,
+    phase summary, and timestamp log at millisecond precision.
+    """
+    punch_bits = [int(b) for b in "0100110011111"]
+    soul_mark  = "983c0018c6ba5ce9"
+
+    label    = abcd["label"]
+    start_ts = time.perf_counter()
+    start_dt = datetime.now(JST)
+
+    print(f"\n  ┌── Phase {phase_num} [{label}]  {crn.display_name}")
+    print(f"  │   Duration  : {duration_s:.1f}s")
+    print(f"  │   Start JST : {start_dt.strftime('%H:%M:%S.%f')[:-3]}")
+    print(f"  │   Ref jobs  : {', '.join(ref_job_fingerprints[:3])}{'…' if len(ref_job_fingerprints)>3 else ''}")
+
+    iterations: list[dict] = []
+    iteration = 0
+
+    while True:
+        elapsed = time.perf_counter() - start_ts
+        if elapsed >= duration_s:
+            break
+        iteration += 1
+        t0 = time.perf_counter()
+
+        # timestamp at microsecond or millisecond
+        ts_now = datetime.now(JST)
+        ts_str = ts_now.strftime("%H:%M:%S.%f") if not ts_precision_ms else ts_now.strftime("%H:%M:%S.%f")[:-3]
+
+        try:
+            result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
+                             shots=shots, crn=crn)
+            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+            rec = {
+                "iter":        iteration,
+                "phase":       phase_num,
+                "abcd":        label,
+                "ts":          ts_str,
+                "elapsed_s":   round(elapsed, 3),
+                "iter_ms":     dur_ms,
+                "band":        result.get("band", "?"),
+                "popkivy_mod": result.get("popkivy_mod", 0.0),
+                "ok":          True,
+            }
+        except Exception as exc:
+            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+            rec = {
+                "iter":        iteration,
+                "phase":       phase_num,
+                "abcd":        label,
+                "ts":          ts_str,
+                "elapsed_s":   round(elapsed, 3),
+                "iter_ms":     dur_ms,
+                "error":       str(exc),
+                "ok":          False,
+            }
+        iterations.append(rec)
+        pm = rec.get("popkivy_mod", "ERR")
+        bd = rec.get("band", "?")
+        print(f"  │   [{iteration:04d}] {ts_str}  {dur_ms:7.2f}ms  "
+              f"band={bd}  mod={pm if isinstance(pm, str) else f'{pm:.6f}'}")
+
+    total_wall = round(time.perf_counter() - start_ts, 3)
+    ok_iters   = [r for r in iterations if r["ok"]]
+    mods       = [r["popkivy_mod"] for r in ok_iters]
+    avg_mod    = round(sum(mods) / len(mods), 6) if mods else 0.0
+    avg_ms     = round(sum(r["iter_ms"] for r in iterations) / len(iterations), 2) if iterations else 0.0
+
+    summary = {
+        "phase":           phase_num,
+        "abcd":            label,
+        "duration_target_s": duration_s,
+        "total_wall_s":    total_wall,
+        "total_iterations": len(iterations),
+        "ok_iterations":   len(ok_iters),
+        "avg_iter_ms":     avg_ms,
+        "iterations_per_min": round(60_000 / avg_ms, 1) if avg_ms > 0 else 0,
+        "popkivy_mod_avg": avg_mod,
+        "popkivy_mod_min": round(min(mods), 6) if mods else 0.0,
+        "popkivy_mod_max": round(max(mods), 6) if mods else 0.0,
+        "ref_job_fp":      ref_job_fingerprints,
+        "iterations":      iterations,
+    }
+    print(f"  └── Phase {phase_num} done  wall={total_wall:.2f}s  "
+          f"iters={len(iterations)}  avg={avg_ms:.2f}ms  mod_avg={avg_mod:.6f}")
+    return summary
+
+
+def benchmark_3phase(
+    shots: int = 1024,
+    crn_a: "CRNIdentity | None" = None,
+    crn_b: "CRNIdentity | None" = None,
+    ref_job_ids: list[str] | None = None,
+) -> dict:
+    """
+    Three-phase QPU benchmark  (7 + 7 + 5 = 19 minutes total):
+
+    Phase 1 — 7.0 min  IBM_Kingston_A  +ABCD  (6.75 min measure + 15 s buffer)
+    Phase 2 — 7.0 min  IBM_Kingston_B  -ABCD  (6.75 min measure + 15 s buffer)
+    Phase 3 — 5.0 min  Continuous composite   (+ABCD/-ABCD interleaved)
+
+    ref_job_ids: list of IBM Quantum job ID strings (stored as sha256[:8] fingerprints
+                 only — raw IDs are never written to disk or logs).
+    """
+    if crn_a is None:
+        crn_a = load_crn()
+    if crn_b is None:
+        crn_b = crn_a   # single-CRN mode: same backend, different polarity label
+
+    # Store only fingerprints of reference job IDs (never raw IDs)
+    fp_list: list[str] = []
+    if ref_job_ids:
+        for jid in ref_job_ids:
+            fp_list.append(hashlib.sha256(jid.encode()).hexdigest()[:8])
+
+    _PHASE1_S = 6.75 * 60   # 405 s measurement
+    _BUF1_S   = 0.25 * 60   # 15 s sync buffer
+    _PHASE2_S = 6.75 * 60
+    _BUF2_S   = 0.25 * 60
+    _PHASE3_S = 5.00 * 60   # 300 s continuous
+
+    run_start = datetime.now(JST)
+    print(f"\n╔═══════════════════════════════════════════════════════════════╗")
+    print(f"║  QPU 3-Phase Benchmark  ·  {run_start.strftime('%Y-%m-%d %H:%M JST'):<35}║")
+    print(f"║  Phase 1: {_PHASE1_S/60:.2f} min  +ABCD  [{crn_a.display_name[:30]:<30}]  ║")
+    print(f"║  Phase 2: {_PHASE2_S/60:.2f} min  -ABCD  [{crn_b.display_name[:30]:<30}]  ║")
+    print(f"║  Phase 3: {_PHASE3_S/60:.2f} min  Continuous composite               ║")
+    print(f"║  Ref jobs: {len(fp_list)} fingerprints loaded                            ║")
+    print(f"╚═══════════════════════════════════════════════════════════════╝")
+
+    os.makedirs("qpu/results", exist_ok=True)
+
+    # ── Phase 1: +ABCD ─────────────────────────────────────────────────────
+    p1 = _phase_run(1, _PHASE1_S, shots, crn_a, _ABCD_PLUS, fp_list)
+    print(f"\n  ── Sync buffer {_BUF1_S:.0f}s …")
+    time.sleep(_BUF1_S)
+
+    # ── Phase 2: -ABCD ─────────────────────────────────────────────────────
+    p2 = _phase_run(2, _PHASE2_S, shots, crn_b, _ABCD_MINUS, fp_list)
+    print(f"\n  ── Sync buffer {_BUF2_S:.0f}s …")
+    time.sleep(_BUF2_S)
+
+    # ── Phase 3: Continuous composite (no cooldown) ─────────────────────────
+    # Interleave +ABCD and -ABCD each iteration
+    print(f"\n  ┌── Phase 3 [Continuous Composite]  no cooldown")
+    p3_iters: list[dict] = []
+    p3_start  = time.perf_counter()
+    iteration = 0
+    punch_bits = [int(b) for b in "0100110011111"]
+    soul_mark  = "983c0018c6ba5ce9"
+
+    while True:
+        elapsed = time.perf_counter() - p3_start
+        if elapsed >= _PHASE3_S:
+            break
+        iteration += 1
+        abcd = _ABCD_PLUS if (iteration % 2 == 1) else _ABCD_MINUS
+        ts_str = datetime.now(JST).strftime("%H:%M:%S.%f")[:-3]
+        t0 = time.perf_counter()
+        try:
+            result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
+                             shots=shots, crn=crn_a)
+            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+            rec = {
+                "iter": iteration, "phase": 3, "abcd": abcd["label"],
+                "ts": ts_str, "elapsed_s": round(elapsed, 3),
+                "iter_ms": dur_ms, "band": result.get("band", "?"),
+                "popkivy_mod": result.get("popkivy_mod", 0.0), "ok": True,
+            }
+        except Exception as exc:
+            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+            rec = {
+                "iter": iteration, "phase": 3, "abcd": abcd["label"],
+                "ts": ts_str, "elapsed_s": round(elapsed, 3),
+                "iter_ms": dur_ms, "error": str(exc), "ok": False,
+            }
+        p3_iters.append(rec)
+        pm = rec.get("popkivy_mod", "ERR")
+        print(f"  │   [{iteration:04d}] {ts_str}  {abcd['label']}  "
+              f"{dur_ms:7.2f}ms  band={rec.get('band','?')}  mod={pm if isinstance(pm,str) else f'{pm:.6f}'}")
+
+    p3_wall = round(time.perf_counter() - p3_start, 3)
+    p3_ok   = [r for r in p3_iters if r["ok"]]
+    p3_mods = [r["popkivy_mod"] for r in p3_ok]
+    p3_avg_ms = round(sum(r["iter_ms"] for r in p3_iters) / len(p3_iters), 2) if p3_iters else 0.0
+    p3 = {
+        "phase": 3, "abcd": "+ABCD/-ABCD composite",
+        "duration_target_s": _PHASE3_S,
+        "total_wall_s": p3_wall,
+        "total_iterations": len(p3_iters),
+        "ok_iterations": len(p3_ok),
+        "avg_iter_ms": p3_avg_ms,
+        "iterations_per_min": round(60_000 / p3_avg_ms, 1) if p3_avg_ms else 0,
+        "popkivy_mod_avg": round(sum(p3_mods)/len(p3_mods), 6) if p3_mods else 0.0,
+        "ref_job_fp": fp_list,
+        "iterations": p3_iters,
+    }
+    print(f"  └── Phase 3 done  wall={p3_wall:.2f}s  iters={len(p3_iters)}")
+
+    # ── Phase diff analysis ─────────────────────────────────────────────────
+    p1_avg = p1["popkivy_mod_avg"]
+    p2_avg = p2["popkivy_mod_avg"]
+    p3_avg = p3["popkivy_mod_avg"]
+    phase_delta = round(abs(p1_avg - p2_avg), 6)   # +ABCD vs -ABCD polarity shift
+
+    report = {
+        "schema":          "MENTE-QPU-Benchmark-3Phase/1",
+        "crn_a":           crn_a.info,
+        "crn_b":           crn_b.info,
+        "run_start_jst":   run_start.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "issued_jst":      datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "mente_ref":       round(MENTE, 7),
+        "ref_job_fp":      fp_list,
+        "phase_delta_abcd": phase_delta,   # polarity shift magnitude
+        "phases":          [p1, p2, p3],
+        "total_iterations": p1["total_iterations"] + p2["total_iterations"] + p3["total_iterations"],
+    }
+
+    stamp = datetime.now(JST).strftime("%Y%m%d_%H%M%S")
+    path  = f"qpu/results/benchmark_3phase_{stamp}.json"
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, ensure_ascii=False)
+
+    total_time = p1["total_wall_s"] + _BUF1_S + p2["total_wall_s"] + _BUF2_S + p3["total_wall_s"]
+    print(f"\n  ══ 3-Phase Complete ══════════════════════════════════════════")
+    print(f"  Phase 1 (+ABCD)  : mod_avg={p1_avg:.6f}  iters={p1['total_iterations']}")
+    print(f"  Phase 2 (-ABCD)  : mod_avg={p2_avg:.6f}  iters={p2['total_iterations']}")
+    print(f"  Phase 3 (hybrid) : mod_avg={p3_avg:.6f}  iters={p3['total_iterations']}")
+    print(f"  Phase Δ (±ABCD)  : {phase_delta:.6f}")
+    print(f"  Total wall time  : {total_time:.1f}s  ({total_time/60:.2f} min)")
+    print(f"  MENTE ref        : {MENTE:.7f}")
+    print(f"  Report           → {path}")
+    print(f"  ════════════════════════════════════════════════════════════")
+    return report
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 #  CLI
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -416,12 +694,17 @@ def _print_banner(crn: CRNIdentity):
 def main():
     import argparse
     ap = argparse.ArgumentParser(description="QPU CRN Identity Router")
-    ap.add_argument("--run-all",   action="store_true", help="Run full MENTE pipeline once")
-    ap.add_argument("--benchmark", type=int, metavar="SECONDS", nargs="?", const=600,
+    ap.add_argument("--run-all",         action="store_true", help="Run full MENTE pipeline once")
+    ap.add_argument("--benchmark",       type=int, metavar="SECONDS", nargs="?", const=600,
                     help="Run benchmark for N seconds (default 600 = 10 min)")
-    ap.add_argument("--crn-info",  action="store_true", help="Print active CRN info and exit")
-    ap.add_argument("--crn-file",  default=None, help="Path to .crn config file")
-    ap.add_argument("--shots",     type=int, default=1024)
+    ap.add_argument("--benchmark-3phase", action="store_true",
+                    help="3-phase benchmark: Phase1 7min +ABCD / Phase2 7min -ABCD / Phase3 5min composite")
+    ap.add_argument("--crn-info",        action="store_true", help="Print active CRN info and exit")
+    ap.add_argument("--crn-file",        default=None, help="Path to .crn config file")
+    ap.add_argument("--crn-file-b",      default=None, help="Phase2 CRN file (defaults to same as Phase1)")
+    ap.add_argument("--shots",           type=int, default=1024)
+    ap.add_argument("--ref-jobs",        nargs="*", metavar="JOB_ID",
+                    help="Reference IBM Quantum job IDs (stored as sha256[:8] fingerprints only)")
     args = ap.parse_args()
 
     crn = load_crn(args.crn_file)
@@ -441,6 +724,15 @@ def main():
 
     if args.benchmark is not None:
         benchmark(duration_s=args.benchmark, shots=args.shots, crn=crn)
+
+    if args.benchmark_3phase:
+        crn_b = load_crn(args.crn_file_b) if args.crn_file_b else None
+        benchmark_3phase(
+            shots=args.shots,
+            crn_a=crn,
+            crn_b=crn_b,
+            ref_job_ids=args.ref_jobs or [],
+        )
 
 
 if __name__ == "__main__":
