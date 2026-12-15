@@ -45,6 +45,58 @@ JST   = timezone(timedelta(hours=9))
 
 
 # ══════════════════════════════════════════════════════════════════════════════
+#  Budget Guard  — daily IBM Quantum quota watchdog
+# ══════════════════════════════════════════════════════════════════════════════
+
+class BudgetGuard:
+    """
+    Tracks IBM Quantum wall-clock usage across phases.
+    Raises BudgetExceeded when the daily cap is about to be breached.
+    Default cap: 600 s (10 min) — set via MENTE_BUDGET_S env or constructor.
+    """
+    class BudgetExceeded(RuntimeError):
+        pass
+
+    def __init__(self, cap_s: float | None = None):
+        cap_env = os.environ.get("MENTE_BUDGET_S")
+        self.cap_s   = float(cap_env) if cap_env else (cap_s or 600.0)
+        self._used_s = 0.0
+        self._start: float | None = None
+
+    def start_phase(self):
+        self._start = time.perf_counter()
+
+    def stop_phase(self):
+        if self._start is not None:
+            self._used_s += time.perf_counter() - self._start
+            self._start = None
+
+    @property
+    def used_s(self) -> float:
+        live = (time.perf_counter() - self._start) if self._start else 0.0
+        return self._used_s + live
+
+    @property
+    def remaining_s(self) -> float:
+        return max(0.0, self.cap_s - self.used_s)
+
+    def check(self, label: str = ""):
+        if self.used_s >= self.cap_s:
+            raise BudgetGuard.BudgetExceeded(
+                f"Daily budget exhausted ({self.used_s:.1f}/{self.cap_s:.1f}s) "
+                f"at {label or 'unknown'}"
+            )
+
+    def report(self) -> dict:
+        return {
+            "cap_s":       self.cap_s,
+            "used_s":      round(self.used_s, 2),
+            "remaining_s": round(self.remaining_s, 2),
+            "pct_used":    round(100 * self.used_s / self.cap_s, 1),
+        }
+
+
+# ══════════════════════════════════════════════════════════════════════════════
 #  CRN Identity Registry
 # ══════════════════════════════════════════════════════════════════════════════
 
@@ -210,6 +262,172 @@ def load_crn(crn_path: str | None = None) -> CRNIdentity:
 
     # Default
     return CRNIdentity.parse("BOTANICAL:CRN:blossom:default").resolve()
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  CRN Fallback Chain
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Connection errors that warrant switching to fallback
+_FALLBACK_ERRORS = (
+    "ConnectionError", "RequestException", "IBMRuntimeError",
+    "QiskitBackendNotFoundError", "IBMNotAuthorizedError",
+    "ReadTimeout", "ConnectTimeout", "HTTPError",
+)
+
+def _is_connection_error(exc: Exception) -> bool:
+    name = type(exc).__name__
+    msg  = str(exc).lower()
+    if any(e in name for e in _FALLBACK_ERRORS):
+        return True
+    return any(k in msg for k in ("connection", "timeout", "unauthorized",
+                                   "network", "refused", "not found",
+                                   "quota", "exceeded", "rate limit"))
+
+
+@dataclass
+class CRNFallbackChain:
+    """
+    Ordered list of CRNs to try in sequence when a connection drops.
+    Tracks fidelity correction so fallback mod values stay comparable to
+    real QPU values.
+
+    Typical chain (most capable → most reliable):
+      0  Neo-Circuit:CRN:ibm_quantum:ibm_sherbrooke   (real QPU)
+      1  Neo-Circuit:CRN:local_aer:fairy-neo-c0d3     (AerSim)
+      2  BOTANICAL:CRN:bloom:fairy-bloom-φ618          (StatevectorSampler)
+    """
+    crns:          list[CRNIdentity]
+    budget:        BudgetGuard = field(default_factory=BudgetGuard)
+    fidelity_win:  int = 20       # iterations to compute correction anchor
+
+    _active_idx:   int = field(default=0, init=False)
+    _anchor_mod:   float | None = field(default=None, init=False)
+    _fallback_mod_baseline: float | None = field(default=None, init=False)
+    _recent_mods:  list[float] = field(default_factory=list, init=False)
+
+    @classmethod
+    def from_tokens(cls, *tokens: str, budget_s: float = 600.0) -> "CRNFallbackChain":
+        crns = [CRNIdentity.parse(t).resolve() for t in tokens]
+        return cls(crns=crns, budget=BudgetGuard(cap_s=budget_s))
+
+    @property
+    def active(self) -> CRNIdentity:
+        return self.crns[self._active_idx]
+
+    @property
+    def is_primary(self) -> bool:
+        return self._active_idx == 0
+
+    @property
+    def fallback_level(self) -> int:
+        return self._active_idx
+
+    def _update_anchor(self, mod: float):
+        self._recent_mods.append(mod)
+        if len(self._recent_mods) > self.fidelity_win:
+            self._recent_mods.pop(0)
+        if self.is_primary and len(self._recent_mods) >= 3:
+            self._anchor_mod = sum(self._recent_mods) / len(self._recent_mods)
+
+    def fidelity_correction(self, raw_mod: float) -> tuple[float, float]:
+        """
+        Returns (corrected_mod, correction_factor).
+        When on primary CRN: factor = 1.0 (no correction).
+        When on fallback: scale raw_mod toward the last known real-QPU anchor.
+        """
+        if self.is_primary or self._anchor_mod is None:
+            return raw_mod, 1.0
+        if self._fallback_mod_baseline is None:
+            self._fallback_mod_baseline = raw_mod
+        baseline = self._fallback_mod_baseline or raw_mod
+        if abs(baseline) < 1e-9:
+            return raw_mod, 1.0
+        factor  = self._anchor_mod / baseline
+        corrected = round(raw_mod * factor, 6)
+        return corrected, round(factor, 6)
+
+    def next_fallback(self, exc: Exception) -> bool:
+        """
+        Attempt to switch to the next CRN.  Returns True if switched, False if
+        no more fallbacks available.
+        """
+        if self._active_idx + 1 >= len(self.crns):
+            return False
+        self._active_idx += 1
+        self._fallback_mod_baseline = None   # reset per new fallback
+        name = self.active.display_name
+        print(f"\n  ⚠  Fallback triggered: {type(exc).__name__}: {exc}")
+        print(f"  ⚠  Switching to CRN [{self._active_idx}]: {name}\n")
+        return True
+
+    def run_once(
+        self,
+        punch_bits: list[int],
+        shots: int,
+        soul_mark: str = "983c0018c6ba5ce9",
+    ) -> dict:
+        """
+        Run one MENTE iteration, trying fallbacks on connection failure.
+        Returns the result dict augmented with fallback metadata.
+        """
+        self.budget.check(self.active.display_name)
+        last_exc: Exception | None = None
+        for attempt in range(len(self.crns) - self._active_idx):
+            try:
+                result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
+                                 shots=shots, crn=self.active)
+                raw_mod = result.get("popkivy_mod", 0.0)
+                self._update_anchor(raw_mod)
+                corrected, factor = self.fidelity_correction(raw_mod)
+                result["popkivy_mod_raw"]       = raw_mod
+                result["popkivy_mod"]           = corrected
+                result["fidelity_factor"]       = factor
+                result["fallback_level"]        = self._active_idx
+                result["crn_mode"]              = (
+                    "real_qpu"            if self._active_idx == 0
+                    else "local_aer"      if "neo_circuit" in self.active.lineage.lower()
+                    else "botanical_fallback"
+                )
+                return result
+            except BudgetGuard.BudgetExceeded:
+                raise
+            except Exception as exc:
+                last_exc = exc
+                if _is_connection_error(exc):
+                    if not self.next_fallback(exc):
+                        raise
+                else:
+                    raise
+        raise RuntimeError(f"All CRNs exhausted: {last_exc}")
+
+
+def load_fallback_chain(
+    crn_tokens: list[str] | None = None,
+    budget_s: float = 600.0,
+) -> CRNFallbackChain:
+    """
+    Build a CRNFallbackChain.  Uses provided tokens or falls back to env/defaults.
+
+    Default chain:
+      IBM_QUANTUM_TOKEN (env, if set) → Neo-Circuit:local_aer → BOTANICAL:bloom
+    """
+    if crn_tokens:
+        return CRNFallbackChain.from_tokens(*crn_tokens, budget_s=budget_s)
+
+    env_token = os.environ.get("IBM_QUANTUM_TOKEN", "")
+    tokens: list[str] = []
+
+    if env_token:
+        tokens.append(env_token)
+
+    # Always ensure local fallbacks are present
+    if "Neo-Circuit:CRN:local_aer:fairy-neo-c0d3" not in tokens:
+        tokens.append("Neo-Circuit:CRN:local_aer:fairy-neo-c0d3")
+    if "BOTANICAL:CRN:bloom:fairy-bloom-φ618" not in tokens:
+        tokens.append("BOTANICAL:CRN:bloom:fairy-bloom-φ618")
+
+    return CRNFallbackChain.from_tokens(*tokens, budget_s=budget_s)
 
 
 def _parse_crn_file(path: str) -> dict:
@@ -530,14 +748,16 @@ def _phase_run(
     phase_num: int,
     duration_s: float,
     shots: int,
-    crn: "CRNIdentity",
+    chain: "CRNFallbackChain",
     abcd: dict,
     ref_job_fingerprints: list[str],
-    ts_precision_ms: bool = True,
 ) -> dict:
     """
-    Single benchmark phase.  Returns dict with per-iteration records,
-    phase summary, and timestamp log at millisecond precision.
+    Single benchmark phase with automatic CRN fallback and budget guard.
+
+    When IBM Cloud connection drops mid-phase, the chain switches to the next
+    CRN (local_aer → botanical_fallback) and applies fidelity correction so
+    mod values remain comparable across the phase boundary.
     """
     punch_bits = [int(b) for b in "0100110011111"]
     soul_mark  = "983c0018c6ba5ce9"
@@ -546,81 +766,119 @@ def _phase_run(
     start_ts = time.perf_counter()
     start_dt = datetime.now(JST)
 
-    print(f"\n  ┌── Phase {phase_num} [{label}]  {crn.display_name}")
-    print(f"  │   Duration  : {duration_s:.1f}s")
+    print(f"\n  ┌── Phase {phase_num} [{label}]  {chain.active.display_name}")
+    print(f"  │   Duration  : {duration_s:.1f}s  budget_rem={chain.budget.remaining_s:.0f}s")
     print(f"  │   Start JST : {start_dt.strftime('%H:%M:%S.%f')[:-3]}")
     print(f"  │   Ref jobs  : {', '.join(ref_job_fingerprints[:3])}{'…' if len(ref_job_fingerprints)>3 else ''}")
 
     iterations: list[dict] = []
-    iteration = 0
+    iteration  = 0
+    fallback_start_iter: int | None = None
+    phase_abort_reason: str | None = None
 
-    while True:
-        elapsed = time.perf_counter() - start_ts
-        if elapsed >= duration_s:
-            break
-        iteration += 1
-        t0 = time.perf_counter()
+    chain.budget.start_phase()
+    try:
+        while True:
+            elapsed = time.perf_counter() - start_ts
+            # Respect both phase duration and remaining budget
+            if elapsed >= duration_s:
+                break
+            if chain.budget.remaining_s <= 0:
+                phase_abort_reason = "budget_exhausted"
+                print(f"\n  │   ⛔ Budget exhausted at iter {iteration} — aborting phase")
+                break
 
-        # timestamp at microsecond or millisecond
-        ts_now = datetime.now(JST)
-        ts_str = ts_now.strftime("%H:%M:%S.%f") if not ts_precision_ms else ts_now.strftime("%H:%M:%S.%f")[:-3]
+            iteration += 1
+            t0     = time.perf_counter()
+            ts_str = datetime.now(JST).strftime("%H:%M:%S.%f")[:-3]
 
-        try:
-            result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
-                             shots=shots, crn=crn)
-            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
-            rec = {
-                "iter":        iteration,
-                "phase":       phase_num,
-                "abcd":        label,
-                "ts":          ts_str,
-                "elapsed_s":   round(elapsed, 3),
-                "iter_ms":     dur_ms,
-                "band":        result.get("band", "?"),
-                "popkivy_mod": result.get("popkivy_mod", 0.0),
-                "ok":          True,
-            }
-        except Exception as exc:
-            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
-            rec = {
-                "iter":        iteration,
-                "phase":       phase_num,
-                "abcd":        label,
-                "ts":          ts_str,
-                "elapsed_s":   round(elapsed, 3),
-                "iter_ms":     dur_ms,
-                "error":       str(exc),
-                "ok":          False,
-            }
-        iterations.append(rec)
-        pm = rec.get("popkivy_mod", "ERR")
-        bd = rec.get("band", "?")
-        print(f"  │   [{iteration:04d}] {ts_str}  {dur_ms:7.2f}ms  "
-              f"band={bd}  mod={pm if isinstance(pm, str) else f'{pm:.6f}'}")
+            try:
+                result = chain.run_once(punch_bits, shots=shots, soul_mark=soul_mark)
+                dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+                crn_mode = result.get("crn_mode", "real_qpu")
+                fb_lvl   = result.get("fallback_level", 0)
+                if fb_lvl > 0 and fallback_start_iter is None:
+                    fallback_start_iter = iteration
+                rec = {
+                    "iter":        iteration,
+                    "phase":       phase_num,
+                    "abcd":        label,
+                    "ts":          ts_str,
+                    "elapsed_s":   round(elapsed, 3),
+                    "iter_ms":     dur_ms,
+                    "band":        result.get("band", "?"),
+                    "popkivy_mod": result.get("popkivy_mod", 0.0),
+                    "popkivy_mod_raw": result.get("popkivy_mod_raw",
+                                                  result.get("popkivy_mod", 0.0)),
+                    "fidelity_factor": result.get("fidelity_factor", 1.0),
+                    "crn_mode":    crn_mode,
+                    "fallback_level": fb_lvl,
+                    "ok":          True,
+                }
+            except BudgetGuard.BudgetExceeded as exc:
+                phase_abort_reason = "budget_exhausted"
+                print(f"\n  │   ⛔ {exc}")
+                break
+            except Exception as exc:
+                dur_ms = round((time.perf_counter() - t0) * 1000, 2)
+                rec = {
+                    "iter":        iteration,
+                    "phase":       phase_num,
+                    "abcd":        label,
+                    "ts":          ts_str,
+                    "elapsed_s":   round(elapsed, 3),
+                    "iter_ms":     dur_ms,
+                    "error":       str(exc),
+                    "crn_mode":    "error",
+                    "fallback_level": chain.fallback_level,
+                    "ok":          False,
+                }
+            iterations.append(rec)
+            pm   = rec.get("popkivy_mod", "ERR")
+            bd   = rec.get("band", "?")
+            mode = rec.get("crn_mode", "?")
+            ff   = rec.get("fidelity_factor", 1.0)
+            mode_tag = "" if mode == "real_qpu" else f"  [{mode} ×{ff:.4f}]"
+            print(f"  │   [{iteration:04d}] {ts_str}  "
+                  f"{rec['iter_ms']:7.2f}ms  band={bd}  "
+                  f"mod={pm if isinstance(pm, str) else f'{pm:.6f}'}{mode_tag}")
+    finally:
+        chain.budget.stop_phase()
 
     total_wall = round(time.perf_counter() - start_ts, 3)
     ok_iters   = [r for r in iterations if r["ok"]]
     mods       = [r["popkivy_mod"] for r in ok_iters]
     avg_mod    = round(sum(mods) / len(mods), 6) if mods else 0.0
     avg_ms     = round(sum(r["iter_ms"] for r in iterations) / len(iterations), 2) if iterations else 0.0
+    real_iters = sum(1 for r in ok_iters if r.get("fallback_level", 0) == 0)
+    fb_iters   = len(ok_iters) - real_iters
 
     summary = {
-        "phase":           phase_num,
-        "abcd":            label,
-        "duration_target_s": duration_s,
-        "total_wall_s":    total_wall,
-        "total_iterations": len(iterations),
-        "ok_iterations":   len(ok_iters),
-        "avg_iter_ms":     avg_ms,
-        "iterations_per_min": round(60_000 / avg_ms, 1) if avg_ms > 0 else 0,
-        "popkivy_mod_avg": avg_mod,
-        "popkivy_mod_min": round(min(mods), 6) if mods else 0.0,
-        "popkivy_mod_max": round(max(mods), 6) if mods else 0.0,
-        "ref_job_fp":      ref_job_fingerprints,
-        "iterations":      iterations,
+        "phase":               phase_num,
+        "abcd":                label,
+        "duration_target_s":   duration_s,
+        "total_wall_s":        total_wall,
+        "total_iterations":    len(iterations),
+        "ok_iterations":       len(ok_iters),
+        "real_qpu_iterations": real_iters,
+        "fallback_iterations": fb_iters,
+        "fallback_start_iter": fallback_start_iter,
+        "fallback_ratio":      round(fb_iters / max(len(ok_iters), 1), 4),
+        "abort_reason":        phase_abort_reason,
+        "avg_iter_ms":         avg_ms,
+        "iterations_per_min":  round(60_000 / avg_ms, 1) if avg_ms > 0 else 0,
+        "popkivy_mod_avg":     avg_mod,
+        "popkivy_mod_min":     round(min(mods), 6) if mods else 0.0,
+        "popkivy_mod_max":     round(max(mods), 6) if mods else 0.0,
+        "budget":              chain.budget.report(),
+        "ref_job_fp":          ref_job_fingerprints,
+        "iterations":          iterations,
     }
+    abort_note = f"  ABORTED: {phase_abort_reason}" if phase_abort_reason else ""
+    fb_note    = f"  fallback={fb_iters}iters" if fb_iters > 0 else ""
     print(f"  └── Phase {phase_num} done  wall={total_wall:.2f}s  "
-          f"iters={len(iterations)}  avg={avg_ms:.2f}ms  mod_avg={avg_mod:.6f}")
+          f"iters={len(iterations)}  avg={avg_ms:.2f}ms  mod_avg={avg_mod:.6f}"
+          f"{fb_note}{abort_note}")
     return summary
 
 
@@ -629,6 +887,8 @@ def benchmark_3phase(
     crn_a: "CRNIdentity | None" = None,
     crn_b: "CRNIdentity | None" = None,
     ref_job_ids: list[str] | None = None,
+    chain: "CRNFallbackChain | None" = None,
+    budget_s: float = 600.0,
 ) -> dict:
     """
     Three-phase QPU benchmark  (7 + 7 + 5 = 19 minutes total):
@@ -637,13 +897,22 @@ def benchmark_3phase(
     Phase 2 — 7.0 min  IBM_Kingston_B  -ABCD  (6.75 min measure + 15 s buffer)
     Phase 3 — 5.0 min  Continuous composite   (+ABCD/-ABCD interleaved)
 
-    ref_job_ids: list of IBM Quantum job ID strings (stored as sha256[:8] fingerprints
-                 only — raw IDs are never written to disk or logs).
+    Automatic CRN fallback: if IBM Cloud drops during any phase, the chain
+    switches to Neo-Circuit:local_aer then BOTANICAL:bloom with fidelity
+    correction applied so mod values remain comparable.
+
+    ref_job_ids: stored as sha256[:8] fingerprints only — never raw IDs.
+    budget_s:    IBM Quantum daily wall-clock cap; phase aborted when reached.
     """
-    if crn_a is None:
-        crn_a = load_crn()
-    if crn_b is None:
-        crn_b = crn_a   # single-CRN mode: same backend, different polarity label
+    # Build fallback chain if not provided
+    if chain is None:
+        if crn_a is not None:
+            tokens = [crn_a.raw,
+                      "Neo-Circuit:CRN:local_aer:fairy-neo-c0d3",
+                      "BOTANICAL:CRN:bloom:fairy-bloom-φ618"]
+            chain = CRNFallbackChain.from_tokens(*tokens, budget_s=budget_s)
+        else:
+            chain = load_fallback_chain(budget_s=budget_s)
 
     # Store only fingerprints of reference job IDs (never raw IDs)
     fp_list: list[str] = []
@@ -660,98 +929,75 @@ def benchmark_3phase(
     run_start = datetime.now(JST)
     print(f"\n╔═══════════════════════════════════════════════════════════════╗")
     print(f"║  QPU 3-Phase Benchmark  ·  {run_start.strftime('%Y-%m-%d %H:%M JST'):<35}║")
-    print(f"║  Phase 1: {_PHASE1_S/60:.2f} min  +ABCD  [{crn_a.display_name[:30]:<30}]  ║")
-    print(f"║  Phase 2: {_PHASE2_S/60:.2f} min  -ABCD  [{crn_b.display_name[:30]:<30}]  ║")
+    print(f"║  Phase 1: {_PHASE1_S/60:.2f} min  +ABCD  [{chain.active.display_name[:30]:<30}]  ║")
+    print(f"║  Phase 2: {_PHASE2_S/60:.2f} min  -ABCD  [fallback chain active          ]  ║")
     print(f"║  Phase 3: {_PHASE3_S/60:.2f} min  Continuous composite               ║")
-    print(f"║  Ref jobs: {len(fp_list)} fingerprints loaded                            ║")
+    print(f"║  Budget  : {budget_s:.0f}s cap  ·  Ref jobs: {len(fp_list)} fingerprints         ║")
     print(f"╚═══════════════════════════════════════════════════════════════╝")
 
     os.makedirs("qpu/results", exist_ok=True)
 
     # ── Phase 1: +ABCD ─────────────────────────────────────────────────────
-    p1 = _phase_run(1, _PHASE1_S, shots, crn_a, _ABCD_PLUS, fp_list)
-    print(f"\n  ── Sync buffer {_BUF1_S:.0f}s …")
-    time.sleep(_BUF1_S)
+    p1 = _phase_run(1, _PHASE1_S, shots, chain, _ABCD_PLUS, fp_list)
+    if p1.get("abort_reason") == "budget_exhausted":
+        print("  ⛔ Budget exhausted after Phase 1 — skipping Phase 2 & 3")
+        p2 = {"phase": 2, "abcd": "-ABCD", "skipped": True,
+               "abort_reason": "budget_exhausted_prior_phase"}
+        p3 = {"phase": 3, "abcd": "+ABCD/-ABCD composite", "skipped": True,
+               "abort_reason": "budget_exhausted_prior_phase"}
+    else:
+        print(f"\n  ── Sync buffer {_BUF1_S:.0f}s …")
+        time.sleep(_BUF1_S)
 
-    # ── Phase 2: -ABCD ─────────────────────────────────────────────────────
-    p2 = _phase_run(2, _PHASE2_S, shots, crn_b, _ABCD_MINUS, fp_list)
-    print(f"\n  ── Sync buffer {_BUF2_S:.0f}s …")
-    time.sleep(_BUF2_S)
+        # ── Phase 2: -ABCD ─────────────────────────────────────────────────────
+        p2 = _phase_run(2, _PHASE2_S, shots, chain, _ABCD_MINUS, fp_list)
+        if p2.get("abort_reason") == "budget_exhausted":
+            print("  ⛔ Budget exhausted after Phase 2 — skipping Phase 3")
+            p3 = {"phase": 3, "abcd": "+ABCD/-ABCD composite", "skipped": True,
+                   "abort_reason": "budget_exhausted_prior_phase"}
+        else:
+            print(f"\n  ── Sync buffer {_BUF2_S:.0f}s …")
+            time.sleep(_BUF2_S)
 
-    # ── Phase 3: Continuous composite (no cooldown) ─────────────────────────
-    # Interleave +ABCD and -ABCD each iteration
-    print(f"\n  ┌── Phase 3 [Continuous Composite]  no cooldown")
-    p3_iters: list[dict] = []
-    p3_start  = time.perf_counter()
-    iteration = 0
-    punch_bits = [int(b) for b in "0100110011111"]
-    soul_mark  = "983c0018c6ba5ce9"
-
-    while True:
-        elapsed = time.perf_counter() - p3_start
-        if elapsed >= _PHASE3_S:
-            break
-        iteration += 1
-        abcd = _ABCD_PLUS if (iteration % 2 == 1) else _ABCD_MINUS
-        ts_str = datetime.now(JST).strftime("%H:%M:%S.%f")[:-3]
-        t0 = time.perf_counter()
-        try:
-            result = run_all(punch_bits, mente_value=2.5, soul_mark=soul_mark,
-                             shots=shots, crn=crn_a)
-            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
-            rec = {
-                "iter": iteration, "phase": 3, "abcd": abcd["label"],
-                "ts": ts_str, "elapsed_s": round(elapsed, 3),
-                "iter_ms": dur_ms, "band": result.get("band", "?"),
-                "popkivy_mod": result.get("popkivy_mod", 0.0), "ok": True,
-            }
-        except Exception as exc:
-            dur_ms = round((time.perf_counter() - t0) * 1000, 2)
-            rec = {
-                "iter": iteration, "phase": 3, "abcd": abcd["label"],
-                "ts": ts_str, "elapsed_s": round(elapsed, 3),
-                "iter_ms": dur_ms, "error": str(exc), "ok": False,
-            }
-        p3_iters.append(rec)
-        pm = rec.get("popkivy_mod", "ERR")
-        print(f"  │   [{iteration:04d}] {ts_str}  {abcd['label']}  "
-              f"{dur_ms:7.2f}ms  band={rec.get('band','?')}  mod={pm if isinstance(pm,str) else f'{pm:.6f}'}")
-
-    p3_wall = round(time.perf_counter() - p3_start, 3)
-    p3_ok   = [r for r in p3_iters if r["ok"]]
-    p3_mods = [r["popkivy_mod"] for r in p3_ok]
-    p3_avg_ms = round(sum(r["iter_ms"] for r in p3_iters) / len(p3_iters), 2) if p3_iters else 0.0
-    p3 = {
-        "phase": 3, "abcd": "+ABCD/-ABCD composite",
-        "duration_target_s": _PHASE3_S,
-        "total_wall_s": p3_wall,
-        "total_iterations": len(p3_iters),
-        "ok_iterations": len(p3_ok),
-        "avg_iter_ms": p3_avg_ms,
-        "iterations_per_min": round(60_000 / p3_avg_ms, 1) if p3_avg_ms else 0,
-        "popkivy_mod_avg": round(sum(p3_mods)/len(p3_mods), 6) if p3_mods else 0.0,
-        "ref_job_fp": fp_list,
-        "iterations": p3_iters,
-    }
-    print(f"  └── Phase 3 done  wall={p3_wall:.2f}s  iters={len(p3_iters)}")
+            # ── Phase 3: Continuous composite (no cooldown) ─────────────────────
+            p3 = _phase_run(3, _PHASE3_S, shots, chain, {
+                "label": "+ABCD/-ABCD composite",
+                "gta_coeff": +1.0, "genshin_coeff": +1.0,
+                "bmi_coeff": +1.0, "popkivy_coeff": +1.0,
+            }, fp_list)
 
     # ── Phase diff analysis ─────────────────────────────────────────────────
-    p1_avg = p1["popkivy_mod_avg"]
-    p2_avg = p2["popkivy_mod_avg"]
-    p3_avg = p3["popkivy_mod_avg"]
-    phase_delta = round(abs(p1_avg - p2_avg), 6)   # +ABCD vs -ABCD polarity shift
+    def _safe_avg(ph: dict) -> float:
+        return ph.get("popkivy_mod_avg", 0.0) if not ph.get("skipped") else 0.0
+
+    def _safe_iters(ph: dict) -> int:
+        return ph.get("total_iterations", 0) if not ph.get("skipped") else 0
+
+    def _safe_wall(ph: dict) -> float:
+        return ph.get("total_wall_s", 0.0) if not ph.get("skipped") else 0.0
+
+    def _safe_fb_ratio(ph: dict) -> float:
+        return ph.get("fallback_ratio", 0.0) if not ph.get("skipped") else 0.0
+
+    p1_avg = _safe_avg(p1)
+    p2_avg = _safe_avg(p2)
+    p3_avg = _safe_avg(p3)
+    phase_delta = round(abs(p1_avg - p2_avg), 6)
 
     report = {
-        "schema":          "MENTE-QPU-Benchmark-3Phase/1",
-        "crn_a":           crn_a.info,
-        "crn_b":           crn_b.info,
-        "run_start_jst":   run_start.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
-        "issued_jst":      datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
-        "mente_ref":       round(MENTE, 7),
-        "ref_job_fp":      fp_list,
-        "phase_delta_abcd": phase_delta,   # polarity shift magnitude
-        "phases":          [p1, p2, p3],
-        "total_iterations": p1["total_iterations"] + p2["total_iterations"] + p3["total_iterations"],
+        "schema":           "MENTE-QPU-Benchmark-3Phase/1",
+        "crn_chain":        [c.info for c in chain.crns],
+        "run_start_jst":    run_start.strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "issued_jst":       datetime.now(JST).strftime("%Y-%m-%dT%H:%M:%S+09:00"),
+        "mente_ref":        round(MENTE, 7),
+        "ref_job_fp":       fp_list,
+        "budget":           chain.budget.report(),
+        "phase_delta_abcd": phase_delta,
+        "fallback_ratio_p1": _safe_fb_ratio(p1),
+        "fallback_ratio_p2": _safe_fb_ratio(p2),
+        "fallback_ratio_p3": _safe_fb_ratio(p3),
+        "phases":           [p1, p2, p3],
+        "total_iterations": _safe_iters(p1) + _safe_iters(p2) + _safe_iters(p3),
     }
 
     stamp = datetime.now(JST).strftime("%Y%m%d_%H%M%S")
@@ -759,12 +1005,18 @@ def benchmark_3phase(
     with open(path, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 
-    total_time = p1["total_wall_s"] + _BUF1_S + p2["total_wall_s"] + _BUF2_S + p3["total_wall_s"]
+    total_time = (_safe_wall(p1) + _BUF1_S + _safe_wall(p2) + _BUF2_S + _safe_wall(p3))
+    bud = chain.budget.report()
     print(f"\n  ══ 3-Phase Complete ══════════════════════════════════════════")
-    print(f"  Phase 1 (+ABCD)  : mod_avg={p1_avg:.6f}  iters={p1['total_iterations']}")
-    print(f"  Phase 2 (-ABCD)  : mod_avg={p2_avg:.6f}  iters={p2['total_iterations']}")
-    print(f"  Phase 3 (hybrid) : mod_avg={p3_avg:.6f}  iters={p3['total_iterations']}")
+    p1_fb = f"  fb={p1.get('fallback_ratio',0):.0%}" if _safe_fb_ratio(p1) > 0 else ""
+    p2_fb = f"  fb={p2.get('fallback_ratio',0):.0%}" if _safe_fb_ratio(p2) > 0 else ""
+    p2_skip = "  [SKIPPED]" if p2.get("skipped") else ""
+    p3_skip = "  [SKIPPED]" if p3.get("skipped") else ""
+    print(f"  Phase 1 (+ABCD)  : mod_avg={p1_avg:.6f}  iters={_safe_iters(p1)}{p1_fb}")
+    print(f"  Phase 2 (-ABCD)  : mod_avg={p2_avg:.6f}  iters={_safe_iters(p2)}{p2_fb}{p2_skip}")
+    print(f"  Phase 3 (hybrid) : mod_avg={p3_avg:.6f}  iters={_safe_iters(p3)}{p3_skip}")
     print(f"  Phase Δ (±ABCD)  : {phase_delta:.6f}")
+    print(f"  Budget used      : {bud['used_s']:.1f}/{bud['cap_s']:.1f}s  ({bud['pct_used']}%)")
     print(f"  Total wall time  : {total_time:.1f}s  ({total_time/60:.2f} min)")
     print(f"  MENTE ref        : {MENTE:.7f}")
     print(f"  Report           → {path}")
@@ -816,6 +1068,10 @@ def main():
     ap.add_argument("--shots",           type=int, default=1024)
     ap.add_argument("--ref-jobs",        nargs="*", metavar="JOB_ID",
                     help="Reference IBM Quantum job IDs (stored as sha256[:8] fingerprints only)")
+    ap.add_argument("--budget",          type=float, default=600.0,
+                    help="Daily IBM Quantum wall-clock cap in seconds (default 600 = 10 min)")
+    ap.add_argument("--fallback-chain",  nargs="*", metavar="CRN_TOKEN",
+                    help="Ordered CRN tokens for fallback chain (primary first)")
     args = ap.parse_args()
 
     crn = load_crn(args.crn_file)
@@ -837,12 +1093,17 @@ def main():
         benchmark(duration_s=args.benchmark, shots=args.shots, crn=crn)
 
     if args.benchmark_3phase:
-        crn_b = load_crn(args.crn_file_b) if args.crn_file_b else None
+        if args.fallback_chain:
+            fb_chain = CRNFallbackChain.from_tokens(*args.fallback_chain,
+                                                    budget_s=args.budget)
+        else:
+            fb_chain = load_fallback_chain(budget_s=args.budget)
         benchmark_3phase(
             shots=args.shots,
             crn_a=crn,
-            crn_b=crn_b,
             ref_job_ids=args.ref_jobs or [],
+            chain=fb_chain,
+            budget_s=args.budget,
         )
 
     if args.accelerator:
