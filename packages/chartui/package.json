@@ -12,10 +12,11 @@
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "postinstall.js"],
   "scripts": {
     "build": "tsup src/index.ts --format cjs,esm --dts --out-dir dist",
-    "dev": "tsup src/index.ts --format cjs,esm --dts --watch"
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "postinstall": "node ./postinstall.js"
   },
   "peerDependencies": {
     "react": ">=18",
