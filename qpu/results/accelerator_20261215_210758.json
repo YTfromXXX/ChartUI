@@ -1,0 +1,44 @@
+{
+  "schema": "MENTE-QPU-Accelerator/1",
+  "crn": {
+    "lineage": "BOTANICAL",
+    "tier": "blossom",
+    "instance_id": "fairy-bloom-φ618",
+    "name": "botanical-blossom",
+    "qubits": "sim-unlimited",
+    "soul_mode": "imaginary"
+  },
+  "run_start_jst": "2026-12-15T21:05:21+09:00",
+  "issued_jst": "2026-12-15T21:07:58+09:00",
+  "mente_ref": 2.2882456,
+  "steps": [
+    {
+      "step": "A",
+      "purpose": "CRN warm-up — backend load, MENTE verify",
+      "duration_target_s": 60.0,
+      "wall_s": 60.04,
+      "iterations": 637,
+      "ok": true,
+      "popkivy_mod_avg": 0.930392
+    },
+    {
+      "step": "B",
+      "purpose": "IBM Cloud sync — IAM token / connection",
+      "duration_target_s": 30.0,
+      "wall_s": 30.11,
+      "iterations": 321,
+      "ok": true,
+      "popkivy_mod_avg": 0.930383
+    },
+    {
+      "step": "C",
+      "purpose": "Connection test — QPU pipeline smoke-test",
+      "duration_target_s": 66.0,
+      "wall_s": 66.07,
+      "iterations": 724,
+      "ok": true,
+      "popkivy_mod_avg": 0.930399
+    }
+  ],
+  "ready": true
+}
