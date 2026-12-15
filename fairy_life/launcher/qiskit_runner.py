@@ -87,12 +87,42 @@ def get_backend(backend_name: str | None = None):
     if backend_name is None:
         backend_name = os.environ.get("IBM_QUANTUM_BACKEND", "ibm_sherbrooke")
 
-    # ── 1. 合成 BOTANICAL:CRN ──────────────────────────────────────────
+    # ── 1a. 合成 BOTANICAL:CRN ─────────────────────────────────────────
     if token.startswith(_BOTANICAL_CRN_PREFIX):
         crn_info = _parse_botanical_crn(token)
         from qiskit.primitives import StatevectorSampler
         sampler = StatevectorSampler()
         return sampler, "botanical_synth", crn_info
+
+    # ── 1b. Neo-Circuit:CRN (physical-collapse lineage) ───────────────
+    if token.startswith("Neo-Circuit:CRN:"):
+        tail  = token[len("Neo-Circuit:CRN:"):]
+        parts = tail.split(":", 1)
+        tier  = parts[0].lower() if parts else "local_aer"
+        iid   = parts[1] if len(parts) > 1 else hashlib.sha256(token.encode()).hexdigest()[:16]
+
+        if tier == "local_aer":
+            try:
+                from qiskit_aer import AerSimulator
+                aer = AerSimulator(method="statevector")
+                return aer, "neo_circuit_aer", {
+                    "type": "neo_circuit_aer", "tier": "local_aer",
+                    "instance_id": iid, "name": "AerSimulator-statevector",
+                    "soul_mode": "collapse",
+                }
+            except ImportError:
+                pass
+            # Aer not available → StatevectorSampler fallback
+            from qiskit.primitives import StatevectorSampler
+            sampler = StatevectorSampler()
+            return sampler, "botanical_synth", {
+                "type": "botanical_synth", "tier": "local_aer_fallback",
+                "instance_id": iid, "name": "StatevectorSampler",
+                "soul_mode": "collapse",
+            }
+        else:
+            # ibm_quantum tier — treat as regular IBM token
+            token = iid  # instance_id = real backend name or token
 
     # ── 2. IBM Quantum 実機トークン ───────────────────────────────────
     if token:
