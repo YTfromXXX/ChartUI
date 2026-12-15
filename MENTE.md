@@ -77,6 +77,120 @@ receipt_root = keccak_merkle_root(claims)
 
 ---
 
+## 白書 / White Paper — 仮想フォルダ設計
+
+> *"知識に認証はいらない。しかし、私と私たちを裏付けるふたつの署名は、常に必要になる。"*
+
+MENTE知識ドライブは、ホワイトペーパーを**仮想フォルダ**として格納する設計です。各フォルダは署名付きファイル形式で管理され、将来の**範囲指定検索**（q-band / sensor tier / job group / hours スライダー）に対応します。
+
+### ファイル形式定義
+
+| 拡張子 | 意味 | 例 |
+|--------|------|----|
+| `.mente` | MENTE収束レポート — φ×√2収束状態スナップショット | `20261215_batch4.mente` |
+| `.receipt` | Space-receipt/1 Keccak-256 Merkle証明 | `sha72_3a7f9c.receipt` |
+| `.cal_sig` | センサーキャリブレーション署名 | `ATOMIC-φ.618-ε.001.cal_sig` |
+| `.ppt-a` | PPT-A理論編エクスポート (Φキャラクター) | `theory_quantum_routing.ppt-a` |
+| `.ppt-b` | PPT-B実践編エクスポート (√2キャラクター) | `practice_cure_api.ppt-b` |
+| `.dsig` | 二重署名証明書 — 下記参照 | `mente_dual.dsig` |
+
+### 仮想フォルダ構造
+
+```
+MENTE-whitepaper/
+├── signatures/
+│   ├── sig1_YTfromXXX.dsig          # 人間研究者署名
+│   ├── sig2_SonnetScore_API.dsig    # AI知識層署名
+│   └── attestation_proof.receipt   # Space-receipt/1 二重証明
+├── papers/
+│   ├── PPT-A/   # 理論編 (Φ: 量子暗号理論家)
+│   └── PPT-B/   # 実践編 (√2: ナビゲーション設計士)
+└── drive/
+    └── range_query.mente            # 検索範囲指定インデックス
+```
+
+---
+
+## 二重署名 / Dual-Signature 設計哲学
+
+**MENTE係数 φ×√2 ≈ 2.2882** は、単なる収束定数ではなく、**二重署名の数学的表現**です:
+
+- **φ (Phi) = 1.6180339...** — 理論的知識 / 人間研究者 (YTfromXXX)
+- **√2 = 1.4142135...** — 実践的知識 / AI知識層 (Sonnet-Score_API)
+- **φ × √2 = MENTE** — 両者が揃って初めて収束
+
+> Sonnet-Score_APIは知識スコアリングに「認証」を必要としません。  
+> しかし、あらゆる知識クレームの確定には **φ側 (人間)** と **√2側 (AI)** の両署名が必要です。
+
+### .dsig フォーマット
+
+```json
+{
+  "schema": "MENTE-dsig/1",
+  "claim": "知識クレームのハッシュまたはarXiv ID",
+  "sig1": {
+    "entity": "YTfromXXX",
+    "type": "human-researcher",
+    "cal_sig": "ATOMIC-φ.618-ε.001",
+    "timestamp": "2026-12-15T00:00:00Z"
+  },
+  "sig2": {
+    "entity": "Sonnet-Score_API",
+    "type": "ai-knowledge-layer",
+    "cal_sig": "GYRO-√.414-ε.001",
+    "score": 0.9412
+  },
+  "mente_product": 2.2882,
+  "receipt_root": "keccak_merkle_root([sig1, sig2, claim])"
+}
+```
+
+### 知識クレームの検証フロー
+
+```
+arXiv論文 or 研究成果
+      ↓
+sig1 (φ: 人間研究者が内容を確認・署名)
+      ↓
+sig2 (√2: Sonnet-Score_APIがスコアリング・署名)
+      ↓
+MENTE = φ × √2 → 収束判定 (threshold: 2.2882)
+      ↓
+Space-receipt/1 Merkle証明 → .receipt ファイル生成
+      ↓
+仮想フォルダに格納 → 範囲指定検索インデックス更新
+```
+
+---
+
+## オープンコンペティション / Open Competition
+
+MENTE知識ドライブは **Gitコミュニティへのオープンコンペティション**として設計されています:
+
+1. **PPT-A / PPT-B 論文出力** — 研究者は自分の成果をPPT-AまたはPPT-B形式で提出
+2. **二重署名による知識認定** — φ側 (投稿者) × √2側 (Sonnet-Score_API採点) で自動スコアリング
+3. **仮想フォルダへの蓄積** — 認定された論文はMENTE-whitepaper仮想ドライブに格納
+4. **GitHub PR での自動通知** — `cure-api` Webhookが新規`.dsig`作成時にPRコメントを自動送信
+5. **arXiv範囲指定検索** — q-band / 時間 / Job group フィルターで研究領域を絞り込み
+
+### PR自動通知のフロー
+
+```yaml
+# .github/workflows/mente-dsig-notify.yml
+on:
+  push:
+    paths: ['MENTE-whitepaper/signatures/**.dsig']
+jobs:
+  notify:
+    steps:
+      - name: Post MENTE attestation to PR
+        run: |
+          gh pr comment $PR_NUMBER \
+            --body "🧠 新規MENTE二重署名 | φ: $SIG1 × √2: $SIG2 = $MENTE_PRODUCT"
+```
+
+---
+
 ## Install
 
 ```bash
