@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""
+mm-keygen — meshmeta age x25519 キーペア生成
+使い方: meshmeta/bin/mm-keygen [--out meshmeta/keys/default]
+"""
+import argparse, os, stat, sys
+from pathlib import Path
+
+def main():
+    ap = argparse.ArgumentParser(description="age x25519 キーペア生成")
+    ap.add_argument("--out", default=None, help="鍵ファイルパス (デフォルト: meshmeta/keys/default)")
+    args = ap.parse_args()
+
+    try:
+        import pyrage
+    except ImportError:
+        sys.exit("pyrage が必要です: pip install pyrage")
+
+    kp  = pyrage.x25519.Identity.generate()
+    pub = kp.to_public()
+
+    # デフォルト出力先はスクリプト2階層上の meshmeta/keys/
+    if args.out:
+        priv_path = Path(args.out)
+    else:
+        here      = Path(__file__).resolve().parent.parent  # meshmeta/
+        priv_path = here / "keys" / "default"
+
+    priv_path.parent.mkdir(parents=True, exist_ok=True)
+    pub_path = priv_path.with_suffix(".pub")
+
+    # 秘密鍵: パーミッション 600
+    priv_path.write_text(str(kp) + "\n", encoding="utf-8")
+    priv_path.chmod(stat.S_IRUSR | stat.S_IWUSR)
+
+    # 公開鍵
+    pub_path.write_text(str(pub) + "\n", encoding="utf-8")
+
+    print(f"[mm-keygen] 秘密鍵 → {priv_path}  (mode 600)")
+    print(f"[mm-keygen] 公開鍵 → {pub_path}")
+    print(f"[mm-keygen] public: {pub}")
+
+if __name__ == "__main__":
+    main()

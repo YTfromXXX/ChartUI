@@ -1,0 +1,6 @@
+# 秘密鍵は git から除外
+keys/default
+keys/*.key
+# .pub と .age ファイルは追跡可能
+!keys/*.pub
+!secrets/*.age

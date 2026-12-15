@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""
+mm-run — age で暗号化された環境変数ファイルを復号して、スクリプトを実行
+使い方:
+  meshmeta/bin/mm-run --env meshmeta/secrets/qpu.env.age -- python script.py
+  meshmeta/bin/mm-run --env meshmeta/secrets/qpu.env.age -- meshmeta/secrets/run_qpu.sh.age
+  meshmeta/bin/mm-run --env meshmeta/secrets/qpu.env.age -- meshmeta/bin/mm-run meshmeta/secrets/run_qpu.sh.age
+
+オプション:
+  --env <file.age>   復号して環境変数として注入する .env.age ファイル
+  --key <keyfile>    秘密鍵ファイル (デフォルト: meshmeta/keys/default)
+  --dry-run          コマンド実行せず環境変数を表示 (値はマスク)
+  -- <cmd> [args]    実行するコマンド (-- の後に記述)
+"""
+import argparse, os, subprocess, sys
+from pathlib import Path
+
+def _load_key(key_path: Path):
+    try:
+        import pyrage
+    except ImportError:
+        sys.exit("pyrage が必要です: pip install pyrage")
+    text = key_path.read_text().strip()
+    return pyrage.x25519.Identity.from_str(text)
+
+def _decrypt(age_path: Path, identity) -> bytes:
+    import pyrage
+    ct = age_path.read_bytes()
+    return pyrage.decrypt(ct, [identity])
+
+def _parse_env(text: str) -> dict:
+    env = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if "=" in line:
+            k, _, v = line.partition("=")
+            env[k.strip()] = v.strip()
+    return env
+
+def main():
+    # -- 区切りでコマンドを分割
+    argv = sys.argv[1:]
+    if "--" in argv:
+        sep_idx = argv.index("--")
+        mm_args = argv[:sep_idx]
+        cmd_args = argv[sep_idx + 1:]
+    else:
+        mm_args = argv
+        cmd_args = []
+
+    ap = argparse.ArgumentParser(description="age 復号 + コマンド実行")
+    ap.add_argument("--env", required=True, help=".env.age ファイルパス")
+    ap.add_argument("--key", default=None, help="秘密鍵ファイル (デフォルト: meshmeta/keys/default)")
+    ap.add_argument("--dry-run", action="store_true", help="実行せず環境変数を表示")
+    args = ap.parse_args(mm_args)
+
+    here = Path(__file__).resolve().parent.parent  # meshmeta/
+
+    key_path = Path(args.key) if args.key else here / "keys" / "default"
+    if not key_path.exists():
+        sys.exit(f"[mm-run] 秘密鍵が見つかりません: {key_path}\n先に mm-keygen を実行してください。")
+
+    identity = _load_key(key_path)
+
+    env_path = Path(args.env)
+    if not env_path.exists():
+        sys.exit(f"[mm-run] 環境ファイルが見つかりません: {env_path}")
+
+    env_plaintext = _decrypt(env_path, identity).decode()
+    inject_env    = _parse_env(env_plaintext)
+
+    if args.dry_run:
+        print("[mm-run] --dry-run: 注入される環境変数:")
+        for k, v in inject_env.items():
+            masked = v[:4] + "***" if len(v) > 4 else "***"
+            print(f"  {k} = {masked}")
+        return
+
+    if not cmd_args:
+        # コマンドなし: 環境変数をエクスポート文で出力 (eval $(mm-run ...) 用)
+        for k, v in inject_env.items():
+            print(f"export {k}={v!r}")
+        return
+
+    # コマンドの最初の引数が .age ファイルならスクリプトとして復号実行
+    merged_env = {**os.environ, **inject_env}
+
+    if cmd_args[0].endswith(".age") and Path(cmd_args[0]).exists():
+        # 暗号化スクリプトを復号してパイプ実行
+        script_bytes = _decrypt(Path(cmd_args[0]), identity)
+        script_text  = script_bytes.decode()
+        rest_args    = cmd_args[1:]
+
+        print(f"[mm-run] 復号スクリプト実行: {cmd_args[0]}")
+        result = subprocess.run(
+            ["bash", "-c", script_text] + rest_args,
+            env=merged_env,
+        )
+    else:
+        print(f"[mm-run] 実行: {' '.join(cmd_args)}")
+        result = subprocess.run(cmd_args, env=merged_env)
+
+    sys.exit(result.returncode)
+
+if __name__ == "__main__":
+    main()

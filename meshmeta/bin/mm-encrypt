@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""
+mm-encrypt — age で環境ファイルまたは任意ファイルを暗号化
+使い方: meshmeta/bin/mm-encrypt <file> [--key meshmeta/keys/default.pub] [--out meshmeta/secrets/<file>.age]
+"""
+import argparse, sys
+from pathlib import Path
+
+def main():
+    ap = argparse.ArgumentParser(description="age x25519 ファイル暗号化")
+    ap.add_argument("file", help="暗号化するファイル")
+    ap.add_argument("--key", default=None, help="公開鍵ファイル (デフォルト: meshmeta/keys/default.pub)")
+    ap.add_argument("--out", default=None, help="出力先 (デフォルト: meshmeta/secrets/<file>.age)")
+    args = ap.parse_args()
+
+    try:
+        import pyrage
+    except ImportError:
+        sys.exit("pyrage が必要です: pip install pyrage")
+
+    here = Path(__file__).resolve().parent.parent  # meshmeta/
+
+    # 公開鍵読み込み
+    if args.key:
+        key_path = Path(args.key)
+    else:
+        key_path = here / "keys" / "default.pub"
+
+    if not key_path.exists():
+        sys.exit(f"[mm-encrypt] 公開鍵が見つかりません: {key_path}\n先に mm-keygen を実行してください。")
+
+    pub_str   = key_path.read_text().strip()
+    recipient = pyrage.x25519.Recipient.from_str(pub_str)
+
+    # 入力ファイル読み込み
+    src = Path(args.file)
+    if not src.exists():
+        sys.exit(f"[mm-encrypt] ファイルが見つかりません: {src}")
+    plaintext = src.read_bytes()
+
+    # 暗号化
+    ciphertext = pyrage.encrypt(plaintext, [recipient])
+
+    # 出力先
+    if args.out:
+        out_path = Path(args.out)
+    else:
+        out_path = here / "secrets" / (src.name + ".age")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_bytes(ciphertext)
+
+    print(f"[mm-encrypt] {src} → {out_path}  ({len(plaintext)}B → {len(ciphertext)}B)")
+
+if __name__ == "__main__":
+    main()

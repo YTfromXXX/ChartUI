@@ -30,6 +30,30 @@ from typing import NamedTuple
 #  バックエンド選択
 # ══════════════════════════════════════════════════════════════════════════
 
+_BOTANICAL_CRN_PREFIX = "BOTANICAL:CRN:"
+
+def _parse_botanical_crn(token: str) -> dict | None:
+    """
+    合成BOTANICAL:CRNトークンを解析。
+    形式: BOTANICAL:CRN:<tier>:<instance_id>
+    tier: sprout / blossom / bloom / synth
+    """
+    if not token.startswith(_BOTANICAL_CRN_PREFIX):
+        return None
+    tail = token[len(_BOTANICAL_CRN_PREFIX):]
+    parts = tail.split(":", 1)
+    tier        = parts[0].lower() if parts else "synth"
+    instance_id = parts[1] if len(parts) > 1 else hashlib.sha256(token.encode()).hexdigest()[:16]
+    return {
+        "type":        "botanical_synth",
+        "tier":        tier,
+        "instance_id": instance_id,
+        "crn":         token,
+        "name":        f"botanical-{tier}",
+        "qubits":      "sim-unlimited",
+    }
+
+
 def _get_ibm_backend(token: str, backend_name: str = "ibm_sherbrooke"):
     """
     IBM Quantum バックエンドを取得。
@@ -51,9 +75,22 @@ def get_backend():
     """
     バックエンドを自動選択して返す。
     戻り値: (backend_or_sampler, backend_type, info_dict)
+
+    優先順位:
+      1. BOTANICAL:CRN:<tier>  → 合成CRN + StatevectorSampler
+      2. 通常トークン           → IBM Quantum 実機
+      3. なし                  → StatevectorSampler (ローカル)
     """
     token = os.environ.get("IBM_QUANTUM_TOKEN", "").strip()
 
+    # ── 1. 合成 BOTANICAL:CRN ──────────────────────────────────────────
+    if token.startswith(_BOTANICAL_CRN_PREFIX):
+        crn_info = _parse_botanical_crn(token)
+        from qiskit.primitives import StatevectorSampler
+        sampler = StatevectorSampler()
+        return sampler, "botanical_synth", crn_info
+
+    # ── 2. IBM Quantum 実機トークン ───────────────────────────────────
     if token:
         try:
             backend, service = _get_ibm_backend(token)
@@ -64,10 +101,9 @@ def get_backend():
                 "token":   token[:8] + "...",
             }
         except Exception as e:
-            # IBM接続失敗 → ローカルにフォールバック
             print(f"[qiskit_runner] IBM Quantum 接続失敗: {e}  →  local fallback")
 
-    # ローカル厳密シミュレーション
+    # ── 3. ローカル厳密シミュレーション ──────────────────────────────
     from qiskit.primitives import StatevectorSampler
     sampler = StatevectorSampler()
     return sampler, "local_statevector", {
@@ -276,10 +312,8 @@ def _run_circuit(qc, backend_obj, backend_type: str, shots: int) -> dict:
     local_statevector → StatevectorSampler.run()
     ibm_quantum       → SamplerV2.run() via RuntimeJob
     """
-    if backend_type == "local_statevector":
-        from qiskit.primitives import StatevectorSampler
-        from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
-
+    if backend_type in ("local_statevector", "botanical_synth"):
+        # StatevectorSampler — トランスパイル不要、直接実行
         sampler = backend_obj
         job     = sampler.run([qc], shots=shots)
         result  = job.result()
