@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Create an age identity (private) and print the recipient (public).
+# Private key goes to ~/.config/meshmeta/identity.txt (mode 600), never into the repo.
+set -euo pipefail
+dir="${MESHMETA_KEYDIR:-$HOME/.config/meshmeta}"
+mkdir -p "$dir"; chmod 700 "$dir"
+id="$dir/identity.txt"
+if [[ -e "$id" ]]; then echo "identity already exists: $id" >&2
+else umask 077; age-keygen -o "$id" 2>/dev/null; fi
+pub=$(age-keygen -y "$id")
+echo "$pub" >> "$(dirname "$0")/../secrets/recipients.txt"
+sort -u -o "$(dirname "$0")/../secrets/recipients.txt" "$(dirname "$0")/../secrets/recipients.txt"
+echo "public recipient (safe to commit): $pub"
+echo "private identity (keep secret, back up offline): $id"

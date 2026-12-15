@@ -1,0 +1,11 @@
+# NEVER commit plaintext or private keys
+*.key
+*.age.key
+identity.txt
+*.env
+!*.env.example
+*.plain
+*.sh
+!bin/*.sh
+!examples/*.sh.example
+.mm-tmp/

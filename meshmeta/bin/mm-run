@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# usage: mm-run <secrets/foo.sh.age> [args...]
+# Decrypts in memory/tmpfs, runs, wipes. Env file: mm-run --env secrets/qpu.env.age -- <cmd...>
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+ident="${MESHMETA_IDENTITY:-$HOME/.config/meshmeta/identity.txt}"
+[[ -r "$ident" ]] || { echo "identity not found: $ident" >&2; exit 1; }
+
+if [[ "${1:-}" == "--env" ]]; then
+  envf="${2:?env .age file}"; shift 2; [[ "${1:-}" == "--" ]] && shift
+  set -a; source <(age -d -i "$ident" "$envf"); set +a   # secrets live only in this process env
+  exec "$@"
+fi
+
+f="${1:?encrypted script}"; shift
+# Pipe plaintext straight to bash: nothing is written to disk.
+age -d -i "$ident" "$f" | bash -s -- "$@"

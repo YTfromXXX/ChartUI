@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# usage: mm-encrypt <plain-file> [out.age]   — encrypts to every recipient in secrets/recipients.txt
+set -euo pipefail
+here="$(cd "$(dirname "$0")/.." && pwd)"
+in="${1:?usage: mm-encrypt <file> [out.age]}"
+out="${2:-$here/secrets/$(basename "$in").age}"
+[[ -s "$here/secrets/recipients.txt" ]] || { echo "run bin/mm-keygen first" >&2; exit 1; }
+age -R "$here/secrets/recipients.txt" -o "$out" "$in"
+echo "encrypted -> $out"
+echo "now delete the plaintext: shred -u '$in'  (or rm)"
