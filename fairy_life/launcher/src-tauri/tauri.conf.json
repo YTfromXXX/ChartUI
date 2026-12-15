@@ -1,0 +1,44 @@
+{
+  "build": {
+    "distDir":    "../dist",
+    "devPath":    "http://localhost:7333",
+    "beforeDevCommand":  "python ../launcher.py",
+    "beforeBuildCommand": ""
+  },
+  "package": {
+    "productName": "FairyLife OS",
+    "version":     "0.1.0"
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false,
+      "shell": { "open": true },
+      "window": { "create": true }
+    },
+    "bundle": {
+      "active":   true,
+      "category": "Game",
+      "identifier": "com.fairylife.os",
+      "icon": ["icons/icon.png"],
+      "resources": []
+    },
+    "security": {
+      "csp": "default-src 'self' http://localhost:* ws://localhost:*; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+    },
+    "windows": [
+      {
+        "label":           "main",
+        "title":           "FairyLife OS — HexaBubble v0.1",
+        "url":             "http://localhost:7333",
+        "width":           420,
+        "height":          900,
+        "resizable":       true,
+        "fullscreen":      false,
+        "alwaysOnTop":     false,
+        "decorations":     true,
+        "transparent":     false,
+        "skipTaskbar":     false
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "PinkPop-OS",
+  "codename": "HexaBubble",
+  "version": "0.1.0-CandyPop",
+  "instances": 6,
+  "mente_base": 2.2882456883,
+  "phi": 1.6180339887,
+  "sqrt2": 1.4142135624,
+  "civilizations": ["red","blue","green","gold","purple"],
+  "layers": {
+    "0": "Lion Browser / Reality",
+    "1": "GTA Online / FiveM",
+    "2": "Genshin Impact",
+    "3": "Spiral Fairy Riemann Board",
+    "4": "Conway FAIRY LIFE Field",
+    "5": "Meta Observer"
+  },
+  "cpup_tiers": {
+    "sprout": { "model": "haiku", "mente_max": 2.0 },
+    "blossom": { "model": "sonnet", "mente_range": [2.0, 2.5] },
+    "bloom": { "model": "opus", "mente_min": 2.5 }
+  },
+  "parent_project": "FairyLife_OS",
+  "build_date": "2026-12-12",
+  "motto": "Running one AI at a time is for people who don't believe in fairies."
+}
