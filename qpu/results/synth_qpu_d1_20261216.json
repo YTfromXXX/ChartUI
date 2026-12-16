@@ -1,0 +1,36 @@
+{
+  "schema": "MENTE-合成QPU-Space-receipt/1",
+  "day": "20261216",
+  "synth_root": "2fbcd0e4326d85cc0b",
+  "backends": [
+    "ibm_kingston",
+    "ibm_fez"
+  ],
+  "holes_count": 18,
+  "hole_roots": [
+    "eaf051ebaf8c6aca22",
+    "391d5a2fe42bc1501a",
+    "d415e2115fe4402fb1",
+    "9d710a78e1faa22665",
+    "f065f3ed9ced948eb2",
+    "2cac08540420aa4ac5",
+    "96ebfee10d27d15610",
+    "2043a6fc2c7ceceec0",
+    "d1b015dba96db49787",
+    "9ccf6417c2565868c2",
+    "b6c6e7d82123b02c90",
+    "dec7dc889cfbdef16d",
+    "6706eddbbccbf8adf0",
+    "0412521af1a708155f",
+    "5c94ed5a576759b619",
+    "4bb797fc68bd973b90",
+    "53ef45c3729e298430",
+    "bca31dd5e0f2da51fd"
+  ],
+  "dsig": {
+    "sig1": "91ab3c4f68b627f762",
+    "sig2": "08d3d08d61b55409ec",
+    "product": 2.2882456
+  },
+  "issued_jst": "2026-12-16T11:39:06+09:00"
+}
