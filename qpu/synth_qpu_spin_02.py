@@ -39,9 +39,11 @@ def ising_qaoa_circuit(hole: int, par: int):
     p = 1 QAOA layer with gamma (problem) + beta (mixer) parameters.
     Heron r2 native: CZ + SX + RZ (no SWAP).
     """
-    from qiskit import QuantumCircuit
+    from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
     nq = min(par + 1, 5)
-    qc = QuantumCircuit(nq, nq)
+    qr = QuantumRegister(nq, 'q')
+    cr = ClassicalRegister(nq, 'meas')
+    qc = QuantumCircuit(qr, cr)
 
     # Initial state: uniform superposition
     for q in range(nq):
@@ -71,7 +73,7 @@ def ising_qaoa_circuit(hole: int, par: int):
             qc.sx(q)
             qc.rz(-math.pi / 2, q)
 
-    qc.measure(list(range(nq)), list(range(nq)))
+    qc.measure(qr, cr)
     return qc
 
 
@@ -104,7 +106,7 @@ def expected_cut_energy(counts: dict[str, int], n_qubits: int) -> float:
 
 def run_hole(service, hole: int, par: int, description: str):
     """Submit one hole to ibm_fez and return raw result dict."""
-    from qiskit_ibm_runtime import SamplerV2 as Sampler, Session
+    from qiskit_ibm_runtime import SamplerV2 as Sampler
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
     t0 = time.time()
@@ -114,10 +116,10 @@ def run_hole(service, hole: int, par: int, description: str):
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
     isa_qc = pm.run(qc)
 
-    with Session(backend=backend) as session:
-        sampler = Sampler(session=session)
-        job = sampler.run([isa_qc], shots=SHOTS)
-        result = job.result()
+    # open plan: Session not allowed; use mode=backend directly
+    sampler = Sampler(mode=backend)
+    job = sampler.run([isa_qc], shots=SHOTS)
+    result = job.result()
 
     elapsed = round(time.time() - t0, 2)
     counts_raw = dict(result[0].data.meas.get_counts())

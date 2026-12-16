@@ -1,0 +1,84 @@
+{
+  "ru_total": 9.82,
+  "ru_used": 0.3900000000000001,
+  "jobs": [
+    {
+      "job_id": "dcgvcso51mas73di6d20",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:24:57+09:00"
+    },
+    {
+      "job_id": "dcgvcug51mas73di6d40",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:25:04+09:00"
+    },
+    {
+      "job_id": "dcgvd0dq9bcs73a9ucjg",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:25:11+09:00"
+    },
+    {
+      "job_id": "dcgvd1o51mas73di6d8g",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:25:17+09:00"
+    },
+    {
+      "job_id": "dcgvd3ism80s73dsrh90",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:25:24+09:00"
+    },
+    {
+      "job_id": "dcgvd5dq9bcs73a9ucqg",
+      "backend": "ibm_kingston",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:25:30+09:00"
+    },
+    {
+      "job_id": "dcgvd6tq9bcs73a9ucu0",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:29:22+09:00"
+    },
+    {
+      "job_id": "dcgvf0o51mas73di6gdg",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:31:02+09:00"
+    },
+    {
+      "job_id": "dcgvfpo51mas73di6hl0",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:31:59+09:00"
+    },
+    {
+      "job_id": "dcgvg7oo52fc7384kslg",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:32:43+09:00"
+    },
+    {
+      "job_id": "dcgvgitq9bcs73a9uiu0",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:33:40+09:00"
+    },
+    {
+      "job_id": "dcgvh15q9bcs73a9ujo0",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:34:40+09:00"
+    },
+    {
+      "job_id": "dcgvhg851mas73di6kag",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:35:20+09:00"
+    }
+  ]
+}
