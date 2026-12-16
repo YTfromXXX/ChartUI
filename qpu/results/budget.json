@@ -1,6 +1,6 @@
 {
   "ru_total": 9.82,
-  "ru_used": 0.3900000000000001,
+  "ru_used": 0.4500000000000002,
   "jobs": [
     {
       "job_id": "dcgvcso51mas73di6d20",
@@ -79,6 +79,18 @@
       "backend": "ibm_fez",
       "ru": 0.03,
       "ts_jst": "2026-12-16T11:35:20+09:00"
+    },
+    {
+      "job_id": "dcgvhq8o52fc7384kv50",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:36:01+09:00"
+    },
+    {
+      "job_id": "dcgvi4ism80s73dsrp70",
+      "backend": "ibm_fez",
+      "ru": 0.03,
+      "ts_jst": "2026-12-16T11:36:42+09:00"
     }
   ]
 }

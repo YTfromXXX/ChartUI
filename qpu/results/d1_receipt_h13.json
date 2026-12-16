@@ -1,0 +1,98 @@
+{
+  "schema": "MENTE-FIKU-Space-receipt/1",
+  "receipt_root": "6706eddbbccbf8adf0",
+  "hole": 13,
+  "category": "P2P",
+  "par": 4,
+  "half": "IN",
+  "backend": "ibm_fez",
+  "job_id": "dcgvhg851mas73di6kag",
+  "spin_corr": 0.215116,
+  "cpup": {
+    "cpup_timestamp_jst": "2026-12-16 11:35:20 JST",
+    "entropy_qpu": 2.321417,
+    "entropy_cpu": 3.997354,
+    "quantum_advantage_ratio": 0.580739,
+    "mente_threshold": 2.2882456,
+    "mente_pass": false,
+    "fidelity": 0.553486,
+    "top_state_qpu": "01000",
+    "top_state_cpu": "10010"
+  },
+  "claims": [
+    {
+      "idx": "01",
+      "key": "hole_index",
+      "val": "13",
+      "hash": "e99162092e0952de42"
+    },
+    {
+      "idx": "02",
+      "key": "category",
+      "val": "P2P",
+      "hash": "aae491d23238a013cb"
+    },
+    {
+      "idx": "03",
+      "key": "par_value",
+      "val": "4",
+      "hash": "9015f7b99a6fddfefc"
+    },
+    {
+      "idx": "04",
+      "key": "backend",
+      "val": "ibm_fez",
+      "hash": "99450616bc4596a4a7"
+    },
+    {
+      "idx": "05",
+      "key": "job_id_prefix",
+      "val": "dcgvhg851mas73di",
+      "hash": "05a4dfca7e3d8684e9"
+    },
+    {
+      "idx": "06",
+      "key": "top_state",
+      "val": "01000",
+      "hash": "9ef5e96751abdc5dfd"
+    },
+    {
+      "idx": "07",
+      "key": "top_prob",
+      "val": "0.206395",
+      "hash": "d6485afbff22756c10"
+    },
+    {
+      "idx": "08",
+      "key": "spin_corr",
+      "val": "0.215116",
+      "hash": "b568ee6335d326fb32"
+    },
+    {
+      "idx": "09",
+      "key": "cpup_fidelity",
+      "val": "0.553486",
+      "hash": "d1cf5241cebeb1bf69"
+    },
+    {
+      "idx": "10",
+      "key": "phi_sqrt2",
+      "val": "2.2882456",
+      "hash": "4914d5c56185b47876"
+    },
+    {
+      "idx": "11",
+      "key": "timestamp_jst",
+      "val": "2026-12-16 11:35:20 JST",
+      "hash": "a03276fe57397bf142"
+    }
+  ],
+  "dsig": {
+    "sig1": "fef2aba45ce18fc05a",
+    "sig2": "e27d38addb835cfe49",
+    "product": 2.2882456,
+    "pass": true
+  },
+  "issued_jst": "2026-12-16 11:35:20 JST",
+  "schema_version": "1.0.0"
+}

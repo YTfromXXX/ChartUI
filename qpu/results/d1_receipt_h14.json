@@ -1,0 +1,98 @@
+{
+  "schema": "MENTE-FIKU-Space-receipt/1",
+  "receipt_root": "0412521af1a708155f",
+  "hole": 14,
+  "category": "Shader",
+  "par": 4,
+  "half": "IN",
+  "backend": "ibm_fez",
+  "job_id": "dcgvhq8o52fc7384kv50",
+  "spin_corr": 1.0,
+  "cpup": {
+    "cpup_timestamp_jst": "2026-12-16 11:36:01 JST",
+    "entropy_qpu": 2.320469,
+    "entropy_cpu": 3.996141,
+    "quantum_advantage_ratio": 0.580678,
+    "mente_threshold": 2.2882456,
+    "mente_pass": false,
+    "fidelity": 0.543257,
+    "top_state_qpu": "00000",
+    "top_state_cpu": "10100"
+  },
+  "claims": [
+    {
+      "idx": "01",
+      "key": "hole_index",
+      "val": "14",
+      "hash": "bb0392f10cd14d5153"
+    },
+    {
+      "idx": "02",
+      "key": "category",
+      "val": "Shader",
+      "hash": "932dbc4e4049c71931"
+    },
+    {
+      "idx": "03",
+      "key": "par_value",
+      "val": "4",
+      "hash": "9015f7b99a6fddfefc"
+    },
+    {
+      "idx": "04",
+      "key": "backend",
+      "val": "ibm_fez",
+      "hash": "99450616bc4596a4a7"
+    },
+    {
+      "idx": "05",
+      "key": "job_id_prefix",
+      "val": "dcgvhq8o52fc7384",
+      "hash": "5d8d343f52deb1b40d"
+    },
+    {
+      "idx": "06",
+      "key": "top_state",
+      "val": "00000",
+      "hash": "149149809686c428ba"
+    },
+    {
+      "idx": "07",
+      "key": "top_prob",
+      "val": "0.210526",
+      "hash": "e8dfde6f99a45e5c1b"
+    },
+    {
+      "idx": "08",
+      "key": "spin_corr",
+      "val": "1.000000",
+      "hash": "cad5eed4953cdc4157"
+    },
+    {
+      "idx": "09",
+      "key": "cpup_fidelity",
+      "val": "0.543257",
+      "hash": "a6026cc2a0b4f27683"
+    },
+    {
+      "idx": "10",
+      "key": "phi_sqrt2",
+      "val": "2.2882456",
+      "hash": "4914d5c56185b47876"
+    },
+    {
+      "idx": "11",
+      "key": "timestamp_jst",
+      "val": "2026-12-16 11:36:01 JST",
+      "hash": "6f29d6b9d194d8c965"
+    }
+  ],
+  "dsig": {
+    "sig1": "72e82bc58cb6bbb7f7",
+    "sig2": "dcb463c99c620675a1",
+    "product": 2.2882456,
+    "pass": true
+  },
+  "issued_jst": "2026-12-16 11:36:01 JST",
+  "schema_version": "1.0.0"
+}
