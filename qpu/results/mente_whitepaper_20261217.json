@@ -1,0 +1,150 @@
+{
+  "schema": "MENTE-Whitepaper/1",
+  "version": "1.0.0",
+  "title": "MENTE: Measured Entanglement Neural Topology Engine",
+  "subtitle": "Dual-Signature QPU Campaign × FIKU Space-receipt/1 × CRN",
+  "authors": [
+    {
+      "role": "Chairman / φ-signature",
+      "alias": "YTfromXXX",
+      "sig": "91ab3c4f68b627f762"
+    },
+    {
+      "role": "API / √2-signature",
+      "alias": "SonnetAPI",
+      "sig": "08d3d08d61b55409ec"
+    }
+  ],
+  "issued_jst": "2026-12-17T09:36:40+09:00",
+  "abstract": "This paper presents the MENTE (Measured Entanglement Neural Topology Engine) framework, a dual-signature cryptographic architecture grounded in the mathematical constants φ (golden ratio, 1.6180339887) and √2 (Pythagorean constant, 1.4142135623), whose product φ×√2 ≈ 2.2882456 defines the MENTE coefficient. We describe a 2-day IBM Quantum spin campaign across the IQ Par+ 18-hole synthetic course using real Heron r2 hardware (ibm_kingston, ibm_fez), producing per-hole FIKU Space-receipt/1 cryptographic receipts anchored to a Merkle-tree Synthetic QPU Receipt. Results show CPUP (CPU-QPU hybrid fidelity) scores between 0.39 and 0.93, with best performance on acoustic and syntactic circuit types. The CRN (Cryptographic Receipt Network) provides device-agnostic provenance for QPU, CPU, mobile, and IoT endpoints.",
+  "chairman_signature": {
+    "sig_phi": "91ab3c4f68b627f762",
+    "sig_sqrt2": "08d3d08d61b55409ec",
+    "product": 2.2882456,
+    "chairman_hash": "19fd494e1b77ca9be6",
+    "formula": "φ × √2 = MENTE",
+    "phi": 1.6180339887,
+    "sqrt2": 1.4142135623,
+    "mente": 2.2882456
+  },
+  "qpu_campaign": {
+    "hardware": [
+      "ibm_kingston (Heron r2, 156q)",
+      "ibm_fez (Heron r2, 156q)"
+    ],
+    "holes": 18,
+    "par": 72,
+    "shots": 1024,
+    "ru_used": 0.84,
+    "d1_holes": 18,
+    "d2_holes": 10,
+    "synth_root": "2fbcd0e4326d85cc0b",
+    "dsig": {
+      "sig1": "91ab3c4f68b627f762",
+      "sig2": "08d3d08d61b55409ec",
+      "product": 2.2882456
+    },
+    "top3_cpup": [
+      [
+        12,
+        0.930743
+      ],
+      [
+        5,
+        0.905029
+      ],
+      [
+        7,
+        0.886437
+      ]
+    ]
+  },
+  "references": [
+    {
+      "id": "ref_preskill2018",
+      "type": "arxiv",
+      "authors": [
+        "Preskill, J."
+      ],
+      "year": 2018,
+      "title": "Quantum Computing in the NISQ Era and Beyond",
+      "journal": "Quantum",
+      "volume": 2,
+      "pages": 79,
+      "doi": "10.22331/q-2018-08-06-79",
+      "arxiv": "arXiv:1801.00862"
+    },
+    {
+      "id": "ref_farhi2014",
+      "type": "arxiv",
+      "authors": [
+        "Farhi, E.",
+        "Goldstone, J.",
+        "Gutmann, S."
+      ],
+      "year": 2014,
+      "title": "A Quantum Approximate Optimization Algorithm",
+      "arxiv": "arXiv:1411.4028"
+    },
+    {
+      "id": "ref_IBM_heron2024",
+      "type": "tech_report",
+      "authors": [
+        "IBM Quantum"
+      ],
+      "year": 2024,
+      "title": "IBM Quantum Heron r2 Processor: Technical Specifications",
+      "institution": "IBM Research",
+      "url": "https://quantum.ibm.com"
+    },
+    {
+      "id": "ref_riken2023",
+      "type": "riken",
+      "authors": [
+        "理化学研究所 量子コンピュータ研究センター (RQC-RIKEN)"
+      ],
+      "year": 2023,
+      "title": "国産量子コンピュータ初号機「叡」の開発と実証",
+      "journal": "RIKEN Press Release",
+      "institution": "理化学研究所 (RIKEN)",
+      "note": "令和5年3月27日発表"
+    },
+    {
+      "id": "ref_merkle1979",
+      "type": "phd",
+      "authors": [
+        "Merkle, R. C."
+      ],
+      "year": 1979,
+      "title": "Secrecy, Authentication, and Public Key Systems",
+      "institution": "Stanford University",
+      "note": "Ph.D. dissertation"
+    },
+    {
+      "id": "ref_keccak2011",
+      "type": "standard",
+      "authors": [
+        "Bertoni, G.",
+        "Daemen, J.",
+        "Peeters, M.",
+        "Van Assche, G."
+      ],
+      "year": 2011,
+      "title": "The Keccak Reference",
+      "institution": "STMicroelectronics / NXP Semiconductors",
+      "url": "https://keccak.team/keccak.html"
+    },
+    {
+      "id": "ref_golden_ratio",
+      "type": "textbook",
+      "authors": [
+        "Livio, M."
+      ],
+      "year": 2002,
+      "title": "The Golden Ratio: The Story of Phi, the World's Most Astonishing Number",
+      "publisher": "Broadway Books",
+      "isbn": "0-7679-0816-3"
+    }
+  ],
+  "reference_format": "arXiv (English) / RIKEN format (Japanese)"
+}

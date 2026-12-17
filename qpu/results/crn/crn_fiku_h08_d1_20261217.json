@@ -1,0 +1,48 @@
+{
+  "schema": "CRN-FIKU-receipt/1",
+  "device_type": "fiku",
+  "device_label": "FIKU Space-receipt",
+  "hole": 8,
+  "par": 4,
+  "nq": 5,
+  "shots": 1024,
+  "top_state": "00000",
+  "top_freq": 0.310547,
+  "counts_top5": {
+    "00000": 318,
+    "00001": 107,
+    "00010": 90,
+    "00100": 54,
+    "00011": 52
+  },
+  "job_id": "0fd65dd4884970395f",
+  "claims": [
+    "fiku:schema:Space-receipt/1",
+    "fiku:hole:08",
+    "fiku:par:4",
+    "fiku:top_state:00000",
+    "fiku:freq:0.310547",
+    "fiku:spin_corr:0.606445",
+    "fiku:cpup:0.502476",
+    "fiku:job_id:0fd65dd4884970395f",
+    "fiku:mente:2.2882456",
+    "fiku:ts_jst:20261217T093638",
+    "fiku:phi:1.6180340"
+  ],
+  "claim_leaves": [
+    "fb42dc85147a848e032b7d892588540a",
+    "044b1301839f1679e809760d402f9541",
+    "18ef981820137e138e49451eea912be8",
+    "54c79adeb51da323d7d1ceefd95069ac",
+    "e8474e75a94bcdc11a150c700878591d",
+    "eadf19dd83b266798695227dbde23101",
+    "89a0090c94a0061dc61241ec081e6102",
+    "7c35d4ba80bc681de9fe10ea27ff1af3",
+    "bf0d71256e037308458dae712a0cf89c",
+    "96e4c22c14f8349fd48da5440c7cfd68",
+    "b23dfd725bc8037c17ab8e3379dddba6"
+  ],
+  "crn_root": "0576c125a08b2920a2f5ea568efb6c0d",
+  "mente_coeff": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:38+09:00"
+}

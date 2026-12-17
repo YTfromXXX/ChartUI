@@ -1,0 +1,40 @@
+{
+  "schema": "FIKUPairingDriver/elevator/1",
+  "protocol": "elevator",
+  "pair_id": "8cc920d43818538a",
+  "lang_a": "ja",
+  "lang_b": "zh",
+  "similarity": 0.8131,
+  "direction": "DOWN",
+  "door_message": "[エレベーター扉開] Japanese ⟷ Chinese | Direction: DOWN | Similarity: 0.8131",
+  "phi_steps": [
+    {
+      "step": "door_open",
+      "t_phi": 0.618
+    },
+    {
+      "step": "board",
+      "t_phi": 1.2361
+    },
+    {
+      "step": "select_floor",
+      "t_phi": 1.8541
+    },
+    {
+      "step": "ascend",
+      "t_phi": 2.4721
+    },
+    {
+      "step": "arrive",
+      "t_phi": 3.0902
+    },
+    {
+      "step": "door_close",
+      "t_phi": 3.7082
+    }
+  ],
+  "threshold": 0.75,
+  "passed": true,
+  "mente": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:45+09:00"
+}

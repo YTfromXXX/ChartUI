@@ -1,0 +1,546 @@
+{
+  "mode": "sim",
+  "count": 18,
+  "holes": [
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 1,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "0010",
+      "top_freq": 0.076172,
+      "counts_top5": {
+        "0010": 39,
+        "1010": 37,
+        "0110": 37,
+        "1101": 35,
+        "0000": 35
+      },
+      "job_id": "sim_01_093828",
+      "crn_root": "bb514a0ec3803ba203214d8664603c9b",
+      "claims": [
+        "hole:01",
+        "par:4",
+        "mode:sim",
+        "top_state:0010",
+        "freq:0.076172",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_01_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 2,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "0010",
+      "top_freq": 0.070312,
+      "counts_top5": {
+        "0010": 36,
+        "1101": 36,
+        "1000": 36,
+        "1001": 35,
+        "1111": 34
+      },
+      "job_id": "sim_02_093828",
+      "crn_root": "1b318ca0f6b61a76ec6cf95320ef3eff",
+      "claims": [
+        "hole:02",
+        "par:5",
+        "mode:sim",
+        "top_state:0010",
+        "freq:0.070312",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_02_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 3,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "1011",
+      "top_freq": 0.078125,
+      "counts_top5": {
+        "1011": 40,
+        "0001": 38,
+        "0100": 37,
+        "1010": 37,
+        "1000": 36
+      },
+      "job_id": "sim_03_093828",
+      "crn_root": "65f590df27a0475e04dde0c09edc7587",
+      "claims": [
+        "hole:03",
+        "par:4",
+        "mode:sim",
+        "top_state:1011",
+        "freq:0.078125",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_03_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 4,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "0100",
+      "top_freq": 0.089844,
+      "counts_top5": {
+        "0100": 46,
+        "0001": 40,
+        "1110": 38,
+        "1001": 37,
+        "0101": 37
+      },
+      "job_id": "sim_04_093828",
+      "crn_root": "2b5aca3c2e4730629d2586589a3fe945",
+      "claims": [
+        "hole:04",
+        "par:5",
+        "mode:sim",
+        "top_state:0100",
+        "freq:0.089844",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_04_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 5,
+      "par": 3,
+      "mode": "sim",
+      "top_state": "0111",
+      "top_freq": 0.082031,
+      "counts_top5": {
+        "0111": 42,
+        "1100": 40,
+        "0110": 40,
+        "1101": 37,
+        "0001": 36
+      },
+      "job_id": "sim_05_093828",
+      "crn_root": "da1d980dde6b463fd00d1fc36833ba53",
+      "claims": [
+        "hole:05",
+        "par:3",
+        "mode:sim",
+        "top_state:0111",
+        "freq:0.082031",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_05_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 6,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "0010",
+      "top_freq": 0.078125,
+      "counts_top5": {
+        "0010": 40,
+        "1010": 39,
+        "0000": 37,
+        "1001": 35,
+        "0101": 34
+      },
+      "job_id": "sim_06_093828",
+      "crn_root": "9bf0508ebc5673fef79edfacf7845d68",
+      "claims": [
+        "hole:06",
+        "par:4",
+        "mode:sim",
+        "top_state:0010",
+        "freq:0.078125",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_06_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 7,
+      "par": 3,
+      "mode": "sim",
+      "top_state": "11",
+      "top_freq": 0.507812,
+      "counts_top5": {
+        "11": 260,
+        "00": 252
+      },
+      "job_id": "sim_07_093828",
+      "crn_root": "67e06a423db49675d92ed3353687519f",
+      "claims": [
+        "hole:07",
+        "par:3",
+        "mode:sim",
+        "top_state:11",
+        "freq:0.507812",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_07_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 8,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "00",
+      "top_freq": 0.507812,
+      "counts_top5": {
+        "00": 260,
+        "11": 252
+      },
+      "job_id": "sim_08_093828",
+      "crn_root": "03c47143904faf4347009478c23cb57f",
+      "claims": [
+        "hole:08",
+        "par:4",
+        "mode:sim",
+        "top_state:00",
+        "freq:0.507812",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_08_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 9,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "11",
+      "top_freq": 0.519531,
+      "counts_top5": {
+        "11": 266,
+        "00": 246
+      },
+      "job_id": "sim_09_093828",
+      "crn_root": "0691f7e79fac57f2f9237ee6f30d182d",
+      "claims": [
+        "hole:09",
+        "par:5",
+        "mode:sim",
+        "top_state:11",
+        "freq:0.519531",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_09_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 10,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "11",
+      "top_freq": 0.505859,
+      "counts_top5": {
+        "11": 259,
+        "00": 253
+      },
+      "job_id": "sim_10_093828",
+      "crn_root": "ef6d5564d4f79933ecfc180032d7f00c",
+      "claims": [
+        "hole:10",
+        "par:4",
+        "mode:sim",
+        "top_state:11",
+        "freq:0.505859",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_10_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 11,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "11",
+      "top_freq": 0.544922,
+      "counts_top5": {
+        "11": 279,
+        "00": 233
+      },
+      "job_id": "sim_11_093828",
+      "crn_root": "70539f1f47fc3e4750e97c9c25240460",
+      "claims": [
+        "hole:11",
+        "par:5",
+        "mode:sim",
+        "top_state:11",
+        "freq:0.544922",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_11_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 12,
+      "par": 3,
+      "mode": "sim",
+      "top_state": "11",
+      "top_freq": 0.509766,
+      "counts_top5": {
+        "11": 261,
+        "00": 251
+      },
+      "job_id": "sim_12_093828",
+      "crn_root": "cf61a1bb060bfc739c3ec2843c839033",
+      "claims": [
+        "hole:12",
+        "par:3",
+        "mode:sim",
+        "top_state:11",
+        "freq:0.509766",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_12_093828",
+        "ts_jst:20261217T093828",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:28+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 13,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "111",
+      "top_freq": 0.517578,
+      "counts_top5": {
+        "111": 265,
+        "000": 247
+      },
+      "job_id": "sim_13_093829",
+      "crn_root": "09a6e9eb22542641c7e8ec4695ed051d",
+      "claims": [
+        "hole:13",
+        "par:4",
+        "mode:sim",
+        "top_state:111",
+        "freq:0.517578",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_13_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 14,
+      "par": 4,
+      "mode": "sim",
+      "top_state": "000",
+      "top_freq": 0.527344,
+      "counts_top5": {
+        "000": 270,
+        "111": 242
+      },
+      "job_id": "sim_14_093829",
+      "crn_root": "2f9daa9f66789385e2d3a6bcefbc0bde",
+      "claims": [
+        "hole:14",
+        "par:4",
+        "mode:sim",
+        "top_state:000",
+        "freq:0.527344",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_14_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 15,
+      "par": 3,
+      "mode": "sim",
+      "top_state": "000",
+      "top_freq": 0.544922,
+      "counts_top5": {
+        "000": 279,
+        "111": 233
+      },
+      "job_id": "sim_15_093829",
+      "crn_root": "bff7da13f52e14397a2cba26e02556d3",
+      "claims": [
+        "hole:15",
+        "par:3",
+        "mode:sim",
+        "top_state:000",
+        "freq:0.544922",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_15_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 16,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "111",
+      "top_freq": 0.501953,
+      "counts_top5": {
+        "111": 257,
+        "000": 255
+      },
+      "job_id": "sim_16_093829",
+      "crn_root": "cd29a004d779f62520694e54b23e339e",
+      "claims": [
+        "hole:16",
+        "par:5",
+        "mode:sim",
+        "top_state:111",
+        "freq:0.501953",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_16_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 17,
+      "par": 3,
+      "mode": "sim",
+      "top_state": "111",
+      "top_freq": 0.503906,
+      "counts_top5": {
+        "111": 258,
+        "000": 254
+      },
+      "job_id": "sim_17_093829",
+      "crn_root": "c77bb944a63c33d2d3ddd9a80fd088c1",
+      "claims": [
+        "hole:17",
+        "par:3",
+        "mode:sim",
+        "top_state:111",
+        "freq:0.503906",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_17_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    },
+    {
+      "schema": "CRN-Space-receipt/1-MCK",
+      "device_type": "motorcycle_kit",
+      "hole": 18,
+      "par": 5,
+      "mode": "sim",
+      "top_state": "000",
+      "top_freq": 0.515625,
+      "counts_top5": {
+        "000": 264,
+        "111": 248
+      },
+      "job_id": "sim_18_093829",
+      "crn_root": "2eb072d8d9917ebd4f4fc334364bc0c5",
+      "claims": [
+        "hole:18",
+        "par:5",
+        "mode:sim",
+        "top_state:000",
+        "freq:0.515625",
+        "shots:512",
+        "mente:2.2882456",
+        "device:motorcycle_kit",
+        "job_id:sim_18_093829",
+        "ts_jst:20261217T093829",
+        "phi:1.6180340"
+      ],
+      "issued_jst": "2026-12-17T09:38:29+09:00"
+    }
+  ]
+}

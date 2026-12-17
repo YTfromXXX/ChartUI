@@ -1,0 +1,12 @@
+{
+  "schema": "FIKUPairingDriver/waiting_room/1",
+  "protocol": "waiting_room",
+  "lang_a": "ja",
+  "lang_b": "ar",
+  "similarity": 0.4191,
+  "message": "待合室: similarity in transition zone, monitoring...",
+  "elevator_threshold": 0.75,
+  "escalator_threshold": 0.4,
+  "mente": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:45+09:00"
+}

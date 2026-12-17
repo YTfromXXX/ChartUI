@@ -1,0 +1,48 @@
+{
+  "schema": "CRN-CPU-receipt/1",
+  "device_type": "cpu",
+  "device_label": "Classical CPU Sim",
+  "hole": 1,
+  "par": 4,
+  "nq": 5,
+  "shots": 4096,
+  "top_state": "00000",
+  "top_freq": 0.315186,
+  "counts_top5": {
+    "00000": 1291,
+    "00001": 512,
+    "00010": 319,
+    "00011": 230,
+    "00100": 189
+  },
+  "job_id": "db9637bb77adbc22cf",
+  "claims": [
+    "crn:schema:1",
+    "crn:device:cpu",
+    "crn:hole:01",
+    "crn:par:4",
+    "crn:top_state:00000",
+    "crn:freq:0.315186",
+    "crn:shots:4096",
+    "crn:job_id:db9637bb77adbc22cf",
+    "crn:mente:2.2882456",
+    "crn:ts_jst:20261217T093638",
+    "crn:latency_ms:50"
+  ],
+  "claim_leaves": [
+    "d9777246b79ae77d8818bfce6e3031a0",
+    "cadfaa3b404904d668dfdd3b9453587a",
+    "11fb41f88e8e0cf130d1a6e0c0f9a38a",
+    "6c0285ff07c4f6180baf156d0a2c06b0",
+    "28d6a40ccc433daa69b41ecc40fa952b",
+    "2a2969896eab17d7c1f110693568aaf2",
+    "5ed8e035b549cb1f6f4b1f41465a3dd8",
+    "2f75b9819060f39f15d552b6ba6d0b35",
+    "59928bc762ed50f744afd1a64803298f",
+    "52b6269b8430ea12b2915a427ec09dee",
+    "a30fc0dcc4f92f4f4afc8d3436398c76"
+  ],
+  "crn_root": "b13f04578ac31aa427a4302e37b20401",
+  "mente_coeff": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:38+09:00"
+}

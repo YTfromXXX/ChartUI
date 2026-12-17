@@ -1,0 +1,48 @@
+{
+  "schema": "CRN-MCK-receipt/1",
+  "device_type": "mck",
+  "device_label": "Motorcycle Kit",
+  "hole": 8,
+  "par": 4,
+  "nq": 4,
+  "shots": 512,
+  "top_state": "0000",
+  "top_freq": 0.375,
+  "counts_top5": {
+    "0000": 192,
+    "0001": 74,
+    "0011": 37,
+    "0100": 36,
+    "0010": 35
+  },
+  "job_id": "959b4928d919a448ea",
+  "claims": [
+    "crn:schema:1",
+    "crn:device:mck",
+    "crn:hole:08",
+    "crn:par:4",
+    "crn:top_state:0000",
+    "crn:freq:0.375",
+    "crn:shots:512",
+    "crn:job_id:959b4928d919a448ea",
+    "crn:mente:2.2882456",
+    "crn:ts_jst:20261217T093638",
+    "crn:latency_ms:1200"
+  ],
+  "claim_leaves": [
+    "d9777246b79ae77d8818bfce6e3031a0",
+    "cc74db4c1eb51e4ea7d3bdd656d2e200",
+    "d113878f22e3840966ce084abac9b8c1",
+    "6c0285ff07c4f6180baf156d0a2c06b0",
+    "c78124568579b7b5e4981bff792208b7",
+    "1a4c18532bfc708fd3a63ac669260bf1",
+    "04a0098f1233f5139688735643bef45e",
+    "aa52a09a1776a4e08fb67529498c5843",
+    "59928bc762ed50f744afd1a64803298f",
+    "52b6269b8430ea12b2915a427ec09dee",
+    "be8f6e1a3963d22544671ffcb961cfb1"
+  ],
+  "crn_root": "80893d3d4f8a4fdf3cc0ec74526213f4",
+  "mente_coeff": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:38+09:00"
+}
