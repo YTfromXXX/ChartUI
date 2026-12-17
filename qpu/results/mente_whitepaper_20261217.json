@@ -7,21 +7,21 @@
     {
       "role": "Chairman / φ-signature",
       "alias": "YTfromXXX",
-      "sig": "91ab3c4f68b627f762"
+      "sig": "f5c8af204c54632de3"
     },
     {
       "role": "API / √2-signature",
       "alias": "SonnetAPI",
-      "sig": "08d3d08d61b55409ec"
+      "sig": "bac6ab1cbd38fe825e"
     }
   ],
-  "issued_jst": "2026-12-17T09:36:40+09:00",
+  "issued_jst": "2026-12-17T09:56:43+09:00",
   "abstract": "This paper presents the MENTE (Measured Entanglement Neural Topology Engine) framework, a dual-signature cryptographic architecture grounded in the mathematical constants φ (golden ratio, 1.6180339887) and √2 (Pythagorean constant, 1.4142135623), whose product φ×√2 ≈ 2.2882456 defines the MENTE coefficient. We describe a 2-day IBM Quantum spin campaign across the IQ Par+ 18-hole synthetic course using real Heron r2 hardware (ibm_kingston, ibm_fez), producing per-hole FIKU Space-receipt/1 cryptographic receipts anchored to a Merkle-tree Synthetic QPU Receipt. Results show CPUP (CPU-QPU hybrid fidelity) scores between 0.39 and 0.93, with best performance on acoustic and syntactic circuit types. The CRN (Cryptographic Receipt Network) provides device-agnostic provenance for QPU, CPU, mobile, and IoT endpoints.",
   "chairman_signature": {
-    "sig_phi": "91ab3c4f68b627f762",
-    "sig_sqrt2": "08d3d08d61b55409ec",
+    "sig_phi": "f5c8af204c54632de3",
+    "sig_sqrt2": "bac6ab1cbd38fe825e",
     "product": 2.2882456,
-    "chairman_hash": "19fd494e1b77ca9be6",
+    "chairman_hash": "992647c60943a04b3f",
     "formula": "φ × √2 = MENTE",
     "phi": 1.6180339887,
     "sqrt2": 1.4142135623,
@@ -35,13 +35,13 @@
     "holes": 18,
     "par": 72,
     "shots": 1024,
-    "ru_used": 0.84,
+    "ru_used": 1.08,
     "d1_holes": 18,
-    "d2_holes": 10,
-    "synth_root": "2fbcd0e4326d85cc0b",
+    "d2_holes": 18,
+    "synth_root": "97dd13079759dcef38",
     "dsig": {
-      "sig1": "91ab3c4f68b627f762",
-      "sig2": "08d3d08d61b55409ec",
+      "sig1": "f5c8af204c54632de3",
+      "sig2": "bac6ab1cbd38fe825e",
       "product": 2.2882456
     },
     "top3_cpup": [
