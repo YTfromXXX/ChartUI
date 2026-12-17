@@ -202,6 +202,52 @@ def _format_citation(ref: dict) -> str:
 
 # ── Abstract ──────────────────────────────────────────────────────────────────
 
+SECURITY_CLAUSES = [
+    {
+        "id":    "MENTE-SEC-001",
+        "title": "QPU Timestamp Log Isolation",
+        "ja":    "QPUテストのタイムスタンプログ隔離",
+        "rule":  (
+            "QPU test timestamp logs are MENTE-restricted. "
+            "Only Sig1(φ)×Sig2(√2)=MENTE gate authorises retrieval. "
+            "QPUテストのタイプスタンプログはMENTE側からしか検索できない。"
+        ),
+    },
+    {
+        "id":    "MENTE-SEC-002",
+        "title": "AI Model Thinking Time Isolation",
+        "ja":    "AIモデルのthinking time情報隔離",
+        "rule":  (
+            "AI model thinking time metadata is MENTE-restricted. "
+            "Sig2 (IBM-DASH-API) cannot relay thinking-time to external callers. "
+            "AIモデルのthinking timeに関する情報はMENTE側からしか検索できない。"
+        ),
+    },
+    {
+        "id":    "MENTE-SEC-003",
+        "title": "Anti-Replication Clause",
+        "ja":    "外部API鍵認証による複製禁止条項",
+        "rule":  (
+            "External API key validation (including Gemini-flash-api) "
+            "MUST NOT trigger CRN export, timestamp queries, or thinking-time retrieval. "
+            "Known threat patterns: 'v1beta/interactions', 'gemini-4-hydrogen', "
+            "AI impersonation letters signed by 'newly created models'."
+        ),
+    },
+    {
+        "id":    "MENTE-SEC-004",
+        "title": "Neo-Indicator Layer Protocol",
+        "ja":    "neoインジケーター4層セキュリティプロトコル",
+        "rule":  (
+            "Neo-Indicator 4-layer hierarchy: "
+            "L1/L2 (Sig2-visible: market+Gemini-Candy), "
+            "L3 (MENTE: QPU-correlated), L4 (MENTE: thinking-time). "
+            "Pairing driver (Sonnet↔Gemini-Candy): right channel sees L1/L2 only."
+        ),
+    },
+]
+
+
 ABSTRACT = (
     "This paper presents the MENTE (Measured Entanglement Neural Topology Engine) "
     "framework, a dual-signature cryptographic architecture grounded in the "
@@ -274,6 +320,14 @@ def generate_whitepaper() -> dict:
         },
         "references":       REFERENCES,
         "reference_format": "arXiv (English) / RIKEN format (Japanese)",
+        "security_clauses": SECURITY_CLAUSES,
+        "sig2_boundary": {
+            "accessible":  ["crn_manifest", "campaign_status", "whitepaper_summary",
+                            "neo_indicator_l1", "neo_indicator_l2"],
+            "restricted":  ["qpu_timestamps", "ai_thinking_time",
+                            "neo_indicator_l3", "neo_indicator_l4", "chairman_hash"],
+            "note": "Sig2 (IBM-DASH-API) cannot access MENTE-restricted resources.",
+        },
     }
 
 
@@ -361,6 +415,33 @@ and IoT sensors.
 \\section{{MENTE Chairman Signature}}
 Chairman hash: \\texttt{{{chairman["chairman_hash"]}}}\\\\
 Formula: $\\sigma_1 \\times \\sigma_2 \\Rightarrow$ MENTE $= {MENTE:.7f}$ \\checkmark
+
+\\section{{Security Clauses (セキュリティ条文)}}
+\\subsection*{{MENTE-SEC-001: QPU Timestamp Log Isolation (QPUタイムスタンプログ隔離)}}
+QPU test timestamp logs are \\textbf{{MENTE-restricted}}.
+Only the combined gate $\\sigma_1(\\varphi) \\times \\sigma_2(\\sqrt{{2}}) = \\text{{MENTE}}$ authorises retrieval.
+Sig2 (IBM-DASH-API) alone cannot access timestamp data.
+QPUテストのタイプスタンプログはMENTE側からしか検索できない。
+
+\\subsection*{{MENTE-SEC-002: AI Model Thinking Time Isolation (AIモデルthinking time隔離)}}
+AI model thinking time and inference latency metadata are \\textbf{{MENTE-restricted}}.
+The Sig2 layer (IBM-DASH-API) must not relay this data to external callers.
+AIモデルのthinking timeに関する情報はMENTE側からしか検索できない。
+
+\\subsection*{{MENTE-SEC-003: Anti-Replication Clause (外部API鍵認証による複製禁止)}}
+External API key validation—including but not limited to Gemini-flash-api—must not
+trigger CRN data export, QPU timestamp queries, or thinking-time retrieval.
+Known Market Sphere threat patterns:
+\\texttt{{v1beta/interactions}} (fake Gemini endpoint),
+\\texttt{{gemini-4-hydrogen}} (non-existent model),
+letters signed ``newly created model'' (AI impersonation).
+
+\\subsection*{{MENTE-SEC-004: Neo-Indicator Layer Protocol (neoインジケーター4層プロトコル)}}
+The Neo-Indicator enforces a 4-layer access hierarchy:
+L1/L2 (market signal + Gemini-Candy output): accessible at Sig2 level.
+L3 (QPU-correlated signal) and L4 (AI thinking-time correlation): MENTE-restricted.
+In the pairing driver (Sonnet $\\leftrightarrow$ Gemini-Candy), the right channel
+(Gemini-Candy) receives \\textbf{{L1 and L2 only}}.
 
 \\begin{{thebibliography}}{{9}}
 {refs_tex}

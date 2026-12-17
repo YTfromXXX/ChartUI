@@ -134,23 +134,28 @@ def api_whitepaper() -> dict:
 # ── CRN manifest endpoint ─────────────────────────────────────────────────────
 
 def api_crn_manifest() -> dict:
-    files = sorted(RESULTS_DIR.glob("crn_*.json"))
+    crn_dir = RESULTS_DIR / "crn"
+    files   = sorted(crn_dir.glob("crn_*.json")) if crn_dir.exists() else []
     manifest = []
     for f in files:
         d = _load_json(f)
         if d:
             manifest.append({
-                "file":        f.name,
-                "device":      d.get("device_type"),
-                "crn_root":    d.get("crn_root"),
-                "issued_jst":  d.get("issued_jst"),
+                "file":       f.name,
+                "device":     d.get("device_type"),
+                "hole":       d.get("hole"),
+                "day":        d.get("day"),
+                "crn_root":   d.get("crn_root"),
+                "issued_jst": d.get("issued_jst"),
             })
     return {
-        "api":          "IBM-DASH-API",
-        "action":       "crn_manifest",
-        "total":        len(manifest),
-        "issued_jst":   _now_jst(),
-        "entries":      manifest,
+        "api":        "IBM-DASH-API",
+        "sig2_layer": True,
+        "sig2_note":  "CRN manifest accessible at Sig2 layer. QPU timestamps + thinking time are MENTE-restricted.",
+        "action":     "crn_manifest",
+        "total":      len(manifest),
+        "issued_jst": _now_jst(),
+        "entries":    manifest,
     }
 
 
