@@ -64,30 +64,46 @@ MODEL_CATALOG = {
         "seat":     "driver",
     },
     "gemini_candy": {
-        "display":  "Gemini-Candy",
-        "model_id": "gemini-flash-2.0",
-        "color":    "#69f0ae",
-        "role":     "External LLM",
-        "sig":      "external",
-        "coeff":    1.0,
-        "api_env":  "GEMINI_FLASH_API_KEY",
+        "display":   "Gemini-Candy",
+        "model_id":  "gemini-2.0-flash",
+        "color":     "#69f0ae",
+        "role":      "External LLM",
+        "sig":       "external",
+        "coeff":     1.0,
+        "api_env":   "GEMINI_FLASH_API_KEY",
         "api_default": "placeholder",
+        "base_url":  "https://generativelanguage.googleapis.com/v1beta/openai/",
         "max_layer": 2,          # MENTE-SEC-003/004: max L2
-        "in_car":   False,
-        "seat":     None,
+        "in_car":    False,
+        "seat":      None,
     },
     "luna": {
-        "display":  "Luna",
-        "model_id": "gpt-4o",
-        "color":    "#e0e0e0",
-        "role":     "External LLM",
-        "sig":      "external",
-        "coeff":    1.0,
-        "api_env":  "OPENAI_API_KEY",
+        "display":   "Luna",
+        "model_id":  "gpt-4o",
+        "color":     "#e0e0e0",
+        "role":      "External LLM",
+        "sig":       "external",
+        "coeff":     1.0,
+        "api_env":   "OPENAI_API_KEY",
         "api_default": "placeholder",
-        "max_layer": 2,          # same restriction
-        "in_car":   False,
-        "seat":     None,
+        "base_url":  "https://api.openai.com/v1",
+        "max_layer": 2,          # MENTE-SEC-003/004: max L2
+        "in_car":    False,
+        "seat":      None,
+    },
+    "deepseek": {
+        "display":   "DeepSeek",
+        "model_id":  "deepseek-chat",
+        "color":     "#ef5350",
+        "role":      "External LLM",
+        "sig":       "external",
+        "coeff":     1.0,
+        "api_env":   "DEEPSEEK_API_KEY",
+        "api_default": "placeholder",
+        "base_url":  "https://api.deepseek.com",
+        "max_layer": 2,          # MENTE-SEC-003/004: max L2
+        "in_car":    False,
+        "seat":      None,
     },
     "opus": {
         "display":  "Opus",
@@ -148,12 +164,16 @@ class ElevatorConfig:
     def _detect_tier(self, key: str) -> int:
         if not key or key.lower() == "placeholder":
             return 0
-        if key.startswith("AIza"):      # Gemini pattern
-            return 2
-        if key.startswith("sk-"):       # OpenAI pattern
-            return 2
-        if key.startswith("4Fle") or key.startswith("ALMH"):  # IBM MENTE
-            return 4
+        if key.startswith("AIza"):
+            return 2                                # Gemini固有プレフィックス
+        if key.startswith("4Fle") or key.startswith("ALMH"):
+            return 4                                # IBM MENTE
+        if key.startswith("sk-"):
+            # sk- はOpenAIとDeepSeekが共有 → api_env名で識別
+            env_name = MODEL_CATALOG.get(self.model_key, {}).get("api_env", "")
+            if "DEEPSEEK" in env_name.upper():
+                return 2                            # DeepSeek standard
+            return 2                                # OpenAI standard
         return 1
 
     def to_dict(self) -> dict:
