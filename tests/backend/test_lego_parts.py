@@ -971,12 +971,15 @@ def test_unitpack_life_units_and_signed_manifest():
     assert up.step(up.step(blinker)) == blinker != up.step(blinker) and up.step(block) == block and g == glider
     m = up.manifest()
     es = m["entries"]
+    fw = _mod("flavorwheel")
     assert m["count"] == 270 and len(es) == 270 and {e["sigil"] for e in es} == set(range(1, 73)) and len({e["unit"] for e in es}) == 18
-    assert sum(e["kind"] == "flower" for e in es) == 135 and sum(e["kind"] == "hair" for e in es) == 135
+    assert sum(e["kind"] == "flower" for e in es) == 120 and sum(e["kind"] == "herb" for e in es) == 150
+    assert len({e["name"] for e in es}) == 270 and all(e["sigil_name"] == fw.LEAVES[e["sigil"] - 1] and e["name"].startswith(e["sigil_name"] + ".") for e in es)
+    assert {tuple(e["cell"]) for e in es} == {(x, y) for x in range(8) for y in range(6)}
     assert all(len(e["pop"]) == 17 and len(e["mente"]) == 8 and e["mv"].startswith("mv1:") and len(e["mv"]) == 20 for e in es)
     assert sum(m["fates"].values()) == 270 and m["ran_on_hardware"] is False
     assert m["entries_digest"] == up.manifest()["entries_digest"]
-    assert m["entries_digest"] == "234c219821a94426a77a262e0f11071ea86610000a4bd6a978affb55bd3cb86e"
+    assert m["entries_digest"] == "633b8d0c36e79047a45ccb159d7eac4c8f6503ab419d1823d671cd42b04ac6d1"
     sigma2 = pytest.importorskip("ppc_sdk.sigma2")
     pytest.importorskip("cryptography")
     k, other = sigma2.generate(), sigma2.generate()
@@ -990,3 +993,45 @@ def test_unitpack_life_units_and_signed_manifest():
         up.verify(dict(s, entries=es2))
     with pytest.raises(ValueError):
         up.verify(s, {other.id})
+
+
+def test_flavorwheel_has_72_leaves_matching_the_sigil_slots():
+    fw = _mod("flavorwheel")
+    assert len(fw.LEAVES) == 72 == len(set(fw.LEAVES)) and fw.sigil_name(1) == "mimosa" and fw.sigil_name(72) == "tabasco"
+    assert {f: sum(fw.FAMILY[w] == f for w in fw.LEAVES) for f in fw.WHEEL} == {"SWEET": 19, "SOUR": 15, "BITTER": 20, "SPICY": 18}
+    assert len(fw.BOTANICAL) == 18 and set(fw.BOTANICAL) <= set(fw.LEAVES)
+    for bad in (0, 73):
+        with pytest.raises(ValueError):
+            fw.sigil_name(bad)
+
+
+def test_seedgrid_commitments_keep_titles_out_of_public_data():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sg, up = _mod("seedgrid"), _mod("unitpack")
+    grid = [[[f"seed-{x}-{y}"] for x in range(8)] for y in range(6)]
+    grid[0][1] = None
+    grid[2][3] = ["alpha", "beta"]
+    sec, other = b"s" * 32, b"t" * 32
+    cs = sg.commitments(grid, sec)
+    assert cs[(1, 0)] is None and sum(v is not None for v in cs.values()) == 47 and cs == sg.commitments(grid, sec) != sg.commitments(grid, other)
+    assert sg.opens(sec, 3, 2, "alpha & beta", cs[(3, 2)]) and not sg.opens(sec, 3, 2, "alpha", cs[(3, 2)]) and not sg.opens(other, 3, 2, "alpha & beta", cs[(3, 2)])
+    pub = sg.public_grid(grid, sec)
+    assert len(pub) == 48 and "seed-" not in str(pub) and "alpha" not in str(pub)
+    m = up.manifest(seeds=cs)
+    assert "seed-" not in str(m) and all(e["seed_commit"] == cs[tuple(e["cell"])] for e in m["entries"])
+    priv = sg.private_pack(m, grid)
+    assert priv["private"] and priv["entries"][0]["seed_title"] == "seed-0-0" and "seed_title" not in m["entries"][0]
+    assert any(e["seed_title"] is None for e in priv["entries"])                     # the blank cell
+    for bad in ([[None] * 8] * 5, [[None] * 7] * 6):
+        with pytest.raises(ValueError):
+            sg.commitments(bad, sec)
+    with pytest.raises(ValueError):
+        sg.blinder(b"short", 0, 0, "x")
+    f = Path(__file__).resolve().parents[2] / "docs/unitpack/unitpack-2.json"           # the committed public pack
+    pk = _json.loads(f.read_text(encoding="utf-8"))
+    assert pk["format"] == "unitpack/2" and pk["count"] == 270 and not any("seed_title" in e for e in pk["entries"])
+    blank = [e for e in pk["entries"] if e["cell"] == [1, 0]]
+    assert len(blank) == 6 and all(e["seed_commit"] is None for e in blank) and sum(e["seed_commit"] is None for e in pk["entries"]) == 6    # only the blank cell has no commitment
+    import hashlib
+    assert hashlib.sha256(up.canon(pk["entries"])).hexdigest() == pk["entries_digest"]

@@ -1,19 +1,24 @@
-"""unitpack/1: 270 Game-of-Life "unit" entries (18 botanical units x 15 rounds, each combined with one of 72 numbered sigil slots), as a signed distribution manifest.
+"""unitpack/2: 270 Game-of-Life circuits (18 botanical units x 15 rounds), each combined with one of 72 sigil slots and placed on a cell of the 6 x 8 seed grid; a signable manifest.
+
+Names: the 72 sigil slots are the 72 leaf words of the flavour wheel (flavorwheel.py), and a circuit is named "<leaf>.<unit>.<round>". The 18 units are 18 of those wheel words (blossom and herb words).
+Seed titles for the grid cells are product names and stay private: a public pack has only each cell's commitment (`seed_commit`, see seedgrid.py).
 
 Each entry is a classical 8x8 torus Game of Life run for 16 generations from a seed derived from (unit, sigil, round). The final grid gives one MENTE coefficient per row
 (live cells / 8, in permille), so an entry is an 8-cell vector in the layout "life-unit" (64 qubits as 8 cells of 8) with the usual `mv1:` fingerprint.
 Nothing here is encryption and nothing is quantum: no secrecy and no quantum-security claim is made (an XOR keystream is not a cipher we use). Sigils are numbers 1..72 only.
-Species: 9 flowers and 9 hair-care botanicals chosen from general knowledge, NOT researched from sources, no product or health claims; replace them with your own list.
 The "backend" field only records the name found in docs/qpu_campaign/campaign_config.json; the pack runs nothing on any device.
 """
 import hashlib
 import json
 from pathlib import Path
 
-FORMAT, DOMAIN = "unitpack/1", b"unitpack/1 sigma2\x00"
-FLOWERS = ("rose", "jasmine", "lavender", "chamomile", "sakura", "lotus", "marigold", "ylang-ylang", "osmanthus")
-HAIR = ("rosemary", "nettle", "amla", "fenugreek", "aloe vera", "horsetail", "bhringraj", "henna", "hibiscus")
-UNITS = tuple((f"unit{i + 1:02d}", s, "flower" if i < 9 else "hair") for i, s in enumerate(FLOWERS + HAIR))
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import flavorwheel as FW  # noqa: E402
+
+FORMAT, DOMAIN = "unitpack/2", b"unitpack/2 sigma2\x00"
+UNITS = tuple((f"unit{i + 1:02d}", s, "flower" if i < 8 else "herb") for i, s in enumerate(FW.BOTANICAL))
 SIGILS, ROUNDS, GENS, N = 72, 15, 16, 8
 
 
@@ -42,8 +47,8 @@ def entry(k: int) -> dict:
         g = step(g)
         pops.append(bin(g).count("1"))
     mente = [bin((g >> (r * N)) & 0xFF).count("1") * 1000 // N for r in range(N)]
-    return {"n": k + 1, "unit": unit, "species": species, "kind": kind, "sigil": sigil, "round": rnd, "seed": f"{seed:016x}", "pop": pops, "final": f"{g:016x}",
-            "mente": mente, "fate": "extinct" if g == 0 else ("still" if step(g) == g else "active")}
+    return {"n": k + 1, "name": f"{FW.sigil_name(sigil)}.{unit}.{rnd:02d}", "unit": unit, "species": species, "kind": kind, "sigil": sigil, "sigil_name": FW.sigil_name(sigil),
+            "round": rnd, "cell": [k % 8, (k // 8) % 6], "seed": f"{seed:016x}", "pop": pops, "final": f"{g:016x}", "mente": mente, "fate": "extinct" if g == 0 else ("still" if step(g) == g else "active")}
 
 
 def entries(count: int = 270) -> list[dict]:
@@ -59,10 +64,13 @@ def fingerprint(e: dict) -> str:
     return L.mente_commit(L.uniform("life-unit", 1, 64, 8), [m / 1000 for m in e["mente"]])
 
 
-def manifest(count: int = 270, backend: str | None = None) -> dict:
+def manifest(count: int = 270, backend: str | None = None, seeds: dict | None = None) -> dict:
+    """seeds: {(x, y): commitment or None} from seedgrid.commitments; without it entries carry no seed_commit."""
     es = entries(count)
     for e in es:
         e["mv"] = fingerprint(e)
+        if seeds is not None:
+            e["seed_commit"] = seeds[tuple(e["cell"])]
     cfg = Path(__file__).resolve().parents[2] / "docs/qpu_campaign/campaign_config.json"
     backend = backend or json.loads(cfg.read_text(encoding="utf-8")).get("qpu_backend", "")
     stats = {f: sum(e["fate"] == f for e in es) for f in ("extinct", "still", "active")}
@@ -91,7 +99,20 @@ def verify(m: dict, trusted: set[str] | None = None) -> str:
 
 
 if __name__ == "__main__":
-    import sys
-    m = manifest()
-    Path(sys.argv[1] if len(sys.argv) > 1 else "unitpack-1.json").write_text(json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    # python3 unitpack.py public.json [private.json]   (reads local/chart_text.json and local/seed_secret.hex when present; creates the secret once)
+    import seedgrid as SG
+    root = Path(__file__).resolve().parents[2] / "local"
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "unitpack-2.json")
+    if (root / "chart_text.json").exists():
+        root.mkdir(exist_ok=True)
+        sec = root / "seed_secret.hex"
+        if not sec.exists():
+            sec.write_text(SG.new_secret().hex())
+        secret, grid = bytes.fromhex(sec.read_text().strip()), json.loads((root / "chart_text.json").read_text(encoding="utf-8"))["grid"]
+        m = manifest(seeds=SG.commitments(grid, secret))
+        if len(sys.argv) > 2:
+            Path(sys.argv[2]).write_text(json.dumps(SG.private_pack(m, grid), ensure_ascii=False, indent=1), encoding="utf-8")
+    else:
+        m = manifest()
+    out.write_text(json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(m["count"], m["fates"], m["entries_digest"])

@@ -229,3 +229,6 @@ __marimo__/
 # Cure-OS runtime directories (generated at runtime, never committed)
 cure_audit/
 cure_certs/
+
+# private local data (names, secrets); never committed
+local/
