@@ -1035,3 +1035,32 @@ def test_seedgrid_commitments_keep_titles_out_of_public_data():
     assert len(blank) == 6 and all(e["seed_commit"] is None for e in blank) and sum(e["seed_commit"] is None for e in pk["entries"]) == 6    # only the blank cell has no commitment
     import hashlib
     assert hashlib.sha256(up.canon(pk["entries"])).hexdigest() == pk["entries_digest"]
+
+
+def test_accel_schedule_400_years_is_calendar_exact_and_within_the_cap():
+    import sys
+    from datetime import date
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "kaggle/lego_circuit"))
+    sch = _mod("accel_schedule")
+    s = sch.summary(400)
+    assert s["days"] == 146097 and s["leap_days"] == 97 and s["end_exclusive"] == "2426-12-20" and s["rate_assumed"]
+    c = s["counts"]
+    assert c["accel.W1"] == c["kit.status_check"] == 20871 == 146097 // 7          # every weekday occurs the same number of times in 400 years
+    assert c["accel.W2"] == c["accel.W3"] == c["accel.W4"] == c["os.grid_compact"] == 4800 == 400 * 12
+    assert c["accel.review"] == 400 and c["accel.policy_review"] == 4 and c["os.health"] == c["accel.W0"] == 146097
+    assert s["peak_day_hw_s"] <= s["usable_per_day_s"] and s["total_hw_s"] < 146097 * s["usable_per_day_s"]
+    ids = lambda d: {t["id"] for t in sch.due(d)}
+    assert ids(date(2027, 1, 4)) == {"os.health", "accel.W0", "accel.W1", "kit.status_check", "accel.W2", "accel.W3", "accel.W4", "os.grid_compact"}   # first Monday of Jan 2027
+    assert ids(date(2027, 1, 11)) == {"os.health", "accel.W0", "accel.W1", "kit.status_check"}
+    assert ids(date(2027, 1, 12)) == {"os.health", "accel.W0"}
+    assert "accel.policy_review" in ids(date(2100, 1, 1)) and "accel.policy_review" not in ids(date(2101, 1, 1)) and "accel.review" in ids(date(2101, 1, 1))
+    assert not calendar_isleap(2100) and calendar_isleap(2400)
+    kit = [t for t in sch.due(date(2027, 1, 4)) if t["lane"] == "kit"][0]
+    assert kit["manual"] and kit["target"] is None                                  # nothing is automated for the undefined kit
+    lanes = {t["lane"] for t in sch.due(date(2027, 1, 4))}
+    assert lanes == {"os", "accel", "kit"}
+
+
+def calendar_isleap(y):
+    import calendar
+    return calendar.isleap(y)

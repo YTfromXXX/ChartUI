@@ -28,3 +28,20 @@ Total about 438 s of the 480 s usable. With a faster measured rate (for example 
 ## Not decided
 - Whether "warm" also means something specific in your notes (for example a warm-up schedule per species); I used it as "ramp up in steps".
 - How the 18 units combine in W4 (all together as one set, or grouped); the plan treats the synthesised set as one job.
+
+## 400-year calendar (added 2026-12-19)
+Code: `kaggle/lego_circuit/accel_schedule.py` (`python3 accel_schedule.py 400`), test `test_accel_schedule_400_years_is_calendar_exact_and_within_the_cap`. It is a plan: `due(date)` says what is due that day; nothing is started, no timer is set, no credential is held.
+Range 2026-12-20 to 2426-12-19: 146,097 days (97 leap days; 2100, 2200 and 2300 are not leap years, 2400 is).
+
+| Lane (parallel, independent) | When | What |
+|---|---|---|
+| os | every day | PinkPop-OS health check, local, 0 s |
+| os | first Monday | grid nonce-file compaction (needs the operator's own token) |
+| accel | every day | W0 local simulation, 0 hardware seconds |
+| accel | every Monday | W1 canary, measures seconds per 1k shots |
+| accel | first Monday | W2 to W4 after W1, re-planned from the measurement, inside the daily cap |
+| accel | 1 January | local review; in century years also a policy and device review |
+| kit | every Monday | "IBM bike kit status check", MANUAL, no target: nothing says what the kit is |
+
+Counts over 400 years: W1 and kit checks 20,871 each (each weekday occurs exactly that often), W2/W3/W4 and compactions 4,800 each, 400 yearly reviews, 4 century reviews. Busiest day 437.8 s of the 480 s usable; total about 2.2 million hardware seconds (about 26 days of device time) at the assumed 30 s per 1k shots, replaced by the first W1 measurement.
+Limits: the 600 s cap comes from the December 2026 campaign config and no later campaign exists, so 2027 onward is a template. `ibmq_tokyo` is only a recorded name, and I cannot confirm it is offered. Nothing guarantees any device, account, service or this repository exists for 400 years; the century reviews are there to re-check that. I created no scheduled task on your account, because the kit check has no defined action and an unattended hardware run needs your own token and go-ahead.
