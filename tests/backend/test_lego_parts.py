@@ -902,3 +902,23 @@ def test_claims_carry_the_per_cell_mente_fingerprint():
         op.login(h, wrong, fp, now + 60); assert False
     except gl.LoopError:
         pass
+
+
+def test_hash_conceal_plain_is_inverted_commitment_is_not():
+    hc = _mod("hash_conceal")
+    assert len(hc.labels()) == 12 and len(hc.cells()) == 40
+    for lab in hc.labels():                                  # every bare hash is recovered from the public label list
+        assert hc.invert_plain(hc.plain(lab)) == [lab]
+    key = b"k" * 32
+    tag = hc.keyed(key, "SPIRAL_FAIRY", "G_0_5", "n1", "FRUITY")
+    assert hc.keyed_check(key, "SPIRAL_FAIRY", "G_0_5", "n1", tag) == ["FRUITY"]            # the key holder can test guesses
+    assert hc.keyed_check(b"x" * 32, "SPIRAL_FAIRY", "G_0_5", "n1", tag) == []              # a wrong key learns nothing
+    assert tag != hc.keyed(key, "SPIRAL_FAIRY", "G_0_5", "n2", "FRUITY")                    # fresh nonce, different tag
+    c, r = hc.commit("FRUITY")
+    assert hc.open_commit(c, "FRUITY", r) and not hc.open_commit(c, "CITRUS", r)
+    assert hc.commit("FRUITY")[0] != c                                                      # fresh blinder, unlinkable
+    assert all(hc.invert_plain(c) == [] for _ in range(1))                                  # the dictionary attack finds nothing
+    try:
+        hc.commit("FRUITY", b"short"); assert False
+    except ValueError:
+        pass
