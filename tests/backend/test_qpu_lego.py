@@ -266,3 +266,60 @@ def test_gridnode_commitment_claim():
     sp = importlib.util.spec_from_file_location("hc", pathlib.Path(__file__).resolve().parents[2] / "kaggle/lego_circuit/hash_conceal.py")
     hc = importlib.util.module_from_spec(sp); sp.loader.exec_module(hc)
     assert "c1:" + hc.commit("CITRUS", b"q" * 16)[0] == GC.commit("CITRUS", b"q" * 16)[0]
+
+
+def test_silhouette_tracker_points_and_hints():
+    from cure_oracle.qpu_lego import silhouette as S
+    tr = S.Tracker()
+    ids = []
+    for t in range(9):
+        r = tr.step(S.scene(t), "penguin")
+        assert len(r) == 2 and all(abs(len(m) - 168) <= 2 for m in r.values())          # two penguins stay two tracks, also while touching (t=4,5)
+        ids.append(sorted(r))
+    assert all(i == [0, 1] for i in ids)
+    assert tr.step({"t": 9, "labels": {}}, "penguin") == {}                              # nothing detected
+    m = S.Mask(S.penguin(20, 24)); p = S.points(m)
+    assert len(p["skeleton"]) == 19 and len(p["epidermis"]) == 3 and p == S.points(m)   # 22 points, deterministic
+    assert all(0 <= v <= 255 for q in p["skeleton"] + p["epidermis"] for v in q)
+    bar = S.Mask({(x, y) for x in range(2, 60) for y in range(10, 14)})
+    tri = S.Mask({(x, y) for y in range(4, 36) for x in range(32 - (y - 4), 33 + (y - 4))})
+    disc = S.Mask(S._disc(32, 20, 9))
+    assert [S.fiku_hint(S.points(z)) for z in (bar, tri, disc, S.Mask(S.ocarina(24, 20)))] == ["LINE", "MOUNTAIN", "CIRCLE", "OTHER"]
+    with pytest.raises(S.ClaimError):
+        S.points(S.Mask({(0, 0), (0, 1)}))
+
+
+def test_silhouette_claim_cosign_levels():
+    pytest.importorskip("cryptography")
+    from cure_oracle.qpu_lego import silhouette as S
+    from ppc_sdk import sigma2
+    keys = [sigma2.generate() for _ in range(9)]
+    trusted = {k.id for k in keys[:8]}                       # keys[8] is not registered
+    m = S.Mask(S.penguin(20, 24)); r = b"r" * 16
+    c = S.sign(S.make("penguin", r, 3, 1, m, 1_800_000_000), keys[0])
+    assert "penguin" not in str(c) and c["mask_digest"] == S.mask_digest(m)
+    kid, co = S.verify(c, trusted)
+    assert kid == keys[0].id and co == [] and S.effect(1 + len(co))["colors"] == [S.PALETTE[0]]
+    for k in keys[1:4]:
+        c = S.cosign(c, k)
+    assert S.verify(c, trusted)[1] == [k.id for k in keys[1:4]] and S.effect(4)["colors"] == list(S.PALETTE[:4])
+    junk = S.cosign(S.cosign(S.cosign(c, keys[0]), keys[1]), keys[8])      # the signer again, a repeat, an unregistered key: none of them count
+    assert len(S.verify(junk, trusted)[1]) == 3
+    full = S.sign(S.make("penguin", r, 3, 1, m, 1_800_000_000), keys[0])
+    for k in keys[1:7]:
+        full = S.cosign(full, k)
+    assert len(S.verify(full, trusted)[1]) == 6 and S.effect(7) == {"level": 7, "colors": list(S.PALETTE), "blades": 10, "spin_rpm": 42, "puppet": True}
+    with pytest.raises(S.ClaimError):
+        S.validate(S.cosign(full, keys[7]))                                     # a 7th co-signature is more than the claim allows
+    c = full
+    # a co-signature made for different content is ignored, tampering breaks the primary
+    other = S.sign(S.make("penguin", r, 4, 1, m, 1_800_000_000), keys[2])
+    forged = dict(c, cosigs=[other["sigma"]])
+    assert S.verify(forged, trusted)[1] == []
+    with pytest.raises(S.ClaimError):
+        S.verify(dict(c, frame=9), trusted)
+    with pytest.raises(S.ClaimError):
+        S.verify(S.sign(S.make("penguin", r, 3, 1, m, 1), keys[8]), trusted)
+    with pytest.raises(S.ClaimError):
+        S.validate(dict(c, fiku="LINE"))
+    assert S.effect(0)["colors"] == [] and S.effect(99)["level"] == 7
