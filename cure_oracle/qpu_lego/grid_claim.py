@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
+import os
 import re
 import secrets
 
@@ -89,16 +91,44 @@ def open_commit(c: dict, label: str, blinder: bytes) -> bool:
 
 
 class Ledger:
-    """Replay guard: each (key id, nonce) is accepted once, and iat must be within WINDOW seconds of the server clock."""
+    """Replay guard: each (key id, nonce) is accepted once, and iat must be within WINDOW seconds of the server clock.
+    With `path` the accepted claims are appended to a JSON-lines file (fsynced) and reloaded on start, so a restart does not reopen old nonces.
+    The file holds key ids, nonces, cells, commitments and roots only: no labels, blinders or signatures."""
 
-    def __init__(self, clock, window: int = WINDOW):
-        self.clock, self.window, self.seen = clock, window, set()
+    def __init__(self, clock, window: int = WINDOW, path=None):
+        import threading
+        from pathlib import Path
+        self.clock, self.window, self.lock = clock, window, threading.Lock()
+        self.path = Path(path) if path else None
+        self.seen: set[tuple[str, str]] = set()
+        self.nodes: dict[tuple[str, str], dict] = {}
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            if self.path.exists():
+                for n, line in enumerate(self.path.read_text(encoding="utf-8").splitlines(), 1):
+                    if not line.strip():
+                        continue
+                    try:
+                        e = json.loads(line)
+                        self.seen.add((e["key_id"], e["nonce"]))
+                        self.nodes[(e["game"], e["cell"])] = e
+                    except (ValueError, KeyError):
+                        raise ClaimError(f"nonce ledger is damaged at line {n}; refusing to start with a partial replay guard") from None
 
     def accept(self, c: dict, trusted: set[str] | None = None) -> str:
         kid = verify(c, trusted)
         if abs(int(self.clock()) - c["iat"]) > self.window:
             raise ClaimError("claim is outside the time window")
-        if (kid, c["nonce"]) in self.seen:
-            raise ClaimError("nonce already used")
-        self.seen.add((kid, c["nonce"]))
+        with self.lock:
+            if (kid, c["nonce"]) in self.seen:
+                raise ClaimError("nonce already used")
+            e = {"t": int(self.clock()), "key_id": kid, "nonce": c["nonce"], "game": c["game"], "cell": c["cell"], "color": c["color"],
+                 "commit": c["commit"], "merkle_root": c["merkle_root"], "iat": c["iat"]}
+            if self.path:                                   # write first: if it fails the nonce is not consumed in memory either
+                with self.path.open("a", encoding="utf-8") as f:
+                    f.write(json.dumps(e, sort_keys=True) + "\n")
+                    f.flush()
+                    os.fsync(f.fileno())
+            self.seen.add((kid, c["nonce"]))
+            self.nodes[(c["game"], c["cell"])] = e
         return kid

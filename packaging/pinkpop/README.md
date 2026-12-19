@@ -50,6 +50,9 @@ curl -s http://127.0.0.1:8739/api/v1/pinkpop/status
 | POST | `/api/v1/sonnet-exercise/sheet` | none, rate limited | a practice sheet plus an unsigned `sonnetexercise/1` claim; the player signs it on their own device |
 | POST | `/api/v1/sonnet-exercise/verify` | registered σ2 key | checks the signed claim against the seat's Pop Pass key; `store=true` appends its digest to a hash-chained log |
 | GET | `/api/v1/sonnet-exercise/log` | operator | last 50 log entries and a chain check |
+| POST | `/api/v1/grid/sync` | registered σ2 key | a signed `gridnode/1` update (label as a blinded commitment); replayed nonces refused, nonces kept across restarts |
+| GET | `/api/v1/grid/node/{game}/{cell}` | none, rate limited | the latest accepted commitment for a cell (never a label) |
+| GET | `/api/v1/grid/nodes` | operator | all current nodes |
 | * | `/api/v1/qpu/*` | per endpoint | the existing cure-oracle QPU API |
 
 ## Security
