@@ -51,6 +51,10 @@ def entries(count: int = 270) -> list[dict]:
 
 
 def fingerprint(e: dict) -> str:
+    import sys
+    root = str(Path(__file__).resolve().parents[2])
+    if root not in sys.path:
+        sys.path.insert(0, root)
     from cure_oracle.qpu_lego import layout as L
     return L.mente_commit(L.uniform("life-unit", 1, 64, 8), [m / 1000 for m in e["mente"]])
 
