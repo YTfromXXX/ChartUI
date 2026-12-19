@@ -69,8 +69,23 @@ Results.
 5. **The public colour letter is a leak of its own**: it lifts the guess from 0.32 to 0.48 (skewed) and from 0.08 to 0.33 (uniform) with no tags at all, whatever scheme is used.
 
 Limits: toy label set; the skewed prior is an assumption; one attack (frequency matching of repeated tags); no side channels (timing, which cells update). Real play with a few favoured labels would sit near the skewed rows.
-Consequence for the claim format: `gridnode/1` uses fresh blinders, so these leaks do not apply to `commit`; the colour letter remains the one disclosed field and should be dropped if that 1.5-bit gain matters.
+Consequence for the claim format: `gridnode/1` uses fresh blinders, so these leaks do not apply to `commit`; the colour letter remains the one disclosed field and should be dropped if that matters: it discloses 2 of the 3.58 bits of the label (12 labels fall to 3 candidates).
 
 ## 7. Next experiments
 - (done, section 6) frequency leak of deterministic tags.
 - Cost of opening protocols: size of a signed claim carrying 28 commitments (not measured).
+
+## 8. If the colour letter is removed (rules, 2026-12-19; analysis only, nothing changed in code)
+Evidence for the numbers: section 6. Facts about the code: `grid_claim.py`.
+
+| Area | Rule |
+|---|---|
+| Privacy | The OS stops learning 2 bits per update: a guess from the claim alone falls from 0.48 to 0.32 (skewed labels) and from 0.33 to 0.08 (uniform). What remains visible is the cell, the time, the root and the signer. |
+| Signature | The colour is inside the signed bytes. A claim without it is a different message, so it needs a new format string and domain (`gridnode/2`, `b"gridnode/2 sigma2\0"`). Old v1 claims must not verify as v2, and the reverse, which separate domains guarantee. |
+| Validation | One check disappears: `open_commit` could no longer test that the opened label belongs to the claimed colour, so any of the 12 labels would open. The binding to the commitment is unchanged. |
+| Lookups | Anything the server answered by colour (`leniaNodesByColor` in the design notes) cannot be answered from server data. Options: the player filters locally after opening their own commitments, or sends a signed query naming the colour they choose to reveal. |
+| Tier and perfume mapping | Luna's `perfume_link` and `mente_tier_target` hang off the colour. They must move to the player's side, or the player may reveal the colour only when they claim a reward, as a separate signed opening. |
+| Stored data | Ledger lines and checkpoint nodes carry `color` today. A v2 ledger would simply omit the key; the loader should read it with a default so old files still load. |
+| Middle path | Replace the letter by a coarse hint chosen per update by the player (for example one bit) or by an optional field the player may leave out. This keeps some lookup while limiting the leak to what the player picks. Not measured. |
+
+Recommendation: drop the letter from the signed claim, keep a separate opt-in signed "reveal" record for rewards and lookups.
