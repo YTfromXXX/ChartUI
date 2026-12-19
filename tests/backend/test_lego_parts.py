@@ -956,3 +956,37 @@ def test_accel_plan_fits_the_cap_and_gates():
     assert not ap.gate(p["stages"][2], 0.9, 470.0, 20.0, 600)[0]
     with pytest.raises(ValueError):
         ap.plan(0)
+
+
+def test_unitpack_life_units_and_signed_manifest():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    up = _mod("unitpack")
+    blinker = 0b111 << (3 * 8 + 2)
+    block = (0b11 << (1 * 8 + 1)) | (0b11 << (2 * 8 + 1))
+    glider = sum(1 << (y * 8 + x) for x, y in ((1, 0), (2, 1), (0, 2), (1, 2), (2, 2)))
+    g = glider
+    for _ in range(32):                                       # a glider moves one cell diagonally per 4 generations and is back after 32 on the 8x8 torus
+        g = up.step(g)
+    assert up.step(up.step(blinker)) == blinker != up.step(blinker) and up.step(block) == block and g == glider
+    m = up.manifest()
+    es = m["entries"]
+    assert m["count"] == 270 and len(es) == 270 and {e["sigil"] for e in es} == set(range(1, 73)) and len({e["unit"] for e in es}) == 18
+    assert sum(e["kind"] == "flower" for e in es) == 135 and sum(e["kind"] == "hair" for e in es) == 135
+    assert all(len(e["pop"]) == 17 and len(e["mente"]) == 8 and e["mv"].startswith("mv1:") and len(e["mv"]) == 20 for e in es)
+    assert sum(m["fates"].values()) == 270 and m["ran_on_hardware"] is False
+    assert m["entries_digest"] == up.manifest()["entries_digest"]
+    assert m["entries_digest"] == "234c219821a94426a77a262e0f11071ea86610000a4bd6a978affb55bd3cb86e"
+    sigma2 = pytest.importorskip("ppc_sdk.sigma2")
+    pytest.importorskip("cryptography")
+    k, other = sigma2.generate(), sigma2.generate()
+    s = up.sign(m, k)
+    assert up.verify(s, {k.id}) == k.id
+    for bad in (dict(s, count=269), dict(s, backend_noted="x")):
+        with pytest.raises(ValueError):
+            up.verify(bad)
+    es2 = [dict(e) for e in es]; es2[5]["sigil"] = 9
+    with pytest.raises(ValueError):
+        up.verify(dict(s, entries=es2))
+    with pytest.raises(ValueError):
+        up.verify(s, {other.id})
