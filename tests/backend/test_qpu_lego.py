@@ -232,3 +232,37 @@ def test_claim_module_needs_no_numpy():
             "print('ok')")
     r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=str(__import__("pathlib").Path(__file__).parents[2]))
     assert r.returncode == 0 and r.stdout.strip() == "ok", r.stderr
+
+
+def test_gridnode_commitment_claim():
+    pytest.importorskip("cryptography")
+    from cure_oracle.qpu_lego import grid_claim as GC
+    from ppc_sdk import sigma2
+    k, other = sigma2.generate(), sigma2.generate()
+    now = 1_800_000_000
+    cm, r = GC.commit("FRUITY")
+    c = GC.sign(GC.make("SPIRAL_FAIRY", "G_0_4", "S", cm, "ab" * 32, now), k)
+    assert GC.verify(c, {k.id}) == k.id and "FRUITY" not in str(c)
+    assert GC.open_commit(c, "FRUITY", r) and not GC.open_commit(c, "CITRUS", r) and not GC.open_commit(c, "FLOWERY", b"z" * 16)
+    for bad in (dict(c, commit="sha256:" + "0" * 64), dict(c, commit="c1:" + "0" * 63), dict(c, cell="L_0_4"), dict(c, cell="G_8_0"),
+                dict(c, color="X"), dict(c, nonce="zz"), dict(c, extra=1)):
+        with pytest.raises(GC.ClaimError):
+            GC.verify(bad)
+    with pytest.raises(GC.ClaimError):
+        GC.verify(dict(c, color="R"))                        # tampering after signing
+    with pytest.raises(GC.ClaimError):
+        GC.verify(c, {other.id})
+    with pytest.raises(GC.ClaimError):
+        GC.commit("FRUITY", b"short")
+    led = GC.Ledger(lambda: now + 10)
+    assert led.accept(c, {k.id}) == k.id
+    with pytest.raises(GC.ClaimError, match="nonce"):
+        led.accept(c, {k.id})
+    old = GC.sign(GC.make("FAIRY_LIFE_GAME", "L_1_0", "R", cm, "cd" * 32, now - 5000), k)
+    with pytest.raises(GC.ClaimError, match="window"):
+        led.accept(old, {k.id})
+    # the same construction as the study module: a commitment made there opens here
+    import importlib.util, pathlib
+    sp = importlib.util.spec_from_file_location("hc", pathlib.Path(__file__).resolve().parents[2] / "kaggle/lego_circuit/hash_conceal.py")
+    hc = importlib.util.module_from_spec(sp); sp.loader.exec_module(hc)
+    assert "c1:" + hc.commit("CITRUS", b"q" * 16)[0] == GC.commit("CITRUS", b"q" * 16)[0]

@@ -25,6 +25,13 @@ Labels: 4 main notes and 8 sub-notes = 12. Grid: 8 x 5 = 40 cells. A field is a 
 - Put the commitment inside the signed claim (as we do with the MENTE fingerprint), so it cannot be swapped after signing.
 - If the OS must verify without learning the label, use zero-knowledge proofs; that is out of scope here and not built.
 
+## 4b. Implemented: `gridnode/1`
+`cure_oracle/qpu_lego/grid_claim.py` (numpy-free). The claim has `format, game, cell, color, commit, merkle_root, nonce, iat` and a σ2 signature over
+`b"gridnode/1 sigma2\0" + canonical JSON`. `commit` is `c1:` + SHA-256 of the blinded label, the same construction as the study module (a test checks they agree).
+The validator refuses a bare `sha256:` hash, a cell off the game's 8x5 grid (G_ for SPIRAL_FAIRY, L_ for FAIRY_LIFE_GAME), an unknown colour letter, extra keys.
+`Ledger.accept` checks the signature and registered key, a 600 s time window and one use per (key id, nonce). `open_commit` is the player's voluntary reveal and also
+checks the label belongs to the claim's colour letter. Not built: an HTTP endpoint for it, nonce persistence across restarts, and the zero-knowledge variant.
+
 ## 5. Limits
 - Timing is one CPU thread. GPU or cluster rates were not measured; the conclusion (microseconds for 12 or 480 guesses) does not depend on them.
 - Real label sets may be larger than the toy one. The argument scales: concealment needs either a secret the verifier lacks or a random blinder, never size alone below about 2^80.
