@@ -1,0 +1,897 @@
+<title>MT_Fairy Portfolio Ship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root {
+  --bg:   #07071a;
+  --bg2:  #0d1230;
+  --bg3:  #121840;
+  --fg:   #e0e0f0;
+  --fg2:  #7080a8;
+  --acc:  #ffd740;
+  --mente:#c3b1e1;
+  --hp:   #ff4f8b;
+  --long: #00e676;
+  --short:#ff5252;
+  --bdr:  rgba(255,255,255,0.09);
+  color-scheme: dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Courier New',monospace;font-size:12px}
+/* ── HEADER ─────────────────────────────── */
+#hdr{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:6px max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg2);border-bottom:1px solid var(--acc);
+  position:sticky;top:0;z-index:100;min-height:42px;
+}
+.ship-name{font-size:13px;font-weight:bold;color:var(--acc);flex:0 0 auto}
+.hdr-stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{font-size:10px;padding:2px 7px;border-radius:3px;border:1px solid var(--bdr)}
+.stat.mente{color:var(--mente);border-color:var(--mente)}
+.stat.hp{color:var(--hp);border-color:var(--hp)}
+.stat.lib{background:var(--mente);color:#050520;border-color:var(--mente);font-weight:bold;animation:pulse .6s infinite alternate}
+.lib-badge{font-size:10px;padding:2px 8px;border-radius:3px;background:var(--mente);color:#050520;font-weight:bold;animation:pulse .8s infinite alternate}
+@keyframes pulse{from{opacity:.6}to{opacity:1}}
+
+/* ── MAIN 3-PANEL ─────────────────────────── */
+#main{
+  display:grid;
+  grid-template-columns:270px 1fr 290px;
+  height:calc(100vh - 42px - 68px);
+  overflow:hidden;
+}
+.panel{
+  padding:10px;
+  border-right:1px solid var(--bdr);
+  display:flex;flex-direction:column;gap:7px;
+  overflow-y:auto;min-width:0;
+}
+.panel h2{font-size:9px;color:var(--acc);letter-spacing:2px;text-transform:uppercase}
+.panel-sub{font-size:8px;color:var(--fg2);margin-top:-5px}
+
+/* ── WHEEL PANEL ─────────────────────────── */
+#wheel-panel{align-items:center}
+#wcanvas{cursor:pointer;display:block;border-radius:50%}
+#wheel-filter{font-size:9px;color:var(--fg2);text-align:center;margin-top:2px}
+.wheel-legend{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:100%;margin-top:4px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:8px;color:var(--fg2)}
+.leg-swatch{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+
+/* ── PORTFOLIO PANEL ─────────────────────── */
+#portfolio-panel{}
+.plant-tabs{display:flex;gap:4px}
+.ptab{
+  flex:1;padding:3px 6px;font-size:9px;cursor:pointer;
+  background:var(--bg3);color:var(--fg2);
+  border:1px solid var(--bdr);border-radius:4px;font-family:inherit;
+}
+.ptab.active{background:var(--acc);color:var(--bg);font-weight:bold;border-color:var(--acc)}
+.seed-card{
+  display:grid;
+  grid-template-columns:16px 1fr 56px 68px;
+  gap:0 6px;align-items:center;
+  padding:5px 7px;background:var(--bg3);
+  border:1px solid var(--bdr);border-radius:5px;
+  cursor:pointer;transition:border-color .2s;
+}
+.seed-card:hover{border-color:var(--acc)}
+.sc-slot{font-size:14px;font-weight:bold;text-align:center}
+.sc-info{display:flex;flex-direction:column;gap:1px;min-width:0;overflow:hidden}
+.sc-name{font-size:9px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:3px}
+.sc-strain{font-size:7px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbadge{font-size:7px;padding:0 3px;border-radius:2px;flex:0 0 auto}
+.pbadge.long{color:var(--long);background:rgba(0,230,118,.18)}
+.pbadge.short{color:var(--short);background:rgba(255,82,82,.18)}
+.sc-price{text-align:right;display:flex;flex-direction:column;gap:1px}
+.sc-cur{font-size:10px;font-family:'Courier New',monospace}
+.sc-entry{font-size:7px;color:var(--fg2)}
+.sc-pnl{text-align:right;display:flex;flex-direction:column;gap:1px}
+.pnl{font-size:9px}
+.pnl.profit{color:var(--long)}
+.pnl.loss{color:var(--short)}
+.pnl-pct{font-size:7px;color:var(--fg2)}
+
+#chart-wrap{flex:0 0 76px;position:relative;min-width:0}
+#chart-seed-label{font-size:8px;color:var(--fg2);position:absolute;top:3px;left:4px;pointer-events:none;z-index:1}
+#ccanvas{width:100%;height:76px;display:block}
+.plant-b-locked{padding:16px;text-align:center;color:var(--fg2);font-size:11px;line-height:1.6;background:var(--bg3);border-radius:8px;border:1px solid var(--bdr)}
+.unlock-btn{
+  display:block;margin:10px auto 0;padding:6px 20px;
+  background:transparent;border:1px solid var(--acc);color:var(--acc);
+  border-radius:4px;cursor:pointer;font-size:11px;font-family:inherit;
+}
+.unlock-btn:hover{background:var(--acc);color:var(--bg)}
+#plant-b-content{display:flex;flex-direction:column;gap:6px}
+
+/* ── QUIZ PANEL ──────────────────────────── */
+#quiz-panel{}
+.sativa-label{
+  font-size:8px;color:var(--acc);text-align:center;
+  letter-spacing:1px;padding-bottom:4px;
+}
+.quiz-grid{
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  grid-template-rows:repeat(6,1fr);
+  gap:2px;
+}
+.qcell{
+  background:var(--bg3);
+  border:1px solid var(--bdr);
+  border-radius:2px;
+  padding:2px 2px;
+  font-size:6.5px;
+  color:var(--fg2);
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  line-height:1.15;
+  min-height:28px;
+  word-break:break-word;
+  transition:box-shadow .3s,border-color .3s;
+}
+.qcell.empty{opacity:.12}
+.qcell.ql{
+  border-color:var(--long);color:var(--long);
+  background:rgba(0,230,118,.12);
+  font-weight:bold;
+  box-shadow:0 0 5px rgba(0,230,118,.35);
+  animation:glow-g 2.2s infinite alternate;
+}
+.qcell.qs{
+  border-color:var(--short);color:var(--short);
+  background:rgba(255,82,82,.12);
+  font-weight:bold;
+  box-shadow:0 0 5px rgba(255,82,82,.35);
+  animation:glow-r 2.2s infinite alternate;
+}
+@keyframes glow-g{from{box-shadow:0 0 3px rgba(0,230,118,.2)}to{box-shadow:0 0 10px rgba(0,230,118,.6)}}
+@keyframes glow-r{from{box-shadow:0 0 3px rgba(255,82,82,.2)}to{box-shadow:0 0 10px rgba(255,82,82,.6)}}
+.quiz-strength{display:flex;justify-content:space-between;font-size:7px;color:var(--fg2);padding-top:4px}
+.quiz-xaxis{display:flex;justify-content:space-between;font-size:7px;color:var(--acc);padding-bottom:4px;letter-spacing:1px}
+
+/* ── TRADE BAR ───────────────────────────── */
+#trade-bar{
+  height:68px;border-top:1px solid var(--bdr);background:var(--bg2);
+  display:flex;align-items:center;gap:10px;
+  padding:0 max(16px,env(safe-area-inset-left,0px));
+  overflow:hidden;
+}
+.trade-ctrls{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.trade-ctrls select,.trade-ctrls input{
+  background:var(--bg3);color:var(--fg);
+  border:1px solid var(--bdr);border-radius:3px;
+  padding:3px 6px;font-size:10px;font-family:inherit;
+}
+.btn-long,.btn-short{
+  padding:4px 10px;font-size:10px;font-weight:bold;
+  border:none;border-radius:3px;cursor:pointer;font-family:inherit;
+}
+.btn-long{background:var(--long);color:#050520}
+.btn-short{background:var(--short);color:#fff}
+.btn-long:hover{opacity:.85}
+.btn-short:hover{opacity:.85}
+#trade-cost{font-size:9px;color:var(--fg2);white-space:nowrap}
+.feed{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:1px;min-width:0}
+.fi{font-size:8px;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:fi-in .3s ease-out}
+@keyframes fi-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.fi.gain{color:var(--long)}
+.fi.lost{color:var(--short)}
+.fi.lib{color:var(--mente)}
+
+/* ── LIBERATION OVERLAY ──────────────────── */
+#lib-overlay{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(0,0,0,.87);
+  display:flex;align-items:center;justify-content:center;
+}
+#lib-overlay[hidden]{display:none}
+.lib-box{
+  text-align:center;padding:36px 40px;
+  background:var(--bg2);
+  border:2px solid var(--mente);
+  border-radius:16px;max-width:360px;
+  animation:lib-in .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes lib-in{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.lib-icon{font-size:44px;line-height:1;margin-bottom:6px}
+.lib-title{font-size:24px;color:var(--mente);font-weight:bold;margin-bottom:4px}
+.lib-sub{font-size:13px;color:var(--acc);margin-bottom:12px}
+.lib-desc{font-size:10px;color:var(--fg2);line-height:1.6;margin-bottom:12px}
+.lib-gain{font-size:32px;color:var(--hp);font-weight:bold;margin:12px 0;font-family:'Courier New',monospace}
+.lib-close{
+  background:var(--mente);color:#050520;border:none;
+  padding:8px 24px;border-radius:6px;cursor:pointer;
+  font-size:12px;font-weight:bold;font-family:inherit;
+}
+/* ── RESPONSIVE ──────────────────────────── */
+@media(max-width:860px){
+  #main{grid-template-columns:1fr;grid-template-rows:auto auto auto;height:auto;overflow:auto}
+  html,body{overflow:auto}
+  .panel{overflow:visible}
+  #quiz-panel{max-height:320px}
+  #hdr{height:auto}
+}
+</style>
+
+<div id="hdr">
+  <div class="ship-name">🚢 MT_Fairy ポートフォリオ船</div>
+  <div class="hdr-stats">
+    <div class="stat mente" id="s-mente">MENTE: 2.2882</div>
+    <div class="stat hp" id="s-hp">♥$ 10,000</div>
+    <div class="stat" id="s-tick">TICK: 0</div>
+    <div class="stat" id="s-pnl" style="color:var(--fg2)">P&L: 0.0</div>
+  </div>
+  <div class="lib-badge" id="lib-badge" hidden>⚡ 数値解放 ACTIVE</div>
+</div>
+
+<div id="main">
+  <!-- ── FLAVOR WHEEL PANEL ── -->
+  <section id="wheel-panel" class="panel">
+    <h2>FLAVOR WHEEL</h2>
+    <p class="panel-sub">スキャルピングブラウザー インジケーター</p>
+    <canvas id="wcanvas" width="248" height="248"></canvas>
+    <div id="wheel-filter">フィルター: ALL FLAVORS — クリックで絞込み</div>
+    <div class="wheel-legend" id="wheel-legend"></div>
+  </section>
+
+  <!-- ── PORTFOLIO SHIP PANEL ── -->
+  <section id="portfolio-panel" class="panel">
+    <div class="plant-tabs">
+      <button class="ptab active" id="tab-a" onclick="switchPlant('A')">🌱 Plant A</button>
+      <button class="ptab" id="tab-b" onclick="switchPlant('B')">🌿 Plant B 🔒</button>
+    </div>
+    <div id="plant-a"><!-- cards injected --></div>
+    <div id="plant-b" hidden>
+      <div class="plant-b-locked" id="plant-b-locked">
+        先物種子生成 — Future Seed Generation<br>
+        <span style="color:var(--acc)">Plant B をアンロック: 2,000 ♥$</span><br>
+        <small>追加ポジション・逆張り戦略が可能になります</small>
+        <button class="unlock-btn" onclick="unlockPlantB()">UNLOCK Plant B</button>
+      </div>
+      <div id="plant-b-content" hidden></div>
+    </div>
+    <div id="chart-wrap">
+      <div id="chart-seed-label">— CHART: SELECT SEED —</div>
+      <canvas id="ccanvas" height="76"></canvas>
+    </div>
+  </section>
+
+  <!-- ── STATICKY QUIZ GRID PANEL ── -->
+  <section id="quiz-panel" class="panel">
+    <h2>STATICKY QUIZ GRID</h2>
+    <p class="panel-sub">ポジションマトリックス — Sativa↔Indica</p>
+    <div class="quiz-xaxis"><span>◄ SATIVA [high]</span><span>INDICA [stoned] ►</span></div>
+    <div class="quiz-grid" id="quiz-grid"><!-- cells injected --></div>
+    <div class="quiz-strength"><span>↑ STRONGER</span><span>WEAKER ↓</span></div>
+  </section>
+</div>
+
+<!-- ── TRADE BAR ── -->
+<div id="trade-bar">
+  <div class="trade-ctrls">
+    <select id="seed-sel"></select>
+    <input type="number" id="qty-in" value="30" min="1" max="999" style="width:60px">
+    <button class="btn-long" onclick="placeTrade('long')">▲ PLANT</button>
+    <button class="btn-short" onclick="placeTrade('short')">▼ HARVEST</button>
+    <span id="trade-cost">Cost: —</span>
+  </div>
+  <div class="feed" id="feed"></div>
+</div>
+
+<!-- ── LIBERATION OVERLAY ── -->
+<div id="lib-overlay" hidden>
+  <div class="lib-box">
+    <div class="lib-icon">⚡</div>
+    <div class="lib-title">数値解放</div>
+    <div class="lib-sub">Numerical Liberation</div>
+    <div class="lib-desc">
+      MENTE ≥ φ×√2 = 2.2882456 achieved!<br>
+      Sig1(φ) × Sig2(√2) = MENTE threshold crossed<br>
+      All Long positions receive +5% bonus ♥$
+    </div>
+    <div class="lib-gain" id="lib-gain-txt">+0 ♥$</div>
+    <button class="lib-close" onclick="closeLib()">Continue →</button>
+  </div>
+</div>
+
+<script>
+// ── CONSTANTS ───────────────────────────────────────────────────────────────
+const PHI   = 1.6180339887;
+const SQRT2 = 1.41421356237;
+const MENTE_COEFF = PHI * SQRT2; // 2.288245611...
+
+// CPUP values from CRN files (H01-H18)
+const CPUP = {1:0.519857,2:0.554618,3:0.480354,4:0.57042,5:0.668387,6:0.57674,
+  7:0.651006,8:0.502476,9:0.510376,10:0.523017,11:0.535658,12:0.658907,
+  13:0.486674,14:0.492996,15:0.636785,16:0.511956,17:0.589382,18:0.554618};
+
+// 7 Botanical seed brands mapped to game strains
+const SEEDS = [
+  {slot:'a',id:'h05',name:'Orbium',       strain:'SUPER LEMON HAZE', cpup:CPUP[5],  flavor:'citrus', sat:88,str:72,mul:15,color:'#ffd740',trend:1.3},
+  {slot:'b',id:'h07',name:'Hydrogeminium',strain:'MOBY DICK',        cpup:CPUP[7],  flavor:'fruity', sat:76,str:62,mul:14,color:'#4fc3f7',trend:1.1},
+  {slot:'c',id:'h12',name:'Auralium',     strain:'JACK HERER',       cpup:CPUP[12], flavor:'spices', sat:62,str:68,mul:14,color:'#69f0ae',trend:1.4},
+  {slot:'d',id:'h15',name:'Nexium',       strain:'WHITE WIDOW',      cpup:CPUP[15], flavor:'herbs',  sat:52,str:58,mul:13,color:'#ce93d8',trend:0.9},
+  {slot:'e',id:'h09',name:'Chromastrum',  strain:'EXODUS CHEESE',    cpup:CPUP[9],  flavor:'dairy',  sat:28,str:78,mul:12,color:'#f48fb1',trend:0.8},
+  {slot:'f',id:'h14',name:'Fragmentum',   strain:'SUPER CRITICAL',   cpup:CPUP[14], flavor:'warm',   sat:22,str:82,mul:11,color:'#ef5350',trend:0.7},
+  {slot:'g',id:'h18',name:'MENTE-Florium',strain:'THE DOCTOR',       cpup:CPUP[18], flavor:'warm',   sat:12,str:88,mul:12,color:'#ff9800',trend:1.0},
+];
+
+// 8 Flavor wheel segments
+const FLAVORS = [
+  {name:'FRUITY', color:'#5b7cde', seeds:['h07']},
+  {name:'CITRUS', color:'#f5c842', seeds:['h05']},
+  {name:'DAIRY',  color:'#f0a0c0', seeds:['h09']},
+  {name:'NUTTY',  color:'#8b6914', seeds:[]},
+  {name:'VEGETAL',color:'#2d7a3a', seeds:[]},
+  {name:'HERBS',  color:'#5cb85c', seeds:['h15']},
+  {name:'SPICES', color:'#c89b2a', seeds:['h12']},
+  {name:'WARM',   color:'#c4784a', seeds:['h14','h18']},
+];
+
+// Quiz grid: 6 rows top=strongest, 8 cols left=sativa right=indica
+const QUIZ = [
+  ["HAWAIIAN SNOW","SUPER LEMON HAZE","FRANCO'S LEM.","EXODUS CHEESE","SUPER CRITICAL","WHITE WIDOW","TRAIN WRECK","THE DOCTOR"],
+  ["NEVILLE'S HAZE","SUPER SILVER HAZE","THE CHURCH","EX.CHEESE AUTO","WHITE WIDOW","K-TRAIN","WHITE RHINO","CHEMDOG"],
+  ["ARJAN'S HAZE #1","S.LEMON HAZE AUTO","MOBY DICK","A.M.S.","S.CRITICAL AUTO","JACK HERER","PURE KUSH","BUBBA KUSH"],
+  ["A.STRAWBERRY HAZE","ARJAN'S HAZE #3","DAMN SOUR","EL NIÑO","W.WIDOW AUTO","J.HERER AUTO","SUPER BUD","KALASHNIKOVA"],
+  ["A.ULTRA HAZE #2","A.ULTRA HAZE #1","N.LIGHTS AUTO","KAIA KUSH","AUTO-BOMB","BIG BANG AUTO","GR.WHITE SHARK","KALA AUTO"],
+  ["ARJAN'S HAZE #2","NL5 HAZE MIST","GREEN-O-MATIC","SW.MANGO AUTO","HIMALAYA GOLD","SUPER BUD AUTO","DIAMOND GIRL",""],
+];
+
+// Portfolio seeds → quiz grid cell (row=0 top/strongest, col=0 left/sativa)
+const PGRID = {
+  'h05':{row:0,col:1}, // SUPER LEMON HAZE row0 col1
+  'h07':{row:2,col:2}, // MOBY DICK row2 col2
+  'h12':{row:2,col:5}, // JACK HERER row2 col5
+  'h15':{row:1,col:4}, // WHITE WIDOW row1 col4
+  'h09':{row:0,col:3}, // EXODUS CHEESE row0 col3
+  'h14':{row:0,col:4}, // SUPER CRITICAL row0 col4
+  'h18':{row:0,col:7}, // THE DOCTOR row0 col7
+};
+
+// ── GAME STATE ───────────────────────────────────────────────────────────────
+let hp        = 10000;
+let tick      = 0;
+let mente     = MENTE_COEFF;
+let libCooldown = -100;
+let portfolio = [];   // {slot,id,type,qty,entry,libBonus,pnl}
+let prices    = {};   // id → {cur,base,hist[]}
+let flavorFilter = null;
+let chartId   = 'h05';
+let plantBUnlocked = false;
+let plantBPortfolio = [];
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  // Set up prices
+  SEEDS.forEach(s => {
+    const base = +(s.cpup * s.mul * s.trend).toFixed(3);
+    const hist = [];
+    for (let i=0;i<22;i++) hist.push(+(base*(0.94+0.12*Math.random())).toFixed(3));
+    prices[s.id] = {cur:base, base, hist};
+  });
+
+  // Auto-generate portfolio from "search prediction"
+  // Sativa-dominant → Long (trend-following), Indica-dominant → Short (stability hedge)
+  SEEDS.forEach(s => {
+    const isSativa = s.sat > 50;
+    const type = isSativa ? 'long' : 'short';
+    const qty = Math.round(50 * s.cpup * s.trend);
+    if (type === 'long') hp -= +(prices[s.id].cur * qty).toFixed(2);
+    portfolio.push({slot:s.slot,id:s.id,type,qty,entry:prices[s.id].cur,libBonus:0,pnl:0});
+  });
+  hp = Math.round(hp * 100) / 100;
+
+  buildCards();
+  buildGrid();
+  buildSelect();
+  buildLegend();
+  drawWheel();
+  resizeChart();
+  updateUI();
+
+  addFeed('📋 Search prediction analysis — 7 seed positions auto-generated', '');
+  addFeed(`💰 Initial balance: ♥$ ${hp.toLocaleString()} (Longs funded)`, '');
+  addFeed('⚡ MENTE oscillation active — φ×√2 liberation threshold: 2.2882', 'lib');
+
+  setInterval(gameTick, 2500);
+}
+
+// ── GAME LOOP ─────────────────────────────────────────────────────────────────
+function gameTick() {
+  tick++;
+
+  // MENTE oscillation using golden ratio frequencies (φ-based interference)
+  const o1 = Math.sin(tick * 0.07  * PHI);
+  const o2 = Math.sin(tick * 0.13  / PHI);
+  const o3 = Math.sin(tick * 0.05  * PHI * PHI);
+  const o4 = Math.cos(tick * 0.031 * SQRT2);
+  mente = MENTE_COEFF + 0.28*o1 + 0.14*o2 + 0.07*o3 + 0.04*o4;
+
+  // Update prices — sativa seeds more volatile, mente effect boosts longs
+  const menteEffect = (mente - MENTE_COEFF) * 0.07;
+  SEEDS.forEach(s => {
+    const p = prices[s.id];
+    const satFac = s.sat / 100;
+    const vol = 0.013 * (satFac + 0.3) + 0.004;
+    const drift = menteEffect * (s.sat > 50 ? 1 : -0.3);
+    const noise = (Math.random() - 0.5 + drift) * vol;
+    p.cur = Math.max(p.base*0.38, Math.min(p.base*2.6, p.cur*(1+noise)));
+    p.cur = Math.round(p.cur * 1000) / 1000;
+    p.hist.push(p.cur);
+    if (p.hist.length > 60) p.hist.shift();
+  });
+
+  // Recalc P&L
+  let totalPnL = 0;
+  const allPos = [...portfolio, ...plantBPortfolio];
+  allPos.forEach(pos => {
+    const p = prices[pos.id].cur;
+    pos.pnl = pos.type === 'long'
+      ? (p - pos.entry) * pos.qty + pos.libBonus
+      : (pos.entry - p) * pos.qty + pos.libBonus;
+    pos.pnl = Math.round(pos.pnl * 100) / 100;
+    totalPnL += pos.pnl;
+  });
+
+  // Check liberation event (cooldown 20 ticks)
+  if (mente >= MENTE_COEFF && tick - libCooldown >= 20) {
+    let bonus = 0;
+    allPos.forEach(pos => {
+      if (pos.type === 'long') {
+        const b = Math.round(prices[pos.id].cur * pos.qty * 0.05 * 100) / 100;
+        pos.libBonus += b;
+        hp += b;
+        bonus += b;
+      }
+    });
+    if (bonus > 0) {
+      showLib(bonus);
+      libCooldown = tick;
+      addFeed(`⚡ 数値解放! Long positions +5% bonus: +${bonus.toFixed(1)} ♥$`, 'lib');
+    }
+  }
+
+  updateUI();
+}
+
+// ── UI UPDATES ────────────────────────────────────────────────────────────────
+function updateUI() {
+  const allPos = [...portfolio, ...plantBPortfolio];
+  const totalPnL = allPos.reduce((s,p) => s+p.pnl, 0);
+
+  // Header
+  const isMente = mente >= MENTE_COEFF;
+  document.getElementById('s-mente').textContent = `MENTE: ${mente.toFixed(4)}`;
+  document.getElementById('s-mente').className = 'stat mente' + (isMente ? ' lib' : '');
+  document.getElementById('s-hp').textContent = `♥$ ${Math.round(hp + totalPnL).toLocaleString()}`;
+  document.getElementById('s-tick').textContent = `TICK: ${tick}`;
+  const pnlEl = document.getElementById('s-pnl');
+  pnlEl.textContent = `P&L: ${totalPnL >= 0 ? '+' : ''}${totalPnL.toFixed(1)}`;
+  pnlEl.style.color = totalPnL >= 0 ? 'var(--long)' : 'var(--short)';
+  document.getElementById('lib-badge').hidden = !isMente;
+
+  // Seed cards
+  allPos.forEach(pos => {
+    const card = document.getElementById('card-' + pos.slot);
+    if (!card) return;
+    const p = prices[pos.id];
+    const pct = (pos.type==='long'
+      ? (p.cur/pos.entry - 1)*100
+      : (pos.entry/p.cur - 1)*100);
+    card.querySelector('.sc-cur').textContent = p.cur.toFixed(2);
+    const pnlEl2 = card.querySelector('.pnl');
+    pnlEl2.textContent = `${pos.pnl >= 0 ? '+' : ''}${pos.pnl.toFixed(1)} ♥$`;
+    pnlEl2.className = 'pnl ' + (pos.pnl >= 0 ? 'profit' : 'loss');
+    card.querySelector('.pnl-pct').textContent = `(${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%)`;
+    // Pulse border on strong P&L
+    const intensity = Math.min(1, Math.abs(pos.pnl) / 50);
+    card.style.borderColor = pos.pnl > 5
+      ? `rgba(0,230,118,${0.3+intensity*0.5})`
+      : pos.pnl < -5
+        ? `rgba(255,82,82,${0.3+intensity*0.5})`
+        : 'var(--bdr)';
+  });
+
+  drawWheel();
+  drawChart();
+  updateTradeCost();
+}
+
+// ── BUILD CARDS ───────────────────────────────────────────────────────────────
+function buildCards() {
+  const wrap = document.getElementById('plant-a');
+  wrap.innerHTML = '';
+  portfolio.forEach(pos => {
+    const seed = SEEDS.find(s => s.id === pos.id);
+    const p = prices[pos.id];
+    const div = document.createElement('div');
+    div.className = 'seed-card';
+    div.id = 'card-' + pos.slot;
+    div.style.borderLeftColor = seed.color;
+    div.style.borderLeftWidth = '3px';
+    div.onclick = () => { chartId = seed.id; document.getElementById('chart-seed-label').textContent = `${seed.name} / ${seed.strain}`; drawChart(); };
+    div.innerHTML = `
+      <div class="sc-slot" style="color:${seed.color}">${pos.slot.toUpperCase()}</div>
+      <div class="sc-info">
+        <div class="sc-name">${seed.name}<span class="pbadge ${pos.type}">${pos.type==='long'?'▲L':'▼S'}</span></div>
+        <div class="sc-strain">${seed.strain}</div>
+      </div>
+      <div class="sc-price">
+        <div class="sc-cur">${p.cur.toFixed(2)}</div>
+        <div class="sc-entry">×${pos.qty} @${pos.entry.toFixed(2)}</div>
+      </div>
+      <div class="sc-pnl">
+        <div class="pnl">0.0 ♥$</div>
+        <div class="pnl-pct">(0.0%)</div>
+      </div>`;
+    wrap.appendChild(div);
+  });
+}
+
+function buildPlantBCards() {
+  const wrap = document.getElementById('plant-b-content');
+  wrap.innerHTML = '';
+  if (plantBPortfolio.length === 0) {
+    wrap.innerHTML = '<div style="color:var(--fg2);font-size:9px;text-align:center;padding:8px">Plant B: 追加ポジションを配置してください</div>';
+    return;
+  }
+  plantBPortfolio.forEach(pos => {
+    const seed = SEEDS.find(s => s.id === pos.id);
+    const p = prices[pos.id];
+    const div = document.createElement('div');
+    div.className = 'seed-card';
+    div.id = 'card-' + pos.slot;
+    div.style.borderLeftColor = seed.color;
+    div.style.borderLeftWidth = '3px';
+    div.onclick = () => { chartId = seed.id; document.getElementById('chart-seed-label').textContent = `${seed.name} / ${seed.strain}`; drawChart(); };
+    div.innerHTML = `
+      <div class="sc-slot" style="color:${seed.color}">B</div>
+      <div class="sc-info">
+        <div class="sc-name">${seed.name}<span class="pbadge ${pos.type}">${pos.type==='long'?'▲L':'▼S'}</span></div>
+        <div class="sc-strain">${seed.strain}</div>
+      </div>
+      <div class="sc-price">
+        <div class="sc-cur">${p.cur.toFixed(2)}</div>
+        <div class="sc-entry">×${pos.qty} @${pos.entry.toFixed(2)}</div>
+      </div>
+      <div class="sc-pnl">
+        <div class="pnl">0.0 ♥$</div>
+        <div class="pnl-pct">(0.0%)</div>
+      </div>`;
+    wrap.appendChild(div);
+  });
+}
+
+// ── BUILD QUIZ GRID ──────────────────────────────────────────────────────────
+function buildGrid() {
+  const grid = document.getElementById('quiz-grid');
+  grid.innerHTML = '';
+  QUIZ.forEach((row, ri) => {
+    row.forEach((name, ci) => {
+      const cell = document.createElement('div');
+      // Find if this cell is a portfolio position
+      let posClass = '';
+      for (const [id, gp] of Object.entries(PGRID)) {
+        if (gp.row === ri && gp.col === ci) {
+          const pos = [...portfolio, ...plantBPortfolio].find(p => p.id === id);
+          if (pos) posClass = pos.type === 'long' ? ' ql' : ' qs';
+          break;
+        }
+      }
+      cell.className = 'qcell' + posClass + (name ? '' : ' empty');
+      cell.id = `qc-${ri}-${ci}`;
+      // Abbreviate long names
+      const short = name.length > 11 ? name.substring(0,11) + '…' : name;
+      cell.textContent = short;
+      if (name && posClass) cell.title = name + (posClass.includes('ql') ? ' [LONG]' : ' [SHORT]');
+      grid.appendChild(cell);
+    });
+  });
+}
+
+// ── BUILD SELECT / LEGEND ────────────────────────────────────────────────────
+function buildSelect() {
+  const sel = document.getElementById('seed-sel');
+  SEEDS.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = `[${s.slot}] ${s.name}`;
+    sel.appendChild(opt);
+  });
+  sel.addEventListener('change', updateTradeCost);
+  document.getElementById('qty-in').addEventListener('input', updateTradeCost);
+  updateTradeCost();
+}
+
+function buildLegend() {
+  const leg = document.getElementById('wheel-legend');
+  FLAVORS.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'leg-item';
+    item.innerHTML = `<div class="leg-swatch" style="background:${f.color}"></div><span>${f.name}</span>`;
+    leg.appendChild(item);
+  });
+}
+
+// ── TRADE ─────────────────────────────────────────────────────────────────────
+function updateTradeCost() {
+  const id = document.getElementById('seed-sel').value;
+  const qty = parseInt(document.getElementById('qty-in').value) || 1;
+  const cost = (prices[id]?.cur * qty || 0).toFixed(2);
+  document.getElementById('trade-cost').textContent = `Cost: ${cost} ♥$`;
+}
+
+function placeTrade(type) {
+  const id = document.getElementById('seed-sel').value;
+  const qty = parseInt(document.getElementById('qty-in').value) || 1;
+  const seed = SEEDS.find(s => s.id === id);
+  const p = prices[id].cur;
+  const cost = p * qty;
+  const isPlantB = !document.getElementById('plant-b').hidden && plantBUnlocked;
+
+  if (type === 'long' && hp < cost) {
+    addFeed(`❌ 残高不足 — 必要: ${cost.toFixed(0)} ♥$, 残: ${Math.round(hp)}`, 'lost');
+    return;
+  }
+
+  const slotLabel = isPlantB ? `b${plantBPortfolio.length+1}` : seed.slot;
+  const newPos = {slot:slotLabel, id, type, qty, entry:+p.toFixed(3), libBonus:0, pnl:0};
+
+  if (isPlantB) {
+    plantBPortfolio.push(newPos);
+    buildPlantBCards();
+  } else {
+    portfolio.push(newPos);
+    buildCards();
+    buildGrid();
+  }
+
+  if (type === 'long') {
+    hp -= cost;
+    hp = Math.round(hp * 100) / 100;
+  }
+
+  addFeed(`${type==='long'?'▲ PLANT':'▼ HARVEST'} [${slotLabel}] ${seed.name} ×${qty} @${p.toFixed(2)}`, type==='long'?'gain':'lost');
+  updateUI();
+}
+
+function switchPlant(which) {
+  document.getElementById('plant-a').hidden = which !== 'A';
+  document.getElementById('plant-b').hidden = which !== 'B';
+  document.getElementById('tab-a').className = 'ptab' + (which==='A'?' active':'');
+  document.getElementById('tab-b').className = 'ptab' + (which==='B'?' active':'');
+}
+
+function unlockPlantB() {
+  if (hp < 2000) {
+    addFeed('❌ Plant B アンロック不可 — 2,000 ♥$ 必要', 'lost');
+    return;
+  }
+  hp -= 2000;
+  plantBUnlocked = true;
+  document.getElementById('plant-b-locked').hidden = true;
+  document.getElementById('plant-b-content').hidden = false;
+  document.getElementById('tab-b').textContent = '🌿 Plant B';
+  buildPlantBCards();
+  addFeed('🌿 Plant B アンロック完了! 先物種子生成 利用可能', 'gain');
+  updateUI();
+}
+
+function addFeed(msg, cls) {
+  const feed = document.getElementById('feed');
+  const div = document.createElement('div');
+  div.className = 'fi ' + cls;
+  div.textContent = msg;
+  feed.insertBefore(div, feed.firstChild);
+  while (feed.children.length > 4) feed.removeChild(feed.lastChild);
+}
+
+function showLib(bonus) {
+  document.getElementById('lib-gain-txt').textContent = `+${bonus.toFixed(1)} ♥$`;
+  document.getElementById('lib-overlay').hidden = false;
+}
+function closeLib() {
+  document.getElementById('lib-overlay').hidden = true;
+}
+
+// ── FLAVOR WHEEL ──────────────────────────────────────────────────────────────
+function drawWheel() {
+  const canvas = document.getElementById('wcanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width/2, cy = canvas.height/2;
+  const SA = -Math.PI/2;
+  const SLICE = Math.PI*2/8;
+  const R0=20, R1=40, R2=78, R3=110, R4=118;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#030312';
+  ctx.beginPath(); ctx.arc(cx,cy,R4+4,0,Math.PI*2); ctx.fill();
+
+  // 8 flavor segments
+  FLAVORS.forEach((f,i) => {
+    const a1=SA+i*SLICE, a2=a1+SLICE;
+    const hasPos = f.seeds.some(id=>portfolio.find(p=>p.id===id));
+    const isFiltered = flavorFilter === f.name;
+    const alpha = (isFiltered || (!flavorFilter && hasPos)) ? 'ff' : (flavorFilter ? '33' : 'aa');
+    drawArc(ctx,cx,cy,R1,R2,a1,a2, f.color+alpha);
+    // sub-arcs (2 per segment)
+    const hs=SLICE/2;
+    for(let j=0;j<2;j++){
+      const sa1=a1+j*hs, sa2=sa1+hs;
+      drawArc(ctx,cx,cy,R2,R3,sa1,sa2, f.color+(j===0?'66':'44'));
+    }
+    // Label
+    arcLabel(ctx,cx,cy,(R1+R2)/2,(a1+a2)/2, f.name, isFiltered?'#000':alpha==='33'?'#444':'#fff',
+      isFiltered?'bold 7.5px sans-serif':'7px sans-serif');
+  });
+
+  // Inner 4 quadrants: SWEET/SOUR/BITTER/SPICY
+  const QUADS=[{n:'SWEET',c:'#ff9f9f'},{n:'SOUR',c:'#b3d9ff'},{n:'BITTER',c:'#c8e6c9'},{n:'SPICY',c:'#ffe0b2'}];
+  QUADS.forEach((q,i)=>{
+    const a1=SA+i*Math.PI/2, a2=a1+Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R1,a1,a2); ctx.closePath();
+    ctx.fillStyle=q.c+'77'; ctx.fill();
+    ctx.strokeStyle='#030312'; ctx.lineWidth=0.5; ctx.stroke();
+    arcLabel(ctx,cx,cy,R1*0.6,a1+Math.PI/4,q.n,'rgba(255,255,255,0.7)','5.5px sans-serif');
+  });
+
+  // Position indicator dots on outer rim
+  FLAVORS.forEach((f,i)=>{
+    const midA = SA+(i+0.5)*SLICE;
+    f.seeds.forEach((sid,si)=>{
+      const pos=[...portfolio,...plantBPortfolio].find(p=>p.id===sid);
+      if(!pos) return;
+      const seed=SEEDS.find(s=>s.id===sid);
+      const offset=(si-f.seeds.length/2+0.5)*0.18;
+      const dotA = midA + offset;
+      const dotR = R4+8;
+      const dx=cx+dotR*Math.cos(dotA), dy=cy+dotR*Math.sin(dotA);
+      ctx.beginPath(); ctx.arc(dx,dy,5.5,0,Math.PI*2);
+      ctx.fillStyle=pos.type==='long'?'var(--long)':'var(--short)'; ctx.fill();
+      ctx.strokeStyle=seed.color; ctx.lineWidth=1.5; ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.font='bold 5.5px sans-serif';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(pos.slot.toUpperCase(),dx,dy);
+    });
+  });
+
+  // Center jewel
+  ctx.beginPath(); ctx.arc(cx,cy,R0,0,Math.PI*2);
+  ctx.fillStyle='#030312'; ctx.fill();
+  ctx.strokeStyle='var(--acc)'; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle='var(--acc)'; ctx.font='bold 6px sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText('WHEEL',cx,cy-4);
+  ctx.font='5px sans-serif'; ctx.fillStyle='var(--fg2)';
+  ctx.fillText('φ×√2',cx,cy+5);
+}
+
+function drawArc(ctx,cx,cy,r1,r2,a1,a2,color){
+  ctx.beginPath();
+  ctx.moveTo(cx+r1*Math.cos(a1),cy+r1*Math.sin(a1));
+  ctx.arc(cx,cy,r2,a1,a2);
+  ctx.arc(cx,cy,r1,a2,a1,true);
+  ctx.closePath();
+  ctx.fillStyle=color; ctx.fill();
+  ctx.strokeStyle='#030312'; ctx.lineWidth=0.5; ctx.stroke();
+}
+
+function arcLabel(ctx,cx,cy,r,midA,text,color,font){
+  ctx.save();
+  ctx.translate(cx+r*Math.cos(midA), cy+r*Math.sin(midA));
+  let rot = midA + Math.PI/2;
+  if (midA > Math.PI/2 && midA <= Math.PI*1.5) rot += Math.PI;
+  ctx.rotate(rot);
+  ctx.fillStyle = color;
+  ctx.font = font;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+// Wheel click to filter
+document.getElementById('wcanvas').addEventListener('click', function(e){
+  const rect = this.getBoundingClientRect();
+  const mx = e.clientX - rect.left - this.width/2;
+  const my = e.clientY - rect.top  - this.height/2;
+  const dist = Math.sqrt(mx*mx+my*my);
+  if (dist < 40 || dist > 118) return;
+  let angle = Math.atan2(my,mx) + Math.PI/2;
+  if (angle < 0) angle += Math.PI*2;
+  const idx = Math.floor(angle / (Math.PI*2/8)) % 8;
+  const clicked = FLAVORS[idx].name;
+  if (flavorFilter === clicked) {
+    flavorFilter = null;
+    document.getElementById('wheel-filter').textContent = 'フィルター: ALL FLAVORS — クリックで絞込み';
+  } else {
+    flavorFilter = clicked;
+    document.getElementById('wheel-filter').textContent = `フィルター: ${clicked} アクティブ`;
+    const matchSeed = SEEDS.find(s => s.flavor === clicked.toLowerCase());
+    if (matchSeed) {
+      chartId = matchSeed.id;
+      document.getElementById('chart-seed-label').textContent = `${matchSeed.name} / ${matchSeed.strain}`;
+      drawChart();
+    }
+  }
+  drawWheel();
+});
+
+// ── PRICE CHART ───────────────────────────────────────────────────────────────
+function resizeChart() {
+  const canvas = document.getElementById('ccanvas');
+  const wrap = document.getElementById('chart-wrap');
+  if (!wrap) return;
+  canvas.width = Math.max(100, wrap.offsetWidth - 2);
+  drawChart();
+}
+window.addEventListener('resize', resizeChart);
+
+function drawChart() {
+  const canvas = document.getElementById('ccanvas');
+  if (!canvas || canvas.width < 10) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#030312'; ctx.fillRect(0,0,W,H);
+
+  const p = prices[chartId];
+  if (!p || p.hist.length < 2) return;
+  const seed = SEEDS.find(s => s.id === chartId);
+  const hist = p.hist.slice(-45);
+  const mn = Math.min(...hist)*0.986;
+  const mx = Math.max(...hist)*1.014;
+
+  const toY = v => H - ((v-mn)/(mx-mn)) * (H-6) - 3;
+
+  // Base price guideline
+  ctx.strokeStyle = 'rgba(195,177,225,0.25)'; ctx.lineWidth=1;
+  ctx.setLineDash([2,4]);
+  const baseY = toY(p.base);
+  ctx.beginPath(); ctx.moveTo(0,baseY); ctx.lineTo(W,baseY); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // CPUP marker
+  ctx.fillStyle = 'rgba(195,177,225,0.4)'; ctx.font='7px monospace';
+  ctx.textAlign='left'; ctx.fillText(`CPUP×mul: ${p.base.toFixed(2)}`, 2, baseY>12?baseY-3:baseY+9);
+
+  // Price area fill
+  ctx.beginPath();
+  hist.forEach((v,i) => {
+    const x=(i/(hist.length-1))*W, y=toY(v);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.closePath();
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,(seed?.color||'#ffd740')+'55');
+  grad.addColorStop(1,'transparent');
+  ctx.fillStyle=grad; ctx.fill();
+
+  // Price line
+  ctx.strokeStyle=seed?.color||'#ffd740'; ctx.lineWidth=1.5;
+  ctx.beginPath();
+  hist.forEach((v,i) => {
+    const x=(i/(hist.length-1))*W, y=toY(v);
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // Last price dot + label
+  const last=hist[hist.length-1];
+  const lx=W-2, ly=toY(last);
+  ctx.beginPath(); ctx.arc(lx,ly,3,0,Math.PI*2);
+  ctx.fillStyle=seed?.color||'#ffd740'; ctx.fill();
+  ctx.fillStyle=seed?.color||'#ffd740'; ctx.font='bold 8px monospace';
+  ctx.textAlign='right'; ctx.textBaseline=ly>12?'bottom':'top';
+  ctx.fillText(last.toFixed(2), W-5, ly>12?ly-2:ly+2);
+
+  // Min/max labels
+  ctx.fillStyle='var(--fg2)'; ctx.font='7px monospace';
+  ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillText(mx.toFixed(2),2,2);
+  ctx.textBaseline='bottom'; ctx.fillText(mn.toFixed(2),2,H-2);
+}
+
+// ── START ─────────────────────────────────────────────────────────────────────
+init();
+</script>
