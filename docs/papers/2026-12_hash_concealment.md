@@ -42,6 +42,35 @@ a hash chain over it, and the zero-knowledge variant.
 - Real label sets may be larger than the toy one. The argument scales: concealment needs either a secret the verifier lacks or a random blinder, never size alone below about 2^80.
 - Only the hashing step is studied. Traffic patterns, timing and which cell is updated remain visible to the OS.
 
-## 6. Next experiments
-- Frequency leak: with a deterministic tag, how many cell updates reveal the label partition? (not run)
+## 6. Experiment: how much does a deterministic tag leak? (run 2026-12-19)
+Code: `kaggle/lego_circuit/tag_leak.py` (`python3 tag_leak.py`, seeded, about 2.5 s), test `test_tag_leak_deterministic_tags_leak_fresh_ones_do_not`.
+Simulation with real HMAC-SHA-256 and the commitment from section 3. The observer sees (cell, tag) per update plus the public colour letter, and knows the 12 labels and their
+frequencies. Each update picks one of 40 cells at random; labels follow either a uniform prior or a skewed one (weight 1/rank, a stand-in for "players favour a few labels"; assumed, not measured from real play).
+40 trials per cell of the table; values are means. `link` = chance two updates with the same label look linked; `acc` = labels named correctly by frequency analysis; `base` = guessing the most frequent label;
+`letter` = best guess from the colour letter alone.
+
+| prior | tag | updates n | link | acc | base | letter only |
+|---|---|---|---|---|---|---|
+| skewed | global (`HMAC(label)`) | 20 | 1.00 | 0.38 | 0.32 | 0.50 |
+| skewed | global | 100 | 1.00 | 0.61 | 0.33 | 0.49 |
+| skewed | global | 500 | 1.00 | 0.75 | 0.32 | 0.48 |
+| skewed | global | 2000 | 1.00 | 0.88 | 0.32 | 0.48 |
+| skewed | per cell | 500 | 0.025 | 0.37 | 0.33 | 0.48 |
+| skewed | per cell | 2000 | 0.025 | 0.53 | 0.32 | 0.48 |
+| skewed | fresh nonce | any | 0.000 | = base | 0.32 | 0.48 |
+| skewed | commitment | any | 0.000 | = base | 0.32 | 0.48 |
+| uniform | global | 2000 | 1.00 | 0.08 | 0.09 | 0.34 |
+
+Results.
+1. **A global deterministic tag links every pair of updates with the same label** (link 1.00, false links 0) however long the key is. The label itself stays unknown only while label frequencies are flat: with the uniform prior the names stay at chance (0.08), but the partition is fully visible.
+2. **With uneven label use, names follow from counting.** At 500 updates the observer names 75% of labels, against 32% from the prior and 48% from the colour letter alone; at 2000 updates, 88%. Key length does not change this.
+3. **Binding the cell into the tag helps but does not fix it.** Linking falls to 0.025 (about one in 40, the chance two updates share a cell), but each cell still accumulates repeats: skewed labels are named at 53% after 2000 updates (about 50 per cell), up from the 32% base.
+4. **A fresh nonce or blinder leaves nothing beyond the prior**: no links, accuracy equal to the base rate in every run.
+5. **The public colour letter is a leak of its own**: it lifts the guess from 0.32 to 0.48 (skewed) and from 0.08 to 0.33 (uniform) with no tags at all, whatever scheme is used.
+
+Limits: toy label set; the skewed prior is an assumption; one attack (frequency matching of repeated tags); no side channels (timing, which cells update). Real play with a few favoured labels would sit near the skewed rows.
+Consequence for the claim format: `gridnode/1` uses fresh blinders, so these leaks do not apply to `commit`; the colour letter remains the one disclosed field and should be dropped if that 1.5-bit gain matters.
+
+## 7. Next experiments
+- (done, section 6) frequency leak of deterministic tags.
 - Cost of opening protocols: size of a signed claim carrying 28 commitments (not measured).

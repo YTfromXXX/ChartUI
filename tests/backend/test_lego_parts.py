@@ -922,3 +922,17 @@ def test_hash_conceal_plain_is_inverted_commitment_is_not():
         hc.commit("FRUITY", b"short"); assert False
     except ValueError:
         pass
+
+
+def test_tag_leak_deterministic_tags_leak_fresh_ones_do_not():
+    import sys
+    hc = _mod("hash_conceal")
+    sys.modules["hash_conceal"] = hc                          # tag_leak imports it by name
+    tl = _mod("tag_leak")
+    r = tl.run(sizes=(500,), trials=4)
+    g, pc, nn, cm = (r[("zipf", s, 500)] for s in ("global", "percell", "nonce", "commit"))
+    assert g["link"] == 1.0 and g["false"] == 0.0 and g["acc"] > g["base_letter"] + 0.15      # equal tags link everything; names follow from frequency
+    assert pc["link"] < 0.06 and pc["false"] == 0.0
+    for fresh in (nn, cm):
+        assert fresh["link"] == 0.0 and fresh["acc"] == fresh["base"]                          # nothing beyond the prior
+    assert r == tl.run(sizes=(500,), trials=4)                                                 # seeded, reproducible
