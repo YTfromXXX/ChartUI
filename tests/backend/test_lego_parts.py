@@ -936,3 +936,23 @@ def test_tag_leak_deterministic_tags_leak_fresh_ones_do_not():
     for fresh in (nn, cm):
         assert fresh["link"] == 0.0 and fresh["acc"] == fresh["base"]                          # nothing beyond the prior
     assert r == tl.run(sizes=(500,), trials=4)                                                 # seeded, reproducible
+
+
+def test_accel_plan_fits_the_cap_and_gates():
+    ap = _mod("accel_plan")
+    assert ap.load_cap_seconds() == 600
+    p = ap.plan(18, 600)
+    assert p["fits"] and p["total_est_s"] <= 480 and p["stages"][0]["est_s"] == 0 and not p["rate_is_measured"]
+    assert [s["stage"] for s in p["stages"]] == ["W0", "W1", "W2", "W3", "W4"]
+    shots = [s["shots"] for s in p["stages"][1:]]
+    assert shots[0] == 256 and all(s % 2 == 0 for s in shots)
+    fast = ap.rescale(p, 3.0)                               # a faster measured rate buys more shots, same cap
+    assert fast["rate_is_measured"] and fast["stages"][4]["shots"] >= p["stages"][4]["shots"] and fast["fits"]
+    slow = ap.plan(18, 600, 400.0)                          # too slow: later stages drop to zero instead of overspending
+    assert slow["fits"] and slow["stages"][-1]["shots"] == 0
+    ok, why = ap.gate(p["stages"][2], 0.4, 10.0, 5.0, 600)
+    assert not ok and "below" in why
+    assert ap.gate(p["stages"][2], 0.9, 10.0, 5.0, 600) == (True, "ok")
+    assert not ap.gate(p["stages"][2], 0.9, 470.0, 20.0, 600)[0]
+    with pytest.raises(ValueError):
+        ap.plan(0)
