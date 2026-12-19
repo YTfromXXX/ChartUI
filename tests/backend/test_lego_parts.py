@@ -1064,3 +1064,90 @@ def test_accel_schedule_400_years_is_calendar_exact_and_within_the_cap():
 def calendar_isleap(y):
     import calendar
     return calendar.isleap(y)
+
+
+def test_bikekit_needs_the_key_to_change_qubits_and_maps_400_years():
+    bk = _mod("bikekit")
+    assert bk.unlocked({}) is False and bk.unlocked({"IBM_DASH_API_KEY": "  "}) is False and bk.unlocked({"IBM_DASH_API_KEY": "x"}) is True
+    k = bk.BikeKit()
+    assert k.qubits == 3
+    for n in (4, 2, 5):
+        with pytest.raises((PermissionError, ValueError)):
+            k.set_qubits(n)
+    k4 = bk.BikeKit(4, key_present=True)
+    assert k4.qubits == 4 and k4.set_qubits(3) == 3 and k4.set_qubits(4) == 4
+    with pytest.raises(PermissionError):
+        bk.BikeKit(4)
+    for kit, n in ((k, 3), (k4, 4)):
+        assert kit.react(0)[0] == 1.0 and kit.react(1)[5] == 1.0 and len(kit.react(0.3)) == 1 << n
+        assert abs(sum(kit.react(0.37)) - 1) < 1e-4
+    assert abs(sum(k4.react(0.5)) - 1) < 1e-4 and max(k4.react(0.5)) - min(k4.react(0.5)) < 1e-6        # fraction 1/2: uniform
+    rings = bk.holo_map(k4, 400, 100)
+    assert [r["ly"] for r in rings] == [0, 100, 200, 300, 400] and rings[0]["peak"] == "0000" and rings[-1]["peak"] == "1010" and rings[-1]["peak_p"] == 1.0
+    for bad in (0, 401, "x"):
+        with pytest.raises(ValueError):
+            bk.holo_map(k4, bad)
+    for bad in (-0.1, 1.1, True, "0.5"):
+        with pytest.raises(ValueError):
+            k.react(bad)
+
+
+def test_metal_table_and_sigma_cells():
+    mt = _mod("metaltable")
+    t = mt.table()
+    assert len(t) == 14 and {m["symbol"] for m in t} >= {"Li", "Nd", "Pt", "W"} and all(0 <= m["cell"][0] < 8 and 0 <= m["cell"][1] < 6 for m in t)
+    assert mt.BY_SYMBOL["Pt"][2] == 78 and mt.sigma_cell(78) == (6, 3) and mt.BY_SYMBOL["Nd"][2] == 60
+    for bad in (0, 119, True, "3"):
+        with pytest.raises(ValueError):
+            mt.sigma_cell(bad)
+
+
+def test_fikumail_lines_commands_templates_and_inbox():
+    sigma2 = pytest.importorskip("ppc_sdk.sigma2")
+    pytest.importorskip("cryptography")
+    fm, bk = _mod("fikumail"), _mod("bikekit")
+    a = fm.position_from_url("https://game.example/play?x=10&y=20&lap=2")
+    b = fm.position_from_url("http://other.example/run?y=40&x=200")
+    assert a == [10, 20] and b == [200, 40] and fm.fiku_of(a, b)["shape"] == "LINE" and fm.fiku_of([5, 5], [9, 12])["shape"] == "KNOT"
+    for bad in ("ftp://x/?x=1&y=1", "https://x/?x=1", "https://x/?x=300&y=1", "https://x/?x=a&y=1", "javascript:alert(1)"):
+        with pytest.raises(fm.MailError):
+            fm.position_from_url(bad)
+    ka, kb, ke = sigma2.generate(), sigma2.generate(), sigma2.generate()
+    now = 1_800_000_000
+    inbox = fm.Inbox({"A": {ka.id}, "B": {kb.id}}, lambda: now)
+    line = fm.sign(fm.make_line("A", "B", a, b, fm.render("今 {fiku} 位置 {pos_a} から {pos_b} へ", {"fiku": "LINE", "pos_a": a, "pos_b": b}), now), ka)
+    got = inbox.accept(line)
+    assert got["kind"] == "line" and "LINE" in got["text"] and fm.dispatch(got, bk.BikeKit())["say"] == got["text"]
+    with pytest.raises(fm.MailError, match="nonce"):
+        inbox.accept(line)
+    kit = bk.BikeKit(3, key_present=True)
+    cmds = (("hologram.map", [400]), ("kit.qubits", [4]), ("metal.show", ["Dy"]), ("fiku.place", [1, 2, 3, 4]))
+    outs = []
+    for name, args in cmds:
+        m = fm.Inbox({"B": {kb.id}}, lambda: now).accept(fm.sign(fm.make_command("B", "A", a, b, name, args, now), kb))
+        outs.append(fm.dispatch(m, kit))
+    assert len(outs[0]["rings"]) >= 2 and outs[1]["qubits"] == 4 and outs[2]["metal"]["z"] == 66 and outs[3]["fiku"]["shape"] == "KNOT"
+    with pytest.raises(PermissionError):                                  # a command cannot get past the kit's own rule
+        fm.dispatch(fm.Inbox({"B": {kb.id}}, lambda: now).accept(fm.sign(fm.make_command("B", "A", a, b, "kit.qubits", [4], now), kb)), bk.BikeKit())
+    # refusals
+    for name, args in (("os.system", ["ls"]), ("hologram.map", [0]), ("hologram.map", [401]), ("kit.qubits", [5]), ("metal.show", ["Zz"]), ("fiku.place", [1, 2, 3]), ("metal.show", [["Pt"]])):
+        with pytest.raises(fm.MailError):
+            fm.make_command("A", "B", a, b, name, args, now)
+    for bad in ("", "x" * 121, "line\nbreak", "tab\there"):
+        with pytest.raises(fm.MailError):
+            fm.make_line("A", "B", a, b, bad, now)
+    for t in ("{secret}", "{fiku", "fiku}", "{__class__}", "{}"):
+        with pytest.raises(fm.MailError):
+            fm.render(t, {"fiku": "LINE"})
+    forged = dict(line, text="changed")
+    wrong_sender = fm.sign(fm.make_line("A", "B", a, b, "hi", now), ke)
+    spoof = fm.sign(fm.make_line("B", "A", a, b, "hi", now), ka)                    # A's key claiming to be B
+    old = fm.sign(fm.make_line("A", "B", a, b, "hi", now - 5000), ka)
+    for bad in (forged, wrong_sender, spoof, old, dict(line, nonce="0" * 16), dict(line, extra=1), {k: v for k, v in line.items() if k != "sigma"}):
+        with pytest.raises(fm.MailError):
+            fm.Inbox({"A": {ka.id}, "B": {kb.id}}, lambda: now).accept(bad)
+    h1, h2 = fm.address_handle(b"s" * 32, "A@example.test"), fm.address_handle(b"s" * 32, " a@Example.test ")
+    assert h1 == h2 and h1.startswith("mh1-") and "example" not in h1 and h1 != fm.address_handle(b"t" * 32, "a@example.test")
+    for args in ((b"short", "a@b.test"), (b"s" * 32, "no-at-sign")):
+        with pytest.raises(fm.MailError):
+            fm.address_handle(*args)
