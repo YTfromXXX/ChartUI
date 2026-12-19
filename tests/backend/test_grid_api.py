@@ -116,3 +116,76 @@ def test_failed_write_does_not_consume_the_nonce(tmp_path, monkeypatch):
 def test_rate_limit(tmp_path):
     c, _ = _client(tmp_path, rate=2)
     assert [c.get("/api/v1/grid/node/SPIRAL_FAIRY/G_0_0").status_code for _ in range(3)] == [404, 404, 429]
+
+
+def test_chain_detects_edits_and_truncation(tmp_path):
+    c, st = _client(tmp_path)
+    s, k = _seat(c)
+    for i in range(3):
+        claim, _ = _claim(k, cell=f"G_{i}_0")
+        assert c.post("/api/v1/grid/sync", json={"round": s["round"], "seat": s["seat"], "claim": claim}).json()["ok"]
+    adm = {"Authorization": f"Bearer {ADMIN}"}
+    ok = c.get("/api/v1/grid/chain", headers=adm).json()
+    assert ok["ok"] and ok["records"] == 3 and ok["head"] == st.ledger.head
+    assert c.get("/api/v1/grid/chain", headers={"Authorization": f"Bearer {VIEWER}"}).status_code == 403
+    f = tmp_path / "grid" / "nonces.jsonl"
+    lines = f.read_text().splitlines()
+    f.write_text("\n".join(lines[:2]) + "\n")                       # cut the last record while running: head no longer matches
+    assert c.get("/api/v1/grid/chain", headers=adm).json()["ok"] is False
+    f.write_text("\n".join([lines[0], lines[1].replace('"G_1_0"', '"G_2_2"'), lines[2]]) + "\n")   # edited record
+    r = c.get("/api/v1/grid/chain", headers=adm).json()
+    assert r["ok"] is False and "broken" in r["reason"]
+    with pytest.raises(GC.ClaimError, match="broken"):
+        GA.GridState(tmp_path)
+    f.write_text("\n".join([lines[0], lines[2]]) + "\n")            # dropped record
+    with pytest.raises(GC.ClaimError, match="broken"):
+        GA.GridState(tmp_path)
+
+
+def test_compaction_archives_old_nonces_and_keeps_nodes(tmp_path):
+    t = [NOW]
+    pstate = A.PassState(tmp_path, SECRET, clock=lambda: NOW, rate_limit=1000)
+    gstate = GA.GridState(tmp_path, rate_limit=1000, clock=lambda: t[0])
+    app = create_app()
+    app.dependency_overrides[A.get_state] = lambda: pstate
+    app.dependency_overrides[GA.get_grid_state] = lambda: gstate
+    c = TestClient(app)
+    s, k = _seat(c)
+    body = lambda cl: {"round": s["round"], "seat": s["seat"], "claim": cl}
+    old, _ = _claim(k, cell="G_0_0")
+    assert c.post("/api/v1/grid/sync", json=body(old)).json()["ok"]
+    t[0] = NOW + 5000                                               # well past 2*window+60
+    new = GC.sign(GC.make("SPIRAL_FAIRY", "G_1_1", "S", GC.commit("CITRUS")[0], "cd" * 32, t[0]), k)
+    assert c.post("/api/v1/grid/sync", json=body(new)).json()["ok"]
+    adm = {"Authorization": f"Bearer {ADMIN}"}
+    head_before = gstate.ledger.head
+    r = c.post("/api/v1/grid/compact", headers=adm).json()
+    assert r["archived"] == 1 and r["previous_head"] == head_before and (tmp_path / "grid" / r["segment"]).exists()
+    assert c.post("/api/v1/grid/compact", headers=adm).json() == {"archived": 0}
+    assert c.get("/api/v1/grid/chain", headers=adm).json()["ok"]
+    # the old claim cannot be replayed (outside the window), and its cell still has its node
+    assert c.post("/api/v1/grid/sync", json=body(old)).json()["reason"] == "claim is outside the time window"
+    assert c.get("/api/v1/grid/node/SPIRAL_FAIRY/G_0_0").json()["commit"] == old["commit"]
+    # a restart reads checkpoint + kept claims; the recent nonce is still blocked, the chain still verifies
+    st2 = GA.GridState(tmp_path, clock=lambda: t[0])
+    assert (k.id, new["nonce"]) in st2.ledger.seen and (k.id, old["nonce"]) not in st2.ledger.seen
+    assert st2.ledger.nodes.keys() == gstate.ledger.nodes.keys() and st2.ledger.head == gstate.ledger.head
+    # archive + live form one chain: the archive's last hash is the checkpoint's prev
+    seg = [json.loads(l) for l in (tmp_path / "grid" / r["segment"]).read_text().splitlines()]
+    live = [json.loads(l) for l in (tmp_path / "grid" / "nonces.jsonl").read_text().splitlines()]
+    assert seg[-1]["h"] == live[0]["prev"] and live[0]["kind"] == "checkpoint"
+
+
+def test_auto_compaction_and_crash_between_renames(tmp_path):
+    t = [NOW]
+    led = GC.Ledger(lambda: t[0], path=tmp_path / "n.jsonl", max_live=3)
+    k = G.generate()
+    for i in range(3):
+        led.accept(GC.sign(GC.make("SPIRAL_FAIRY", f"G_{i}_0", "S", GC.commit("SWEET")[0], "ab" * 32, t[0]), k))
+    t[0] += 5000
+    led.accept(GC.sign(GC.make("SPIRAL_FAIRY", "G_5_0", "S", GC.commit("SWEET")[0], "ab" * 32, t[0]), k))
+    assert len(list(tmp_path.glob("n.*.archive.jsonl"))) == 1       # the 4th accept reached max_live and compacted by itself
+    # simulate a crash after the first rename: the live file is gone, the new one waits as .new
+    (tmp_path / "n.jsonl").rename(tmp_path / "n.jsonl.new")
+    again = GC.Ledger(lambda: t[0], path=tmp_path / "n.jsonl")
+    assert again.head == led.head and set(again.nodes) == set(led.nodes)

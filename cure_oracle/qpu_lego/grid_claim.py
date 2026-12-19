@@ -90,30 +90,65 @@ def open_commit(c: dict, label: str, blinder: bytes) -> bool:
     return label in LABELS[c["color"]] and len(blinder) >= 16 and hmac.compare_digest(commit(label, blinder)[0], c["commit"])
 
 
+ZERO = "0" * 64
+
+
+def _h(body: dict) -> str:
+    return hashlib.sha256(canon(body)).hexdigest()
+
+
 class Ledger:
-    """Replay guard: each (key id, nonce) is accepted once, and iat must be within WINDOW seconds of the server clock.
-    With `path` the accepted claims are appended to a JSON-lines file (fsynced) and reloaded on start, so a restart does not reopen old nonces.
+    """Replay guard with a tamper-evident file.
+
+    Each accepted claim is one JSON line {..., i, prev, h}: h = sha256(canonical body), prev = the previous line's h. Lines are fsynced before the nonce is
+    consumed in memory, and the file is reloaded and chain-checked at start (a damaged line or a broken chain raises ClaimError: no partial replay guard).
+    A nonce only matters while its claim could still pass the time window, so compact() moves older claims out of the live file into an immutable archive segment
+    and starts the new live file with a checkpoint line holding the current node per cell. Archive segments plus the live file form one continuous chain.
     The file holds key ids, nonces, cells, commitments and roots only: no labels, blinders or signatures."""
 
-    def __init__(self, clock, window: int = WINDOW, path=None):
+    def __init__(self, clock, window: int = WINDOW, path=None, max_live: int = 10000):
         import threading
         from pathlib import Path
-        self.clock, self.window, self.lock = clock, window, threading.Lock()
+        self.clock, self.window, self.max_live, self.lock = clock, window, max_live, threading.Lock()
         self.path = Path(path) if path else None
         self.seen: set[tuple[str, str]] = set()
         self.nodes: dict[tuple[str, str], dict] = {}
+        self.next_i, self.head, self.live = 0, ZERO, 0
         if self.path:
             self.path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.path.with_name(self.path.name + ".new")
+            if not self.path.exists() and tmp.exists():      # crash between the two renames of a compaction: finish it
+                os.replace(tmp, self.path)
             if self.path.exists():
-                for n, line in enumerate(self.path.read_text(encoding="utf-8").splitlines(), 1):
-                    if not line.strip():
-                        continue
-                    try:
-                        e = json.loads(line)
-                        self.seen.add((e["key_id"], e["nonce"]))
-                        self.nodes[(e["game"], e["cell"])] = e
-                    except (ValueError, KeyError):
-                        raise ClaimError(f"nonce ledger is damaged at line {n}; refusing to start with a partial replay guard") from None
+                self._load()
+
+    def _load(self) -> None:
+        first = True
+        for n, line in enumerate(self.path.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip():
+                continue
+            try:
+                e = json.loads(line)
+                h = e.pop("h")
+                i, prev = e["i"], e["prev"]
+            except (ValueError, KeyError, AttributeError):
+                raise ClaimError(f"nonce ledger is damaged at line {n}; refusing to start with a partial replay guard") from None
+            if _h(e) != h or (not first and (prev != self.head or i != self.next_i)):
+                raise ClaimError(f"nonce ledger chain is broken at line {n}; refusing to start")
+            if first and ((prev == ZERO and i != 0) or (prev != ZERO and e.get("kind") != "checkpoint")):
+                raise ClaimError(f"nonce ledger chain is broken at line {n}; refusing to start")
+            first = False
+            self.head, self.next_i, self.live = h, i + 1, self.live + 1
+            for c in e.get("nodes", []) if e.get("kind") == "checkpoint" else [e]:
+                self.nodes[(c["game"], c["cell"])] = c
+                if e.get("kind") != "checkpoint":
+                    self.seen.add((c["key_id"], c["nonce"]))
+
+    def _write(self, f, body: dict) -> str:
+        body = dict(body, i=self.next_i, prev=self.head)
+        h = _h(body)
+        f.write(json.dumps(dict(body, h=h), sort_keys=True) + "\n")
+        return h
 
     def accept(self, c: dict, trusted: set[str] | None = None) -> str:
         kid = verify(c, trusted)
@@ -122,13 +157,72 @@ class Ledger:
         with self.lock:
             if (kid, c["nonce"]) in self.seen:
                 raise ClaimError("nonce already used")
-            e = {"t": int(self.clock()), "key_id": kid, "nonce": c["nonce"], "game": c["game"], "cell": c["cell"], "color": c["color"],
-                 "commit": c["commit"], "merkle_root": c["merkle_root"], "iat": c["iat"]}
-            if self.path:                                   # write first: if it fails the nonce is not consumed in memory either
+            e = {"kind": "claim", "t": int(self.clock()), "key_id": kid, "nonce": c["nonce"], "game": c["game"], "cell": c["cell"],
+                 "color": c["color"], "commit": c["commit"], "merkle_root": c["merkle_root"], "iat": c["iat"]}
+            h = ZERO
+            if self.path:                                   # write first: if it fails nothing is consumed in memory
                 with self.path.open("a", encoding="utf-8") as f:
-                    f.write(json.dumps(e, sort_keys=True) + "\n")
+                    h = self._write(f, e)
                     f.flush()
                     os.fsync(f.fileno())
+                e = dict(e, i=self.next_i, prev=self.head)
+                self.head, self.next_i, self.live = h, self.next_i + 1, self.live + 1
             self.seen.add((kid, c["nonce"]))
             self.nodes[(c["game"], c["cell"])] = e
+            if self.path and self.live >= self.max_live:
+                self._compact()
         return kid
+
+    def compact(self) -> dict:
+        with self.lock:
+            return self._compact()
+
+    def _compact(self) -> dict:
+        """Archive claims whose nonce can no longer pass the time window (accepted more than 2*window+60 s ago)."""
+        if not self.path:
+            return {"archived": 0}
+        cutoff = int(self.clock()) - (2 * self.window + 60)
+        lines = [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        old = [e for e in lines if e["kind"] == "claim" and e["t"] < cutoff]
+        if not old:
+            return {"archived": 0}
+        keep = [e for e in lines if e["kind"] == "claim" and e["t"] >= cutoff]
+        seg = self.path.with_name(f"{self.path.stem}.{lines[0]['i']}-{lines[-1]['i']}.archive.jsonl")
+        tmp = self.path.with_name(self.path.name + ".new")
+        saved = (self.next_i, self.head)
+        try:
+            self._write_live(tmp, keep, len(old), seg)
+        except BaseException:
+            self.next_i, self.head = saved
+            tmp.unlink(missing_ok=True)
+            raise
+        os.replace(self.path, seg)                           # immutable archive of the old live file, then the new one takes its place
+        os.replace(tmp, self.path)
+        self.live = len(keep) + 1
+        return {"archived": len(old), "segment": seg.name, "live": self.live, "previous_head": saved[1], "head": self.head}
+
+    def _write_live(self, tmp, keep, n_old, seg) -> None:
+        """New live file: a checkpoint (the current node per cell) then the claims we keep, re-chained from the old head."""
+        nodes = [{k: v for k, v in n.items() if k not in ("i", "prev")} for n in self.nodes.values()]
+        with tmp.open("w", encoding="utf-8") as f:
+            h = self._write(f, {"kind": "checkpoint", "t": int(self.clock()), "archived": n_old, "archive": seg.name, "nodes": nodes})
+            self.head, self.next_i = h, self.next_i + 1
+            for e in keep:
+                e = {k: v for k, v in e.items() if k not in ("i", "prev", "h")}
+                self.head = self._write(f, e)
+                self.next_i += 1
+            f.flush()
+            os.fsync(f.fileno())
+
+    def verify_chain(self) -> dict:
+        """Re-reads the live file and checks it again (what an operator runs to detect edits since start)."""
+        with self.lock:
+            if not self.path or not self.path.exists():
+                return {"ok": True, "records": 0, "head": self.head}
+            try:
+                twin = Ledger.__new__(Ledger)
+                twin.path, twin.seen, twin.nodes, twin.next_i, twin.head, twin.live = self.path, set(), {}, 0, ZERO, 0
+                twin._load()
+            except ClaimError as e:
+                return {"ok": False, "reason": str(e)}
+            return {"ok": twin.head == self.head, "records": twin.live, "head": twin.head}
