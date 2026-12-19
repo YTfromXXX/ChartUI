@@ -1,0 +1,106 @@
+{
+  "schema": "FIKUPairingDriver/sort-result/1",
+  "total_pairs": 15,
+  "elevator": 2,
+  "waiting_room": 8,
+  "escalator": 5,
+  "details": {
+    "elevator": [
+      {
+        "lang_a": "ja",
+        "lang_b": "zh",
+        "similarity": 0.8131,
+        "protocol": "elevator"
+      },
+      {
+        "lang_a": "hi",
+        "lang_b": "ko",
+        "similarity": 0.8177,
+        "protocol": "elevator"
+      }
+    ],
+    "waiting_room": [
+      {
+        "lang_a": "ja",
+        "lang_b": "ar",
+        "similarity": 0.4191,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "ja",
+        "lang_b": "hi",
+        "similarity": 0.4079,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "ja",
+        "lang_b": "en",
+        "similarity": 0.4095,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "ja",
+        "lang_b": "ko",
+        "similarity": 0.5032,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "zh",
+        "lang_b": "hi",
+        "similarity": 0.4518,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "zh",
+        "lang_b": "en",
+        "similarity": 0.5735,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "ar",
+        "lang_b": "hi",
+        "similarity": 0.4477,
+        "protocol": "waiting_room"
+      },
+      {
+        "lang_a": "hi",
+        "lang_b": "en",
+        "similarity": 0.4365,
+        "protocol": "waiting_room"
+      }
+    ],
+    "escalator": [
+      {
+        "lang_a": "zh",
+        "lang_b": "ar",
+        "similarity": 0.3798,
+        "protocol": "escalator"
+      },
+      {
+        "lang_a": "zh",
+        "lang_b": "ko",
+        "similarity": 0.3815,
+        "protocol": "escalator"
+      },
+      {
+        "lang_a": "ar",
+        "lang_b": "en",
+        "similarity": 0.3673,
+        "protocol": "escalator"
+      },
+      {
+        "lang_a": "ar",
+        "lang_b": "ko",
+        "similarity": 0.387,
+        "protocol": "escalator"
+      },
+      {
+        "lang_a": "en",
+        "lang_b": "ko",
+        "similarity": 0.3762,
+        "protocol": "escalator"
+      }
+    ]
+  },
+  "issued_jst": "2026-12-17T09:36:45+09:00"
+}

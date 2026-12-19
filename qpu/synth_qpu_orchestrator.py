@@ -2,7 +2,7 @@
 synth_qpu_orchestrator.py  ─  2-Day QPU spin campaign master controller
 ─────────────────────────────────────────────────────────────────────────
 Budget:   9.82 RU total  |  0.03 RU/job  |  ~327 jobs max
-Day 1:   ~163 jobs  =  4.91 RU  (ibm_kingston + ibm_fez + ibm_marrakesh)
+Day 1:   ~163 jobs  =  4.91 RU  (ibm_kingston H1-H6 + ibm_fez H7-H18)
 Day 2:   ~163 jobs  =  4.91 RU  (same, second run for spin dynamics)
 Target:  11:50 AM JST each day  (countdown displayed at startup)
 
@@ -34,7 +34,7 @@ SHOTS      = 1024
 TARGET_HOUR   = 11
 TARGET_MINUTE = 50
 
-BACKENDS = ["ibm_kingston", "ibm_fez", "ibm_marrakesh"]
+BACKENDS = ["ibm_kingston", "ibm_fez"]
 HOLES_PER_BACKEND = 6
 
 # Hole → (category, par, backend, description)
@@ -51,12 +51,12 @@ COURSE = [
     (10, "Quantum",     4, "ibm_fez",       "量子ビットQAOA相関カット",        "IN"),
     (11, "MonteCarlo",  5, "ibm_fez",       "特異点チャートの流直収束予測",    "IN"),
     (12, "Acoustic",    3, "ibm_fez",       "2.8kHz志向ノイズのリアルタイム減衰", "IN"),
-    (13, "P2P",         4, "ibm_marrakesh", "6バイトUDPパケットの遅延最小化",  "IN"),
-    (14, "Shader",      4, "ibm_marrakesh", "GLSL幾何学範囲と周波数変調の結合", "IN"),
-    (15, "Search-UX",   3, "ibm_marrakesh", "ゼロクリック検索時代の構造化応答", "IN"),
-    (16, "GameTheory",  5, "ibm_marrakesh", "資源配分と生涯用式の頑健性モデル", "IN"),
-    (17, "3D-Mesh",     3, "ibm_marrakesh", "3Dガウシアン・スプラッティング補完", "IN"),
-    (18, "Grand-Par",   5, "ibm_marrakesh", "18ホール全領域の複合検証",        "IN"),
+    (13, "P2P",         4, "ibm_fez",        "6バイトUDPパケットの遅延最小化",  "IN"),
+    (14, "Shader",      4, "ibm_fez",        "GLSL幾何学範囲と周波数変調の結合", "IN"),
+    (15, "Search-UX",   3, "ibm_fez",        "ゼロクリック検索時代の構造化応答", "IN"),
+    (16, "GameTheory",  5, "ibm_fez",        "資源配分と生涯用式の頑健性モデル", "IN"),
+    (17, "3D-Mesh",     3, "ibm_fez",        "3Dガウシアン・スプラッティング補完", "IN"),
+    (18, "Grand-Par",   5, "ibm_fez",        "18ホール全領域の複合検証",        "IN"),
 ]
 
 
@@ -206,9 +206,6 @@ def print_dry_run():
 
 def run_campaign(day: int, force_now: bool = False):
     token = os.environ.get("IBM_QUANTUM_TOKEN")
-    if not token:
-        print("[ERROR] IBM_QUANTUM_TOKEN not set")
-        sys.exit(1)
 
     from qiskit_ibm_runtime import QiskitRuntimeService
     from synth_qpu_spin_01 import xy_spin_chain, run_hole as run_01
@@ -216,7 +213,17 @@ def run_campaign(day: int, force_now: bool = False):
     from synth_qpu_spin_03 import ghz_bell_circuit, run_hole as run_03
     from cpup_fiku_connector import CPUPBenchmark, FIKUConnector, compute_spin_correlation
 
-    service  = QiskitRuntimeService(channel="ibm_quantum", token=token)
+    if token:
+        service = QiskitRuntimeService(channel="ibm_quantum_platform", token=token)
+    else:
+        # Use saved credentials from ~/.qiskit/qiskit-ibm.json
+        try:
+            service = QiskitRuntimeService(channel="ibm_quantum_platform")
+            print("  [AUTH] Using saved qiskit credentials")
+        except Exception as e:
+            print(f"[ERROR] No IBM_QUANTUM_TOKEN env var and no saved credentials: {e}")
+            print("  Run: IBM_QUANTUM_TOKEN=<token> python qpu/setup_qiskit_account.py")
+            sys.exit(1)
     budget   = BudgetTracker()
     day_tag  = datetime.now(JST).strftime("%Y%m%d")
 
@@ -276,8 +283,8 @@ def run_campaign(day: int, force_now: bool = False):
         all_results.append(raw)
         print(f"  H{str(hole).zfill(2)} ✓  MaxCut={raw.get('maxcut_energy', '—')}  CPUP={bm['fidelity']:.4f}")
 
-    # --- H13-H18: ibm_marrakesh ---
-    print(f"\n  ── ibm_marrakesh (H13-H18) ───────────────────")
+    # --- H13-H18: ibm_fez (GHZ+Bell, shares backend with H7-H12) ---
+    print(f"\n  ── ibm_fez (H13-H18 GHZ+Bell) ───────────────")
     for hole, cat, par, backend, desc, half in COURSE[12:]:
         if budget.ru_remaining < RU_PER_JOB:
             print(f"  [BUDGET] RU exhausted at H{hole}, stopping")

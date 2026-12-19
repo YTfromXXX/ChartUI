@@ -1,9 +1,10 @@
 """
-synth_qpu_spin_03.py  ─  ibm_marrakesh  ×  H13-H18  (IN half, back 9)
-───────────────────────────────────────────────────────────────────────
+synth_qpu_spin_03.py  ─  ibm_fez  ×  H13-H18  (IN half, back 9)
+─────────────────────────────────────────────────────────────────
 GHZ + Bell-state entanglement circuits mapped to IQ Par+ holes 13-18.
 These produce maximal entanglement → FIKU Space-receipt/1 signature.
 Spin observable: von Neumann entropy proxy via population balance.
+Note: ibm_marrakesh not on open-instance; H13-H18 routed to ibm_fez.
 
 Usage:
   IBM_QUANTUM_TOKEN=<secret> python synth_qpu_spin_03.py
@@ -19,7 +20,7 @@ PHI   = 1.6180339887
 SQRT2 = 1.4142135623
 MENTE = PHI * SQRT2
 JST   = timezone(timedelta(hours=9))
-BACKEND_NAME = "ibm_marrakesh"
+BACKEND_NAME = "ibm_fez"
 SHOTS = 1024
 
 HOLES_03 = [
@@ -39,9 +40,11 @@ def ghz_bell_circuit(hole: int, par: int):
     Others → rotating Bell pairs to encode IQ Par+ score signature.
     Heron r2 native: CZ + SX + RZ.
     """
-    from qiskit import QuantumCircuit
+    from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
     nq = min(par + 1, 5)
-    qc = QuantumCircuit(nq, nq)
+    qr = QuantumRegister(nq, 'q')
+    cr = ClassicalRegister(nq, 'meas')
+    qc = QuantumCircuit(qr, cr)
 
     # Phase encoding: hole number encodes into initial rotation
     for q in range(nq):
@@ -66,7 +69,7 @@ def ghz_bell_circuit(hole: int, par: int):
         qc.rz(MENTE * math.pi / 4, 0)  # MENTE phase imprint
 
     # Final measurement
-    qc.measure(list(range(nq)), list(range(nq)))
+    qc.measure(qr, cr)
     return qc
 
 
@@ -105,7 +108,7 @@ def vn_entropy_proxy(counts: dict[str, int]) -> float:
 
 
 def run_hole(service, hole: int, par: int, description: str):
-    from qiskit_ibm_runtime import SamplerV2 as Sampler, Session
+    from qiskit_ibm_runtime import SamplerV2 as Sampler
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
     t0 = time.time()
@@ -114,10 +117,10 @@ def run_hole(service, hole: int, par: int, description: str):
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
     isa_qc = pm.run(qc)
 
-    with Session(backend=backend) as session:
-        sampler = Sampler(session=session)
-        job = sampler.run([isa_qc], shots=SHOTS)
-        result = job.result()
+    # open plan: Session not allowed; use mode=backend directly
+    sampler = Sampler(mode=backend)
+    job = sampler.run([isa_qc], shots=SHOTS)
+    result = job.result()
 
     elapsed = round(time.time() - t0, 2)
     counts_raw = dict(result[0].data.meas.get_counts())
@@ -140,14 +143,19 @@ def run_hole(service, hole: int, par: int, description: str):
 
 def main():
     token = os.environ.get("IBM_QUANTUM_TOKEN")
-    if not token:
-        print("[ERROR] IBM_QUANTUM_TOKEN not set")
-        sys.exit(1)
 
     from qiskit_ibm_runtime import QiskitRuntimeService
     from cpup_fiku_connector import CPUPBenchmark, FIKUConnector, compute_spin_correlation
 
-    service = QiskitRuntimeService(channel="ibm_quantum", token=token)
+    if token:
+        service = QiskitRuntimeService(channel="ibm_quantum_platform", token=token)
+    else:
+        try:
+            service = QiskitRuntimeService(channel="ibm_quantum_platform")
+            print("  [AUTH] Using saved qiskit credentials")
+        except Exception as e:
+            print(f"[ERROR] No IBM_QUANTUM_TOKEN env var and no saved credentials: {e}")
+            sys.exit(1)
     os.makedirs("qpu/results", exist_ok=True)
 
     day_tag = datetime.now(JST).strftime("%Y%m%d")

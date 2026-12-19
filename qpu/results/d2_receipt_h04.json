@@ -1,0 +1,98 @@
+{
+  "schema": "MENTE-FIKU-Space-receipt/1",
+  "receipt_root": "5bd6095cdf1bcbc341",
+  "hole": 4,
+  "category": "Mechanical",
+  "par": 5,
+  "half": "OUT",
+  "backend": "ibm_kingston",
+  "job_id": "dchiqlcf4m3s73cbvh80",
+  "spin_corr": -1.0,
+  "cpup": {
+    "cpup_timestamp_jst": "2026-12-17 09:31:23 JST",
+    "entropy_qpu": 2.315846,
+    "entropy_cpu": 4.745731,
+    "quantum_advantage_ratio": 0.487985,
+    "mente_threshold": 2.2882456,
+    "mente_pass": false,
+    "fidelity": 0.556611,
+    "top_state_qpu": "00101",
+    "top_state_cpu": "00101"
+  },
+  "claims": [
+    {
+      "idx": "01",
+      "key": "hole_index",
+      "val": "4",
+      "hash": "3a42a202806da0aaf9"
+    },
+    {
+      "idx": "02",
+      "key": "category",
+      "val": "Mechanical",
+      "hash": "e06ff5d8715f9c8278"
+    },
+    {
+      "idx": "03",
+      "key": "par_value",
+      "val": "5",
+      "hash": "82f83c61580d029360"
+    },
+    {
+      "idx": "04",
+      "key": "backend",
+      "val": "ibm_kingston",
+      "hash": "e895d11a44d41cc33c"
+    },
+    {
+      "idx": "05",
+      "key": "job_id_prefix",
+      "val": "dchiqlcf4m3s73cb",
+      "hash": "58091e067f05f52562"
+    },
+    {
+      "idx": "06",
+      "key": "top_state",
+      "val": "00101",
+      "hash": "74b3015c8dffb2f31b"
+    },
+    {
+      "idx": "07",
+      "key": "top_prob",
+      "val": "0.223443",
+      "hash": "91b5f54e13571e6078"
+    },
+    {
+      "idx": "08",
+      "key": "spin_corr",
+      "val": "-1.000000",
+      "hash": "3f2a5bbaad5f9727e9"
+    },
+    {
+      "idx": "09",
+      "key": "cpup_fidelity",
+      "val": "0.556611",
+      "hash": "efbbd7f2b35491f66a"
+    },
+    {
+      "idx": "10",
+      "key": "phi_sqrt2",
+      "val": "2.2882456",
+      "hash": "4914d5c56185b47876"
+    },
+    {
+      "idx": "11",
+      "key": "timestamp_jst",
+      "val": "2026-12-17 09:31:23 JST",
+      "hash": "504b2cce3425308444"
+    }
+  ],
+  "dsig": {
+    "sig1": "9d6a60693ec38cb35f",
+    "sig2": "d762890725345d0544",
+    "product": 2.2882456,
+    "pass": true
+  },
+  "issued_jst": "2026-12-17 09:31:23 JST",
+  "schema_version": "1.0.0"
+}

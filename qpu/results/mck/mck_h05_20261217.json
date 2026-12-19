@@ -1,0 +1,32 @@
+{
+  "schema": "CRN-Space-receipt/1-MCK",
+  "device_type": "motorcycle_kit",
+  "hole": 5,
+  "par": 3,
+  "mode": "sim",
+  "top_state": "0111",
+  "top_freq": 0.082031,
+  "counts_top5": {
+    "0111": 42,
+    "1100": 40,
+    "0110": 40,
+    "1101": 37,
+    "0001": 36
+  },
+  "job_id": "sim_05_093828",
+  "crn_root": "da1d980dde6b463fd00d1fc36833ba53",
+  "claims": [
+    "hole:05",
+    "par:3",
+    "mode:sim",
+    "top_state:0111",
+    "freq:0.082031",
+    "shots:512",
+    "mente:2.2882456",
+    "device:motorcycle_kit",
+    "job_id:sim_05_093828",
+    "ts_jst:20261217T093828",
+    "phi:1.6180340"
+  ],
+  "issued_jst": "2026-12-17T09:38:28+09:00"
+}

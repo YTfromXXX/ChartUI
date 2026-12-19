@@ -38,9 +38,11 @@ def xy_spin_chain(hole: int, par: int, n_qubits: int | None = None):
     Heisenberg XY: H = Σ(XX+YY)/2  decomposed into Heron r2 native gates.
     CZ + SX + RZ (no SWAP needed on heavy-hex topology).
     """
-    from qiskit import QuantumCircuit
+    from qiskit import QuantumCircuit, QuantumRegister, ClassicalRegister
     nq = min(par + 1, 5) if n_qubits is None else n_qubits
-    qc = QuantumCircuit(nq, nq)
+    qr = QuantumRegister(nq, 'q')
+    cr = ClassicalRegister(nq, 'meas')
+    qc = QuantumCircuit(qr, cr)
 
     # Initial state: Néel antiferromagnet alternating X-basis spins
     for q in range(nq):
@@ -75,13 +77,13 @@ def xy_spin_chain(hole: int, par: int, n_qubits: int | None = None):
             phi_angle = (step * PHI + q + hole * dt) % (2 * 3.14159265)
             qc.rz(phi_angle, q)
 
-    qc.measure(list(range(nq)), list(range(nq)))
+    qc.measure(qr, cr)
     return qc
 
 
 def run_hole(service, hole: int, par: int, description: str):
     """Submit one hole to ibm_kingston and return raw result dict."""
-    from qiskit_ibm_runtime import SamplerV2 as Sampler, Session
+    from qiskit_ibm_runtime import SamplerV2 as Sampler
     from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
 
     t0 = time.time()
@@ -90,10 +92,10 @@ def run_hole(service, hole: int, par: int, description: str):
     pm = generate_preset_pass_manager(optimization_level=1, backend=backend)
     isa_qc = pm.run(qc)
 
-    with Session(backend=backend) as session:
-        sampler = Sampler(session=session)
-        job = sampler.run([isa_qc], shots=SHOTS)
-        result = job.result()
+    # open plan: Session not allowed; use mode=backend directly
+    sampler = Sampler(mode=backend)
+    job = sampler.run([isa_qc], shots=SHOTS)
+    result = job.result()
 
     elapsed = round(time.time() - t0, 2)
     counts_raw = dict(result[0].data.meas.get_counts())

@@ -1,0 +1,47 @@
+{
+  "schema": "CRN-IOT-receipt/1",
+  "device_type": "iot",
+  "device_label": "IoT Sensor Node",
+  "hole": 4,
+  "par": 5,
+  "nq": 2,
+  "shots": 128,
+  "top_state": "00",
+  "top_freq": 0.523438,
+  "counts_top5": {
+    "00": 67,
+    "01": 26,
+    "10": 20,
+    "11": 15
+  },
+  "job_id": "fe13db5464ab9bbbe3",
+  "claims": [
+    "crn:schema:1",
+    "crn:device:iot",
+    "crn:hole:04",
+    "crn:par:5",
+    "crn:top_state:00",
+    "crn:freq:0.523438",
+    "crn:shots:128",
+    "crn:job_id:fe13db5464ab9bbbe3",
+    "crn:mente:2.2882456",
+    "crn:ts_jst:20261217T093638",
+    "crn:latency_ms:200"
+  ],
+  "claim_leaves": [
+    "d9777246b79ae77d8818bfce6e3031a0",
+    "51681415270284750a417dfb508af012",
+    "950d72070a69a58428fc5ad3b17d26e8",
+    "6ce60bca3ca136030f0c38ce79eecf34",
+    "0008a043a311d7d22e2e4fd6e12e0a30",
+    "6bf34f336b3a9ffb71c90985d9cddf22",
+    "a5a4587c9e36ef9a34d36321f5532578",
+    "0a76ae39799e9279ecddec24ed037ae4",
+    "59928bc762ed50f744afd1a64803298f",
+    "52b6269b8430ea12b2915a427ec09dee",
+    "da2c1fee7976bf594c9c22fda8cf12c7"
+  ],
+  "crn_root": "146079657315a2144ac51ca7b732a413",
+  "mente_coeff": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:38+09:00"
+}

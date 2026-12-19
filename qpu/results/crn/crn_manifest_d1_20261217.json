@@ -1,0 +1,756 @@
+{
+  "schema": "CRN-manifest/1",
+  "day": 1,
+  "total": 90,
+  "devices": [
+    "qpu",
+    "cpu",
+    "mck",
+    "iot",
+    "fiku"
+  ],
+  "holes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "mente": 2.2882456,
+  "issued_jst": "2026-12-17T09:36:38+09:00",
+  "entries": [
+    {
+      "file": "results/crn/crn_qpu_h01_d1_20261217.json",
+      "device": "qpu",
+      "hole": 1,
+      "category": "Structural",
+      "crn_root": "ec159075ade586536a4d74a3447376a9",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h02_d1_20261217.json",
+      "device": "qpu",
+      "hole": 2,
+      "category": "Civil",
+      "crn_root": "bbf7059ce0b4c92c1c8a55ebc3b98ae5",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h03_d1_20261217.json",
+      "device": "qpu",
+      "hole": 3,
+      "category": "Electrical",
+      "crn_root": "e1a500bb59e11cec04c392c58b3b4960",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h04_d1_20261217.json",
+      "device": "qpu",
+      "hole": 4,
+      "category": "Mechanical",
+      "crn_root": "cd92a7e7d0ff230619c1fb4d3aaf4726",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h05_d1_20261217.json",
+      "device": "qpu",
+      "hole": 5,
+      "category": "Info-Geo",
+      "crn_root": "160008cccdc6dafb1030e82b61d1b07a",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h06_d1_20261217.json",
+      "device": "qpu",
+      "hole": 6,
+      "category": "SEO-Arch",
+      "crn_root": "950cfcc295fd308ecf65e77552b2cf8d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h07_d1_20261217.json",
+      "device": "qpu",
+      "hole": 7,
+      "category": "Syntax",
+      "crn_root": "2529a041f2d5ea30a9b1107f1bc45db0",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h08_d1_20261217.json",
+      "device": "qpu",
+      "hole": 8,
+      "category": "Fluid",
+      "crn_root": "431079d85d6fe6bc307b99c7428ee47e",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h09_d1_20261217.json",
+      "device": "qpu",
+      "hole": 9,
+      "category": "Crypto",
+      "crn_root": "55b7a646325500b1599fe3de1d9d43d2",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h10_d1_20261217.json",
+      "device": "qpu",
+      "hole": 10,
+      "category": "Quantum",
+      "crn_root": "127814b10f439d989b307c695e778f17",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h11_d1_20261217.json",
+      "device": "qpu",
+      "hole": 11,
+      "category": "MonteCarlo",
+      "crn_root": "a4037038430ddefb446b9e1cdea63e6e",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h12_d1_20261217.json",
+      "device": "qpu",
+      "hole": 12,
+      "category": "Acoustic",
+      "crn_root": "00727f2e3797e51fa4dd335293bad86a",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h13_d1_20261217.json",
+      "device": "qpu",
+      "hole": 13,
+      "category": "P2P",
+      "crn_root": "12d3fe74966236b3a6edb479ea137efd",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h14_d1_20261217.json",
+      "device": "qpu",
+      "hole": 14,
+      "category": "Shader",
+      "crn_root": "09dfcc6d6ac1eb10c65696e5f4dfb1d9",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h15_d1_20261217.json",
+      "device": "qpu",
+      "hole": 15,
+      "category": "Search-UX",
+      "crn_root": "e9cf0739482c99a2961a5abd53500f1c",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h16_d1_20261217.json",
+      "device": "qpu",
+      "hole": 16,
+      "category": "GameTheory",
+      "crn_root": "99593db90208dcca9e7153c55cf7dd5b",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h17_d1_20261217.json",
+      "device": "qpu",
+      "hole": 17,
+      "category": "3D-Mesh",
+      "crn_root": "2dc2ee900269401485906326ee7cfa41",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_qpu_h18_d1_20261217.json",
+      "device": "qpu",
+      "hole": 18,
+      "category": "Grand-Par",
+      "crn_root": "9102a84abc4347f5ee3abe411a3009ae",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h01_d1_20261217.json",
+      "device": "cpu",
+      "hole": 1,
+      "category": "Structural",
+      "crn_root": "b13f04578ac31aa427a4302e37b20401",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h02_d1_20261217.json",
+      "device": "cpu",
+      "hole": 2,
+      "category": "Civil",
+      "crn_root": "674a206cf00178527cde5b296decf505",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h03_d1_20261217.json",
+      "device": "cpu",
+      "hole": 3,
+      "category": "Electrical",
+      "crn_root": "dd8bcc4f544131733f09c3ecabf885e8",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h04_d1_20261217.json",
+      "device": "cpu",
+      "hole": 4,
+      "category": "Mechanical",
+      "crn_root": "cd88c22b01152cb0b8daf0fa08ad316d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h05_d1_20261217.json",
+      "device": "cpu",
+      "hole": 5,
+      "category": "Info-Geo",
+      "crn_root": "54e51cb5fdd13d861427879e36cb737d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h06_d1_20261217.json",
+      "device": "cpu",
+      "hole": 6,
+      "category": "SEO-Arch",
+      "crn_root": "d95e5f6f091a7689af87b5175e1a7103",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h07_d1_20261217.json",
+      "device": "cpu",
+      "hole": 7,
+      "category": "Syntax",
+      "crn_root": "6f8b64fec6306f3f457507c24f315977",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h08_d1_20261217.json",
+      "device": "cpu",
+      "hole": 8,
+      "category": "Fluid",
+      "crn_root": "b05c28e5577a87a386c38a2dce77f093",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h09_d1_20261217.json",
+      "device": "cpu",
+      "hole": 9,
+      "category": "Crypto",
+      "crn_root": "5cb948f28785b0c34faa003d521e16c2",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h10_d1_20261217.json",
+      "device": "cpu",
+      "hole": 10,
+      "category": "Quantum",
+      "crn_root": "63185f09b1397689fd20249ae975eeff",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h11_d1_20261217.json",
+      "device": "cpu",
+      "hole": 11,
+      "category": "MonteCarlo",
+      "crn_root": "15a0033d274a5cbc369b9ed314acde46",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h12_d1_20261217.json",
+      "device": "cpu",
+      "hole": 12,
+      "category": "Acoustic",
+      "crn_root": "f9138ac3bb4e3ff340c315f8730e2942",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h13_d1_20261217.json",
+      "device": "cpu",
+      "hole": 13,
+      "category": "P2P",
+      "crn_root": "9ce44ef037780f2ec8b1a968c5c3bd39",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h14_d1_20261217.json",
+      "device": "cpu",
+      "hole": 14,
+      "category": "Shader",
+      "crn_root": "7f78f4f0c74c5fc2f0e6b6f28e5d2535",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h15_d1_20261217.json",
+      "device": "cpu",
+      "hole": 15,
+      "category": "Search-UX",
+      "crn_root": "a0ec77495ccc3bfa3bd3d58660aeb567",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h16_d1_20261217.json",
+      "device": "cpu",
+      "hole": 16,
+      "category": "GameTheory",
+      "crn_root": "a25ece0b61ce781090398414d5da2919",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h17_d1_20261217.json",
+      "device": "cpu",
+      "hole": 17,
+      "category": "3D-Mesh",
+      "crn_root": "a3d08c805d0a0203ad51a7a8fccd660e",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_cpu_h18_d1_20261217.json",
+      "device": "cpu",
+      "hole": 18,
+      "category": "Grand-Par",
+      "crn_root": "1c0daca5c8329c02702f45697c482c3a",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h01_d1_20261217.json",
+      "device": "mck",
+      "hole": 1,
+      "category": "Structural",
+      "crn_root": "9016006879f2047bf0c63fc783edb7ad",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h02_d1_20261217.json",
+      "device": "mck",
+      "hole": 2,
+      "category": "Civil",
+      "crn_root": "c38678ff84c1ee899cfb3d89946a9f55",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h03_d1_20261217.json",
+      "device": "mck",
+      "hole": 3,
+      "category": "Electrical",
+      "crn_root": "2a16a40f35ea1fa68dbffb6d442f7d6a",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h04_d1_20261217.json",
+      "device": "mck",
+      "hole": 4,
+      "category": "Mechanical",
+      "crn_root": "0dd668b11644598921091ad27b7ee806",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h05_d1_20261217.json",
+      "device": "mck",
+      "hole": 5,
+      "category": "Info-Geo",
+      "crn_root": "c49f9f761cc3a0e00e588eb4eca4e801",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h06_d1_20261217.json",
+      "device": "mck",
+      "hole": 6,
+      "category": "SEO-Arch",
+      "crn_root": "db357e2857c7fc66095048879bca5754",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h07_d1_20261217.json",
+      "device": "mck",
+      "hole": 7,
+      "category": "Syntax",
+      "crn_root": "1377626acf80d9c38c20311631ef67a4",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h08_d1_20261217.json",
+      "device": "mck",
+      "hole": 8,
+      "category": "Fluid",
+      "crn_root": "80893d3d4f8a4fdf3cc0ec74526213f4",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h09_d1_20261217.json",
+      "device": "mck",
+      "hole": 9,
+      "category": "Crypto",
+      "crn_root": "20a8af705ae106ca73be1258e1db605d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h10_d1_20261217.json",
+      "device": "mck",
+      "hole": 10,
+      "category": "Quantum",
+      "crn_root": "2e0252970a8c0ec1897f13801ae12691",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h11_d1_20261217.json",
+      "device": "mck",
+      "hole": 11,
+      "category": "MonteCarlo",
+      "crn_root": "422f33b21a5c3acf79b8c81ecc1f7912",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h12_d1_20261217.json",
+      "device": "mck",
+      "hole": 12,
+      "category": "Acoustic",
+      "crn_root": "767e55f10533a7902739326038fe76cb",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h13_d1_20261217.json",
+      "device": "mck",
+      "hole": 13,
+      "category": "P2P",
+      "crn_root": "7a7e5989ed4193497eb89e6759bbb926",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h14_d1_20261217.json",
+      "device": "mck",
+      "hole": 14,
+      "category": "Shader",
+      "crn_root": "3c0c28d893fcc890166327b1c8015f5c",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h15_d1_20261217.json",
+      "device": "mck",
+      "hole": 15,
+      "category": "Search-UX",
+      "crn_root": "26d6c378fd545d054cc20fdff4174bcb",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h16_d1_20261217.json",
+      "device": "mck",
+      "hole": 16,
+      "category": "GameTheory",
+      "crn_root": "d3a8ecae21d36368c4f6107236184b17",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h17_d1_20261217.json",
+      "device": "mck",
+      "hole": 17,
+      "category": "3D-Mesh",
+      "crn_root": "4ead14057b6365509fdeeace7eddeab4",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_mck_h18_d1_20261217.json",
+      "device": "mck",
+      "hole": 18,
+      "category": "Grand-Par",
+      "crn_root": "e463263d342515181d871d62c6fe5486",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h01_d1_20261217.json",
+      "device": "iot",
+      "hole": 1,
+      "category": "Structural",
+      "crn_root": "bde87fc9a60cb2defeb9020ffa154aa0",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h02_d1_20261217.json",
+      "device": "iot",
+      "hole": 2,
+      "category": "Civil",
+      "crn_root": "c971ab3f4de92ac8537f38d81607cc2d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h03_d1_20261217.json",
+      "device": "iot",
+      "hole": 3,
+      "category": "Electrical",
+      "crn_root": "ada47b4e7d63ff63b4645c6f6d89c533",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h04_d1_20261217.json",
+      "device": "iot",
+      "hole": 4,
+      "category": "Mechanical",
+      "crn_root": "146079657315a2144ac51ca7b732a413",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h05_d1_20261217.json",
+      "device": "iot",
+      "hole": 5,
+      "category": "Info-Geo",
+      "crn_root": "b59c2c52cb75fd144ab84928b69645e7",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h06_d1_20261217.json",
+      "device": "iot",
+      "hole": 6,
+      "category": "SEO-Arch",
+      "crn_root": "30d6f4929edaba7f12e68206a21d5791",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h07_d1_20261217.json",
+      "device": "iot",
+      "hole": 7,
+      "category": "Syntax",
+      "crn_root": "3b64d7c489b9acd98c2a8c9395ec4c42",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h08_d1_20261217.json",
+      "device": "iot",
+      "hole": 8,
+      "category": "Fluid",
+      "crn_root": "3873328d958a3f0d76bddc77041372d8",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h09_d1_20261217.json",
+      "device": "iot",
+      "hole": 9,
+      "category": "Crypto",
+      "crn_root": "95bbee214eddefd12cf38d2e3a1352d6",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h10_d1_20261217.json",
+      "device": "iot",
+      "hole": 10,
+      "category": "Quantum",
+      "crn_root": "f59bd660611487e3766ad436f852119f",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h11_d1_20261217.json",
+      "device": "iot",
+      "hole": 11,
+      "category": "MonteCarlo",
+      "crn_root": "f552b1da9824dcb59ca3d302cfdb1aba",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h12_d1_20261217.json",
+      "device": "iot",
+      "hole": 12,
+      "category": "Acoustic",
+      "crn_root": "4bd827b2f83f4994fe2e72080e46e2c3",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h13_d1_20261217.json",
+      "device": "iot",
+      "hole": 13,
+      "category": "P2P",
+      "crn_root": "2490b4c9f1b0f27a6394421574c4b983",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h14_d1_20261217.json",
+      "device": "iot",
+      "hole": 14,
+      "category": "Shader",
+      "crn_root": "e4df19610d5a6361b2c64075179d3c02",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h15_d1_20261217.json",
+      "device": "iot",
+      "hole": 15,
+      "category": "Search-UX",
+      "crn_root": "3a2acb6d783c8b9b167d0bb1fc6dd50d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h16_d1_20261217.json",
+      "device": "iot",
+      "hole": 16,
+      "category": "GameTheory",
+      "crn_root": "29400b4def1a0f64b39b12aa2b45dba9",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h17_d1_20261217.json",
+      "device": "iot",
+      "hole": 17,
+      "category": "3D-Mesh",
+      "crn_root": "6b0b4d18eb9cb17b5b7ad445b57cf4c5",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_iot_h18_d1_20261217.json",
+      "device": "iot",
+      "hole": 18,
+      "category": "Grand-Par",
+      "crn_root": "cc6f4fd7dd31b01f2ea8fa4ad9768872",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h01_d1_20261217.json",
+      "device": "fiku",
+      "hole": 1,
+      "category": "Structural",
+      "crn_root": "2c4dcbf45866bd0889b1b957596fcefb",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h02_d1_20261217.json",
+      "device": "fiku",
+      "hole": 2,
+      "category": "Civil",
+      "crn_root": "98ba338da4f8a7533a631d30965aa377",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h03_d1_20261217.json",
+      "device": "fiku",
+      "hole": 3,
+      "category": "Electrical",
+      "crn_root": "235df80a95e2fe5cf428ac274b142db2",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h04_d1_20261217.json",
+      "device": "fiku",
+      "hole": 4,
+      "category": "Mechanical",
+      "crn_root": "c133d26663c088946e34b40ad1294e4b",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h05_d1_20261217.json",
+      "device": "fiku",
+      "hole": 5,
+      "category": "Info-Geo",
+      "crn_root": "c83a1de10294523fae22626dc5986c22",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h06_d1_20261217.json",
+      "device": "fiku",
+      "hole": 6,
+      "category": "SEO-Arch",
+      "crn_root": "9ce5150f4c841e753c4a015435ae17ac",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h07_d1_20261217.json",
+      "device": "fiku",
+      "hole": 7,
+      "category": "Syntax",
+      "crn_root": "ab0545c37a4e7a4d4c3206b04598cc21",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h08_d1_20261217.json",
+      "device": "fiku",
+      "hole": 8,
+      "category": "Fluid",
+      "crn_root": "0576c125a08b2920a2f5ea568efb6c0d",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h09_d1_20261217.json",
+      "device": "fiku",
+      "hole": 9,
+      "category": "Crypto",
+      "crn_root": "e46d54762bcf7c41a5224781914e48ae",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h10_d1_20261217.json",
+      "device": "fiku",
+      "hole": 10,
+      "category": "Quantum",
+      "crn_root": "1254c15ec517a3de69cd7c7c21637b15",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h11_d1_20261217.json",
+      "device": "fiku",
+      "hole": 11,
+      "category": "MonteCarlo",
+      "crn_root": "5b0cfe73832a82c13cfc517a1457e64b",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h12_d1_20261217.json",
+      "device": "fiku",
+      "hole": 12,
+      "category": "Acoustic",
+      "crn_root": "ac1829ef1878b6ae2cf284e5d4f8daba",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h13_d1_20261217.json",
+      "device": "fiku",
+      "hole": 13,
+      "category": "P2P",
+      "crn_root": "9aeb86500fa903d1cd05a03e794c4c92",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h14_d1_20261217.json",
+      "device": "fiku",
+      "hole": 14,
+      "category": "Shader",
+      "crn_root": "ee389c27cc26bde7ce1e24d023f6e2fb",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h15_d1_20261217.json",
+      "device": "fiku",
+      "hole": 15,
+      "category": "Search-UX",
+      "crn_root": "d83ea3d2558769704eb60365e92ea5e6",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h16_d1_20261217.json",
+      "device": "fiku",
+      "hole": 16,
+      "category": "GameTheory",
+      "crn_root": "2ca88ffc8c33a71269f3518e58284675",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h17_d1_20261217.json",
+      "device": "fiku",
+      "hole": 17,
+      "category": "3D-Mesh",
+      "crn_root": "e5fabcf9bb46fc9eb13565d12314b350",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    },
+    {
+      "file": "results/crn/crn_fiku_h18_d1_20261217.json",
+      "device": "fiku",
+      "hole": 18,
+      "category": "Grand-Par",
+      "crn_root": "dcb5dd186f3f5df5bb4e4d2c5eb9d95f",
+      "issued_jst": "2026-12-17T09:36:38+09:00"
+    }
+  ]
+}

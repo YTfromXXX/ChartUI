@@ -1,0 +1,48 @@
+{
+  "schema": "CRN-QPU-receipt/1",
+  "device_type": "qpu",
+  "device_label": "IBM Quantum QPU",
+  "hole": 3,
+  "par": 4,
+  "nq": 5,
+  "shots": 1024,
+  "top_state": "00000",
+  "top_freq": 0.296875,
+  "counts_top5": {
+    "00000": 304,
+    "00001": 126,
+    "00010": 67,
+    "00011": 63,
+    "00100": 46
+  },
+  "job_id": "326dc2a46b3321a524",
+  "claims": [
+    "crn:schema:1",
+    "crn:device:qpu",
+    "crn:hole:03",
+    "crn:par:4",
+    "crn:top_state:00000",
+    "crn:freq:0.296875",
+    "crn:shots:1024",
+    "crn:job_id:326dc2a46b3321a524",
+    "crn:mente:2.2882456",
+    "crn:ts_jst:20261217T095640",
+    "crn:latency_ms:3000"
+  ],
+  "claim_leaves": [
+    "d9777246b79ae77d8818bfce6e3031a0",
+    "3469ce879dff0bbc11272e19fd647753",
+    "3ddb92555c522bfb77b0a1279fe3d882",
+    "6c0285ff07c4f6180baf156d0a2c06b0",
+    "28d6a40ccc433daa69b41ecc40fa952b",
+    "76259f36de24c36891236aac2238f8c2",
+    "75be4ff8078f46889e446a5c37033350",
+    "3b15d8cde94ed753a1831e1a08d291e6",
+    "59928bc762ed50f744afd1a64803298f",
+    "fb436a113e206d469d8d55ecccbb8c05",
+    "044c521b9139b00423bce24dd44d8a95"
+  ],
+  "crn_root": "7d070175ea6d42e1dc92f8bce72bc7bb",
+  "mente_coeff": 2.2882456,
+  "issued_jst": "2026-12-17T09:56:40+09:00"
+}
