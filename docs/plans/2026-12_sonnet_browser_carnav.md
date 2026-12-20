@@ -350,3 +350,17 @@
   - Kaggle の採点実行でインターネットに出られるかは、コンペの規約による。要確認。
 - CLI：`python -m ppc_sdk quiz ride|schema|data`、`python -m ppc_sdk keysim`
 - テスト：`tests/backend/test_quiz.py`、`tests/backend/test_keysim.py`
+
+## 検索装置の配置（2026-12-20）
+コード：`desktop/sonnet/searchbay.js`、地図ページ（`map.js`）の「検索装置の配置」パネル。テスト：`tests/backend/test_searchbay.py`。**通信はしません**：URL を作って確認するだけです。
+
+- **4つの表記**（原文のまま保持し、`(A):(B)` に分解）
+  - ChartUI 検索エンジン：`(IF:MENTE(MetaのSAM 3（Segment Anything Model 3）)):("placeholder")`。分割装置は `placeholder` のまま未接続（呼び出しなし）。
+  - MENTE 装置検索エンジン：`(.ChartUI):(retest or main(API))`
+  - Sonnet browser：`(API-A to URL B):(API-B to URL A)`。`crossWire` が A→B と B→A の交差配線に分け、同じ API・同じ URL を2回使う配線は拒否します。
+  - Sonnet と Chair ring-D の入出力：`string("ありがとうございます"):("おはようございます")`（文字列の対として保持）
+- **Mapbox**：検索（geocode v6）と経路（directions v5）の URL。公開トークン（`pk.`）だけ受け付け、`sk.` は拒否。表示は `access_token=pk.••••` に伏せます。既存の Mapbox GL 表示（任意・トークンはメモリのみ）はそのままです。
+- **PurpleAir**：センサー一覧（bounding box とフィールド名）の URL。キーは URL に入れず、送信時にヘッダ `X-API-KEY` に付ける設計です。
+- **空き枠**：`shopping`（ショッピング）と `sports_travel`（スポーツ旅行）は予約済み・未接続。`register` は名前・ドメイン・キーの置き場所（header/query/none）・`build()` が揃ったものだけを受け付け、同じ枠の二重登録は拒否します。
+- 注意：エンドポイントの形は両社の公開ドキュメントの記憶から書いたもので、この環境（両ホストは許可外）では**確かめていません**。実際に送る処理（`fetch`）は未実装です。
+- 未実装：MR/VR の画面、2人のシルエットの両側に比率を出す円グラフ、マトリックスチャートのホログラム転写。円グラフに出すのは空気質などの測定値だけで、健康についての助言は含めません。シルエット処理は `cure_oracle/qpu_lego/silhouette.py` が受け持ちます。

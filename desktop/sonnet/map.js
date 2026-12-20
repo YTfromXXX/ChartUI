@@ -99,7 +99,32 @@ const MapView = (() => {
         <div class="row"><input id="mbToken" class="mono" type="password" autocomplete="off" placeholder="pk.…" style="flex:1 1 200px;padding:5px;border:1px solid var(--ink);background:var(--paper)">
           <input id="mbStyle" class="mono" placeholder="mapbox://styles/<ユーザー名>/<スタイルID>" style="flex:2 1 260px;padding:5px;border:1px solid var(--ink);background:var(--paper)">
           <button class="btn solid" type="button" id="mbGo">表示</button></div>
-        <p class="mono note" id="mbOut"></p></details>`;
+        <p class="mono note" id="mbOut"></p></details>
+      ${bayPanel()}`;
+  }
+
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function bayPanel() {
+    const SB = window.SearchBay; if (!SB) return "";
+    const field = 'class="mono" style="padding:5px;border:1px solid var(--ink);background:var(--paper)"';
+    return `<details class="panel" style="margin-top:14px" id="bayPanel"><summary><b>検索装置の配置</b>（Mapbox・PurpleAir・空き枠）</summary>
+      <p class="note">ここでは URL を作って確認するだけで、通信はしません。キーは自分のものを、送るその瞬間にだけメモリで使う設計です（保存・送信なし、表示は伏せ字）。</p>
+      <ul class="note" id="bayList">${SB.NOTATIONS.map(n => `<li><b>${esc(n.loop)}</b> <span class="mono">${esc(n.notation)}</span></li>`).join("")}</ul>
+      <div class="row"><input id="sbQuery" ${field} placeholder="地名・住所（Mapbox の検索）" style="flex:2 1 200px">
+        <input id="sbToken" ${field} type="password" autocomplete="off" placeholder="pk.…" style="flex:1 1 160px">
+        <button class="btn solid" type="button" id="sbGeo">Mapbox の URL</button></div>
+      <div class="row" style="margin-top:6px"><input id="sbNW" ${field} value="139.5,35.8" aria-label="北西 経度,緯度" style="flex:1 1 120px">
+        <input id="sbSE" ${field} value="139.9,35.5" aria-label="南東 経度,緯度" style="flex:1 1 120px">
+        <button class="btn solid" type="button" id="sbAir">PurpleAir の URL</button></div>
+      <p class="mono note" id="sbOut" style="word-break:break-all"></p>
+      <p class="note"><b>空き枠</b>：${SB.slots().map(x => `<span class="mono">${esc(x.slot)}（${x.status === "reserved" ? "予約済み・未接続" : esc(x.provider)}）</span>`).join(" ／ ")}</p></details>`;
+  }
+  function bindBays() {
+    const SB = window.SearchBay, out = document.getElementById("sbOut"); if (!SB || !out) return;
+    const num2 = (id) => document.getElementById(id).value.split(",").map(v => Number(v.trim()));
+    const show = (f) => { try { const r = f(); out.textContent = "GET " + SB.redact(r.url) + (Object.keys(r.headers).length ? "   " + Object.keys(r.headers).join(", ") + ": （キーは送信時に付ける）" : ""); } catch (e) { out.textContent = "NG  " + e.message; } };
+    document.getElementById("sbGeo").onclick = () => show(() => SB.PROVIDERS.mapbox.geocode(document.getElementById("sbQuery").value, document.getElementById("sbToken").value.trim()));
+    document.getElementById("sbAir").onclick = () => show(() => SB.PROVIDERS.purpleair.sensors(num2("sbNW"), num2("sbSE")));
   }
 
   function redraw() { const c = document.getElementById("mapCanvas"); if (c) { c.innerHTML = svg(); bindPointer(); } status(); }
@@ -154,6 +179,7 @@ const MapView = (() => {
     bindPointer(); status();
     document.querySelectorAll("[data-layer]").forEach(c => c.onchange = () => { layers[c.dataset.layer] = c.checked; redraw(); });
     document.querySelectorAll(".mbtn").forEach(b => b.onclick = () => b.dataset.z === "reset" ? (view = { x: 0, y: 0, w: VB.w, h: VB.h }, redraw()) : zoom(b.dataset.z === "in" ? 1 / 1.4 : 1.4));
+    bindBays();
     document.getElementById("mbGo").onclick = () => loadMapbox(document.getElementById("mbToken").value.trim(), document.getElementById("mbStyle").value.trim());
   }
   return { page, mount, svg, PLACES, MAINT, CODA, get layers() { return layers; }, get view() { return view; } };
