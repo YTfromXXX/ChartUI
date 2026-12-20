@@ -1,6 +1,6 @@
 /* Net search layer for the Sonnet browser (sonnet://search): one box that routes a query to the first layer able to answer, from the lowest layer upward.
    Layers: map search (local gazetteer, mapsearch.js), Sonnet pages (offline index of this browser's own pages), reserved shopping and sports-travel bays (not connected),
-   and the upper layers (ChartUI search device, MENTE search device), which are registered but OFF until they are started in order. Nothing here leaves the page: no network request is made. */
+   the MENTE search device (on: it wraps map answers with a MENTE vector and fingerprint), and the ChartUI search device (registered, OFF until started in order). Nothing here leaves the page: no network request is made. */
 "use strict";
 const NetSearch = (() => {
   const LAYERS = [
@@ -8,7 +8,7 @@ const NetSearch = (() => {
     { id: "pages", name: "Sonnet ページ検索", status: "on" },
     { id: "shopping", name: "ショッピング枠", status: "reserved" },
     { id: "sports_travel", name: "スポーツ・旅行枠", status: "reserved" },
-    { id: "mente", name: "MENTE 検索装置", status: "off" },
+    { id: "mente", name: "MENTE 検索装置", status: "on" },
     { id: "chartui", name: "ChartUI 検索装置", status: "off" },
   ];
   const norm = (s) => String(s).normalize("NFKC").toLowerCase();
@@ -39,8 +39,13 @@ const NetSearch = (() => {
     if (hits.length) return { layer: "pages", result: hits };
     return { layer: null, result: [] };
   }
+  /** MENTE layer: wraps a map answer with its vector and fingerprint; other answers pass through unchanged. */
+  async function withMente(r, mente = globalThis.MenteSearch) {
+    if (!mente || r.layer !== "map") return r;
+    return Object.assign({}, r, { mente: await mente.annotate(r.result) });
+  }
   const layerStatus = () => LAYERS.map(l => Object.assign({}, l));
-  return { LAYERS, looksLikeSearch, pageHits, route, layerStatus };
+  return { LAYERS, looksLikeSearch, pageHits, route, withMente, layerStatus };
 })();
 if (typeof module !== "undefined") module.exports = NetSearch;
 globalThis.NetSearch = NetSearch;

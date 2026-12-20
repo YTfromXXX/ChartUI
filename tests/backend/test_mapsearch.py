@@ -62,7 +62,47 @@ def test_geometry_search_orbit_and_layers(tmp_path):
     assert all(o["badRoute"]) and all(o["svg"]) and o["pts0"] != o["pts1"]
     assert o["rt"] == ["map", "pages", ["sigma2-keys"], None, "query must be 1..200 characters", "query must be 1..200 characters"]
     assert o["ls"] == [False, False, False, True, True, True, False, False]
-    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "mente:off", "chartui:off"]
+    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "mente:on", "chartui:off"]
+
+
+MENTE_JS = r"""
+const M = require(process.argv[2]); globalThis.MapSearch = M; const S = require(process.argv[3]), N = require(process.argv[4]); const o = {}; const bad = async (f) => { try { await f(); return null; } catch (e) { return e.message; } };
+(async () => {
+  o.layout = await S.layoutId(); o.fp = await S.fingerprint([0, 123, 1000, 0, 5, 50, 500, 999]);
+  const route = M.search("東京駅から愛知県上空"), place = M.search("名古屋駅");
+  const a = await S.annotate(route); o.vec = a.vector; o.fpRoute = a.fingerprint; o.cells = a.cells.length;
+  o.place = (await S.annotate(place)).vector; o.noFlat = (await S.annotate(M.search("東京駅から愛知県"))).fingerprint !== a.fingerprint;
+  o.rt = [await S.retest("東京駅から愛知県上空", M.search), await S.retest("東京駅から愛知県上空", M.search, a.fingerprint), await S.retest("東京駅から愛知県上空", M.search, "mv1:" + "0".repeat(16))];
+  o.main = S.main();
+  o.bad = [await bad(() => S.fingerprint([1, 2, 3])), await bad(() => S.fingerprint([0, 0, 0, 0, 0, 0, 0, 1001])), await bad(() => S.fingerprint([0, 0, 0, 0, 0, 0, 0, 0.5])), await bad(() => S.vectorOf(M.search("東京駅からどこか"))),
+    await bad(() => S.retest("東京駅から愛知県", M.search, "nope")), await bad(() => S.fingerprint(null))];
+  const nr = N.route("東京駅から愛知県上空", []); const w = await N.withMente(nr, S);
+  o.wrap = [w.layer, w.mente.fingerprint === a.fingerprint, (await N.withMente(N.route("zzz", []), S)).mente === undefined, (await N.withMente({ layer: "pages", result: [] }, S)).mente === undefined];
+  console.log(JSON.stringify(o));
+})();
+"""
+
+
+def test_mente_search_vector_fingerprint_retest_and_python_agreement(tmp_path):
+    r = _node(tmp_path, MENTE_JS, str(D / "mapsearch.js"), str(D / "mentesearch.js"), str(D / "netsearch.js"))
+    assert r.returncode == 0, r.stderr[-600:]
+    o = json.loads(r.stdout)
+    import sys
+    sys.path.insert(0, str(REPO))
+    from cure_oracle.qpu_lego import layout as L
+    spec = L.uniform("search-device", 1, 64, 8)                                       # the Python plan the browser twin follows
+    assert o["layout"] == L.layout_id(spec) and o["fp"] == L.mente_commit(spec, [p / 1000 for p in [0, 123, 1000, 0, 5, 50, 500, 999]])
+    assert o["fpRoute"] == L.mente_commit(spec, [p / 1000 for p in o["vec"]])
+    assert len(o["vec"]) == 8 == o["cells"] and all(0 <= v <= 1000 for v in o["vec"]) and o["vec"][3] == 500 and o["place"][2:] == [0] * 6 and o["noFlat"] is True
+    assert o["rt"][0]["repeatable"] is True and "matches" not in o["rt"][0] and o["rt"][1]["matches"] is True and o["rt"][2]["matches"] is False
+    assert o["main"] == {"mode": "main", "connected": False, "note": "the API path is not connected; nothing was sent"}
+    assert all(o["bad"]) and o["wrap"] == ["map", True, True, True]
+    # the fingerprint is accepted by the login code like any other MENTE fingerprint
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("slots", REPO / "kaggle/lego_circuit/slots.py")
+    sl = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(sl)
+    assert sl.rolling_code("secret", 5, o["fpRoute"]) != sl.rolling_code("secret", 5, o["fp"]) and sl.check_code("secret", sl.rolling_code("secret", 5, o["fpRoute"]), 5 * sl.TICK, mente=o["fpRoute"])
 
 
 PAGE_JS = r"""
@@ -80,6 +120,12 @@ const {chromium} = require('playwright');
   await p.fill('#msQ', 'ありえない場所から愛知県'); await p.click('#msForm button'); r.unresolved = await p.textContent('#msOut');
   await p.fill('#addr', '東京駅から愛知県上空'); await p.press('#addr', 'Enter');
   r.crumb = await p.textContent('#crumb'); r.nsOut = await p.textContent('#nsOut'); r.layers = await p.textContent('#nsLayers');
+  r.fp = await p.textContent('#nsFp'); r.mentePanel = await p.textContent('#nsOut');
+  await p.click('#nsRetest'); r.retest = await p.textContent('#nsMenteOut');
+  await p.fill('#nsExpect', r.fp); await p.click('#nsRetest'); r.retestOk = await p.textContent('#nsMenteOut');
+  await p.fill('#nsExpect', 'mv1:0000000000000000'); await p.click('#nsRetest'); r.retestBad = await p.textContent('#nsMenteOut');
+  await p.fill('#nsExpect', 'bad'); await p.click('#nsRetest'); r.retestErr = await p.textContent('#nsMenteOut');
+  await p.click('#nsMain'); r.main = await p.textContent('#nsMenteOut');
   await p.click('#nsOpenMap'); await p.waitForTimeout(100); r.crumb2 = await p.textContent('#crumb'); r.mapAuto = (await p.textContent('#msOut')).includes('大圏距離');
   await p.click('#pageList [data-go="sonnet://search/"]'); await p.fill('#nsQ', '鍵'); await p.click('#nsForm button'); r.pages = await p.textContent('#nsOut');
   await p.fill('#nsQ', 'zzzz'); await p.click('#nsForm button'); r.none = await p.textContent('#nsOut');
@@ -100,4 +146,7 @@ def test_browser_pages_route_and_draw_without_outside_requests(tmp_path):
     assert "見つかりません" in o["unresolved"]
     assert o["crumb"] == "検索" and "地図の検索装置" in o["nsOut"] and "ChartUI 検索装置" in o["layers"] and "停止" in o["layers"] and "予約済み" in o["layers"]
     assert o["crumb2"] == "カーナビ地図" and o["mapAuto"] is True
+    assert o["fp"].startswith("mv1:") and len(o["fp"]) == 20 and "distance" in o["mentePanel"] and "search-device:" in o["mentePanel"]
+    assert "同じ指紋が再現" in o["retest"] and "一致" in o["retestOk"] and "不一致" in o["retestBad"] and o["retestErr"].startswith("NG") and "not connected" in o["main"]
+    assert "停止" in o["layers"] and "稼働" in o["layers"]
     assert "署名の鍵" in o["pages"] and "見つかりません" in o["none"] and o["crumbHome"] == "ホーム"
