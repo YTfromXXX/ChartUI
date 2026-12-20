@@ -1,0 +1,46 @@
+/* Net search layer for the Sonnet browser (sonnet://search): one box that routes a query to the first layer able to answer, from the lowest layer upward.
+   Layers: map search (local gazetteer, mapsearch.js), Sonnet pages (offline index of this browser's own pages), reserved shopping and sports-travel bays (not connected),
+   and the upper layers (ChartUI search device, MENTE search device), which are registered but OFF until they are started in order. Nothing here leaves the page: no network request is made. */
+"use strict";
+const NetSearch = (() => {
+  const LAYERS = [
+    { id: "map", name: "地図の検索装置", status: "on" },
+    { id: "pages", name: "Sonnet ページ検索", status: "on" },
+    { id: "shopping", name: "ショッピング枠", status: "reserved" },
+    { id: "sports_travel", name: "スポーツ・旅行枠", status: "reserved" },
+    { id: "mente", name: "MENTE 検索装置", status: "off" },
+    { id: "chartui", name: "ChartUI 検索装置", status: "off" },
+  ];
+  const norm = (s) => String(s).normalize("NFKC").toLowerCase();
+
+  /** Text typed in the address bar that is not a URL goes to search. */
+  function looksLikeSearch(t) {
+    t = String(t || "").trim();
+    if (!t || /^[a-z][a-z0-9+.-]*:/i.test(t)) return false;
+    return /\s/.test(t) || /[^\x00-\x7f]/.test(t) || !t.includes(".");
+  }
+
+  function pageHits(q, pages) {
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    return pages.map(([url, name, id]) => {
+      const hay = norm(`${name} ${id} ${url}`);
+      const score = words.reduce((s, w) => s + (hay.includes(w) ? 1 : 0), 0);
+      return { url, name, id, score };
+    }).filter(h => h.score === words.length && words.length).sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  /** Returns {layer, result} for the first layer that answers; layers that are reserved or off never answer. */
+  function route(q, pages = [], mapSearch = globalThis.MapSearch) {
+    if (typeof q !== "string" || !q.trim() || q.length > 200) return { layer: null, error: "query must be 1..200 characters" };
+    if (mapSearch) {
+      try { const r = mapSearch.search(q); if (r.kind === "route" || (r.kind === "place" && r.places.length)) return { layer: "map", result: r }; } catch { /* not a map query */ }
+    }
+    const hits = pageHits(q, pages);
+    if (hits.length) return { layer: "pages", result: hits };
+    return { layer: null, result: [] };
+  }
+  const layerStatus = () => LAYERS.map(l => Object.assign({}, l));
+  return { LAYERS, looksLikeSearch, pageHits, route, layerStatus };
+})();
+if (typeof module !== "undefined") module.exports = NetSearch;
+globalThis.NetSearch = NetSearch;

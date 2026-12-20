@@ -253,6 +253,8 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="sigma2.js" onerror="window.Sigma2=null"></script>
 <script src="status_art.data.js" onerror="window.SONNET_STATUS_ART=null"></script>
 <script src="searchbay.js" onerror="window.SearchBay=null"></script>
+<script src="mapsearch.js" onerror="window.MapSearch=null"></script>
+<script src="netsearch.js" onerror="window.NetSearch=null"></script>
 <script src="map.js" onerror="window.MapView=null"></script>
 <script src="candy.js" onerror="window.Candy=null"></script>
 <script src="quiz.data.js" onerror="window.SONNET_QUIZ=null"></script>
@@ -721,6 +723,7 @@ const I = {
   map: '<path d="M2 5 L7 3 L13 5 L18 3 V15 L13 17 L7 15 L2 17Z M7 3 V15 M13 5 V17" fill="none" stroke="currentColor" stroke-width="1.4"/>',
   bip: '<path d="M3 10 C5 5 14 4 18 8 C19 11 14 14 9 14 C5 14 2 13 3 10Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 17 H14" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 1.5"/>',
   drop: '<path d="M10 2 C13 7 16 10 16 13 A6 6 0 0 1 4 13 C4 10 7 7 10 2Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 13 A3 3 0 0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.3"/>',
+  search: '<circle cx="8.5" cy="8.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5 L17 17" stroke="currentColor" stroke-width="1.8"/>',
   key: '<circle cx="6.5" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 10 H18 M15 10 V13 M17 10 V12" stroke="currentColor" stroke-width="1.6"/>',
 };
 const SIDE = [
@@ -728,14 +731,14 @@ const SIDE = [
   ["sonnet://poppass/board", "Pop Pass", "poppass-board", I.seat], ["sonnet://league/", "リーグ", "campaign-league", I.trophy],
   ["sonnet://kaggle/notebook", "ノートブック", "kaggle-notebook", I.book], ["sonnet://simulate/", "入場シミュ", "pass-simulate", I.door],
   ["sonnet://carnav/ocarina", "オカリナ", "carnav-ocarina", I.ocarina], ["sonnet://carnav/map", "カーナビ地図", "carnav-map", I.map],
-  ["sonnet://carnav/quiz", "クイズ · 拠点", "carnav-quiz", I.drop],
+  ["sonnet://carnav/quiz", "クイズ · 拠点", "carnav-quiz", I.drop], ["sonnet://search/", "検索", "net-search", I.search],
   ["sonnet://keys/", "署名の鍵", "sigma2-keys", I.key], ["sonnet://pass/bip", "BIP 入場", "bip-entry", I.bip],
 ];
 function drawSide() {
   $("pageList").innerHTML = SIDE.map(([u, n, id, ic]) => `<li><button type="button" data-go="${u}"><span class="car">▶</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg><span class="nm">${esc(n)}</span><span class="id mono">${id}</span></button></li>`).join("");
   $("pageCount").textContent = `${SIDE.length}/${SIDE.length}`;
   const data = [["entry_cases", window.SONNET_ENTRY_CASES], ["notebook", window.SONNET_NOTEBOOK], ["ocarina", window.SONNET_OCARINA],
-    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
+    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["mapsearch", window.MapSearch], ["netsearch", window.NetSearch], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
   $("dataList").innerHTML = data.map(([n, v]) => `<span class="mono">${v ? "✓" : "—"} ${n}</span>`).join(" · ");
 }
 function sideState(cur) {
@@ -796,8 +799,30 @@ const PAGES = {
   "sonnet://keys/": () => Keys.page(),
   "sonnet://pass/bip": () => window.Candy ? Candy.bip.page() : `<h1>BIP 入場</h1><p class="verdict">candy.js を読み込めませんでした。</p>`,
   "sonnet://carnav/quiz": () => window.Quiz ? Quiz.page() : `<h1>クイズ · 拠点</h1><p class="verdict">quiz.js を読み込めませんでした。</p>`,
+  "sonnet://search/": () => searchPage(),
   "sonnet://carnav/map": () => window.MapView ? MapView.page() : `<h1>カーナビ地図</h1><p class="verdict">map.js を読み込めませんでした。</p>`,
 };
+function searchPage() {
+  if (!window.NetSearch) return `<h1>検索</h1><p class="verdict">netsearch.js を読み込めませんでした。</p>`;
+  const st = { on: "稼働", reserved: "予約済み・未接続", off: "停止（順に起動）" };
+  return `<h1>検索</h1><p class="lede">ここは外へ通信しません。地図の検索装置と Sonnet のページ検索だけが答えます。上の層（MENTE・ChartUI の検索装置）は、順に起動するまで止まっています。</p>
+    <form id="nsForm" class="row" autocomplete="off"><input id="nsQ" class="mono" placeholder="例: 東京駅から愛知県上空 / 地図 / 鍵" aria-label="検索" style="flex:1 1 280px;padding:6px;border:1px solid var(--ink);background:var(--paper)"><button class="btn solid" type="submit">検索</button></form>
+    <div id="nsOut" aria-live="polite" style="margin:10px 0"></div>
+    <h2 style="margin-top:14px">検索装置の層</h2>
+    <ul class="note" id="nsLayers">${NetSearch.layerStatus().map(l => `<li><b>${esc(l.name)}</b> <span class="mono">${esc(l.id)}</span> — ${st[l.status]}</li>`).join("")}</ul>`;
+}
+function searchRun(q) {
+  const out = $("nsOut"); if (!out) return;
+  const r = NetSearch.route(q, SIDE);
+  if (r.error) { out.innerHTML = `<p class="mono note">NG  ${esc(r.error)}</p>`; return; }
+  if (r.layer === "map") {
+    const m = r.result, what = m.kind === "route" ? `${esc(m.from.name)} → ${esc(m.to.name)}（${m.route.km.toFixed(1)} km${m.query.overhead ? "・上空" : ""}）` : m.places.map(p => esc(p.name)).join("、");
+    out.innerHTML = `<p class="note"><b>地図の検索装置</b>が答えます：${what} <button class="btn solid" type="button" id="nsOpenMap">地図で開く</button></p>`;
+    $("nsOpenMap").onclick = () => { window.__mapQuery = q; navigate("sonnet://carnav/map"); };
+  } else if (r.layer === "pages") {
+    out.innerHTML = `<p class="note"><b>Sonnet ページ検索</b></p><ul>${r.result.map(h => `<li><button type="button" class="btn" data-go="${esc(h.url)}">${esc(h.name)}</button> <span class="mono note">${esc(h.id)}</span></li>`).join("")}</ul>`;
+  } else out.innerHTML = `<p class="mono note">見つかりません。ショッピング枠とスポーツ・旅行枠は予約済みで、まだ接続していません。</p>`;
+}
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
 
 function notebookPage() {
@@ -934,6 +959,7 @@ function navigate(raw, kind = "visit") {
   if (current === "sonnet://keys/") Keys.mount();
   if (isLogin) mountLogin(url);
   if (current === "sonnet://carnav/map" && window.MapView) MapView.mount();
+  if (current === "sonnet://search/" && window.NetSearch) { $("nsForm").onsubmit = (e) => { e.preventDefault(); searchRun($("nsQ").value); }; if (window.__searchQuery) { $("nsQ").value = window.__searchQuery; searchRun(window.__searchQuery); window.__searchQuery = null; } }
   if (current === "sonnet://pass/bip" && window.Candy) Candy.bip.mount();
   if (current === "sonnet://carnav/quiz" && window.Quiz) Quiz.mount();
   sideState(isLogin ? "login" : current);
@@ -1004,7 +1030,11 @@ function tips(score) {
 
 /* ---------- wiring ---------- */
 document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); navigate(g.dataset.go, g.dataset.go === "sonnet://home/" && events.length ? "home" : "visit"); } });
-$("bar").addEventListener("submit", e => { e.preventDefault(); navigate($("addr").value); });
+$("bar").addEventListener("submit", e => {
+  e.preventDefault();
+  const t = $("addr").value;
+  if (window.NetSearch && NetSearch.looksLikeSearch(t)) { window.__searchQuery = t.trim(); navigate("sonnet://search/"); } else navigate(t);
+});
 $("home").addEventListener("click", () => navigate("sonnet://home/", "home"));
 $("bm").addEventListener("click", () => { if (events.length) { events.push({ at: clock(), kind: "bookmark" }); act({ action: "bookmark" }); redraw(); } });
 $("bpm").addEventListener("change", redraw);

@@ -78,6 +78,7 @@ const MapView = (() => {
     const steps = (window.SONNET_STATUS_ART && window.SONNET_STATUS_ART.steps) || {};
     return `<h1>カーナビ地図</h1>
       <p class="lede">自前のサンドボックス都市を、ストリート系スタイルの配色で描いた地図です。点線の環状路が毎週の保守スコア（410）、青い線が走行ルート、動くオカリナが車です。</p>
+      ${searchPanel()}
       <div class="mapwrap">
         <div class="maplayers"><div class="mlhead"><b>レイヤー</b><span class="mono">${LAYER_NAMES.length}/${LAYER_NAMES.length}</span></div>
           ${LAYER_NAMES.map(([k, n, id]) => `<label class="mlrow"><input type="checkbox" data-layer="${k}" ${layers[k] ? "checked" : ""}> <span>${n}</span> <span class="mono id">${id}</span></label>`).join("")}
@@ -101,6 +102,40 @@ const MapView = (() => {
           <button class="btn solid" type="button" id="mbGo">表示</button></div>
         <p class="mono note" id="mbOut"></p></details>
       ${bayPanel()}`;
+  }
+
+  function searchPanel() {
+    if (!window.MapSearch) return "";
+    return `<form id="msForm" class="row" autocomplete="off" style="margin:10px 0"><input id="msQ" class="mono" placeholder="例: 東京駅から愛知県上空" aria-label="地図の検索" style="flex:1 1 280px;padding:6px;border:1px solid var(--ink);background:var(--paper)">
+      <button class="btn solid" type="submit">検索</button></form><div id="msOut" aria-live="polite"></div>`;
+  }
+  let spinTimer = null;
+  function runSearch(q) {
+    const out = document.getElementById("msOut"); if (!out) return;
+    if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+    let r; try { r = window.MapSearch.search(q); } catch (e) { out.innerHTML = `<p class="mono note">NG  ${esc(e.message)}</p>`; return; }
+    if (r.kind === "place") { out.innerHTML = r.places.length ? `<ul class="note">${r.places.map(p => `<li><b>${esc(p.name)}</b> <span class="mono">${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}</span>（約 ±1 km）</li>`).join("")}</ul>` : `<p class="mono note">見つかりません（登録は ${window.MapSearch.PLACES.length} か所）</p>`; return; }
+    if (r.kind === "unresolved") { out.innerHTML = `<p class="mono note">${r.same ? "出発地と目的地が同じです" : "見つかりません: " + esc(r.missing.join(", "))}</p>`; return; }
+    const d = r.route, f = (v, n = 1) => v.toFixed(n);
+    out.innerHTML = `<p class="note"><b>${esc(r.from.name)}</b> → <b>${esc(r.to.name)}</b>${d.overhead ? "（上空 " + d.maxAltM + " m まで弧を描く）" : ""}：
+        大圏距離 <b class="mono">${f(d.km)} km</b>、初期方位 <b class="mono">${f(d.bearing)}°</b>、平面（直線）との最大差 <b class="mono">${f(d.gapKm, 2)} km</b></p>
+      <div class="row" style="gap:12px;align-items:flex-start">
+        <figure style="flex:1 1 320px;margin:0"><figcaption class="note"><b>平面</b>（Mapbox 風・メルカトル）　実線＝大圏の曲線、破線＝平面の直線</figcaption>${window.MapSearch.planSvg(d)}</figure>
+        <figure style="flex:1 1 320px;margin:0"><figcaption class="note"><b>スピン軌道</b>（PurpleAir 風）　半径＝PM2.5 質量濃度、色＝濃さ</figcaption>${window.MapSearch.spinSvg(d)}</figure></div>
+      <p class="note mono">PM2.5（合成値）: 最小 ${f(d.concMin)} / 平均 ${f(d.concMean)} / 最大 ${f(d.concMax)} µg/m³　断面 1 km² の管の中の質量 ≈ <b>${f(d.massKg, 0)} kg</b>（1 km³ の枠は濃度 µg/m³ がそのまま kg）</p>
+      <p class="note">※ 濃度は検索語から作った<b>合成の曲線で測定値ではありません</b>。地名の座標は約 1 km の精度の近似です。実測の PurpleAir 値には自分のキーと取得処理が必要で、まだ作っていません。</p>`;
+    const dots = document.getElementById("spinDots"), line = document.getElementById("spinLine"); let ph = 0;
+    spinTimer = setInterval(() => {
+      if (!document.getElementById("spinDots")) { clearInterval(spinTimer); spinTimer = null; return; }
+      ph += 0.18; const pts = window.MapSearch.orbitPoints(d, ph);
+      line.setAttribute("points", pts.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(" "));
+      dots.innerHTML = pts.map(q => `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${(2.2 + 1.6 * (q.z + 1) / 2).toFixed(1)}" fill="${window.MapSearch.color(q.c)}" opacity="${(0.45 + 0.55 * (q.z + 1) / 2).toFixed(2)}"/>`).join("");
+    }, 80);
+  }
+  function bindSearch() {
+    const f = document.getElementById("msForm"); if (!f) return;
+    f.onsubmit = (e) => { e.preventDefault(); runSearch(document.getElementById("msQ").value); };
+    if (window.__mapQuery) { document.getElementById("msQ").value = window.__mapQuery; runSearch(window.__mapQuery); window.__mapQuery = null; }
   }
 
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -179,7 +214,7 @@ const MapView = (() => {
     bindPointer(); status();
     document.querySelectorAll("[data-layer]").forEach(c => c.onchange = () => { layers[c.dataset.layer] = c.checked; redraw(); });
     document.querySelectorAll(".mbtn").forEach(b => b.onclick = () => b.dataset.z === "reset" ? (view = { x: 0, y: 0, w: VB.w, h: VB.h }, redraw()) : zoom(b.dataset.z === "in" ? 1 / 1.4 : 1.4));
-    bindBays();
+    bindBays(); bindSearch();
     document.getElementById("mbGo").onclick = () => loadMapbox(document.getElementById("mbToken").value.trim(), document.getElementById("mbStyle").value.trim());
   }
   return { page, mount, svg, PLACES, MAINT, CODA, get layers() { return layers; }, get view() { return view; } };
