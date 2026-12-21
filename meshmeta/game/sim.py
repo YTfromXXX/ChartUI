@@ -50,7 +50,7 @@ def pt_utility(p_win: float, gain: float, loss: float) -> float:
     return pt_weight(p_win) * pt_value(gain) + pt_weight(1 - p_win) * pt_value(-loss)
 
 SAFE    = dict(p=0.90, gain=10.0, loss=10.0)    # +ABCD: bank points
-REVERSE = dict(p=0.10, gain=100.0, loss=5.0)    # -ABCD: flip territory (net +100 / lose 5); EV < safe on purpose
+REVERSE = dict(p=0.12, gain=90.0, loss=5.0)     # -ABCD: flip territory (net +90 / lose 5); tuned by tune_reverse()
 
 def flip_report() -> dict:
     ev = lambda o: o["p"] * o["gain"] - (1 - o["p"]) * o["loss"]
@@ -62,6 +62,24 @@ def flip_report() -> dict:
     }
 
 # ---- 4. Streak base multiplier ----------------------------------------------------
+def tune_reverse(rtp=(0.60, 0.95), kelly_band=(0.03, 0.10), p_min=0.10, losses=(5.0, 10.0)) -> list[dict]:
+    """All (p, gain, loss) candidates for -ABCD that keep the game balanced:
+    EV(reverse)/EV(safe) in `rtp`, prospect-theory utility above the safe option, Kelly stake in `kelly_band`,
+    and a hit rate of at least `p_min` (a win roughly every 1/p flips). Sorted by closeness to the middle of the RTP band."""
+    ev = lambda p, g, l: p * g - (1 - p) * l
+    ev_s = ev(SAFE["p"], SAFE["gain"], SAFE["loss"])
+    pt_s = pt_utility(SAFE["p"], SAFE["gain"], SAFE["loss"])
+    mid = sum(rtp) / 2
+    out = []
+    for pi in range(int(p_min * 100), 41):
+        p = pi / 100
+        for g in range(20, 205, 5):
+            for l in losses:
+                r = ev(p, g, l) / ev_s; k = kelly(p, g / l)
+                if rtp[0] <= r <= rtp[1] and pt_utility(p, g, l) > pt_s and kelly_band[0] <= k <= kelly_band[1]:
+                    out.append(dict(p=p, gain=float(g), loss=l, rtp=r, kelly=k, drought20=(1 - p) ** 20))
+    return sorted(out, key=lambda c: (abs(c["rtp"] - mid), c["p"]))
+
 def streak_base(days: int, cap: float = 3.0) -> float:
     """Diminishing, capped growth: 1 + 0.5*ln(1+days). Cap keeps late game from running away."""
     return min(cap, 1.0 + 0.5 * math.log1p(max(0, days)))

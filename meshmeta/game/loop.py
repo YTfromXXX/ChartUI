@@ -82,7 +82,7 @@ class Game:
         return reveal
 
     def flip(self, player: str, choice: str, cell: Cell, day: float, rolled: float | None = None) -> bool:
-        """'+ABCD' reinforces an owned cell (p=0.90). '-ABCD' tries to capture an adjacent enemy cell (p=0.10).
+        """'+ABCD' reinforces an owned cell (p=0.90). '-ABCD' tries to capture an adjacent enemy cell (p=0.12).
         One flip per round; `rolled` is injectable for tests."""
         x = self.rng.random() if rolled is None else rolled
         if choice == "+ABCD":
