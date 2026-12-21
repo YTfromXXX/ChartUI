@@ -62,7 +62,7 @@ def test_geometry_search_orbit_and_layers(tmp_path):
     assert all(o["badRoute"]) and all(o["svg"]) and o["pts0"] != o["pts1"]
     assert o["rt"] == ["map", "pages", ["sigma2-keys"], None, "query must be 1..200 characters", "query must be 1..200 characters"]
     assert o["ls"] == [False, False, False, True, True, True, False, False]
-    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "news_music:reserved", "mente:on", "chartui:on"]
+    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "news_feeds:on", "mente:on", "chartui:on"]
 
 
 MENTE_JS = r"""
@@ -299,4 +299,4 @@ def test_paper_page_flow_and_map_fingerprint(tmp_path):
     assert o["sym0"] is False and o["sign0"] is True and "KNOT" in o["dual"] and "md1:" in o["dual"] and "paperframe/1" in o["frame0"]
     assert "接触のとき骨格点は重ならない" in o["knowledge"] and o["boldInjected"] == 0                      # the scientist's text is shown as text, never as markup
     assert "1/2" in o["msgA"] and o["stepA"] == "700" and "2/2" in o["msgB"] and "2/2" in o["final"] and o["lines"] == 8 and o["stepEnd"] == "700" and o["btnLocked"] is True
-    assert o["afterReset"] == 0 and o["bad"].startswith("NG") and "稼働" in o["layers"] and "news_music" in o["layers"]
+    assert o["afterReset"] == 0 and o["bad"].startswith("NG") and "稼働" in o["layers"] and "news_feeds" in o["layers"]

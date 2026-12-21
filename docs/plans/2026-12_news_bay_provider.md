@@ -25,3 +25,7 @@ Do not use NPR feeds in a product that sells slots (a commercial use) without it
 1. Is the Sonnet browser, with its paid slots, a commercial service for this purpose? That decides whether "personal use" feeds are usable at all.
 2. Option A, B, C, or A + B.
 3. Language and region: Japanese sources, English ones, or both; any publisher you already trust.
+
+## Decision (2026-12-21)
+Option A. Travel records and music articles first. Built: `desktop/sonnet/newsbay.js` and the page `sonnet://news/`: feeds the player adds (https only; URLs with credentials or secret-looking query names are refused and not stored), nothing fetched on load, one request per feed per 15 minutes, headline and link only, text shown as text, topic ranking (travel and music first, newest first), a paste box for browsers that block feed requests, and a per-feed note of the terms the player checked. No default feeds. `news_music` in `searchbay.js` stays reserved for a licensed provider (option C).
+Not decided or not built: option B (hand-written editorial notes), a local helper to get around browser blocking, Japanese-language sources.

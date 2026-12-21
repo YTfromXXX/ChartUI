@@ -1,0 +1,39 @@
+# Sonnet browser: purpose, and research on a remix device for the parked car (2026-12-21)
+
+## Purpose, as you described it
+- The browser exists for learning geometry: notes and symbols drawn with a pen go onto a score.
+- As a car navigation: driving into a town shows street musicians and the music that is playing as generated scores on the screen; the car also gets automatically generated music tracks (genres to be found later).
+- In the car: quick net browsing and optimized map research. Two FIKU (A and B) work with local APIs and with the many APIs the browser calls.
+- Next: for someone who is parked and browsing or map-researching, a composition device to remix the music that is playing, by intuition.
+
+## What already exists in the repository
+- `cure_oracle/sonnet_remix.py`: a remix layer. Five eras (baroque, classical, beethoven, romantic, inner_world) times three styles (orchestral, electronic, ambient) pick an instrument palette; tempo, melody clarity and layer intensity come from a three-number state (focus, calm, energy).
+- `cure_oracle/midi_export.py`, `sonnet_score.py`: score and MIDI.
+- The browser draws a staff from the visit order (dwell time = note value, revisit = repeat sign, home = da capo, login = coda); `ocarina.js`: wheel speed sets tempo, rain sets note value.
+- This session: `silhouette.py` and `chartui.js` (shapes to points), `paperframe.js` (two signers), per-cell MENTE vectors with `mv1:` fingerprints.
+
+## Safety rule (proposed, decide it first)
+The remix controls stay **locked unless the car is confirmed parked**. "Unknown" counts as moving. The input is the car's speed signal (the ocarina module already takes wheel speed); the lock is applied in the page, not left to the person. While moving, the music only plays and the score only shows; no pad, no pen. This is a design rule, not something I have tested in a real car.
+
+## Idea to test first: one coefficient per cell
+A remix pad of 8 cells, each cell one musical dimension, each with **one MENTE coefficient** (the same rule as the rest of the project):
+`density, register, tempo, swing, ornament, dynamics, harmonic tension, timbre`.
+A remix is then a pure function of (the track's seed, the 8 coefficients). Consequences worth testing:
+1. Reproducible: the same track and pad give the same remix, so a remix can be shared as 8 numbers or as its `mv1:` fingerprint, and a friend can check that they got the same one.
+2. Intuitive: moving one cell changes one dimension; the pad is an 8-slider or 2-D touch layout while parked.
+3. Gradual: the pad starts at neutral (all 0.5) and returns there on reset.
+Open question: does a person find 8 cells understandable, or do 3 to 4 cells with presets work better? A small user test while parked decides this, not me.
+
+## Pen and geometry
+Drawn shapes could become symbols on the staff: for example FIKU shapes (line, circle, cross, triangle, spiral, knot, mountain) as phrase shapes. Not designed yet; the 22-point silhouette code gives a way to read a drawn outline.
+
+## Originality and licensing
+Generate only original tracks and scores. Street musicians on the map are generated figures, not recognised real people or recordings. Remixing here means changing our own generated track, not third-party music. A genre list comes later; each genre needs its own checks for originality.
+
+## API etiquette (many APIs)
+"Keep calling" must not mean hammering: one minimum interval per API (the news bay uses 15 minutes per feed), caching, back-off after errors, a timeout, and each player's own keys. A single hub in the browser that records the last call time per API would keep all of this in one place; not built.
+
+## Decisions I need
+1. The safety rule above: accept it, or change it?
+2. Pad: 8 cells as listed, or fewer?
+3. First genres to try (a short list is enough).

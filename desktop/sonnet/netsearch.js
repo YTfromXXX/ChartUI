@@ -8,7 +8,7 @@ const NetSearch = (() => {
     { id: "pages", name: "Sonnet ページ検索", status: "on" },
     { id: "shopping", name: "ショッピング枠", status: "reserved" },
     { id: "sports_travel", name: "スポーツ・旅行枠", status: "reserved" },
-    { id: "news_music", name: "ニュース枠（クラシック・バレエ音楽）", status: "reserved" },
+    { id: "news_feeds", name: "ニュース（旅行の記録・音楽。自分のフィード）", status: "on" },
     { id: "mente", name: "MENTE 検索装置", status: "on" },
     { id: "chartui", name: "ChartUI 検索装置", status: "on" },
   ];

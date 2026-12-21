@@ -52,7 +52,7 @@ const SearchBay = (() => {
     },
   };
 
-  /** Slots the future shopping, sports-and-travel and news (classical and ballet music) APIs will take. A provider can be registered only with a full declaration. */
+  /** Slots the future shopping, sports-and-travel and news APIs will take. `news_music` is for a LICENSED news provider (option C in docs/plans/2026-12_news_bay_provider.md); the player-chosen feeds of option A live in newsbay.js. A provider can be registered only with a full declaration. */
   const RESERVED = { shopping: null, sports_travel: null, news_music: null };
   function register(slot, decl) {
     if (!(slot in RESERVED)) throw new Error("unknown slot");
