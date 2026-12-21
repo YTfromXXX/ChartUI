@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 64" width="500" height="160" role="img" aria-label="Sonnet Browser">
+  <title>Sonnet Browser</title>
+  <rect width="200" height="64" fill="#ffffff"/>
+  <text x="2" y="26" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Sonnet</text>
+  <text x="34" y="56" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Browser</text>
+</svg>

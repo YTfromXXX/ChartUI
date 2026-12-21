@@ -946,17 +946,20 @@ function mountNews() {
   $("nwTravel").onchange = $("nwMusic").onchange = draw;
   draw();
 }
-const THUMB_HOT = { x: 0.565, y: 0.637, w: 0.37, h: 0.151 };   // the lettering area of the thumbnail the player chose (fractions of the picture)
+const THUMB_HOT = { x: 0.579, y: 0.651, w: 0.344, h: 0.124 };   // the lettering area of the thumbnail the player chose (fractions of the picture); the logo patch and the search button share it
+const POLICY = { searchWhileMoving: true };   // decided 2026-12-21 "for now": the search form opens while the car is moving. The pad and the genre buttons stay behind the park guard.
 function albumBlock() {
   const A = window.Albums, hot = THUMB_HOT, pc = (v) => (v * 100).toFixed(1) + "%";
   return `<h2 style="margin-top:14px">アルバム</h2>
     <div class="row" style="align-items:flex-start;gap:14px"><div id="rxThumbBox" style="position:relative;width:210px;height:210px;flex:none;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden">
         <img id="rxThumb" alt="アルバムのサムネイル" hidden style="width:100%;height:100%;object-fit:cover"><span id="rxThumbNone" class="note" style="padding:8px;text-align:center">サムネイルの画像を選んでください</span>
-        <button id="rxHot" type="button" aria-label="サムネイルの文字：検索を開く" title="検索を開く" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:transparent;border:0;cursor:pointer"></button></div>
+        <div id="rxLogo" hidden aria-hidden="true" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:#fff;pointer-events:none"><svg viewBox="0 0 200 64" width="100%" height="100%" preserveAspectRatio="xMinYMid meet" style="display:block"><text x="2" y="26" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Sonnet</text><text x="34" y="56" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Browser</text></svg></div>
+        <button id="rxHot" type="button" aria-label="サムネイルのロゴ：検索を開く" title="検索を開く" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:transparent;border:0;cursor:pointer"></button></div>
       <div class="note"><p class="mono" id="rxNow">アルバム: （まだ選んでいません）</p>
         <label>サムネイルの画像 <input id="rxThumbFile" type="file" accept="image/*"></label>
-        <p>画像はこのページのメモリにだけ置き、どこにも送りません。画像の中の文字の場所を押すと検索の欄が出ます（停車確認のあとだけ）。</p></div></div>
-    <form id="rxSearch" class="panel" hidden autocomplete="off" style="margin-top:8px"><div class="row"><input id="rxSq" class="mono" placeholder="次の曲・ジャンル・髪型（例: EDM, 夜会巻き）" aria-label="検索" maxlength="80" style="flex:1 1 240px;padding:5px;border:1px solid var(--ink);background:var(--paper)"><button class="btn solid" type="submit">検索</button><button class="btn" type="button" id="rxNext">次のアルバム</button><button class="btn" type="button" id="rxSClose">閉じる</button></div><div id="rxSOut" aria-live="polite"></div></form>
+        <label><input id="rxLogoOn" type="checkbox" checked> 文字の場所に「Sonnet Browser」のロゴを重ねる</label>
+        <p>画像はこのページのメモリにだけ置き、どこにも送りません。ロゴの場所を押すと検索の欄が出ます（今は走行中も開けます。ジャンルの切り替えは停車確認のあとだけ）。</p></div></div>
+    <form id="rxSearch" class="panel" hidden autocomplete="off" style="margin-top:8px"><div class="row"><input id="rxSq" class="mono" placeholder="placeholder" aria-label="検索" maxlength="80" style="flex:1 1 240px;padding:5px;border:1px solid var(--ink);background:var(--paper)"><button class="btn solid" type="submit">検索</button><button class="btn" type="button" id="rxNext">次のアルバム</button><button class="btn" type="button" id="rxSClose">閉じる</button></div><div id="rxSOut" aria-live="polite"></div></form>
     <ul id="rxAlbums" style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${A.GENRES.map(g => `<li><button type="button" class="btn" data-genre="${g.id}" disabled title="${g.album}">${g.ja} <span class="mono">${g.bpm}</span></button></li>`).join("")}</ul>
     <p class="note">ジャンルの数：${A.GENRES.length}（アルバム名は <span class="mono">Sonnet-browser_&lt;ジャンル&gt;_remix</span>）。押すと、パッドをそのジャンルの出発点に置き換えます（まだ作曲ではなく、細かい曲作りはこれからです）。</p>`;
 }
@@ -1015,32 +1018,36 @@ let thumbUrl = null;
 function mountAlbums({ guard, pad, now, show, player }) {
   const A = window.Albums; let current = null;
   const img = $("rxThumb"), none = $("rxThumbNone"), say = (t) => { $("rxState").textContent = t; };
-  const setThumb = (src) => { img.src = src; img.hidden = false; none.hidden = true; };
-  img.onerror = () => { img.hidden = true; none.hidden = false; };
-  if (thumbUrl) setThumb(thumbUrl); else { img.onerror = () => { img.onerror = () => { img.hidden = true; none.hidden = false; img.onerror = null; }; img.src = "local/album_thumb.png"; }; img.src = "local/album_thumb.jpg"; img.onload = () => { img.hidden = false; none.hidden = true; }; }
+  const logoSync = () => { $("rxLogo").hidden = img.hidden || !$("rxLogoOn").checked; };
+  const showThumb = (on) => { img.hidden = !on; none.hidden = on; logoSync(); };
+  const setThumb = (src) => { img.onload = () => showThumb(true); img.onerror = () => showThumb(false); img.src = src; };
+  if (thumbUrl) setThumb(thumbUrl);
+  else { img.onload = () => showThumb(true); img.onerror = () => { img.onerror = () => showThumb(false); img.src = "local/album_thumb.png"; }; img.src = "local/album_thumb.jpg"; }
+  $("rxLogoOn").onchange = logoSync;
   $("rxThumbFile").onchange = (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     if (!/^image\//.test(f.type) || f.size > 5 * 1024 * 1024) { say("NG  5 MB までの画像を選んでください"); return; }
-    if (thumbUrl) URL.revokeObjectURL(thumbUrl); thumbUrl = URL.createObjectURL(f); img.onload = null; setThumb(thumbUrl);
+    if (thumbUrl) URL.revokeObjectURL(thumbUrl); thumbUrl = URL.createObjectURL(f); setThumb(thumbUrl);
   };
+  const searchBlocked = () => POLICY.searchWhileMoving ? false : lockedMsg();
   const lockedMsg = () => { const s = guard.state(now()); if (s.locked) { say("ロック中 — " + s.reason + "（検索とジャンルの変更は停車確認のあとだけ）"); return true; } return false; };
   const apply = (id) => {
     if (lockedMsg()) return;
     const g = A.BY_ID[id]; pad.load(g.preset, guard, now()); current = id; $("rxNow").textContent = `アルバム: ${g.album} · ${g.bpm} BPM`; show();
   };
-  $("rxHot").onclick = () => { if (lockedMsg()) return; $("rxSearch").hidden = false; $("rxSq").focus(); };
+  $("rxHot").onclick = () => { if (searchBlocked()) return; $("rxSearch").hidden = false; $("rxSq").focus(); };
   $("rxSClose").onclick = () => { $("rxSearch").hidden = true; };
   $("rxNext").onclick = () => { if (lockedMsg()) return; try { apply(A.next(current || A.GENRES[A.GENRES.length - 1].id).id); } catch (e) { say("NG  " + e.message); } };
   $("rxSearch").onsubmit = (e) => {
-    e.preventDefault(); if (lockedMsg()) return;
+    e.preventDefault(); if (searchBlocked()) return;
     let r; try { r = A.search($("rxSq").value); } catch (err) { $("rxSOut").innerHTML = `<p class="mono note">NG  ${esc(err.message)}</p>`; return; }
     const alb = r.albums.map(g => `<li><button type="button" class="btn" data-pick="${g.id}">${esc(g.album)}</button> <span class="mono note">${esc(g.ja)} · ${g.bpm} BPM</span></li>`).join("");
-    const hair = r.hair.map(x => `<li><b>${esc(x.ja)}</b> <span class="mono note">${esc(x.en)}</span></li>`).join("");
-    $("rxSOut").innerHTML = (alb ? `<p class="note"><b>アルバム</b></p><ul>${alb}</ul>` : "") + (hair ? `<p class="note"><b>髪型</b></p><ul>${hair}</ul><p class="note">${esc(r.wig.note)}</p>` : "") + (!alb && !hair ? `<p class="mono note">見つかりません</p>` : "");
+    const ph = r.placeholder ? `<p class="note"><b class="mono">${esc(r.placeholder.ja)}</b> — ${esc(r.placeholder.note)}</p>` : "";
+    $("rxSOut").innerHTML = (alb ? `<p class="note"><b>アルバム</b></p><ul>${alb}</ul>` : "") + ph + (!alb && !ph ? `<p class="mono note">見つかりません</p>` : "");
     $("rxSOut").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => apply(b.dataset.pick));
   };
   $("rxAlbums").querySelectorAll("[data-genre]").forEach(b => b.onclick = () => apply(b.dataset.genre));
-  const sync = () => { const lock = guard.state(now()).locked; $("rxAlbums").querySelectorAll("[data-genre]").forEach(b => { b.disabled = lock; }); if (lock) $("rxSearch").hidden = true; };
+  const sync = () => { const lock = guard.state(now()).locked; $("rxAlbums").querySelectorAll("[data-genre]").forEach(b => { b.disabled = lock; }); if (lock && !POLICY.searchWhileMoving) $("rxSearch").hidden = true; };
   const t = setInterval(() => { if (!$("rxAlbums")) { clearInterval(t); return; } sync(); }, 500); sync();
 }
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }

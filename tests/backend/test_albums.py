@@ -22,8 +22,8 @@ o.ranges = A.GENRES.every(g => g.preset.length === 8 && g.preset.every(v => Numb
 o.bpm = A.GENRES.every(g => g.bpm >= 70 && g.bpm <= 150 && R.bpmOf(g.preset) === g.bpm);
 o.coeff = [A.tempoCoeff(70), A.tempoCoeff(150), A.tempoCoeff(128), t(() => A.tempoCoeff(69)), t(() => A.tempoCoeff(151)), t(() => A.tempoCoeff(100.5))];
 o.sound = A.GENRES.every(g => R.compose(1, 0, g.preset).length > 0);                          // every preset makes a valid bar
-o.s1 = A.search("edm").albums.map(g => g.id); o.s2 = A.search("ミニマル").albums.map(g => g.id); o.s3 = A.search("夜会巻き"); o.s4 = A.search("french twist").hair.map(h => h.id);
-o.s5 = A.search("EDM remix").albums.length; o.s6 = A.search("zzz"); o.s7 = A.search("ボブ").wig !== null; o.s8 = A.search("ballet").hair.length;
+o.s1 = A.search("edm").albums.map(g => g.id); o.s2 = A.search("ミニマル").albums.map(g => g.id); o.s3 = A.search("placeholder"); o.s4 = [A.search("PlaceHolder").placeholder !== null, A.search("wig").placeholder !== null, A.search("ウィッグ").placeholder !== null, A.search("夜会巻き").placeholder, A.search("夜会巻き").albums.length];
+o.s5 = A.search("EDM remix").albums.length; o.s6 = A.search("zzz"); o.s7 = A.search("ballet").placeholder; o.s8 = Object.keys(A.PLACEHOLDER).sort();
 o.bad = [t(() => A.search("")), t(() => A.search("x".repeat(81))), t(() => A.search("a\nb")), t(() => A.search(5))];
 o.next = [A.next("edm").id, A.next(A.GENRES[A.GENRES.length - 1].id).id, t(() => A.next("nope"))];
 console.log(JSON.stringify(o));
@@ -44,9 +44,9 @@ def test_genres_presets_and_offline_search(tmp_path):
     assert o["names"] == ["Sonnet-browser_IDM_remix", "Sonnet-browser_EDM_remix", "Sonnet-browser_Post-Classical_remix", "Sonnet-browser_Minimal-Techno_remix",
                           "Sonnet-browser_Psychedelic-Trance_remix", "Sonnet-browser_Ballet-Music_remix", "Sonnet-browser_RnB_remix"]
     assert o["ranges"] and o["bpm"] and o["sound"] and o["coeff"][:3] == [0, 1000, 725] and all(o["coeff"][3:])
-    assert o["s1"] == ["edm"] and o["s2"] == ["minimal-techno", "minimalism"] and o["s3"]["albums"] == [] and [h["id"] for h in o["s3"]["hair"]] == ["yokai-maki"]
-    assert o["s3"]["wig"]["connected"] is False and "未接続" in o["s3"]["wig"]["note"] and o["s4"] == ["yokai-maki"] and o["s5"] == 1 and o["s6"] == {"albums": [], "hair": [], "wig": None}
-    assert o["s7"] is True and o["s8"] == 0 and all(o["bad"])
+    assert o["s1"] == ["edm"] and o["s2"] == ["minimal-techno", "minimalism"] and o["s3"]["albums"] == [] and o["s3"]["placeholder"]["id"] == "placeholder"
+    assert "未接続" in o["s3"]["placeholder"]["note"] and o["s4"] == [True, True, True, None, 0] and o["s5"] == 1 and o["s6"] == {"albums": [], "placeholder": None}      # the evening-updo word no longer matches anything
+    assert o["s7"] is None and o["s8"] == ["en", "id", "ja", "note", "tags"] and all(o["bad"])
     assert o["next"][0] == "post-classical" and o["next"][1] == "idm" and o["next"][2]            # in list order, wrapping at the end
 
 
@@ -65,26 +65,34 @@ const {chromium} = require('playwright');
   await p.route(/^https?:\/\//, r => { const u = r.request().url(); if (!/fonts\.(googleapis|gstatic)\.com/.test(u)) outside.push(u); r.abort(); });
   await p.goto('file://' + process.argv[2], {waitUntil: 'domcontentloaded'});
   const r = {}; const val = () => p.$$eval('#rxPad [data-cell]', c => c.map(x => Number(x.value)));
-  await p.click('#pageList [data-go="sonnet://remix/"]'); await p.waitForSelector('#rxHot');
+  await p.click('#pageList [data-go="sonnet://remix/"]'); await p.waitForSelector('#rxHot'); await p.waitForTimeout(300);
   r.genreButtons = await p.$$eval('#rxAlbums [data-genre]', b => b.length); r.disabled0 = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => x.disabled));
+  r.logo0 = await p.evaluate(() => ({ logoHidden: document.getElementById('rxLogo').hidden, thumbHidden: document.getElementById('rxThumb').hidden }));
   await p.setInputFiles('#rxThumbFile', process.argv[3]); await p.waitForTimeout(300);
   r.thumb = await p.$eval('#rxThumb', x => ({ shown: !x.hidden, w: x.naturalWidth, blob: x.src.startsWith('blob:') })); r.noneHidden = await p.$eval('#rxThumbNone', x => x.hidden);
+  r.logo = await p.$eval('#rxLogo', x => ({ shown: !x.hidden, text: x.textContent.replace(/\s+/g, ' ').trim(), pos: [x.style.left, x.style.top, x.style.width, x.style.height] }));
+  await p.uncheck('#rxLogoOn'); r.logoOff = await p.$eval('#rxLogo', x => x.hidden); await p.check('#rxLogoOn'); r.logoOn = await p.$eval('#rxLogo', x => !x.hidden);
   await p.setInputFiles('#rxThumbFile', { name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') }); r.notImage = await p.textContent('#rxState'); r.thumbKept = await p.$eval('#rxThumb', x => x.src.startsWith('blob:'));
   r.hot = await p.$eval('#rxHot', x => ({ label: x.getAttribute('aria-label'), pos: [x.style.left, x.style.top, x.style.width, x.style.height] }));
-  await p.click('#rxHot'); r.lockedMsg = await p.textContent('#rxState'); r.hidden0 = await p.$eval('#rxSearch', x => x.hidden);
+  r.stateMoving = await p.textContent('#rxState');
+  await p.click('#rxHot'); r.hidden0 = await p.$eval('#rxSearch', x => x.hidden); r.focus0 = await p.evaluate(() => document.activeElement.id);        // the car is "moving" (no signal): the form still opens
+  r.ph = await p.getAttribute('#rxSq', 'placeholder');
+  await p.fill('#rxSq', 'placeholder'); await p.press('#rxSq', 'Enter'); r.placeholder = await p.textContent('#rxSOut');
+  await p.fill('#rxSq', '夜会巻き'); await p.press('#rxSq', 'Enter'); r.oldWord = await p.textContent('#rxSOut');
+  await p.fill('#rxSq', 'edm'); await p.press('#rxSq', 'Enter'); r.edm = await p.textContent('#rxSOut');
+  await p.click('#rxSOut [data-pick="edm"]'); r.pickMoving = await p.textContent('#rxState'); r.padUnchanged = await val(); r.nowMoving = await p.textContent('#rxNow');
+  await p.click('#rxNext'); r.nextMoving = await p.textContent('#rxState'); r.formOpen = await p.$eval('#rxSearch', x => !x.hidden);
+  await p.click('#rxAlbums [data-genre="ballet"]', { force: true }).catch(() => {}); r.genreMoving = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => x.disabled));
   await p.fill('#rxSpeed', '0'); await p.selectOption('#rxGear', 'P');
   await p.waitForFunction(() => !document.getElementById('rxConfirm').disabled, null, {timeout: 9000}); await p.click('#rxConfirm'); await p.waitForTimeout(700);
-  r.enabled = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => !x.disabled));
-  await p.click('#rxHot'); r.hidden1 = await p.$eval('#rxSearch', x => x.hidden); r.focus = await p.evaluate(() => document.activeElement.id);
-  await p.fill('#rxSq', 'edm'); await p.press('#rxSq', 'Enter'); r.edm = await p.textContent('#rxSOut');
-  await p.click('#rxSOut [data-pick="edm"]'); r.now = await p.textContent('#rxNow'); r.padEdm = await val(); r.fpEdm = await p.textContent('#rxFp');
+  r.enabled = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => !x.disabled)); r.formStays = await p.$eval('#rxSearch', x => !x.hidden);
+  await p.fill('#rxSq', 'edm'); await p.press('#rxSq', 'Enter'); await p.click('#rxSOut [data-pick="edm"]'); r.now = await p.textContent('#rxNow'); r.padEdm = await val(); r.fpEdm = await p.textContent('#rxFp');
   await p.click('#rxNext'); r.next = await p.textContent('#rxNow');
-  await p.fill('#rxSq', '夜会巻き'); await p.press('#rxSq', 'Enter'); r.hair = await p.textContent('#rxSOut');
   await p.fill('#rxSq', '<img src=x onerror=alert(1)>'); await p.press('#rxSq', 'Enter'); r.xss = await p.$$eval('#rxSOut img', x => x.length); r.none = await p.textContent('#rxSOut');
   await p.click('#rxAlbums [data-genre="ballet"]'); r.ballet = await val(); r.nowBallet = await p.textContent('#rxNow');
   await p.fill('#rxSpeed', '8'); await p.dispatchEvent('#rxSpeed', 'change'); await p.waitForTimeout(900);
-  r.movingForm = await p.$eval('#rxSearch', x => x.hidden); r.movingDisabled = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => x.disabled)); r.keepsPreset = await val();
-  await p.click('#rxHot'); r.lockedAgain = await p.textContent('#rxState'); r.formStillHidden = await p.$eval('#rxSearch', x => x.hidden);
+  r.movingForm = await p.$eval('#rxSearch', x => !x.hidden); r.movingDisabled = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => x.disabled)); r.keepsPreset = await val();
+  await p.fill('#rxSq', 'placeholder'); await p.press('#rxSq', 'Enter'); r.searchWhileMoving = await p.textContent('#rxSOut');
   r.outside = outside; r.errs = errs; console.log(JSON.stringify(r)); await b.close();
 })().catch(e => { console.error(e.message); process.exit(3); });
 """
@@ -99,21 +107,23 @@ def test_album_page_thumbnail_hotspot_and_genre_presets(tmp_path):
     assert r.returncode == 0, r.stderr[-800:]
     o = json.loads(r.stdout)
     assert o["errs"] == [] and o["outside"] == []
-    assert o["genreButtons"] >= 24 and o["disabled0"] is True
+    assert o["genreButtons"] >= 24 and o["disabled0"] is True and o["logo0"]["logoHidden"] == o["logo0"]["thumbHidden"]                      # no picture, no logo patch
     assert o["thumb"] == {"shown": True, "w": 8, "blob": True} and o["noneHidden"] is True and o["thumbKept"] is True and "NG" in o["notImage"]       # a picture the player picks stays in memory; a text file is refused
-    assert o["hot"]["label"] == "サムネイルの文字：検索を開く" and o["hot"]["pos"] == ["56.5%", "63.7%", "37%", "15.1%"]
-    assert "ロック中" in o["lockedMsg"] and o["hidden0"] is True                                                                                 # not parked: the search stays shut
-    assert o["enabled"] is True and o["hidden1"] is False and o["focus"] == "rxSq"
+    assert o["logo"]["shown"] is True and o["logo"]["text"] == "SonnetBrowser" and o["logo"]["pos"] == ["57.9%", "65.1%", "34.4%", "12.4%"] and o["logoOff"] is True and o["logoOn"] is True
+    assert o["hot"]["label"] == "サムネイルのロゴ：検索を開く" and o["hot"]["pos"] == o["logo"]["pos"]
+    assert o["hidden0"] is False and o["focus0"] == "rxSq" and o["ph"] == "placeholder"                                                          # decided: the search form opens while the car is moving
+    assert "placeholder" in o["placeholder"] and "未接続" in o["placeholder"] and "見つかりません" in o["oldWord"] and "Sonnet-browser_EDM_remix" in o["edm"]
+    assert "ロック中" in o["pickMoving"] and o["padUnchanged"] == [500] * 8 and "まだ選んでいません" in o["nowMoving"] and "ロック中" in o["nextMoving"] and o["formOpen"] is True and o["genreMoving"] is True    # but changing the pad is still locked
+    assert o["enabled"] is True and o["formStays"] is True
     import sys
     sys.path.insert(0, str(REPO))
     from cure_oracle.qpu_lego import layout as L
     spec = L.uniform("remix-pad", 1, 64, 8)
-    assert "Sonnet-browser_EDM_remix" in o["edm"] and "Sonnet-browser_EDM_remix" in o["now"] and "128 BPM" in o["now"]
+    assert "Sonnet-browser_EDM_remix" in o["now"] and "128 BPM" in o["now"]
     assert o["padEdm"] == [800, 650, 725, 0, 100, 850, 200, 800] and o["fpEdm"] == L.mente_commit(spec, [v / 1000 for v in o["padEdm"]])          # 128 BPM is cell value 725 on the tempo scale
-    assert "Sonnet-browser_" in o["next"] and "EDM" not in o["next"]
-    assert "夜会巻き" in o["hair"] and "未接続" in o["hair"] and o["xss"] == 0 and "見つかりません" in o["none"]
+    assert "Sonnet-browser_" in o["next"] and "EDM" not in o["next"] and o["xss"] == 0 and "見つかりません" in o["none"]
     assert o["ballet"] == [500, 550, 325, 0, 600, 500, 400, 250] and "Ballet-Music" in o["nowBallet"]
-    assert o["movingForm"] is True and o["movingDisabled"] is True and o["keepsPreset"] == o["ballet"] and "ロック中" in o["lockedAgain"] and o["formStillHidden"] is True
+    assert o["movingForm"] is True and o["movingDisabled"] is True and o["keepsPreset"] == o["ballet"] and "placeholder" in o["searchWhileMoving"]
 
 
 def test_no_third_party_brand_name_in_public_files():

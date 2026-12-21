@@ -1,6 +1,6 @@
 /* Remix albums of the Sonnet browser: one album per genre, named "Sonnet-browser_<Genre>_remix", each with a starting preset for the remix pad (8 cells, permille) and a tempo.
    The presets are only starting points chosen by hand, not finished compositions (those come later); the tempo cell can only reach 70-150 BPM, so genres slower or faster than that are left out.
-   Also a small offline search over the albums and over generic hairstyle names (for example an evening updo, 夜会巻き). There is no wig or shopping service behind it: the shopping bay is reserved and
+   Also a small offline search over the albums, plus one placeholder slot for hair and wig search. There is no wig or shopping service behind it: the shopping bay is reserved and
    not connected, and "AI wig" has no provider. No artwork or third-party name is stored here: the album thumbnail is a picture the player supplies (see the remix page). */
 "use strict";
 const Albums = (() => {
@@ -25,23 +25,19 @@ const Albums = (() => {
   const BY_ID = Object.fromEntries(GENRES.map(g => [g.id, g]));
   const norm = (s) => String(s).normalize("NFKC").toLowerCase();
 
-  const HAIR = [  // generic hairstyle names only; nothing here is a product or a service
-    ["yokai-maki", "夜会巻き", "Evening updo (French twist)", ["夜会巻き", "フレンチツイスト", "french twist", "evening updo", "updo", "アップスタイル"]],
-    ["chignon", "シニヨン", "Chignon (bun)", ["シニヨン", "お団子", "chignon", "bun"]], ["braids", "編み込み", "Braids", ["編み込み", "三つ編み", "braid", "braids"]],
-    ["bob", "ボブ", "Bob cut", ["ボブ", "bob"]], ["ponytail", "ポニーテール", "Ponytail", ["ポニーテール", "ponytail"]],
-    ["half-up", "ハーフアップ", "Half-up", ["ハーフアップ", "half up", "half-up"]], ["wave", "ウェーブ", "Waves", ["ウェーブ", "巻き髪", "wave", "waves", "curls"]], ["straight", "ストレート", "Straight", ["ストレート", "straight"]],
-  ].map(([id, ja, en, tags]) => ({ id, ja, en, tags }));
+  /** The slot where hair and wig search will go. For now it is only a placeholder: no hairstyle list, no provider, nothing connected. */
+  const PLACEHOLDER = { id: "placeholder", ja: "placeholder", en: "placeholder", tags: ["placeholder", "hair", "wig", "髪型", "ウィッグ"], note: "Sonnet-browser の枠です。髪型・ウィッグの提供元はなく、ショッピング枠も予約済み・未接続です。" };
 
   function search(q) {
     if (typeof q !== "string" || !q.trim() || q.length > 80 || /[\u0000-\u001f\u007f]/.test(q)) throw new Error("search text: 1..80 printable characters");
     const w = norm(q).split(/\s+/).filter(Boolean);
     const albums = GENRES.filter(g => w.every(x => [g.id, g.ja, g.en, g.album].some(t => norm(t).includes(x))));
-    const hair = HAIR.filter(h => w.every(x => [h.id, h.ja, h.en, ...h.tags].some(t => norm(t).includes(x))));
-    return { albums, hair, wig: hair.length ? { connected: false, note: "AI ウィッグの提供元はありません。ショッピング枠は予約済み・未接続です。" } : null };
+    const placeholder = w.every(x => [PLACEHOLDER.id, ...PLACEHOLDER.tags].some(t => norm(t).includes(x))) ? PLACEHOLDER : null;
+    return { albums, placeholder };
   }
   /** The next album after `id`, in list order (wraps). A fixed rule, not a recommendation. */
   function next(id) { const i = GENRES.findIndex(g => g.id === id); if (i < 0) throw new Error("unknown genre"); return GENRES[(i + 1) % GENRES.length]; }
-  return { GENRES, BY_ID, HAIR, tempoCoeff, search, next };
+  return { GENRES, BY_ID, PLACEHOLDER, tempoCoeff, search, next };
 })();
 if (typeof module !== "undefined") module.exports = Albums;
 globalThis.Albums = Albums;
