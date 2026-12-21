@@ -1,6 +1,6 @@
 /* Net search layer for the Sonnet browser (sonnet://search): one box that routes a query to the first layer able to answer, from the lowest layer upward.
-   Layers: map search (local gazetteer, mapsearch.js), Sonnet pages (offline index of this browser's own pages), reserved shopping and sports-travel bays (not connected),
-   the MENTE search device (on: it wraps map answers with a MENTE vector and fingerprint), and the ChartUI search device (registered, OFF until started in order). Nothing here leaves the page: no network request is made. */
+   Layers: the ChartUI search device (two words, "<object> <part>"), map search (local gazetteer, mapsearch.js), Sonnet pages (offline index of this browser's own pages), reserved shopping and sports-travel bays (not connected),
+   the MENTE search device (on: it wraps map answers with a MENTE vector and fingerprint) and a reserved news bay (classical and ballet music; no feed is connected). Nothing here leaves the page: no network request is made. */
 "use strict";
 const NetSearch = (() => {
   const LAYERS = [
@@ -8,8 +8,9 @@ const NetSearch = (() => {
     { id: "pages", name: "Sonnet ページ検索", status: "on" },
     { id: "shopping", name: "ショッピング枠", status: "reserved" },
     { id: "sports_travel", name: "スポーツ・旅行枠", status: "reserved" },
+    { id: "news_music", name: "ニュース枠（クラシック・バレエ音楽）", status: "reserved" },
     { id: "mente", name: "MENTE 検索装置", status: "on" },
-    { id: "chartui", name: "ChartUI 検索装置", status: "off" },
+    { id: "chartui", name: "ChartUI 検索装置", status: "on" },
   ];
   const norm = (s) => String(s).normalize("NFKC").toLowerCase();
 
@@ -30,8 +31,11 @@ const NetSearch = (() => {
   }
 
   /** Returns {layer, result} for the first layer that answers; layers that are reserved or off never answer. */
-  function route(q, pages = [], mapSearch = globalThis.MapSearch) {
+  function route(q, pages = [], mapSearch = globalThis.MapSearch, chartui = globalThis.ChartUI) {
     if (typeof q !== "string" || !q.trim() || q.length > 200) return { layer: null, error: "query must be 1..200 characters" };
+    if (chartui && LAYERS.find(l => l.id === "chartui").status === "on") {                      // "<object> <part>", for example 「ペンギン 骨格」
+      try { return { layer: "chartui", result: chartui.search(q) }; } catch { /* not a ChartUI query */ }
+    }
     if (mapSearch) {
       try { const r = mapSearch.search(q); if (r.kind === "route" || (r.kind === "place" && r.places.length)) return { layer: "map", result: r }; } catch { /* not a map query */ }
     }

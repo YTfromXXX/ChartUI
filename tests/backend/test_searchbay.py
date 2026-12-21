@@ -63,9 +63,9 @@ def test_builders_pairs_and_reserved_bays(tmp_path):
     assert list(o["air"]["headers"]) == ["X-API-KEY"] and "key" in o["air"]["headers"]["X-API-KEY"] and "access_token" not in o["air"]["url"]    # the key goes in a header, never in the URL
     assert all(v for v in o["bad"].values())                                           # every bad input was refused with a message
     assert o["cross"] == [{"from": "API-A", "to": "URL B"}, {"from": "API-B", "to": "URL A"}]
-    assert o["slots0"] == [{"slot": "shopping", "status": "reserved", "provider": None}, {"slot": "sports_travel", "status": "reserved", "provider": None}]
+    assert o["slots0"] == [{"slot": "shopping", "status": "reserved", "provider": None}, {"slot": "sports_travel", "status": "reserved", "provider": None}, {"slot": "news_music", "status": "reserved", "provider": None}]
     assert all(o["regBad"]) and o["regOk"] == "shopping" and "taken" in o["regTwice"]
-    assert o["slots1"][0] == {"slot": "shopping", "status": "taken", "provider": "demo-shop"} and o["slots1"][1]["status"] == "reserved"
+    assert o["slots1"][0] == {"slot": "shopping", "status": "taken", "provider": "demo-shop"} and o["slots1"][1]["status"] == "reserved" and o["slots1"][2]["slot"] == "news_music"
     assert o["host"] == [True, False, False, False]
 
 

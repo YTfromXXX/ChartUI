@@ -114,7 +114,11 @@ const MapView = (() => {
     const out = document.getElementById("msOut"); if (!out) return;
     if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
     let r; try { r = window.MapSearch.search(q); } catch (e) { out.innerHTML = `<p class="mono note">NG  ${esc(e.message)}</p>`; return; }
-    if (r.kind === "place") { out.innerHTML = r.places.length ? `<ul class="note">${r.places.map(p => `<li><b>${esc(p.name)}</b> <span class="mono">${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}</span>（約 ±1 km）</li>`).join("")}</ul>` : `<p class="mono note">見つかりません（登録は ${window.MapSearch.PLACES.length} か所）</p>`; return; }
+    if (r.kind === "place") {
+      out.innerHTML = r.places.length ? `<ul class="note">${r.places.map(p => `<li><b>${esc(p.name)}</b> <span class="mono">${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}</span>（約 ±1 km）</li>`).join("")}</ul><p class="mono note" id="msMente"></p>` : `<p class="mono note">見つかりません（登録は ${window.MapSearch.PLACES.length} か所）</p>`;
+      if (r.places.length && window.MenteSearch) window.MenteSearch.annotate(r).then(a => { const m = document.getElementById("msMente"); if (m) m.textContent = `MENTE 検索装置 · ${a.layout} · ${a.fingerprint}`; }).catch(() => {});
+      return;
+    }
     if (r.kind === "unresolved") { out.innerHTML = `<p class="mono note">${r.same ? "出発地と目的地が同じです" : "見つかりません: " + esc(r.missing.join(", "))}</p>`; return; }
     const d = r.route, f = (v, n = 1) => v.toFixed(n);
     out.innerHTML = `<p class="note"><b>${esc(r.from.name)}</b> → <b>${esc(r.to.name)}</b>${d.overhead ? "（上空 " + d.maxAltM + " m まで弧を描く）" : ""}：
@@ -123,7 +127,9 @@ const MapView = (() => {
         <figure style="flex:1 1 320px;margin:0"><figcaption class="note"><b>平面</b>（Mapbox 風・メルカトル）　実線＝大圏の曲線、破線＝平面の直線</figcaption>${window.MapSearch.planSvg(d)}</figure>
         <figure style="flex:1 1 320px;margin:0"><figcaption class="note"><b>スピン軌道</b>（PurpleAir 風）　半径＝PM2.5 質量濃度、色＝濃さ</figcaption>${window.MapSearch.spinSvg(d)}</figure></div>
       <p class="note mono">PM2.5（合成値）: 最小 ${f(d.concMin)} / 平均 ${f(d.concMean)} / 最大 ${f(d.concMax)} µg/m³　断面 1 km² の管の中の質量 ≈ <b>${f(d.massKg, 0)} kg</b>（1 km³ の枠は濃度 µg/m³ がそのまま kg）</p>
+      <p class="mono note" id="msMente"></p>
       <p class="note">※ 濃度は検索語から作った<b>合成の曲線で測定値ではありません</b>。地名の座標は約 1 km の精度の近似です。実測の PurpleAir 値には自分のキーと取得処理が必要で、まだ作っていません。</p>`;
+    if (window.MenteSearch) window.MenteSearch.annotate(r).then(a => { const m = document.getElementById("msMente"); if (m) m.textContent = `MENTE 検索装置 · ${a.layout} · ${a.fingerprint}`; }).catch(e => { const m = document.getElementById("msMente"); if (m) m.textContent = "MENTE: " + e.message; });
     const dots = document.getElementById("spinDots"), line = document.getElementById("spinLine"); let ph = 0;
     spinTimer = setInterval(() => {
       if (!document.getElementById("spinDots")) { clearInterval(spinTimer); spinTimer = null; return; }

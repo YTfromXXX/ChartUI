@@ -52,8 +52,8 @@ const SearchBay = (() => {
     },
   };
 
-  /** Slots the future shopping and sports-and-travel search APIs will take. A provider can be registered only with a full declaration. */
-  const RESERVED = { shopping: null, sports_travel: null };
+  /** Slots the future shopping, sports-and-travel and news (classical and ballet music) APIs will take. A provider can be registered only with a full declaration. */
+  const RESERVED = { shopping: null, sports_travel: null, news_music: null };
   function register(slot, decl) {
     if (!(slot in RESERVED)) throw new Error("unknown slot");
     if (RESERVED[slot]) throw new Error("slot already taken");

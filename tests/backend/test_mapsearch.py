@@ -62,7 +62,7 @@ def test_geometry_search_orbit_and_layers(tmp_path):
     assert all(o["badRoute"]) and all(o["svg"]) and o["pts0"] != o["pts1"]
     assert o["rt"] == ["map", "pages", ["sigma2-keys"], None, "query must be 1..200 characters", "query must be 1..200 characters"]
     assert o["ls"] == [False, False, False, True, True, True, False, False]
-    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "mente:on", "chartui:off"]
+    assert o["layers"] == ["map:on", "pages:on", "shopping:reserved", "sports_travel:reserved", "news_music:reserved", "mente:on", "chartui:on"]
 
 
 MENTE_JS = r"""
@@ -144,9 +144,159 @@ def test_browser_pages_route_and_draw_without_outside_requests(tmp_path):
     assert o["errs"] == [] and o["outside"] == []
     assert "東京駅" in o["summary"] and "愛知県" in o["summary"] and "大圏距離" in o["summary"] and "合成" in o["summary"] and o["plan"] == 4 and o["spin"] == 65 and o["spinMoves"] is True
     assert "見つかりません" in o["unresolved"]
-    assert o["crumb"] == "検索" and "地図の検索装置" in o["nsOut"] and "ChartUI 検索装置" in o["layers"] and "停止" in o["layers"] and "予約済み" in o["layers"]
+    assert o["crumb"] == "検索" and "地図の検索装置" in o["nsOut"] and "ChartUI 検索装置" in o["layers"] and "予約済み" in o["layers"]
     assert o["crumb2"] == "カーナビ地図" and o["mapAuto"] is True
     assert o["fp"].startswith("mv1:") and len(o["fp"]) == 20 and "distance" in o["mentePanel"] and "search-device:" in o["mentePanel"]
     assert "同じ指紋が再現" in o["retest"] and "一致" in o["retestOk"] and "不一致" in o["retestBad"] and o["retestErr"].startswith("NG") and "not connected" in o["main"]
-    assert "停止" in o["layers"] and "稼働" in o["layers"]
+    assert "稼働" in o["layers"] and "停止" not in o["layers"]
     assert "署名の鍵" in o["pages"] and "見つかりません" in o["none"] and o["crumbHome"] == "ホーム"
+
+
+CHARTUI_JS = r"""
+const D = process.argv[2]; globalThis.MapSearch = require(D + "mapsearch.js"); globalThis.MenteSearch = require(D + "mentesearch.js"); const C = require(D + "chartui.js"); const o = {};
+const t = (f) => { try { f(); return null; } catch (e) { return e.message; } };
+const r = C.run("penguin"); o.frames = r.frames.map(f => ({ comps: f.components, tracks: Object.fromEntries(Object.entries(f.tracks).map(([k, v]) => [k, { n: v.pixels, hint: v.hint, sk: v.points.skeleton, ep: v.points.epidermis }])) }));
+o.oc = C.run("ocarina").frames[0].tracks[0].points.epidermis; o.ocHint = C.run("ocarina").frames[0].tracks[0].hint;
+o.parse = ["ペンギン 骨格", "penguin skeleton", "(ペンギン) 表皮(3)", "「ペンギン」 骨格(19) 表皮(3)", "オカリナ 骨格"].map(q => C.parse(q));
+o.parseBad = ["", "ペンギン", "ペンギン 色", "犬 骨格", "a\nb", "x".repeat(81), 5].map(q => t(() => C.parse(q)));
+o.sam3 = t(() => C.run("penguin", "sam3")); o.unknown = t(() => C.run("penguin", "x"));
+o.rc = [t(() => C.points([1000, 1001])), C.pyRound(2.5), C.pyRound(3.5), C.pyRound(0.4), C.pyRound(-0.5)];
+o.hints = { line: C.fikuHint({ skeleton: [[0, 0], [255, 10]], epidermis: [[0, 5]] }), circle: C.fikuHint({ skeleton: [[0, 50], [100, 50], [50, 0]], epidermis: [[50, 100]] }) };
+(async () => {
+  const a = await C.retest("penguin"), b = await C.retest("penguin", a.fingerprint), c = await C.retest("penguin", "mv1:" + "0".repeat(16));
+  o.rt = [a.fingerprint, a.repeatable, b.matches, c.matches, a.vector.length, a.cells.length]; o.rtBad = await C.retest("penguin", "bad").catch(e => e.message);
+  o.layer = a.fingerprint === (await MenteSearch.fingerprint(a.vector, C.LAYOUT));
+  console.log(JSON.stringify(o));
+})();
+"""
+
+
+def test_chartui_port_matches_python_and_parses_two_words(tmp_path):
+    r = _node(tmp_path, CHARTUI_JS, str(D) + "/")
+    assert r.returncode == 0, r.stderr[-600:]
+    o = json.loads(r.stdout)
+    import sys
+    sys.path.insert(0, str(REPO))
+    from cure_oracle.qpu_lego import layout as L
+    from cure_oracle.qpu_lego import silhouette as S
+    tr = S.Tracker()
+    for t, f in enumerate(o["frames"]):                                           # every frame, every track: identical points, pixel counts and hints
+        py = tr.step(S.scene(t), "penguin")
+        assert f["comps"] == len(S.components(S.scene(t)["labels"])) and sorted(f["tracks"], key=int) == [str(k) for k in sorted(py)]
+        for tid, m in py.items():
+            p = S.points(m)
+            assert f["tracks"][str(tid)]["sk"] == p["skeleton"] and f["tracks"][str(tid)]["ep"] == p["epidermis"] and f["tracks"][str(tid)]["n"] == len(m)
+            assert f["tracks"][str(tid)]["hint"] == S.fiku_hint(p)
+    oc = S.points(S.Mask(S.ocarina(24, 20)))
+    assert o["oc"] == oc["epidermis"] and o["ocHint"] == S.fiku_hint(oc)
+    assert [x["part"] for x in o["parse"]] == ["skeleton", "skeleton", "epidermis", "both", "skeleton"] and [x["object"] for x in o["parse"]][-1] == "ocarina"
+    assert all(o["parseBad"]) and "sam3 is not connected" in o["sam3"] and o["unknown"] == "unknown segmenter" and "too small" in o["rc"][0]
+    assert o["rc"][1:] == [2, 4, 0, 0] and o["hints"] == {"line": S.fiku_hint({"skeleton": [[0, 0], [255, 10]], "epidermis": [[0, 5]]}), "circle": S.fiku_hint({"skeleton": [[0, 50], [100, 50], [50, 0]], "epidermis": [[50, 100]]})} == {"line": "LINE", "circle": "CIRCLE"}                      # halves round to even, as Python does
+    fp, rep, ok, bad, nv, nc = o["rt"]
+    spec = L.uniform("penguin-orbit", 1, 64, 8)
+    assert rep is True and ok is True and bad is False and nv == nc == 8 and o["layer"] is True and "mv1:" in o["rtBad"] or "expected" in o["rtBad"]
+    assert fp.startswith("mv1:") and len(fp) == 20 and fp == L.mente_commit(spec, [p / 1000 for p in _vec(tmp_path)])
+
+
+def _vec(tmp_path):
+    r = _node(tmp_path, """const D = process.argv[2]; globalThis.MapSearch = require(D + "mapsearch.js"); globalThis.MenteSearch = require(D + "mentesearch.js"); const C = require(D + "chartui.js");
+      (async () => console.log(JSON.stringify((await C.retest("penguin")).vector)))();""", str(D) + "/")
+    return json.loads(r.stdout)
+
+
+PAPER_JS = r"""
+const D = process.argv[2]; globalThis.MapSearch = require(D + "mapsearch.js"); globalThis.MenteSearch = require(D + "mentesearch.js"); globalThis.ChartUI = require(D + "chartui.js");
+require(D + "sigma2.js"); const P = require(D + "paperframe.js"); const o = {}; const bad = async (f) => { try { await f(); return null; } catch (e) { return e.message; } };
+(async () => {
+  const mk = () => new P.Paper({ clock: () => 1800000000 }); const ka = await Sigma2.generate(), kb = await Sigma2.generate(), kc = await Sigma2.generate();
+  const p = mk();
+  o.early = [await bad(() => p.symbols()), await bad(() => p.buildFrame()), await bad(() => p.sign("A", ka)), await bad(() => p.addKnowledge("x"))];
+  o.lookBad = [await bad(() => p.look("犬 骨格")), await bad(() => p.look("ペンギン")), p.state];
+  await p.look("ペンギン 骨格(19) 表皮(3)"); o.afterLook = p.state; o.lookAgain = await bad(() => p.look("ペンギン 骨格"));
+  o.symBad = await bad(() => p.symbols("zzzz"));
+  const d = await p.symbols(); o.dual = d; o.afterSym = p.state;
+  o.kn = [await bad(() => p.addKnowledge("")), await bad(() => p.addKnowledge("x".repeat(121))), await bad(() => p.addKnowledge("a\nb"))];
+  for (let i = 0; i < 8; i++) p.addKnowledge("知識 " + i); o.knFull = await bad(() => p.addKnowledge("九つ目"));
+  const f = await p.buildFrame(); o.frame = f;
+  await p.sign("A", ka); o.afterA = p.state; o.sameTwice = await bad(async () => { await p.sign("B", ka); }); o.stillFrame = p.state;
+  const sigA = p.sigs.A; await p.sign("B", kb); o.afterB = p.state; o.sigs = [p.sigs.A, p.sigs.B]; o.lines = p.lines.map(l => l.who + ":" + l.text); o.history = p.history.map(h => h.from + ">" + h.to);
+  o.lateEdit = await bad(() => p.addKnowledge("遅い"));
+  o.ver = [(await P.verify(f, o.sigs)).valid, (await P.verify(f, [o.sigs[0], o.sigs[0]])).valid, (await P.verify(Object.assign({}, f, { hint: "LINE" }), o.sigs)).valid, (await P.verify(f, o.sigs, [await Sigma2.keyId(ka.public)])).valid, (await P.verify(f, ["s2:bad:bad", o.sigs[1]])).valid];
+  o.canon = P.canon(f); o.msgPrefix = "paperframe/1 sigma2\0";
+  o.render = [P.render("{object}の{part}", { object: "ペンギン", part: "骨格" }), await bad(() => P.render("{secret}", {})), await bad(() => P.render("{n", { n: 1 })), await bad(() => P.render("x".repeat(121), {}))];
+  o.sym = [P.symbolSearch("knot").map(h => h.id), P.symbolSearch("接触").map(h => h.id), P.symbolSearch("rare").length, P.symbolSearch("pt").map(h => h.id), await bad(() => P.symbolSearch(""))];
+  console.log(JSON.stringify(o));
+})();
+"""
+
+
+def test_paper_frame_transitions_signatures_and_python_verification(tmp_path):
+    r = _node(tmp_path, PAPER_JS, str(D) + "/")
+    assert r.returncode == 0, r.stderr[-800:]
+    o = json.loads(r.stdout)
+    assert all(o["early"]) and all(o["lookBad"][:2]) and o["lookBad"][2] == "look"            # steps out of order or bad queries change nothing
+    assert o["afterLook"] == "symbols" and o["lookAgain"] and o["symBad"] and o["afterSym"] == "frame"
+    assert o["dual"]["query"] == "knot" and o["dual"]["suggested"] is True and [h["id"] for h in o["dual"]["hits"]] == ["KNOT"] and o["dual"]["pair"].startswith("md1:")
+    assert all(o["kn"]) and "8" in o["knFull"]
+    assert o["afterA"] == "frame" and o["sameTwice"] and o["stillFrame"] == "frame" and o["afterB"] == "signed"       # the same key cannot be both scientists
+    assert o["history"] == ["look>symbols", "symbols>frame", "frame>signed"] and o["lateEdit"] and len(o["lines"]) == 8
+    assert o["ver"] == [2, 1, 0, 1, 1]
+    f = o["frame"]
+    assert f["format"] == "paperframe/1" and f["knowledge"] == [f"知識 {i}" for i in range(8)] and f["topic"] == {"object": "penguin", "part": "both"} and f["orbit"]["repeatable"] is True
+    assert o["render"][0] == "ペンギンの骨格" and all(o["render"][1:]) and o["sym"][0] == ["KNOT"] and o["sym"][1] == ["KNOT"] and o["sym"][3] == ["Pt"] and o["sym"][4]
+    # the scientists' signatures verify in Python, over the same bytes
+    import sys
+    sys.path.insert(0, str(REPO))
+    from ppc_sdk import sigma2
+    msg = (o["msgPrefix"] + o["canon"]).encode("utf-8")
+    assert json.dumps(f, sort_keys=True, separators=(",", ":"), ensure_ascii=False) == o["canon"]
+    ids = set()
+    for s in o["sigs"]:
+        pub, sig = sigma2.parse(s)
+        assert sigma2.verify_bytes(pub, sig, msg)
+        assert not sigma2.verify_bytes(pub, sig, msg + b"x")
+        ids.add(sigma2.key_id(pub))
+    assert len(ids) == 2
+
+
+PAPER_PAGE_JS = r"""
+const {chromium} = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const errs = [], outside = [];
+  const p = await b.newPage({viewport: {width: 1280, height: 900}}); p.on('pageerror', e => errs.push(e.message));
+  await p.route(/^https?:\/\//, r => { const u = r.request().url(); if (!/fonts\.(googleapis|gstatic)\.com/.test(u)) outside.push(u); r.abort(); });
+  await p.goto('file://' + process.argv[2], {waitUntil: 'domcontentloaded'});
+  const r = {};
+  await p.click('#pageList [data-go="sonnet://carnav/map"]');
+  await p.fill('#msQ', '東京駅から愛知県上空'); await p.click('#msForm button'); await p.waitForSelector('#msMente:not(:empty)'); r.mapFp = await p.textContent('#msMente');
+  await p.fill('#msQ', '名古屋駅'); await p.click('#msForm button'); await p.waitForSelector('#msMente:not(:empty)'); r.placeFp = await p.textContent('#msMente');
+  await p.fill('#addr', 'ペンギン 骨格'); await p.press('#addr', 'Enter'); r.search = await p.textContent('#nsOut');
+  await p.click('#nsOpenPaper'); await p.waitForSelector('#ppSvg'); r.crumb = await p.textContent('#crumb'); r.dots = await p.$$eval('#ppSvg circle', c => c.length);
+  r.q = await p.inputValue('#ppQ'); r.sym0 = await p.$eval('#ppSym button', x => x.disabled); r.sign0 = await p.$eval('#ppSignA', x => x.disabled);
+  await p.click('#ppSym button'); await p.waitForSelector('#ppSymOut .panel'); r.dual = await p.textContent('#ppSymOut');
+  r.frame0 = await p.textContent('#ppFrame'); await p.fill('#ppK', '<b>接触のとき骨格点は重ならない</b>'); await p.click('#ppKn button');
+  r.knowledge = await p.textContent('#ppFrame'); r.boldInjected = await p.$$eval('#ppFrame b, #ppLines b b', x => x.length);
+  await p.click('#ppSignA'); r.msgA = await p.textContent('#ppMsg'); r.stepA = await p.$eval('#ppSteps [data-st="frame"]', x => x.style.fontWeight);
+  await p.click('#ppSignB'); r.msgB = await p.textContent('#ppMsg'); r.final = await p.textContent('#ppFrame'); r.lines = await p.$$eval('#ppLines li', l => l.length);
+  r.stepEnd = await p.$eval('#ppSteps [data-st="signed"]', x => x.style.fontWeight); r.btnLocked = await p.$eval('#ppSignA', x => x.disabled);
+  await p.click('#ppReset'); r.afterReset = await p.$$eval('#ppLines li', l => l.length);
+  await p.fill('#ppQ', '犬 骨格'); await p.click('#ppLook button'); r.bad = await p.textContent('#ppMsg');
+  await p.click('#pageList [data-go="sonnet://search/"]'); r.layers = await p.textContent('#nsLayers');
+  r.outside = outside; r.errs = errs; console.log(JSON.stringify(r)); await b.close();
+})().catch(e => { console.error(e.message); process.exit(3); });
+"""
+
+
+def test_paper_page_flow_and_map_fingerprint(tmp_path):
+    r = _node(tmp_path, PAPER_PAGE_JS, str(D / "index.html"))
+    if "Cannot find module" in r.stderr:
+        pytest.skip("playwright not available")
+    assert r.returncode == 0, r.stderr[-700:]
+    o = json.loads(r.stdout)
+    assert o["errs"] == [] and o["outside"] == []
+    assert "search-device:" in o["mapFp"] and "mv1:be8aec9c20215228" in o["mapFp"] and "mv1:" in o["placeFp"]
+    assert "ChartUI 検索装置が答えます" in o["search"] and "sam3" in o["search"] and o["crumb"] == "論文フレーム" and o["dots"] == 19 and o["q"] == "ペンギン 骨格"
+    assert o["sym0"] is False and o["sign0"] is True and "KNOT" in o["dual"] and "md1:" in o["dual"] and "paperframe/1" in o["frame0"]
+    assert "接触のとき骨格点は重ならない" in o["knowledge"] and o["boldInjected"] == 0                      # the scientist's text is shown as text, never as markup
+    assert "1/2" in o["msgA"] and o["stepA"] == "700" and "2/2" in o["msgB"] and "2/2" in o["final"] and o["lines"] == 8 and o["stepEnd"] == "700" and o["btnLocked"] is True
+    assert o["afterReset"] == 0 and o["bad"].startswith("NG") and "稼働" in o["layers"] and "news_music" in o["layers"]
