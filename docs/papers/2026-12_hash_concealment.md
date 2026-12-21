@@ -6,7 +6,7 @@ Draft 1, 2026-12-19. Toy data from the public design notes. All primitives are c
 The cassette design notes keep raw labels out of the OS by sending `str_hash` and a one-letter `color_letter` (`expose_raw_labels: false`). Does that conceal the label?
 
 ## 2. Setting
-Labels: 4 main notes and 8 sub-notes = 12. Grid: 8 x 5 = 40 cells. A field is a label, optionally with its cell.
+Labels: 4 main notes and 8 sub-notes = 12. Grid: 8 x 5 = 40 cells (a toy size used only in this study; the real grid, as in the chart and in `gridnode/1`, is 8 x 6 = 48 cells: the validator was corrected on 2026-12-21 from rows 0..4 to 0..5). A field is a label, optionally with its cell.
 
 | Search space | Size | Entropy |
 |---|---|---|
@@ -28,7 +28,7 @@ Labels: 4 main notes and 8 sub-notes = 12. Grid: 8 x 5 = 40 cells. A field is a 
 ## 4b. Implemented: `gridnode/1`
 `cure_oracle/qpu_lego/grid_claim.py` (numpy-free). The claim has `format, game, cell, color, commit, merkle_root, nonce, iat` and a σ2 signature over
 `b"gridnode/1 sigma2\0" + canonical JSON`. `commit` is `c1:` + SHA-256 of the blinded label, the same construction as the study module (a test checks they agree).
-The validator refuses a bare `sha256:` hash, a cell off the game's 8x5 grid (G_ for SPIRAL_FAIRY, L_ for FAIRY_LIFE_GAME), an unknown colour letter, extra keys.
+The validator refuses a bare `sha256:` hash, a cell off the game's 8 x 6 grid (G_ for SPIRAL_FAIRY, L_ for FAIRY_LIFE_GAME; x 0..7, y 0..5), an unknown colour letter, extra keys.
 `Ledger.accept` checks the signature and registered key, a 600 s time window and one use per (key id, nonce). `open_commit` is the player's voluntary reveal and also
 checks the label belongs to the claim's colour letter. Endpoint and storage (2026-12-19): `pinkpop/grid_api.py` mounts `POST /api/v1/grid/sync` and `GET /api/v1/grid/node/{game}/{cell}` (public, rate limited, commitments only) and
 `GET /api/v1/grid/nodes` (operator). The key comes from the Pop Pass registry for that round and seat. Accepted claims are appended and fsynced to

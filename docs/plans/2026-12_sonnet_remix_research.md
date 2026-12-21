@@ -70,3 +70,7 @@ Built: `desktop/sonnet/albums.js` and an "アルバム" block on `sonnet://remix
 - **DJ-set cover** `dj_set_cover.svg`: a black record on cream, the wordmark and "GENESIS MESH ℵ₀℘φ" on the white label, five staff lines, and a ring of bars taken from 16 bars of the generated remix track (seed 2026, neutral pad). Both files are made by `node desktop/sonnet/tools/make_logo_files.js`; a test checks that the files match the generator.
 - On the remix page the cover is the default thumbnail. If you pick your own picture (or place one in `desktop/sonnet/local/`), the black wordmark is drawn over its lettering area instead.
 - The glyphs ℵ₀ ℘ φ depend on the viewer's fonts; the cover names several math-capable fonts, and a viewer without any of them will show a fallback.
+
+### Update (2026-12-21, late): FIKU values and the face-off page
+`desktop/sonnet/fiku.js`, `gems.js`, page `sonnet://duel/`, tests `tests/backend/test_fiku.py`. Luna (A) plays `Post-Classical` and sits at sigma cell **L_3_2**; Lenia Fairy (B) plays `Psychedelic Trance` and sits at **G_6_4**. A cell is derived from the album's pad (x from density, y from dynamics), so changing the album moves it. The gauge compares "sound momentum" (mean of density, dynamics and tempo cells) and says nothing about which album is better. More than six fairies: the six gem colours continue, each round lighter.
+Fix found on the way: the `gridnode/1` validator accepted rows 0..4 only; the chart has six rows (0..5, as in the example cell `G_0_5` of the notes). It now accepts 0..5.

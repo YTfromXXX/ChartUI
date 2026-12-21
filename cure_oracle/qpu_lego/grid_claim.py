@@ -23,7 +23,7 @@ BODY_KEYS = {"format", "game", "cell", "color", "commit", "merkle_root", "nonce"
 GAMES = {"SPIRAL_FAIRY": "G", "FAIRY_LIFE_GAME": "L"}
 LABELS = {"S": ("SWEET", "FLOWERY", "FRUITY"), "R": ("SOUR", "CITRUS", "DAIRY"),
           "B": ("BITTER", "NUTTY", "VEGETAL"), "P": ("SPICY", "WARM", "SHARP")}
-_HEX64, _COMMIT, _NONCE, _CELL = re.compile(r"^[0-9a-f]{64}$"), re.compile(r"^c1:[0-9a-f]{64}$"), re.compile(r"^[0-9a-f]{16,32}$"), re.compile(r"^([GL])_([0-7])_([0-4])$")
+_HEX64, _COMMIT, _NONCE, _CELL = re.compile(r"^[0-9a-f]{64}$"), re.compile(r"^c1:[0-9a-f]{64}$"), re.compile(r"^[0-9a-f]{16,32}$"), re.compile(r"^([GL])_([0-7])_([0-5])$")
 WINDOW = 600
 
 
@@ -48,7 +48,7 @@ def validate(c) -> dict:
         raise ClaimError("unknown format, game or colour letter")
     m = _CELL.match(c["cell"]) if isinstance(c["cell"], str) else None
     if not m or m.group(1) != GAMES[c["game"]]:
-        raise ClaimError("cell is not on this game's 8x5 grid")
+        raise ClaimError("cell is not on this game's 8x6 grid")
     if not (isinstance(c["commit"], str) and _COMMIT.match(c["commit"])):
         raise ClaimError("commit must be c1: + 64 hex (a bare label hash is not accepted)")
     if not (isinstance(c["merkle_root"], str) and _HEX64.match(c["merkle_root"])):

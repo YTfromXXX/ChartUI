@@ -244,7 +244,8 @@ def test_gridnode_commitment_claim():
     c = GC.sign(GC.make("SPIRAL_FAIRY", "G_0_4", "S", cm, "ab" * 32, now), k)
     assert GC.verify(c, {k.id}) == k.id and "FRUITY" not in str(c)
     assert GC.open_commit(c, "FRUITY", r) and not GC.open_commit(c, "CITRUS", r) and not GC.open_commit(c, "FLOWERY", b"z" * 16)
-    for bad in (dict(c, commit="sha256:" + "0" * 64), dict(c, commit="c1:" + "0" * 63), dict(c, cell="L_0_4"), dict(c, cell="G_8_0"),
+    assert GC.verify(GC.sign(GC.make("SPIRAL_FAIRY", "G_0_5", "S", cm, "ab" * 32, now), k), {k.id}) == k.id        # the sixth row (y = 5) is on the grid
+    for bad in (dict(c, commit="sha256:" + "0" * 64), dict(c, commit="c1:" + "0" * 63), dict(c, cell="L_0_4"), dict(c, cell="G_8_0"), dict(c, cell="G_0_6"),
                 dict(c, color="X"), dict(c, nonce="zz"), dict(c, extra=1)):
         with pytest.raises(GC.ClaimError):
             GC.verify(bad)
