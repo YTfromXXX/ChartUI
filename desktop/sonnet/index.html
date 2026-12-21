@@ -257,6 +257,7 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="chartui.js" onerror="window.ChartUI=null"></script>
 <script src="paperframe.js" onerror="window.PaperFrame=null"></script>
 <script src="newsbay.js" onerror="window.NewsBay=null"></script>
+<script src="albums.js" onerror="window.Albums=null"></script>
 <script src="remixaudio.js" onerror="window.RemixAudio=null"></script>
 <script src="remixpad.js" onerror="window.RemixPad=null"></script>
 <script src="mentesearch.js" onerror="window.MenteSearch=null"></script>
@@ -747,7 +748,7 @@ function drawSide() {
   $("pageList").innerHTML = SIDE.map(([u, n, id, ic]) => `<li><button type="button" data-go="${u}"><span class="car">▶</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg><span class="nm">${esc(n)}</span><span class="id mono">${id}</span></button></li>`).join("");
   $("pageCount").textContent = `${SIDE.length}/${SIDE.length}`;
   const data = [["entry_cases", window.SONNET_ENTRY_CASES], ["notebook", window.SONNET_NOTEBOOK], ["ocarina", window.SONNET_OCARINA],
-    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["mapsearch", window.MapSearch], ["netsearch", window.NetSearch], ["mentesearch", window.MenteSearch], ["chartui", window.ChartUI], ["paperframe", window.PaperFrame], ["newsbay", window.NewsBay], ["remixpad", window.RemixPad], ["remixaudio", window.RemixAudio], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
+    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["mapsearch", window.MapSearch], ["netsearch", window.NetSearch], ["mentesearch", window.MenteSearch], ["chartui", window.ChartUI], ["paperframe", window.PaperFrame], ["newsbay", window.NewsBay], ["remixpad", window.RemixPad], ["remixaudio", window.RemixAudio], ["albums", window.Albums], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
   $("dataList").innerHTML = data.map(([n, v]) => `<span class="mono">${v ? "✓" : "—"} ${n}</span>`).join(" · ");
 }
 function sideState(cur) {
@@ -945,6 +946,20 @@ function mountNews() {
   $("nwTravel").onchange = $("nwMusic").onchange = draw;
   draw();
 }
+const THUMB_HOT = { x: 0.565, y: 0.637, w: 0.37, h: 0.151 };   // the lettering area of the thumbnail the player chose (fractions of the picture)
+function albumBlock() {
+  const A = window.Albums, hot = THUMB_HOT, pc = (v) => (v * 100).toFixed(1) + "%";
+  return `<h2 style="margin-top:14px">アルバム</h2>
+    <div class="row" style="align-items:flex-start;gap:14px"><div id="rxThumbBox" style="position:relative;width:210px;height:210px;flex:none;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <img id="rxThumb" alt="アルバムのサムネイル" hidden style="width:100%;height:100%;object-fit:cover"><span id="rxThumbNone" class="note" style="padding:8px;text-align:center">サムネイルの画像を選んでください</span>
+        <button id="rxHot" type="button" aria-label="サムネイルの文字：検索を開く" title="検索を開く" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:transparent;border:0;cursor:pointer"></button></div>
+      <div class="note"><p class="mono" id="rxNow">アルバム: （まだ選んでいません）</p>
+        <label>サムネイルの画像 <input id="rxThumbFile" type="file" accept="image/*"></label>
+        <p>画像はこのページのメモリにだけ置き、どこにも送りません。画像の中の文字の場所を押すと検索の欄が出ます（停車確認のあとだけ）。</p></div></div>
+    <form id="rxSearch" class="panel" hidden autocomplete="off" style="margin-top:8px"><div class="row"><input id="rxSq" class="mono" placeholder="次の曲・ジャンル・髪型（例: EDM, 夜会巻き）" aria-label="検索" maxlength="80" style="flex:1 1 240px;padding:5px;border:1px solid var(--ink);background:var(--paper)"><button class="btn solid" type="submit">検索</button><button class="btn" type="button" id="rxNext">次のアルバム</button><button class="btn" type="button" id="rxSClose">閉じる</button></div><div id="rxSOut" aria-live="polite"></div></form>
+    <ul id="rxAlbums" style="list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">${A.GENRES.map(g => `<li><button type="button" class="btn" data-genre="${g.id}" disabled title="${g.album}">${g.ja} <span class="mono">${g.bpm}</span></button></li>`).join("")}</ul>
+    <p class="note">ジャンルの数：${A.GENRES.length}（アルバム名は <span class="mono">Sonnet-browser_&lt;ジャンル&gt;_remix</span>）。押すと、パッドをそのジャンルの出発点に置き換えます（まだ作曲ではなく、細かい曲作りはこれからです）。</p>`;
+}
 let remixTimer = null;
 function remixPage() {
   if (!window.RemixPad) return `<h1>リミックス</h1><p class="verdict">remixpad.js を読み込めませんでした。</p>`;
@@ -961,6 +976,7 @@ function remixPage() {
       <label class="note">曲の種 <input id="rxSeed" type="number" min="0" max="4294967295" step="1" value="2026" style="width:110px"></label>
       <label class="note">音量 <input id="rxVol" type="range" min="0" max="30" value="15" style="width:110px" aria-label="音量（上限あり）"></label></div>
     <p class="note">曲はその場で作る自作の曲です（録音や他人の曲は使いません）。再生は押したときに始まり、音量には上限があります。曲の作り替え（下のスライダー）だけが停車確認のあとに動きます。<span id="rxBar" class="mono"></span></p>
+    ${window.Albums ? albumBlock() : ""}
     <ul id="rxPad" style="list-style:none;padding:0">${R.CELLS.map((c, i) => `<li style="margin:6px 0"><label class="note" style="display:flex;gap:10px;align-items:center"><span style="width:110px">${names[c]} <span class="mono">${c}</span></span><input type="range" min="0" max="1000" value="500" data-cell="${i}" disabled aria-label="${names[c]}" style="flex:1"><span class="mono" data-val="${i}" style="width:50px">0.500</span></label></li>`).join("")}</ul>
     <p class="mono note">1 セル 1 係数 · layout <span id="rxLayout">remix-pad</span> · 指紋 <b id="rxFp"></b></p>`;
 }
@@ -993,6 +1009,39 @@ function mountRemix() {
   cells().forEach(c => c.oninput = () => { try { pad.set(Number(c.dataset.cell), Number(c.value), guard, now()); } catch (e) { $("rxState").textContent = "NG  " + e.message; } show(); });
   ["rxSpeed", "rxGear", "rxBrake"].forEach(id => $(id).onchange = () => { send(); show(); });
   $("rxSend").onchange = () => { show(); };
+  if (window.Albums && $("rxAlbums")) mountAlbums({ guard, pad, now, show, player });
+}
+let thumbUrl = null;
+function mountAlbums({ guard, pad, now, show, player }) {
+  const A = window.Albums; let current = null;
+  const img = $("rxThumb"), none = $("rxThumbNone"), say = (t) => { $("rxState").textContent = t; };
+  const setThumb = (src) => { img.src = src; img.hidden = false; none.hidden = true; };
+  img.onerror = () => { img.hidden = true; none.hidden = false; };
+  if (thumbUrl) setThumb(thumbUrl); else { img.onerror = () => { img.onerror = () => { img.hidden = true; none.hidden = false; img.onerror = null; }; img.src = "local/album_thumb.png"; }; img.src = "local/album_thumb.jpg"; img.onload = () => { img.hidden = false; none.hidden = true; }; }
+  $("rxThumbFile").onchange = (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    if (!/^image\//.test(f.type) || f.size > 5 * 1024 * 1024) { say("NG  5 MB までの画像を選んでください"); return; }
+    if (thumbUrl) URL.revokeObjectURL(thumbUrl); thumbUrl = URL.createObjectURL(f); img.onload = null; setThumb(thumbUrl);
+  };
+  const lockedMsg = () => { const s = guard.state(now()); if (s.locked) { say("ロック中 — " + s.reason + "（検索とジャンルの変更は停車確認のあとだけ）"); return true; } return false; };
+  const apply = (id) => {
+    if (lockedMsg()) return;
+    const g = A.BY_ID[id]; pad.load(g.preset, guard, now()); current = id; $("rxNow").textContent = `アルバム: ${g.album} · ${g.bpm} BPM`; show();
+  };
+  $("rxHot").onclick = () => { if (lockedMsg()) return; $("rxSearch").hidden = false; $("rxSq").focus(); };
+  $("rxSClose").onclick = () => { $("rxSearch").hidden = true; };
+  $("rxNext").onclick = () => { if (lockedMsg()) return; try { apply(A.next(current || A.GENRES[A.GENRES.length - 1].id).id); } catch (e) { say("NG  " + e.message); } };
+  $("rxSearch").onsubmit = (e) => {
+    e.preventDefault(); if (lockedMsg()) return;
+    let r; try { r = A.search($("rxSq").value); } catch (err) { $("rxSOut").innerHTML = `<p class="mono note">NG  ${esc(err.message)}</p>`; return; }
+    const alb = r.albums.map(g => `<li><button type="button" class="btn" data-pick="${g.id}">${esc(g.album)}</button> <span class="mono note">${esc(g.ja)} · ${g.bpm} BPM</span></li>`).join("");
+    const hair = r.hair.map(x => `<li><b>${esc(x.ja)}</b> <span class="mono note">${esc(x.en)}</span></li>`).join("");
+    $("rxSOut").innerHTML = (alb ? `<p class="note"><b>アルバム</b></p><ul>${alb}</ul>` : "") + (hair ? `<p class="note"><b>髪型</b></p><ul>${hair}</ul><p class="note">${esc(r.wig.note)}</p>` : "") + (!alb && !hair ? `<p class="mono note">見つかりません</p>` : "");
+    $("rxSOut").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => apply(b.dataset.pick));
+  };
+  $("rxAlbums").querySelectorAll("[data-genre]").forEach(b => b.onclick = () => apply(b.dataset.genre));
+  const sync = () => { const lock = guard.state(now()).locked; $("rxAlbums").querySelectorAll("[data-genre]").forEach(b => { b.disabled = lock; }); if (lock) $("rxSearch").hidden = true; };
+  const t = setInterval(() => { if (!$("rxAlbums")) { clearInterval(t); return; } sync(); }, 500); sync();
 }
 function tile(k, t, d, url) { return `<button class="tile" type="button" data-go="${esc(url)}"><div class="k">${esc(k)}</div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></button>`; }
 

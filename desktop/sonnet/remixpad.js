@@ -54,6 +54,8 @@ const RemixPad = (() => {
       if (!Number.isInteger(permille) || permille < 0 || permille > 1000) throw new Error("a coefficient is an integer 0..1000");
       this.v[i] = permille; return this.v.slice();
     }
+    /** Replace all 8 cells at once (for example a genre preset). Needs the park guard, like any other change. */
+    load(values, guard, now) { guard.assert(now); this.v = Pad.check(values); return this.v.slice(); }
     reset(guard, now) { guard.assert(now); this.v = CELLS.map(() => 500); return this.v.slice(); }
     /** The same "mv1:" fingerprint format as cure_oracle/qpu_lego/layout.py mente_commit for this layout. */
     async fingerprint() {
