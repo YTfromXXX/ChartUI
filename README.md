@@ -1,5 +1,7 @@
 # ChartUI
 
+> **Role (decided 2026-12-21):** ChartUI is the *virtual back end* (Pop Pass server in `pinkpop/`, the QPU and MENTE engines in `cure_oracle/`, the FIKU rack manifest in `rack/`). The Sonnet browser now lives in `YTfromXXX/ple-harness` (the *virtual front end*, canonical); the copy in `desktop/sonnet/` here is no longer updated. See `docs/plans/2026-12_sonnet_browser_migration.md`.
+
 ## Overview
 
 This project is a market intelligence dashboard that mixes live charting, tarot/archetype visualization, and a 64-hexagram contest evaluation system. The app is designed around the following states:

@@ -20,3 +20,8 @@ You chose `ple-harness`. It was an empty Next.js starter (its package is named `
 
 ## Still open
 Whether ChartUI should drop its copy and depend on the new repository (not done; a deletion on a public repository is yours to decide), whether to open a pull request into the default branch, and whether the Pop Pass server test should move too.
+
+## Update (2026-12-21, later): roles decided
+- `YTfromXXX/ple-harness` is the **canonical** home of the Sonnet browser and the **virtual front end**; ChartUI is the **virtual back end**. ChartUI keeps its older copy of `desktop/sonnet/`, marked as frozen; new changes go to ple-harness (branch `claude/sonnet-browser-1797837732`, not yet merged into its `main`).
+- Secured first, before the container rack (only what is needed): in ple-harness `sonnet-browser/contract/` (snapshot of the two Pop Pass routes, a GraphQL skeleton for a later Apollo layer, the field-to-route table) and the Pop Pass end-to-end test with the browser, rewritten to start this back end as a separate process (`CHARTUI_PATH`). Both pass against this checkout; without `CHARTUI_PATH` they skip. The Pop Pass server's own tests stay here. A real Apollo server is not built.
+- Rack: one container holds one AI model slot (Lenia Fairy `quoAI` or Luna `sigAI`) with one botanical CRN file and 2 to 8 APIs; manifest checks in `rack/`.

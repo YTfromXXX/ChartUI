@@ -1,0 +1,60 @@
+{
+ "format": "fikurack/1",
+ "mode": "computer_use_research",
+ "human_takeover": true,
+ "audit_log": "hash-chained",
+ "container": "fiku-luna-01",
+ "persona": {
+  "fiku": "A",
+  "name": "Luna",
+  "ai": "sigAI",
+  "game": "FAIRY_LIFE_GAME"
+ },
+ "model": {
+  "slot": "sigAI",
+  "provider": null,
+  "model_id": null,
+  "key_held_by": "operator"
+ },
+ "crn": {
+  "file": "docs/unitpack/unitpack-2.json",
+  "units": [
+   "unit01",
+   "unit02",
+   "unit03",
+   "unit04",
+   "unit05",
+   "unit06",
+   "unit07",
+   "unit08"
+  ],
+  "entries_digest": "c0bf0cc33caff887373ae9c0929501e934bc50e1fc9186136e80c108e2dd11a3"
+ },
+ "apis": [
+  {
+   "id": "chartui_backend",
+   "hosts": [
+    "127.0.0.1",
+    "localhost"
+   ]
+  },
+  {
+   "id": "mapbox",
+   "hosts": [
+    "api.mapbox.com"
+   ]
+  },
+  {
+   "id": "purpleair",
+   "hosts": [
+    "api.purpleair.com"
+   ]
+  }
+ ],
+ "limits": {
+  "cpus": 2,
+  "memory_mb": 4096,
+  "max_steps": 100,
+  "wall_clock_s": 900
+ }
+}

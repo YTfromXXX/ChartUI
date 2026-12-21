@@ -1,0 +1,60 @@
+{
+ "format": "fikurack/1",
+ "mode": "computer_use_research",
+ "human_takeover": true,
+ "audit_log": "hash-chained",
+ "container": "fiku-lenia-01",
+ "persona": {
+  "fiku": "B",
+  "name": "Lenia Fairy",
+  "ai": "quoAI",
+  "game": "SPIRAL_FAIRY"
+ },
+ "model": {
+  "slot": "quoAI",
+  "provider": null,
+  "model_id": null,
+  "key_held_by": "operator"
+ },
+ "crn": {
+  "file": "docs/unitpack/unitpack-2.json",
+  "units": [
+   "unit09",
+   "unit10",
+   "unit11",
+   "unit12",
+   "unit13",
+   "unit14",
+   "unit15",
+   "unit16",
+   "unit17",
+   "unit18"
+  ],
+  "entries_digest": "26a0b335355e8a260b0e29be79e37e170bd26e0c7cb4b61ef4046f0f1c84f951"
+ },
+ "apis": [
+  {
+   "id": "chartui_backend",
+   "hosts": [
+    "127.0.0.1",
+    "localhost"
+   ]
+  },
+  {
+   "id": "huggingface",
+   "hosts": [
+    "huggingface.co"
+   ]
+  },
+  {
+   "id": "news_feeds",
+   "hosts": []
+  }
+ ],
+ "limits": {
+  "cpus": 2,
+  "memory_mb": 4096,
+  "max_steps": 100,
+  "wall_clock_s": 900
+ }
+}

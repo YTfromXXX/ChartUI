@@ -1,5 +1,7 @@
 # desktop/sonnet — the browser
 
+> **Frozen copy.** Since 2026-12-21 the canonical Sonnet browser is `YTfromXXX/ple-harness` (folder `sonnet-browser/`, the virtual front end); ChartUI is the virtual back end. Make new changes there, not here. This copy stays only so that nothing breaks until the move is complete.
+
 Static pages, no build step. Open `index.html`.
 
 - `sigma2.js` makes and checks Ed25519 signatures (same results as `ppc_sdk/sigma2.py`).
