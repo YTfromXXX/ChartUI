@@ -257,6 +257,7 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="chartui.js" onerror="window.ChartUI=null"></script>
 <script src="paperframe.js" onerror="window.PaperFrame=null"></script>
 <script src="newsbay.js" onerror="window.NewsBay=null"></script>
+<script src="remixaudio.js" onerror="window.RemixAudio=null"></script>
 <script src="remixpad.js" onerror="window.RemixPad=null"></script>
 <script src="mentesearch.js" onerror="window.MenteSearch=null"></script>
 <script src="netsearch.js" onerror="window.NetSearch=null"></script>
@@ -746,7 +747,7 @@ function drawSide() {
   $("pageList").innerHTML = SIDE.map(([u, n, id, ic]) => `<li><button type="button" data-go="${u}"><span class="car">▶</span><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true">${ic}</svg><span class="nm">${esc(n)}</span><span class="id mono">${id}</span></button></li>`).join("");
   $("pageCount").textContent = `${SIDE.length}/${SIDE.length}`;
   const data = [["entry_cases", window.SONNET_ENTRY_CASES], ["notebook", window.SONNET_NOTEBOOK], ["ocarina", window.SONNET_OCARINA],
-    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["mapsearch", window.MapSearch], ["netsearch", window.NetSearch], ["mentesearch", window.MenteSearch], ["chartui", window.ChartUI], ["paperframe", window.PaperFrame], ["newsbay", window.NewsBay], ["remixpad", window.RemixPad], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
+    ["bip39", window.SONNET_BIP39], ["status_art", window.SONNET_STATUS_ART], ["map", window.MapView], ["mapsearch", window.MapSearch], ["netsearch", window.NetSearch], ["mentesearch", window.MenteSearch], ["chartui", window.ChartUI], ["paperframe", window.PaperFrame], ["newsbay", window.NewsBay], ["remixpad", window.RemixPad], ["remixaudio", window.RemixAudio], ["candy", window.Candy], ["quiz", window.SONNET_QUIZ]];
   $("dataList").innerHTML = data.map(([n, v]) => `<span class="mono">${v ? "✓" : "—"} ${n}</span>`).join(" · ");
 }
 function sideState(cur) {
@@ -956,6 +957,10 @@ function remixPage() {
         <label class="note"><input id="rxSend" type="checkbox" checked> 信号を送る</label></div></div>
     <p class="mono" id="rxState" aria-live="polite"></p>
     <div class="row"><button class="btn solid" type="button" id="rxConfirm" disabled>停車を確認して操作する</button><button class="btn" type="button" id="rxReset" disabled>中立に戻す</button></div>
+    <div class="row" style="margin-top:10px"><button class="btn solid" type="button" id="rxPlay">▶ 再生</button><button class="btn" type="button" id="rxStop" disabled>■ 停止</button>
+      <label class="note">曲の種 <input id="rxSeed" type="number" min="0" max="4294967295" step="1" value="2026" style="width:110px"></label>
+      <label class="note">音量 <input id="rxVol" type="range" min="0" max="30" value="15" style="width:110px" aria-label="音量（上限あり）"></label></div>
+    <p class="note">曲はその場で作る自作の曲です（録音や他人の曲は使いません）。再生は押したときに始まり、音量には上限があります。曲の作り替え（下のスライダー）だけが停車確認のあとに動きます。<span id="rxBar" class="mono"></span></p>
     <ul id="rxPad" style="list-style:none;padding:0">${R.CELLS.map((c, i) => `<li style="margin:6px 0"><label class="note" style="display:flex;gap:10px;align-items:center"><span style="width:110px">${names[c]} <span class="mono">${c}</span></span><input type="range" min="0" max="1000" value="500" data-cell="${i}" disabled aria-label="${names[c]}" style="flex:1"><span class="mono" data-val="${i}" style="width:50px">0.500</span></label></li>`).join("")}</ul>
     <p class="mono note">1 セル 1 係数 · layout <span id="rxLayout">remix-pad</span> · 指紋 <b id="rxFp"></b></p>`;
 }
@@ -975,7 +980,13 @@ function mountRemix() {
     const v = Number($("rxSpeed").value);
     guard.update({ speedKmh: Number.isFinite(v) ? v : NaN, gear: $("rxGear").value, parkingBrake: $("rxBrake").checked }, now());
   }
-  const tick = () => { if (!$("rxState")) { clearInterval(remixTimer); remixTimer = null; return; } send(); show(); };
+  const A = window.RemixAudio, player = A ? new A.Player(() => pad.v, { seed: 2026, gain: 0.15 }) : null; window.__remixPlayer = player;
+  const tick = () => { if (!$("rxState")) { clearInterval(remixTimer); remixTimer = null; if (player) player.stop(); return; } send(); show(); if (player) $("rxBar").textContent = player.playing ? `　小節 ${player.bar}　${A.bpmOf(pad.v)} BPM　${A.waveOf(pad.v)}` : ""; };
+  if (player) {
+    $("rxPlay").onclick = () => { try { const s = Number($("rxSeed").value); if (!Number.isInteger(s) || s < 0 || s > 4294967295) throw new Error("曲の種は 0 以上 4294967295 以下の整数です"); player.seed = s; player.setGain(Number($("rxVol").value) / 100); player.start(); $("rxPlay").disabled = true; $("rxStop").disabled = false; } catch (e) { $("rxState").textContent = "NG  " + e.message; } };
+    $("rxStop").onclick = () => { player.stop(); $("rxPlay").disabled = false; $("rxStop").disabled = true; };
+    $("rxVol").oninput = () => player.setGain(Number($("rxVol").value) / 100);
+  } else { $("rxPlay").disabled = true; }
   remixTimer = setInterval(tick, 1000); tick();
   $("rxConfirm").onclick = () => { try { guard.confirm(now()); } catch (e) { $("rxState").textContent = "NG  " + e.message; return; } show(); };
   $("rxReset").onclick = () => { try { pad.reset(guard, now()); } catch (e) { $("rxState").textContent = "NG  " + e.message; } show(); };
