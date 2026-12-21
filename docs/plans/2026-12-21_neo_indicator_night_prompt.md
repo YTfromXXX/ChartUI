@@ -1,5 +1,7 @@
 # Night hand-off (2026-12-21): Neo Indicator engineer prompt + ple-harness list for tomorrow
 
+Decision (2026-12-21): tonight uses a recorded FIXTURE feed only. No live MT5 connection, no account of any kind.
+
 ## A. Prompt for the engineer continuing the Neo Indicator series tonight
 
 You continue the "Neo Indicator series" research tonight. Goal: study how the 3D models of Lena Fairy (Lenia Fairy, quoAI, FIKU-B) and Luna (sigAI, FIKU-A), UpDoll-uploaded into different spaces, can move and speak in step with the trading STATE of a Neo Indicator series on MT5.
