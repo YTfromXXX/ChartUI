@@ -15,5 +15,8 @@ Earlier note, kept for the record: the repository you named first, `YTfromXXX/pr
 3. Run the copied tests there and report the result. No pull request unless you ask.
 4. Decide afterwards whether ChartUI should drop its copy and depend on the new repository.
 
-## What I need from you
-The exact repository. If `pre-harness` is a new repository, say so and I will offer to create it; if you meant `ple-harness`, say so.
+## What was done
+You chose `ple-harness`. It was an empty Next.js starter (its package is named `yt-from-moneycrash`), so the browser went into a subfolder `sonnet-browser/` and the starter was left alone. Copied: `desktop/sonnet/`, `ppc_sdk/`, a small subset of `cure_oracle/` and `kaggle/lego_circuit/` (the Python twins), 13 test files and four design notes. Not copied: the Pop Pass server test (needs `pinkpop/`), the private folders, the UpDoll folder and the container-rack note. The copy has its own README, `.gitignore`, `pytest.ini` and `requirements-test.txt`.
+
+## Still open
+Whether ChartUI should drop its copy and depend on the new repository (not done; a deletion on a public repository is yours to decide), whether to open a pull request into the default branch, and whether the Pop Pass server test should move too.
