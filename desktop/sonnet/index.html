@@ -257,6 +257,7 @@ dt { color:var(--mute); } dd { margin:0; }
 <script src="chartui.js" onerror="window.ChartUI=null"></script>
 <script src="paperframe.js" onerror="window.PaperFrame=null"></script>
 <script src="newsbay.js" onerror="window.NewsBay=null"></script>
+<script src="logo.js" onerror="window.Logo=null"></script>
 <script src="albums.js" onerror="window.Albums=null"></script>
 <script src="remixaudio.js" onerror="window.RemixAudio=null"></script>
 <script src="remixpad.js" onerror="window.RemixPad=null"></script>
@@ -952,8 +953,8 @@ function albumBlock() {
   const A = window.Albums, hot = THUMB_HOT, pc = (v) => (v * 100).toFixed(1) + "%";
   return `<h2 style="margin-top:14px">アルバム</h2>
     <div class="row" style="align-items:flex-start;gap:14px"><div id="rxThumbBox" style="position:relative;width:210px;height:210px;flex:none;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden">
-        <img id="rxThumb" alt="アルバムのサムネイル" hidden style="width:100%;height:100%;object-fit:cover"><span id="rxThumbNone" class="note" style="padding:8px;text-align:center">サムネイルの画像を選んでください</span>
-        <div id="rxLogo" hidden aria-hidden="true" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:#fff;pointer-events:none"><svg viewBox="0 0 200 64" width="100%" height="100%" preserveAspectRatio="xMinYMid meet" style="display:block"><text x="2" y="26" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Sonnet</text><text x="34" y="56" font-family="Futura,'Avenir Next','Trebuchet MS',Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="3" fill="#e30613">Browser</text></svg></div>
+        <img id="rxThumb" alt="アルバムのサムネイル" hidden style="width:100%;height:100%;object-fit:cover"><span id="rxThumbNone" class="note" style="padding:8px;text-align:center" hidden>サムネイルを読み込めませんでした</span>
+        <div id="rxLogo" hidden aria-hidden="true" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:#fff;pointer-events:none">${window.Logo ? window.Logo.svg({ staff: true, label: "Sonnet Browser" }).replace("<svg ", '<svg style="display:block;width:100%;height:100%" preserveAspectRatio="xMinYMid meet" ') : ""}</div>
         <button id="rxHot" type="button" aria-label="サムネイルのロゴ：検索を開く" title="検索を開く" style="position:absolute;left:${pc(hot.x)};top:${pc(hot.y)};width:${pc(hot.w)};height:${pc(hot.h)};background:transparent;border:0;cursor:pointer"></button></div>
       <div class="note"><p class="mono" id="rxNow">アルバム: （まだ選んでいません）</p>
         <label>サムネイルの画像 <input id="rxThumbFile" type="file" accept="image/*"></label>
@@ -1018,16 +1019,15 @@ let thumbUrl = null;
 function mountAlbums({ guard, pad, now, show, player }) {
   const A = window.Albums; let current = null;
   const img = $("rxThumb"), none = $("rxThumbNone"), say = (t) => { $("rxState").textContent = t; };
-  const logoSync = () => { $("rxLogo").hidden = img.hidden || !$("rxLogoOn").checked; };
+  const logoSync = () => { $("rxLogo").hidden = img.hidden || img.dataset.kind !== "user" || !$("rxLogoOn").checked; };      // the logo patch covers the lettering of a picture the player chose; the built-in cover has its own wordmark
   const showThumb = (on) => { img.hidden = !on; none.hidden = on; logoSync(); };
-  const setThumb = (src) => { img.onload = () => showThumb(true); img.onerror = () => showThumb(false); img.src = src; };
-  if (thumbUrl) setThumb(thumbUrl);
-  else { img.onload = () => showThumb(true); img.onerror = () => { img.onerror = () => showThumb(false); img.src = "local/album_thumb.png"; }; img.src = "local/album_thumb.jpg"; }
+  const load = (chain) => { const [src, kind] = chain[0]; img.dataset.kind = kind; img.onload = () => showThumb(true); img.onerror = () => { if (chain.length > 1) load(chain.slice(1)); else showThumb(false); }; img.src = src; };
+  load(thumbUrl ? [[thumbUrl, "user"]] : [["local/album_thumb.jpg", "user"], ["local/album_thumb.png", "user"], ["dj_set_cover.svg", "cover"]]);
   $("rxLogoOn").onchange = logoSync;
   $("rxThumbFile").onchange = (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     if (!/^image\//.test(f.type) || f.size > 5 * 1024 * 1024) { say("NG  5 MB までの画像を選んでください"); return; }
-    if (thumbUrl) URL.revokeObjectURL(thumbUrl); thumbUrl = URL.createObjectURL(f); setThumb(thumbUrl);
+    if (thumbUrl) URL.revokeObjectURL(thumbUrl); thumbUrl = URL.createObjectURL(f); load([[thumbUrl, "user"]]);
   };
   const searchBlocked = () => POLICY.searchWhileMoving ? false : lockedMsg();
   const lockedMsg = () => { const s = guard.state(now()); if (s.locked) { say("ロック中 — " + s.reason + "（検索とジャンルの変更は停車確認のあとだけ）"); return true; } return false; };

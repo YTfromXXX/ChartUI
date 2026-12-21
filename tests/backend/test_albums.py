@@ -67,10 +67,10 @@ const {chromium} = require('playwright');
   const r = {}; const val = () => p.$$eval('#rxPad [data-cell]', c => c.map(x => Number(x.value)));
   await p.click('#pageList [data-go="sonnet://remix/"]'); await p.waitForSelector('#rxHot'); await p.waitForTimeout(300);
   r.genreButtons = await p.$$eval('#rxAlbums [data-genre]', b => b.length); r.disabled0 = await p.$$eval('#rxAlbums [data-genre]', b => b.every(x => x.disabled));
-  r.logo0 = await p.evaluate(() => ({ logoHidden: document.getElementById('rxLogo').hidden, thumbHidden: document.getElementById('rxThumb').hidden }));
+  r.logo0 = await p.evaluate(() => ({ logoHidden: document.getElementById('rxLogo').hidden, thumbHidden: document.getElementById('rxThumb').hidden, kind: document.getElementById('rxThumb').dataset.kind, src: document.getElementById('rxThumb').src.split('/').pop(), w: document.getElementById('rxThumb').naturalWidth }));
   await p.setInputFiles('#rxThumbFile', process.argv[3]); await p.waitForTimeout(300);
   r.thumb = await p.$eval('#rxThumb', x => ({ shown: !x.hidden, w: x.naturalWidth, blob: x.src.startsWith('blob:') })); r.noneHidden = await p.$eval('#rxThumbNone', x => x.hidden);
-  r.logo = await p.$eval('#rxLogo', x => ({ shown: !x.hidden, text: x.textContent.replace(/\s+/g, ' ').trim(), pos: [x.style.left, x.style.top, x.style.width, x.style.height] }));
+  r.logo = await p.$eval('#rxLogo', x => ({ shown: !x.hidden, label: x.querySelector('svg').getAttribute('aria-label'), texts: x.querySelectorAll('text').length, stroke: x.querySelector('svg > g').getAttribute('stroke'), pos: [x.style.left, x.style.top, x.style.width, x.style.height] }));
   await p.uncheck('#rxLogoOn'); r.logoOff = await p.$eval('#rxLogo', x => x.hidden); await p.check('#rxLogoOn'); r.logoOn = await p.$eval('#rxLogo', x => !x.hidden);
   await p.setInputFiles('#rxThumbFile', { name: 'x.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') }); r.notImage = await p.textContent('#rxState'); r.thumbKept = await p.$eval('#rxThumb', x => x.src.startsWith('blob:'));
   r.hot = await p.$eval('#rxHot', x => ({ label: x.getAttribute('aria-label'), pos: [x.style.left, x.style.top, x.style.width, x.style.height] }));
@@ -107,9 +107,9 @@ def test_album_page_thumbnail_hotspot_and_genre_presets(tmp_path):
     assert r.returncode == 0, r.stderr[-800:]
     o = json.loads(r.stdout)
     assert o["errs"] == [] and o["outside"] == []
-    assert o["genreButtons"] >= 24 and o["disabled0"] is True and o["logo0"]["logoHidden"] == o["logo0"]["thumbHidden"]                      # no picture, no logo patch
+    assert o["genreButtons"] >= 24 and o["disabled0"] is True and o["logo0"]["thumbHidden"] is False and o["logo0"]["w"] > 0 and o["logo0"]["logoHidden"] == (o["logo0"]["kind"] != "user") and (o["logo0"]["kind"] != "cover" or o["logo0"]["src"] == "dj_set_cover.svg")      # with no picture of your own the built-in cover shows and has no patch
     assert o["thumb"] == {"shown": True, "w": 8, "blob": True} and o["noneHidden"] is True and o["thumbKept"] is True and "NG" in o["notImage"]       # a picture the player picks stays in memory; a text file is refused
-    assert o["logo"]["shown"] is True and o["logo"]["text"] == "SonnetBrowser" and o["logo"]["pos"] == ["57.9%", "65.1%", "34.4%", "12.4%"] and o["logoOff"] is True and o["logoOn"] is True
+    assert o["logo"]["shown"] is True and o["logo"]["label"] == "Sonnet Browser" and o["logo"]["texts"] == 0 and o["logo"]["stroke"] == "#000" and o["logo"]["pos"] == ["57.9%", "65.1%", "34.4%", "12.4%"] and o["logoOff"] is True and o["logoOn"] is True
     assert o["hot"]["label"] == "サムネイルのロゴ：検索を開く" and o["hot"]["pos"] == o["logo"]["pos"]
     assert o["hidden0"] is False and o["focus0"] == "rxSq" and o["ph"] == "placeholder"                                                          # decided: the search form opens while the car is moving
     assert "placeholder" in o["placeholder"] and "未接続" in o["placeholder"] and "見つかりません" in o["oldWord"] and "Sonnet-browser_EDM_remix" in o["edm"]
@@ -141,3 +141,17 @@ def test_no_third_party_brand_name_in_public_files():
             hits.append(f)
     assert hits == []
     assert subprocess.run(["git", "check-ignore", "-q", "desktop/sonnet/local/album_thumb.jpg"], cwd=REPO).returncode == 0       # a picture placed there is never committed
+
+
+def test_logo_and_cover_files_match_their_generator_and_are_black_music_lettering(tmp_path):
+    import xml.etree.ElementTree as ET
+    out = subprocess.run([NODE, "-e", "const L=require('./desktop/sonnet/logo.js'),T=require('./desktop/sonnet/tools/make_logo_files.js');process.stdout.write(JSON.stringify({logo:L.svg({background:'#fff'})+'\\n',cover:T.cover(),again:T.cover()===T.cover()}))"], cwd=REPO, capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr[-500:]
+    g = json.loads(out.stdout)
+    assert g["again"] is True and (D / "logo_sonnet_browser.svg").read_text(encoding="utf-8") == g["logo"] and (D / "dj_set_cover.svg").read_text(encoding="utf-8") == g["cover"]      # the files are what the generator makes
+    for name in ("logo_sonnet_browser.svg", "dj_set_cover.svg"):
+        ET.fromstring((D / name).read_text(encoding="utf-8"))                                                                   # well-formed XML
+    logo = (D / "logo_sonnet_browser.svg").read_text(encoding="utf-8")
+    assert "<text" not in logo and 'stroke="#000"' in logo and "#e30613" not in logo and "<title>Sonnet Browser</title>" in logo                    # drawn shapes, black, no font, no red
+    cover = (D / "dj_set_cover.svg").read_text(encoding="utf-8")
+    assert "GENESIS MESH ℵ₀℘φ" in cover and "Sonnet Browser" not in cover.replace("aria-label=\"Sonnet Browser DJ set cover\"", "").replace("<title>Sonnet Browser DJ set</title>", "") and cover.count("<line") >= 64 + 5

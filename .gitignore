@@ -233,3 +233,4 @@ cure_certs/
 # private local data (names, secrets); never committed
 local/
 desktop/sonnet/local/
+UpDoll/local/

@@ -29,3 +29,6 @@ FIKU's virtual sigma coordinate (a cell of the 6 x 8 grid, with x from SATIVA si
 
 ## Decision needed
 Which pairing, and whether A may keep the silhouette picture only locally (the repository must not hold the picture).
+
+## Decision (2026-12-21)
+Pairing 2: **Luna is FIKU-A and Lenia Fairy is FIKU-B.** The evening story, the cast and the hair-change picture plan are in `UpDoll/README.md`. The container rack requirement is filed in `docs/plans/2026-12_fiku_container_rack.md` (requirements only). The sigma coordinates and album parameters of the two are still to be decided.

@@ -64,3 +64,9 @@ Built: `desktop/sonnet/albums.js` and an "アルバム" block on `sonnet://remix
 - **Search word**: the hairstyle names (including the evening updo) are removed. The search box shows `placeholder`, and searching `placeholder`, `hair`, `wig`, `髪型` or `ウィッグ` shows one placeholder slot: no hairstyle list, no provider, shopping bay reserved and not connected.
 - **Logo**: the lettering area of your picture is covered by a patch (white, sized to the old lettering plus 10 px, with no dark pixel of the picture inside it) carrying the text "Sonnet Browser" in two lines, in red. It is drawn on top of the picture by the page; the picture itself is not changed or stored. A checkbox turns it off. `desktop/sonnet/logo_sonnet_browser.svg` is the same logo as a file. The same area is the search button.
 - FIKU-A and FIKU-B candidates: `docs/plans/2026-12_fiku_ab_candidates.md`.
+
+### Update (2026-12-21, night): black wordmark and the DJ-set cover
+- The "Sonnet Browser" lettering is now **black** and drawn letter by letter from music-notation shapes (stems with flags, note heads, slurs, a bass-clef B, five-line staves, ties) in a slanted broad-nib style; no font is used (`desktop/sonnet/logo.js`; file `logo_sonnet_browser.svg`).
+- **DJ-set cover** `dj_set_cover.svg`: a black record on cream, the wordmark and "GENESIS MESH ℵ₀℘φ" on the white label, five staff lines, and a ring of bars taken from 16 bars of the generated remix track (seed 2026, neutral pad). Both files are made by `node desktop/sonnet/tools/make_logo_files.js`; a test checks that the files match the generator.
+- On the remix page the cover is the default thumbnail. If you pick your own picture (or place one in `desktop/sonnet/local/`), the black wordmark is drawn over its lettering area instead.
+- The glyphs ℵ₀ ℘ φ depend on the viewer's fonts; the cover names several math-capable fonts, and a viewer without any of them will show a fallback.
