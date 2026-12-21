@@ -37,3 +37,9 @@ Generate only original tracks and scores. Street musicians on the map are genera
 1. The safety rule above: accept it, or change it?
 2. Pad: 8 cells as listed, or fewer?
 3. First genres to try (a short list is enough).
+
+## Decision (2026-12-21): safety rule accepted, with one tightening
+Accepted: remix controls and the pen work **only when the car is confirmed parked**; unknown counts as moving.
+Tightened while building it: speed 0 alone does not unlock, because a stop at a red light is not parking. Unlocking needs all of: a fresh speed signal (at most 5 s old) that is exactly 0; the car says it is parked (gear P or the parking brake on); both held for 3 s; and a person's confirmation. Any violation (speed above 0, a stale, missing or odd signal, gear leaving P with the brake off) locks at once and clears the confirmation.
+Built: `desktop/sonnet/remixpad.js` (`ParkGuard`, `Pad` with 8 cells, one coefficient each, neutral 0.5, an `mv1:` fingerprint that equals `mente_commit` for layout `remix-pad`) and the page `sonnet://remix/`. Tests: `tests/backend/test_remixpad.py`.
+Not built: no real vehicle connection (the page has an input panel that stands in for the signal), no audio, no pen, no choice of genres. It has not been tried in a car. Gear P or the parking brake is read from whatever the vehicle exposes; if a car exposes neither, the pad stays locked, which is the safe side.
