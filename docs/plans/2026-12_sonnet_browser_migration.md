@@ -1,6 +1,7 @@
 # Moving the Sonnet browser to its own repository: scope and what is blocked (2026-12-21)
 
-**Blocked:** the repository you named, `YTfromXXX/pre-harness`, was not found: this session has no access to it. The repositories this account can reach are `YTfromXXX/ChartUI`, `SIGMA-UW`, `meshMeta` and `ple-harness` (plus three under `metadoggstation`). Nothing was pushed anywhere else. The closest name is `ple-harness`; I did not assume it is the one.
+**Done (2026-12-21): copied to `YTfromXXX/ple-harness`, branch `claude/sonnet-browser-1797837732`, folder `sonnet-browser/` (commit `93f82fd`), no pull request. 86 tests pass there. ChartUI keeps its copy.**
+Earlier note, kept for the record: the repository you named first, `YTfromXXX/pre-harness`, was not found: this session has no access to it. The repositories this account can reach are `YTfromXXX/ChartUI`, `SIGMA-UW`, `meshMeta` and `ple-harness` (plus three under `metadoggstation`). Nothing was pushed anywhere else. The closest name is `ple-harness`; I did not assume it is the one.
 
 ## What "the standalone Sonnet browser" contains today (all in this repository)
 - The pages and scripts: `desktop/sonnet/` (about 620 KB: `index.html`, the scripts `sigma2.js`, `candy.js`, `quiz.js`, `map.js`, `searchbay.js`, `mapsearch.js`, `netsearch.js`, `mentesearch.js`, `chartui.js`, `paperframe.js`, `newsbay.js`, `remixpad.js`, `remixaudio.js`, `albums.js`, `fiku.js`, `gems.js`, `logo.js`, the generated `*.data.js`, `logo_sonnet_browser.svg`, `dj_set_cover.svg`, `tools/make_logo_files.js`, `README.md`).
