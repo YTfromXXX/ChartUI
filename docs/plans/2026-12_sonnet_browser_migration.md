@@ -1,0 +1,18 @@
+# Moving the Sonnet browser to its own repository: scope and what is blocked (2026-12-21)
+
+**Blocked:** the repository you named, `YTfromXXX/pre-harness`, was not found: this session has no access to it. The repositories this account can reach are `YTfromXXX/ChartUI`, `SIGMA-UW`, `meshMeta` and `ple-harness` (plus three under `metadoggstation`). Nothing was pushed anywhere else. The closest name is `ple-harness`; I did not assume it is the one.
+
+## What "the standalone Sonnet browser" contains today (all in this repository)
+- The pages and scripts: `desktop/sonnet/` (about 620 KB: `index.html`, the scripts `sigma2.js`, `candy.js`, `quiz.js`, `map.js`, `searchbay.js`, `mapsearch.js`, `netsearch.js`, `mentesearch.js`, `chartui.js`, `paperframe.js`, `newsbay.js`, `remixpad.js`, `remixaudio.js`, `albums.js`, `fiku.js`, `gems.js`, `logo.js`, the generated `*.data.js`, `logo_sonnet_browser.svg`, `dj_set_cover.svg`, `tools/make_logo_files.js`, `README.md`).
+- Python twins that the tests check the browser against: `ppc_sdk/` (`sigma2`, `quiz`, `ocarina`, `candy`, `keyreg`, `passlogin`, `sonnetscore`, `sonnettab`, `inputs`, and what they import; about 1.5 MB with its data), `cure_oracle/qpu_lego/` (`layout`, `silhouette`, `exercise_claim`, `grid_claim`), and for the Pop Pass browser test `pinkpop/` (`service`, `pass_api`) and the modules it imports.
+- Tests: `test_candy`, `test_map_page`, `test_mapsearch`, `test_searchbay`, `test_newsbay`, `test_remixpad`, `test_remixaudio`, `test_albums`, `test_fiku`, `test_ocarina`, `test_pass_browser`, `test_quiz`, `test_sigma2`, `test_keyreg`.
+- Private, never copied: `desktop/sonnet/local/` (your thumbnail picture), `local/` (names and the commitment secret).
+
+## Proposed way, once the repository is known
+1. Copy, do not move: ChartUI keeps its copy until you say it may be removed (a deletion on a public repository is outward-facing and cannot be taken back by me).
+2. Put everything on a **new branch** of the target repository (not its default branch), with the same layout (`desktop/sonnet/`, `ppc_sdk/`, the needed `cure_oracle/qpu_lego/` files, the tests), a short README, a `.gitignore` that keeps `desktop/sonnet/local/` and `local/` out, and the test runner configuration.
+3. Run the copied tests there and report the result. No pull request unless you ask.
+4. Decide afterwards whether ChartUI should drop its copy and depend on the new repository.
+
+## What I need from you
+The exact repository. If `pre-harness` is a new repository, say so and I will offer to create it; if you meant `ple-harness`, say so.
