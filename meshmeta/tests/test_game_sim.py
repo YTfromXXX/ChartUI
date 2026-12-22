@@ -34,3 +34,9 @@ def test_streak_capped_and_monotone():
     assert sim.streak_base(0) == 1.0
     assert sim.streak_base(7) < sim.streak_base(30) <= 3.0
     assert sim.streak_base(10**6) == 3.0
+
+def test_current_reverse_setting_is_in_tuned_set():
+    cands = sim.tune_reverse()
+    assert any(c["p"] == sim.REVERSE["p"] and c["gain"] == sim.REVERSE["gain"] and c["loss"] == sim.REVERSE["loss"] for c in cands)
+    best = cands[0]
+    assert 0.6 <= best["rtp"] <= 0.95 and 0.03 <= best["kelly"] <= 0.10
