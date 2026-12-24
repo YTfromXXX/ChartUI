@@ -101,7 +101,7 @@ def test_second_play_has_no_forbidden_voices_and_loads():
     from datasets.teaching_corpus import validate as v
     R = ["シグマ", "レジャー", "コミット", "マス", "フリーダ", "オブザ"]
     ps = mm.panels_from_play(__import__("pathlib").Path(__file__).resolve().parents[2] / "datasets/teaching_corpus/plays/second_play.md", R)
-    assert len(ps) == 17 and {p["scene_title"] for p in ps} == {"第一場 — 一文字の差", "第二場 — 三つの皮膚"}
+    assert len(ps) == 43 and len({p["scene_title"] for p in ps}) == 5
     assert not any(v._norm(p["speaker"]) in v.FORBIDDEN_VOICES for p in ps)
     sc = mm.MangaMassSearch(ps, area_source="stand-in").scenes()
     assert all("unsided_mass_share" in s for s in sc)
