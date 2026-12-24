@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PPC Game Launcher
+Name[ja]=PPC ゲームランチャー
+Comment=Play signed Physical Prompt Chess story packs
+Comment[ja]=署名付き PPC ストーリーパックを遊ぶ
+Exec=env PYTHONPATH=/opt/pinkpop/app PYTHONDONTWRITEBYTECODE=1 /opt/pinkpop/venv/bin/python -m ppc_sdk launcher
+Terminal=true
+Icon=applications-games
+Categories=Game;BoardGame;
+Keywords=PPC;PinkPop;MENTE;
