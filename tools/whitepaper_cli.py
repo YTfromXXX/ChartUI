@@ -7,7 +7,8 @@ Runs on the signer's own machine. A private key lives only in a file you create 
   keygen  --out my.sigkey                   make a key; prints the PUBLIC key and its id
   pubkey  --key my.sigkey                   show the public key and id
   bundle  --md paper.md --out paper.bundle.json     bundle with an EMPTY signature list
-  sign    --bundle paper.bundle.json --key my.sigkey     add this key's signature
+  sign    --bundle paper.bundle.json --key my.sigkey [--label NAME]   add this key's signature; the label is a
+          self-asserted note stored next to the key id (not signed, proves nothing about who holds the key)
   verify  --bundle paper.bundle.json [--min 2]       exit 0 only if >= min distinct valid signers
   handover-make   --role R --old-pub B64 --new-pub B64 [--note N] --out st.json
   handover-sign   --statement st.json --key my.sigkey     signs as the old or the new holder (by matching key)
@@ -64,12 +65,16 @@ def cmd_sign(a):
     if k.id in wp.status(b)["signers"]:
         raise SystemExit("this key has already signed this text")
     b = wp.sign(b, k)
+    if a.label:
+        b.setdefault("signer_labels", {})[k.id] = a.label
     json.dump(b, open(a.out or a.bundle, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("signed as key id", k.id, "->", json.dumps(wp.status(b), ensure_ascii=False))
 
 
 def cmd_verify(a):
-    st = wp.status(json.load(open(a.bundle, encoding="utf-8")), a.min)
+    b = json.load(open(a.bundle, encoding="utf-8"))
+    st = wp.status(b, a.min)
+    st["labels_self_asserted"] = {k: v for k, v in b.get("signer_labels", {}).items() if k in st["signers"]}
     print(json.dumps(st, ensure_ascii=False, indent=1))
     return 0 if st["status"] == wp.STATUS_DUAL else 1
 
@@ -113,7 +118,7 @@ def main(argv=None):
     add("keygen", cmd_keygen, ("--out", dict(required=True)))
     add("pubkey", cmd_pubkey, ("--key", dict(required=True)))
     add("bundle", cmd_bundle, ("--md", dict(required=True)), ("--out", dict(required=True)))
-    add("sign", cmd_sign, ("--bundle", dict(required=True)), ("--key", dict(required=True)), ("--out", dict(default=None)))
+    add("sign", cmd_sign, ("--bundle", dict(required=True)), ("--key", dict(required=True)), ("--out", dict(default=None)), ("--label", dict(default="")))
     add("verify", cmd_verify, ("--bundle", dict(required=True)), ("--min", dict(type=int, default=2)))
     add("handover-make", cmd_hmake, ("--role", dict(required=True)), ("--old-pub", dict(required=True)),
         ("--new-pub", dict(required=True)), ("--note", dict(default="")), ("--out", dict(required=True)))

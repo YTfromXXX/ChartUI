@@ -36,8 +36,9 @@ def test_full_flow(tmp_path):
     run("sign", "--bundle", b, "--key", k1, ok=True)
     run("sign", "--bundle", b, "--key", k1, ok=False)                # same key twice refused
     run("verify", "--bundle", b, ok=False)                           # one signer
-    run("sign", "--bundle", b, "--key", k2, ok=True)
-    run("verify", "--bundle", b, ok=True)                            # two distinct signers
+    run("sign", "--bundle", b, "--key", k2, "--label", "second-holder", ok=True)
+    r = run("verify", "--bundle", b, ok=True)                        # two distinct signers
+    assert "second-holder" in r.stdout and "labels_self_asserted" in r.stdout
     d = json.load(open(b))
     d["text"] += "x"
     json.dump(d, open(b, "w"))
