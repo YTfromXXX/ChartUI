@@ -31,3 +31,10 @@ def test_cells_accepted_by_gridnode_regex():
 def test_title_call_has_seven_beats():
     tc = f.title_call()
     assert [b["shape"] for b in tc] == f.SHAPES and [b["beat"] for b in tc] == list(range(1, 8))
+
+
+def test_transitions_and_bpm_ramp():
+    t = f.transitions()
+    assert t[0]["moved"] is None and all(1 <= x["moved"] <= 18 for x in t[1:])
+    assert all(x["longest"] > 0 for x in t[1:]) and t[1]["longest_seat"] not in ("ルナ", "レニア・フェアリー")
+    assert f.bpm_ramp() == [90, 98, 107, 115, 123, 132, 140]

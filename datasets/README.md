@@ -6,3 +6,4 @@ Own data only. Nothing here comes from a Kaggle competition, and no key of any k
 - `venetian_solitaire/rules.json`: only the confirmed basic rules; nothing inferred.
 - Tools: `tools/whitepaper_cli.py` (local keygen, sign, verify, hand-over), `tools/make_decks.py` (the three .pptx decks in `docs/decks/`).
 - Tests: `python -m pytest tests/backend/test_teaching_corpus.py tests/backend/test_banquet.py tests/backend/test_freedom.py tests/backend/test_whitepaper.py tests/backend/test_whitepaper_cli.py tests/backend/test_mentesearch_main.py tests/backend/test_decks.py tests/backend/test_manga_mass.py tests/backend/test_fiku_title_call.py`
+- Title call: direction notes in `docs/plans/2026-12-24_title_call_direction_notes.md` (BPM ramp 90→140 is a proposal from the project notes).

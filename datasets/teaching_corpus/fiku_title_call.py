@@ -90,3 +90,25 @@ def ascii_grid(ids):
 
 def title_call(sequence=SHAPES):
     return [{"beat": i + 1, "shape": s, "cells": arrange(s)} for i, s in enumerate(sequence)]
+
+
+def transitions(sequence=SHAPES):
+    """Per beat: how many seats change cell versus the previous beat, and the longest single move (in cells)."""
+    calls = title_call(sequence)
+    out, prev = [], None
+    for b in calls:
+        cur = {s: tuple(int(v) for v in c.split("_")[1:]) for s, c in b["cells"].items()}
+        if prev is None:
+            out.append({"beat": b["beat"], "shape": b["shape"], "moved": None, "longest": None, "longest_seat": None})
+        else:
+            d = {s: math.dist(cur[s], prev[s]) for s in cur}
+            moved = [s for s, v in d.items() if v > 0]
+            far = max(d, key=lambda s: (d[s], s))
+            out.append({"beat": b["beat"], "shape": b["shape"], "moved": len(moved), "longest": round(d[far], 2), "longest_seat": far})
+        prev = cur
+    return out
+
+
+def bpm_ramp(n=7, start=90, end=140):
+    """Proposal from the project notes (opening 90 -> endgame 140): even steps, rounded."""
+    return [round(start + (end - start) * i / (n - 1)) for i in range(n)]
