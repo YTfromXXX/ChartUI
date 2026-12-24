@@ -1,0 +1,129 @@
+{
+ "format": "banquet-personas/1",
+ "host_seats": [
+  {
+   "name": "ルナ",
+   "slot": "sigAI"
+  },
+  {
+   "name": "レニア・フェアリー",
+   "slot": "quoAI"
+  }
+ ],
+ "personas": [
+  {
+   "seat": "S1",
+   "unit": "rosemary",
+   "name": "ローズ・マリン",
+   "group": "herb"
+  },
+  {
+   "seat": "S2",
+   "unit": "sage",
+   "name": "セージ",
+   "group": "herb"
+  },
+  {
+   "seat": "S3",
+   "unit": "basilicum",
+   "name": "バジリカ",
+   "group": "herb"
+  },
+  {
+   "seat": "S4",
+   "unit": "thyme",
+   "name": "タイム",
+   "group": "herb"
+  },
+  {
+   "seat": "S5",
+   "unit": "dill",
+   "name": "ディル",
+   "group": "herb"
+  },
+  {
+   "seat": "S6",
+   "unit": "cinnamon",
+   "name": "シナ",
+   "group": "herb"
+  },
+  {
+   "seat": "S7",
+   "unit": "saffron",
+   "name": "サフラ",
+   "group": "herb"
+  },
+  {
+   "seat": "S8",
+   "unit": "parsley",
+   "name": "パセ",
+   "group": "herb"
+  },
+  {
+   "seat": "S9",
+   "unit": "fennell",
+   "name": "フェンネ",
+   "group": "herb"
+  },
+  {
+   "seat": "S10",
+   "unit": "mint",
+   "name": "ミンテ",
+   "group": "herb"
+  },
+  {
+   "seat": "N1",
+   "unit": "mimosa",
+   "name": "ミモザ",
+   "group": "flower"
+  },
+  {
+   "seat": "N2",
+   "unit": "lilac",
+   "name": "ライラ",
+   "group": "flower"
+  },
+  {
+   "seat": "N3",
+   "unit": "orange",
+   "name": "オレンジェ",
+   "group": "flower"
+  },
+  {
+   "seat": "N4",
+   "unit": "cherry",
+   "name": "チェリア",
+   "group": "flower"
+  },
+  {
+   "seat": "N5",
+   "unit": "apricot",
+   "name": "アプリ",
+   "group": "flower"
+  },
+  {
+   "seat": "N6",
+   "unit": "violette",
+   "name": "ヴィオ",
+   "group": "flower"
+  },
+  {
+   "seat": "N7",
+   "unit": "rose",
+   "name": "ロザン",
+   "group": "flower"
+  },
+  {
+   "seat": "N8",
+   "unit": "jasmin",
+   "name": "ジャス",
+   "group": "flower"
+  }
+ ],
+ "shadows": {
+  "count": 4,
+  "speak": false,
+  "named": false,
+  "depicted_faces": false
+ }
+}
