@@ -30,11 +30,13 @@ def _bigrams(s):
     return [s[i:i + 2] for i in range(len(s) - 1)] or ([s] if s else [])
 
 
-def panels_from_play():
-    """Panels of the five-act play: speaker, text, scene title; area_ratio is a stand-in from line length."""
-    names = {h for h in msm.HOST_ALIAS.values()} | {p["name"] for p in __import__("json").load(open(HERE / "personas.json"))["personas"]}
+def panels_from_play(path=None, extra_names=()):
+    """Panels of a play file: speaker, text, scene title; area_ratio is a stand-in from line length.
+    Scenes start at "### 第..." headings; the five-act banquet file stops at its "## 4." heading."""
+    path = pathlib.Path(path) if path else HERE / "long_table.md"
+    names = set(msm.HOST_ALIAS.values()) | {p["name"] for p in json.load(open(HERE / "personas.json"))["personas"]} | set(extra_names)
     scene, out, n = None, [], 0
-    for line in (HERE / "long_table.md").read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("### 第"):
             scene = line.lstrip("# ").strip()
             continue
@@ -91,12 +93,14 @@ class MangaMassSearch:
             ma = sum(p["mass"] for p in ps if self._side.get(p["speaker"]) == "A")
             mb = sum(p["mass"] for p in ps if self._side.get(p["speaker"]) == "B")
             tot = ma + mb
+            all_m = sum(p["mass"] for p in ps)
             res.append({
                 "format": FORMAT, "namespace": NAMESPACE,
                 "key": "(%s) : (%d)" % (title, len(active)),
                 "scene_title": title, "persona_count": len(active), "active_personas": active,
                 "total_mass": round(sum(p["mass"] for p in ps), 4),
                 "mass_A_to_B": "%.3f : %.3f" % (ma / tot, mb / tot) if tot else None,
+                "unsided_mass_share": round(1 - tot / all_m, 4) if all_m else 0.0,   # mass of speakers that belong to neither silhouette (e.g. the researchers)
                 "panels": len(ps), "theta": self.theta,
                 "provisional": "仮（閾値 θ=%s は暫定）" % self.theta,
                 "area_source": self.area_source,

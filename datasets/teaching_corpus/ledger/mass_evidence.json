@@ -12,7 +12,7 @@
    "text_sha256": "d9babb58d92d70b1de5b3fe6eee951a217f5132f2f2079e25556e096e17e0f69",
    "bubble_area_ratio": 1.0,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.9827,
+   "mass": 1.0,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -21,7 +21,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 19
     },
     {
@@ -29,7 +29,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 17
     },
     {
@@ -37,7 +37,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 15
     },
     {
@@ -45,7 +45,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 14
     },
     {
@@ -53,11 +53,11 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 18
     }
    ],
-   "explained_share": 0.2056,
+   "explained_share": 0.2055,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -71,7 +71,7 @@
    "text_sha256": "024e82f56fcc541098c89ce53f5797b99fae39cd099a1ff8114bb3257b92f0eb",
    "bubble_area_ratio": 0.6939,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.499,
+   "mass": 0.5078,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -80,7 +80,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.028,
+     "mass_contribution": 0.0285,
      "first_index_in_stripped_text": 5
     },
     {
@@ -88,7 +88,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0165,
+     "mass_contribution": 0.0168,
      "first_index_in_stripped_text": 25
     },
     {
@@ -96,7 +96,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0165,
+     "mass_contribution": 0.0168,
      "first_index_in_stripped_text": 16
     },
     {
@@ -104,7 +104,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0165,
+     "mass_contribution": 0.0168,
      "first_index_in_stripped_text": 21
     },
     {
@@ -112,11 +112,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0165,
+     "mass_contribution": 0.0168,
      "first_index_in_stripped_text": 26
     }
    ],
-   "explained_share": 0.1884,
+   "explained_share": 0.1885,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -128,9 +128,9 @@
    "scene_title": "第二場 — 香草の席",
    "speaker": "セージ",
    "text_sha256": "1f2576cb5855d8ce00cc11ff0d43de0eb4b7e727ea48f3bd0092af6778ffbc2c",
-   "bubble_area_ratio": 0.5208,
+   "bubble_area_ratio": 0.6579,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.2792,
+   "mass": 0.3589,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -139,7 +139,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0124,
+     "mass_contribution": 0.016,
      "first_index_in_stripped_text": 10
     },
     {
@@ -147,7 +147,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0124,
+     "mass_contribution": 0.016,
      "first_index_in_stripped_text": 1
     },
     {
@@ -155,7 +155,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0124,
+     "mass_contribution": 0.016,
      "first_index_in_stripped_text": 12
     },
     {
@@ -163,7 +163,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0124,
+     "mass_contribution": 0.016,
      "first_index_in_stripped_text": 23
     },
     {
@@ -171,11 +171,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0124,
+     "mass_contribution": 0.016,
      "first_index_in_stripped_text": 21
     }
    ],
-   "explained_share": 0.2221,
+   "explained_share": 0.2229,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -187,9 +187,9 @@
    "scene_title": "第二場 — 香草の席",
    "speaker": "タイム",
    "text_sha256": "acb2a384119d08a219f6b19ec9fd157c8a94ac3a26c8c0770a695b6611647fa3",
-   "bubble_area_ratio": 0.5,
+   "bubble_area_ratio": 0.6316,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.241,
+   "mass": 0.3118,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -198,7 +198,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0202,
+     "mass_contribution": 0.026,
      "first_index_in_stripped_text": 4
     },
     {
@@ -206,7 +206,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0202,
+     "mass_contribution": 0.026,
      "first_index_in_stripped_text": 5
     },
     {
@@ -214,7 +214,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0202,
+     "mass_contribution": 0.026,
      "first_index_in_stripped_text": 6
     },
     {
@@ -222,7 +222,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0202,
+     "mass_contribution": 0.026,
      "first_index_in_stripped_text": 3
     },
     {
@@ -230,11 +230,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0119,
+     "mass_contribution": 0.0153,
      "first_index_in_stripped_text": 11
     }
    ],
-   "explained_share": 0.3846,
+   "explained_share": 0.3826,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -246,9 +246,9 @@
    "scene_title": "第二場 — 香草の席",
    "speaker": "ミンテ",
    "text_sha256": "e40724cc7b01ebaf0225cc66b7cadaa26bbfe3bd0b6261367c0045f6d23295e1",
-   "bubble_area_ratio": 0.3958,
+   "bubble_area_ratio": 0.5,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.1674,
+   "mass": 0.2152,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -257,7 +257,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0094,
+     "mass_contribution": 0.0121,
      "first_index_in_stripped_text": 7
     },
     {
@@ -265,7 +265,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0094,
+     "mass_contribution": 0.0121,
      "first_index_in_stripped_text": 13
     },
     {
@@ -273,7 +273,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0094,
+     "mass_contribution": 0.0121,
      "first_index_in_stripped_text": 16
     },
     {
@@ -281,7 +281,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0094,
+     "mass_contribution": 0.0121,
      "first_index_in_stripped_text": 4
     },
     {
@@ -289,11 +289,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0094,
+     "mass_contribution": 0.0121,
      "first_index_in_stripped_text": 9
     }
    ],
-   "explained_share": 0.2808,
+   "explained_share": 0.2811,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -305,9 +305,9 @@
    "scene_title": "第二場 — 香草の席",
    "speaker": "パセ",
    "text_sha256": "cea4c9af7d91bc16f202f110b383ddd94e5346085ebe29652fd9fc695332feda",
-   "bubble_area_ratio": 0.6458,
+   "bubble_area_ratio": 0.8158,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.4102,
+   "mass": 0.5273,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -316,7 +316,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0154,
+     "mass_contribution": 0.0198,
      "first_index_in_stripped_text": 14
     },
     {
@@ -324,7 +324,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0154,
+     "mass_contribution": 0.0198,
      "first_index_in_stripped_text": 20
     },
     {
@@ -332,7 +332,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0154,
+     "mass_contribution": 0.0198,
      "first_index_in_stripped_text": 24
     },
     {
@@ -340,7 +340,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0154,
+     "mass_contribution": 0.0198,
      "first_index_in_stripped_text": 13
     },
     {
@@ -348,7 +348,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0154,
+     "mass_contribution": 0.0198,
      "first_index_in_stripped_text": 5
     }
    ],
@@ -363,55 +363,55 @@
    "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
    "scene_title": "第二場 — 香草の席",
    "speaker": "フェンネ",
-   "text_sha256": "b480d99e4bb5414d2c0347b61e5098ab6dbbf2bc5131b723581e0ca3fbe10526",
+   "text_sha256": "6fd8e52af640eab18cd9fbef033b49a0998a5d24dbfa192202d089b1f9da004c",
    "bubble_area_ratio": 1.0,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 1.0,
+   "mass": 0.7948,
    "theta": 0.15,
    "active": true,
    "top_terms": [
     {
      "term": "失敗",
-     "tf": 3,
+     "tf": 2,
      "idf": 2.3863,
-     "weight": 5.0079,
-     "mass_contribution": 0.0388,
+     "weight": 4.0403,
+     "mass_contribution": 0.0318,
      "first_index_in_stripped_text": 0
-    },
-    {
-     "term": "(§",
-     "tf": 1,
-     "idf": 3.0794,
-     "weight": 3.0794,
-     "mass_contribution": 0.0238,
-     "first_index_in_stripped_text": 36
-    },
-    {
-     "term": "4の",
-     "tf": 1,
-     "idf": 3.0794,
-     "weight": 3.0794,
-     "mass_contribution": 0.0238,
-     "first_index_in_stripped_text": 38
-    },
-    {
-     "term": "§4",
-     "tf": 1,
-     "idf": 3.0794,
-     "weight": 3.0794,
-     "mass_contribution": 0.0238,
-     "first_index_in_stripped_text": 37
     },
     {
      "term": "→失",
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 28
+    },
+    {
+     "term": "、き",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0243,
+     "first_index_in_stripped_text": 10
+    },
+    {
+     "term": "、数",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0243,
+     "first_index_in_stripped_text": 3
+    },
+    {
+     "term": "。「",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0243,
+     "first_index_in_stripped_text": 16
     }
    ],
-   "explained_share": 0.134,
+   "explained_share": 0.1623,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -425,7 +425,7 @@
    "text_sha256": "9f39fd1613b65dd3ef690f59cd78c94422a1690d243241bb2c82cf988c01caa2",
    "bubble_area_ratio": 0.6765,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.3334,
+   "mass": 0.3393,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -434,7 +434,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0161,
+     "mass_contribution": 0.0164,
      "first_index_in_stripped_text": 17
     },
     {
@@ -442,7 +442,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0161,
+     "mass_contribution": 0.0164,
      "first_index_in_stripped_text": 7
     },
     {
@@ -450,7 +450,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0161,
+     "mass_contribution": 0.0164,
      "first_index_in_stripped_text": 16
     },
     {
@@ -458,7 +458,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0161,
+     "mass_contribution": 0.0164,
      "first_index_in_stripped_text": 5
     },
     {
@@ -466,11 +466,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0161,
+     "mass_contribution": 0.0164,
      "first_index_in_stripped_text": 2
     }
    ],
-   "explained_share": 0.2415,
+   "explained_share": 0.2417,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -484,7 +484,7 @@
    "text_sha256": "6a15da0f9ab99f60a3d573f612e727e2e065ddb138cda380e42b17aefa886a05",
    "bubble_area_ratio": 0.7059,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.3676,
+   "mass": 0.374,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -493,7 +493,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0168,
+     "mass_contribution": 0.0171,
      "first_index_in_stripped_text": 16
     },
     {
@@ -501,7 +501,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0168,
+     "mass_contribution": 0.0171,
      "first_index_in_stripped_text": 20
     },
     {
@@ -509,7 +509,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0168,
+     "mass_contribution": 0.0171,
      "first_index_in_stripped_text": 6
     },
     {
@@ -517,7 +517,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0168,
+     "mass_contribution": 0.0171,
      "first_index_in_stripped_text": 21
     },
     {
@@ -525,11 +525,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0168,
+     "mass_contribution": 0.0171,
      "first_index_in_stripped_text": 5
     }
    ],
-   "explained_share": 0.2285,
+   "explained_share": 0.2286,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -543,7 +543,7 @@
    "text_sha256": "2127cae425efbdd8f2eea29e9a0673f96c6303fec202c8d24ca3400babed6e3d",
    "bubble_area_ratio": 1.0,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.7117,
+   "mass": 0.7243,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -552,7 +552,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 2
     },
     {
@@ -560,7 +560,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0404,
+     "mass_contribution": 0.0411,
      "first_index_in_stripped_text": 7
     },
     {
@@ -568,7 +568,7 @@
      "tf": 2,
      "idf": 2.674,
      "weight": 4.5274,
-     "mass_contribution": 0.0351,
+     "mass_contribution": 0.0357,
      "first_index_in_stripped_text": 16
     },
     {
@@ -576,7 +576,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 22
     },
     {
@@ -584,11 +584,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 6
     }
    ],
-   "explained_share": 0.2297,
+   "explained_share": 0.2299,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -602,7 +602,7 @@
    "text_sha256": "9da72115f6d216f8dc2c72574068b742d0a3b05e98fc47f3d5f40957e009dfc4",
    "bubble_area_ratio": 0.4118,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.1079,
+   "mass": 0.1098,
    "theta": 0.15,
    "active": false,
    "top_terms": [
@@ -611,7 +611,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0098,
+     "mass_contribution": 0.01,
      "first_index_in_stripped_text": 2
     },
     {
@@ -619,7 +619,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0098,
+     "mass_contribution": 0.01,
      "first_index_in_stripped_text": 8
     },
     {
@@ -627,7 +627,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0098,
+     "mass_contribution": 0.01,
      "first_index_in_stripped_text": 5
     },
     {
@@ -635,7 +635,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0098,
+     "mass_contribution": 0.01,
      "first_index_in_stripped_text": 10
     },
     {
@@ -643,11 +643,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0098,
+     "mass_contribution": 0.01,
      "first_index_in_stripped_text": 0
     }
    ],
-   "explained_share": 0.4541,
+   "explained_share": 0.4554,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -661,7 +661,7 @@
    "text_sha256": "82011935bc58e37adfcac64ea833ce0f8e6c105bde505e19bf1653c4af6b911f",
    "bubble_area_ratio": 0.6176,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.2564,
+   "mass": 0.2609,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -670,7 +670,7 @@
      "tf": 3,
      "idf": 3.0794,
      "weight": 6.4626,
-     "mass_contribution": 0.0309,
+     "mass_contribution": 0.0315,
      "first_index_in_stripped_text": 3
     },
     {
@@ -678,7 +678,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0147,
+     "mass_contribution": 0.015,
      "first_index_in_stripped_text": 11
     },
     {
@@ -686,7 +686,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0147,
+     "mass_contribution": 0.015,
      "first_index_in_stripped_text": 1
     },
     {
@@ -694,7 +694,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0147,
+     "mass_contribution": 0.015,
      "first_index_in_stripped_text": 16
     },
     {
@@ -702,11 +702,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0147,
+     "mass_contribution": 0.015,
      "first_index_in_stripped_text": 6
     }
    ],
-   "explained_share": 0.3498,
+   "explained_share": 0.3507,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -720,7 +720,7 @@
    "text_sha256": "abd3a3f29a85c2d4db0fb8e67ea14dcfa03895a8ba218145869e1b31fe6ab3c8",
    "bubble_area_ratio": 0.8261,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.352,
+   "mass": 0.3582,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -729,7 +729,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0197,
+     "mass_contribution": 0.02,
      "first_index_in_stripped_text": 8
     },
     {
@@ -737,7 +737,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0197,
+     "mass_contribution": 0.02,
      "first_index_in_stripped_text": 14
     },
     {
@@ -745,7 +745,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0197,
+     "mass_contribution": 0.02,
      "first_index_in_stripped_text": 3
     },
     {
@@ -753,7 +753,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0197,
+     "mass_contribution": 0.02,
      "first_index_in_stripped_text": 5
     },
     {
@@ -761,11 +761,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0197,
+     "mass_contribution": 0.02,
      "first_index_in_stripped_text": 16
     }
    ],
-   "explained_share": 0.2798,
+   "explained_share": 0.2792,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -779,7 +779,7 @@
    "text_sha256": "db36754bffd03e50a5baeec68dda3af19ea28596b316047600183b8025e70807",
    "bubble_area_ratio": 0.6522,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.1978,
+   "mass": 0.2013,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -788,7 +788,7 @@
      "tf": 2,
      "idf": 3.0794,
      "weight": 5.2139,
-     "mass_contribution": 0.0263,
+     "mass_contribution": 0.0268,
      "first_index_in_stripped_text": 0
     },
     {
@@ -796,7 +796,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0156,
+     "mass_contribution": 0.0158,
      "first_index_in_stripped_text": 7
     },
     {
@@ -804,7 +804,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0156,
+     "mass_contribution": 0.0158,
      "first_index_in_stripped_text": 2
     },
     {
@@ -812,7 +812,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0156,
+     "mass_contribution": 0.0158,
      "first_index_in_stripped_text": 9
     },
     {
@@ -820,11 +820,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0156,
+     "mass_contribution": 0.0158,
      "first_index_in_stripped_text": 8
     }
    ],
-   "explained_share": 0.4484,
+   "explained_share": 0.4471,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   },
   {
@@ -838,7 +838,7 @@
    "text_sha256": "c3f60e26284965da26219ee09b41af3a514a5d690a86f7d826c6bf474261624a",
    "bubble_area_ratio": 1.0,
    "area_source": "stand-in from line length (no panel-layout data)",
-   "mass": 0.4959,
+   "mass": 0.5047,
    "theta": 0.15,
    "active": true,
    "top_terms": [
@@ -847,7 +847,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 14
     },
     {
@@ -855,7 +855,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 9
     },
     {
@@ -863,7 +863,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 2
     },
     {
@@ -871,7 +871,7 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 19
     },
     {
@@ -879,11 +879,11 @@
      "tf": 1,
      "idf": 3.0794,
      "weight": 3.0794,
-     "mass_contribution": 0.0238,
+     "mass_contribution": 0.0243,
      "first_index_in_stripped_text": 18
     }
    ],
-   "explained_share": 0.24,
+   "explained_share": 0.2407,
    "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
   }
  ]
