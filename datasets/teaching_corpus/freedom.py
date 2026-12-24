@@ -68,7 +68,9 @@ def level(c, tiers=PLACEHOLDER_TIERS):
     for lv, ch, pe, go, pa in tiers:
         if c["chars"] >= ch and c["personas"] >= pe and c["gospels"] >= go and c["papers"] >= pa:
             best = lv
-    return {"level": best, "counts": c, "tiers_are_placeholders": tiers is PLACEHOLDER_TIERS}
+    prov = tiers is PLACEHOLDER_TIERS
+    return {"level": best, "counts": c, "tiers_are_placeholders": prov,
+            "note": "仮（段階の数字は仮置き）" if prov else "tiers set by the owner"}
 
 
 if __name__ == "__main__":

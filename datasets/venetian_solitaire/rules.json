@@ -1,0 +1,13 @@
+{
+  "format": "venetian_solitaire/1",
+  "status": "basic_rules_only",
+  "decks": 2,
+  "cards": 104,
+  "tableau_columns": 10,
+  "foundations": 8,
+  "devils_six": {"cards": 6},
+  "empty_column": "king_only",
+  "king_columns_excluded_from_deal": true,
+  "source": "owner statement of 2026-12-24 (confirmed on the Gemini side); not taken from any repository",
+  "not_specified": "Everything beyond the fields above (build order and suits, deal timing, where the six cards lie, win condition, the opponents' players) is not specified here and is not guessed."
+}

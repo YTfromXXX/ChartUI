@@ -32,5 +32,5 @@ def test_edited_text_invalidates_all_signatures():
 def test_level_needs_all_four_and_reports_placeholders():
     entries = [{"kind": "exemplar", "text": "x" * 4000, "speakers": [{"name": "p%d" % i, "role": "fictional_person"}]} for i in range(3)]
     r = f.level(f.counts(entries, []))
-    assert r["level"] == 1 and r["tiers_are_placeholders"] is True
+    assert r["level"] == 1 and r["tiers_are_placeholders"] is True and "仮" in r["note"]
     assert f.level(f.counts([], []))["level"] == 0

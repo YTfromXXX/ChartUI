@@ -234,3 +234,4 @@ cure_certs/
 local/
 desktop/sonnet/local/
 UpDoll/local/
+*.sigkey
