@@ -12,11 +12,13 @@ import sys
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.oxml.ns import qn
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE
 from pptx.util import Inches, Pt
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from datasets.teaching_corpus import freedom, mentesearch_main as msm  # noqa: E402
+from datasets.teaching_corpus import freedom, manga_mass, mentesearch_main as msm  # noqa: E402
 from datasets import venetian_solitaire  # noqa: E402
 
 NAVY, GOLD, INK, PALE = RGBColor(0x14, 0x1B, 0x34), RGBColor(0xC9, 0xA2, 0x4D), RGBColor(0x22, 0x26, 0x33), RGBColor(0xF4, 0xF1, 0xEA)
@@ -105,6 +107,26 @@ class Deck:
                 cell.fill.fore_color.rgb = RGBColor(255, 255, 255) if r_i % 2 else RGBColor(0xEC, 0xE8, 0xDD)
                 _font(cell.text_frame.paragraphs[0].runs[0], size)
 
+    def bar_chart(self, title, cats, series, source, caption, notes=""):
+        s = self._slide(title, source, notes)
+        cd = CategoryChartData()
+        cd.categories = cats
+        cd.add_series(series[0], series[1])
+        gf = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.8), Inches(1.4), Inches(7.4), Inches(5.3), cd)
+        ch = gf.chart
+        ch.has_legend = False
+        ch.font.size, ch.font.name = Pt(13), FONT
+        ch.plots[0].has_data_labels = True
+        ch.plots[0].data_labels.font.size = Pt(13)
+        tb = s.shapes.add_textbox(Inches(8.5), Inches(1.5), Inches(4.3), Inches(5))
+        tb.text_frame.word_wrap = True
+        for i, line in enumerate(caption):
+            p = tb.text_frame.paragraphs[0] if i == 0 else tb.text_frame.add_paragraph()
+            r = p.add_run()
+            r.text = line
+            _font(r, 16)
+            p.space_after = Pt(10)
+
     def save(self, path):
         self.p.save(path)
         return len(self.p.slides)
@@ -152,6 +174,23 @@ def deck2(out):
     rows = [("A", res["A"]["persona"], res["A"]["answer"], ",".join(res["A"]["sources"])),
             ("B", res["B"]["persona"], res["B"]["answer"], ",".join(res["B"]["sources"]))]
     d.table("同じ二語に並べて答える: 「%s」" % q, ["側", "席", "答え（原文一行）", "出典ID"], [(a, b or "—", c or "（該当なし）", e or "—") for a, b, c, e in rows], src, "実際にコードを実行した結果。", size=16, widths=[1.0, 1.8, 6.4, 2.5])
+    eng = manga_mass.MangaMassSearch(manga_mass.panels_from_play(), area_source="台詞長による代用値")
+    sc = eng.scenes()
+    d.bar_chart("場面キー (タイトル) : (ペルソナ数) とバブル質量", [x["key"] for x in sc], ("総バブル質量(仮)", [x["total_mass"] for x in sc]),
+                "datasets/teaching_corpus/manga_mass.py ・ ledger/mass_evidence.json",
+                ["質量 M = 面積比 × Σ w（文字2グラムの tf-idf、正規化なし）。コーパス最大を1とする。",
+                 "ペルソナ数 = 既知の話者のうち M ≥ θ(0.15・仮) の行を持つ人数。",
+                 "面積比は台詞長による代用値。作品の質を測るものではない。",
+                 "第五場は語り手のみで、ペルソナのキーはない。"] + ["%s  A:B=%s" % (x["key"], x["mass_A_to_B"]) for x in sc],
+                "実データの実行結果。数字はすべて仮。")
+    led = eng.ledger_rows()
+    big = {}
+    for r in led:
+        if r["scene_title"] not in big or r["mass"] > big[r["scene_title"]]["mass"]:
+            big[r["scene_title"]] = r
+    rows = [(t, r["speaker"], r["mass"], " / ".join("%s(%.3f)" % (x["term"], x["mass_contribution"]) for x in r["top_terms"]), "%.0f%%" % (100 * r["explained_share"])) for t, r in big.items()]
+    d.table("質量に効いた文字2グラム 上位5（場面ごとの最大質量の行）", ["場面", "話者", "質量", "上位5（寄与）", "上位5の説明率"], rows,
+            "datasets/teaching_corpus/ledger/mass_evidence.json", "各語の寄与は足し合わせると行の質量になる。上位5つで説明できるのは一部だけ。仮。", size=13, widths=[2.6, 1.9, 0.9, 5.2, 1.1])
     tiers = [(lv, "{:,}".format(ch), pe, go, pa) for lv, ch, pe, go, pa in freedom.PLACEHOLDER_TIERS]
     d.table("自由度（仮置き）", ["段階", "文字数", "ペルソナ数", "福音書数", "二署名の論文数"], tiers, "datasets/teaching_corpus/freedom.py", "段階の数字はすべて仮。結果には必ず「仮」と付ける。", size=16)
     d.bullets("placeholder とは", ["Gemini 側で確定した識別子: " + msm.NAMESPACE, "層の本体は未接続。契約だけがある。", "識別子はラベルであり、提携・推薦を意味しない。"], src)

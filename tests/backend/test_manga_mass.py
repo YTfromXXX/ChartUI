@@ -59,3 +59,33 @@ def test_bad_area_ratio_rejected():
 def test_no_sklearn_dependency():
     import inspect
     assert "sklearn" not in inspect.getsource(mm)
+
+
+def _engine():
+    return mm.MangaMassSearch(mm.panels_from_play(), area_source="stand-in from line length (no panel-layout data)")
+
+
+def test_term_contributions_add_up_to_the_mass():
+    e = _engine()
+    for p in e.panels:
+        allt = e.top_terms(p, k=10_000)
+        assert abs(sum(t["mass_contribution"] for t in allt) - p["mass"]) < 0.003
+        top5 = e.top_terms(p, 5)
+        assert len(top5) <= 5 and [t["weight"] for t in top5] == sorted((t["weight"] for t in top5), reverse=True)
+
+
+def test_ledger_rows_carry_evidence_and_notes():
+    rows = _engine().ledger_rows()
+    assert len(rows) == 15
+    r = rows[0]
+    assert r["kind"] == "mass_evidence" and r["id"].startswith("mass:") and len(r["text_sha256"]) == 64
+    assert "仮" in r["provisional"] and "代用値" in r["provisional"] and r["area_source"].startswith("stand-in")
+    assert 0 < r["explained_share"] <= 1
+
+
+def test_committed_ledger_matches_the_code(tmp_path):
+    import json, pathlib
+    out = tmp_path / "l.json"
+    mm.write_ledger(out)
+    committed = pathlib.Path(__file__).resolve().parents[2] / "datasets/teaching_corpus/ledger/mass_evidence.json"
+    assert json.load(open(out)) == json.load(open(committed))

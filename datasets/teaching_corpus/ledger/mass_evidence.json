@@ -1,0 +1,890 @@
+{
+ "format": "sources-ledger-mass/1",
+ "rows": [
+  {
+   "id": "mass:p001",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第一場 — 入場",
+   "speaker": "ルナ",
+   "text_sha256": "d9babb58d92d70b1de5b3fe6eee951a217f5132f2f2079e25556e096e17e0f69",
+   "bubble_area_ratio": 1.0,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.9827,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "「学",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 19
+    },
+    {
+     "term": "ての",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 17
+    },
+    {
+     "term": "とっ",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 15
+    },
+    {
+     "term": "にと",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 14
+    },
+    {
+     "term": "の「",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 18
+    }
+   ],
+   "explained_share": 0.2056,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p002",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第一場 — 入場",
+   "speaker": "レニア・フェアリー",
+   "text_sha256": "024e82f56fcc541098c89ce53f5797b99fae39cd099a1ff8114bb3257b92f0eb",
+   "bubble_area_ratio": 0.6939,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.499,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "尺度",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.028,
+     "first_index_in_stripped_text": 5
+    },
+    {
+     "term": "、た",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0165,
+     "first_index_in_stripped_text": 25
+    },
+    {
+     "term": "。尺",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0165,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "い順",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0165,
+     "first_index_in_stripped_text": 21
+    },
+    {
+     "term": "ただ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0165,
+     "first_index_in_stripped_text": 26
+    }
+   ],
+   "explained_share": 0.1884,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p003",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第二場 — 香草の席",
+   "speaker": "セージ",
+   "text_sha256": "1f2576cb5855d8ce00cc11ff0d43de0eb4b7e727ea48f3bd0092af6778ffbc2c",
+   "bubble_area_ratio": 0.5208,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.2792,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "。だ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0124,
+     "first_index_in_stripped_text": 10
+    },
+    {
+     "term": "から",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0124,
+     "first_index_in_stripped_text": 1
+    },
+    {
+     "term": "が傷",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0124,
+     "first_index_in_stripped_text": 12
+    },
+    {
+     "term": "く。",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0124,
+     "first_index_in_stripped_text": 23
+    },
+    {
+     "term": "くつ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0124,
+     "first_index_in_stripped_text": 21
+    }
+   ],
+   "explained_share": 0.2221,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p004",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第二場 — 香草の席",
+   "speaker": "タイム",
+   "text_sha256": "acb2a384119d08a219f6b19ec9fd157c8a94ac3a26c8c0770a695b6611647fa3",
+   "bubble_area_ratio": 0.5,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.241,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "えら",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0202,
+     "first_index_in_stripped_text": 4
+    },
+    {
+     "term": "られ",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0202,
+     "first_index_in_stripped_text": 5
+    },
+    {
+     "term": "れる",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0202,
+     "first_index_in_stripped_text": 6
+    },
+    {
+     "term": "数え",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0202,
+     "first_index_in_stripped_text": 3
+    },
+    {
+     "term": "、自",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0119,
+     "first_index_in_stripped_text": 11
+    }
+   ],
+   "explained_share": 0.3846,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p005",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第二場 — 香草の席",
+   "speaker": "ミンテ",
+   "text_sha256": "e40724cc7b01ebaf0225cc66b7cadaa26bbfe3bd0b6261367c0045f6d23295e1",
+   "bubble_area_ratio": 0.3958,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.1674,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "、ま",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0094,
+     "first_index_in_stripped_text": 7
+    },
+    {
+     "term": "かせ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0094,
+     "first_index_in_stripped_text": 13
+    },
+    {
+     "term": "こと",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0094,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "す前",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0094,
+     "first_index_in_stripped_text": 4
+    },
+    {
+     "term": "ず落",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0094,
+     "first_index_in_stripped_text": 9
+    }
+   ],
+   "explained_share": 0.2808,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p006",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第二場 — 香草の席",
+   "speaker": "パセ",
+   "text_sha256": "cea4c9af7d91bc16f202f110b383ddd94e5346085ebe29652fd9fc695332feda",
+   "bubble_area_ratio": 0.6458,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.4102,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "?見",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0154,
+     "first_index_in_stripped_text": 14
+    },
+    {
+     "term": "、一",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0154,
+     "first_index_in_stripped_text": 20
+    },
+    {
+     "term": "い失",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0154,
+     "first_index_in_stripped_text": 24
+    },
+    {
+     "term": "か?",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0154,
+     "first_index_in_stripped_text": 13
+    },
+    {
+     "term": "さな",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0154,
+     "first_index_in_stripped_text": 5
+    }
+   ],
+   "explained_share": 0.1877,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p007",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第二場 — 香草の席",
+   "speaker": "フェンネ",
+   "text_sha256": "b480d99e4bb5414d2c0347b61e5098ab6dbbf2bc5131b723581e0ca3fbe10526",
+   "bubble_area_ratio": 1.0,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 1.0,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "失敗",
+     "tf": 3,
+     "idf": 2.3863,
+     "weight": 5.0079,
+     "mass_contribution": 0.0388,
+     "first_index_in_stripped_text": 0
+    },
+    {
+     "term": "(§",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 36
+    },
+    {
+     "term": "4の",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 38
+    },
+    {
+     "term": "§4",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 37
+    },
+    {
+     "term": "→失",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 28
+    }
+   ],
+   "explained_share": 0.134,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p008",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第三場 — 花の席",
+   "speaker": "ミモザ",
+   "text_sha256": "9f39fd1613b65dd3ef690f59cd78c94422a1690d243241bb2c82cf988c01caa2",
+   "bubble_area_ratio": 0.6765,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.3334,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "、測",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0161,
+     "first_index_in_stripped_text": 17
+    },
+    {
+     "term": "。そ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0161,
+     "first_index_in_stripped_text": 7
+    },
+    {
+     "term": "く、",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0161,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "じる",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0161,
+     "first_index_in_stripped_text": 5
+    },
+    {
+     "term": "たら",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0161,
+     "first_index_in_stripped_text": 2
+    }
+   ],
+   "explained_share": 0.2415,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p009",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第三場 — 花の席",
+   "speaker": "ライラ",
+   "text_sha256": "6a15da0f9ab99f60a3d573f612e727e2e065ddb138cda380e42b17aefa886a05",
+   "bubble_area_ratio": 0.7059,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.3676,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "、盛",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0168,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "うち",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0168,
+     "first_index_in_stripped_text": 20
+    },
+    {
+     "term": "くれ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0168,
+     "first_index_in_stripped_text": 6
+    },
+    {
+     "term": "ちに",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0168,
+     "first_index_in_stripped_text": 21
+    },
+    {
+     "term": "てく",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0168,
+     "first_index_in_stripped_text": 5
+    }
+   ],
+   "explained_share": 0.2285,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p010",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第三場 — 花の席",
+   "speaker": "チェリア",
+   "text_sha256": "2127cae425efbdd8f2eea29e9a0673f96c6303fec202c8d24ca3400babed6e3d",
+   "bubble_area_ratio": 1.0,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.7117,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "が飛",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 2
+    },
+    {
+     "term": "群れ",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0404,
+     "first_index_in_stripped_text": 7
+    },
+    {
+     "term": "のは",
+     "tf": 2,
+     "idf": 2.674,
+     "weight": 4.5274,
+     "mass_contribution": 0.0351,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "、学",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 22
+    },
+    {
+     "term": "、群",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 6
+    }
+   ],
+   "explained_share": 0.2297,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p011",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第三場 — 花の席",
+   "speaker": "ロザン",
+   "text_sha256": "9da72115f6d216f8dc2c72574068b742d0a3b05e98fc47f3d5f40957e009dfc4",
+   "bubble_area_ratio": 0.4118,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.1079,
+   "theta": 0.15,
+   "active": false,
+   "top_terms": [
+    {
+     "term": "、距",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0098,
+     "first_index_in_stripped_text": 2
+    },
+    {
+     "term": "る教",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0098,
+     "first_index_in_stripped_text": 8
+    },
+    {
+     "term": "を教",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0098,
+     "first_index_in_stripped_text": 5
+    },
+    {
+     "term": "師で",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0098,
+     "first_index_in_stripped_text": 10
+    },
+    {
+     "term": "棘は",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0098,
+     "first_index_in_stripped_text": 0
+    }
+   ],
+   "explained_share": 0.4541,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p012",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第三場 — 花の席",
+   "speaker": "ジャス",
+   "text_sha256": "82011935bc58e37adfcac64ea833ce0f8e6c105bde505e19bf1653c4af6b911f",
+   "bubble_area_ratio": 0.6176,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.2564,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "くな",
+     "tf": 3,
+     "idf": 3.0794,
+     "weight": 6.4626,
+     "mass_contribution": 0.0309,
+     "first_index_in_stripped_text": 3
+    },
+    {
+     "term": "、昼",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0147,
+     "first_index_in_stripped_text": 11
+    },
+    {
+     "term": "が怖",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0147,
+     "first_index_in_stripped_text": 1
+    },
+    {
+     "term": "なり",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0147,
+     "first_index_in_stripped_text": 16
+    },
+    {
+     "term": "なる",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0147,
+     "first_index_in_stripped_text": 6
+    }
+   ],
+   "explained_share": 0.3498,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p013",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第四場 — 順位",
+   "speaker": "サフラ",
+   "text_sha256": "abd3a3f29a85c2d4db0fb8e67ea14dcfa03895a8ba218145869e1b31fe6ab3c8",
+   "bubble_area_ratio": 0.8261,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.352,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "、私",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0197,
+     "first_index_in_stripped_text": 8
+    },
+    {
+     "term": "いま",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0197,
+     "first_index_in_stripped_text": 14
+    },
+    {
+     "term": "がな",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0197,
+     "first_index_in_stripped_text": 3
+    },
+    {
+     "term": "けれ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0197,
+     "first_index_in_stripped_text": 5
+    },
+    {
+     "term": "せん",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0197,
+     "first_index_in_stripped_text": 16
+    }
+   ],
+   "explained_share": 0.2798,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p014",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第四場 — 順位",
+   "speaker": "レニア・フェアリー",
+   "text_sha256": "db36754bffd03e50a5baeec68dda3af19ea28596b316047600183b8025e70807",
+   "bubble_area_ratio": 0.6522,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.1978,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "同点",
+     "tf": 2,
+     "idf": 3.0794,
+     "weight": 5.2139,
+     "mass_contribution": 0.0263,
+     "first_index_in_stripped_text": 0
+    },
+    {
+     "term": "て並",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0156,
+     "first_index_in_stripped_text": 7
+    },
+    {
+     "term": "は同",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0156,
+     "first_index_in_stripped_text": 2
+    },
+    {
+     "term": "べま",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0156,
+     "first_index_in_stripped_text": 9
+    },
+    {
+     "term": "並べ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0156,
+     "first_index_in_stripped_text": 8
+    }
+   ],
+   "explained_share": 0.4484,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  },
+  {
+   "id": "mass:p015",
+   "kind": "mass_evidence",
+   "format": "manga_mass_search/1",
+   "namespace": "gemini_candy_flash_botanicalCRN_(os: import:)",
+   "work": "datasets/teaching_corpus/banquet/long_table.md (original text of this project)",
+   "scene_title": "第四場 — 順位",
+   "speaker": "ルナ",
+   "text_sha256": "c3f60e26284965da26219ee09b41af3a514a5d690a86f7d826c6bf474261624a",
+   "bubble_area_ratio": 1.0,
+   "area_source": "stand-in from line length (no panel-layout data)",
+   "mass": 0.4959,
+   "theta": 0.15,
+   "active": true,
+   "top_terms": [
+    {
+     "term": "、順",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 14
+    },
+    {
+     "term": "ある",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 9
+    },
+    {
+     "term": "が誤",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 2
+    },
+    {
+     "term": "けな",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 19
+    },
+    {
+     "term": "つけ",
+     "tf": 1,
+     "idf": 3.0794,
+     "weight": 3.0794,
+     "mass_contribution": 0.0238,
+     "first_index_in_stripped_text": 18
+    }
+   ],
+   "explained_share": 0.24,
+   "provisional": "仮（閾値 θ=0.15 は暫定。面積比は台詞長による代用値で、作品の質を測るものではない）"
+  }
+ ]
+}

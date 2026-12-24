@@ -24,7 +24,7 @@ def texts(path):
 
 def test_slide_counts_and_footers(tmp_path):
     subprocess.run([sys.executable, str(ROOT / "tools/make_decks.py"), str(tmp_path)], check=True, capture_output=True)
-    for name, n in (("01_long_table", 12), ("02_two_silhouettes", 10), ("03_two_signatures", 8)):
+    for name, n in (("01_long_table", 12), ("02_two_silhouettes", 12), ("03_two_signatures", 8)):
         ts = texts(tmp_path / (name + ".pptx"))
         assert len(ts) == n
         assert all("草稿・署名なし" in t for t in ts)
