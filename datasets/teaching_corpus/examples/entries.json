@@ -1,0 +1,15 @@
+{
+  "ledger": {
+    "L-demo-1": {"work": "demo work (placeholder, not a real source)", "translation": "n/a", "licence": "n/a", "url": "https://example.invalid/demo", "retrieved": "2026-12-24"}
+  },
+  "entries": [
+    {"id": "ex-apoc-001", "kind": "exemplar", "genre": "apocalyptic", "form": "narration", "tradition": "christian",
+     "seed_words": ["john"], "origin": "quoted", "lenses": ["apostolic_rule"],
+     "quotes": [{"ledger_id": "L-demo-1", "span": "placeholder"}],
+     "speakers": [{"name": "Narrator", "role": "narrator"}]},
+    {"id": "fail-001", "kind": "failure", "form": "formula", "tradition": "comparative",
+     "seed_words": ["jonah", "ra"], "origin": "original",
+     "formal": {"symbols": ["S", "O"], "formula": "recall(O,S) < threshold -> mark failure"},
+     "speakers": [{"name": "Observer A", "role": "observer"}]}
+  ]
+}
