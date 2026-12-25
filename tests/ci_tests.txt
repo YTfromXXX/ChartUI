@@ -31,3 +31,6 @@ tests/backend/test_auto_play_and_analytics.py
 tests/backend/test_cure_bridge_and_nav_schema.py
 tests/backend/test_nonce_store.py
 tests/backend/test_letter_rack.py
+tests/backend/test_schema_merge.py
+tests/backend/test_fairy_spiral.py
+tests/backend/test_generate_fairy_urls.py

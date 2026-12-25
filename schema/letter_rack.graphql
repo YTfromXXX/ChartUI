@@ -1,5 +1,6 @@
 # letter rack subgraph: a side-by-side run of luna-6 and the candy route on the same query, per colour letter (S | R | B | P).
-# Stand-alone file (it is not composed into schema/apollo_book_rack.graphql; a gateway would compose them).
+# Stand-alone file that also merges into the main schema (python_vm_api/schema_merge.py): every type here starts with "Letter", every Query field with "letter",
+# and shared types (BookCategory, ChannelDoorState, SignatureVerification, FikuNodeCoord, ...) are NOT redefined here: apollo_book_rack.graphql owns them.
 # Rules: every number is a single wall-clock measurement on one machine and is isProvisional; no winner is declared and no score is computed.
 
 "One route's result."
@@ -15,7 +16,7 @@ type LetterRoute {
 }
 
 "One proposed command. Never executed by the server: it is data for the owner to read."
-type PlannedCommand {
+type LetterPlannedCommand {
   step: Int!
   command: String!               # ^(zap|compile|deploy|morph|sync|emerge) [A-Za-z0-9_ .-]{0,40}$
   executed: Boolean!             # always false
@@ -26,7 +27,7 @@ type LetterBenchmarkResult {
   colorLetter: String!           # S | R | B | P
   luna6: LetterRoute!
   candy: LetterRoute!
-  simulationPlan: [PlannedCommand!]!   # from PLAN: lines of a provider answer; empty otherwise. Simulation only.
+  simulationPlan: [LetterPlannedCommand!]!   # from PLAN: lines of a provider answer; empty otherwise. Simulation only.
   isProvisional: Boolean!        # always true
   note: String!
 }

@@ -36,6 +36,11 @@ def _route(name, answer, ms):
             "elapsedMs": ms, "hasSourceHash": backed, "sourceHash": hashlib.sha256(answer["text"].encode("utf-8")).hexdigest() if backed else None}
 
 
+def valid_command(command):
+    """True only for an allow-listed verb followed by up to three plain-word arguments (the same rule as PLAN: lines)."""
+    return isinstance(command, str) and PLAN_LINE.match("PLAN: " + command) is not None and "\n" not in command
+
+
 def plan_from(answer):
     """Only PLAN: lines whose verb is on the short allow-list and whose arguments are plain words become plan entries. Nothing is run."""
     if answer["mode"] != "provider":
