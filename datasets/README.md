@@ -10,3 +10,4 @@ Own data only. Nothing here comes from a Kaggle competition, and no key of any k
 - `title_call_plan.py`: gridnode/1-shaped, unsigned stage-plan claims and the half-beat staggered timeline; outputs in `docs/title_call/` (`python -m datasets.teaching_corpus.title_call_plan`).
 - BOOK rack: `schema/apollo_book_rack.graphql`, `python_vm_api/vm_bridge.py`, `datasets/teaching_corpus/fiku_7beats_coords.json`; plan in `docs/plans/2026-12-25_apollo_book_rack_and_bmi_vm.md` (design only: no Apollo, Unity or Next.js build here).
 - Draft sound: `title_call_midi.py` -> `docs/title_call/audio/` (four MIDI files and a cue sheet; structure verified, not listened to).
+- Unity/GUI: `unity_webgl_coords.py` -> `unity_webgl_coords.json`, `luna_rig_spec.json`; plan in `docs/plans/2026-12-25_unity_luna_and_fairy_gui.md` (no Unity project built).

@@ -1,0 +1,5506 @@
+{
+ "format": "unity-webgl-coords/1",
+ "isProvisional": true,
+ "note": "仮: all colours, coefficients and motion numbers are design proposals; the grid mapping and water's refractive index are the only fixed facts",
+ "coordinate_system": {
+  "handedness": "left (Unity)",
+  "up": "Y",
+  "units": "metres",
+  "X": "-7 + 2*cell_x (cell_x 0..7)",
+  "Z": "-5 + 2*cell_row (row 0..5)",
+  "octave_link": "cell row < 3 = high octave of the MIDI note; Luna F5/F4, Lenia A4/A3"
+ },
+ "mass_link": null,
+ "mass_link_note": "the title call has no bubble mass; script scenes carry it (see the BOOK rack)",
+ "anchors": {
+  "ルナ": "L_3_2",
+  "レニア・フェアリー": "G_6_4"
+ },
+ "palette": {
+  "A": {
+   "emission": "#00E5FF",
+   "rim": "#D4AF37",
+   "kelvin": [
+    7500,
+    9000
+   ]
+  },
+  "B": {
+   "core": "#FFB300",
+   "circuit": "#00FF9D",
+   "kelvin": [
+    2800,
+    3400
+   ]
+  },
+  "abyss": {
+   "base": "#0B3B24"
+  }
+ },
+ "shader": {
+  "luna_skin_passes": [
+   {
+    "layer": 1,
+    "name": "base_skin",
+    "sss": true,
+    "sss_radius_mm": 3.0,
+    "translucency": 0.6
+   },
+   {
+    "layer": 2,
+    "name": "water_caustics_bubbles",
+    "ior_water": 1.33,
+    "refraction_strength": 0.35,
+    "caustic_scale": 1.2,
+    "caustic_speed": 0.4,
+    "bubble_density": 0.3,
+    "ambient_particles": [
+     "bubbles",
+     "small_fish"
+    ]
+   },
+   {
+    "layer": 3,
+    "name": "gold_shell_ornament",
+    "metallic": 0.9,
+    "smoothness": 0.8,
+    "tint": "#D4AF37",
+    "pearl": "#F2EFE6"
+   }
+  ],
+  "lenia_emission_layers": [
+   {
+    "layer": 1,
+    "name": "amber_core",
+    "color": "#FFB300",
+    "intensity": 1.5
+   },
+   {
+    "layer": 2,
+    "name": "circuit_lines",
+    "color": "#00FF9D",
+    "intensity": 2.0,
+    "pulse_sync": "beat"
+   }
+  ],
+  "abyss_layer": {
+   "base": "#0B3B24",
+   "glow_nodes": 3,
+   "node_layout": "triangle",
+   "node_uv": [
+    [
+     0.5,
+     0.58
+    ],
+    [
+     0.46,
+     0.5
+    ],
+    [
+     0.54,
+     0.5
+    ]
+   ]
+  }
+ },
+ "skin_triggers": [
+  {
+   "film_beat": 7,
+   "skin": 1,
+   "view": "outside observer",
+   "shader_switch": "abyss_layer.node_0"
+  },
+  {
+   "film_beat": 8,
+   "skin": 2,
+   "view": "signing hand",
+   "shader_switch": "abyss_layer.node_1"
+  },
+  {
+   "film_beat": 9,
+   "skin": 3,
+   "view": "ledger page",
+   "shader_switch": "abyss_layer.node_2"
+  }
+ ],
+ "skin_triggers_note": "film beats are the 19-beat skeleton of the film, not the seven title-call beats",
+ "total_s": 63.147,
+ "beats": [
+  {
+   "beat": 1,
+   "shape": "LINE",
+   "bpm": 90,
+   "start_s": 0.0,
+   "length_s": 10.667,
+   "kelvin": {
+    "A": 7500,
+    "B": 3400
+   },
+   "rgb": {
+    "A": [
+     230,
+     235,
+     255
+    ],
+    "B": [
+     255,
+     190,
+     135
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_0_0",
+     "position": {
+      "x": -7.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_0",
+     "position": {
+      "x": -5.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_1",
+     "position": {
+      "x": -5.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_1",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_3",
+     "position": {
+      "x": -3.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_3",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_2",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_3",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.375,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7500
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_4",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_4_4",
+     "position": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_5",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_4",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_5",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_3",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.5,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3400
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "shape": "CIRCLE",
+   "bpm": 98,
+   "start_s": 10.667,
+   "length_s": 9.796,
+   "kelvin": {
+    "A": 7750,
+    "B": 3300
+   },
+   "rgb": {
+    "A": [
+     225,
+     232,
+     255
+    ],
+    "B": [
+     255,
+     187,
+     129
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_7_2",
+     "position": {
+      "x": 7.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_7_3",
+     "position": {
+      "x": 7.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_7_4",
+     "position": {
+      "x": 7.0,
+      "y": 1.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_5",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_5",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_5",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_5",
+     "position": {
+      "x": -3.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_4",
+     "position": {
+      "x": -5.0,
+      "y": 1.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_0_3",
+     "position": {
+      "x": -7.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_0_2",
+     "position": {
+      "x": -7.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.4083,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 7750
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_0_1",
+     "position": {
+      "x": -7.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_1",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_0",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_4_0",
+     "position": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_0",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_1",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_1",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.6333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3300
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "shape": "CROSS",
+   "bpm": 107,
+   "start_s": 20.463,
+   "length_s": 8.972,
+   "kelvin": {
+    "A": 8000,
+    "B": 3200
+   },
+   "rgb": {
+    "A": [
+     221,
+     230,
+     255
+    ],
+    "B": [
+     255,
+     184,
+     123
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_0_2",
+     "position": {
+      "x": -7.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_2",
+     "position": {
+      "x": -5.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_1",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_3",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_2",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_3",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_2",
+     "position": {
+      "x": 3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.4458,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8000
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_4",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_2",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_4_4",
+     "position": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_5",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_2",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_4_5",
+     "position": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.7833,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3200
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "shape": "TRIANGLE",
+   "bpm": 115,
+   "start_s": 29.435,
+   "length_s": 8.348,
+   "kelvin": {
+    "A": 8250,
+    "B": 3100
+   },
+   "rgb": {
+    "A": [
+     218,
+     228,
+     255
+    ],
+    "B": [
+     255,
+     180,
+     117
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_1",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_2",
+     "position": {
+      "x": 3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_7_5",
+     "position": {
+      "x": 7.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_6_5",
+     "position": {
+      "x": 5.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_5",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_5",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_5",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.4792,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8250
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_5",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_5",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_0_5",
+     "position": {
+      "x": -7.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_4",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_3",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_4_0",
+     "position": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 1.9167,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3100
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "shape": "SPIRAL",
+   "bpm": 123,
+   "start_s": 37.782,
+   "length_s": 7.805,
+   "kelvin": {
+    "A": 8500,
+    "B": 3000
+   },
+   "rgb": {
+    "A": [
+     215,
+     226,
+     255
+    ],
+    "B": [
+     255,
+     177,
+     110
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_2",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_3",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_3",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_3",
+     "position": {
+      "x": -3.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_2",
+     "position": {
+      "x": 3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_4",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_4",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.5125,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8500
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_3",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_2",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_1",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_5",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_5",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_0_3",
+     "position": {
+      "x": -7.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.05,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 3000
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "shape": "KNOT",
+   "bpm": 132,
+   "start_s": 45.587,
+   "length_s": 7.273,
+   "kelvin": {
+    "A": 8750,
+    "B": 2900
+   },
+   "rgb": {
+    "A": [
+     212,
+     224,
+     255
+    ],
+    "B": [
+     255,
+     174,
+     103
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_2",
+     "position": {
+      "x": 3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_7_3",
+     "position": {
+      "x": 7.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_4",
+     "position": {
+      "x": 3.0,
+      "y": 1.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_3",
+     "position": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_3",
+     "position": {
+      "x": -1.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_1",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_0",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.55,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 8750
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_0",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_1",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_4",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_4",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_3",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_2",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.2,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2900
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "shape": "MOUNTAIN",
+   "bpm": 140,
+   "start_s": 52.86,
+   "length_s": 10.286,
+   "kelvin": {
+    "A": 9000,
+    "B": 2800
+   },
+   "rgb": {
+    "A": [
+     210,
+     223,
+     255
+    ],
+    "B": [
+     255,
+     170,
+     95
+    ]
+   },
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_0",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -5.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.0
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "セージ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_1",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.05
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "バジリカ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_3_1",
+     "position": {
+      "x": -1.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.1
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "タイム",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_5_1",
+     "position": {
+      "x": 3.0,
+      "y": 2.0,
+      "z": -3.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.15
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "ディル",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_2",
+     "position": {
+      "x": -5.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.2
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "シナ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_2",
+     "position": {
+      "x": -3.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.25
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "サフラ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_4_2",
+     "position": {
+      "x": 1.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.3
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "パセ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_6_2",
+     "position": {
+      "x": 5.0,
+      "y": 2.0,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 2.0,
+      "amp_y": 0.5,
+      "range_y": [
+       1.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.35
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "フェンネ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_1_3",
+     "position": {
+      "x": -5.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.4
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "ミンテ",
+     "side": "A",
+     "anchor": false,
+     "cell": "L_2_3",
+     "position": {
+      "x": -3.0,
+      "y": 1.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.0,
+      "amp_y": 0.5,
+      "range_y": [
+       0.5,
+       1.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.45
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "ルナ",
+     "side": "A",
+     "anchor": true,
+     "cell": "L_3_2",
+     "position": {
+      "x": -1.0,
+      "y": 1.5,
+      "z": -1.0
+     },
+     "motion": {
+      "kind": "float_sine",
+      "center_y": 1.5,
+      "amp_y": 1.0,
+      "range_y": [
+       0.5,
+       2.5
+      ],
+      "freq_hz": 0.5833,
+      "phase_turns": 0.5
+     },
+     "emission_hex": "#00E5FF",
+     "kelvin": 9000
+    },
+    {
+     "seat": "ミモザ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_3",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "ライラ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_3",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "オレンジェ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_6_3",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 1.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "チェリア",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_1_4",
+     "position": {
+      "x": -5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "アプリ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_2_4",
+     "position": {
+      "x": -3.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "ヴィオ",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_3_4",
+     "position": {
+      "x": -1.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "ロザン",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_5_4",
+     "position": {
+      "x": 3.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "ジャス",
+     "side": "B",
+     "anchor": false,
+     "cell": "G_7_4",
+     "position": {
+      "x": 7.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 0.8,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "side": "B",
+     "anchor": true,
+     "cell": "G_6_4",
+     "position": {
+      "x": 5.0,
+      "y": 0.0,
+      "z": 3.0
+     },
+     "motion": {
+      "kind": "beat_pulse",
+      "base_y": 0.0,
+      "peak_y": 1.2,
+      "pulse_hz": 2.3333,
+      "decay": "exponential"
+     },
+     "emission_hex": "#FFB300",
+     "kelvin": 2800
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "beat": 1,
+   "seat": "ローズ・マリン",
+   "kind": "light_on",
+   "start_s": 0.0,
+   "end_s": 0.0,
+   "from": null,
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "セージ",
+   "kind": "light_on",
+   "start_s": 0.333,
+   "end_s": 0.333,
+   "from": null,
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "バジリカ",
+   "kind": "light_on",
+   "start_s": 0.667,
+   "end_s": 0.667,
+   "from": null,
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "タイム",
+   "kind": "light_on",
+   "start_s": 1.0,
+   "end_s": 1.0,
+   "from": null,
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ディル",
+   "kind": "light_on",
+   "start_s": 1.333,
+   "end_s": 1.333,
+   "from": null,
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "シナ",
+   "kind": "light_on",
+   "start_s": 1.667,
+   "end_s": 1.667,
+   "from": null,
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "サフラ",
+   "kind": "light_on",
+   "start_s": 2.0,
+   "end_s": 2.0,
+   "from": null,
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "パセ",
+   "kind": "light_on",
+   "start_s": 2.333,
+   "end_s": 2.333,
+   "from": null,
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "フェンネ",
+   "kind": "light_on",
+   "start_s": 2.667,
+   "end_s": 2.667,
+   "from": null,
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ミンテ",
+   "kind": "light_on",
+   "start_s": 3.0,
+   "end_s": 3.0,
+   "from": null,
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ミモザ",
+   "kind": "light_on",
+   "start_s": 3.333,
+   "end_s": 3.333,
+   "from": null,
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ライラ",
+   "kind": "light_on",
+   "start_s": 3.667,
+   "end_s": 3.667,
+   "from": null,
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "オレンジェ",
+   "kind": "light_on",
+   "start_s": 4.0,
+   "end_s": 4.0,
+   "from": null,
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "チェリア",
+   "kind": "light_on",
+   "start_s": 4.333,
+   "end_s": 4.333,
+   "from": null,
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "アプリ",
+   "kind": "light_on",
+   "start_s": 4.667,
+   "end_s": 4.667,
+   "from": null,
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ヴィオ",
+   "kind": "light_on",
+   "start_s": 5.0,
+   "end_s": 5.0,
+   "from": null,
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ロザン",
+   "kind": "light_on",
+   "start_s": 5.333,
+   "end_s": 5.333,
+   "from": null,
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 1,
+   "seat": "ジャス",
+   "kind": "light_on",
+   "start_s": 5.667,
+   "end_s": 5.667,
+   "from": null,
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 10.667,
+   "end_s": 13.116,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 10.973,
+   "end_s": 13.422,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 11.279,
+   "end_s": 13.728,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 11.585,
+   "end_s": 14.034,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "アプリ",
+   "kind": "move",
+   "start_s": 11.891,
+   "end_s": 14.34,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 12.198,
+   "end_s": 14.647,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 12.504,
+   "end_s": 14.953,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 12.81,
+   "end_s": 15.259,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 13.116,
+   "end_s": 15.565,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 13.422,
+   "end_s": 15.871,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 13.728,
+   "end_s": 16.177,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 14.034,
+   "end_s": 16.483,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 14.34,
+   "end_s": 16.789,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 14.647,
+   "end_s": 17.096,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 14.953,
+   "end_s": 17.402,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 15.259,
+   "end_s": 17.708,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 15.565,
+   "end_s": 18.014,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 2,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 15.871,
+   "end_s": 18.32,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 20.463,
+   "end_s": 22.706,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 20.743,
+   "end_s": 22.986,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 21.024,
+   "end_s": 23.267,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 21.304,
+   "end_s": 23.547,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 21.584,
+   "end_s": 23.827,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 21.865,
+   "end_s": 24.108,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 22.145,
+   "end_s": 24.388,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 22.426,
+   "end_s": 24.669,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 22.706,
+   "end_s": 24.949,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 22.986,
+   "end_s": 25.229,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 23.267,
+   "end_s": 25.51,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 23.547,
+   "end_s": 25.79,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 23.827,
+   "end_s": 26.07,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "アプリ",
+   "kind": "move",
+   "start_s": 24.108,
+   "end_s": 26.351,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 24.388,
+   "end_s": 26.631,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 24.669,
+   "end_s": 26.912,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 24.949,
+   "end_s": 27.192,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 3,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 25.229,
+   "end_s": 27.472,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 29.435,
+   "end_s": 31.522,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 29.696,
+   "end_s": 31.783,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 29.957,
+   "end_s": 32.044,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 30.218,
+   "end_s": 32.305,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 30.478,
+   "end_s": 32.565,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 30.739,
+   "end_s": 32.826,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "アプリ",
+   "kind": "move",
+   "start_s": 31.0,
+   "end_s": 33.087,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 31.261,
+   "end_s": 33.348,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 31.522,
+   "end_s": 33.609,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 31.783,
+   "end_s": 33.87,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 32.044,
+   "end_s": 34.131,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 32.305,
+   "end_s": 34.392,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 32.565,
+   "end_s": 34.652,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 32.826,
+   "end_s": 34.913,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 33.087,
+   "end_s": 35.174,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 33.348,
+   "end_s": 35.435,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 33.609,
+   "end_s": 35.696,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 4,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 33.87,
+   "end_s": 35.957,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 37.782,
+   "end_s": 39.733,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 38.026,
+   "end_s": 39.977,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 38.27,
+   "end_s": 40.221,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 38.514,
+   "end_s": 40.465,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 38.758,
+   "end_s": 40.709,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 39.002,
+   "end_s": 40.953,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 39.245,
+   "end_s": 41.197,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 39.489,
+   "end_s": 41.441,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 39.733,
+   "end_s": 41.684,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 39.977,
+   "end_s": 41.928,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "アプリ",
+   "kind": "move",
+   "start_s": 40.221,
+   "end_s": 42.172,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 40.465,
+   "end_s": 42.416,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 40.709,
+   "end_s": 42.66,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 40.953,
+   "end_s": 42.904,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 41.197,
+   "end_s": 43.148,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 41.441,
+   "end_s": 43.392,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 41.684,
+   "end_s": 43.636,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 5,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 41.928,
+   "end_s": 43.88,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 45.587,
+   "end_s": 47.405,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 45.814,
+   "end_s": 47.632,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 46.042,
+   "end_s": 47.86,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 46.269,
+   "end_s": 48.087,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "アプリ",
+   "kind": "move",
+   "start_s": 46.496,
+   "end_s": 48.314,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 46.723,
+   "end_s": 48.542,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 46.951,
+   "end_s": 48.769,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 47.178,
+   "end_s": 48.996,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 47.405,
+   "end_s": 49.223,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 47.632,
+   "end_s": 49.451,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 47.86,
+   "end_s": 49.678,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 48.087,
+   "end_s": 49.905,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 5.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 48.314,
+   "end_s": 50.132,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 48.542,
+   "end_s": 50.36,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 48.769,
+   "end_s": 50.587,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 48.996,
+   "end_s": 50.814,
+   "from": {
+    "x": -7.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 49.223,
+   "end_s": 51.042,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 6,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 49.451,
+   "end_s": 51.269,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ジャス",
+   "kind": "move",
+   "start_s": 52.86,
+   "end_s": 54.574,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ディル",
+   "kind": "move",
+   "start_s": 53.074,
+   "end_s": 54.789,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ロザン",
+   "kind": "move",
+   "start_s": 53.289,
+   "end_s": 55.003,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "パセ",
+   "kind": "move",
+   "start_s": 53.503,
+   "end_s": 55.217,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "start_s": 53.717,
+   "end_s": 55.431,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "バジリカ",
+   "kind": "move",
+   "start_s": 53.931,
+   "end_s": 55.646,
+   "from": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "サフラ",
+   "kind": "move",
+   "start_s": 54.146,
+   "end_s": 55.86,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ミモザ",
+   "kind": "move",
+   "start_s": 54.36,
+   "end_s": 56.074,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "セージ",
+   "kind": "move",
+   "start_s": 54.574,
+   "end_s": 56.289,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "フェンネ",
+   "kind": "move",
+   "start_s": 54.789,
+   "end_s": 56.503,
+   "from": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ミンテ",
+   "kind": "move",
+   "start_s": 55.003,
+   "end_s": 56.717,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": -5.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "タイム",
+   "kind": "move",
+   "start_s": 55.217,
+   "end_s": 56.931,
+   "from": {
+    "x": 7.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "シナ",
+   "kind": "move",
+   "start_s": 55.431,
+   "end_s": 57.146,
+   "from": {
+    "x": 1.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -3.0,
+    "y": 0.0,
+    "z": -1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "start_s": 55.646,
+   "end_s": 57.36,
+   "from": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "チェリア",
+   "kind": "move",
+   "start_s": 55.86,
+   "end_s": 57.574,
+   "from": {
+    "x": -1.0,
+    "y": 0.0,
+    "z": 3.0
+   },
+   "to": {
+    "x": -5.0,
+    "y": 0.0,
+    "z": 3.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "ライラ",
+   "kind": "move",
+   "start_s": 56.074,
+   "end_s": 57.789,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": -3.0
+   },
+   "to": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  },
+  {
+   "beat": 7,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "start_s": 56.289,
+   "end_s": 58.003,
+   "from": {
+    "x": 3.0,
+    "y": 0.0,
+    "z": 1.0
+   },
+   "to": {
+    "x": 5.0,
+    "y": 0.0,
+    "z": 1.0
+   }
+  }
+ ],
+ "cues": [
+  {
+   "beat": 3,
+   "kind": "title_char",
+   "text": "一",
+   "at_s": 20.463
+  },
+  {
+   "beat": 4,
+   "kind": "title_char",
+   "text": "文",
+   "at_s": 29.435
+  },
+  {
+   "beat": 5,
+   "kind": "title_char",
+   "text": "字",
+   "at_s": 37.782
+  },
+  {
+   "beat": 6,
+   "kind": "title_char",
+   "text": "の",
+   "at_s": 45.587
+  },
+  {
+   "beat": 7,
+   "kind": "title_char",
+   "text": "差",
+   "at_s": 52.86
+  },
+  {
+   "beat": 7,
+   "kind": "subtitle",
+   "text": "The Second Table",
+   "at_s": 59.717
+  }
+ ]
+}

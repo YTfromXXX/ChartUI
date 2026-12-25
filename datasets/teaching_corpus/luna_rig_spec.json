@@ -1,0 +1,18 @@
+{
+  "format": "luna-rig-spec/1",
+  "isProvisional": true,
+  "note": "Design proposal for a 3D model of the character Luna. No model, mesh or texture exists in this repository; names are suggestions.",
+  "bones": {
+    "trunk_head": ["spine_root", "spine_chest", "head"],
+    "fin_ears_crown": ["ear_fin_L", "ear_fin_R", "crown_front", "crown_back"],
+    "arms_hands": ["upper_arm_L", "upper_arm_R", "forearm_L", "forearm_R", "hand_L", "hand_R"],
+    "hair_waist": ["hair_root", "hair_mid", "hair_tip", "waist_ornament"],
+    "legs_swim": ["swim_leg_L", "swim_leg_R"]
+  },
+  "skin_passes": [
+    {"layer": 1, "name": "base_skin", "summary": "translucent deep-blue skin with subsurface scattering"},
+    {"layer": 2, "name": "water_caustics_bubbles", "summary": "caustic light, refraction, drifting bubbles and small fish as environment particles"},
+    {"layer": 3, "name": "gold_shell_ornament", "summary": "metallic PBR gold, shell and pearl ornaments"}
+  ],
+  "viewpoints_link": "the three skin passes are the camera/shader targets of the film's three viewpoints (outside observer, signing hand, ledger page)"
+}

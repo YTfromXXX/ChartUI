@@ -111,7 +111,7 @@ def test_subtitle_tick_is_two_bars_before_the_end(parsed):
 
 def test_pitches_stay_on_the_white_keys_and_ranges(parsed):
     _, _, tr = parsed
-    white = {0, 2, 4, 5, 7, 9, 11}
+    white = {0, 2, 4, 5, 7, 9, 11}          # F lydian and A natural minor use the same seven pitch classes
     for idx, ch in ((2, 0), (3, 1)):
         ns = notes(tr[idx])
         assert ns and all(n[2] == ch and n[3] % 12 in white and 36 <= n[3] <= 96 and 1 <= n[4] <= 127 for n in ns)
@@ -128,7 +128,7 @@ def test_drum_build_and_final_silence(parsed):
 
 def test_regeneration_matches_committed_files(tmp_path):
     tm.write_all(tmp_path)
-    for name in ("title_call_draft_all.mid", "title_call_luna.mid", "title_call_lenia.mid", "title_call_click.mid", "cue_sheet.csv"):
+    for name in ("title_call_draft_all.mid", "title_call_luna.mid", "title_call_lenia.mid", "title_call_click.mid", "title_call_luna_sparser_3p5.mid", "cue_sheet.csv"):
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes(), name
     rows = list(csv.DictReader(open(OUT / "cue_sheet.csv", encoding="utf-8")))
     assert [r["text"] for r in rows if r["kind"] == "title_char"] == list("一文字の差")
@@ -136,5 +136,35 @@ def test_regeneration_matches_committed_files(tmp_path):
 
 
 def test_stems_share_the_conductor():
-    for name, names in (("title_call_luna.mid", ["CONDUCTOR", "LUNA"]), ("title_call_lenia.mid", ["CONDUCTOR", "LENIA", "LENIA DRUMS"]), ("title_call_click.mid", ["CONDUCTOR", "CLICK"])):
+    for name, names in (("title_call_luna.mid", ["CONDUCTOR", "LUNA"]), ("title_call_lenia.mid", ["CONDUCTOR", "LENIA", "LENIA DRUMS"]), ("title_call_click.mid", ["CONDUCTOR", "CLICK"]), ("title_call_luna_sparser_3p5.mid", ["CONDUCTOR", "LUNA"])):
         assert [t["name"] for t in parse(OUT / name)[2]] == names
+
+
+def _seat_note_count(**kw):
+    t = tm.build_tracks(**kw)[0]
+    return len(t["luna"].notes) - 14                       # minus 7 pads and 7 anchor pings
+
+
+def test_luna_is_thinned_by_the_stated_rule_and_density_is_reported():
+    full, thin = _seat_note_count(luna_thin=False), _seat_note_count()
+    assert full == 70 and thin == 41 and abs(thin / full - 0.586) < 0.001      # the 3.0-cell rule gives 59%, not 40-50%
+    assert _seat_note_count(thin_distance=3.5) == 35                            # 50.0%: the alternate file
+    assert _seat_note_count(thin_distance=4.0) == 27                            # 38.6%
+
+
+def test_luna_kept_notes_obey_the_rule_and_b_is_accented():
+    import math
+    plan = tp.build()
+    t, _, _, g = tm.build_tracks(plan)
+    kept = {n[0] for n in t["luna"].notes if n[1] - n[0] <= 480 and n[3] % 12 != 5}   # exclude pads/pings roughly
+    ev = [e for e in plan["events"] if e["seat"] in tm.HERB]
+    for e in ev:
+        tk = tm._tick(g, e["beat"], e["start_beat"])
+        fx, fy = (int(v) for v in e["from"].split("_")[1:]) if e["from"] else (0, 0)
+        tx, ty = (int(v) for v in e["to"].split("_")[1:])
+        far = e["from"] is not None and math.dist((fx, fy), (tx, ty)) >= 3.0
+        even_head = tk % 1920 == 0 and (tk // 1920 + 1) % 2 == 0
+        if far or even_head:
+            assert any(n[0] == tk for n in t["luna"].notes)
+    ping = [n for n in t["luna"].notes if n[3] % 12 == 11 and n[2] == 0]
+    assert ping and max(n[4] for n in ping) >= 64                            # B notes carry the accent

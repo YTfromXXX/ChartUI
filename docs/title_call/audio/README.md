@@ -5,7 +5,8 @@ Placeholder material for timing and mood. It is notes only: no samples, no recor
 | File | Contents |
 |---|---|
 | `title_call_draft_all.mid` | all five tracks together |
-| `title_call_luna.mid` | conductor + LUNA (IDM-leaning) |
+| `title_call_luna.mid` | conductor + LUNA (IDM-leaning, thinned: 3.0-cell rule) |
+| `title_call_luna_sparser_3p5.mid` | the same with a 3.5-cell rule (alternate, sparser) |
 | `title_call_lenia.mid` | conductor + LENIA (EDM-leaning) + LENIA DRUMS |
 | `title_call_click.mid` | conductor + CLICK |
 | `cue_sheet.csv` | beat starts, title characters 一・文・字・の・差 and the subtitle, with seconds and ticks |
@@ -14,8 +15,8 @@ Format: Standard MIDI File type 1, 480 ticks per quarter, 4/4, one tempo event p
 
 ## How the notes are made
 - **CLICK** (GM drum channel 10): low wood block on quarters, high wood block on bar starts (120 clicks, 30 accents), a soft claves tick at each of the 107 seat-move starts, cowbell on each title character (beats 3-7), crash on the subtitle cue (two bars before the end).
-- **LUNA** (channel 1, electric piano): one note per silhouette-A seat move, pitch from the cell column (D dorian), octave from the cell row; a long pad whose degree follows the beat number; a soft ping for the fixed anchor L_3_2. Note lengths alternate between an eighth and a quarter by beat, so the pattern is uneven on purpose.
-- **LENIA** (channel 2, saw lead): one note per silhouette-B seat move (A natural minor, the same white keys as D dorian, so both sit together); an A2 pedal for the anchor G_6_4.
+- **LUNA** (channel 1, electric piano), revised 2026-12-25: scale changed from D dorian to **F lydian** (F G A B C D E, white keys; the raised fourth B is accented and is the ping of the fixed anchor L_3_2). A silhouette-A move sounds only if it is **3.0 cells or longer, or starts on the head of an even-numbered bar**. Result: 41 of the previous 70 seat notes (59%), not the 40-50% aimed at. The alternate file uses 3.5 cells: 35 notes (50.0%); 4.0 cells would give 27 (38.6%). A long pad follows the beat number. Pitch comes from the cell column, octave from the row; lengths alternate eighth/quarter by beat.
+- **LENIA** (channel 2, saw lead): one note per silhouette-B seat move (A natural minor, the same white keys as F lydian, so both sit together); an A2 pedal for the anchor G_6_4.
 - **LENIA DRUMS**: beat 2 kick on bar starts; beat 3 four on the floor; beat 4 off-beat hats; beat 5 claps on 2 and 4; beat 6 snare roll in its last bar; beat 7 only the final crash.
 - Same-pitch notes never overlap on a channel (an earlier note is cut where the next begins).
 

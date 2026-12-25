@@ -4,10 +4,11 @@ Tracks (format 1, 480 ticks per quarter, 4/4, one tempo event per beat following
   conductor  tempo, time signature, markers (BEAT n SHAPE, TITLE_CHAR n, SUBTITLE)
   CLICK      GM drum channel 10: low wood block (77) on quarters, high wood block (76) on bar starts, claves (75, soft) at every
              seat-move start, cowbell (56) on title characters, crash (49) on the subtitle cue
-  LUNA       channel 1, electric piano: IDM-leaning. Notes come from the silhouette-A seats' move starts (D dorian, degree = cell x,
-             octave from cell y), plus a long pad whose degree follows the beat number and a soft ping for the fixed anchor L_3_2
+  LUNA       channel 1, electric piano: IDM-leaning, thinned. Notes come from the silhouette-A seats' moves of 3.0 cells or more, or moves that
+             start on the head of an even-numbered bar (F lydian, degree = cell x, octave from cell y; the raised fourth, B, is accented),
+             plus a long pad whose degree follows the beat number and a ping on B for the fixed anchor L_3_2 (x = 3 is the B degree)
   LENIA      channel 2, saw lead: EDM-leaning. Notes come from the silhouette-B seats' move starts (A natural minor, same white keys as
-             D dorian so both sit together), plus an A2 pedal for the fixed anchor G_6_4
+             F lydian so both sit together), plus an A2 pedal for the fixed anchor G_6_4
   LENIA DRUMS GM drum channel 10: the build is kick on bar starts (beat 2), four on the floor (beat 3), off-beat hats (4), claps on 2 and 4 (5),
              a snare roll in the last bar of beat 6, and silence in the 2-bar hold of beat 7 except the final crash on the subtitle
 This is placeholder material for timing and mood, not a finished score. Notes only; nothing here is a recording or a sample.
@@ -20,8 +21,10 @@ from . import mentesearch_main as msm
 from . import title_call_plan as tp
 
 PPQ = 480
-DORIAN_D = [0, 2, 3, 5, 7, 9, 10, 12]      # semitones above D
-MINOR_A = [0, 2, 3, 5, 7, 8, 10, 12]       # semitones above A
+LYDIAN_F = [0, 2, 4, 6, 7, 9, 11, 12]      # F lydian, semitones above F (white keys; the raised fourth is B)
+MINOR_A = [0, 2, 3, 5, 7, 8, 10, 12]       # A natural minor, semitones above A (same white keys as F lydian)
+THIN_DISTANCE = 3.0                         # LUNA keeps a move only if it is this many cells or longer, or starts on an even bar head
+import math
 HERB, FLOWER = (set(x) for x in msm.seats())
 HERB.discard("ルナ")
 FLOWER.discard("レニア・フェアリー")
@@ -95,7 +98,8 @@ def _tick(g, beat, beat_pos):
     return g[beat - 1]["tick"] + int(round(beat_pos * PPQ))
 
 
-def build_tracks(plan=None):
+def build_tracks(plan=None, luna_thin=True, thin_distance=None):
+    thin_distance = THIN_DISTANCE if thin_distance is None else thin_distance
     plan = plan or tp.build()
     g, end = _plan_geometry(plan)
     cond = Track("CONDUCTOR")
@@ -117,17 +121,22 @@ def build_tracks(plan=None):
         _, x, y = dest.split("_")
         x, y = int(x), int(y)
         if e["seat"] in HERB:
-            beat_idx = e["beat"]
-            pitch = 62 + 12 * (1 if y < 3 else 0) + DORIAN_D[x]            # D4 or D5 base
-            luna.note(tk, PPQ // 2 if beat_idx % 2 else PPQ, 0, pitch, 62 + 3 * (x % 5))
+            fx, fy = (int(v) for v in e["from"].split("_")[1:]) if e["from"] else (x, y)
+            far = math.dist((fx, fy), (x, y)) >= thin_distance
+            bar_no = tk // (4 * PPQ) + 1
+            even_head = tk % (4 * PPQ) == 0 and bar_no % 2 == 0
+            if not luna_thin or far or even_head:
+                pitch = 65 + 12 * (1 if y < 3 else 0) + LYDIAN_F[x]            # F4 or F5 base
+                vel = 62 + 3 * (x % 5) + (12 if x == 3 else 0)                  # x = 3 is B, the lydian raised fourth: accented
+                luna.note(tk, PPQ // 2 if e["beat"] % 2 else PPQ, 0, pitch, vel)
         elif e["seat"] in FLOWER:
             pitch = 45 + 12 * (1 + (1 if y < 3 else 0)) + MINOR_A[x]       # A3 or A4 base
             lenia.note(tk, PPQ // 2, 1, pitch, 70 + 4 * (x % 5))
         if e["kind"] == "move":
             click.note(tk, 30, 9, 75, 40)
     for r in g:                      # pads, pedals and anchor pings
-        luna.note(r["tick"], r["ticks"], 0, 50 + DORIAN_D[(r["beat"] - 1) % 7], 48)          # D3 + degree
-        luna.note(r["tick"], PPQ, 0, 62 + DORIAN_D[3], 52)                                    # anchor L_3_2 ping (x = 3)
+        luna.note(r["tick"], r["ticks"], 0, 53 + LYDIAN_F[(r["beat"] - 1) % 7], 48)          # F3 + degree
+        luna.note(r["tick"], PPQ, 0, 65 + LYDIAN_F[3], 64)                                    # anchor L_3_2 ping on B4 (x = 3)
         lenia.note(r["tick"], r["ticks"], 1, 45, 55)                                          # A2 pedal, anchor G_6_4
     for r in g:                      # drums by beat number
         b, bars = r["beat"], r["bars"]
@@ -172,6 +181,8 @@ def write_all(out_dir, plan=None):
         "title_call_lenia.mid": [t["conductor"], t["lenia"], t["drums"]],
         "title_call_click.mid": [t["conductor"], t["click"]],
     }
+    t35 = build_tracks(plan, thin_distance=3.5)[0]        # alternate: the 3.0 rule keeps 59% of Luna's seat notes, 3.5 keeps 50%
+    files["title_call_luna_sparser_3p5.mid"] = [t35["conductor"], t35["luna"]]
     for name, tr in files.items():
         (out / name).write_bytes(smf(tr))
     with open(out / "cue_sheet.csv", "w", newline="", encoding="utf-8") as f:
