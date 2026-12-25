@@ -1,0 +1,2575 @@
+{
+ "format": "fiku-7beats-coords/1",
+ "grid": "8x6 gridnode/1 cells",
+ "anchors": {
+  "ルナ": "L_3_2",
+  "レニア・フェアリー": "G_6_4"
+ },
+ "bpm_ramp": "proposal from the project notes (90 -> 140)",
+ "total_s": 63.147,
+ "isProvisional": true,
+ "claims_are": "unsigned stage-plan bodies; public stage blinder; not player claims",
+ "beats": [
+  {
+   "beat": 1,
+   "shape": "LINE",
+   "bpm": 90,
+   "bars": 4,
+   "start_s": 0.0,
+   "length_s": 10.667,
+   "arrangement_root": "d8f500347161e7d4491d31ce66ad14fcd22017b7adafa521ab9f993793dda353",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_0_0",
+     "x": 0,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_1_0",
+     "x": 1,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_1_1",
+     "x": 1,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_2_1",
+     "x": 2,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_2_3",
+     "x": 2,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_3_3",
+     "x": 3,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_4_2",
+     "x": 4,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_4_3",
+     "x": 4,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_5_4",
+     "x": 5,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_4_4",
+     "x": 4,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_6_5",
+     "x": 6,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_7_4",
+     "x": 7,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_7_5",
+     "x": 7,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_7_3",
+     "x": 7,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 2,
+   "shape": "CIRCLE",
+   "bpm": 98,
+   "bars": 4,
+   "start_s": 10.667,
+   "length_s": 9.796,
+   "arrangement_root": "cdbd582d56a9b064aecf26f58e63a1e1964a5767b90d191830c9129ae55788d1",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_7_2",
+     "x": 7,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_7_3",
+     "x": 7,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_7_4",
+     "x": 7,
+     "y": 4,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_5_5",
+     "x": 5,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_4_5",
+     "x": 4,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_3_5",
+     "x": 3,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_2_5",
+     "x": 2,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_1_4",
+     "x": 1,
+     "y": 4,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_0_3",
+     "x": 0,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_0_2",
+     "x": 0,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_0_1",
+     "x": 0,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_1_1",
+     "x": 1,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_2_0",
+     "x": 2,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_4_0",
+     "x": 4,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_5_0",
+     "x": 5,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_6_1",
+     "x": 6,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_7_1",
+     "x": 7,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 3,
+   "shape": "CROSS",
+   "bpm": 107,
+   "bars": 4,
+   "start_s": 20.463,
+   "length_s": 8.972,
+   "arrangement_root": "1257764f8dc5eedc9e3d5a8dd393f0b4badb37fa250039532b5359017eb1b815",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_0_2",
+     "x": 0,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_1_2",
+     "x": 1,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_4_1",
+     "x": 4,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_3_3",
+     "x": 3,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_4_2",
+     "x": 4,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_4_3",
+     "x": 4,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_5_2",
+     "x": 5,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_3_4",
+     "x": 3,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_6_2",
+     "x": 6,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_4_4",
+     "x": 4,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_3_5",
+     "x": 3,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_7_2",
+     "x": 7,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_4_5",
+     "x": 4,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 4,
+   "shape": "TRIANGLE",
+   "bpm": 115,
+   "bars": 4,
+   "start_s": 29.435,
+   "length_s": 8.348,
+   "arrangement_root": "d85e2a71feba8ed4605352a98448bea85bff2358becefe5fcc3e926460fef297",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_4_1",
+     "x": 4,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_5_2",
+     "x": 5,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_7_5",
+     "x": 7,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_6_5",
+     "x": 6,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_5_5",
+     "x": 5,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_4_5",
+     "x": 4,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_3_5",
+     "x": 3,
+     "y": 5,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_2_5",
+     "x": 2,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_1_5",
+     "x": 1,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_0_5",
+     "x": 0,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_1_4",
+     "x": 1,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_2_3",
+     "x": 2,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_4_0",
+     "x": 4,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 5,
+   "shape": "SPIRAL",
+   "bpm": 123,
+   "bars": 4,
+   "start_s": 37.782,
+   "length_s": 7.805,
+   "arrangement_root": "2baf5e8e3236f0c9bd6c018976e3448f11c61ede0bd5576b3b58df751cef7226",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_4_2",
+     "x": 4,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_4_3",
+     "x": 4,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_3_3",
+     "x": 3,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_2_3",
+     "x": 2,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_5_2",
+     "x": 5,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_5_4",
+     "x": 5,
+     "y": 4,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_3_4",
+     "x": 3,
+     "y": 4,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_1_3",
+     "x": 1,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_1_2",
+     "x": 1,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_5_1",
+     "x": 5,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_5_5",
+     "x": 5,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_3_5",
+     "x": 3,
+     "y": 5,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_0_3",
+     "x": 0,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 6,
+   "shape": "KNOT",
+   "bpm": 132,
+   "bars": 4,
+   "start_s": 45.587,
+   "length_s": 7.273,
+   "arrangement_root": "f90314b3e3bd9c5f48abeeb480ec91872eb15bcafa923242ac7393a832d46642",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_5_2",
+     "x": 5,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_7_3",
+     "x": 7,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_5_4",
+     "x": 5,
+     "y": 4,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_4_3",
+     "x": 4,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_3_3",
+     "x": 3,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_2_1",
+     "x": 2,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_2_0",
+     "x": 2,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_5_0",
+     "x": 5,
+     "y": 0,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_5_1",
+     "x": 5,
+     "y": 1,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_3_4",
+     "x": 3,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_2_4",
+     "x": 2,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_1_3",
+     "x": 1,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_1_2",
+     "x": 1,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  },
+  {
+   "beat": 7,
+   "shape": "MOUNTAIN",
+   "bpm": 140,
+   "bars": 6,
+   "start_s": 52.86,
+   "length_s": 10.286,
+   "arrangement_root": "f194110d726cd51d99e1f7754c59bcc069dfa618227fbb006ef74095f206f2db",
+   "seats": [
+    {
+     "seat": "ローズ・マリン",
+     "cell": "L_3_0",
+     "x": 3,
+     "y": 0,
+     "color": "P"
+    },
+    {
+     "seat": "セージ",
+     "cell": "L_2_1",
+     "x": 2,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "バジリカ",
+     "cell": "L_3_1",
+     "x": 3,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "タイム",
+     "cell": "L_5_1",
+     "x": 5,
+     "y": 1,
+     "color": "P"
+    },
+    {
+     "seat": "ディル",
+     "cell": "L_1_2",
+     "x": 1,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "シナ",
+     "cell": "L_2_2",
+     "x": 2,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "サフラ",
+     "cell": "L_4_2",
+     "x": 4,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "パセ",
+     "cell": "L_6_2",
+     "x": 6,
+     "y": 2,
+     "color": "P"
+    },
+    {
+     "seat": "フェンネ",
+     "cell": "L_1_3",
+     "x": 1,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ミンテ",
+     "cell": "L_2_3",
+     "x": 2,
+     "y": 3,
+     "color": "P"
+    },
+    {
+     "seat": "ミモザ",
+     "cell": "G_3_3",
+     "x": 3,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "ライラ",
+     "cell": "G_5_3",
+     "x": 5,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "オレンジェ",
+     "cell": "G_6_3",
+     "x": 6,
+     "y": 3,
+     "color": "S"
+    },
+    {
+     "seat": "チェリア",
+     "cell": "G_1_4",
+     "x": 1,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "アプリ",
+     "cell": "G_2_4",
+     "x": 2,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ヴィオ",
+     "cell": "G_3_4",
+     "x": 3,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ロザン",
+     "cell": "G_5_4",
+     "x": 5,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ジャス",
+     "cell": "G_7_4",
+     "x": 7,
+     "y": 4,
+     "color": "S"
+    },
+    {
+     "seat": "ルナ",
+     "cell": "L_3_2",
+     "x": 3,
+     "y": 2,
+     "color": "S"
+    },
+    {
+     "seat": "レニア・フェアリー",
+     "cell": "G_6_4",
+     "x": 6,
+     "y": 4,
+     "color": "S"
+    }
+   ]
+  }
+ ],
+ "events": [
+  {
+   "beat": 1,
+   "seat": "ローズ・マリン",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_0_0",
+   "start_beat": 0.0,
+   "start_s": 0.0,
+   "end_s": 0.0
+  },
+  {
+   "beat": 1,
+   "seat": "セージ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_1_0",
+   "start_beat": 0.5,
+   "start_s": 0.333,
+   "end_s": 0.333
+  },
+  {
+   "beat": 1,
+   "seat": "バジリカ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_1_1",
+   "start_beat": 1.0,
+   "start_s": 0.667,
+   "end_s": 0.667
+  },
+  {
+   "beat": 1,
+   "seat": "タイム",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_2_1",
+   "start_beat": 1.5,
+   "start_s": 1.0,
+   "end_s": 1.0
+  },
+  {
+   "beat": 1,
+   "seat": "ディル",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_2_2",
+   "start_beat": 2.0,
+   "start_s": 1.333,
+   "end_s": 1.333
+  },
+  {
+   "beat": 1,
+   "seat": "シナ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_3_1",
+   "start_beat": 2.5,
+   "start_s": 1.667,
+   "end_s": 1.667
+  },
+  {
+   "beat": 1,
+   "seat": "サフラ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_2_3",
+   "start_beat": 3.0,
+   "start_s": 2.0,
+   "end_s": 2.0
+  },
+  {
+   "beat": 1,
+   "seat": "パセ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_3_3",
+   "start_beat": 3.5,
+   "start_s": 2.333,
+   "end_s": 2.333
+  },
+  {
+   "beat": 1,
+   "seat": "フェンネ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_4_2",
+   "start_beat": 4.0,
+   "start_s": 2.667,
+   "end_s": 2.667
+  },
+  {
+   "beat": 1,
+   "seat": "ミンテ",
+   "kind": "light_on",
+   "from": null,
+   "to": "L_4_3",
+   "start_beat": 4.5,
+   "start_s": 3.0,
+   "end_s": 3.0
+  },
+  {
+   "beat": 1,
+   "seat": "ミモザ",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_5_3",
+   "start_beat": 5.0,
+   "start_s": 3.333,
+   "end_s": 3.333
+  },
+  {
+   "beat": 1,
+   "seat": "ライラ",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_5_4",
+   "start_beat": 5.5,
+   "start_s": 3.667,
+   "end_s": 3.667
+  },
+  {
+   "beat": 1,
+   "seat": "オレンジェ",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_4_4",
+   "start_beat": 6.0,
+   "start_s": 4.0,
+   "end_s": 4.0
+  },
+  {
+   "beat": 1,
+   "seat": "チェリア",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_6_3",
+   "start_beat": 6.5,
+   "start_s": 4.333,
+   "end_s": 4.333
+  },
+  {
+   "beat": 1,
+   "seat": "アプリ",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_6_5",
+   "start_beat": 7.0,
+   "start_s": 4.667,
+   "end_s": 4.667
+  },
+  {
+   "beat": 1,
+   "seat": "ヴィオ",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_7_4",
+   "start_beat": 7.5,
+   "start_s": 5.0,
+   "end_s": 5.0
+  },
+  {
+   "beat": 1,
+   "seat": "ロザン",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_7_5",
+   "start_beat": 8.0,
+   "start_s": 5.333,
+   "end_s": 5.333
+  },
+  {
+   "beat": 1,
+   "seat": "ジャス",
+   "kind": "light_on",
+   "from": null,
+   "to": "G_7_3",
+   "start_beat": 8.5,
+   "start_s": 5.667,
+   "end_s": 5.667
+  },
+  {
+   "beat": 2,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_0_0",
+   "to": "L_7_2",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 10.667,
+   "end_s": 13.116,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_7_3",
+   "to": "G_7_1",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 10.973,
+   "end_s": 13.422,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_1_0",
+   "to": "L_7_3",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 11.279,
+   "end_s": 13.728,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_1_1",
+   "to": "L_7_4",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 11.585,
+   "end_s": 14.034,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "アプリ",
+   "kind": "move",
+   "from": "G_6_5",
+   "to": "G_4_0",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 11.891,
+   "end_s": 14.34,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_5_3",
+   "to": "G_0_1",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 12.198,
+   "end_s": 14.647,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_2_1",
+   "to": "L_5_5",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 12.504,
+   "end_s": 14.953,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_5_4",
+   "to": "G_1_1",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 12.81,
+   "end_s": 15.259,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_4_4",
+   "to": "G_2_0",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 13.116,
+   "end_s": 15.565,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_7_4",
+   "to": "G_5_0",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 13.422,
+   "end_s": 15.871,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_6_3",
+   "to": "G_3_0",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 13.728,
+   "end_s": 16.177,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_4_2",
+   "to": "L_0_3",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 14.034,
+   "end_s": 16.483,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_4_3",
+   "to": "L_0_2",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 14.34,
+   "end_s": 16.789,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_7_5",
+   "to": "G_6_1",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 14.647,
+   "end_s": 17.096,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_3_1",
+   "to": "L_3_5",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 14.953,
+   "end_s": 17.402,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_2_2",
+   "to": "L_4_5",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 15.259,
+   "end_s": 17.708,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_3_3",
+   "to": "L_1_4",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 15.565,
+   "end_s": 18.014,
+   "path": "line"
+  },
+  {
+   "beat": 2,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_2_3",
+   "to": "L_2_5",
+   "start_beat": 8.5,
+   "end_beat": 12.5,
+   "start_s": 15.871,
+   "end_s": 18.32,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_7_2",
+   "to": "L_0_2",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 20.463,
+   "end_s": 22.706,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_7_4",
+   "to": "L_1_2",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 20.743,
+   "end_s": 22.986,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_0_1",
+   "to": "G_5_3",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 21.024,
+   "end_s": 23.267,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_5_0",
+   "to": "G_3_5",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 21.304,
+   "end_s": 23.547,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_4_5",
+   "to": "L_2_2",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 21.584,
+   "end_s": 23.827,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_7_1",
+   "to": "G_4_5",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 21.865,
+   "end_s": 24.108,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_7_3",
+   "to": "L_3_0",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 22.145,
+   "end_s": 24.388,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_0_2",
+   "to": "L_5_2",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 22.426,
+   "end_s": 24.669,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_2_0",
+   "to": "G_6_2",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 22.706,
+   "end_s": 24.949,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_5_5",
+   "to": "L_3_1",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 22.986,
+   "end_s": 25.229,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_3_5",
+   "to": "L_4_1",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 23.267,
+   "end_s": 25.51,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_3_0",
+   "to": "G_4_4",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 23.547,
+   "end_s": 25.79,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_0_3",
+   "to": "L_4_3",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 23.827,
+   "end_s": 26.07,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "アプリ",
+   "kind": "move",
+   "from": "G_4_0",
+   "to": "G_6_3",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 24.108,
+   "end_s": 26.351,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_1_4",
+   "to": "L_4_2",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 24.388,
+   "end_s": 26.631,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_1_1",
+   "to": "G_3_4",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 24.669,
+   "end_s": 26.912,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_2_5",
+   "to": "L_3_3",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 24.949,
+   "end_s": 27.192,
+   "path": "line"
+  },
+  {
+   "beat": 3,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_6_1",
+   "to": "G_7_2",
+   "start_beat": 8.5,
+   "end_beat": 12.5,
+   "start_s": 25.229,
+   "end_s": 27.472,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_6_2",
+   "to": "G_0_5",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 29.435,
+   "end_s": 31.522,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_4_1",
+   "to": "L_7_5",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 29.696,
+   "end_s": 31.783,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_4_5",
+   "to": "G_4_0",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 29.957,
+   "end_s": 32.044,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_2_2",
+   "to": "L_6_3",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 30.218,
+   "end_s": 32.305,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_3_1",
+   "to": "L_5_3",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 30.478,
+   "end_s": 32.565,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_7_2",
+   "to": "G_3_1",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 30.739,
+   "end_s": 32.826,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "アプリ",
+   "kind": "move",
+   "from": "G_6_3",
+   "to": "G_2_3",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 31.0,
+   "end_s": 33.087,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_1_2",
+   "to": "L_5_2",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 31.261,
+   "end_s": 33.348,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_3_3",
+   "to": "L_6_5",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 31.522,
+   "end_s": 33.609,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_5_3",
+   "to": "G_2_5",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 31.783,
+   "end_s": 33.87,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_5_2",
+   "to": "L_3_5",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 32.044,
+   "end_s": 34.131,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_0_2",
+   "to": "L_3_0",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 32.305,
+   "end_s": 34.392,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_4_2",
+   "to": "L_5_5",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 32.565,
+   "end_s": 34.652,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_3_5",
+   "to": "G_2_2",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 32.826,
+   "end_s": 34.913,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_4_4",
+   "to": "G_1_4",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 33.087,
+   "end_s": 35.174,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_3_4",
+   "to": "G_1_5",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 33.348,
+   "end_s": 35.435,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_4_3",
+   "to": "L_4_5",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 33.609,
+   "end_s": 35.696,
+   "path": "line"
+  },
+  {
+   "beat": 4,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_3_0",
+   "to": "L_4_1",
+   "start_beat": 8.5,
+   "end_beat": 12.5,
+   "start_s": 33.87,
+   "end_s": 35.957,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_3_0",
+   "to": "L_4_2",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 37.782,
+   "end_s": 39.733,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_0_5",
+   "to": "G_3_0",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 38.026,
+   "end_s": 39.977,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_3_5",
+   "to": "L_3_4",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 38.27,
+   "end_s": 40.221,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_3_1",
+   "to": "G_3_5",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 38.514,
+   "end_s": 40.465,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_7_5",
+   "to": "L_3_1",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 38.758,
+   "end_s": 40.709,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_4_0",
+   "to": "G_0_3",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 39.002,
+   "end_s": 40.953,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_1_4",
+   "to": "G_5_1",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 39.245,
+   "end_s": 41.197,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_5_5",
+   "to": "L_5_3",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 39.489,
+   "end_s": 41.441,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_2_2",
+   "to": "G_5_5",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 39.733,
+   "end_s": 41.684,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_6_3",
+   "to": "L_2_2",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 39.977,
+   "end_s": 41.928,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "アプリ",
+   "kind": "move",
+   "from": "G_2_3",
+   "to": "G_6_3",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 40.221,
+   "end_s": 42.172,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_6_5",
+   "to": "L_5_2",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 40.465,
+   "end_s": 42.416,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_5_3",
+   "to": "L_2_3",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 40.709,
+   "end_s": 42.66,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_1_5",
+   "to": "G_1_2",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 40.953,
+   "end_s": 42.904,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_5_2",
+   "to": "L_3_3",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 41.197,
+   "end_s": 43.148,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_2_5",
+   "to": "G_1_3",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 41.441,
+   "end_s": 43.392,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_4_1",
+   "to": "L_4_3",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 41.684,
+   "end_s": 43.636,
+   "path": "line"
+  },
+  {
+   "beat": 5,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_4_5",
+   "to": "L_5_4",
+   "start_beat": 8.5,
+   "end_beat": 12.5,
+   "start_s": 41.928,
+   "end_s": 43.88,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_2_3",
+   "to": "L_7_3",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 45.587,
+   "end_s": 47.405,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_5_4",
+   "to": "L_2_0",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 45.814,
+   "end_s": 47.632,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_1_3",
+   "to": "G_5_0",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 46.042,
+   "end_s": 47.86,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_5_5",
+   "to": "G_1_3",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 46.269,
+   "end_s": 48.087,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "アプリ",
+   "kind": "move",
+   "from": "G_6_3",
+   "to": "G_2_4",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 46.496,
+   "end_s": 48.314,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_1_2",
+   "to": "G_5_1",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 46.723,
+   "end_s": 48.542,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_3_4",
+   "to": "L_3_0",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 46.951,
+   "end_s": 48.769,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_3_0",
+   "to": "G_5_3",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 47.178,
+   "end_s": 48.996,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_5_1",
+   "to": "G_3_4",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 47.405,
+   "end_s": 49.223,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_2_2",
+   "to": "L_5_4",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 47.632,
+   "end_s": 49.451,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_5_3",
+   "to": "L_2_1",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 47.86,
+   "end_s": 49.678,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_3_5",
+   "to": "G_1_2",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 48.087,
+   "end_s": 49.905,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_3_3",
+   "to": "L_6_3",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 48.314,
+   "end_s": 50.132,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_5_2",
+   "to": "L_3_3",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 48.542,
+   "end_s": 50.36,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_3_1",
+   "to": "L_4_3",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 48.769,
+   "end_s": 50.587,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_0_3",
+   "to": "G_2_2",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 48.996,
+   "end_s": 50.814,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_4_3",
+   "to": "L_5_2",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 49.223,
+   "end_s": 51.042,
+   "path": "line"
+  },
+  {
+   "beat": 6,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_4_2",
+   "to": "L_3_1",
+   "start_beat": 8.5,
+   "end_beat": 12.5,
+   "start_s": 49.451,
+   "end_s": 51.269,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ジャス",
+   "kind": "move",
+   "from": "G_2_2",
+   "to": "G_7_4",
+   "start_beat": 0.0,
+   "end_beat": 4.0,
+   "start_s": 52.86,
+   "end_s": 54.574,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ディル",
+   "kind": "move",
+   "from": "L_5_4",
+   "to": "L_1_2",
+   "start_beat": 0.5,
+   "end_beat": 4.5,
+   "start_s": 53.074,
+   "end_s": 54.789,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ロザン",
+   "kind": "move",
+   "from": "G_1_2",
+   "to": "G_5_4",
+   "start_beat": 1.0,
+   "end_beat": 5.0,
+   "start_s": 53.289,
+   "end_s": 55.003,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "パセ",
+   "kind": "move",
+   "from": "L_2_1",
+   "to": "L_6_2",
+   "start_beat": 1.5,
+   "end_beat": 5.5,
+   "start_s": 53.503,
+   "end_s": 55.217,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ローズ・マリン",
+   "kind": "move",
+   "from": "L_3_1",
+   "to": "L_3_0",
+   "start_beat": 2.0,
+   "end_beat": 6.0,
+   "start_s": 53.717,
+   "end_s": 55.431,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "バジリカ",
+   "kind": "move",
+   "from": "L_6_3",
+   "to": "L_3_1",
+   "start_beat": 2.5,
+   "end_beat": 6.5,
+   "start_s": 53.931,
+   "end_s": 55.646,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "サフラ",
+   "kind": "move",
+   "from": "L_3_3",
+   "to": "L_4_2",
+   "start_beat": 3.0,
+   "end_beat": 7.0,
+   "start_s": 54.146,
+   "end_s": 55.86,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ミモザ",
+   "kind": "move",
+   "from": "G_5_0",
+   "to": "G_3_3",
+   "start_beat": 3.5,
+   "end_beat": 7.5,
+   "start_s": 54.36,
+   "end_s": 56.074,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "セージ",
+   "kind": "move",
+   "from": "L_5_2",
+   "to": "L_2_1",
+   "start_beat": 4.0,
+   "end_beat": 8.0,
+   "start_s": 54.574,
+   "end_s": 56.289,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "フェンネ",
+   "kind": "move",
+   "from": "L_2_0",
+   "to": "L_1_3",
+   "start_beat": 4.5,
+   "end_beat": 8.5,
+   "start_s": 54.789,
+   "end_s": 56.503,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ミンテ",
+   "kind": "move",
+   "from": "L_3_0",
+   "to": "L_2_3",
+   "start_beat": 5.0,
+   "end_beat": 9.0,
+   "start_s": 55.003,
+   "end_s": 56.717,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "タイム",
+   "kind": "move",
+   "from": "L_7_3",
+   "to": "L_5_1",
+   "start_beat": 5.5,
+   "end_beat": 9.5,
+   "start_s": 55.217,
+   "end_s": 56.931,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "シナ",
+   "kind": "move",
+   "from": "L_4_3",
+   "to": "L_2_2",
+   "start_beat": 6.0,
+   "end_beat": 10.0,
+   "start_s": 55.431,
+   "end_s": 57.146,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ヴィオ",
+   "kind": "move",
+   "from": "G_1_3",
+   "to": "G_3_4",
+   "start_beat": 6.5,
+   "end_beat": 10.5,
+   "start_s": 55.646,
+   "end_s": 57.36,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "チェリア",
+   "kind": "move",
+   "from": "G_3_4",
+   "to": "G_1_4",
+   "start_beat": 7.0,
+   "end_beat": 11.0,
+   "start_s": 55.86,
+   "end_s": 57.574,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "ライラ",
+   "kind": "move",
+   "from": "G_5_1",
+   "to": "G_5_3",
+   "start_beat": 7.5,
+   "end_beat": 11.5,
+   "start_s": 56.074,
+   "end_s": 57.789,
+   "path": "line"
+  },
+  {
+   "beat": 7,
+   "seat": "オレンジェ",
+   "kind": "move",
+   "from": "G_5_3",
+   "to": "G_6_3",
+   "start_beat": 8.0,
+   "end_beat": 12.0,
+   "start_s": 56.289,
+   "end_s": 58.003,
+   "path": "line"
+  }
+ ],
+ "cues": [
+  {
+   "beat": 3,
+   "kind": "title_char",
+   "text": "一",
+   "at_s": 20.463
+  },
+  {
+   "beat": 4,
+   "kind": "title_char",
+   "text": "文",
+   "at_s": 29.435
+  },
+  {
+   "beat": 5,
+   "kind": "title_char",
+   "text": "字",
+   "at_s": 37.782
+  },
+  {
+   "beat": 6,
+   "kind": "title_char",
+   "text": "の",
+   "at_s": 45.587
+  },
+  {
+   "beat": 7,
+   "kind": "title_char",
+   "text": "差",
+   "at_s": 52.86
+  },
+  {
+   "beat": 7,
+   "kind": "subtitle",
+   "text": "The Second Table",
+   "at_s": 59.717
+  }
+ ]
+}

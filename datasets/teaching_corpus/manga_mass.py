@@ -100,6 +100,7 @@ class MangaMassSearch:
                 "scene_title": title, "persona_count": len(active), "active_personas": active,
                 "total_mass": round(sum(p["mass"] for p in ps), 4),
                 "mass_A_to_B": "%.3f : %.3f" % (ma / tot, mb / tot) if tot else None,
+                "mass_share_A": round(ma / all_m, 4) if all_m else 0.0, "mass_share_B": round(mb / all_m, 4) if all_m else 0.0,
                 "unsided_mass_share": round(1 - tot / all_m, 4) if all_m else 0.0,   # mass of speakers that belong to neither silhouette (e.g. the researchers)
                 "panels": len(ps), "theta": self.theta,
                 "provisional": "仮（閾値 θ=%s は暫定）" % self.theta,
