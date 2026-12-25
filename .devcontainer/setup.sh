@@ -2,6 +2,9 @@
 # Runs once after the Codespace / dev container is created. No key is read or written here.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# a project venv: Codespaces' default python may install to the user site, which `python -I` (used by the CLI tests) ignores
+[ -d .venv ] || python3 -m venv .venv
+. .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements-ci.txt
 # private signing keys live only here and are git-ignored; they are made by the signer, on their own machine or container
@@ -11,6 +14,7 @@ if [ -f frontend_next_spec/package.json ]; then
   (cd frontend_next_spec && npm ci --no-audit --no-fund && npx tsc --noEmit -p .)
 fi
 python -m pytest -q -p no:cacheprovider $(grep -v '^#' tests/ci_tests.txt)
+echo "(next shells: run  . .venv/bin/activate  first)"
 echo "ready: offline luna-6 works with no key."
 echo "Local stack check (two terminals):"
 echo "  1) python python_vm_api/local_graphql_server.py            # port 8000, loopback only"
