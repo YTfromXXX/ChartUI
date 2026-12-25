@@ -30,5 +30,5 @@ Offline, deterministic, no model: matches the question to the closest play line 
 
 ## 5. Next decisions
 1. Whether to attach `SUPERGENESIS-xlv/COMMUNICATE` so I can place these files there.
-2. A tiny local GraphQL endpoint for luna-6 (so the toggle has something to call), yes or no.
+2. (Done 2026-12-25) the local luna-6 GraphQL endpoint `python_vm_api/local_graphql_server.py` (port 8000, loopback only) and its end-to-end test; see `docs/plans/2026-12-25_repo_transfer_checklist.md`.
 3. Your first two signatures (run in the Codespace terminal or locally); share only public keys and `verify` output.

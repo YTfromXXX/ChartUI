@@ -32,6 +32,10 @@ query RingOptIn($in: BmiTelemetryInput!) {
   bmiPresentation(input: $in, baseBpm: 98) { panelWeight massThreshold bpm storedRaw isProvisional }
 }
 
+query Luna6Ask($q: String!) {
+  luna6(query: $q) { text footer mode network noSource }
+}
+
 subscription StreamBeats($i: Int!) {
   streamFikuBeat(beatIndex: $i) { beatIndex shape bpm titleChar subtitle }
 }

@@ -10,7 +10,14 @@ chmod 700 keys
 if [ -f frontend_next_spec/package.json ]; then
   (cd frontend_next_spec && npm ci --no-audit --no-fund && npx tsc --noEmit -p .)
 fi
-python -m pytest -q tests/backend/test_luna6_and_chair.py tests/backend/test_book_rack_integration.py
-echo "ready: offline luna-6 works with no key. For the double signature run (inside this container):"
+python -m pytest -q tests/backend/test_luna6_and_chair.py tests/backend/test_book_rack_integration.py tests/backend/test_local_graphql_endpoint.py
+echo "ready: offline luna-6 works with no key."
+echo "Local stack check (two terminals):"
+echo "  1) python python_vm_api/local_graphql_server.py            # port 8000, loopback only"
+echo "     curl -s http://127.0.0.1:8000/health"
+echo "     curl -s -X POST http://127.0.0.1:8000/graphql -H 'content-type: application/json' -d '{\"query\":\"{ overlayRing { value label } }\"}'"
+echo "     (cd frontend_next_spec && npx tsx scripts/e2e.ts http://127.0.0.1:8000/graphql)   # front-end layer against the live endpoint"
+echo "  2) the .next UI on port 3000 (needs the front-end layer merged into the root app): curl -sI http://127.0.0.1:3000"
+echo "For the double signature run (inside this container):"
 echo "  python tools/whitepaper_cli.py keygen --out keys/role_author.sigkey   # prints the PUBLIC key only"
 echo "  python tools/whitepaper_cli.py verify --bundle docs/papers/genesis_mesh_whitepaper_draft.bundle.json"

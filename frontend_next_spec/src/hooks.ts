@@ -1,8 +1,8 @@
 import { gql, useQuery, useSubscription } from "@apollo/client";
 import type { BmiTelemetryInput } from "./generated/schema-types";
 import {
-  PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT,
-  type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
+  LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT,
+  type Luna6AskResult, type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
   type StreamBeatsResult, type TitleCallBeatResult,
 } from "./generated/operations";
 
@@ -17,3 +17,6 @@ export function useOverlayRing(consent: boolean, input?: Omit<BmiTelemetryInput,
   const optIn = useQuery<RingOptInResult, { in: BmiTelemetryInput }>(gql(RING_OPT_IN), { skip: !consent, variables: { in: { consent: true, ...input } } });
   return consent ? { ...optIn, ring: optIn.data?.overlayRing } : { ...demo, ring: demo.data?.overlayRing };
 }
+
+/** luna-6 search: offline answer from the local endpoint. Nothing is sent until the viewer types a question. */
+export const useLuna6Ask = (q: string) => useQuery<Luna6AskResult, { q: string }>(gql(LUNA6_ASK), { variables: { q }, skip: q.trim() === "" });

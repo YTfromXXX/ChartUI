@@ -5,7 +5,8 @@
   "description": "Client layer spec for the BOOK rack GraphQL schema (types, Apollo hooks, Bootstrap two-pane components). Not a running app.",
   "scripts": {
     "gen": "python ../tools/gen_ts_types.py",
-    "typecheck": "tsc --noEmit -p ."
+    "typecheck": "tsc --noEmit -p .",
+    "e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {
     "@apollo/client": "^3.13.8",
@@ -19,6 +20,7 @@
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.2"
   }
 }

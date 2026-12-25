@@ -4,6 +4,7 @@ import { makeClient } from "../client";
 import type { ChairMode } from "../constants";
 import { useOverlayRing, usePackageOverview, useSignatureBadges } from "../hooks";
 import { KeyPairSlot } from "./KeyPairSlot";
+import { Luna6Search } from "./Luna6Search";
 import { ModeToggle } from "./ModeToggle";
 import { RingGauge } from "./RingGauge";
 import { Sig2Badge } from "./Sig2Badge";
@@ -30,6 +31,7 @@ function Inner({ mode, onMode }: { mode: ChairMode; onMode: (m: ChairMode) => vo
           </div>
         </div>
       </div>
+      {mode === "luna6" && <Luna6Search />}
       {pkg.error && <div className="alert alert-danger">{pkg.error.message}</div>}
       {pkg.data && <TwoPaneViewer items={pkg.data.bookRack} />}
     </div>

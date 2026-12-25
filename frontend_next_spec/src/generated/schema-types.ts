@@ -85,6 +85,14 @@ export interface BmiTelemetryInput {
   hrvRmssdMs?: number | null;
 }
 
+export interface Luna6Answer {
+  text: string;
+  footer: string;
+  mode: string;
+  network: boolean;
+  noSource: boolean;
+}
+
 export interface BmiPresentation {
   panelWeight: number;
   massThreshold: number;

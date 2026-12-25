@@ -13,6 +13,19 @@ SDL = (ROOT / "schema/apollo_book_rack.graphql").read_text(encoding="utf-8")
 SAMPLE_QUERIES = (ROOT / "python_vm_api/sample_queries.graphql").read_text(encoding="utf-8")
 
 
+_LUNA = None
+
+
+def luna6_answer(query):
+    global _LUNA
+    if _LUNA is None:
+        from datasets.teaching_corpus.luna6_offline_engine import Luna6
+        _LUNA = Luna6()
+    r = _LUNA.answer(query)
+    return {"text": r["text"], "footer": r["footer"], "mode": "luna-6", "network": False,
+            "noSource": r["facts"]["line"] is None and r["facts"]["beat"] is None}
+
+
 def make_schema():
     schema = build_schema(SDL)
     q = schema.query_type.fields
@@ -20,6 +33,7 @@ def make_schema():
     q["fikuBeat"].resolve = lambda root, info, beatIndex: vb.fiku_beat(beatIndex)
     q["bmiPresentation"].resolve = lambda root, info, input, baseBpm=90: vb.bmi_presentation(input, baseBpm)
     q["overlayRing"].resolve = lambda root, info, input=None: vb.overlay_ring(input)
+    q["luna6"].resolve = lambda root, info, query: luna6_answer(query)
 
     async def stream(root, info, beatIndex):
         for frame in vb.stream_fiku_beat(beatIndex):

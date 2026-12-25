@@ -7,3 +7,4 @@ export * from "./components/KeyPairSlot";
 export * from "./components/RingGauge";
 export * from "./components/ModeToggle";
 export * from "./components/TwoPaneViewer";
+export * from "./components/Luna6Search";

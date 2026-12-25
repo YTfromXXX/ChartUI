@@ -95,6 +95,18 @@ export const RING_OPT_IN = `query RingOptIn($in: BmiTelemetryInput!) {
 export type RingOptInResult = { overlayRing: { value: number; label: string; note: string }; bmiPresentation: { panelWeight: number; massThreshold: number; bpm: number; storedRaw: boolean; isProvisional: boolean } };
 export type RingOptInVariables = { in: BmiTelemetryInput };
 
+export const LUNA6_ASK = `query Luna6Ask($q: String!) {
+  luna6(query: $q) {
+    text
+    footer
+    mode
+    network
+    noSource
+  }
+}`;
+export type Luna6AskResult = { luna6: { text: string; footer: string; mode: string; network: boolean; noSource: boolean } };
+export type Luna6AskVariables = { q: string };
+
 export const STREAM_BEATS = `subscription StreamBeats($i: Int!) {
   streamFikuBeat(beatIndex: $i) {
     beatIndex
@@ -107,4 +119,4 @@ export const STREAM_BEATS = `subscription StreamBeats($i: Int!) {
 export type StreamBeatsResult = { streamFikuBeat: { beatIndex: number; shape: string; bpm: number; titleChar: string | null; subtitle: string | null } };
 export type StreamBeatsVariables = { i: number };
 
-export const OPERATION_NAMES = ["PackageOverview", "TitleCallBeat", "SignatureBadges", "RingDemo", "RingOptIn", "StreamBeats"] as const;
+export const OPERATION_NAMES = ["PackageOverview", "TitleCallBeat", "SignatureBadges", "RingDemo", "RingOptIn", "Luna6Ask", "StreamBeats"] as const;

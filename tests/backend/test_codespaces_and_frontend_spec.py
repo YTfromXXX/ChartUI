@@ -53,7 +53,7 @@ def test_types_cover_every_schema_name_and_operation():
     ops = (ROOT / "frontend_next_spec/src/generated/operations.ts").read_text(encoding="utf-8")
     doc = graphql.parse((ROOT / "python_vm_api/sample_queries.graphql").read_text(encoding="utf-8"))
     names = [d.name.value for d in doc.definitions]
-    assert len(names) == 6 and all("export type %sResult" % n in ops for n in names)
+    assert len(names) == 7 and all("export type %sResult" % n in ops for n in names)
     assert graphql.validate(sch, doc) == []
 
 
@@ -61,7 +61,7 @@ def test_footer_constant_matches_python_and_hooks_use_generated_operations():
     from datasets.teaching_corpus import luna6_offline_engine as l6
     assert 'LUNA6_FOOTER = "%s"' % l6.FOOTER in (ROOT / "frontend_next_spec/src/constants.ts").read_text(encoding="utf-8")
     hooks = (ROOT / "frontend_next_spec/src/hooks.ts").read_text(encoding="utf-8")
-    for c in ("PACKAGE_OVERVIEW", "SIGNATURE_BADGES", "TITLE_CALL_BEAT", "STREAM_BEATS", "RING_DEMO", "RING_OPT_IN"):
+    for c in ("PACKAGE_OVERVIEW", "SIGNATURE_BADGES", "TITLE_CALL_BEAT", "STREAM_BEATS", "RING_DEMO", "RING_OPT_IN", "LUNA6_ASK"):
         assert c in hooks
 
 
