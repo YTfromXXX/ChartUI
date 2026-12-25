@@ -71,6 +71,8 @@ type BookRackItem {
   silhouetteRatio: SilhouetteRatio
   fikuGridCoords: [FikuNodeCoord!]!
   signatureStatus: SignatureVerification!
+  "Public key ids (16 hex) of the distinct valid signers; empty when unsigned. Never a private key."
+  signerKeyIds: [String!]!
   sourcePath: String!
   assets: [BookAsset!]!
 }

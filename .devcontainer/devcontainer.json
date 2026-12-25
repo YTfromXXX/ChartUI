@@ -1,0 +1,24 @@
+{
+  "name": "ChartUI / Genesis Mesh (Python 3.12 + Node 22)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "containerEnv": {
+    "PYTHONPATH": "${containerWorkspaceFolder}",
+    "CHARTUI_OFFLINE_MODE": "luna-6-allowed"
+  },
+  "secrets": {
+    "PAID_CHAIR_API_KEY": {
+      "description": "Optional. Key of a paid model the chair may call. Leave it empty to run only the offline luna-6 mode. Never put a key in the repository, in a file or in chat."
+    }
+  },
+  "forwardPorts": [3000, 8000],
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "dbaeumer.vscode-eslint", "graphql.vscode-graphql"],
+      "settings": { "python.defaultInterpreterPath": "/usr/local/bin/python" }
+    }
+  }
+}

@@ -235,3 +235,7 @@ local/
 desktop/sonnet/local/
 UpDoll/local/
 *.sigkey
+
+# signing keys and local installs
+keys/
+frontend_next_spec/node_modules/

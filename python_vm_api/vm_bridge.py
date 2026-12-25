@@ -73,7 +73,7 @@ def book_rack(category=None, min_mass=None):
         "id": "paper:genesis-mesh-whitepaper-0.1", "category": "WHITEPAPER", "title": bundle["title"],
         "titlePersonaPair": "(%s) : (0)" % bundle["title"], "bubbleMass": None, "isProvisional": True, "provisionalNote": PROV_NOTE,
         "silhouetteRatio": None, "fikuGridCoords": [], "signatureStatus": signature_status(bundle),
-        "sourcePath": str(BUNDLE.relative_to(ROOT))}]
+        "signerKeyIds": wp.status(bundle)["signers"], "sourcePath": str(BUNDLE.relative_to(ROOT))}]
     items += _scene_items("banquet") + _scene_items("second")
     items.append({
         "id": "film:title-call", "category": "DRAMA_FILM", "title": "タイトルコール七拍(第1拍の配置)",
@@ -86,6 +86,7 @@ def book_rack(category=None, min_mass=None):
         "silhouetteRatio": None, "fikuGridCoords": [], "signatureStatus": "NOT_APPLICABLE", "sourcePath": "docs/decks", "assets": assets()})
     for i in items:
         i.setdefault("assets", [])
+        i.setdefault("signerKeyIds", [])
     out = [i for i in items if category in (None, i["category"])]
     if min_mass is not None:
         out = [i for i in out if i["bubbleMass"] is not None and i["bubbleMass"] >= min_mass]

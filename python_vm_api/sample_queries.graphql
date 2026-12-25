@@ -20,7 +20,7 @@ query TitleCallBeat($i: Int!) {
 }
 
 query SignatureBadges {
-  bookRack(category: WHITEPAPER) { id title signatureStatus isProvisional }
+  bookRack(category: WHITEPAPER) { id title signatureStatus signerKeyIds isProvisional }
 }
 
 query RingDemo {
