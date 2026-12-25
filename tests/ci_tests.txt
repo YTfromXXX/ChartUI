@@ -27,3 +27,4 @@ tests/backend/test_go_core.py
 tests/backend/test_candy.py
 tests/backend/test_nav_core.py
 tests/backend/test_unity_wardrobe.py
+tests/backend/test_auto_play_and_analytics.py

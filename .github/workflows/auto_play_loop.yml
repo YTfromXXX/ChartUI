@@ -1,0 +1,46 @@
+name: auto-play-loop
+
+# Offline, deterministic self-check cycle. No secrets are passed and the candy route is forced OFFLINE (luna-6): api_spend is always 0.
+# Weekly schedule plus manual runs. (GitHub pauses scheduled runs of a public repository after 60 days without activity.)
+on:
+  schedule:
+    - cron: "17 21 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-play-loop
+  cancel-in-progress: false
+
+jobs:
+  auto-play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CANDY_MODE: OFFLINE
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Auto-play cycle (simulated, offline)
+        run: python tools/auto_play_loop.py --out chartui_local/auto_play | tee auto_play.log
+      - name: Database analytics report
+        run: python python_vm_api/db_analytics.py --out chartui_local/auto_play/db_report.json | tee -a auto_play.log
+      - name: Keep the simulated receipt and the report
+        uses: actions/upload-artifact@v4
+        with:
+          name: auto-play-simulated
+          path: |
+            chartui_local/auto_play/auto_play.receipt
+            chartui_local/auto_play/db_report.json
+            chartui_local/auto_play/auto_play_history.jsonl
+            auto_play.log
+          retention-days: 14
+          if-no-files-found: error
