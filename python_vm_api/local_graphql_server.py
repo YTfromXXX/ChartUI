@@ -4,13 +4,18 @@
 
 POST /graphql   {"query": "...", "variables": {...}, "operationName": "..."}  -> {"data": ..., "errors": [...]}
 GET  /health    -> {"status": "ok", "mode": "luna-6", ...}
+  python python_vm_api/local_graphql_server.py --codespaces   # inside a GitHub Codespace, for a UI opened in the browser
+
 Rules: binds to the loopback only (a non-loopback host is refused); the Host header must be the loopback name and this port (blocks DNS
-rebinding); CORS allows only http://localhost:3000 and http://127.0.0.1:3000 (any other Origin gets 403); JSON bodies only, at most
+rebinding); CORS allows only http://localhost:3000 and http://127.0.0.1:3000 (any other Origin gets 403). With --codespaces, and only then,
+the two forwarded addresses of this Codespace are added (Host <name>-<port>.<domain>, Origin https://<name>-3000.<domain>), built from the
+non-secret variables CODESPACE_NAME and GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN; keep the forwarded port Private; JSON bodies only, at most
 64 KB; queries at most 8 KB; subscriptions are not served (HTTP only). It reads no key and makes no outbound connection: it wraps
 graphql_runtime (in-process) and the offline luna-6 engine.
 """
 import argparse
 import json
+import os
 import pathlib
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -48,7 +53,7 @@ class Handler(BaseHTTPRequestHandler):
     # -- helpers -------------------------------------------------------------------------------------------
     def _host_ok(self):
         port = self.server.server_address[1]
-        return self.headers.get("Host", "") in {"%s:%d" % (h, port) for h in LOOPBACK}
+        return self.headers.get("Host", "") in ({"%s:%d" % (h, port) for h in LOOPBACK} | self.server.extra_hosts)
 
     def _send(self, code, obj, origin=None):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -57,7 +62,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        if origin in ALLOWED_ORIGINS:
+        if origin in self.server.allowed_origins:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
         self.end_headers()
@@ -69,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
         if not self._host_ok():
             self._send(403, {"errors": [{"message": "host not allowed"}]})
             return False
-        if origin is not None and origin not in ALLOWED_ORIGINS:
+        if origin is not None and origin not in self.server.allowed_origins:
             self._send(403, {"errors": [{"message": "origin not allowed"}]})
             return False
         return True
@@ -80,7 +85,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         origin = self.headers.get("Origin")
         self.send_response(204)
-        if origin in ALLOWED_ORIGINS:
+        if origin in self.server.allowed_origins:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
@@ -138,19 +143,30 @@ def rt_footer():
     return FOOTER
 
 
-def make_server(host="127.0.0.1", port=8000):
+def make_server(host="127.0.0.1", port=8000, codespaces=False):
     if host not in LOOPBACK:
         raise ValueError("the luna-6 endpoint binds to the loopback only (127.0.0.1 or localhost)")
     schema()
-    return ThreadingHTTPServer((host, port), Handler)
+    srv = ThreadingHTTPServer((host, port), Handler)
+    srv.allowed_origins, srv.extra_hosts = set(ALLOWED_ORIGINS), set()
+    if codespaces:
+        name = os.environ.get("CODESPACE_NAME")
+        domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
+        if not name or not domain:
+            srv.server_close()
+            raise ValueError("--codespaces needs CODESPACE_NAME and GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN (set inside a Codespace)")
+        srv.allowed_origins.add("https://%s-3000.%s" % (name, domain))
+        srv.extra_hosts.add("%s-%d.%s" % (name, srv.server_address[1], domain))
+    return srv
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--codespaces", action="store_true", help="also allow this Codespace's forwarded host and port-3000 origin")
     a = ap.parse_args(argv)
-    srv = make_server(a.host, a.port)
+    srv = make_server(a.host, a.port, a.codespaces)
     print("luna-6 local GraphQL on http://%s:%d/graphql (loopback only, no key, no network)" % srv.server_address, flush=True)
     try:
         srv.serve_forever()

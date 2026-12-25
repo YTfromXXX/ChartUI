@@ -126,7 +126,9 @@ def test_request_hygiene(server):
 
 def test_server_source_reads_no_key_and_opens_no_outbound_connection():
     src = (ROOT / "python_vm_api/local_graphql_server.py").read_text(encoding="utf-8")
-    for w in ("os.environ", "getenv", "import requests", "urllib", "create_connection", "import socket", "httpx", "openai", "anthropic"):
+    import re
+    assert set(re.findall(r'os\.environ\.get\("([A-Z_]+)"\)', src)) == {"CODESPACE_NAME", "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN"}     # the only variables read, neither is a secret
+    for w in ("getenv", "KEY", "TOKEN", "SECRET", "import requests", "urllib", "create_connection", "import socket", "httpx", "openai", "anthropic"):
         assert w not in src
 
 
@@ -137,3 +139,40 @@ def test_frontend_layer_end_to_end_against_the_live_endpoint(server):
     assert r.returncode == 0, r.stdout + r.stderr
     out = json.loads(r.stdout)
     assert set(out.values()) == {"ok"} and len(out) == 10
+
+
+def _serve(srv):
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    return srv.server_address
+
+
+def test_codespaces_mode_adds_exactly_the_forwarded_host_and_the_3000_origin(monkeypatch):
+    monkeypatch.setenv("CODESPACE_NAME", "bug-free-robot")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    s = srv.make_server(port=0, codespaces=True)
+    addr = _serve(s)
+    host = "bug-free-robot-%d.app.github.dev" % addr[1]
+    origin = "https://bug-free-robot-3000.app.github.dev"
+    try:
+        st, h, b = gql(addr, "{ overlayRing { label } }", host=host, headers={"Origin": origin})
+        assert st == 200 and h["Access-Control-Allow-Origin"] == origin and b["data"]["overlayRing"]["label"] == "DEMO"
+        assert gql(addr, "{ overlayRing { label } }", host="other-%d.app.github.dev" % addr[1])[0] == 403
+        assert gql(addr, "{ overlayRing { label } }", host=host, headers={"Origin": "https://bug-free-robot-3001.app.github.dev"})[0] == 403
+        assert gql(addr, "{ overlayRing { label } }", headers={"Origin": "http://localhost:3000"}, host="localhost:%d" % addr[1])[0] == 200
+    finally:
+        s.shutdown(); s.server_close()
+
+
+def test_codespaces_names_are_ignored_without_the_flag_and_required_with_it(monkeypatch):
+    monkeypatch.setenv("CODESPACE_NAME", "bug-free-robot")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    s = srv.make_server(port=0)
+    addr = _serve(s)
+    try:
+        assert gql(addr, "{ overlayRing { label } }", host="bug-free-robot-%d.app.github.dev" % addr[1])[0] == 403
+    finally:
+        s.shutdown(); s.server_close()
+    monkeypatch.delenv("CODESPACE_NAME")
+    with pytest.raises(ValueError):
+        srv.make_server(port=0, codespaces=True)

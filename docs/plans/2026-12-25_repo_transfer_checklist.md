@@ -43,7 +43,11 @@ Expected: `status ok`; the ring `{"value":0.5,"label":"DEMO"}`. Then the front-e
 (cd frontend_next_spec && npx tsx scripts/e2e.ts http://127.0.0.1:8000/graphql)
 ```
 Port 3000: the `.next` page works only after the layer is merged into the root Next.js app (add `@apollo/client`, `graphql`, `graphql-ws`, `bootstrap` to its `package.json`, import `BookRackPage`); then `npm run dev` and `curl -sI http://127.0.0.1:3000`. The UI must show: `Sig2 · PROVISIONAL / DEMO` and `Key_A — × Key_B —` while there are fewer than two signatures; the ring labelled `DEMO` while the opt-in box is off; and, in luna-6 mode, answers ending with `[mode: luna-6 / offline-deterministic / no-api-quota-used]`.
-In a Codespace, forward ports 8000 and 3000 as private (the default); keep the endpoint's CORS list as is.
+**In a browser Codespace** the UI is opened through forwarded addresses, not localhost, so start the endpoint with `--codespaces`:
+```bash
+python python_vm_api/local_graphql_server.py --codespaces
+```
+It still binds only to the loopback; it additionally accepts `Host: <CODESPACE_NAME>-8000.<domain>` and `Origin: https://<CODESPACE_NAME>-3000.<domain>` (built from the two non-secret variables the Codespace sets, nothing else). Keep ports 8000 and 3000 **Private** in the Ports tab. For the UI set `NEXT_PUBLIC_LOCAL_GRAPHQL_URL=https://<CODESPACE_NAME>-8000.<domain>/graphql`. The curl and `e2e.ts` checks above still use 127.0.0.1 from the Codespace terminal.
 
 ## 4. Double signature on your own machine (Ed25519; no API key is involved)
 ```bash
