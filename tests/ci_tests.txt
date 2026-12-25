@@ -34,3 +34,4 @@ tests/backend/test_letter_rack.py
 tests/backend/test_schema_merge.py
 tests/backend/test_fairy_spiral.py
 tests/backend/test_generate_fairy_urls.py
+tests/backend/test_handshake_vault.py

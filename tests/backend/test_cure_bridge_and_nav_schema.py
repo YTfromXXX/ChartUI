@@ -133,4 +133,4 @@ def test_bridge_is_offline():
     import ast
     tree = ast.parse(pathlib.Path(cb.__file__).read_text(encoding="utf-8"))
     mods = {n.names[0].name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import)} | {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
-    assert mods <= {"json", "os", "pathlib", "re", "python_vm_api"}, mods
+    assert mods <= {"datetime", "hashlib", "json", "math", "os", "pathlib", "re", "python_vm_api"}, mods

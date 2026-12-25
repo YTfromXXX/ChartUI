@@ -6,7 +6,10 @@ hold are never returned. Nothing here opens a socket. Data from this bridge is s
 Private matrices: MATRIX_PATH_LENIA / MATRIX_PATH_LUNA name the files; each must lie inside CASSETTE_PRIVATE_DIR (default /opt/cassette/private) or the
 repository's demo directory (the committed demo files hold fake labels for tests only). Errors carry fixed messages and never echo a path or file content.
 """
+import datetime
+import hashlib
 import json
+import math
 import os
 import pathlib
 import re
@@ -94,3 +97,157 @@ def resolve_matrix_projection(channel_id, cell, color_map=None):
     door = vb.zap_channel(channel_id, True)["doorState"]                      # the offline (luna-6) view of the door; no external call
     return {"channelId": channel_id, "doorState": door, "game": game, "cell": cell, "color": target[0], "strHash": target[1],
             "matrix": grid, "isProvisional": True, "note": NOTE}
+
+
+# ---- cure-handshake/v1: oracle -> VM vault ------------------------------------------------------------------------------------
+HANDSHAKE_FILE = ROOT / "schema/JSON/handshake_mail_vault.json"
+SCHEMA_SDL = ROOT / "schema/apollo_book_rack.graphql"
+_RULES = json.loads(HANDSHAKE_FILE.read_text(encoding="utf-8"))["rules"]
+MAX_AGE_S, MAX_FUTURE_S = _RULES["max_age_seconds"], _RULES["max_future_seconds"]
+POPKIVY_LO, POPKIVY_HI = _RULES["popkivy_mod_bounds"]
+MIN_NONCE_TTL_S = _RULES["nonce_ttl_must_be_at_least_seconds"]
+_RX = {k: re.compile(_RULES[k]) for k in ("cert_id_pattern", "nonce_pattern", "pairing_driver_pattern", "botanical_set_pattern")}
+_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+# strings that look like a credential or a mail address anywhere in the payload
+_SECRETISH = re.compile(r"(@|sk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{16,}|hf_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|-----BEGIN|Bearer\s+\S{8,}|[A-Za-z0-9+/_=-]{40,})")
+_KEYISH = re.compile(r"(sk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{16,}|hf_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|-----BEGIN|Bearer)")
+_EXEMPT = {("mail_digest", "raw_message_hash"), ("nonce",)}            # long random tokens by design: they get their own strict pattern, plus the key-shape check below
+_KEYS = {"": {"schema", "direction", "cert_id", "nonce", "timestamp_utc", "routing_meta", "rack_binding", "mail_digest", "guardrails"},
+         "routing_meta": {"area", "code_namespace", "pairing_driver", "botanical_set"},
+         "rack_binding": {"subgraph", "allowed_color_letters", "default_channel_id", "fallback_mode"},
+         "mail_digest": {"algo", "raw_message_hash", "route_type"},
+         "guardrails": {"popkivy_mod_range", "popkivy_mod", "loop_guard", "allow_raw_secrets", "is_provisional"}}
+
+
+def schema_color_letters():
+    """The colour letters apollo_book_rack.graphql declares for FikuNodeCoord.color (from its `# S | R | B | P` comment)."""
+    sdl = SCHEMA_SDL.read_text(encoding="utf-8")
+    block = re.search(r"type FikuNodeCoord \{(.*?)\n\}", sdl, re.S).group(1)
+    line = next(l for l in block.splitlines() if l.strip().startswith("color:"))
+    return tuple(re.findall(r"\b([A-Z])\b", line.split("#", 1)[1]))
+
+
+def _walk(obj, path=()):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _walk(v, path + (k,))
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            yield from _walk(v, path)
+    elif isinstance(obj, str):
+        yield path, obj
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def validate_handshake_vault(payload, nonce_store, now=None):
+    """Validate a cure-handshake/v1 payload and, only if everything else passes, consume its nonce.
+
+    Returns {accepted, decision, route, reasons, loopGuardTriggered, isProvisional}. `reasons` are fixed codes: they never echo any payload value.
+    Out-of-range popkivy parameters trip the loop guard: the request is rejected and the route is the offline luna-6 fallback.
+    Raises ValueError only for a misconfigured store (its TTL must outlive the accepted time window), never for a bad payload.
+    """
+    ttl = getattr(nonce_store, "ttl", None)
+    if ttl is not None and ttl < MIN_NONCE_TTL_S:
+        raise ValueError("the nonce store's TTL must be at least %d s so a nonce outlives the accepted time window" % MIN_NONCE_TTL_S)
+    bad = []
+
+    def fail(code):
+        if code not in bad:
+            bad.append(code)
+
+    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": bad, "loopGuardTriggered": False, "isProvisional": True}
+    if not isinstance(payload, dict):
+        fail("not_an_object")
+        return out
+    # 1. structure: exactly the known keys, nothing else
+    for path, allowed in _KEYS.items():
+        d = payload if path == "" else payload.get(path)
+        if not isinstance(d, dict):
+            fail("missing_or_malformed_" + (path or "root"))
+            continue
+        if not set(d) <= allowed or not (allowed - {"popkivy_mod"}) <= set(d):
+            fail("unexpected_or_missing_keys_in_" + (path or "root"))
+    if bad:
+        return out
+    # 2. raw secrets / e-mail addresses anywhere (the nonce and the digest have their own strict patterns below)
+    for path, text in _walk(payload):
+        if (path not in _EXEMPT and _SECRETISH.search(text)) or (path in _EXEMPT and _KEYISH.search(text)):
+            fail("raw_secret_or_email_in_payload")
+    g = payload["guardrails"]
+    if g["allow_raw_secrets"] is not False:
+        fail("allow_raw_secrets_must_be_false")
+    if g["loop_guard"] is not True:
+        fail("loop_guard_must_be_true")
+    if g["is_provisional"] is not True:
+        fail("is_provisional_must_be_true")
+    # 3. fixed fields
+    if payload["schema"] != "cure-handshake/v1":
+        fail("wrong_schema")
+    if payload["direction"] != _RULES["direction"]:
+        fail("wrong_direction")
+    if not isinstance(payload["cert_id"], str) or not _RX["cert_id_pattern"].match(payload["cert_id"]):
+        fail("bad_cert_id")
+    if not isinstance(payload["nonce"], str) or not _RX["nonce_pattern"].match(payload["nonce"]):
+        fail("bad_nonce_format")
+    rm = payload["routing_meta"]
+    if rm["area"] not in _RULES["areas"] or rm["code_namespace"] not in _RULES["code_namespaces"]:
+        fail("bad_routing_meta")
+    if not isinstance(rm["pairing_driver"], str) or not _RX["pairing_driver_pattern"].match(rm["pairing_driver"]):
+        fail("pairing_driver_must_name_an_env_variable")
+    if not isinstance(rm["botanical_set"], str) or not _RX["botanical_set_pattern"].match(rm["botanical_set"]):
+        fail("bad_botanical_set")
+    md = payload["mail_digest"]
+    if md["algo"] != _RULES["digest_algo"] or md["route_type"] not in _RULES["route_types"]:
+        fail("bad_mail_digest")
+    if not isinstance(md["raw_message_hash"], str) or not _HEX64.match(md["raw_message_hash"]):
+        fail("raw_message_hash_must_be_64_lowercase_hex")
+    # 4. rack binding against the schema
+    rb = payload["rack_binding"]
+    letters = rb["allowed_color_letters"]
+    if rb["subgraph"] != _RULES["subgraph"]:
+        fail("bad_subgraph")
+    if not (isinstance(letters, list) and all(isinstance(x, str) for x in letters) and len(set(letters)) == len(letters) and set(letters) == set(schema_color_letters())):
+        fail("color_letters_differ_from_FikuNodeCoord_color")
+    lo, hi = _RULES["channel_id_range"]
+    if type(rb["default_channel_id"]) is not int or not lo <= rb["default_channel_id"] <= hi:
+        fail("bad_default_channel_id")
+    if rb["fallback_mode"] != _RULES["fallback_mode"]:
+        fail("bad_fallback_mode")
+    # 5. time window
+    ts = None
+    try:
+        ts = datetime.datetime.strptime(payload["timestamp_utc"], _RULES["timestamp_format"]).replace(tzinfo=datetime.timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        fail("bad_timestamp")
+    t_now = datetime.datetime.now(datetime.timezone.utc).timestamp() if now is None else float(now)
+    if ts is not None and not (-MAX_FUTURE_S <= t_now - ts <= MAX_AGE_S):
+        fail("timestamp_outside_window")
+    # 6. popkivy guardrail: out of range trips the loop guard and routes to the offline fallback
+    rng, mod = g["popkivy_mod_range"], g.get("popkivy_mod")
+    in_range = (isinstance(rng, list) and len(rng) == 2 and all(_num(v) for v in rng) and POPKIVY_LO <= rng[0] <= rng[1] <= POPKIVY_HI
+                and (mod is None or (_num(mod) and POPKIVY_LO <= mod <= POPKIVY_HI)))
+    if not in_range:
+        fail("popkivy_out_of_range")
+        out["loopGuardTriggered"] = True
+        out["decision"], out["route"] = "REJECT", "luna-6"
+    if bad:
+        return out
+    # 7. last: consume the nonce. Everything else passed, so only a replay can fail here
+    if not nonce_store.check_and_record(payload["nonce"], t_now):
+        fail("nonce_replay")
+        return out
+    out.update(accepted=True, decision="ACCEPT", route="provisional")
+    return out
+
+
+def build_handshake(message, cert_id, nonce, now=None, channel_id=1, botanical_set="default"):
+    """A valid payload for tests and callers: the digest is the sha256 of `message` (bytes), which itself is never included."""
+    t = datetime.datetime.now(datetime.timezone.utc) if now is None else datetime.datetime.fromtimestamp(float(now), datetime.timezone.utc)
+    return {"schema": "cure-handshake/v1", "direction": "oracle_to_vm_vault", "cert_id": cert_id, "nonce": nonce, "timestamp_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "routing_meta": {"area": "sig2", "code_namespace": "COMMUNICATE", "pairing_driver": "env:GEMINI_FLASH_API_KEY", "botanical_set": botanical_set},
+            "rack_binding": {"subgraph": "apollo_book_rack", "allowed_color_letters": list(schema_color_letters()), "default_channel_id": channel_id, "fallback_mode": "luna-6"},
+            "mail_digest": {"algo": "sha256", "raw_message_hash": hashlib.sha256(message).hexdigest(), "route_type": "prompt_cure_api"},
+            "guardrails": {"popkivy_mod_range": [POPKIVY_LO, POPKIVY_HI], "loop_guard": True, "allow_raw_secrets": False, "is_provisional": True}}
