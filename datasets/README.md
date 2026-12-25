@@ -9,3 +9,4 @@ Own data only. Nothing here comes from a Kaggle competition, and no key of any k
 - Title call: direction notes in `docs/plans/2026-12-24_title_call_direction_notes.md` (BPM ramp 90→140 is a proposal from the project notes).
 - `title_call_plan.py`: gridnode/1-shaped, unsigned stage-plan claims and the half-beat staggered timeline; outputs in `docs/title_call/` (`python -m datasets.teaching_corpus.title_call_plan`).
 - BOOK rack: `schema/apollo_book_rack.graphql`, `python_vm_api/vm_bridge.py`, `datasets/teaching_corpus/fiku_7beats_coords.json`; plan in `docs/plans/2026-12-25_apollo_book_rack_and_bmi_vm.md` (design only: no Apollo, Unity or Next.js build here).
+- Draft sound: `title_call_midi.py` -> `docs/title_call/audio/` (four MIDI files and a cue sheet; structure verified, not listened to).

@@ -1,0 +1,14 @@
+at_s,tick,kind,text
+0.000,0,beat,"BEAT 1 LINE (90 BPM, 4 bars)"
+10.667,7680,beat,"BEAT 2 CIRCLE (98 BPM, 4 bars)"
+20.463,15360,beat,"BEAT 3 CROSS (107 BPM, 4 bars)"
+29.435,23040,beat,"BEAT 4 TRIANGLE (115 BPM, 4 bars)"
+37.782,30720,beat,"BEAT 5 SPIRAL (123 BPM, 4 bars)"
+45.587,38400,beat,"BEAT 6 KNOT (132 BPM, 4 bars)"
+52.860,46080,beat,"BEAT 7 MOUNTAIN (140 BPM, 6 bars)"
+20.463,15360,title_char,一
+29.435,23040,title_char,文
+37.782,30720,title_char,字
+45.587,38400,title_char,の
+52.860,46080,title_char,差
+59.717,53760,subtitle,The Second Table
