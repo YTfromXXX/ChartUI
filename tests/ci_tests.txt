@@ -21,3 +21,5 @@ tests/backend/test_banquet.py
 tests/backend/test_teaching_corpus.py
 tests/backend/test_mobile_vectors.py
 tests/backend/test_transfer_script.py
+tests/backend/test_am_files.py
+tests/backend/test_gcp_unity_doc.py
