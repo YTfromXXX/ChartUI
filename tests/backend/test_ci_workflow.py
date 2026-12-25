@@ -16,7 +16,7 @@ def test_triggers_permissions_and_no_secrets():
 
 
 def test_jobs_and_steps():
-    assert set(WF["jobs"]) == {"backend", "frontend"}
+    assert set(WF["jobs"]) == {"backend", "frontend", "go-core"}
     for job in WF["jobs"].values():
         assert job["runs-on"] == "ubuntu-latest"
         for step in job["steps"]:
@@ -24,7 +24,7 @@ def test_jobs_and_steps():
                 assert re.match(r"^actions/[a-z-]+@v\d+$", step["uses"]), step["uses"]     # first-party actions on a major version
     runs = "\n".join(s.get("run", "") for j in WF["jobs"].values() for s in j["steps"])
     assert "requirements-ci.txt" in runs and "requirements.txt" not in runs.replace("requirements-ci.txt", "")
-    assert "pytest" in runs and "tsc --noEmit" in runs and "npm ci" in runs and "gen_ts_types.py" in runs and "git diff --exit-code" in runs
+    assert "go test" in runs and "pytest" in runs and "tsc --noEmit" in runs and "npm ci" in runs and "gen_ts_types.py" in runs and "git diff --exit-code" in runs
 
 
 def test_ci_test_list_points_at_existing_files():

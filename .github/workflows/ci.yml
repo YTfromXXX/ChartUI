@@ -53,3 +53,13 @@ jobs:
           git diff --exit-code -- frontend_next_spec/src/generated
       - name: End-to-end against the local luna-6 endpoint
         run: python -m pytest -q -p no:cacheprovider tests/backend/test_local_graphql_endpoint.py tests/backend/test_codespaces_and_frontend_spec.py
+
+  go-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - name: Vet and test the Go core against the conformance vectors
+        run: cd mobile/go && go vet ./... && go test -count=1 ./...
