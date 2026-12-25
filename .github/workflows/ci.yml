@@ -63,3 +63,11 @@ jobs:
           go-version: "1.22"
       - name: Vet and test the Go core against the conformance vectors
         run: cd mobile/go && go vet ./... && go test -count=1 ./...
+
+  swift-core:
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the Swift core against the conformance vectors
+        run: cd mobile/swift && swift test
