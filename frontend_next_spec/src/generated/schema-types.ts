@@ -93,7 +93,10 @@ export interface Luna6Answer {
   mode: string;
   network: boolean;
   noSource: boolean;
+  fallbackReason: string | null;
 }
+
+export type CandyMode = "AUTO" | "OFFLINE" | "PROVIDER";
 
 export interface ChannelSummary {
   channelId: number;

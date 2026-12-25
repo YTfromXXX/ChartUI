@@ -7,6 +7,7 @@ import pathlib
 from graphql import build_schema
 
 from python_vm_api import vm_bridge as vb
+from python_vm_api.candy import candy_answer
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SDL = (ROOT / "schema/apollo_book_rack.graphql").read_text(encoding="utf-8")
@@ -34,6 +35,7 @@ def make_schema():
     q["bmiPresentation"].resolve = lambda root, info, input, baseBpm=90: vb.bmi_presentation(input, baseBpm)
     q["overlayRing"].resolve = lambda root, info, input=None: vb.overlay_ring(input)
     q["luna6"].resolve = lambda root, info, query: luna6_answer(query)
+    q["candy"].resolve = lambda root, info, query, mode="AUTO": candy_answer(query, mode, luna6_answer)
     q["zapChannel"].resolve = lambda root, info, channelId, offline=False: vb.zap_channel(channelId, offline)
     q["channelDock"].resolve = lambda root, info, offline=False: vb.channel_dock(offline)
 

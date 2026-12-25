@@ -53,7 +53,7 @@ def test_types_cover_every_schema_name_and_operation():
     ops = (ROOT / "frontend_next_spec/src/generated/operations.ts").read_text(encoding="utf-8")
     doc = graphql.parse((ROOT / "python_vm_api/sample_queries.graphql").read_text(encoding="utf-8"))
     names = [d.name.value for d in doc.definitions]
-    assert len(names) == 9 and all("export type %sResult" % n in ops for n in names)
+    assert len(names) == 10 and all("export type %sResult" % n in ops for n in names)
     assert graphql.validate(sch, doc) == []
 
 

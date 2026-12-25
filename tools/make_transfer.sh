@@ -13,7 +13,7 @@ fi
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 git ls-files -- .devcontainer .github/copilot-instructions.md .github/workflows datasets python_vm_api schema frontend_next_spec tools ppc_sdk \
-  cure_oracle/qpu_lego kaggle/lego_circuit/flavorwheel.py docs/decks docs/title_call docs/papers docs/unitpack docs/plans docs/mobile mobile/go mobile/swift FOLD/src \
+  cure_oracle/qpu_lego kaggle/lego_circuit/flavorwheel.py docs/decks docs/title_call docs/papers docs/unitpack docs/plans docs/mobile mobile/go mobile/swift mobile/nav_core FOLD/src \
   requirements-ci.txt tests/ci_tests.txt pytest.ini tsconfig.json .gitignore | tar -cf - -T - | tar -xf - -C "$STAGE"
 # empty package markers replace ChartUI's heavy package imports (skip if the target already has working packages of the same name)
 mkdir -p "$STAGE/cure_oracle" "$STAGE/kaggle" "$STAGE/tests/backend"

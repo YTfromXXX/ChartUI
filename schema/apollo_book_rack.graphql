@@ -113,9 +113,17 @@ input BmiTelemetryInput {
 type Luna6Answer {
   text: String!              # the full offline answer; always ends with the luna-6 footer line
   footer: String!
-  mode: String!              # "luna-6"
-  network: Boolean!          # always false
-  noSource: Boolean!         # true when nothing in the project's files matched
+  mode: String!              # "luna-6", or "provider" only for a candy answer that really came from the provider route
+  network: Boolean!          # false for luna-6; true only for a provider answer
+  noSource: Boolean!         # true when nothing in the project's files matched (always true for a provider answer: no project source)
+  fallbackReason: String     # candy only: why the answer is luna-6 although a provider was wanted or possible; never contains a provider's own error text
+}
+
+"How candy picks its route. AUTO tries the provider only when the server has a key, and falls back to luna-6 on any failure."
+enum CandyMode {
+  AUTO
+  OFFLINE
+  PROVIDER
 }
 
 type ChannelSummary {
@@ -158,6 +166,8 @@ type Query {
   overlayRing(input: BmiTelemetryInput): OverlayRing!
   "Offline, deterministic answer from the project's own files (no network, no key, no paid model)."
   luna6(query: String!): Luna6Answer!
+  "Optional provider route with luna-6 as fallback. A provider answer ends with [mode: provider / not verified / PROVISIONAL] and never changes a signature status or a door state."
+  candy(query: String!, mode: CandyMode = AUTO): Luna6Answer!
   "Zap to channel 1..19. With offline = true (luna-6) the door reads only ZZZ or AVAILABLE, but a closed gate still reads NO_ENTRY."
   zapChannel(channelId: Int!, offline: Boolean = false): ChannelFrame!
   channelDock(offline: Boolean = false): [ChannelSummary!]!

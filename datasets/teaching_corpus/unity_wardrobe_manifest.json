@@ -1,0 +1,41 @@
+{
+ "format": "wardrobe/1",
+ "isProvisional": true,
+ "note": "Local customisation manifest. Every reference is a PLACEHOLDER: no wig, outfit or video file is in this repository. Replace placeholders with files you own or have a licence for, on your own machine; the file paths are relative and stay inside the Unity project's StreamingAssets/Wardrobe folder.",
+ "models": {
+  "luna": {
+   "wig": {
+    "id": "wig_placeholder_01",
+    "asset": "placeholder://wig/luna_01",
+    "bind": "wig"
+   },
+   "outfit": {
+    "id": "outfit_placeholder_01",
+    "asset": "placeholder://outfit/luna_01",
+    "bind": "outfit"
+   },
+   "ornament": {
+    "id": "ornament_placeholder_01",
+    "asset": "placeholder://ornament/luna_01",
+    "bind": "ornament"
+   },
+   "video": {
+    "id": "video_placeholder_01",
+    "asset": "placeholder://video/luna_loop_01.webm",
+    "bind": "video_texture"
+   }
+  },
+  "lenia_fairy": {
+   "wig": {
+    "id": "wig_placeholder_02",
+    "asset": "placeholder://wig/lenia_01",
+    "bind": "wig"
+   },
+   "outfit": {
+    "id": "outfit_placeholder_02",
+    "asset": "placeholder://outfit/lenia_01",
+    "bind": "outfit"
+   }
+  }
+ }
+}

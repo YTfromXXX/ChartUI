@@ -168,6 +168,22 @@
   },
   "note": "design data (仮); the 5 solids' face counts are geometry, everything else is a proposal"
  },
+ "wardrobe": {
+  "format": "wardrobe-frame/1",
+  "manifest_env": "UNITY_WARDROBE_MANIFEST",
+  "manifest_default": "datasets/teaching_corpus/unity_wardrobe_manifest.json",
+  "rig_binding": "datasets/teaching_corpus/luna_rig_spec.json#wardrobe_binding",
+  "slots": [
+   "ornament",
+   "outfit",
+   "video",
+   "wig"
+  ],
+  "overlay_flag": "CUSTOM_VISUAL / UNVERIFIED_ASSET",
+  "overlay_rule": "while any manifest asset is applied the shader overlay layer receives overlay_flag; it is drawn apart from, and never replaces, the signature badge or a receipt status (DUAL_SIGNED belongs to signed papers only)",
+  "asset_rules": "placeholder:// references, or relative paths inside StreamingAssets/Wardrobe with an allowed extension; no URLs, no absolute paths, no '..'",
+  "art": "none bundled; wigs, outfits and videos are the owner's own or licensed files"
+ },
  "channel_dock": {
   "slots": 20,
   "channels": [
