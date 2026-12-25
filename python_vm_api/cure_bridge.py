@@ -8,6 +8,7 @@ repository's demo directory (the committed demo files hold fake labels for tests
 """
 import datetime
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -251,3 +252,34 @@ def build_handshake(message, cert_id, nonce, now=None, channel_id=1, botanical_s
             "rack_binding": {"subgraph": "apollo_book_rack", "allowed_color_letters": list(schema_color_letters()), "default_channel_id": channel_id, "fallback_mode": "luna-6"},
             "mail_digest": {"algo": "sha256", "raw_message_hash": hashlib.sha256(message).hexdigest(), "route_type": "prompt_cure_api"},
             "guardrails": {"popkivy_mod_range": [POPKIVY_LO, POPKIVY_HI], "loop_guard": True, "allow_raw_secrets": False, "is_provisional": True}}
+
+
+# ---- the mail worker's request ---------------------------------------------------------------------------------------------------
+MAX_REQUEST_BYTES = 16 * 1024
+SIGNATURE_HEADER = "X-Handshake-Signature"
+
+
+def verify_worker_signature(body, signature_hex, key):
+    """HMAC-SHA256 over the exact body bytes, compared in constant time. `key` is bytes held by the server (from its secret store); it is never logged."""
+    if not isinstance(body, (bytes, bytearray)) or not isinstance(key, (bytes, bytearray)) or len(key) < 16:
+        return False
+    if not isinstance(signature_hex, str) or not re.fullmatch(r"[0-9a-f]{64}", signature_hex):
+        return False
+    return hmac.compare_digest(hmac.new(bytes(key), bytes(body), hashlib.sha256).hexdigest(), signature_hex)
+
+
+def handle_worker_request(body, signature_hex, key, nonce_store, now=None):
+    """Authenticate the mail worker, then run the handshake validation. A request that fails authentication is refused BEFORE its body is parsed or any nonce is touched."""
+    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": [], "loopGuardTriggered": False, "isProvisional": True}
+    if not isinstance(body, (bytes, bytearray)) or len(body) > MAX_REQUEST_BYTES:
+        out["reasons"].append("request_too_large")
+        return out
+    if not verify_worker_signature(body, signature_hex, key):
+        out["reasons"].append("bad_signature")
+        return out
+    try:
+        payload = json.loads(bytes(body).decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        out["reasons"].append("not_json")
+        return out
+    return validate_handshake_vault(payload, nonce_store, now=now)

@@ -36,3 +36,4 @@ tests/backend/test_fairy_spiral.py
 tests/backend/test_generate_fairy_urls.py
 tests/backend/test_handshake_vault.py
 tests/backend/test_dock_svg.py
+tests/backend/test_worker_request.py

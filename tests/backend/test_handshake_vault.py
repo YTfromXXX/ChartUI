@@ -222,4 +222,4 @@ def test_the_validator_never_reads_the_environment_or_the_network():
     fn = src[src.index("def validate_handshake_vault"):src.index("def build_handshake")]
     assert "os.environ" not in fn and "getenv" not in fn and "open(" not in fn
     mods = {n.names[0].name.split(".")[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Import)} | {n.module.split(".")[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.ImportFrom)}
-    assert mods <= {"datetime", "hashlib", "json", "math", "os", "pathlib", "re", "python_vm_api"}, mods
+    assert mods <= {"datetime", "hashlib", "hmac", "json", "math", "os", "pathlib", "re", "python_vm_api"}, mods
