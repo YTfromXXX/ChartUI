@@ -19,3 +19,5 @@ tests/backend/test_freedom.py
 tests/backend/test_fiku_title_call.py
 tests/backend/test_banquet.py
 tests/backend/test_teaching_corpus.py
+tests/backend/test_mobile_vectors.py
+tests/backend/test_transfer_script.py

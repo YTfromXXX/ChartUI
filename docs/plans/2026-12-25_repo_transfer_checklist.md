@@ -5,7 +5,13 @@ Neither target repository is part of this session's access; I have not read or w
 ## 0. What stays out (never copy)
 `keys/`, `*.sigkey`, `local/`, `desktop/sonnet/local/`, `UpDoll/local/`, `node_modules/`, any `.env`, and any file with a key or token. Third-party images and logos are not in this repository and must not be added.
 
-## 1. Copy (run in the ChartUI checkout; `TARGET` is the other checkout)
+## 1. One command (recommended)
+```bash
+bash tools/make_transfer.sh transfer.tgz
+```
+It archives the tracked files of the committed branch (this checklist's list, plus empty `cure_oracle/__init__.py` and `kaggle/__init__.py`, the CI test files and `docs/mobile`). Verified: extracted into an empty directory, `bash .devcontainer/setup.sh` ran 142 tests green, with the front-end typecheck and the live end-to-end check. Drop `transfer.tgz` into the Codespace and run `tar -xzf transfer.tgz && bash .devcontainer/setup.sh`.
+
+## 1b. Manual copy (run in the ChartUI checkout; `TARGET` is the other checkout)
 ```bash
 TARGET=../COMMUNICATE   # or ../Sig2
 git ls-files -- .devcontainer .github/copilot-instructions.md datasets python_vm_api schema frontend_next_spec tools ppc_sdk cure_oracle/qpu_lego kaggle/lego_circuit/flavorwheel.py docs/decks docs/title_call docs/papers docs/unitpack docs/plans requirements-ci.txt tests/ci_tests.txt .github/workflows pytest.ini tsconfig.json .gitignore | tar -cf - -T - | tar -xf - -C "$TARGET"
