@@ -4,7 +4,7 @@ Tracks (format 1, 480 ticks per quarter, 4/4, one tempo event per beat following
   conductor  tempo, time signature, markers (BEAT n SHAPE, TITLE_CHAR n, SUBTITLE)
   CLICK      GM drum channel 10: low wood block (77) on quarters, high wood block (76) on bar starts, claves (75, soft) at every
              seat-move start, cowbell (56) on title characters, crash (49) on the subtitle cue
-  LUNA       channel 1, electric piano: IDM-leaning, thinned. Notes come from the silhouette-A seats' moves of 3.0 cells or more, or moves that
+  LUNA       channel 1, electric piano: IDM-leaning, thinned. Notes come from the silhouette-A seats' moves of 3.5 cells or more (standard; 3.0 dense and 4.0 ambient options exist), or moves that
              start on the head of an even-numbered bar (F lydian, degree = cell x, octave from cell y; the raised fourth, B, is accented),
              plus a long pad whose degree follows the beat number and a ping on B for the fixed anchor L_3_2 (x = 3 is the B degree)
   LENIA      channel 2, saw lead: EDM-leaning. Notes come from the silhouette-B seats' move starts (A natural minor, same white keys as
@@ -23,7 +23,8 @@ from . import title_call_plan as tp
 PPQ = 480
 LYDIAN_F = [0, 2, 4, 6, 7, 9, 11, 12]      # F lydian, semitones above F (white keys; the raised fourth is B)
 MINOR_A = [0, 2, 3, 5, 7, 8, 10, 12]       # A natural minor, semitones above A (same white keys as F lydian)
-THIN_DISTANCE = 3.0                         # LUNA keeps a move only if it is this many cells or longer, or starts on an even bar head
+THIN_DISTANCE = 3.5                         # STANDARD (owner's decision 2026-12-25): LUNA keeps a move only if it is this many cells or longer, or starts on an even bar head
+DENSE_DISTANCE, AMBIENT_DISTANCE = 3.0, 4.0  # kept as options: dense (59% of the seat notes) and ambient (39%)
 import math
 HERB, FLOWER = (set(x) for x in msm.seats())
 HERB.discard("ルナ")
@@ -181,8 +182,9 @@ def write_all(out_dir, plan=None):
         "title_call_lenia.mid": [t["conductor"], t["lenia"], t["drums"]],
         "title_call_click.mid": [t["conductor"], t["click"]],
     }
-    t35 = build_tracks(plan, thin_distance=3.5)[0]        # alternate: the 3.0 rule keeps 59% of Luna's seat notes, 3.5 keeps 50%
-    files["title_call_luna_sparser_3p5.mid"] = [t35["conductor"], t35["luna"]]
+    for tag, dist in (("dense_3p0", DENSE_DISTANCE), ("ambient_4p0", AMBIENT_DISTANCE)):
+        tv = build_tracks(plan, thin_distance=dist)[0]
+        files["title_call_luna_%s.mid" % tag] = [tv["conductor"], tv["luna"]]
     for name, tr in files.items():
         (out / name).write_bytes(smf(tr))
     with open(out / "cue_sheet.csv", "w", newline="", encoding="utf-8") as f:

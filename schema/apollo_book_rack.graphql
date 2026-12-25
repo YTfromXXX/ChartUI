@@ -33,6 +33,31 @@ type FikuNodeCoord {
   color: String!             # S | R | B | P
 }
 
+type BookAsset {
+  kind: String!              # DECK_PPTX | MIDI_STANDARD | MIDI_OPTION | MIDI_ALL | UNITY_JSON | COORDS_JSON
+  path: String!
+  sha256: String!            # of the file as it is on disk when the query runs
+  bytes: Int!
+  detail: String!
+}
+
+type UnitySeat {
+  seat: String!
+  side: String!              # A | B
+  x: Float!                  # metres, left-handed
+  y: Float!
+  z: Float!
+  motionKind: String!        # float_sine (A) | beat_pulse (B)
+  kelvin: Int!
+}
+
+type OverlayRing {
+  value: Float!              # multi-exposure blend ratio 0..1
+  label: String!             # "DEMO" unless the viewer opted in
+  isProvisional: Boolean!
+  note: String!
+}
+
 type BookRackItem {
   id: ID!
   category: BookCategory!
@@ -47,6 +72,7 @@ type BookRackItem {
   fikuGridCoords: [FikuNodeCoord!]!
   signatureStatus: SignatureVerification!
   sourcePath: String!
+  assets: [BookAsset!]!
 }
 
 type FikuBeatFrame {
@@ -59,6 +85,9 @@ type FikuBeatFrame {
   seats: [FikuNodeCoord!]!
   titleChar: String
   subtitle: String
+  kelvinA: Int!
+  kelvinB: Int!
+  unitySeats: [UnitySeat!]!
   isProvisional: Boolean!
 }
 
@@ -85,6 +114,7 @@ type Query {
   bookRack(category: BookCategory, minMass: Float): [BookRackItem!]!
   fikuBeat(beatIndex: Int!): FikuBeatFrame!
   bmiPresentation(input: BmiTelemetryInput!, baseBpm: Int = 90): BmiPresentation!
+  overlayRing(input: BmiTelemetryInput): OverlayRing!
 }
 
 type Subscription {

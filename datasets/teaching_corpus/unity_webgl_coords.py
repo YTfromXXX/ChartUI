@@ -89,6 +89,19 @@ def build():
             {"film_beat": 8, "skin": 2, "view": "signing hand", "shader_switch": "abyss_layer.node_1"},
             {"film_beat": 9, "skin": 3, "view": "ledger page", "shader_switch": "abyss_layer.node_2"}],
         "skin_triggers_note": "film beats are the 19-beat skeleton of the film, not the seven title-call beats",
+        "overlay": {
+            "multi_exposure": {
+                "layers": [{"name": "panel_grid", "source": "manga/storyboard panel frames (own art only)"},
+                           {"name": "heart_waveform", "source": "tempo map (DEMO) or, with opt-in, bmi_presentation"}],
+                "blend_ratio": {"value": 0.5, "label": "DEMO", "live_source": "bmi_presentation.panelWeight (opt-in, gaze dwell only)"}},
+            "braces": {"left": {"glyph": "{", "side": "A", "color": "#00E5FF"}, "right": {"glyph": "}", "side": "B", "color": "#FFB300"},
+                       "meaning": "boundary brackets of silhouette A and silhouette B"},
+            "heart_waveform": {"shape": "parametric_heart", "pulse_hz_from": "BPM ramp 90..140", "is_demo": True,
+                               "note": "drawn from the tempo map; it is not a measurement of anyone unless the viewer opted in, and v1 ignores HRV"},
+            "sig2_badge": {"states": ["UNSIGNED", "PROVISIONAL", "DUAL_SIGNED"],
+                           "emblem": "the text 'Sig2' in the project's own lettering; no third-party logo art is reproduced"},
+            "key_pair_slot": {"label": "Key_A x Key_B", "key_ids": [None, None], "third_party_logos": False,
+                              "note": "placeholder for the two public key ids of a double signature; claims no partnership with any company"}},
         "total_s": plan["total_s"], "beats": beats, "events": events, "cues": plan["cues"]}
 
 

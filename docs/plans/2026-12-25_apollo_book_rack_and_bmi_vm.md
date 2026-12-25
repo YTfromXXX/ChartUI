@@ -15,6 +15,10 @@ Status: schema, Python bridge and data file are implemented and tested. **No Apo
 - `DRAMA_FILM`: 9 scenes (4 banquet, 5 second play) with relative bubble mass, silhouette shares and `(title) : (persona count)`, plus the title-call item with its first-beat coordinates.
 - `GOSPEL` and `APOCALYPSE`: **empty**. No such corpus is stored yet; the rack returns an empty list rather than inventing items.
 
+## 2b. Added 2026-12-25: package assets and an executable check
+- `BookRackItem.assets`, `FikuBeatFrame.unitySeats/kelvinA/kelvinB` and `Query.overlayRing` were added. The item `film:package` lists the three decks (12 + 12 + 8 = 32 slides), the standard Luna MIDI (35 notes, 3.5-cell rule) and its two options, the all-tracks MIDI, the Unity JSON and the coordinates JSON, each with its SHA-256 and size read from disk at query time.
+- `python_vm_api/graphql_runtime.py` binds the SDL to the bridge with graphql-core and `python_vm_api/sample_queries.graphql` holds six sample operations for the `.next` front end. `tests/backend/test_book_rack_integration.py` runs them (queries, the opt-in refusal, and the beat subscription). This is still not an Apollo server.
+
 ## 3. Differences from the pasted prompt (and why)
 1. `bubbleMass` is nullable. A paper has no bubbles; a 0.0 would be an invented measurement.
 2. `SilhouetteRatio` holds shares of total mass (`a`, `b`, `unsidedShare`, sum 1). Researchers belong to neither silhouette, so an A:B pair alone would mislead.

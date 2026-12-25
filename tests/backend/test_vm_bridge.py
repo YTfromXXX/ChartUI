@@ -13,7 +13,7 @@ SCHEMA = (ROOT / "schema/apollo_book_rack.graphql").read_text(encoding="utf-8")
 def test_schema_parses_and_resolver_names_match():
     graphql = pytest.importorskip("graphql")
     sch = graphql.build_schema(SCHEMA)
-    assert {"bookRack", "fikuBeat", "bmiPresentation"} == set(sch.query_type.fields)
+    assert {"bookRack", "fikuBeat", "bmiPresentation", "overlayRing"} == set(sch.query_type.fields)
     assert set(sch.subscription_type.fields) == {"streamFikuBeat"}
     assert set(sch.get_type("BookCategory").values) == {"GOSPEL", "APOCALYPSE", "WHITEPAPER", "DRAMA_FILM"}
     assert set(sch.get_type("SignatureVerification").values) == {"UNSIGNED", "PROVISIONAL", "DUAL_SIGNED", "NOT_APPLICABLE"}

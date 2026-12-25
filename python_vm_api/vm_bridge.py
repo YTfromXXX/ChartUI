@@ -13,9 +13,11 @@ import hashlib
 import json
 import math
 import pathlib
+import re
+import zipfile
 
 from datasets.teaching_corpus import fiku_title_call as ftc
-from datasets.teaching_corpus import freedom, manga_mass as mm, title_call_plan as tp, whitepaper as wp
+from datasets.teaching_corpus import freedom, manga_mass as mm, title_call_midi as tcm, title_call_plan as tp, unity_webgl_coords as uc, whitepaper as wp
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PROV_NOTE = "仮: 面積比は台詞長による代用値、閾値 θ=0.15 は暫定、BPM 90→140 は提案、BMI係数は暫定"
@@ -78,10 +80,52 @@ def book_rack(category=None, min_mass=None):
         "titlePersonaPair": "(タイトルコール七拍) : (%d)" % len(plan["beats"][0]["claims"]), "bubbleMass": None, "isProvisional": True,
         "provisionalNote": PROV_NOTE, "silhouetteRatio": None, "fikuGridCoords": _beat_seats(plan["beats"][0]),
         "signatureStatus": "NOT_APPLICABLE", "sourcePath": "docs/title_call/title_call_plan.json"})
+    items.append({
+        "id": "film:package", "category": "DRAMA_FILM", "title": "一文字の差 — decks, audio and Unity data",
+        "titlePersonaPair": "(一文字の差 パッケージ) : (20)", "bubbleMass": None, "isProvisional": True, "provisionalNote": PROV_NOTE,
+        "silhouetteRatio": None, "fikuGridCoords": [], "signatureStatus": "NOT_APPLICABLE", "sourcePath": "docs/decks", "assets": assets()})
+    for i in items:
+        i.setdefault("assets", [])
     out = [i for i in items if category in (None, i["category"])]
     if min_mass is not None:
         out = [i for i in out if i["bubbleMass"] is not None and i["bubbleMass"] >= min_mass]
     return out                                      # GOSPEL and APOCALYPSE are empty: no such corpus is stored yet
+
+
+# ---- assets, unity data, overlay ring ----------------------------------------------------------------------
+def _asset(kind, rel, detail):
+    p = ROOT / rel
+    data = p.read_bytes()
+    return {"kind": kind, "path": rel, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "detail": detail}
+
+
+def _slides(rel):
+    with zipfile.ZipFile(ROOT / rel) as z:
+        return sum(1 for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n))
+
+
+def assets():
+    out = []
+    for rel in ("docs/decks/01_long_table.pptx", "docs/decks/02_two_silhouettes.pptx", "docs/decks/03_two_signatures.pptx"):
+        out.append(_asset("DECK_PPTX", rel, "slides=%d" % _slides(rel)))
+    n = len(tcm.build_tracks()[0]["luna"].notes) - 14
+    out.append(_asset("MIDI_STANDARD", "docs/title_call/audio/title_call_luna.mid", "luna seat notes=%d rule=%.1f cells (standard, 50%% of 70)" % (n, tcm.THIN_DISTANCE)))
+    out.append(_asset("MIDI_OPTION", "docs/title_call/audio/title_call_luna_dense_3p0.mid", "dense option, 3.0 cells"))
+    out.append(_asset("MIDI_OPTION", "docs/title_call/audio/title_call_luna_ambient_4p0.mid", "ambient option, 4.0 cells"))
+    out.append(_asset("MIDI_ALL", "docs/title_call/audio/title_call_draft_all.mid", "5 tracks, 63.1 s"))
+    out.append(_asset("UNITY_JSON", "datasets/teaching_corpus/unity_webgl_coords.json", "unity-webgl-coords/1, provisional"))
+    out.append(_asset("COORDS_JSON", "datasets/teaching_corpus/fiku_7beats_coords.json", "fiku-7beats-coords/1, provisional"))
+    return out
+
+
+def overlay_ring(inp=None):
+    """Value of the GUI's circular ring: the multi-exposure blend ratio (panel layer vs. script layer).
+    Without a biosignal opt-in it is a labelled demo constant; with opt-in it is the gaze-dwell panel weight only (HRV is ignored in v1)."""
+    if inp is None:
+        return {"value": 0.5, "label": "DEMO", "isProvisional": True, "note": "仮: no measurement; fixed demo value"}
+    o = bmi_presentation(inp)
+    return {"value": o["panelWeight"], "label": "OPT-IN (gaze only)", "isProvisional": True,
+            "note": "仮: panel weight from gaze dwell; no heart-rate synchrony is computed in v1"}
 
 
 # ---- FIKU beats -------------------------------------------------------------------------------------------
@@ -91,9 +135,13 @@ def fiku_beat(beat_index):
         raise ValueError("beatIndex must be 1..%d" % len(plan["beats"]))
     b = plan["beats"][beat_index - 1]
     cue = {c["kind"]: c["text"] for c in plan["cues"] if c["beat"] == beat_index}
+    ub = uc.build()["beats"][beat_index - 1]
     return {"beatIndex": beat_index, "shape": b["shape"], "bpm": b["bpm"], "bars": b["bars"], "startS": b["start_s"],
             "lengthS": b["length_s"], "seats": _beat_seats(b), "titleChar": cue.get("title_char"),
-            "subtitle": cue.get("subtitle"), "isProvisional": True}
+            "subtitle": cue.get("subtitle"), "isProvisional": True,
+            "kelvinA": ub["kelvin"]["A"], "kelvinB": ub["kelvin"]["B"],
+            "unitySeats": [{"seat": x["seat"], "side": x["side"], "x": x["position"]["x"], "y": x["position"]["y"],
+                            "z": x["position"]["z"], "motionKind": x["motion"]["kind"], "kelvin": x["kelvin"]} for x in ub["seats"]]}
 
 
 def stream_fiku_beat(beat_index):
@@ -167,6 +215,7 @@ FUNCTIONS = {
     "book_rack": lambda p: book_rack(p.get("category"), p.get("minMass")),
     "fiku_beat": lambda p: fiku_beat(p["beatIndex"]),
     "bmi_presentation": lambda p: bmi_presentation(p["input"], p.get("baseBpm", 90)),
+    "overlay_ring": lambda p: overlay_ring(p.get("input")),
 }
 
 

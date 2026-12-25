@@ -11,3 +11,4 @@ Own data only. Nothing here comes from a Kaggle competition, and no key of any k
 - BOOK rack: `schema/apollo_book_rack.graphql`, `python_vm_api/vm_bridge.py`, `datasets/teaching_corpus/fiku_7beats_coords.json`; plan in `docs/plans/2026-12-25_apollo_book_rack_and_bmi_vm.md` (design only: no Apollo, Unity or Next.js build here).
 - Draft sound: `title_call_midi.py` -> `docs/title_call/audio/` (four MIDI files and a cue sheet; structure verified, not listened to).
 - Unity/GUI: `unity_webgl_coords.py` -> `unity_webgl_coords.json`, `luna_rig_spec.json`; plan in `docs/plans/2026-12-25_unity_luna_and_fairy_gui.md` (no Unity project built).
+- Integration: `python_vm_api/graphql_runtime.py` + `sample_queries.graphql` (executable in-process with graphql-core), `tests/backend/test_book_rack_integration.py`.

@@ -128,7 +128,7 @@ def test_drum_build_and_final_silence(parsed):
 
 def test_regeneration_matches_committed_files(tmp_path):
     tm.write_all(tmp_path)
-    for name in ("title_call_draft_all.mid", "title_call_luna.mid", "title_call_lenia.mid", "title_call_click.mid", "title_call_luna_sparser_3p5.mid", "cue_sheet.csv"):
+    for name in ("title_call_draft_all.mid", "title_call_luna.mid", "title_call_lenia.mid", "title_call_click.mid", "title_call_luna_dense_3p0.mid", "title_call_luna_ambient_4p0.mid", "cue_sheet.csv"):
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes(), name
     rows = list(csv.DictReader(open(OUT / "cue_sheet.csv", encoding="utf-8")))
     assert [r["text"] for r in rows if r["kind"] == "title_char"] == list("一文字の差")
@@ -136,7 +136,7 @@ def test_regeneration_matches_committed_files(tmp_path):
 
 
 def test_stems_share_the_conductor():
-    for name, names in (("title_call_luna.mid", ["CONDUCTOR", "LUNA"]), ("title_call_lenia.mid", ["CONDUCTOR", "LENIA", "LENIA DRUMS"]), ("title_call_click.mid", ["CONDUCTOR", "CLICK"]), ("title_call_luna_sparser_3p5.mid", ["CONDUCTOR", "LUNA"])):
+    for name, names in (("title_call_luna.mid", ["CONDUCTOR", "LUNA"]), ("title_call_lenia.mid", ["CONDUCTOR", "LENIA", "LENIA DRUMS"]), ("title_call_click.mid", ["CONDUCTOR", "CLICK"]), ("title_call_luna_dense_3p0.mid", ["CONDUCTOR", "LUNA"]), ("title_call_luna_ambient_4p0.mid", ["CONDUCTOR", "LUNA"])):
         assert [t["name"] for t in parse(OUT / name)[2]] == names
 
 
@@ -145,11 +145,14 @@ def _seat_note_count(**kw):
     return len(t["luna"].notes) - 14                       # minus 7 pads and 7 anchor pings
 
 
-def test_luna_is_thinned_by_the_stated_rule_and_density_is_reported():
-    full, thin = _seat_note_count(luna_thin=False), _seat_note_count()
-    assert full == 70 and thin == 41 and abs(thin / full - 0.586) < 0.001      # the 3.0-cell rule gives 59%, not 40-50%
-    assert _seat_note_count(thin_distance=3.5) == 35                            # 50.0%: the alternate file
-    assert _seat_note_count(thin_distance=4.0) == 27                            # 38.6%
+def test_luna_standard_is_3p5_and_options_are_kept():
+    full = _seat_note_count(luna_thin=False)
+    assert full == 70
+    assert _seat_note_count() == 35 and _seat_note_count() / full == 0.5          # standard: exactly 50.0%
+    assert _seat_note_count(thin_distance=tm.DENSE_DISTANCE) == 41                  # dense option, 59%
+    assert _seat_note_count(thin_distance=tm.AMBIENT_DISTANCE) == 27                # ambient option, 39%
+    assert tm.THIN_DISTANCE == 3.5
+    assert not (OUT / "title_call_luna_sparser_3p5.mid").exists()
 
 
 def test_luna_kept_notes_obey_the_rule_and_b_is_accented():
@@ -162,7 +165,7 @@ def test_luna_kept_notes_obey_the_rule_and_b_is_accented():
         tk = tm._tick(g, e["beat"], e["start_beat"])
         fx, fy = (int(v) for v in e["from"].split("_")[1:]) if e["from"] else (0, 0)
         tx, ty = (int(v) for v in e["to"].split("_")[1:])
-        far = e["from"] is not None and math.dist((fx, fy), (tx, ty)) >= 3.0
+        far = e["from"] is not None and math.dist((fx, fy), (tx, ty)) >= 3.5
         even_head = tk % 1920 == 0 and (tk // 1920 + 1) % 2 == 0
         if far or even_head:
             assert any(n[0] == tk for n in t["luna"].notes)
