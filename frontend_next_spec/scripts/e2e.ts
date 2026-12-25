@@ -4,7 +4,7 @@
 import { ApolloClient, HttpLink, InMemoryCache, gql } from "@apollo/client/core";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, TITLE_CALL_BEAT } from "../src/generated/operations";
+import { CHANNEL_DOCK, ZAP_CHANNEL, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, TITLE_CALL_BEAT } from "../src/generated/operations";
 import { LUNA6_FOOTER } from "../src/constants";
 import { KeyPairSlot } from "../src/components/KeyPairSlot";
 import { RingGauge } from "../src/components/RingGauge";
@@ -46,6 +46,13 @@ async function main() {
   check("luna6_footer_last", lines[lines.length - 1] === LUNA6_FOOTER && ask.network === false && ask.mode === "luna-6" && ask.noSource === false, lines.slice(-2));
   const none = (await client.query({ query: gql(LUNA6_ASK), variables: { q: "zzzz qqqq" } })).data.luna6;
   check("luna6_no_source", none.noSource === true && none.text.trim().endsWith(LUNA6_FOOTER), none.text);
+  const dock = (await client.query({ query: gql(CHANNEL_DOCK), variables: { offline: false } })).data.channelDock;
+  const state = (n: number) => dock[n - 1].doorState;
+  check("dock_19_channels_with_door_states", dock.length === 19 && state(2) === "AVAILABLE" && state(5) === "ZZZ" && state(17) === "NO_ENTRY", dock.map((c: { doorState: string }) => c.doorState));
+  const z17 = (await client.query({ query: gql(ZAP_CHANNEL), variables: { id: 17, offline: true } })).data.zapChannel;
+  check("closed_gate_stays_closed_offline", z17.doorState === "NO_ENTRY" && z17.items.length === 0, z17);
+  const z2 = (await client.query({ query: gql(ZAP_CHANNEL), variables: { id: 2, offline: true } })).data.zapChannel;
+  check("offline_zap_returns_available_items", z2.doorState === "AVAILABLE" && z2.items.length === 1 && z2.items[0].signatureStatus === "UNSIGNED", z2);
   console.log(JSON.stringify(out, null, 1));
 }
 main().catch((e) => { console.error(e); process.exit(1); });

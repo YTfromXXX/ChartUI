@@ -53,7 +53,7 @@ def test_types_cover_every_schema_name_and_operation():
     ops = (ROOT / "frontend_next_spec/src/generated/operations.ts").read_text(encoding="utf-8")
     doc = graphql.parse((ROOT / "python_vm_api/sample_queries.graphql").read_text(encoding="utf-8"))
     names = [d.name.value for d in doc.definitions]
-    assert len(names) == 7 and all("export type %sResult" % n in ops for n in names)
+    assert len(names) == 9 and all("export type %sResult" % n in ops for n in names)
     assert graphql.validate(sch, doc) == []
 
 
@@ -61,7 +61,7 @@ def test_footer_constant_matches_python_and_hooks_use_generated_operations():
     from datasets.teaching_corpus import luna6_offline_engine as l6
     assert 'LUNA6_FOOTER = "%s"' % l6.FOOTER in (ROOT / "frontend_next_spec/src/constants.ts").read_text(encoding="utf-8")
     hooks = (ROOT / "frontend_next_spec/src/hooks.ts").read_text(encoding="utf-8")
-    for c in ("PACKAGE_OVERVIEW", "SIGNATURE_BADGES", "TITLE_CALL_BEAT", "STREAM_BEATS", "RING_DEMO", "RING_OPT_IN", "LUNA6_ASK"):
+    for c in ("PACKAGE_OVERVIEW", "SIGNATURE_BADGES", "TITLE_CALL_BEAT", "STREAM_BEATS", "RING_DEMO", "RING_OPT_IN", "LUNA6_ASK", "CHANNEL_DOCK", "ZAP_CHANNEL"):
         assert c in hooks
 
 
@@ -86,3 +86,14 @@ def test_ring_and_consent_defaults_in_the_ui_layer():
 
 def test_root_tsconfig_excludes_the_spec_folder():
     assert "frontend_next_spec" in json.load(open(ROOT / "tsconfig.json"))["exclude"]
+
+
+def test_free_tier_key_field_keeps_the_key_in_memory_only():
+    src = (ROOT / "frontend_next_spec/src/components/FreeTierKeyField.tsx").read_text(encoding="utf-8")
+    code = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith(("/**", "*", "//")))
+    for w in ("localStorage", "sessionStorage", "document.cookie", "indexedDB", "fetch(", "XMLHttpRequest", "console.", "navigator.sendBeacon", "WebSocket"):
+        assert w not in code, w
+    assert 'type="password"' in code and "useState" in code
+    all_src = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "frontend_next_spec/src").rglob("*.ts*") if "generated" not in p.parts)
+    for w in ("localStorage", "sessionStorage", "document.cookie"):
+        assert w not in all_src, w

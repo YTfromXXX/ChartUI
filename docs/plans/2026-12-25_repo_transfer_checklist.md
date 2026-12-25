@@ -8,23 +8,23 @@ Neither target repository is part of this session's access; I have not read or w
 ## 1. Copy (run in the ChartUI checkout; `TARGET` is the other checkout)
 ```bash
 TARGET=../COMMUNICATE   # or ../Sig2
-git ls-files -- .devcontainer .github/copilot-instructions.md datasets python_vm_api schema frontend_next_spec tools ppc_sdk cure_oracle/qpu_lego kaggle/lego_circuit/flavorwheel.py docs/decks docs/title_call docs/papers docs/unitpack docs/plans requirements.txt requirements-dev.txt pytest.ini tsconfig.json .gitignore | tar -cf - -T - | tar -xf - -C "$TARGET"
+git ls-files -- .devcontainer .github/copilot-instructions.md datasets python_vm_api schema frontend_next_spec tools ppc_sdk cure_oracle/qpu_lego kaggle/lego_circuit/flavorwheel.py docs/decks docs/title_call docs/papers docs/unitpack docs/plans requirements-ci.txt tests/ci_tests.txt .github/workflows pytest.ini tsconfig.json .gitignore | tar -cf - -T - | tar -xf - -C "$TARGET"
 ```
 ```bash
 mkdir -p "$TARGET/cure_oracle" "$TARGET/kaggle" && : > "$TARGET/cure_oracle/__init__.py" && : > "$TARGET/kaggle/__init__.py"
 ```
 (the two empty `__init__.py` files replace ChartUI's heavy package imports; skip them if the target already has working packages of the same name). Copy the tests that go with it:
 ```bash
-for t in luna6_and_chair book_rack_integration local_graphql_endpoint codespaces_and_frontend_spec vm_bridge whitepaper_cli whitepaper decks title_call_midi title_call_plan unity_webgl_coords manga_mass mentesearch_main freedom fiku_title_call banquet teaching_corpus; do mkdir -p "$TARGET/tests/backend"; cp "tests/backend/test_$t.py" "$TARGET/tests/backend/"; done
+for t in luna6_and_chair luna6_memory book_rack_integration local_graphql_endpoint codespaces_and_frontend_spec channels_and_shell_architect ci_workflow vm_bridge whitepaper_cli whitepaper decks title_call_midi title_call_plan unity_webgl_coords manga_mass mentesearch_main freedom fiku_title_call banquet teaching_corpus; do mkdir -p "$TARGET/tests/backend"; cp "tests/backend/test_$t.py" "$TARGET/tests/backend/"; done
 ```
 If the target already has a `tsconfig.json`, `.gitignore` or `.github/`, merge by hand: the root `tsconfig.json` must exclude `frontend_next_spec`, and `.gitignore` must list `keys/`, `*.sigkey` and `frontend_next_spec/node_modules/`.
 
 ## 2. Check in the target
 ```bash
-cd "$TARGET" && python -m pip install -r requirements.txt -r requirements-dev.txt && (cd frontend_next_spec && npm ci && npx tsc --noEmit -p .)
+cd "$TARGET" && python -m pip install -r requirements-ci.txt && (cd frontend_next_spec && npm ci && npx tsc --noEmit -p .)
 ```
 ```bash
-python -m pytest -q tests/backend/test_luna6_and_chair.py tests/backend/test_book_rack_integration.py tests/backend/test_local_graphql_endpoint.py tests/backend/test_codespaces_and_frontend_spec.py tests/backend/test_vm_bridge.py
+python -m pytest -q -p no:cacheprovider $(grep -v '^#' tests/ci_tests.txt)
 ```
 
 ## 3. Ports 8000 (luna-6 endpoint) and 3000 (.next UI)

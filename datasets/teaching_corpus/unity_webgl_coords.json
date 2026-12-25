@@ -124,6 +124,262 @@
   }
  ],
  "skin_triggers_note": "film beats are the 19-beat skeleton of the film, not the seven title-call beats",
+ "shell_architect": {
+  "dorsal_sockets": 3,
+  "socket_states": [
+   "EMPTY",
+   "CONNECTED"
+  ],
+  "polyhedra": {
+   "tetrahedron": 4,
+   "cube": 6,
+   "octahedron": 8,
+   "dodecahedron": 12,
+   "icosahedron": 20
+  },
+  "stages": [
+   "IDLE",
+   "COMPILED",
+   "DEPLOYED",
+   "SYNCED",
+   "EMERGED"
+  ],
+  "actions": {
+   "COMPILE": {
+    "requires": "at least one connected bubble",
+    "sets_stage": "COMPILED"
+   },
+   "DEPLOY": {
+    "requires": "stage COMPILED and a channel 1..19 whose door is not NO_ENTRY or ZZZ",
+    "sets_stage": "DEPLOYED"
+   },
+   "MORPH": {
+    "requires": "a connected bubble and a target polyhedron",
+    "sets_stage": "IDLE (compile again)"
+   },
+   "SYNC": {
+    "requires": "stage DEPLOYED and the beat's BPM (90..140)",
+    "sets_stage": "SYNCED"
+   },
+   "EMERGE": {
+    "requires": "stage SYNCED and the channel door AVAILABLE",
+    "sets_stage": "EMERGED"
+   }
+  },
+  "note": "design data (仮); the 5 solids' face counts are geometry, everything else is a proposal"
+ },
+ "channel_dock": {
+  "slots": 20,
+  "channels": [
+   {
+    "id": 1,
+    "label": "夜の研究室",
+    "film_beat": 1,
+    "theme": "OBSERVE",
+    "polyhedron": "icosahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 2,
+    "label": "二つの署名の束",
+    "film_beat": 2,
+    "theme": "OBSERVE",
+    "polyhedron": "icosahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 3,
+    "label": "判定は「草稿」",
+    "film_beat": 3,
+    "theme": "TEST",
+    "polyhedron": "tetrahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 4,
+    "label": "一文字の差の発見",
+    "film_beat": 4,
+    "theme": "OBSERVE",
+    "polyhedron": "icosahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 5,
+    "label": "台帳を開く",
+    "film_beat": 5,
+    "theme": "SOURCE",
+    "polyhedron": "cube",
+    "category": "GOSPEL",
+    "gate": null
+   },
+   {
+    "id": 6,
+    "label": "ルナ「三つの皮膚で見ましょう」",
+    "film_beat": 6,
+    "theme": "AVATAR",
+    "polyhedron": "octahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 7,
+    "label": "皮膚その一: 外から見る目",
+    "film_beat": 7,
+    "theme": "OBSERVE",
+    "polyhedron": "icosahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 8,
+    "label": "皮膚その二: 署名する手",
+    "film_beat": 8,
+    "theme": "AVATAR",
+    "polyhedron": "octahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 9,
+    "label": "皮膚その三: 台帳の紙",
+    "film_beat": 9,
+    "theme": "SOURCE",
+    "polyhedron": "cube",
+    "category": "GOSPEL",
+    "gate": null
+   },
+   {
+    "id": 10,
+    "label": "コミットの疑い",
+    "film_beat": 10,
+    "theme": "TEST",
+    "polyhedron": "tetrahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 11,
+    "label": "マスの仮の数字",
+    "film_beat": 11,
+    "theme": "TEST",
+    "polyhedron": "tetrahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 12,
+    "label": "フリーダの数え直し",
+    "film_beat": 12,
+    "theme": "TEST",
+    "polyhedron": "tetrahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 13,
+    "label": "骨は一本(レニア)",
+    "film_beat": 13,
+    "theme": "AVATAR",
+    "polyhedron": "octahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 14,
+    "label": "差の原因は、善意の整理",
+    "film_beat": 14,
+    "theme": "PLAY",
+    "polyhedron": "dodecahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   },
+   {
+    "id": 15,
+    "label": "再署名か、差を残すか",
+    "film_beat": 15,
+    "theme": "PLAY",
+    "polyhedron": "dodecahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 16,
+    "label": "引き継ぎ声明",
+    "film_beat": 16,
+    "theme": "PLAY",
+    "polyhedron": "dodecahedron",
+    "category": "WHITEPAPER",
+    "gate": null
+   },
+   {
+    "id": 17,
+    "label": "二人署名が揃う",
+    "film_beat": 17,
+    "theme": "PLAY",
+    "polyhedron": "dodecahedron",
+    "category": "WHITEPAPER",
+    "gate": "dual_signed"
+   },
+   {
+    "id": 18,
+    "label": "夜明け、判定の画面",
+    "film_beat": 18,
+    "theme": "PLAY",
+    "polyhedron": "dodecahedron",
+    "category": "APOCALYPSE",
+    "gate": null
+   },
+   {
+    "id": 19,
+    "label": "タイトルコール",
+    "film_beat": 19,
+    "theme": "AVATAR",
+    "polyhedron": "octahedron",
+    "category": "DRAMA_FILM",
+    "gate": null
+   }
+  ],
+  "slot_20": {
+   "name": "luna-6",
+   "states": [
+    "ZZZ",
+    "AVAILABLE"
+   ]
+  },
+  "themes": {
+   "OBSERVE": "観測",
+   "PLAY": "戯曲",
+   "TEST": "テスト信号・ノイズ",
+   "SOURCE": "原典",
+   "AVATAR": "アバター"
+  },
+  "note": "channel = film skeleton beat; assignments are proposals (仮)"
+ },
+ "door_hangers": {
+  "states": {
+   "AVAILABLE": {
+    "icon": "hanger_available",
+    "text": "AVAILABLE"
+   },
+   "NO_ENTRY": {
+    "icon": "hanger_no_entry",
+    "text": "NO ENTRY"
+   },
+   "DO_NOT_DISTURB": {
+    "icon": "hanger_do_not_disturb",
+    "text": "DO NOT DISTURB"
+   },
+   "ZZZ": {
+    "icon": "hanger_zzz",
+    "text": "ZZZ"
+   }
+  },
+  "art": "icon ids only; no artwork is bundled (use your own or licensed art; the 20-slot reference sheet is not reproduced)"
+ },
  "overlay": {
   "multi_exposure": {
    "layers": [

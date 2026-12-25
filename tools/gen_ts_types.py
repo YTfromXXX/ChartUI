@@ -65,7 +65,8 @@ def generate():
     types_ts = "\n".join(out)
 
     doc = parse(OPS)
-    ops = [HEADER, 'import type { BmiTelemetryInput } from "./schema-types";\n', 'import type { BookCategory, SignatureVerification } from "./schema-types";\n']
+    named = sorted(n for n, t in schema.type_map.items() if isinstance(t, (GraphQLEnumType, GraphQLInputObjectType)) and not n.startswith("__"))
+    ops = [HEADER, 'import type { %s } from "./schema-types";\n' % ", ".join(named)]
     names = []
     for d in doc.definitions:
         n = d.name.value

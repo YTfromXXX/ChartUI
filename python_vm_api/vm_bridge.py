@@ -129,6 +129,50 @@ def overlay_ring(inp=None):
             "note": "仮: panel weight from gaze dwell; no heart-rate synchrony is computed in v1"}
 
 
+# ---- channels (zapping) ----------------------------------------------------------------------------------
+CHANNELS_JSON = ROOT / "datasets/teaching_corpus/channels.json"
+
+
+def _channels():
+    return json.load(open(CHANNELS_JSON, encoding="utf-8"))["channels"]
+
+
+def _door(ch, items, status, offline):
+    """ChannelDoorState and the reason. A closed gate stays closed in offline mode (luna-6 never bypasses the signature gate)."""
+    if ch["gate"] == "dual_signed" and status != "DUAL_SIGNED":
+        return "NO_ENTRY", "gate: opens only when the white paper has two valid signatures (now %s)" % status
+    if not items:
+        return "ZZZ", "no items are stored in %s yet" % ch["category"]
+    if not offline and any(i["signatureStatus"] == "PROVISIONAL" for i in items):
+        return "DO_NOT_DISTURB", "one valid signature present: a signing ceremony is in progress, an edit would void it"
+    return "AVAILABLE", ""
+
+
+def _channel_rows(offline):
+    all_items = book_rack()
+    status = signature_status(json.load(open(BUNDLE, encoding="utf-8")))
+    rows = []
+    for ch in _channels():
+        items = [i for i in all_items if i["category"] == ch["category"]]
+        door, why = _door(ch, items, status, offline)
+        rows.append((ch, items, door, why))
+    return rows
+
+
+def channel_dock(offline=False):
+    return [{"channelId": ch["id"], "label": ch["label"], "theme": ch["theme"], "polyhedron": ch["polyhedron"], "category": ch["category"],
+             "doorState": door, "doorReason": why} for ch, _, door, why in _channel_rows(offline)]
+
+
+def zap_channel(channel_id, offline=False):
+    if not 1 <= channel_id <= 19:
+        raise ValueError("channelId must be 1..19")
+    ch, items, door, why = _channel_rows(offline)[channel_id - 1]
+    return {"channelId": ch["id"], "label": ch["label"], "theme": ch["theme"], "polyhedron": ch["polyhedron"], "filmBeat": ch["film_beat"],
+            "category": ch["category"], "doorState": door, "doorReason": why,
+            "items": items if door in ("AVAILABLE", "DO_NOT_DISTURB") else [], "isProvisional": True}
+
+
 # ---- FIKU beats -------------------------------------------------------------------------------------------
 def fiku_beat(beat_index):
     plan = tp.build()
@@ -217,6 +261,8 @@ FUNCTIONS = {
     "fiku_beat": lambda p: fiku_beat(p["beatIndex"]),
     "bmi_presentation": lambda p: bmi_presentation(p["input"], p.get("baseBpm", 90)),
     "overlay_ring": lambda p: overlay_ring(p.get("input")),
+    "channel_dock": lambda p: channel_dock(bool(p.get("offline", False))),
+    "zap_channel": lambda p: zap_channel(p["channelId"], bool(p.get("offline", False))),
 }
 
 

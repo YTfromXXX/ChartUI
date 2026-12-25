@@ -4,6 +4,8 @@ export type BookCategory = "GOSPEL" | "APOCALYPSE" | "WHITEPAPER" | "DRAMA_FILM"
 
 export type SignatureVerification = "UNSIGNED" | "PROVISIONAL" | "DUAL_SIGNED" | "NOT_APPLICABLE";
 
+export type ChannelDoorState = "AVAILABLE" | "NO_ENTRY" | "DO_NOT_DISTURB" | "ZZZ";
+
 export interface SilhouetteRatio {
   a: number;
   b: number;
@@ -91,6 +93,29 @@ export interface Luna6Answer {
   mode: string;
   network: boolean;
   noSource: boolean;
+}
+
+export interface ChannelSummary {
+  channelId: number;
+  label: string;
+  theme: string;
+  polyhedron: string;
+  category: BookCategory;
+  doorState: ChannelDoorState;
+  doorReason: string;
+}
+
+export interface ChannelFrame {
+  channelId: number;
+  label: string;
+  theme: string;
+  polyhedron: string;
+  filmBeat: number;
+  category: BookCategory;
+  doorState: ChannelDoorState;
+  doorReason: string;
+  items: Array<BookRackItem>;
+  isProvisional: boolean;
 }
 
 export interface BmiPresentation {

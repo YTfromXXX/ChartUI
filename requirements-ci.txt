@@ -1,0 +1,7 @@
+# Minimal packages for the Genesis Mesh / luna-6 test suite (CI, Codespaces, transfer).
+# requirements.txt is NOT used here: it lists MetaTrader5, which does not install on Linux.
+pytest>=8.3,<9
+python-pptx>=1.0
+graphql-core>=3.2
+cryptography>=42
+pyyaml>=6

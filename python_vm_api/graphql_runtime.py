@@ -34,6 +34,8 @@ def make_schema():
     q["bmiPresentation"].resolve = lambda root, info, input, baseBpm=90: vb.bmi_presentation(input, baseBpm)
     q["overlayRing"].resolve = lambda root, info, input=None: vb.overlay_ring(input)
     q["luna6"].resolve = lambda root, info, query: luna6_answer(query)
+    q["zapChannel"].resolve = lambda root, info, channelId, offline=False: vb.zap_channel(channelId, offline)
+    q["channelDock"].resolve = lambda root, info, offline=False: vb.channel_dock(offline)
 
     async def stream(root, info, beatIndex):
         for frame in vb.stream_fiku_beat(beatIndex):

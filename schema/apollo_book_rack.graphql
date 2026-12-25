@@ -19,6 +19,13 @@ enum SignatureVerification {
   NOT_APPLICABLE   # items that are not papers
 }
 
+enum ChannelDoorState {
+  AVAILABLE         # items present, nothing blocks entry
+  NO_ENTRY          # a gate is closed (channel 17 opens only when the white paper is DUAL_SIGNED)
+  DO_NOT_DISTURB    # a paper there has exactly one valid signature: a ceremony is in progress, an edit would void it
+  ZZZ               # the BOOK category holds no items yet (asleep); also luna-6's idle state
+}
+
 type SilhouetteRatio {
   a: Float!                  # mass of silhouette A (Luna side, herb seats)
   b: Float!                  # mass of silhouette B (Lenia Fairy side, flower seats)
@@ -111,6 +118,30 @@ type Luna6Answer {
   noSource: Boolean!         # true when nothing in the project's files matched
 }
 
+type ChannelSummary {
+  channelId: Int!
+  label: String!
+  theme: String!
+  polyhedron: String!
+  category: BookCategory!
+  doorState: ChannelDoorState!
+  doorReason: String!
+}
+
+type ChannelFrame {
+  channelId: Int!
+  label: String!
+  theme: String!
+  polyhedron: String!
+  filmBeat: Int!
+  category: BookCategory!
+  doorState: ChannelDoorState!
+  doorReason: String!
+  "Empty unless the door is AVAILABLE or DO_NOT_DISTURB: a closed or sleeping channel shows nothing."
+  items: [BookRackItem!]!
+  isProvisional: Boolean!
+}
+
 type BmiPresentation {
   panelWeight: Float!                # 0..1, share of visual weight given to the panel view (from gaze dwell only)
   massThreshold: Float!              # clamped around the provisional 0.15
@@ -127,6 +158,9 @@ type Query {
   overlayRing(input: BmiTelemetryInput): OverlayRing!
   "Offline, deterministic answer from the project's own files (no network, no key, no paid model)."
   luna6(query: String!): Luna6Answer!
+  "Zap to channel 1..19. With offline = true (luna-6) the door reads only ZZZ or AVAILABLE, but a closed gate still reads NO_ENTRY."
+  zapChannel(channelId: Int!, offline: Boolean = false): ChannelFrame!
+  channelDock(offline: Boolean = false): [ChannelSummary!]!
 }
 
 type Subscription {

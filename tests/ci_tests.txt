@@ -1,0 +1,21 @@
+# Test files run by CI, the Codespaces setup script and the transfer checklist (one path per line).
+tests/backend/test_luna6_and_chair.py
+tests/backend/test_luna6_memory.py
+tests/backend/test_book_rack_integration.py
+tests/backend/test_local_graphql_endpoint.py
+tests/backend/test_codespaces_and_frontend_spec.py
+tests/backend/test_channels_and_shell_architect.py
+tests/backend/test_ci_workflow.py
+tests/backend/test_vm_bridge.py
+tests/backend/test_whitepaper_cli.py
+tests/backend/test_whitepaper.py
+tests/backend/test_decks.py
+tests/backend/test_title_call_midi.py
+tests/backend/test_title_call_plan.py
+tests/backend/test_unity_webgl_coords.py
+tests/backend/test_manga_mass.py
+tests/backend/test_mentesearch_main.py
+tests/backend/test_freedom.py
+tests/backend/test_fiku_title_call.py
+tests/backend/test_banquet.py
+tests/backend/test_teaching_corpus.py

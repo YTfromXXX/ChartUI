@@ -12,6 +12,7 @@ import math
 import pathlib
 
 from . import mentesearch_main as msm
+from . import shell_architect as sa
 from . import title_call_plan as tp
 
 FORMAT = "unity-webgl-coords/1"
@@ -89,6 +90,15 @@ def build():
             {"film_beat": 8, "skin": 2, "view": "signing hand", "shader_switch": "abyss_layer.node_1"},
             {"film_beat": 9, "skin": 3, "view": "ledger page", "shader_switch": "abyss_layer.node_2"}],
         "skin_triggers_note": "film beats are the 19-beat skeleton of the film, not the seven title-call beats",
+        "shell_architect": sa.definitions(),
+        "channel_dock": {
+            "slots": 20, "channels": [{k: c[k] for k in ("id", "label", "film_beat", "theme", "polyhedron", "category", "gate")} for c in sa.channels()["channels"]],
+            "slot_20": {"name": "luna-6", "states": ["ZZZ", "AVAILABLE"]},
+            "themes": sa.channels()["themes"], "note": "channel = film skeleton beat; assignments are proposals (仮)"},
+        "door_hangers": {
+            "states": {"AVAILABLE": {"icon": "hanger_available", "text": "AVAILABLE"}, "NO_ENTRY": {"icon": "hanger_no_entry", "text": "NO ENTRY"},
+                       "DO_NOT_DISTURB": {"icon": "hanger_do_not_disturb", "text": "DO NOT DISTURB"}, "ZZZ": {"icon": "hanger_zzz", "text": "ZZZ"}},
+            "art": "icon ids only; no artwork is bundled (use your own or licensed art; the 20-slot reference sheet is not reproduced)"},
         "overlay": {
             "multi_exposure": {
                 "layers": [{"name": "panel_grid", "source": "manga/storyboard panel frames (own art only)"},

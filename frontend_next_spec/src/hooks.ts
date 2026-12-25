@@ -1,8 +1,8 @@
 import { gql, useQuery, useSubscription } from "@apollo/client";
 import type { BmiTelemetryInput } from "./generated/schema-types";
 import {
-  LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT,
-  type Luna6AskResult, type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
+  CHANNEL_DOCK, LUNA6_ASK, PACKAGE_OVERVIEW, RING_DEMO, RING_OPT_IN, SIGNATURE_BADGES, STREAM_BEATS, TITLE_CALL_BEAT, ZAP_CHANNEL,
+  type ChannelDockResult, type Luna6AskResult, type ZapChannelResult, type PackageOverviewResult, type RingDemoResult, type RingOptInResult, type SignatureBadgesResult,
   type StreamBeatsResult, type TitleCallBeatResult,
 } from "./generated/operations";
 
@@ -20,3 +20,7 @@ export function useOverlayRing(consent: boolean, input?: Omit<BmiTelemetryInput,
 
 /** luna-6 search: offline answer from the local endpoint. Nothing is sent until the viewer types a question. */
 export const useLuna6Ask = (q: string) => useQuery<Luna6AskResult, { q: string }>(gql(LUNA6_ASK), { variables: { q }, skip: q.trim() === "" });
+
+/** The channel dock (19 channels + door state of each). `offline` = luna-6: only ZZZ / AVAILABLE, gates still closed. */
+export const useChannelDock = (offline: boolean) => useQuery<ChannelDockResult, { offline: boolean }>(gql(CHANNEL_DOCK), { variables: { offline } });
+export const useZapChannel = (id: number, offline: boolean) => useQuery<ZapChannelResult, { id: number; offline: boolean }>(gql(ZAP_CHANNEL), { variables: { id, offline } });

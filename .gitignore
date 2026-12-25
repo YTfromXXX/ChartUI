@@ -239,3 +239,4 @@ UpDoll/local/
 # signing keys and local installs
 keys/
 frontend_next_spec/node_modules/
+local_memory/

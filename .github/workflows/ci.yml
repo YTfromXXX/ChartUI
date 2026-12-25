@@ -1,0 +1,55 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+# Public repository: read-only token, no secrets, no privileged pull-request trigger.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-ci.txt
+      - name: Backend tests
+        run: python -m pytest -q -p no:cacheprovider $(grep -v '^#' tests/ci_tests.txt)
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend_next_spec/package-lock.json
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-ci.txt
+          cd frontend_next_spec && npm ci --no-audit --no-fund
+      - name: Typecheck the front-end layer
+        run: cd frontend_next_spec && npx tsc --noEmit -p .
+      - name: Generated types are current
+        run: |
+          python tools/gen_ts_types.py
+          git diff --exit-code -- frontend_next_spec/src/generated
+      - name: End-to-end against the local luna-6 endpoint
+        run: python -m pytest -q -p no:cacheprovider tests/backend/test_local_graphql_endpoint.py tests/backend/test_codespaces_and_frontend_spec.py

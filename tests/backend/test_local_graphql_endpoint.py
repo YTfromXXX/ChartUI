@@ -138,7 +138,7 @@ def test_frontend_layer_end_to_end_against_the_live_endpoint(server):
     r = subprocess.run(["npx", "tsx", "scripts/e2e.ts", url], cwd=ROOT / "frontend_next_spec", capture_output=True, text=True, timeout=180)
     assert r.returncode == 0, r.stdout + r.stderr
     out = json.loads(r.stdout)
-    assert set(out.values()) == {"ok"} and len(out) == 10
+    assert set(out.values()) == {"ok"} and len(out) == 13
 
 
 def _serve(srv):

@@ -1,0 +1,197 @@
+{
+ "format": "channels/1",
+ "isProvisional": true,
+ "note": "Design proposal (仮): 19 channels = the 19 beats of the film skeleton. Theme, polyhedron and BOOK category assignments are proposals. Door rules: ZZZ = the category holds no items yet; DO_NOT_DISTURB = a paper there has exactly one valid signature (ceremony in progress, any edit voids it); NO_ENTRY = a gate is closed (channel 17 opens only when the white paper is DUAL_SIGNED); AVAILABLE otherwise. In luna-6 (offline) mode only ZZZ or AVAILABLE are returned, but a closed gate still reads NO_ENTRY.",
+ "themes": {
+  "OBSERVE": "観測",
+  "PLAY": "戯曲",
+  "TEST": "テスト信号・ノイズ",
+  "SOURCE": "原典",
+  "AVATAR": "アバター"
+ },
+ "polyhedra": {
+  "tetrahedron": 4,
+  "cube": 6,
+  "octahedron": 8,
+  "dodecahedron": 12,
+  "icosahedron": 20
+ },
+ "door_slots": {
+  "count": 20,
+  "channels": "1..19",
+  "slot_20": "luna-6 (ZZZ while idle or offline-sleeping, AVAILABLE when awake)"
+ },
+ "channels": [
+  {
+   "id": 1,
+   "label": "夜の研究室",
+   "film_beat": 1,
+   "theme": "OBSERVE",
+   "polyhedron": "icosahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 2,
+   "label": "二つの署名の束",
+   "film_beat": 2,
+   "theme": "OBSERVE",
+   "polyhedron": "icosahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 3,
+   "label": "判定は「草稿」",
+   "film_beat": 3,
+   "theme": "TEST",
+   "polyhedron": "tetrahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 4,
+   "label": "一文字の差の発見",
+   "film_beat": 4,
+   "theme": "OBSERVE",
+   "polyhedron": "icosahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 5,
+   "label": "台帳を開く",
+   "film_beat": 5,
+   "theme": "SOURCE",
+   "polyhedron": "cube",
+   "category": "GOSPEL",
+   "gate": null
+  },
+  {
+   "id": 6,
+   "label": "ルナ「三つの皮膚で見ましょう」",
+   "film_beat": 6,
+   "theme": "AVATAR",
+   "polyhedron": "octahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 7,
+   "label": "皮膚その一: 外から見る目",
+   "film_beat": 7,
+   "theme": "OBSERVE",
+   "polyhedron": "icosahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 8,
+   "label": "皮膚その二: 署名する手",
+   "film_beat": 8,
+   "theme": "AVATAR",
+   "polyhedron": "octahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 9,
+   "label": "皮膚その三: 台帳の紙",
+   "film_beat": 9,
+   "theme": "SOURCE",
+   "polyhedron": "cube",
+   "category": "GOSPEL",
+   "gate": null
+  },
+  {
+   "id": 10,
+   "label": "コミットの疑い",
+   "film_beat": 10,
+   "theme": "TEST",
+   "polyhedron": "tetrahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 11,
+   "label": "マスの仮の数字",
+   "film_beat": 11,
+   "theme": "TEST",
+   "polyhedron": "tetrahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 12,
+   "label": "フリーダの数え直し",
+   "film_beat": 12,
+   "theme": "TEST",
+   "polyhedron": "tetrahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 13,
+   "label": "骨は一本(レニア)",
+   "film_beat": 13,
+   "theme": "AVATAR",
+   "polyhedron": "octahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 14,
+   "label": "差の原因は、善意の整理",
+   "film_beat": 14,
+   "theme": "PLAY",
+   "polyhedron": "dodecahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  },
+  {
+   "id": 15,
+   "label": "再署名か、差を残すか",
+   "film_beat": 15,
+   "theme": "PLAY",
+   "polyhedron": "dodecahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 16,
+   "label": "引き継ぎ声明",
+   "film_beat": 16,
+   "theme": "PLAY",
+   "polyhedron": "dodecahedron",
+   "category": "WHITEPAPER",
+   "gate": null
+  },
+  {
+   "id": 17,
+   "label": "二人署名が揃う",
+   "film_beat": 17,
+   "theme": "PLAY",
+   "polyhedron": "dodecahedron",
+   "category": "WHITEPAPER",
+   "gate": "dual_signed"
+  },
+  {
+   "id": 18,
+   "label": "夜明け、判定の画面",
+   "film_beat": 18,
+   "theme": "PLAY",
+   "polyhedron": "dodecahedron",
+   "category": "APOCALYPSE",
+   "gate": null
+  },
+  {
+   "id": 19,
+   "label": "タイトルコール",
+   "film_beat": 19,
+   "theme": "AVATAR",
+   "polyhedron": "octahedron",
+   "category": "DRAMA_FILM",
+   "gate": null
+  }
+ ]
+}

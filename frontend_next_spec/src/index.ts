@@ -8,3 +8,5 @@ export * from "./components/RingGauge";
 export * from "./components/ModeToggle";
 export * from "./components/TwoPaneViewer";
 export * from "./components/Luna6Search";
+export * from "./components/ChannelDock";
+export * from "./components/FreeTierKeyField";

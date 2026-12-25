@@ -8,7 +8,7 @@ Status: files and tests are in this repository (`claude/ok-ky6ikk`). **Nothing w
 - Signing keys (Ed25519): made by their holder with `tools/whitepaper_cli.py keygen --out keys/<role>.sigkey` (the folder is git-ignored, mode 0600 file); only the public key and the `verify` output are shared.
 
 ## 1. Codespaces (`.devcontainer/`)
-Image `python:3.12` + Node 22. `postCreateCommand` runs `setup.sh`: install `requirements.txt` + `requirements-dev.txt` (includes graphql-core, python-pptx), create `keys/`, `npm ci` and a TypeScript typecheck in `frontend_next_spec`, then the luna-6 / rack tests. Ports 3000 and 8000 are forwarded. Not yet run in a Codespace: first failure there is most likely a missing system package or a slow `requirements.txt` install; tell me the log.
+Image `python:3.12` + Node 22. `postCreateCommand` runs `setup.sh`: install `requirements-ci.txt` (pytest, python-pptx, graphql-core, cryptography, pyyaml; the old `requirements.txt` is not used because it lists MetaTrader5, which does not install on Linux), create `keys/`, `npm ci` and a TypeScript typecheck in `frontend_next_spec`, then the luna-6 / rack tests. Ports 3000 and 8000 are forwarded. Not yet run in a Codespace: first failure there is most likely a missing system package or a slow `requirements.txt` install; tell me the log.
 
 ## 2. The chair (議長): `datasets/teaching_corpus/copilot_chair.py` and `.github/copilot-instructions.md`
 | Role | What it does | Where |

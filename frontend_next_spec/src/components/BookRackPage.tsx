@@ -2,7 +2,9 @@ import { useState } from "react";
 import { ApolloProvider } from "@apollo/client";
 import { makeClient } from "../client";
 import type { ChairMode } from "../constants";
-import { useOverlayRing, usePackageOverview, useSignatureBadges } from "../hooks";
+import { useOverlayRing, usePackageOverview, useSignatureBadges, useZapChannel } from "../hooks";
+import { ChannelDock } from "./ChannelDock";
+import { FreeTierKeyField } from "./FreeTierKeyField";
 import { KeyPairSlot } from "./KeyPairSlot";
 import { Luna6Search } from "./Luna6Search";
 import { ModeToggle } from "./ModeToggle";
@@ -15,6 +17,8 @@ function Inner({ mode, onMode }: { mode: ChairMode; onMode: (m: ChairMode) => vo
   const pkg = usePackageOverview();
   const sig = useSignatureBadges();
   const { ring } = useOverlayRing(consent);
+  const [channel, setChannel] = useState(2);
+  const zap = useZapChannel(channel, mode === "luna6");
   const paper = sig.data?.bookRack[0];
   return (
     <div className="container py-3">
@@ -32,6 +36,15 @@ function Inner({ mode, onMode }: { mode: ChairMode; onMode: (m: ChairMode) => vo
         </div>
       </div>
       {mode === "luna6" && <Luna6Search />}
+      <div className="mb-3"><ChannelDock offline={mode === "luna6"} selected={channel} onZap={setChannel} /></div>
+      {zap.data && (
+        <div className="small mb-3">
+          Ch.{zap.data.zapChannel.channelId} {zap.data.zapChannel.label} · {zap.data.zapChannel.doorState}
+          {zap.data.zapChannel.doorReason && <span className="text-muted"> · {zap.data.zapChannel.doorReason}</span>}
+          <ul className="mb-0">{zap.data.zapChannel.items.map((i) => <li key={i.id}>{i.titlePersonaPair} · {i.signatureStatus}</li>)}</ul>
+        </div>
+      )}
+      <div className="mb-3"><FreeTierKeyField onKey={() => { /* hand the key to your own provider call here; this layer stores nothing */ }} /></div>
       {pkg.error && <div className="alert alert-danger">{pkg.error.message}</div>}
       {pkg.data && <TwoPaneViewer items={pkg.data.bookRack} />}
     </div>

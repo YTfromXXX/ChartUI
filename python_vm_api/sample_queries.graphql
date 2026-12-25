@@ -36,6 +36,17 @@ query Luna6Ask($q: String!) {
   luna6(query: $q) { text footer mode network noSource }
 }
 
+query ChannelDock($offline: Boolean) {
+  channelDock(offline: $offline) { channelId label theme polyhedron category doorState doorReason }
+}
+
+query ZapChannel($id: Int!, $offline: Boolean) {
+  zapChannel(channelId: $id, offline: $offline) {
+    channelId label theme polyhedron filmBeat category doorState doorReason isProvisional
+    items { id titlePersonaPair signatureStatus isProvisional }
+  }
+}
+
 subscription StreamBeats($i: Int!) {
   streamFikuBeat(beatIndex: $i) { beatIndex shape bpm titleChar subtitle }
 }
