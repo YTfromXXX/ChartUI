@@ -8,6 +8,7 @@ from graphql import build_schema
 
 from python_vm_api import vm_bridge as vb
 from python_vm_api.candy import candy_answer
+from python_vm_api.cure_bridge import resolve_matrix_projection
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SDL = (ROOT / "schema/apollo_book_rack.graphql").read_text(encoding="utf-8")
@@ -36,6 +37,8 @@ def make_schema():
     q["overlayRing"].resolve = lambda root, info, input=None: vb.overlay_ring(input)
     q["luna6"].resolve = lambda root, info, query: luna6_answer(query)
     q["candy"].resolve = lambda root, info, query, mode="AUTO": candy_answer(query, mode, luna6_answer)
+    q["matrixProjection"].resolve = lambda root, info, channelId, cell, colorMap=None: resolve_matrix_projection(
+        channelId, cell, {e["letter"]: e["token"] for e in colorMap} if colorMap else None)
     q["zapChannel"].resolve = lambda root, info, channelId, offline=False: vb.zap_channel(channelId, offline)
     q["channelDock"].resolve = lambda root, info, offline=False: vb.channel_dock(offline)
 

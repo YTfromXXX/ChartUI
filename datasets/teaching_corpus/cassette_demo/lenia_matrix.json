@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0.0",
+ "DEMO": "Demo cassette matrix for tests. The real files live in a private path (CASSETTE_PRIVATE_DIR, default /opt/cassette/private) and are never committed.",
+ "game_id": "SPIRAL_FAIRY",
+ "character": "Lenia_Fairy",
+ "guardrail": {
+  "expose_raw_labels": false,
+  "allowed_color_letters": [
+   "S",
+   "R",
+   "B",
+   "P"
+  ]
+ },
+ "color_letter_map": {
+  "S": {
+   "str": "SWEET-RAW-LABEL",
+   "hex": "#2E3192"
+  },
+  "R": {
+   "str": "SOUR-RAW-LABEL",
+   "hex": "#C1272D"
+  },
+  "B": {
+   "str": "BITTER-RAW-LABEL",
+   "hex": "#006837"
+  },
+  "P": {
+   "str": "SPICY-RAW-LABEL",
+   "hex": "#8C6239"
+  }
+ },
+ "quiz_grid_nodes": [
+  {
+   "cell_id": "G_6_4",
+   "axis_x": 6,
+   "axis_y": 4,
+   "color_letter": "S",
+   "str_hash": "sha256:4de4dd881d304056ee88db8bfc6cd960343f5844a6322f801df75b448bb43330"
+  },
+  {
+   "cell_id": "G_0_5",
+   "axis_x": 0,
+   "axis_y": 5,
+   "color_letter": "S",
+   "str_hash": "sha256:d74d97ae126c1b89cce310add994b0e9070656487a54bd0f150bd8a2cf689917"
+  },
+  {
+   "cell_id": "G_4_2",
+   "axis_x": 4,
+   "axis_y": 2,
+   "color_letter": "P",
+   "str_hash": "sha256:4b06e70ba2fa55cbae240f2872be9e4e5ad2c3ac542c5edbc4f25e9a6155a827"
+  },
+  {
+   "cell_id": "G_7_0",
+   "axis_x": 7,
+   "axis_y": 0,
+   "color_letter": "R",
+   "str_hash": "sha256:4f27f40eb5d80e1b611a2067b6ee5e8d5bf1863dd3b84fd34ebbd83c2f50d47f"
+  },
+  {
+   "cell_id": "G_2_3",
+   "axis_x": 2,
+   "axis_y": 3,
+   "color_letter": "B",
+   "str_hash": "sha256:bd5d9e6ab08e0f2db1c6eb839e16a59827cdcd7777a4cbe373ebe2fc544a70d3"
+  }
+ ]
+}

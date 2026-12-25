@@ -1,0 +1,70 @@
+{
+ "schema_version": "1.0.0",
+ "DEMO": "Demo cassette matrix for tests. The real files live in a private path (CASSETTE_PRIVATE_DIR, default /opt/cassette/private) and are never committed.",
+ "game_id": "FAIRY_LIFE_GAME",
+ "character": "Luna",
+ "guardrail": {
+  "expose_raw_labels": false,
+  "allowed_color_letters": [
+   "S",
+   "R",
+   "B",
+   "P"
+  ]
+ },
+ "color_letter_map": {
+  "S": {
+   "str": "SWEET-RAW-LABEL",
+   "hex": "#2E3192"
+  },
+  "R": {
+   "str": "SOUR-RAW-LABEL",
+   "hex": "#C1272D"
+  },
+  "B": {
+   "str": "BITTER-RAW-LABEL",
+   "hex": "#006837"
+  },
+  "P": {
+   "str": "SPICY-RAW-LABEL",
+   "hex": "#8C6239"
+  }
+ },
+ "quiz_grid_nodes": [
+  {
+   "cell_id": "L_3_2",
+   "axis_x": 3,
+   "axis_y": 2,
+   "color_letter": "S",
+   "str_hash": "sha256:3e339ab2b37c2d48fab5987af4499328ab72a4f930319404422f8f29d6b6396c"
+  },
+  {
+   "cell_id": "L_1_0",
+   "axis_x": 1,
+   "axis_y": 0,
+   "color_letter": "R",
+   "str_hash": "sha256:ac96bea6d6af4985f2c25b342d2f8765d3ef6c9f3a8583a03eccbdd339f88f50"
+  },
+  {
+   "cell_id": "L_7_5",
+   "axis_x": 7,
+   "axis_y": 5,
+   "color_letter": "B",
+   "str_hash": "sha256:0e5bd17f28db3c3990a93affee1c06c6b49145c54806b1d0e8f64dc9fca8a713"
+  },
+  {
+   "cell_id": "L_5_1",
+   "axis_x": 5,
+   "axis_y": 1,
+   "color_letter": "P",
+   "str_hash": "sha256:d02454227a93449f9076d168b36330b7f2de1d007237e28340c795172d7c99dc"
+  },
+  {
+   "cell_id": "L_0_4",
+   "axis_x": 0,
+   "axis_y": 4,
+   "color_letter": "R",
+   "str_hash": "sha256:4ba9c1fa4fdb6ee588d1babb73d26282d0eb91f8a4c20112afc6df4178eccbdb"
+  }
+ ]
+}

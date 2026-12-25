@@ -78,7 +78,7 @@ def test_empty_inputs_give_empty_sections(tmp_path):
 
 def test_tampered_receipt_shows_up_as_unverified(played, tmp_path):
     p = json.loads((played / "auto_play.receipt").read_text())
-    p["entries"][100]["x_mm"] += 1
+    p["entries"][100]["xMm"] += 1
     (tmp_path / "bad.receipt").write_text(json.dumps(p))
     (tmp_path / "junk.receipt").write_text("not json")
     r = dba.report("sqlite", tmp_path, tmp_path / "none.jsonl")

@@ -29,7 +29,7 @@ TABLES = {
     "items": "(id VARCHAR, category VARCHAR, bubble_mass DOUBLE, signature_status VARCHAR)",
     "channels": "(channel_id INTEGER, label VARCHAR, category VARCHAR, door_online VARCHAR, door_offline VARCHAR)",
     "receipts": "(receipt_id VARCHAR, frames INTEGER, verified INTEGER, reason VARCHAR, locked_frames INTEGER)",
-    "receipt_frames": "(receipt_id VARCHAR, seq INTEGER, state VARCHAR, lock_state VARCHAR, has_cue INTEGER)",
+    "receipt_frames": "(receipt_id VARCHAR, seq INTEGER, state VARCHAR, door_state VARCHAR, has_cue INTEGER)",
     "history": "(seq INTEGER, mode VARCHAR, hash VARCHAR)",
 }
 
@@ -42,7 +42,7 @@ QUERIES = {
     "door_counts_online": "SELECT door_online AS door_state, COUNT(*) AS channels FROM channels GROUP BY door_online ORDER BY door_online",
     "door_counts_offline": "SELECT door_offline AS door_state, COUNT(*) AS channels FROM channels GROUP BY door_offline ORDER BY door_offline",
     "receipt_integrity": ("SELECT r.receipt_id AS receipt_id, r.frames AS frames, r.verified AS verified, r.locked_frames AS locked_frames, "
-                          "COUNT(f.seq) AS frames_in_table, SUM(CASE WHEN f.state = 'DRIVING' AND f.lock_state <> 'DO_NOT_DISTURB' THEN 1 ELSE 0 END) AS unlocked_while_driving "
+                          "COUNT(f.seq) AS frames_in_table, SUM(CASE WHEN f.state = 'DRIVING' AND f.door_state <> 'DO_NOT_DISTURB' THEN 1 ELSE 0 END) AS unlocked_while_driving "
                           "FROM receipts r LEFT JOIN receipt_frames f ON f.receipt_id = r.receipt_id GROUP BY r.receipt_id, r.frames, r.verified, r.locked_frames ORDER BY r.receipt_id"),
     "history_modes": "SELECT mode, COUNT(*) AS entries FROM history GROUP BY mode ORDER BY mode",
 }
@@ -86,8 +86,8 @@ def load(con, receipts_dir=DEFAULT_RECEIPTS, history=DEFAULT_HISTORY):
         except (ValueError, KeyError, TypeError):
             recs.append((p.name, 0, 0, "unreadable", 0))
             continue
-        recs.append((p.name, len(ents), 1 if ok else 0, why, sum(1 for e in ents if e.get("lock") == nc.LOCK_DND)))
-        frames += [(p.name, e["seq"], e["state"], e["lock"], 1 if e.get("cue") else 0) for e in ents]
+        recs.append((p.name, len(ents), 1 if ok else 0, why, sum(1 for e in ents if e.get("doorState") == nc.LOCK_DND)))
+        frames += [(p.name, e["seq"], e["state"], e["doorState"], 1 if e.get("cue") else 0) for e in ents]
     _create(con, "receipts", recs)
     _create(con, "receipt_frames", frames)
     hist, hv = [], {"ok": True, "count": 0, "head": lm.GENESIS}

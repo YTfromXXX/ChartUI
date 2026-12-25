@@ -129,3 +129,66 @@ export interface BmiPresentation {
   provisionalNote: string;
   storedRaw: boolean;
 }
+
+export type NavState = "PARKED" | "DRIVING";
+
+export interface NavFrame {
+  tMs: number;
+  xMm: number;
+  yMm: number;
+  speedMmps: number;
+  state: NavState;
+  channelId: number;
+  cell: string;
+  color: string;
+}
+
+export interface NavEntry {
+  seq: number;
+  tMs: number;
+  xMm: number;
+  yMm: number;
+  speedMmps: number;
+  state: NavState;
+  channelId: number;
+  cell: string;
+  color: string;
+  doorState: ChannelDoorState;
+  isProvisional: boolean;
+  cue: string | null;
+  prev: string;
+  hash: string;
+}
+
+export interface NavReceipt {
+  format: string;
+  replayContract: string;
+  source: string;
+  realGps: boolean;
+  realCanBus: boolean;
+  carplayCertified: boolean;
+  rateHz: number;
+  frames: number;
+  durationMs: number;
+  head: string;
+  signatureStatus: string;
+  isProvisional: boolean;
+  entries: Array<NavEntry>;
+}
+
+export interface MatrixProjection {
+  channelId: number;
+  doorState: ChannelDoorState;
+  game: string;
+  cell: string;
+  color: string;
+  strHash: string;
+  matrix: Array<Array<string | null>>;
+  isProvisional: boolean;
+  note: string;
+}
+
+export interface ColorMapEntryInput {
+  letter: string;
+  token: string;
+}

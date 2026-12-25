@@ -159,6 +159,77 @@ type BmiPresentation {
   storedRaw: Boolean!                # always false
 }
 
+"Simulated driving state of the car-navigation core (mobile/nav_core). There is no real vehicle data."
+enum NavState {
+  PARKED
+  DRIVING
+}
+
+"One 20 Hz replay frame (50 ms grid, at most 300 frames = 15 s). Integers only."
+type NavFrame {
+  tMs: Int!
+  xMm: Int!
+  yMm: Int!
+  speedMmps: Int!
+  state: NavState!
+  channelId: Int!            # 1..19, the film-skeleton channel being shown
+  cell: String!              # ^[GL]_[0-7]_[0-5]$ ; Luna L_3_2 and Lenia Fairy G_6_4 never move
+  color: String!             # S | R | B | P
+}
+
+"A frame as logged: the frame plus the lock after it, any short voice cue, and the hash-chain link."
+type NavEntry {
+  seq: Int!
+  tMs: Int!
+  xMm: Int!
+  yMm: Int!
+  speedMmps: Int!
+  state: NavState!
+  channelId: Int!
+  cell: String!
+  color: String!
+  doorState: ChannelDoorState!   # DO_NOT_DISTURB while driving, AVAILABLE once stopped for 1 s
+  isProvisional: Boolean!        # always true for simulated, unsigned data
+  cue: String
+  prev: String!
+  hash: String!
+}
+
+"The .receipt document. Never signed and never claims real GPS, CAN or certification."
+type NavReceipt {
+  format: String!
+  replayContract: String!
+  source: String!
+  realGps: Boolean!              # always false
+  realCanBus: Boolean!           # always false
+  carplayCertified: Boolean!     # always false
+  rateHz: Int!
+  frames: Int!
+  durationMs: Int!
+  head: String!
+  signatureStatus: String!       # UNSIGNED
+  isProvisional: Boolean!        # always true
+  entries: [NavEntry!]!
+}
+
+"Projection of the 8x6 grid for the Sig2 front-end channel display. Only colour letters and hashed ids leave the cassette, never raw labels."
+type MatrixProjection {
+  channelId: Int!
+  doorState: ChannelDoorState!
+  game: String!                  # SPIRAL_FAIRY | FAIRY_LIFE_GAME
+  cell: String!
+  color: String!                 # S | R | B | P of the node at `cell`; a cell the cassette does not declare is an error, never guessed
+  strHash: String!
+  matrix: [[String]!]!           # 6 rows (y 0..5) x 8 columns (x 0..7): the display token for the node's letter, or null where the cassette declares no node
+  isProvisional: Boolean!        # always true
+  note: String!
+}
+
+input ColorMapEntryInput {
+  letter: String!                # S | R | B | P
+  token: String!                 # display token, e.g. a hex colour or a style name
+}
+
 type Query {
   bookRack(category: BookCategory, minMass: Float): [BookRackItem!]!
   fikuBeat(beatIndex: Int!): FikuBeatFrame!
@@ -171,6 +242,8 @@ type Query {
   "Zap to channel 1..19. With offline = true (luna-6) the door reads only ZZZ or AVAILABLE, but a closed gate still reads NO_ENTRY."
   zapChannel(channelId: Int!, offline: Boolean = false): ChannelFrame!
   channelDock(offline: Boolean = false): [ChannelSummary!]!
+  "Grid projection for a channel and a nav-core cell, drawn from the cassette's private matrix. Offline; unsigned data stays isProvisional."
+  matrixProjection(channelId: Int!, cell: String!, colorMap: [ColorMapEntryInput!]): MatrixProjection!
 }
 
 type Subscription {

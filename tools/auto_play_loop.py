@@ -65,12 +65,12 @@ def step_memory(out):
 def step_nav(out):
     frames = nc.simulate(15, 12)
     entries = nc.build_entries(frames)
-    assert entries[0]["lock"] == "AVAILABLE"                                                  # parked at start
+    assert entries[0]["doorState"] == "AVAILABLE"                                                  # parked at start
     driving = [e for e in entries if e["state"] == "DRIVING"]
-    assert driving and all(e["lock"] == "DO_NOT_DISTURB" for e in driving)                    # locked the whole time it drives
+    assert driving and all(e["doorState"] == "DO_NOT_DISTURB" for e in driving)                    # locked the whole time it drives
     stop = next(i for i, e in enumerate(entries) if i > 40 and e["state"] == "PARKED")
-    assert all(e["lock"] == "DO_NOT_DISTURB" for e in entries[stop:stop + nc.UNLOCK_FRAMES - 1])   # still locked until 1 s has passed
-    assert entries[stop + nc.UNLOCK_FRAMES - 1]["lock"] == "AVAILABLE"
+    assert all(e["doorState"] == "DO_NOT_DISTURB" for e in entries[stop:stop + nc.UNLOCK_FRAMES - 1])   # still locked until 1 s has passed
+    assert entries[stop + nc.UNLOCK_FRAMES - 1]["doorState"] == "AVAILABLE"
     path = out / "auto_play.receipt"
     nc.write_receipt(frames, path)
     ok, why = nc.verify_receipt(json.loads(path.read_text(encoding="utf-8")))
