@@ -156,6 +156,95 @@ DRIVER_CARDS: dict[str, dict[str, Any]] = {
         "benchmark_tester": "Luna-6",
         "benchmark_category": "chess_pathfinding",
     },
+
+    "GEMINI_CANDY_EMPRESS": {
+        "card_id":   "DRV-003",
+        "name":      "THE CANDY EMPRESS",
+        "character": "Gemini-Candy",
+        "route":     "sudden_death",
+        "symbol_primary":   "Slime",
+        "symbol_secondary": "Bubble",
+        "hybrid_name": "SliMBubble",
+        "portrait_ref": "79.jpg_right",   # 青い女神形態 / 金冠 / 紫gem
+        "texture_ref":  "79.jpg_glitch",  # グリッチキャンディー爆発テクスチャ
+        "field_ref":    "79.jpg_florence", # Florence / Trevi Fountain背景
+        "target_ref":   "78.jpg",         # Lenia Fairy ドアハンガー = ターゲット指示
+        "portrait_spec": {
+            "skin_tone":  "aqua_blue_goddess",
+            "hair":       "deep_teal_flowing",
+            "crown":      "gold_ornate",
+            "eyes":       "amethyst_glow",
+            "jewelry":    "gold_chest_band",
+            "gems":       "gem_purple_x3",
+            "weapon":     "mouth_candy_pistol",
+            "aura":       "holographic_candy_burst",
+        },
+        "texture_spec": {
+            "pattern": "glitch_sugar_crystal",
+            "colors": {
+                "primary":    "#00BCD4",  # aqua
+                "secondary":  "#FF4081",  # candy-pink
+                "accent_gold":"#FFD700",
+                "gem_purple": "#7B1FA2",
+                "candy_red":  "#FF073A",
+                "candy_lime": "#69FF14",
+            },
+            "glitch_intensity":  0.88,
+            "florence_backdrop": "arch_stone_renaissance",
+            "depth_layers": 5,
+        },
+        "level":  10,
+        "cost":   "sudden_death_trigger",
+        "gem":    "gemAqua",
+        "caddie_pair": None,
+        "target": "LeniaFairy_all_routes",
+        "tshot": {
+            "x_angle_deg": 0.0,
+            "y_power":     1.0,
+            "filter_a": {"lateral_offset": 0.0, "swing_adjustment": "straight", "weight": 1.0},
+            "filter_b": {"hologram_shape": "bubble_floating_arc", "trajectory": "rugby_ball_arc"},
+            "chess_coords": {"col": "queen_range", "row": "all", "notation": "Qa1-h8"},
+            "chess_move":   "queen_range_all",
+            "tarot_action": "CANDY_EMPRESS_fire",
+        },
+        "weapon": {
+            "name":        "Candy Pistol",
+            "type":        "mouth_cannon",
+            "normal_shot": "candy_shot",
+            "effect":      "HOLE_IN_ONE_forced + caddie_knockback",
+            "charge_shot": "MegaCandyBurst",
+            "charge_range":"area_all",
+            "glitch_shot": "GlitchSugar",
+        },
+        "special_ability": {
+            "name":    "サドンデス四天王",
+            "trigger": "sudden_death_phase",
+            "effect":  "全ルートに割り込み可 / キャディ撃破でホールイン確定 / MegaCandyBurst全体範囲",
+            "cost":    "sudden_death_condition",
+        },
+        "luna_filter": {
+            "tone_curve_strength": 0.95,
+            "saturation_boost":    0.45,
+            "shadow_blue_shift":   0.80,
+            "warm_tone_reduction": 0.10,
+            "vignette_strength":   0.60,
+            "screen_blend_weight": 0.75,
+            "glitch_candy_alpha":  0.88,
+        },
+        "model_3d": {
+            "shape": "temperance_angelic",
+            "mods":  ["blue_goddess_skin", "gold_crown", "purple_gem_set", "candy_wing_aura"],
+            "l0_albedo": {
+                "base_technique": "subsurface_aqua",
+                "gold_bake":      "crown_chest_band",
+                "glitch_texture": "sugar_crystal_overlay",
+                "opacity_mix":    0.70,
+            },
+        },
+        "benchmark_tester":    "Gemini-Candy",
+        "benchmark_category":  "sudden_death_golf_four_kings",
+        "arcana_assigned":     [3, 8, 12, 16],
+    },
 }
 
 
