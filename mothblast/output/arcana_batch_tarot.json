@@ -1,0 +1,1997 @@
+{
+  "route": "tarot",
+  "source_dir": "/tmp/no_witch_craft",
+  "files_scanned": 0,
+  "files_resolved": 0,
+  "files_unresolved": 0,
+  "unresolved_names": [],
+  "cards": [
+    {
+      "arcana_id": 0,
+      "roman_numeral": "0",
+      "name": "The Fool",
+      "file": "_the_fool.JPEG",
+      "ghost_hash": "4c2e1069",
+      "element": "AIR",
+      "market_symbol": "DOGEUSD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "caddie",
+      "gem_variant": null,
+      "portrait_level": 1,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 0,
+        "arcana_name": "The Fool",
+        "market_symbol": "DOGEUSD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": 4.5,
+        "y_power": 0.11,
+        "filter_a": {
+          "lateral_offset": 3.24,
+          "swing_adjustment": "right",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_00"
+        },
+        "chess_coords": {
+          "col": "a",
+          "row": 1,
+          "notation": "a1"
+        }
+      },
+      "variance_multiplier": 0.96,
+      "directional_bias": 0.1,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 4.5,
+          "corrected_angle_deg": 5.4437,
+          "lateral_offset_cm": 9.4867,
+          "s_curve_value": 0.13273,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.1045,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "0番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": 5.4437,
+          "final_power": 0.1045,
+          "trajectory": "flat_low",
+          "chess_notation": "a1",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "0番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 1,
+      "roman_numeral": "I",
+      "name": "The Magician",
+      "file": "_the_magician.JPEG",
+      "ghost_hash": "c2a69ce4",
+      "element": "FIRE",
+      "market_symbol": "BTCUSD",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "driver",
+      "gem_variant": null,
+      "portrait_level": 4,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 1,
+        "arcana_name": "The Magician",
+        "market_symbol": "BTCUSD",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": 15.75,
+        "y_power": 0.275,
+        "filter_a": {
+          "lateral_offset": 21.2625,
+          "swing_adjustment": "right",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_01"
+        },
+        "chess_coords": {
+          "col": "d",
+          "row": 1,
+          "notation": "d1"
+        }
+      },
+      "variance_multiplier": 0.9,
+      "directional_bias": 0.35,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 15.75,
+          "corrected_angle_deg": 31.8038,
+          "lateral_offset_cm": 52.7013,
+          "s_curve_value": 0.436025,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.3025,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "I番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": 31.8038,
+          "final_power": 0.3025,
+          "trajectory": "high_draw",
+          "chess_notation": "d1",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "I番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 2,
+      "roman_numeral": "II",
+      "name": "The High Priestess",
+      "file": "_the_highpriestess.JPEG",
+      "ghost_hash": "b6480018",
+      "element": "WATER",
+      "market_symbol": "EURUSD",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "support",
+      "gem_variant": "gemBlue",
+      "portrait_level": 2,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 2,
+        "arcana_name": "The High Priestess",
+        "market_symbol": "EURUSD",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": -3.6,
+        "y_power": 0.495,
+        "filter_a": {
+          "lateral_offset": -3.96,
+          "swing_adjustment": "left",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_02"
+        },
+        "chess_coords": {
+          "col": "g",
+          "row": 1,
+          "notation": "g1"
+        }
+      },
+      "variance_multiplier": 0.82,
+      "directional_bias": -0.08,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -3.6,
+          "corrected_angle_deg": -6.6814,
+          "lateral_offset_cm": -11.6348,
+          "s_curve_value": -0.10641,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.5198,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "II番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": -6.6814,
+          "final_power": 0.5198,
+          "trajectory": "high_fade",
+          "chess_notation": "g1",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "II番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 3,
+      "roman_numeral": "III",
+      "name": "The Empress",
+      "file": "_the_empress.JPEG",
+      "ghost_hash": "43439a05",
+      "element": "EARTH",
+      "market_symbol": "XAUUSD",
+      "new_symbol": "Slime",
+      "symbol_color": "#39FF14",
+      "coordinate_mode": "fluid",
+      "suit_affinity": "Cups",
+      "character_role": "support",
+      "gem_variant": "gemGreen",
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 3,
+        "arcana_name": "The Empress",
+        "market_symbol": "XAUUSD",
+        "route": "tarot",
+        "new_symbol": "Slime",
+        "x_angle_deg": 9.9,
+        "y_power": 0.33,
+        "filter_a": {
+          "lateral_offset": 9.405,
+          "swing_adjustment": "right",
+          "weight": 0.95
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "organic_03"
+        },
+        "chess_coords": {
+          "col": "b",
+          "row": 2,
+          "notation": "b2"
+        }
+      },
+      "variance_multiplier": 0.88,
+      "directional_bias": 0.22,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 9.9,
+          "corrected_angle_deg": 15.141,
+          "lateral_offset_cm": 26.1195,
+          "s_curve_value": 0.285572,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "balanced_swing",
+          "trajectory": "mid_straight",
+          "modified_power": 0.33,
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "tshot_description": "III番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "final_tshot": {
+          "final_angle_deg": 15.141,
+          "final_power": 0.33,
+          "trajectory": "mid_straight",
+          "chess_notation": "b2",
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "balanced_swing",
+          "tshot_description": "III番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 4,
+      "roman_numeral": "IV",
+      "name": "The Emperor",
+      "file": "_the_emperor.JPEG",
+      "ghost_hash": "0acc7753",
+      "element": "FIRE",
+      "market_symbol": "US500",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "driver",
+      "gem_variant": null,
+      "portrait_level": 4,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 4,
+        "arcana_name": "The Emperor",
+        "market_symbol": "US500",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": 12.6,
+        "y_power": 0.605,
+        "filter_a": {
+          "lateral_offset": 17.01,
+          "swing_adjustment": "right",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_04"
+        },
+        "chess_coords": {
+          "col": "e",
+          "row": 2,
+          "notation": "e2"
+        }
+      },
+      "variance_multiplier": 0.78,
+      "directional_bias": 0.28,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 12.6,
+          "corrected_angle_deg": 26.5472,
+          "lateral_offset_cm": 44.6934,
+          "s_curve_value": 0.357354,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.6655,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "IV番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": 26.5472,
+          "final_power": 0.6655,
+          "trajectory": "high_draw",
+          "chess_notation": "e2",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "IV番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 5,
+      "roman_numeral": "V",
+      "name": "The Hierophant",
+      "file": "_the_hierophant.JPEG",
+      "ghost_hash": "b386b63d",
+      "element": "EARTH",
+      "market_symbol": "GBPUSD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "caddie",
+      "gem_variant": null,
+      "portrait_level": 2,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 5,
+        "arcana_name": "The Hierophant",
+        "market_symbol": "GBPUSD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": 2.25,
+        "y_power": 0.55,
+        "filter_a": {
+          "lateral_offset": 1.62,
+          "swing_adjustment": "right",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_05"
+        },
+        "chess_coords": {
+          "col": "h",
+          "row": 2,
+          "notation": "h2"
+        }
+      },
+      "variance_multiplier": 0.8,
+      "directional_bias": 0.05,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 2.25,
+          "corrected_angle_deg": 2.7459,
+          "lateral_offset_cm": 4.7906,
+          "s_curve_value": 0.06666,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.5225,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "V番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": 2.7459,
+          "final_power": 0.5225,
+          "trajectory": "flat_low",
+          "chess_notation": "h2",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "V番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 6,
+      "roman_numeral": "VI",
+      "name": "The Lovers",
+      "file": "_the_lovers.JPEG",
+      "ghost_hash": "b9d8ac5d",
+      "element": "AIR",
+      "market_symbol": "ETHUSD",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "pair",
+      "gem_variant": "gemRed",
+      "portrait_level": 2,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 6,
+        "arcana_name": "The Lovers",
+        "market_symbol": "ETHUSD",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": 5.4,
+        "y_power": 0.22,
+        "filter_a": {
+          "lateral_offset": 5.94,
+          "swing_adjustment": "right",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_06"
+        },
+        "chess_coords": {
+          "col": "c",
+          "row": 3,
+          "notation": "c3"
+        }
+      },
+      "variance_multiplier": 0.92,
+      "directional_bias": 0.12,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 5.4,
+          "corrected_angle_deg": 9.9295,
+          "lateral_offset_cm": 17.2436,
+          "s_curve_value": 0.158864,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.231,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "VI番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": 9.9295,
+          "final_power": 0.231,
+          "trajectory": "high_fade",
+          "chess_notation": "c3",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "VI番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 7,
+      "roman_numeral": "VII",
+      "name": "The Chariot",
+      "file": "_the_chariot.JPEG",
+      "ghost_hash": "e43eb5bc",
+      "element": "WATER",
+      "market_symbol": "NAS100",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "driver",
+      "gem_variant": null,
+      "portrait_level": 5,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 7,
+        "arcana_name": "The Chariot",
+        "market_symbol": "NAS100",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": 21.6,
+        "y_power": 0.385,
+        "filter_a": {
+          "lateral_offset": 29.16,
+          "swing_adjustment": "right",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_07"
+        },
+        "chess_coords": {
+          "col": "f",
+          "row": 3,
+          "notation": "f3"
+        }
+      },
+      "variance_multiplier": 0.86,
+      "directional_bias": 0.48,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 21.6,
+          "corrected_angle_deg": 39.8091,
+          "lateral_offset_cm": 64.0232,
+          "s_curve_value": 0.565502,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.4235,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "VII番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": 39.8091,
+          "final_power": 0.4235,
+          "trajectory": "high_draw",
+          "chess_notation": "f3",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "VII番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 8,
+      "roman_numeral": "VIII",
+      "name": "Strength",
+      "file": "_the_strength.JPEG",
+      "ghost_hash": "b43f792e",
+      "element": "FIRE",
+      "market_symbol": "US30",
+      "new_symbol": "Slime",
+      "symbol_color": "#39FF14",
+      "coordinate_mode": "fluid",
+      "suit_affinity": "Cups",
+      "character_role": "caddie",
+      "gem_variant": "gemGold",
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 8,
+        "arcana_name": "Strength",
+        "market_symbol": "US30",
+        "route": "tarot",
+        "new_symbol": "Slime",
+        "x_angle_deg": 8.1,
+        "y_power": 0.66,
+        "filter_a": {
+          "lateral_offset": 7.695,
+          "swing_adjustment": "right",
+          "weight": 0.95
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "organic_08"
+        },
+        "chess_coords": {
+          "col": "a",
+          "row": 3,
+          "notation": "a3"
+        }
+      },
+      "variance_multiplier": 0.76,
+      "directional_bias": 0.18,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 8.1,
+          "corrected_angle_deg": 12.6051,
+          "lateral_offset_cm": 21.8229,
+          "s_curve_value": 0.235809,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "balanced_swing",
+          "trajectory": "mid_straight",
+          "modified_power": 0.66,
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "tshot_description": "VIII番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "final_tshot": {
+          "final_angle_deg": 12.6051,
+          "final_power": 0.66,
+          "trajectory": "mid_straight",
+          "chess_notation": "a3",
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "balanced_swing",
+          "tshot_description": "VIII番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 9,
+      "roman_numeral": "IX",
+      "name": "The Hermit",
+      "file": "_the_hermit.JPEG",
+      "ghost_hash": "62988fbf",
+      "element": "EARTH",
+      "market_symbol": "USDJPY",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "support",
+      "gem_variant": null,
+      "portrait_level": 4,
+      "portrait_cost": "sacrifice_1",
+      "sacrifice_count": 1,
+      "tshot": {
+        "arcana_id": 9,
+        "arcana_name": "The Hermit",
+        "market_symbol": "USDJPY",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": -7.2,
+        "y_power": 0.825,
+        "filter_a": {
+          "lateral_offset": -5.184,
+          "swing_adjustment": "left",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_09"
+        },
+        "chess_coords": {
+          "col": "d",
+          "row": 4,
+          "notation": "d4"
+        }
+      },
+      "variance_multiplier": 0.7,
+      "directional_bias": -0.16,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -7.2,
+          "corrected_angle_deg": -8.5563,
+          "lateral_offset_cm": -14.8781,
+          "s_curve_value": -0.210437,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.7837,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "IX番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": -8.5563,
+          "final_power": 0.7837,
+          "trajectory": "flat_low",
+          "chess_notation": "d4",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "IX番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 10,
+      "roman_numeral": "X",
+      "name": "Wheel of Fortune",
+      "file": "_the_wheel.JPEG",
+      "ghost_hash": "16ca99dd",
+      "element": "AIR",
+      "market_symbol": "SOLUSD",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 1,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 10,
+        "arcana_name": "Wheel of Fortune",
+        "market_symbol": "SOLUSD",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": 0.0,
+        "y_power": 0.055,
+        "filter_a": {
+          "lateral_offset": 0.0,
+          "swing_adjustment": "center",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_10"
+        },
+        "chess_coords": {
+          "col": "g",
+          "row": 4,
+          "notation": "g4"
+        }
+      },
+      "variance_multiplier": 0.98,
+      "directional_bias": 0.0,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 0.0,
+          "corrected_angle_deg": 0.0,
+          "lateral_offset_cm": 0.0,
+          "s_curve_value": 0.0,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.1,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "X番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": 0.0,
+          "final_power": 0.1,
+          "trajectory": "high_fade",
+          "chess_notation": "g4",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "X番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 11,
+      "roman_numeral": "XI",
+      "name": "Justice",
+      "file": "_the_justice.JPEG",
+      "ghost_hash": "70c44ea6",
+      "element": "AIR",
+      "market_symbol": "AUDUSD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "referee",
+      "gem_variant": null,
+      "portrait_level": 2,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 11,
+        "arcana_name": "Justice",
+        "market_symbol": "AUDUSD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": 0.0,
+        "y_power": 0.715,
+        "filter_a": {
+          "lateral_offset": 0.0,
+          "swing_adjustment": "center",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_11"
+        },
+        "chess_coords": {
+          "col": "b",
+          "row": 4,
+          "notation": "b4"
+        }
+      },
+      "variance_multiplier": 0.74,
+      "directional_bias": 0.0,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 0.0,
+          "corrected_angle_deg": 0.0,
+          "lateral_offset_cm": 0.0,
+          "s_curve_value": 0.0,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.6792,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "XI番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": 0.0,
+          "final_power": 0.6792,
+          "trajectory": "flat_low",
+          "chess_notation": "b4",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "XI番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 12,
+      "roman_numeral": "XII",
+      "name": "The Hanged Man",
+      "file": "_the_hanged_man.JPEG",
+      "ghost_hash": "11807a37",
+      "element": "WATER",
+      "market_symbol": "XAGUSD",
+      "new_symbol": "Slime",
+      "symbol_color": "#39FF14",
+      "coordinate_mode": "fluid",
+      "suit_affinity": "Cups",
+      "character_role": "caddie",
+      "gem_variant": null,
+      "portrait_level": 4,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 12,
+        "arcana_name": "The Hanged Man",
+        "market_symbol": "XAGUSD",
+        "route": "tarot",
+        "new_symbol": "Slime",
+        "x_angle_deg": -11.25,
+        "y_power": 0.7425,
+        "filter_a": {
+          "lateral_offset": -10.6875,
+          "swing_adjustment": "left",
+          "weight": 0.95
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "organic_12"
+        },
+        "chess_coords": {
+          "col": "e",
+          "row": 5,
+          "notation": "e5"
+        }
+      },
+      "variance_multiplier": 0.73,
+      "directional_bias": -0.25,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -11.25,
+          "corrected_angle_deg": -16.9525,
+          "lateral_offset_cm": -29.1578,
+          "s_curve_value": -0.321926,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "balanced_swing",
+          "trajectory": "mid_straight",
+          "modified_power": 0.7425,
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "tshot_description": "XII番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "final_tshot": {
+          "final_angle_deg": -16.9525,
+          "final_power": 0.7425,
+          "trajectory": "mid_straight",
+          "chess_notation": "e5",
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "balanced_swing",
+          "tshot_description": "XII番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 13,
+      "roman_numeral": "XIII",
+      "name": "Death",
+      "file": "_the_death.JPEG",
+      "ghost_hash": "d1d653b8",
+      "element": "WATER",
+      "market_symbol": "LTCUSD",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "field",
+      "gem_variant": "gemPurple",
+      "portrait_level": 5,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 13,
+        "arcana_name": "Death",
+        "market_symbol": "LTCUSD",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": -18.9,
+        "y_power": 0.44,
+        "filter_a": {
+          "lateral_offset": -25.515,
+          "swing_adjustment": "left",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_13"
+        },
+        "chess_coords": {
+          "col": "h",
+          "row": 5,
+          "notation": "h5"
+        }
+      },
+      "variance_multiplier": 0.84,
+      "directional_bias": -0.42,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -18.9,
+          "corrected_angle_deg": -36.3902,
+          "lateral_offset_cm": -59.3281,
+          "s_curve_value": -0.508552,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.484,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "XIII番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": -36.3902,
+          "final_power": 0.484,
+          "trajectory": "high_draw",
+          "chess_notation": "h5",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "XIII番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 14,
+      "roman_numeral": "XIV",
+      "name": "Temperance",
+      "file": "_temperance.jpeg",
+      "ghost_hash": "f2f41b81",
+      "element": "WATER",
+      "market_symbol": "USDCHF",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "support",
+      "gem_variant": "gemWhite",
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 14,
+        "arcana_name": "Temperance",
+        "market_symbol": "USDCHF",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": 1.8,
+        "y_power": 0.88,
+        "filter_a": {
+          "lateral_offset": 1.98,
+          "swing_adjustment": "right",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_14"
+        },
+        "chess_coords": {
+          "col": "c",
+          "row": 5,
+          "notation": "c5"
+        }
+      },
+      "variance_multiplier": 0.68,
+      "directional_bias": 0.04,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 1.8,
+          "corrected_angle_deg": 3.3596,
+          "lateral_offset_cm": 5.8603,
+          "s_curve_value": 0.053356,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.924,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "XIV番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": 3.3596,
+          "final_power": 0.924,
+          "trajectory": "high_fade",
+          "chess_notation": "c5",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "center_straight",
+          "shoot_silhouette": "forward_lock",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "XIV番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 15,
+      "roman_numeral": "XV",
+      "name": "The Devil",
+      "file": "_the_devil.JPEG",
+      "ghost_hash": "bde9dcaa",
+      "element": "FIRE",
+      "market_symbol": "XRPUSD",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "driver",
+      "gem_variant": "gemRed",
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 15,
+        "arcana_name": "The Devil",
+        "market_symbol": "XRPUSD",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": -15.3,
+        "y_power": 0.165,
+        "filter_a": {
+          "lateral_offset": -20.655,
+          "swing_adjustment": "left",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_15"
+        },
+        "chess_coords": {
+          "col": "f",
+          "row": 6,
+          "notation": "f6"
+        }
+      },
+      "variance_multiplier": 0.94,
+      "directional_bias": -0.34,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -15.3,
+          "corrected_angle_deg": -31.0942,
+          "lateral_offset_cm": -51.6446,
+          "s_curve_value": -0.425149,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.1815,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "XV番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": -31.0942,
+          "final_power": 0.1815,
+          "trajectory": "high_draw",
+          "chess_notation": "f6",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "XV番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 16,
+      "roman_numeral": "XVI",
+      "name": "The Tower",
+      "file": "_the_tower.jpg",
+      "ghost_hash": "47e9aa8e",
+      "element": "FIRE",
+      "market_symbol": "BTCXAU",
+      "new_symbol": "Slime",
+      "symbol_color": "#39FF14",
+      "coordinate_mode": "fluid",
+      "suit_affinity": "Cups",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 8,
+      "portrait_cost": "sacrifice_2",
+      "sacrifice_count": 2,
+      "tshot": {
+        "arcana_id": 16,
+        "arcana_name": "The Tower",
+        "market_symbol": "BTCXAU",
+        "route": "tarot",
+        "new_symbol": "Slime",
+        "x_angle_deg": -42.75,
+        "y_power": 1.0,
+        "filter_a": {
+          "lateral_offset": -40.6125,
+          "swing_adjustment": "left",
+          "weight": 0.95
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "organic_16"
+        },
+        "chess_coords": {
+          "col": "a",
+          "row": 6,
+          "notation": "a6"
+        }
+      },
+      "variance_multiplier": 0.62,
+      "directional_bias": -0.95,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -42.75,
+          "corrected_angle_deg": -38.4526,
+          "lateral_offset_cm": -62.1867,
+          "s_curve_value": -0.853368,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "organic",
+          "optimal_silhouette": "balanced_swing",
+          "trajectory": "mid_straight",
+          "modified_power": 1.0,
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "tshot_description": "XVI番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "final_tshot": {
+          "final_angle_deg": -38.4526,
+          "final_power": 1.0,
+          "trajectory": "mid_straight",
+          "chess_notation": "a6",
+          "chess_move": "bishop_diag",
+          "tarot_action": "TEMPERANCE_balance",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "balanced_swing",
+          "tshot_description": "XVI番アルカナ organic型ホログラム → mid_straight弾道 / balanced_swing"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 17,
+      "roman_numeral": "XVII",
+      "name": "The Star",
+      "file": "_the_stars.JPEG",
+      "ghost_hash": "01df3266",
+      "element": "AIR",
+      "market_symbol": "NZDUSD",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "support",
+      "gem_variant": "gemGold",
+      "portrait_level": 4,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 17,
+        "arcana_name": "The Star",
+        "market_symbol": "NZDUSD",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": 13.5,
+        "y_power": 0.5225,
+        "filter_a": {
+          "lateral_offset": 14.85,
+          "swing_adjustment": "right",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_17"
+        },
+        "chess_coords": {
+          "col": "d",
+          "row": 6,
+          "notation": "d6"
+        }
+      },
+      "variance_multiplier": 0.81,
+      "directional_bias": 0.3,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 13.5,
+          "corrected_angle_deg": 22.9107,
+          "lateral_offset_cm": 38.9296,
+          "s_curve_value": 0.380422,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.5486,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "XVII番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": 22.9107,
+          "final_power": 0.5486,
+          "trajectory": "high_fade",
+          "chess_notation": "d6",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "XVII番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 18,
+      "roman_numeral": "XVIII",
+      "name": "The Moon",
+      "file": "_the_moon.JPEG",
+      "ghost_hash": "93e07b17",
+      "element": "WATER",
+      "market_symbol": "USDCAD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 18,
+        "arcana_name": "The Moon",
+        "market_symbol": "USDCAD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": -13.5,
+        "y_power": 0.2475,
+        "filter_a": {
+          "lateral_offset": -9.72,
+          "swing_adjustment": "left",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_18"
+        },
+        "chess_coords": {
+          "col": "g",
+          "row": 7,
+          "notation": "g7"
+        }
+      },
+      "variance_multiplier": 0.91,
+      "directional_bias": -0.3,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": -13.5,
+          "corrected_angle_deg": -14.9961,
+          "lateral_offset_cm": -25.8753,
+          "s_curve_value": -0.380422,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.2351,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "XVIII番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": -14.9961,
+          "final_power": 0.2351,
+          "trajectory": "flat_low",
+          "chess_notation": "g7",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "draw_hook",
+          "shoot_silhouette": "left_flank",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "XVIII番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 19,
+      "roman_numeral": "XIX",
+      "name": "The Sun",
+      "file": "_the_sun.JPEG",
+      "ghost_hash": "61f048dd",
+      "element": "FIRE",
+      "market_symbol": "DAX40",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "driver",
+      "gem_variant": "gemGold",
+      "portrait_level": 6,
+      "portrait_cost": "sacrifice_2",
+      "sacrifice_count": 2,
+      "tshot": {
+        "arcana_id": 19,
+        "arcana_name": "The Sun",
+        "market_symbol": "DAX40",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": 24.75,
+        "y_power": 0.4675,
+        "filter_a": {
+          "lateral_offset": 17.82,
+          "swing_adjustment": "right",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_19"
+        },
+        "chess_coords": {
+          "col": "b",
+          "row": 7,
+          "notation": "b7"
+        }
+      },
+      "variance_multiplier": 0.83,
+      "directional_bias": 0.55,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 24.75,
+          "corrected_angle_deg": 23.0652,
+          "lateral_offset_cm": 39.1778,
+          "s_curve_value": 0.625718,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "power_drive",
+          "trajectory": "flat_low",
+          "modified_power": 0.4441,
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "tshot_description": "XIX番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "final_tshot": {
+          "final_angle_deg": 23.0652,
+          "final_power": 0.4441,
+          "trajectory": "flat_low",
+          "chess_notation": "b7",
+          "chess_move": "rook_push",
+          "tarot_action": "THE_TOWER_strike",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "power_drive",
+          "tshot_description": "XIX番アルカナ square型ホログラム → flat_low弾道 / power_drive"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 20,
+      "roman_numeral": "XX",
+      "name": "Judgement",
+      "file": "_the_judgement.JPEG",
+      "ghost_hash": "6514b110",
+      "element": "AIR",
+      "market_symbol": "ADAUSD",
+      "new_symbol": "Fetish",
+      "symbol_color": "#BC13FE",
+      "coordinate_mode": "depth",
+      "suit_affinity": "Swords",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 20,
+        "arcana_name": "Judgement",
+        "market_symbol": "ADAUSD",
+        "route": "tarot",
+        "new_symbol": "Fetish",
+        "x_angle_deg": 9.0,
+        "y_power": 0.3575,
+        "filter_a": {
+          "lateral_offset": 12.15,
+          "swing_adjustment": "right",
+          "weight": 1.35
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "spiral_20"
+        },
+        "chess_coords": {
+          "col": "e",
+          "row": 7,
+          "notation": "e7"
+        }
+      },
+      "variance_multiplier": 0.87,
+      "directional_bias": 0.2,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 9.0,
+          "corrected_angle_deg": 19.7378,
+          "lateral_offset_cm": 33.7716,
+          "s_curve_value": 0.260864,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "spiral",
+          "optimal_silhouette": "advanced_hook",
+          "trajectory": "high_draw",
+          "modified_power": 0.3932,
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "tshot_description": "XX番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "final_tshot": {
+          "final_angle_deg": 19.7378,
+          "final_power": 0.3932,
+          "trajectory": "high_draw",
+          "chess_notation": "e7",
+          "chess_move": "knight_leap",
+          "tarot_action": "THE_CHARIOT_charge",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "advanced_hook",
+          "tshot_description": "XX番アルカナ spiral型ホログラム → high_draw弾道 / advanced_hook"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    },
+    {
+      "arcana_id": 21,
+      "roman_numeral": "XXI",
+      "name": "The World",
+      "file": "_the_world.JPEG",
+      "ghost_hash": "46a8555b",
+      "element": "EARTH",
+      "market_symbol": "GER40",
+      "new_symbol": "Bubble",
+      "symbol_color": "#0FF0FC",
+      "coordinate_mode": "sphere",
+      "suit_affinity": "Pentacles",
+      "character_role": "support",
+      "gem_variant": "gemGold",
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 21,
+        "arcana_name": "The World",
+        "market_symbol": "GER40",
+        "route": "tarot",
+        "new_symbol": "Bubble",
+        "x_angle_deg": 3.6,
+        "y_power": 0.77,
+        "filter_a": {
+          "lateral_offset": 3.96,
+          "swing_adjustment": "right",
+          "weight": 1.1
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "bubble_21"
+        },
+        "chess_coords": {
+          "col": "h",
+          "row": 8,
+          "notation": "h8"
+        }
+      },
+      "variance_multiplier": 0.72,
+      "directional_bias": 0.08,
+      "filter_ab_result": {
+        "filter_a": {
+          "input_angle_deg": 3.6,
+          "corrected_angle_deg": 6.6814,
+          "lateral_offset_cm": 11.6348,
+          "s_curve_value": 0.10641,
+          "warmth_suppression": 0.6,
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank"
+        },
+        "filter_b": {
+          "hologram_shape": "bubble",
+          "optimal_silhouette": "floating_arc",
+          "trajectory": "high_fade",
+          "modified_power": 0.8085,
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "tshot_description": "XXI番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "final_tshot": {
+          "final_angle_deg": 6.6814,
+          "final_power": 0.8085,
+          "trajectory": "high_fade",
+          "chess_notation": "h8",
+          "chess_move": "queen_range",
+          "tarot_action": "THE_STAR_guidance",
+          "swing_silhouette": "fade_slice",
+          "shoot_silhouette": "right_flank",
+          "optimal_silhouette": "floating_arc",
+          "tshot_description": "XXI番アルカナ bubble型ホログラム → high_fade弾道 / floating_arc"
+        },
+        "luna_filter": {
+          "tone_curve_strength": 0.85,
+          "saturation_boost": 0.25,
+          "shadow_blue_shift": 0.7,
+          "warm_tone_reduction": 0.4,
+          "vignette_strength": 0.72,
+          "screen_blend_weight": 0.55
+        }
+      },
+      "source_file": null
+    }
+  ],
+  "survival_ranking_sample": {
+    "initial_deck_size": 8,
+    "selected_arcana_ids": [
+      0,
+      18
+    ],
+    "rounds_played": 3,
+    "history": [
+      {
+        "round": 1,
+        "survivors": [
+          "18_1",
+          "18_0",
+          "18_3",
+          "18_2",
+          "0_2",
+          "0_1"
+        ],
+        "eliminated": [
+          "0_0",
+          "0_3"
+        ]
+      },
+      {
+        "round": 2,
+        "survivors": [
+          "18_1",
+          "18_0",
+          "18_3",
+          "18_2"
+        ],
+        "eliminated": [
+          "0_2",
+          "0_1"
+        ]
+      },
+      {
+        "round": 3,
+        "survivors": [
+          "18_1",
+          "18_0"
+        ],
+        "eliminated": [
+          "18_3",
+          "18_2"
+        ]
+      }
+    ],
+    "champion": {
+      "arcana_id": 18,
+      "roman_numeral": "XVIII",
+      "name": "The Moon",
+      "file": "_the_moon.JPEG",
+      "ghost_hash": "93e07b17",
+      "element": "WATER",
+      "market_symbol": "USDCAD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 18,
+        "arcana_name": "The Moon",
+        "market_symbol": "USDCAD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": -13.5,
+        "y_power": 0.2475,
+        "filter_a": {
+          "lateral_offset": -9.72,
+          "swing_adjustment": "left",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_18"
+        },
+        "chess_coords": {
+          "col": "g",
+          "row": 7,
+          "notation": "g7"
+        }
+      },
+      "variance_multiplier": 0.91,
+      "directional_bias": -0.3,
+      "copy_id": "18_1",
+      "power_score": 0.8855
+    },
+    "runner_up": {
+      "arcana_id": 18,
+      "roman_numeral": "XVIII",
+      "name": "The Moon",
+      "file": "_the_moon.JPEG",
+      "ghost_hash": "93e07b17",
+      "element": "WATER",
+      "market_symbol": "USDCAD",
+      "new_symbol": "Toon",
+      "symbol_color": "#FFFF00",
+      "coordinate_mode": "flat",
+      "suit_affinity": "Wands",
+      "character_role": "field",
+      "gem_variant": null,
+      "portrait_level": 3,
+      "portrait_cost": "free",
+      "sacrifice_count": 0,
+      "tshot": {
+        "arcana_id": 18,
+        "arcana_name": "The Moon",
+        "market_symbol": "USDCAD",
+        "route": "tarot",
+        "new_symbol": "Toon",
+        "x_angle_deg": -13.5,
+        "y_power": 0.2475,
+        "filter_a": {
+          "lateral_offset": -9.72,
+          "swing_adjustment": "left",
+          "weight": 0.72
+        },
+        "filter_b": {
+          "hologram_shape": "square",
+          "optimal_silhouette": "square_18"
+        },
+        "chess_coords": {
+          "col": "g",
+          "row": 7,
+          "notation": "g7"
+        }
+      },
+      "variance_multiplier": 0.91,
+      "directional_bias": -0.3,
+      "copy_id": "18_0",
+      "power_score": 0.8825
+    }
+  }
+}
