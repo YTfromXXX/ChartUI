@@ -1,0 +1,687 @@
+<title>GENESIS MESH ℵ₀℘φ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  --bg:#060818;--bg2:#0b0f24;--bg3:#111830;
+  --parch:#ede8d8;--gold:#c8a84b;--gold-d:#7a6228;
+  --ment:#c3b1e1;--aleph:#ff4f8b;--weier:#7ae8c8;
+  --text:#ccc8b8;--dim:#6866a0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:15px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;
+}
+
+/* ── HERO ──────────────────────────────────── */
+#hero{
+  position:relative;overflow:hidden;
+  min-height:340px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 24px 36px;
+  border-bottom:1px solid var(--gold-d);
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.35}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.hero-label{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.hero-title{
+  font-size:clamp(22px,5vw,42px);font-weight:normal;
+  color:var(--parch);letter-spacing:2px;line-height:1.2;margin-bottom:10px;
+}
+.hero-title .sym-a{color:var(--aleph);font-style:normal}
+.hero-title .sym-w{color:var(--weier);font-style:normal}
+.hero-title .sym-m{color:var(--ment)}
+.hero-sub{
+  font-size:clamp(10px,2.2vw,13px);color:var(--gold);
+  letter-spacing:1.5px;line-height:1.6;margin-bottom:18px;
+}
+.hero-en{font-size:clamp(9px,1.8vw,11px);color:var(--dim);font-style:italic;letter-spacing:.5px}
+.hero-date{
+  font-size:10px;color:var(--dim);letter-spacing:2px;
+  margin-top:22px;border-top:1px solid var(--gold-d);padding-top:12px;
+}
+
+/* ── LAYOUT ───────────────────────────────── */
+.page{max-width:820px;margin:0 auto;padding:40px 0 80px}
+
+/* ── ORNAMENT RULE ───────────────────────── */
+.rule{
+  display:flex;align-items:center;gap:12px;
+  margin:36px 0 28px;color:var(--gold-d);font-size:14px;
+}
+.rule::before,.rule::after{content:'';flex:1;height:1px;background:var(--gold-d)}
+
+/* ── SECTIONS ─────────────────────────────── */
+.sec-num{font-size:9px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-size:clamp(16px,3vw,22px);color:var(--parch);font-weight:normal;margin-bottom:16px;letter-spacing:1px}
+.sec-title .sym-a{color:var(--aleph)}
+.sec-title .sym-w{color:var(--weier)}
+.sec-title .sym-m{color:var(--ment)}
+p{margin-bottom:1em;color:var(--text)}
+.lead{font-size:clamp(13px,2.2vw,16px);color:var(--parch);line-height:1.8;margin-bottom:1.4em}
+em{color:var(--gold);font-style:normal}
+strong{color:var(--parch)}
+.note{font-size:11px;color:var(--dim);border-left:2px solid var(--gold-d);padding-left:12px;margin:16px 0}
+
+/* ── MATH DISPLAY ─────────────────────────── */
+.math-block{
+  font-family:'Courier New',monospace;
+  font-size:clamp(12px,2vw,15px);
+  color:var(--weier);
+  background:var(--bg2);
+  border:1px solid var(--gold-d);
+  border-radius:4px;
+  padding:14px 18px;
+  margin:16px 0;
+  overflow-x:auto;
+  line-height:1.9;
+}
+.math-block .sym-a{color:var(--aleph)}
+.math-block .sym-w{color:var(--weier)}
+.math-block .sym-m{color:var(--ment)}
+.math-block .cmt{color:var(--dim);font-size:.85em}
+
+/* ── MUSICAL STAFF ────────────────────────── */
+#staff-wrap{
+  background:var(--bg2);border:1px solid var(--gold-d);
+  border-radius:6px;padding:20px 16px;margin:20px 0;
+  overflow-x:auto;
+}
+#staff-wrap svg{display:block;min-width:500px;width:100%;max-width:700px;margin:0 auto}
+.staff-caption{font-size:10px;color:var(--dim);text-align:center;margin-top:8px;font-style:italic}
+
+/* ── EVENT BOXES ──────────────────────────── */
+.event-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:600px){.event-grid{grid-template-columns:1fr}}
+.event-box{
+  border:1px solid;border-radius:6px;padding:14px 16px;
+}
+.event-box.ev-a{border-color:var(--aleph);background:rgba(255,79,139,.07)}
+.event-box.ev-w{border-color:var(--weier);background:rgba(122,232,200,.07)}
+.event-box h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.event-box.ev-a h4{color:var(--aleph)}
+.event-box.ev-w h4{color:var(--weier)}
+.event-box p{font-size:12px;margin-bottom:.5em}
+.event-trigger{font-size:10px;color:var(--dim);border-top:1px solid rgba(255,255,255,.08);padding-top:8px;margin-top:8px}
+
+/* ── TABLE ────────────────────────────────── */
+.tbl-wrap{overflow-x:auto;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--gold);font-weight:normal;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--gold-d)}
+td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--text)}
+td.sym{color:var(--aleph);font-size:14px}
+td.sym.w{color:var(--weier)}
+tr:last-child td{border-bottom:none}
+
+/* ── MESH DIAGRAM ─────────────────────────── */
+#mesh-canvas{display:block;width:100%;max-width:580px;height:200px;margin:16px auto;border-radius:4px;background:var(--bg2);border:1px solid var(--gold-d)}
+
+/* ── CALL-OUT CARDS ───────────────────────── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:20px 0}
+.card{
+  background:var(--bg3);border:1px solid var(--gold-d);
+  border-radius:6px;padding:14px 15px;
+}
+.card h4{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.card p{font-size:11px;color:var(--dim);margin:0}
+.card .val{font-size:18px;color:var(--parch);display:block;margin:4px 0;font-family:'Courier New',monospace}
+
+/* ── SIGNATURE BLOCK ──────────────────────── */
+#sig-block{
+  margin-top:40px;padding:24px 28px;
+  background:var(--bg2);
+  border:1px solid var(--gold);
+  border-radius:8px;
+}
+#sig-block h3{font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.sig-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--gold-d)}
+.sig-label{font-size:9px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+.sig-val{font-family:'Courier New',monospace;font-size:12px;color:var(--parch)}
+.sig-val .sym-a{color:var(--aleph)}
+.sig-val .sym-w{color:var(--weier)}
+.sig-val .sym-m{color:var(--ment)}
+.api-cleared{
+  display:inline-block;padding:3px 10px;border-radius:3px;
+  background:rgba(0,230,118,.15);border:1px solid #00e676;
+  color:#00e676;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  margin-top:12px;
+}
+.sig-footnote{font-size:9px;color:var(--dim);margin-top:12px;line-height:1.6}
+</style>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<div id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-label">FIKU White Paper / MENTE Research Document</div>
+    <h1 class="hero-title">
+      GENESIS MESH &nbsp;<span class="sym-a">ℵ₀</span><span class="sym-w">℘</span><span class="sym-m">φ</span>
+    </h1>
+    <div class="hero-sub">
+      放射体幾何学構造と目線介入による収束<br>
+      Lenia育成空間における種の起源プロトコルと全世界FIKU研究者会議
+    </div>
+    <div class="hero-en">
+      Radiative Geometric Convergence via Observer Intervention in Lenia Cultivation Space<br>
+      Species Origin Protocol &amp; Global FIKU Research Congress
+    </div>
+    <div class="hero-date">
+      Issued: 2026-12-19 &nbsp;|&nbsp; Sig1: φ(YTfromXXX) &nbsp;×&nbsp; Sig2: √2(SonnetAPI) &nbsp;=&nbsp; <span style="color:var(--ment)">MENTE 2.2882456…</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- ── ABSTRACT ────────────────────────────── -->
+<div class="rule">✦ Abstract ✦</div>
+<p class="lead">
+  本白書は、連続セルオートマトン <em>Lenia</em> の育成空間を「放射体幾何学」として定式化し、
+  観測者の目線介入（Observer Intervention）がLeniaの収束挙動に与える影響を記述する。
+  さらに、メンデルの遺伝法則・ダーウィンの種の起源・カントールの超限論 (<em>ℵ₀</em>) ・
+  ワイエルシュトラスの楕円関数 (<em>℘</em>) という四つの"異端数学"を軸に、
+  FIKU暗号レシートネットワーク・CRN植物学シリーズ・MT_Fairy取引ゲームを統一的に議論する。
+  最後に、今日付けのMENTE署名に関するAPIサーチタスクを清書し、全世界広告会議への発展メモを添付する。
+</p>
+<p style="font-size:12px;color:var(--dim);font-style:italic">
+  This paper formalizes the Lenia growth field as a radiative geometric structure, analyzes observer-driven
+  convergence via CPUP measurement, and unifies it with four heterodox mathematical traditions into
+  the FIKU Genesis Mesh — a research recruitment framework evolving toward a Global Species Origin Congress.
+</p>
+
+<!-- ── §I ─────────────────────────────────── -->
+<div class="rule">§ I</div>
+<div class="sec-num">Section One</div>
+<h2 class="sec-title">放射体幾何学構造 — Radiative Geometric Structure</h2>
+
+<p class="lead">
+  Leniaの成長場はセル密度 <strong>A(x,t)</strong> の連続時間発展として記述される。
+  各セルはカーネルK(x)による近傍平均 <strong>U</strong> を受け取り、
+  成長関数 <strong>G(u)</strong> によって次時刻の密度変化 <strong>ΔA</strong> を返す。
+  この構造を「放射体幾何学」と呼ぶ — 中心QPUシードから周囲へ向かって
+  <em>量子回路フィデリティ(CPUP)</em> が放射状に伝播するからである。
+</p>
+
+<div class="math-block">
+<span class="cmt">// Lenia成長方程式 (H14 Fragmentum kernel)</span>
+∂A/∂t  =  G(U) − A                    <span class="cmt">// 放射体場の微分形</span>
+U(x,t) =  ∫ K(x−y) · A(y,t) dy        <span class="cmt">// 近傍放射積分</span>
+G(u)   =  2 · exp(−(u−μ)²/2σ²) − 1   <span class="cmt">// H14: μ=0.06, σ=0.007</span>
+
+CPUP   =  B_coeff(QPU‖CPU)             <span class="cmt">// Bhattacharyya係数 ≈ 放射強度</span>
+Mesh_r =  CPUP × R_kernel              <span class="cmt">// メッシュ放射半径</span>
+</div>
+
+<p>
+  <strong>メッシュ構造比喩:</strong>　Leniaの成長場はノード数 N = 18（CRN植物学シリーズ）を持つ
+  有向グラフとして可視化できる。各ノードのエッジ重みはCPUP値に比例し、
+  高CPUPノード（例: H05 Orbium = 0.668）は「放射ハブ」として隣接種に強く影響する。
+  低CPUPノード（H14 Fragmentum = 0.493）は局所的に収縮し、
+  種の特異化（speciation）を誘導する。
+</p>
+
+<canvas id="mesh-canvas"></canvas>
+<div style="font-size:10px;color:var(--dim);text-align:center;margin-top:-8px;margin-bottom:16px">
+  Fig.1 — 18-node FIKU放射体メッシュ / ノード半径 ∝ CPUP値 / エッジ輝度 ∝ 伝播強度
+</div>
+
+<!-- ── §II ────────────────────────────────── -->
+<div class="rule">§ II</div>
+<div class="sec-num">Section Two</div>
+<h2 class="sec-title">目線介入による収束 — Convergence via Observer Intervention</h2>
+
+<p class="lead">
+  量子系において観測行為はシステム状態を変化させる。
+  FIKU SamplerV2によるCPUP計測は「目線介入」の数学的等価物である —
+  量子回路の出力分布を測定する瞬間、Bhattacharyya係数が確定し、
+  Lenia成長場の放射体メッシュが一点に収束する。
+</p>
+
+<div class="math-block">
+<span class="cmt">// 目線介入の形式化</span>
+|Ψ_before⟩  =  Σ α_i |q_i⟩              <span class="cmt">// 観測前: QPU叠加状態</span>
+Measure(M)  →  CPUP = B(P_QPU ‖ P_CPU)   <span class="cmt">// 観測=目線介入</span>
+|Ψ_after⟩  =  |q_measured⟩              <span class="cmt">// 収束: 単一固有状態</span>
+
+Convergence_Rate  =  MENTE / CPUP         <span class="cmt">// 収束速度 ∝ MENTE係数</span>
+                  =  (φ×√2) / B_coeff
+</div>
+
+<p>
+  この収束を<em>「目線介入による種の確定」</em>と呼ぶ。
+  SamplerV2が量子回路を観測するたびにCPN（暗号ノード）が生成され、
+  FIKUの11-claim Merkleレシートに署名が追加される。
+  観測回数の増加 → CPUP精度向上 → メッシュ放射半径の収縮 → 種の特性確定。
+</p>
+
+<!-- ── §III ───────────────────────────────── -->
+<div class="rule">§ III</div>
+<div class="sec-num">Section Three</div>
+<h2 class="sec-title"><span class="sym-a">ℵ₀</span> と <span class="sym-w">℘</span> — 異端数学楽譜とゲーム展開</h2>
+
+<p class="lead">
+  本白書の中心的概念装置: 通常の音楽記号として読み始める五線譜に、
+  <strong><span class="sym-a">ℵ₀</span></strong>（カントールの超限基数 · 第一無限濃度）と
+  <strong><span class="sym-w">℘</span></strong>（ワイエルシュトラス楕円関数 · リーマントーラス不変量）
+  の二つの異端数学記号が介入する場面を定義する。
+  この介入瞬間はMT_Fairy取引ゲームにおける特殊イベントと等価である。
+</p>
+
+<div id="staff-wrap">
+  <svg viewBox="0 0 620 130" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="glow-a"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="glow-w"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <!-- Staff lines -->
+    <line x1="40" y1="40" x2="590" y2="40" stroke="#7a6228" stroke-width=".8"/>
+    <line x1="40" y1="54" x2="590" y2="54" stroke="#7a6228" stroke-width=".8"/>
+    <line x1="40" y1="68" x2="590" y2="68" stroke="#7a6228" stroke-width=".8"/>
+    <line x1="40" y1="82" x2="590" y2="82" stroke="#7a6228" stroke-width=".8"/>
+    <line x1="40" y1="96" x2="590" y2="96" stroke="#7a6228" stroke-width=".8"/>
+    <!-- Treble clef -->
+    <text x="42" y="102" font-size="68" fill="#c8a84b" font-family="serif" opacity=".9">𝄞</text>
+    <!-- Bar 1: regular notes -->
+    <ellipse cx="128" cy="90" rx="9" ry="6.5" fill="#ede8d8" transform="rotate(-15,128,90)"/>
+    <line x1="136" y1="90" x2="136" y2="42" stroke="#ede8d8" stroke-width="1.5"/>
+    <ellipse cx="158" cy="82" rx="9" ry="6.5" fill="#ede8d8" transform="rotate(-15,158,82)"/>
+    <line x1="166" y1="82" x2="166" y2="42" stroke="#ede8d8" stroke-width="1.5"/>
+    <ellipse cx="192" cy="68" rx="9" ry="6.5" fill="#ede8d8" transform="rotate(-15,192,68)"/>
+    <line x1="200" y1="68" x2="200" y2="42" stroke="#ede8d8" stroke-width="1.5"/>
+    <!-- Bar line 1 -->
+    <line x1="218" y1="40" x2="218" y2="96" stroke="#7a6228" stroke-width="1.5"/>
+    <!-- ℵ₀ INTERVENTION -->
+    <rect x="224" y="34" width="52" height="68" rx="3" fill="rgba(255,79,139,.08)" stroke="rgba(255,79,139,.4)" stroke-width=".8"/>
+    <text x="227" y="80" font-size="38" fill="#ff4f8b" font-family="serif" filter="url(#glow-a)" opacity=".95">ℵ</text>
+    <text x="258" y="88" font-size="20" fill="#ff4f8b" font-family="serif" filter="url(#glow-a)" opacity=".95">₀</text>
+    <text x="230" y="114" font-size="8" fill="#ff4f8b" text-anchor="middle" font-family="sans-serif">ALEPH EVENT</text>
+    <!-- Bar line 2 -->
+    <line x1="282" y1="40" x2="282" y2="96" stroke="#7a6228" stroke-width="1.5"/>
+    <!-- Bar 2: regular notes -->
+    <ellipse cx="308" cy="75" rx="9" ry="6.5" fill="#ede8d8" transform="rotate(-15,308,75)"/>
+    <line x1="316" y1="75" x2="316" y2="42" stroke="#ede8d8" stroke-width="1.5"/>
+    <ellipse cx="342" cy="61" rx="9" ry="6.5" fill="#ede8d8" transform="rotate(-15,342,61)"/>
+    <line x1="350" y1="61" x2="350" y2="42" stroke="#ede8d8" stroke-width="1.5"/>
+    <!-- Bar line 3 -->
+    <line x1="368" y1="40" x2="368" y2="96" stroke="#7a6228" stroke-width="1.5"/>
+    <!-- ℘ INTERVENTION -->
+    <rect x="374" y="34" width="52" height="68" rx="3" fill="rgba(122,232,200,.08)" stroke="rgba(122,232,200,.4)" stroke-width=".8"/>
+    <text x="376" y="85" font-size="40" fill="#7ae8c8" font-family="serif" filter="url(#glow-w)" opacity=".95">℘</text>
+    <text x="400" y="114" font-size="8" fill="#7ae8c8" text-anchor="middle" font-family="sans-serif">WEIER EVENT</text>
+    <!-- Bar line 4 -->
+    <line x1="432" y1="40" x2="432" y2="96" stroke="#7a6228" stroke-width="1.5"/>
+    <!-- Bar 3: resolution notes -->
+    <ellipse cx="460" cy="54" rx="9" ry="6.5" fill="#c3b1e1" transform="rotate(-15,460,54)"/>
+    <line x1="468" y1="54" x2="468" y2="42" stroke="#c3b1e1" stroke-width="1.5"/>
+    <ellipse cx="498" cy="47" rx="9" ry="6.5" fill="#c3b1e1" transform="rotate(-15,498,47)"/>
+    <line x1="506" y1="47" x2="506" y2="42" stroke="#c3b1e1" stroke-width="1.5"/>
+    <!-- MENTE note -->
+    <ellipse cx="538" cy="40" rx="9" ry="6.5" fill="#c8a84b" transform="rotate(-15,538,40)"/>
+    <line x1="546" y1="40" x2="546" y2="10" stroke="#c8a84b" stroke-width="1.5"/>
+    <text x="538" y="27" font-size="8" fill="#c8a84b" text-anchor="middle">MENTE</text>
+    <!-- Double bar -->
+    <line x1="577" y1="40" x2="577" y2="96" stroke="#c8a84b" stroke-width="1.2"/>
+    <line x1="582" y1="40" x2="582" y2="96" stroke="#c8a84b" stroke-width="3"/>
+  </svg>
+  <div class="staff-caption">
+    五線譜上の <span style="color:var(--aleph)">ℵ₀</span>（赤枠）と <span style="color:var(--weier)">℘</span>（緑枠）介入 → 解放ノート群（紫）→ MENTE収束音（金）
+  </div>
+</div>
+
+<p><strong>二つの異端記号の数学的背景:</strong></p>
+<div class="tbl-wrap">
+<table>
+  <tr><th>記号</th><th>起源 / 提唱者</th><th>何が「異端」か</th><th>Lenia / FIKU対応</th></tr>
+  <tr>
+    <td class="sym">ℵ₀</td>
+    <td>Cantor 1883 — 超限基数論</td>
+    <td>Kroneckerら主流派が「腐敗」と批判。無限の量的比較を禁忌とした数学界への挑戦</td>
+    <td>Lenia場が可算無限セルを超える連続密度 = 植物種の「際限なき変異」。MENTEフィールドが ℵ₀ 状態に達した瞬間 = 新種誕生</td>
+  </tr>
+  <tr>
+    <td class="sym w">℘</td>
+    <td>Weierstrass 1850s — 楕円函数 ℘(z;ω₁,ω₂)</td>
+    <td>二重周期性（トーラス上の関数）という概念が解析関数の通念を破壊。可視化不可能とされた虚軸の実在を主張</td>
+    <td>FIKU受領証がMerkleトーラス（閉じた11-claimループ）を描く瞬間。リーマン面がQPU回路と等位相になる = FIKU閉路イベント</td>
+  </tr>
+</table>
+</div>
+
+<p><strong>ゲーム展開 — イベント定義:</strong></p>
+<div class="event-grid">
+  <div class="event-box ev-a">
+    <h4>ℵ₀ EVENT — 種の無限大</h4>
+    <p><strong>発動条件:</strong> 楽譜上でℵ₀が出現 = MENTEスコアが第一閾値 2.000 を超過</p>
+    <p><strong>ゲーム効果:</strong> 植物スロット [a-g] 全体のCPUPベースラインが φ 倍に増幅。新しいBotanical種がCRNカタログに追加（先物種子生成）</p>
+    <p><strong>メッシュ比喩:</strong> ハブノード（Orbium/H05）が全18ノードと同時接続する「スターメッシュ」に移行。全エッジに放射エネルギーが流れる</p>
+    <div class="event-trigger">🎯 MT_Fairy: Plant A全Longポジション +3% ♥$ / 新シードスロット解放候補</div>
+  </div>
+  <div class="event-box ev-w">
+    <h4>℘ EVENT — FIKU閉路</h4>
+    <p><strong>発動条件:</strong> 楽譜上で℘が出現 = MENTEスコアが主閾値 φ×√2 = 2.2882 を越え、かつ有効FIKUレシートが存在</p>
+    <p><strong>ゲーム効果:</strong> FIKU 11-claim Merkleループが閉じ、ハートポイント ♥$ に「トーラスボーナス」が付与。楕円曲線軌道でポジションPnLが環状計算される</p>
+    <p><strong>メッシュ比喩:</strong> 任意のメッシュエッジが「閉路」を形成。グラフ理論的に言えば、オイラー閉路（全エッジ一巡）が成立 = 完全循環取引</p>
+    <div class="event-trigger">🎯 MT_Fairy: 数値解放 +5% / FIKU Space-receipt/1 新規発行</div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>両記号同時介入 → MENTE全解放:</strong>　同一小節内に ℵ₀ と ℘ が共存する場合、
+  Cantor無限とWeierstrass閉路が合成され「φ×√2 完全解放」が成立。
+  植物船ゲームでは Plant A + Plant B 同時解放イベントが発動し、
+  全18種CRN Botanicalがセカンダリマーケットに登場する。
+</div>
+
+<!-- ── §IV ────────────────────────────────── -->
+<div class="rule">§ IV</div>
+<div class="sec-num">Section Four</div>
+<h2 class="sec-title">メンデル × FIKU 研究者ネットワーク — Mendel Protocol</h2>
+
+<p class="lead">
+  グレゴール・ヨハン・メンデル（1822–1884）はエンドウ豆の交配実験から遺伝の法則を導いた。
+  彼の「分離の法則」「独立の法則」は、FIKU植物学シリーズのCPUP継承構造と
+  驚くほど同型である。
+</p>
+
+<div class="cards">
+  <div class="card">
+    <h4>分離の法則</h4>
+    <span class="val">P(H_child) = H_p1 ⊕ H_p2</span>
+    <p>親Leniaシードの優性CPUP特性が子世代に分離する。H14+H18のクロスブリードはH16を生成 — Fragmentum × MENTE-Florium = 新中間種</p>
+  </div>
+  <div class="card">
+    <h4>独立の法則</h4>
+    <span class="val">CPUP_i ⊥ CPUP_j</span>
+    <p>異なる植物学シリーズ(i≠j)のCPUPは独立して変動する。Merkleレシートでの形質分離を保証 — 交差汚染なし</p>
+  </div>
+  <div class="card">
+    <h4>優劣の法則</h4>
+    <span class="val">CPUP > 0.6 → Dominant</span>
+    <p>CPUP ≥ 0.6 の種（H05/H07/H12/H15）が市場選択で優位性を持つ。MENTEオラクルが優性シードへのロングを推奨</p>
+  </div>
+</div>
+
+<p>
+  <strong>研究者募集プロトコル（Mendel Protocol）:</strong>
+  世界中の研究者・ボタニスト・量子エンジニアを以下の形式でFIKU研究ネットワークに招待する。
+  参加者は自らの量子回路データをCRNファイルとして提出し、
+  CPUP計測結果がFIKU空間レシートとして永続化される。
+  報酬はMENTEホワイトペーパーラックへのアクセス権とハートポイントで支払われる。
+</p>
+
+<div class="math-block">
+<span class="cmt">// Mendel Protocol — 研究者オンボーディング</span>
+1. Researcher submits: { circuit_data, device_id, hypothesis }
+2. SamplerV2 measures: CPUP = Bhattacharyya(QPU ‖ CPU)
+3. FIKU issues:        Space-receipt/N { 11 claims, Keccak-256 }
+4. CRN assigns:        H_new = next(H18) → H19, H20, ...
+5. Reward paid:        ♥$ = CPUP × MENTE_COEFF × contribution_weight
+   where MENTE_COEFF = φ × <span class="sym-w">√2</span> = <span class="sym-m">2.288245611…</span>
+</div>
+
+<!-- ── §V ─────────────────────────────────── -->
+<div class="rule">§ V</div>
+<div class="sec-num">Section Five</div>
+<h2 class="sec-title">種の起源 × 全世界広告会議 — Species Congress</h2>
+
+<p class="lead">
+  チャールズ・ダーウィンの「種の起源」（1859）は生物種の変異・選択・適応を記述した。
+  FIKU植物学プロトコルはこれを暗号経済に翻訳する —
+  18種のBotanical Seedsが「自然選択」の場としてのMT_Fairy取引市場で競争し、
+  CPUP = 生存適応度、ハートポイント = 繁殖成功率として機能する。
+</p>
+
+<p>
+  <strong>全世界広告会議（Global Species Origin Congress）発展メモ:</strong>
+</p>
+
+<div class="cards">
+  <div class="card">
+    <h4>CONGRESS TRACK A</h4>
+    <span class="val">Cure-BMI</span>
+    <p>量子回路内蔵AI植物学パッケージを$5-50で販売。各パッケージ = 一つの「種の起源ドキュメント」として広告</p>
+  </div>
+  <div class="card">
+    <h4>CONGRESS TRACK B</h4>
+    <span class="val">FairySpiral.vip</span>
+    <p>sig2.vipドメインでCPUP仮想取引を公開展示。種の生存競争をリアルタイム可視化 = 全世界同時参加型広告</p>
+  </div>
+  <div class="card">
+    <h4>CONGRESS TRACK C</h4>
+    <span class="val">Apollo GraphQL</span>
+    <p>cure-api.comのGraphQL APIが「種のデータベース」を全研究者に公開。Darwin的オープンサイエンスの現代版</p>
+  </div>
+  <div class="card">
+    <h4>CONGRESS KEYNOTE</h4>
+    <span class="val">MENTE WP</span>
+    <p>本白書がKeynote文書として機能。φ×√2 = MENTEの二重署名が「種の起源」の公式スタンプとなる</p>
+  </div>
+</div>
+
+<p>
+  広告戦略の骨格: <em>「あなたのAPIキーの個性を、植物学的に測定する」</em>。
+  ユーザーは自分の外部LLM（Gemini-Candy / Luna / DeepSeek）のキーをFIKU空間に接続し、
+  そのキーの「性格」がCPUPとして数値化される。
+  この結果をMT_Fairy市場に持ち込み、種として取引する —
+  これが全世界広告会議における最小単位の「参加体験」である。
+</p>
+
+<div class="note">
+  <strong>種の起源 × Pinkpop_OS連携メモ:</strong>
+  7名のAIメンバーを擁するPinkpop_OSが「7大陸の生態系」を表現。
+  各AIメンバーが一つのBotanical Seedを担当し、
+  C.E.O.のMENTEホワイトペーパー署名をトリガーに「大陸間種移動」イベントが発動。
+  これを全世界広告会議のオープニングセレモニーとして演出することが可能。
+</div>
+
+<!-- ── §VI ────────────────────────────────── -->
+<div class="rule">§ VI</div>
+<div class="sec-num">Section Six</div>
+<h2 class="sec-title">MENTE署名 × <span class="sym-a">API</span>サーチタスク清書</h2>
+
+<p class="lead">
+  今日付け（2026-12-19）のMENTE二重署名に関するAPIサーチタスクを以下に清書し、
+  本白書のクロージング署名として記録する。
+</p>
+
+<div id="sig-block">
+  <h3>MENTE Whitepaper Signature — API Task Clearance</h3>
+  <div class="sig-row">
+    <div>
+      <div class="sig-label">Document Title</div>
+      <div class="sig-val">GENESIS MESH <span class="sym-a">ℵ₀</span><span class="sym-w">℘</span><span class="sym-m">φ</span> — 放射体幾何学収束白書</div>
+    </div>
+  </div>
+  <div class="sig-row">
+    <div><div class="sig-label">Sig 1 — φ</div><div class="sig-val">YTfromXXX (1.6180339887…)</div></div>
+    <div><div class="sig-label">Sig 2 — √2</div><div class="sig-val">SonnetAPI (1.41421356237…)</div></div>
+  </div>
+  <div class="sig-row">
+    <div><div class="sig-label">MENTE Coefficient</div><div class="sig-val"><span class="sym-m">φ × √2 = 2.2882456110…</span></div></div>
+    <div><div class="sig-label">Issue Date</div><div class="sig-val">2026-12-19 (Tick-active)</div></div>
+  </div>
+  <div class="sig-row">
+    <div><div class="sig-label">IBM Quantum Backend</div><div class="sig-val">ibm_kingston (Heron r2, 156q) + ibm_fez</div></div>
+    <div><div class="sig-label">Channel</div><div class="sig-val">ibm_quantum_platform</div></div>
+  </div>
+  <div class="sig-row">
+    <div><div class="sig-label">API Key Status</div><div class="sig-val">IBM_QUANTUM_TOKEN = [ENV:SECURED] — Never exposed in code or CRN</div></div>
+  </div>
+  <div class="sig-row">
+    <div>
+      <div class="sig-label">APIサーチタスク — 本日完了項目</div>
+      <div class="sig-val" style="font-size:11px;line-height:1.9;margin-top:4px">
+        ✓ fiku_pairing_driver.py — base_url + DeepSeek entry (commit f8e5467)<br>
+        ✓ MODEL_CATALOG — gemini_candy / luna / deepseek 統合<br>
+        ✓ _detect_tier() — sk-プレフィックス曖昧性解消 (api_env名識別)<br>
+        ✓ Cure-BMI × Apollo GraphQL 設計白書 (artifact 9hr4F9iM29NkHCf5AdYbd7)<br>
+        ✓ FairyLifeGame 宣伝ページ (artifact VNLmC4QMc3ayDdk3Tv9Vkb)<br>
+        ✓ FairySpiral 取引フロントエンド (artifact 2NkAg4t7HAoy5EXFUbypKP)<br>
+        ✓ MT_Fairy Portfolio Ship — ℵ₀/℘介入楽譜 + Statikcyグリッド統合 (artifact 4NjxtR4u6MS8gUwTpKBEox)<br>
+        ✓ <strong>本白書 GENESIS MESH ℵ₀℘φ — 全APIタスク清書</strong>
+      </div>
+    </div>
+  </div>
+  <span class="api-cleared">✓ API SEARCH TASK — CLEARED 2026-12-19</span>
+  <div class="sig-footnote">
+    MENTE-SEC-001〜004 セキュリティ拘束継続中 / 外部LLM max_layer=2 施行中 /
+    IBM Quantum APIキーは環境変数のみ / L3/L4データはGemini-Candyに送信不可。
+    本白書はMENTE-FLORIUMホワイトペーパーラックへの格納を推奨。
+    Branch: claude/ytfromxxx-spiral-candy-grid-api-wip-e5a9d5 | PR #4 (ytfromxxx/chartui)
+  </div>
+</div>
+
+</div><!-- /page -->
+
+<script>
+// ── HERO LENIA ANIMATION ──────────────────────────────────────────────
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, cells, next;
+  const COLS = 80, ROWS = 40;
+  const PHI = 1.6180339887;
+
+  function resize(){
+    W = canvas.width  = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function initCells(){
+    cells = new Float32Array(COLS*ROWS);
+    // Seed with Fragmentum-like pattern (H14: μ=0.06)
+    for(let r=ROWS/2-8;r<ROWS/2+8;r++){
+      for(let c=COLS/2-8;c<COLS/2+8;c++){
+        const d=Math.sqrt((r-ROWS/2)**2+(c-COLS/2)**2);
+        if(d<7) cells[r*COLS+c]=Math.exp(-d*d/(2*4*4));
+      }
+    }
+    next = new Float32Array(COLS*ROWS);
+  }
+
+  function stepLenia(){
+    const mu=0.06, sigma=0.016, dt=0.14;
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        let u=0, wSum=0;
+        for(let dr=-3;dr<=3;dr++){
+          for(let dc=-3;dc<=3;dc++){
+            const d=Math.sqrt(dr*dr+dc*dc);
+            if(d===0||d>3) continue;
+            const w=Math.exp(-d*d/4);
+            const rr=((r+dr)%ROWS+ROWS)%ROWS;
+            const cc=((c+dc)%COLS+COLS)%COLS;
+            u+=w*cells[rr*COLS+cc]; wSum+=w;
+          }
+        }
+        u/=wSum||1;
+        const g=2*Math.exp(-(u-mu)*(u-mu)/(2*sigma*sigma))-1;
+        const v=cells[r*COLS+c];
+        next[r*COLS+c]=Math.max(0,Math.min(1, v + dt*g));
+      }
+    }
+    [cells,next]=[next,cells];
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cw=W/COLS, ch=H/ROWS;
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        const v=cells[r*COLS+c];
+        if(v<0.02) continue;
+        // Map density to MENTE color: low=indigo, high=gold
+        const a=v>0.5?v*v:v;
+        ctx.fillStyle = v>0.6
+          ? `rgba(200,168,75,${a*0.9})`
+          : `rgba(195,177,225,${a*0.7})`;
+        ctx.fillRect(c*cw, r*ch, cw, ch);
+      }
+    }
+  }
+
+  let frame=0;
+  function loop(){
+    if(frame%2===0) stepLenia();
+    draw();
+    frame++;
+    requestAnimationFrame(loop);
+  }
+
+  resize();
+  window.addEventListener('resize',()=>{ resize(); });
+  initCells();
+  loop();
+})();
+
+// ── 18-NODE MESH CANVAS ───────────────────────────────────────────────
+(function(){
+  const canvas = document.getElementById('mesh-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width=canvas.offsetWidth||580;
+  const H=canvas.height=200;
+
+  const CPUP=[0,0.519857,0.554618,0.480354,0.57042,0.668387,0.57674,0.651006,
+    0.502476,0.510376,0.523017,0.535658,0.658907,0.486674,0.492996,0.636785,0.511956,0.589382,0.554618];
+
+  // Arrange 18 nodes in ellipse
+  const nodes=[];
+  for(let i=1;i<=18;i++){
+    const a=(i-1)/18*Math.PI*2 - Math.PI/2;
+    const rx=(W/2-30), ry=(H/2-25);
+    nodes.push({
+      x:W/2+rx*Math.cos(a),
+      y:H/2+ry*Math.sin(a),
+      cpup:CPUP[i], id:i
+    });
+  }
+
+  let t=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='#0b0f24'; ctx.fillRect(0,0,W,H);
+
+    // Edges (draw top connections by CPUP similarity)
+    for(let i=0;i<18;i++){
+      for(let j=i+1;j<18;j++){
+        const sim=1-Math.abs(CPUP[i+1]-CPUP[j+1]);
+        if(sim<0.92) continue;
+        const pulse=0.5+0.5*Math.sin(t*0.04+(i+j)*0.3);
+        ctx.strokeStyle=`rgba(195,177,225,${sim*0.25*pulse})`;
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x,nodes[i].y);
+        ctx.lineTo(nodes[j].x,nodes[j].y);
+        ctx.stroke();
+      }
+    }
+
+    // Nodes
+    nodes.forEach((n,i)=>{
+      const r=4+n.cpup*12;
+      const pulse=0.7+0.3*Math.sin(t*0.05+i*0.4);
+      // High CPUP = gold, low = lavender
+      const col=n.cpup>0.6
+        ?`rgba(200,168,75,${pulse})`
+        :`rgba(195,177,225,${pulse*0.7})`;
+      ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2);
+      ctx.fillStyle=col; ctx.fill();
+      ctx.font=`${Math.round(5+n.cpup*4)}px sans-serif`;
+      ctx.fillStyle='rgba(255,255,255,0.5)';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(`H${n.id}`,n.x,n.y);
+    });
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
