@@ -29,3 +29,5 @@ jobs:
         run: python -m pytest -q -p no:cacheprovider nurse_station/tests
       - name: Worker tests
         run: cd nurse_station/worker && node --test test/worker.test.js
+      - name: Monitor bridge tests
+        run: cd nurse_station/monitor && node --test test/bridge.test.js

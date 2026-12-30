@@ -3,7 +3,7 @@
 Address: `cloud-vultr-server-ops@<your domain>`. Persona engine: luna-6 (offline) by default; change it in the registry if you want another engine. Charge: Vultr servers, firewall, backups, TLS proxy.
 
 ## What this department would run
-One small Linux VPS that hosts the API behind a TLS reverse proxy: the local GraphQL endpoint (`python_vm_api/local_graphql_server.py`, loopback only) and, once built, the `/handshake` POST endpoint that checks the Worker's HMAC, the contract and the SQLite nonce store (`cure_bridge.handle_worker_request`). **Neither the VPS nor the `/handshake` endpoint exists yet.**
+One small Linux VPS that hosts the API behind a TLS reverse proxy: the local GraphQL endpoint (`python_vm_api/local_graphql_server.py`, loopback only) and, once built, the `/handshake` POST endpoint that checks the Worker's HMAC, the contract and the SQLite nonce store (`cure_bridge.handle_worker_request`). The `/handshake` endpoint now exists as code (`python_vm_api/handshake_server.py`, tested, not deployed); **the VPS and the proxy do not exist yet.**
 
 ## Checklist before it goes public (to be confirmed against Vultr's current docs and your plan)
 1. Create the instance with an **SSH key only**; no root password login; a non-root sudo user; disable password authentication in `sshd`.

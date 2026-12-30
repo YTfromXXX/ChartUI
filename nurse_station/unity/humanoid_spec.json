@@ -1,0 +1,813 @@
+{
+ "format": "humanoid-spec/1",
+ "isProvisional": true,
+ "note": "Design data for Unity's Humanoid rig, checked by tests (names, limits, speeds, loops). No Unity project exists and nothing was run in Unity. Angles are degrees relative to the rest pose and are converted to Humanoid muscle values at import; blendshape names follow the ARKit convention, which is a naming habit and not a requirement.",
+ "rig": {
+  "type": "unity-humanoid",
+  "gem": "gemBlue",
+  "gemHex": {
+   "base": "#2E6BE6",
+   "light": "#8FB4FF",
+   "dark": "#173F94"
+  }
+ },
+ "limits": {
+  "maxAngularSpeedDegPerS": 180,
+  "maxBlendshapeWeight": 0.8,
+  "maxLeftRightDifference": 0.2,
+  "expressionTransitionMs": [
+   200,
+   600
+  ],
+  "bones": {
+   "Spine": {
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     -8,
+     8
+    ],
+    "z": [
+     -4,
+     4
+    ]
+   },
+   "Chest": {
+    "x": [
+     -6,
+     6
+    ],
+    "y": [
+     -10,
+     10
+    ],
+    "z": [
+     -4,
+     4
+    ]
+   },
+   "Neck": {
+    "x": [
+     -15,
+     20
+    ],
+    "y": [
+     -30,
+     30
+    ],
+    "z": [
+     -10,
+     10
+    ]
+   },
+   "Head": {
+    "x": [
+     -15,
+     25
+    ],
+    "y": [
+     -40,
+     40
+    ],
+    "z": [
+     -12,
+     12
+    ]
+   },
+   "RightUpperArm": {
+    "x": [
+     -90,
+     60
+    ],
+    "y": [
+     -60,
+     60
+    ],
+    "z": [
+     -80,
+     20
+    ]
+   },
+   "RightLowerArm": {
+    "x": [
+     0,
+     120
+    ],
+    "y": [
+     -30,
+     30
+    ],
+    "z": [
+     0,
+     0
+    ]
+   },
+   "RightHand": {
+    "x": [
+     -30,
+     30
+    ],
+    "y": [
+     -20,
+     20
+    ],
+    "z": [
+     -30,
+     30
+    ]
+   },
+   "LeftUpperArm": {
+    "x": [
+     -90,
+     60
+    ],
+    "y": [
+     -60,
+     60
+    ],
+    "z": [
+     -20,
+     80
+    ]
+   },
+   "LeftLowerArm": {
+    "x": [
+     0,
+     120
+    ],
+    "y": [
+     -30,
+     30
+    ],
+    "z": [
+     0,
+     0
+    ]
+   },
+   "LeftHand": {
+    "x": [
+     -30,
+     30
+    ],
+    "y": [
+     -20,
+     20
+    ],
+    "z": [
+     -30,
+     30
+    ]
+   },
+   "LeftEye": {
+    "x": [
+     -20,
+     20
+    ],
+    "y": [
+     -25,
+     25
+    ],
+    "z": [
+     0,
+     0
+    ]
+   },
+   "RightEye": {
+    "x": [
+     -20,
+     20
+    ],
+    "y": [
+     -25,
+     25
+    ],
+    "z": [
+     0,
+     0
+    ]
+   },
+   "Jaw": {
+    "x": [
+     0,
+     12
+    ],
+    "y": [
+     0,
+     0
+    ],
+    "z": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "characters": {
+  "psych_nurse": {
+   "label": "心理テストナース",
+   "engine": "luna-6",
+   "role": "asks the questionnaire items one by one, thanks the person, never interprets or diagnoses",
+   "voice": "calm, unhurried",
+   "lines": {
+    "ready": "お待たせしました。気楽に答えてくださいね。",
+    "loading": "準備しています…",
+    "blocked": "ごめんなさい、今は開けないみたい。",
+    "error": "うまく動きませんでした。もう一度どうぞ。",
+    "provisional": "これは診断ではありません。参考のお話です。",
+    "thanks": "ありがとうございます。次へ進みますね。"
+   }
+  },
+  "weather_forecaster": {
+   "label": "天気予報士",
+   "engine": "luna-6",
+   "role": "shows the forecast monitor; says plainly when a value is DEMO or not live",
+   "voice": "bright, clear",
+   "lines": {
+    "ready": "今日の空模様をご案内します。",
+    "loading": "最新の予報を確認中です…",
+    "blocked": "この画面はまだ見られません。",
+    "error": "予報を取得できませんでした。",
+    "provisional": "表示は DEMO です。実際の予報ではありません。",
+    "thanks": "ご覧いただきありがとうございます。"
+   }
+  }
+ },
+ "expressions": {
+  "neutral": {},
+  "smile_soft": {
+   "mouthSmileLeft": 0.35,
+   "mouthSmileRight": 0.35,
+   "cheekSquintLeft": 0.15,
+   "cheekSquintRight": 0.15
+  },
+  "concern": {
+   "browInnerUp": 0.5,
+   "mouthFrownLeft": 0.2,
+   "mouthFrownRight": 0.2
+  },
+  "surprise_small": {
+   "browInnerUp": 0.4,
+   "eyeWideLeft": 0.3,
+   "eyeWideRight": 0.3,
+   "jawOpen": 0.15
+  },
+  "thinking": {
+   "browDownLeft": 0.2,
+   "browOuterUpRight": 0.3,
+   "mouthPressLeft": 0.2,
+   "mouthPressRight": 0.2
+  },
+  "apology": {
+   "browInnerUp": 0.6,
+   "mouthFrownLeft": 0.15,
+   "mouthFrownRight": 0.15,
+   "eyeSquintLeft": 0.15,
+   "eyeSquintRight": 0.15
+  },
+  "reassure": {
+   "mouthSmileLeft": 0.25,
+   "mouthSmileRight": 0.25,
+   "browInnerUp": 0.2
+  },
+  "focus_map": {
+   "eyeSquintLeft": 0.12,
+   "eyeSquintRight": 0.12,
+   "mouthPressLeft": 0.1,
+   "mouthPressRight": 0.1
+  }
+ },
+ "blink": {
+  "blendshapes": [
+   "eyeBlinkLeft",
+   "eyeBlinkRight"
+  ],
+  "closeMs": 90,
+  "openMs": 140,
+  "intervalMs": [
+   3000,
+   6000
+  ],
+  "seed": 2026
+ },
+ "motions": {
+  "idle_breathe": {
+   "loop": true,
+   "durationMs": 4000,
+   "tracks": {
+    "Chest": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       2000,
+       1.5
+      ],
+      [
+       4000,
+       0
+      ]
+     ]
+    },
+    "Spine": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       2000,
+       0.8
+      ],
+      [
+       4000,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "greet": {
+   "loop": false,
+   "durationMs": 1800,
+   "tracks": {
+    "RightUpperArm": {
+     "z": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       -65
+      ],
+      [
+       1300,
+       -65
+      ],
+      [
+       1800,
+       0
+      ]
+     ]
+    },
+    "RightLowerArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       60
+      ],
+      [
+       900,
+       40
+      ],
+      [
+       1300,
+       60
+      ],
+      [
+       1800,
+       0
+      ]
+     ]
+    },
+    "Head": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       8
+      ],
+      [
+       1800,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "nod": {
+   "loop": false,
+   "durationMs": 900,
+   "tracks": {
+    "Head": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       300,
+       14
+      ],
+      [
+       600,
+       2
+      ],
+      [
+       900,
+       0
+      ]
+     ]
+    },
+    "Neck": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       300,
+       6
+      ],
+      [
+       900,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "listen_tilt": {
+   "loop": false,
+   "durationMs": 1200,
+   "tracks": {
+    "Head": {
+     "z": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       8
+      ],
+      [
+       1200,
+       8
+      ]
+     ]
+    },
+    "Neck": {
+     "z": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       3
+      ],
+      [
+       1200,
+       3
+      ]
+     ]
+    }
+   },
+   "hold": true
+  },
+  "point_to_monitor": {
+   "loop": false,
+   "durationMs": 2000,
+   "tracks": {
+    "RightUpperArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       -35
+      ],
+      [
+       1400,
+       -35
+      ],
+      [
+       2000,
+       0
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       30
+      ],
+      [
+       1400,
+       30
+      ],
+      [
+       2000,
+       0
+      ]
+     ]
+    },
+    "RightLowerArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       20
+      ],
+      [
+       1400,
+       20
+      ],
+      [
+       2000,
+       0
+      ]
+     ]
+    },
+    "Head": {
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       500,
+       -20
+      ],
+      [
+       1500,
+       -20
+      ],
+      [
+       2000,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "check_clipboard": {
+   "loop": false,
+   "durationMs": 2400,
+   "tracks": {
+    "LeftUpperArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       -40
+      ],
+      [
+       1800,
+       -40
+      ],
+      [
+       2400,
+       0
+      ]
+     ]
+    },
+    "LeftLowerArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       95
+      ],
+      [
+       1800,
+       95
+      ],
+      [
+       2400,
+       0
+      ]
+     ]
+    },
+    "Head": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       15
+      ],
+      [
+       1800,
+       15
+      ],
+      [
+       2400,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "explain_gesture": {
+   "loop": true,
+   "durationMs": 3000,
+   "tracks": {
+    "RightHand": {
+     "z": [
+      [
+       0,
+       0
+      ],
+      [
+       750,
+       12
+      ],
+      [
+       1500,
+       0
+      ],
+      [
+       2250,
+       -12
+      ],
+      [
+       3000,
+       0
+      ]
+     ]
+    },
+    "RightLowerArm": {
+     "x": [
+      [
+       0,
+       40
+      ],
+      [
+       1500,
+       55
+      ],
+      [
+       3000,
+       40
+      ]
+     ]
+    }
+   }
+  },
+  "bow_small": {
+   "loop": false,
+   "durationMs": 1600,
+   "tracks": {
+    "Spine": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       5
+      ],
+      [
+       1000,
+       5
+      ],
+      [
+       1600,
+       0
+      ]
+     ]
+    },
+    "Chest": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       5
+      ],
+      [
+       1000,
+       5
+      ],
+      [
+       1600,
+       0
+      ]
+     ]
+    },
+    "Head": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       600,
+       12
+      ],
+      [
+       1000,
+       12
+      ],
+      [
+       1600,
+       0
+      ]
+     ]
+    }
+   }
+  }
+ },
+ "gaze": {
+  "target": "monitor_center",
+  "eyeMaxDeg": 25,
+  "headMaxDeg": 40,
+  "returnToCameraAfterMs": 4000
+ },
+ "events": {
+  "loading": {
+   "expression": "thinking",
+   "motion": "listen_tilt",
+   "line": "loading"
+  },
+  "ready": {
+   "expression": "smile_soft",
+   "motion": "greet",
+   "line": "ready"
+  },
+  "blocked": {
+   "expression": "apology",
+   "motion": "bow_small",
+   "line": "blocked"
+  },
+  "error": {
+   "expression": "concern",
+   "motion": "nod",
+   "line": "error"
+  },
+  "provisional": {
+   "expression": "reassure",
+   "motion": "explain_gesture",
+   "line": "provisional"
+  },
+  "point": {
+   "expression": "focus_map",
+   "motion": "point_to_monitor",
+   "line": null
+  },
+  "answer_taken": {
+   "expression": "smile_soft",
+   "motion": "nod",
+   "line": "thanks"
+  },
+  "idle": {
+   "expression": "neutral",
+   "motion": "idle_breathe",
+   "line": null
+  }
+ },
+ "reducedMotion": {
+  "allowedMotions": [
+   "idle_breathe"
+  ],
+  "expressionsStillChange": true,
+  "captionsAlwaysOn": true
+ },
+ "lighting": {
+  "keyLight": "neutral white",
+  "rimLight": {
+   "color": "#8FB4FF",
+   "intensity": 0.6
+  },
+  "glowFocus": "zIndex front plane; bloom threshold above UI white so only the rim and the chart highlight glow",
+  "depthOfField": "focus on the chart plane while the monitor is the subject"
+ },
+ "budget": {
+  "characters": 2,
+  "skinnedMeshes": 2,
+  "blendshapes": 22,
+  "webglTargetFps": 30
+ }
+}

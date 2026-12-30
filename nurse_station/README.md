@@ -45,3 +45,5 @@ python nurse_station/assessment.py compare --bank items.local.json --responses n
 ## Nurse characters, the command layer, the purr fairy (added 2026-12-30)
 Three nurse characters per department (watcher / dispatcher / scribe, highest level L1, never able to execute), `command_layer.py` (an L2/L3 emergency REVIEW layer with Ed25519 signatures; it never executes) and `purr_fairy.py` (portrait phone screens for a cat-purr fairy). Design and limits: `docs/assistants_design.md`. Departments `cloud-vultr-server-ops` and `cloud-apollo-graph-server` have runbooks in `departments/`.
 Test the layer: `python -m pytest -q nurse_station/tests` (the command-layer tests need the `cryptography` package; CI installs it).
+
+Left-side mail assistant, iframe monitor and Unity humanoid design: `docs/humanoid_and_monitor_design.md` (`unity/humanoid_spec.json`, `monitor/monitor_bridge.js`). The `/handshake` receiver they report on is `python_vm_api/handshake_server.py` in ChartUI.
