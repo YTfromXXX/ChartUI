@@ -43,3 +43,4 @@ nurse_station/tests/test_command_layer.py
 nurse_station/tests/test_purr_fairy.py
 tests/backend/test_handshake_server.py
 nurse_station/tests/test_humanoid_and_monitor.py
+nurse_station/tests/test_vultr_templates.py

@@ -14,3 +14,6 @@ One small Linux VPS that hosts the API behind a TLS reverse proxy: the local Gra
 6. **Limits**: request body cap (16 KB, already in the code), rate limit at the proxy, service runs as an unprivileged user with a read-only code directory.
 7. **Cost**: check Vultr's billing alert options and set one; stop or destroy the instance when unused (a stopped instance may still be billed).
 Not verified here: Vultr's current firewall, backup and billing features; nothing was run against Vultr.
+
+## Templates
+Systemd unit, Caddy and nginx proxy configs, ufw script and a first-run smoke request are in `../deploy/vultr/` (README there). They passed `systemd-analyze verify`, `nginx -t` and `caddy validate` in a scratch environment; nothing has been run on Vultr.

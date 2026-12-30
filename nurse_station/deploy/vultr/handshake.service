@@ -1,0 +1,64 @@
+# /etc/systemd/system/handshake.service : the /handshake receiver (python_vm_api/handshake_server.py). TEMPLATE: not installed or started from here.
+# Install (as root, on the server):  see README.md. The signing key lives ONLY in /etc/handshake/handshake.env (mode 0600, root), never in this file.
+[Unit]
+Description=Handshake receiver (HMAC-checked, hash-only mail notifications)
+Documentation=file:///opt/handshake/nurse_station/deploy/vultr/README.md
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=handshake
+StateDirectoryMode=0700
+# root-readable secrets are handed to the service without it being able to read /etc
+EnvironmentFile=/etc/handshake/handshake.env
+LoadCredential=dept_tags.json:/etc/handshake/dept_tags.json
+Environment=HANDSHAKE_DEPT_TAGS=%d/dept_tags.json
+Environment=HANDSHAKE_NONCE_DB=/var/lib/handshake/nonce_store.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONPATH=/opt/handshake
+WorkingDirectory=/opt/handshake
+ExecStart=/opt/handshake/venv/bin/python /opt/handshake/python_vm_api/handshake_server.py --host 127.0.0.1 --port 8100
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+
+# ---- hardening (the service needs only its own code, its state directory and loopback networking) ----
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# the receiver never connects out: only loopback is reachable
+IPAddressDeny=any
+IPAddressAllow=localhost
+UMask=0077
+# limits
+MemoryMax=256M
+TasksMax=64
+LimitNOFILE=1024
+LimitCORE=0
+# MemoryDenyWriteExecute=yes is left out on purpose: it can stop libraries that use native extensions from loading. Try adding it after the first successful start.
+
+[Install]
+WantedBy=multi-user.target
