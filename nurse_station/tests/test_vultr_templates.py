@@ -89,7 +89,7 @@ def test_nginx_accepts_the_template(tmp_path):
     ssl = tmp_path / "ssl"
     ssl.mkdir()
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(ssl / "privkey.pem"), "-out", str(ssl / "fullchain.pem"), "-days", "1", "-subj", "/CN=cure-api.com"], check=True, capture_output=True)
-    (tmp_path / "h.conf").write_text(NGINX.replace("/etc/ssl/handshake", str(ssl)))
+    (tmp_path / "h.conf").write_text(NGINX.replace("/etc/ssl/handshake", str(ssl)).replace("/var/log/nginx/handshake_error.log", str(tmp_path / "handshake_error.log")))        # a non-root runner cannot open /var/log/nginx
     (tmp_path / "nginx.conf").write_text("pid %s/p.pid;\nerror_log %s/e.log;\nevents {}\nhttp { access_log off; include %s/h.conf; }\n" % (tmp_path, tmp_path, tmp_path))
     r = subprocess.run(["nginx", "-t", "-c", str(tmp_path / "nginx.conf")], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
@@ -115,7 +115,8 @@ def test_systemd_accepts_the_unit(tmp_path):
     t = "\n".join(l for l in t.splitlines() if not l.startswith("Documentation="))
     (tmp_path / "handshake.service").write_text(t)
     r = subprocess.run(["systemd-analyze", "verify", str(tmp_path / "handshake.service")], capture_output=True, text=True)
-    assert r.returncode == 0 and r.stderr.strip() == "", r.stderr
+    ours = [l for l in r.stderr.splitlines() if "handshake" in l or str(tmp_path) in l]               # other system units on the machine may print their own warnings
+    assert r.returncode == 0 and ours == [], r.stderr
 
 
 # ---- the smoke request ---------------------------------------------------------------------------------------------------------
