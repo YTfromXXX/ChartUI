@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844" role="img" aria-labelledby="t d" data-state="unwell_watch">
+<title id="t">Purr fairy: いつもと違う？</title>
+<desc id="d">Concept screen, simulated. The fairy answers in character; it is not a diagnosis of the cat.</desc>
+<rect width="390" height="844" fill="#0d1424"/>
+<text x="16" y="73" font-size="18" font-weight="bold" font-family="sans-serif" fill="#8FB4FF">Purr fairy · DEMO</text>
+<rect x="28" y="103" width="334" height="92" rx="18" fill="#e8f0ff"/>
+<path d="M 179 193 l 16 22 l 16 -22 z" fill="#e8f0ff"/>
+<text x="46" y="141" font-size="20" font-family="sans-serif" fill="#10203f">続くようなら獣医さんへ。</text>
+<g id="fairy" data-pose="standing close, hands clasped">
+<ellipse cx="117" cy="373" rx="62" ry="108" transform="rotate(-24 117 373)" fill="#8FB4FF" fill-opacity="0.45" stroke="#2E6BE6" stroke-width="2"/>
+<ellipse cx="273" cy="373" rx="62" ry="108" transform="rotate(24 273 373)" fill="#8FB4FF" fill-opacity="0.45" stroke="#2E6BE6" stroke-width="2"/>
+<circle cx="195" cy="293" r="46" fill="#F3D9C6"/>
+<path d="M 149 285 q 46 -60 92 0 q -10 -14 -46 -16 q -36 2 -46 16 z" fill="#173F94"/>
+<path d="M 165 339 L 225 339 L 195 553 Z" fill="#2E6BE6" stroke="#173F94" stroke-width="3"/>
+<rect x="165" y="333" width="60" height="22" rx="11" fill="#8FB4FF"/>
+<line x1="171" y1="363" x2="129" y2="423" stroke="#F3D9C6" stroke-width="10" stroke-linecap="round"/>
+<line x1="219" y1="363" x2="261" y2="423" stroke="#F3D9C6" stroke-width="10" stroke-linecap="round"/>
+<line x1="185" y1="553" x2="183" y2="633" stroke="#F3D9C6" stroke-width="9" stroke-linecap="round"/>
+<line x1="205" y1="553" x2="207" y2="633" stroke="#F3D9C6" stroke-width="9" stroke-linecap="round"/>
+<circle cx="179" cy="295" r="5" fill="#2b2b2b"/><circle cx="211" cy="295" r="5" fill="#2b2b2b"/>
+<path d="M 183 315 q 12 10 24 0" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+</g>
+<rect x="16" y="643" width="358" height="64" rx="12" fill="#16203a" stroke="#2E6BE6"/>
+<text x="30" y="667" font-size="17" font-family="sans-serif" fill="#e8f0ff">いつもと違う？</text>
+<text x="30" y="685" font-size="12" font-family="sans-serif" fill="#9fb4d9">gentle, concerned</text>
+<text x="30" y="701" font-size="12" font-family="sans-serif" fill="#9fb4d9">none, steady</text>
+<rect x="16" y="721" width="113" height="32" rx="16" fill="#1b2438" stroke="#2E6BE6"/><text x="72" y="742" font-size="13" font-family="sans-serif" fill="#cfe0ff" text-anchor="middle">ごはん前</text><rect x="137" y="721" width="113" height="32" rx="16" fill="#1b2438" stroke="#2E6BE6"/><text x="193" y="742" font-size="13" font-family="sans-serif" fill="#cfe0ff" text-anchor="middle">遊んだ後</text><rect x="258" y="721" width="113" height="32" rx="16" fill="#1b2438" stroke="#2E6BE6"/><text x="314" y="742" font-size="13" font-family="sans-serif" fill="#cfe0ff" text-anchor="middle">いつもと違う</text>
+<text x="16" y="794" font-size="11" font-family="sans-serif" fill="#f5a524">DEMO · not a diagnosis · see a vet if unsure</text>
+</svg>

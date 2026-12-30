@@ -90,6 +90,31 @@ LABEL = re.compile(r"^[A-Za-z0-9 ._-]{1,40}$")
 TAG = re.compile(r"^[a-z0-9_ -]{1,40}$")
 
 
+GEMS = ("gemRed", "gemBlue", "gemGreen", "gemYellow", "gemPurple", "gemPink")
+# nurse roles and the HIGHEST level a nurse character can ever hold: L0 notify, L1 propose. L2 (approve) and L3 (break-glass) belong to humans only (command_layer.py).
+NURSE_ROLES = {"watcher": "L0", "scribe": "L0", "greeter": "L0", "dispatcher": "L1"}
+
+
+def check_nurses(nurses):
+    if not (isinstance(nurses, list) and len(nurses) <= 6):
+        raise PersonaError("nurses must be a list of at most 6")
+    seen, out = set(), []
+    for n in nurses:
+        if not isinstance(n, dict) or not (isinstance(n.get("id"), str) and PERSONA.match(n["id"])) or n["id"] in seen:
+            raise PersonaError("each nurse needs a unique id of 1-24 lowercase letters or digits (a pseudonym)")
+        seen.add(n["id"])
+        if n.get("role") not in NURSE_ROLES:
+            raise PersonaError("nurse role must be one of %s" % ", ".join(sorted(NURSE_ROLES)))
+        level = n.get("level", NURSE_ROLES[n["role"]])
+        if level != NURSE_ROLES[n["role"]]:
+            raise PersonaError("a %s nurse holds exactly level %s: approval levels are human-only" % (n["role"], NURSE_ROLES[n["role"]]))
+        gem = n.get("gem", "gemBlue")
+        if gem not in GEMS:
+            raise PersonaError("gem must be one of %s" % ", ".join(GEMS))
+        out.append({"id": n["id"], "role": n["role"], "level": level, "gem": gem, "canExecute": False})
+    return out
+
+
 def department_local(area, department, function):
     """cloud + flare + nurse-station -> cloud-flare-nurse-station ;  cloud + hot_info + access -> cloud-hot_info-access"""
     if not (isinstance(area, str) and AREA.match(area)):
@@ -139,6 +164,7 @@ def from_registry(reg):
         if d.get("local", local) != local:
             raise PersonaError("`local` does not equal area-department-function")
         persona = check_persona(d.get("persona"))
+        nurses = check_nurses(d.get("nurses", []))
         charge = d.get("charge", [])
         if not (isinstance(charge, list) and len(charge) <= 6 and all(isinstance(t, str) and TAG.match(t) for t in charge)):
             raise PersonaError("charge must be at most 6 short plain tags (what the department is responsible for)")
@@ -148,7 +174,7 @@ def from_registry(reg):
             if addr in seen:
                 raise PersonaError("duplicate address in the registry")
             seen.add(addr)
-            out.append({"address": addr, "local": local, "domain": dom, "area": d["area"], "department": d["department"], "function": d["function"], "charge": list(charge), "persona": persona})
+            out.append({"address": addr, "local": local, "domain": dom, "area": d["area"], "department": d["department"], "function": d["function"], "charge": list(charge), "nurses": nurses, "persona": persona})
             if len(out) > MAX_ADDRESSES:
                 raise PersonaError("more than %d addresses requested" % MAX_ADDRESSES)
     return out

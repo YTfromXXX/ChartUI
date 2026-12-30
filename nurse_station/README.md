@@ -40,3 +40,8 @@ python nurse_station/assessment.py compare --bank items.local.json --responses n
 - Only a small **original DEMO bank** ships. **The 200-question questionnaire mailed to you is not included and not reproduced**: it belongs to the organisation that sends it, and its scoring and norms are theirs. If you type in your own copy, keep it in the git-ignored `items.local.json`, respect its licence, and remember that ratios computed here are **not** that organisation's results.
 - These ratios describe what a language-model session *said* to self-report questions under a given prompt. They are not a diagnosis and not a "personality" of the model; the same model gives different ratios under different prompts. "Exotic", IQ and psychology scales are whatever scales you define in your bank; a quiz cannot measure IQ.
 - Answers from real people (including your own mailed test) are personal data: do not put them in this repository.
+
+
+## Nurse characters, the command layer, the purr fairy (added 2026-12-30)
+Three nurse characters per department (watcher / dispatcher / scribe, highest level L1, never able to execute), `command_layer.py` (an L2/L3 emergency REVIEW layer with Ed25519 signatures; it never executes) and `purr_fairy.py` (portrait phone screens for a cat-purr fairy). Design and limits: `docs/assistants_design.md`. Departments `cloud-vultr-server-ops` and `cloud-apollo-graph-server` have runbooks in `departments/`.
+Test the layer: `python -m pytest -q nurse_station/tests` (the command-layer tests need the `cryptography` package; CI installs it).

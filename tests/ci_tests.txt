@@ -39,3 +39,5 @@ tests/backend/test_dock_svg.py
 tests/backend/test_worker_request.py
 nurse_station/tests/test_nurse_station.py
 nurse_station/tests/test_departments_and_assessment.py
+nurse_station/tests/test_command_layer.py
+nurse_station/tests/test_purr_fairy.py

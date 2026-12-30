@@ -99,7 +99,21 @@
           "snapshots"
         ],
         "traits": []
-      }
+      },
+      "nurses": [
+        {
+          "id": "ao",
+          "role": "watcher"
+        },
+        {
+          "id": "mio",
+          "role": "dispatcher"
+        },
+        {
+          "id": "sei",
+          "role": "scribe"
+        }
+      ]
     },
     {
       "area": "cloud",
@@ -123,7 +137,21 @@
           "gateway"
         ],
         "traits": []
-      }
+      },
+      "nurses": [
+        {
+          "id": "gin",
+          "role": "watcher"
+        },
+        {
+          "id": "rin",
+          "role": "dispatcher"
+        },
+        {
+          "id": "tae",
+          "role": "scribe"
+        }
+      ]
     }
   ]
 }
