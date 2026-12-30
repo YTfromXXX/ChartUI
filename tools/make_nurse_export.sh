@@ -13,7 +13,7 @@ git ls-files -- nurse_station | tar -cf - -T - | tar -xf - -C "$STAGE"
 mkdir -p "$STAGE/.github/workflows"
 cp nurse_station/github/nurse_station.yml "$STAGE/.github/workflows/nurse_station.yml"
 rm -rf "$STAGE/nurse_station/github"
-printf 'chartui_local/\n' > "$STAGE/.gitignore.nurse-snippet"
+printf 'chartui_local/\nitems.local.json\nnurse_station/responses/\n' > "$STAGE/.gitignore.nurse-snippet"
 tar -C "$STAGE" -czf "$OUT" .
 echo "wrote $OUT"
 echo "files : $(tar -tzf "$OUT" | grep -vc '/$')"

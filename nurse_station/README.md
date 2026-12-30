@@ -25,3 +25,18 @@ The token is yours: scope it to Email Routing edit on that one zone, keep it in 
 
 ## Not verified
 Cloudflare's current Email Routing API shape (rule bodies, per-page limits) and Worker binding name: `cloudflare_apply.py` follows my understanding; read the current API docs before the first `--apply`. Nothing here was run against Cloudflare.
+
+
+## Departments: the address says who answers (added 2026-12-30)
+Instead of a free prefix, `--registry departments.json` builds the address from three parts, `area-department-function`: `cloud-flare-nurse-station`, `cloud-hot_info-access`, `study-labs-forms`. Each department carries a persona record next to it: which **engine** answers (`luna-6` offline, `candy` optional provider route with luna-6 fallback, or `external` = a model you run, with a plain label), what it **remembers** (`none`, `session-only`, `local-hash-chain`; whether it stores text), what it **understands** (tags) and **traits you have observed** (always marked unverified). Nothing in the registry states what any vendor model can or cannot do: fill `traits` only from your own measurements. Output: `persona_directory.json` (address -> persona record; git-ignored, do not publish) plus the routing rules. `.com` and `.online` are still read as your two domains.
+Not built: telling departments apart on the server (see "Rules" above: the Worker never forwards an address).
+
+## Comparing personas on a questionnaire (`assessment.py`)
+Offline harness: you collect each persona's answers yourself, it scores them as per-scale **ratios** and lines them up (spread per scale, never a ranking). Item types: `likert` (1-5, reverse-keyed items supported) and `keyed` (a right answer; that scale is quiz accuracy, **not IQ**). Reworded twin items (`pair`) give a consistency figure. Unanswered items lower coverage, not the ratio.
+```bash
+python nurse_station/assessment.py check   --bank nurse_station/items.demo.json
+python nurse_station/assessment.py compare --bank items.local.json --responses nurse_station/responses/ --out chartui_local/comparison.json
+```
+- Only a small **original DEMO bank** ships. **The 200-question questionnaire mailed to you is not included and not reproduced**: it belongs to the organisation that sends it, and its scoring and norms are theirs. If you type in your own copy, keep it in the git-ignored `items.local.json`, respect its licence, and remember that ratios computed here are **not** that organisation's results.
+- These ratios describe what a language-model session *said* to self-report questions under a given prompt. They are not a diagnosis and not a "personality" of the model; the same model gives different ratios under different prompts. "Exotic", IQ and psychology scales are whatever scales you define in your bank; a quiz cannot measure IQ.
+- Answers from real people (including your own mailed test) are personal data: do not put them in this repository.

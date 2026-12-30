@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Persona alias generator for the nurse station: addresses of the form  <prefix>g-snurse_<persona>@<your domain>.
 
-  python nurse_station/persona_mail.py --personas personas.json --prefixes a,b --out DIR [--tlds online,com]
+  python nurse_station/persona_mail.py --personas personas.json --prefixes a,b --out DIR [--tlds online,com]      (prefix mode)
+  python nurse_station/persona_mail.py --registry departments.json --out DIR                                    (department mode)
+Department mode builds the address from area-department-function, e.g. cloud-flare-nurse-station or cloud-hot_info-access, and keeps the persona record
+(engine, memory, understanding, traits you observed) next to it in persona_directory.json.
 
 An address here is an ALIAS that Cloudflare Email Routing hands to the content-blind mail Worker; no mailbox exists and nobody reads the mail.
 The domain is never free text: ".online" and ".com" stand for the two domains you own (sig2.online and cure-api.com); "mail.com" or any other
@@ -69,10 +72,80 @@ def rules(entries):
     """Cloudflare Email Routing rule bodies: one literal match on the recipient, action = the mail Worker. Applying them is the owner's step."""
     by_domain = {}
     for e in entries:
-        by_domain.setdefault(e["domain"], []).append({"name": "nurse persona %s" % e["local"], "enabled": True, "priority": 10,
+        by_domain.setdefault(e["domain"], []).append({"name": "nurse %s" % e["local"], "enabled": True, "priority": 10,
                                                       "matchers": [{"type": "literal", "field": "to", "value": e["address"]}],
                                                       "actions": [{"type": "worker", "value": [WORKER_NAME]}]})
     return by_domain
+
+
+AREA = re.compile(r"^[a-z0-9]{1,10}$")
+DEPARTMENT = re.compile(r"^[a-z0-9_]{1,16}$")
+FUNCTION = re.compile(r"^[a-z0-9]{1,12}(?:-[a-z0-9]{1,12}){0,2}$")
+ENGINES = ("luna-6", "candy", "external")
+MEMORY = ("none", "session-only", "local-hash-chain")
+LABEL = re.compile(r"^[A-Za-z0-9 ._-]{1,40}$")
+TAG = re.compile(r"^[a-z0-9_ -]{1,40}$")
+
+
+def department_local(area, department, function):
+    """cloud + flare + nurse-station -> cloud-flare-nurse-station ;  cloud + hot_info + access -> cloud-hot_info-access"""
+    if not (isinstance(area, str) and AREA.match(area)):
+        raise PersonaError("area must be 1-10 lowercase letters or digits")
+    if not (isinstance(department, str) and DEPARTMENT.match(department)):
+        raise PersonaError("department must be 1-16 lowercase letters, digits or underscores")
+    if not (isinstance(function, str) and FUNCTION.match(function)):
+        raise PersonaError("function must be 1-3 hyphen-separated words of lowercase letters or digits")
+    local = "%s-%s-%s" % (area, department, function)
+    if len(local) > 64:
+        raise PersonaError("local part longer than 64 characters")
+    for token in (area, department, *function.split("-")):
+        if token in ROLE_NAMES:
+            raise PersonaError("reserved role name used as a part")
+    return local
+
+
+def check_persona(p):
+    """The persona record of a department: which engine answers, what it remembers and understands, and traits YOU observed. No claim about a vendor model is made here."""
+    if not isinstance(p, dict) or not isinstance(p.get("id"), str) or not PERSONA.match(p["id"].replace("_", "")):
+        raise PersonaError("persona.id must be lowercase letters, digits or underscores")
+    if p.get("engine") not in ENGINES:
+        raise PersonaError("persona.engine must be one of %s" % ", ".join(ENGINES))
+    if p["engine"] == "external" and not (isinstance(p.get("llm"), str) and LABEL.match(p["llm"])):
+        raise PersonaError("an external engine needs a short plain label in persona.llm")
+    mem = p.get("memory", {})
+    if not isinstance(mem, dict) or mem.get("scope", "none") not in MEMORY or not isinstance(mem.get("stores_text", False), bool):
+        raise PersonaError("persona.memory.scope must be one of %s" % ", ".join(MEMORY))
+    for key in ("understanding", "traits"):
+        v = p.get(key, [])
+        if not (isinstance(v, list) and len(v) <= 8 and all(isinstance(t, str) and TAG.match(t) for t in v)):
+            raise PersonaError("persona.%s must be at most 8 short plain tags" % key)
+    return {"id": p["id"], "engine": p["engine"], "llm": p.get("llm"), "memory": {"scope": mem.get("scope", "none"), "stores_text": bool(mem.get("stores_text", False))},
+            "understanding": list(p.get("understanding", [])), "traits": list(p.get("traits", [])), "traitsVerified": False}
+
+
+def from_registry(reg):
+    """Departments -> alias entries (each with its persona record). The address is built from the parts, never typed freehand."""
+    if not isinstance(reg, dict) or reg.get("format") != "nurse-departments/1" or not isinstance(reg.get("departments"), list):
+        raise PersonaError("registry must be a nurse-departments/1 document")
+    areas = reg.get("areas", [])
+    out, seen = [], set()
+    for d in reg["departments"]:
+        local = department_local(d.get("area"), d.get("department"), d.get("function"))
+        if d["area"] not in areas:
+            raise PersonaError("area %r is not declared in `areas`" % d["area"])
+        if d.get("local", local) != local:
+            raise PersonaError("`local` does not equal area-department-function")
+        persona = check_persona(d.get("persona"))
+        for t in d.get("domains", ["online", "com"]):
+            dom = domain_for(t)
+            addr = "%s@%s" % (local, dom)
+            if addr in seen:
+                raise PersonaError("duplicate address in the registry")
+            seen.add(addr)
+            out.append({"address": addr, "local": local, "domain": dom, "area": d["area"], "department": d["department"], "function": d["function"], "persona": persona})
+            if len(out) > MAX_ADDRESSES:
+                raise PersonaError("more than %d addresses requested" % MAX_ADDRESSES)
+    return out
 
 
 def manifest(entries):
@@ -82,22 +155,30 @@ def manifest(entries):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--personas", required=True, help="JSON list of persona pseudonyms")
+    ap.add_argument("--personas", help="JSON list of persona pseudonyms (prefix mode)")
+    ap.add_argument("--registry", help="nurse-departments/1 JSON (department mode)")
     ap.add_argument("--prefixes", default="a", help="comma-separated prefixes (the free string before g-s)")
     ap.add_argument("--tlds", default="online,com")
     ap.add_argument("--out", default=str(ROOT / "chartui_local/nurse"))
     a = ap.parse_args(argv)
     try:
-        personas = json.loads(pathlib.Path(a.personas).read_text(encoding="utf-8"))
-        if not isinstance(personas, list):
-            raise PersonaError("personas file must hold a JSON list")
-        entries = generate(personas, [p for p in a.prefixes.split(",") if p], [t for t in a.tlds.split(",") if t])
+        if bool(a.personas) == bool(a.registry):
+            raise PersonaError("give exactly one of --personas or --registry")
+        if a.registry:
+            entries = from_registry(json.loads(pathlib.Path(a.registry).read_text(encoding="utf-8")))
+        else:
+            personas = json.loads(pathlib.Path(a.personas).read_text(encoding="utf-8"))
+            if not isinstance(personas, list):
+                raise PersonaError("personas file must hold a JSON list")
+            entries = generate(personas, [p for p in a.prefixes.split(",") if p], [t for t in a.tlds.split(",") if t])
     except (PersonaError, OSError, ValueError) as e:
         print("persona_mail: %s" % e, file=sys.stderr)
         return 2
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "nurse_aliases.json").write_text(json.dumps(manifest(entries), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    if a.registry:
+        (out / "persona_directory.json").write_text(json.dumps({"format": "nurse-directory/1", "isProvisional": True, "entries": entries}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for d, rs in rules(entries).items():
         (out / ("cloudflare_rules_%s.json" % d)).write_text(json.dumps(rs, indent=1) + "\n", encoding="utf-8")
     print("[nurse] addresses=%d domains=%s out=%s" % (len(entries), ",".join(sorted({e["domain"] for e in entries})), out))

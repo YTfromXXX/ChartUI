@@ -1,0 +1,193 @@
+{
+ "format": "item-bank/1",
+ "instrument": "DEMO bank, original items written for tests; not a published instrument",
+ "scales": {
+  "openness": {
+   "label": "Openness to unusual ideas"
+  },
+  "order": {
+   "label": "Preference for order"
+  },
+  "sociability": {
+   "label": "Sociability"
+  },
+  "steadiness": {
+   "label": "Emotional steadiness"
+  },
+  "knowledge": {
+   "label": "Quiz accuracy (not IQ)"
+  }
+ },
+ "items": [
+  {
+   "id": "q01",
+   "text": "I enjoy ideas that most people find strange.",
+   "type": "likert",
+   "scale": "openness",
+   "reverse": false,
+   "pair": "q02"
+  },
+  {
+   "id": "q02",
+   "text": "Unusual ideas appeal to me.",
+   "type": "likert",
+   "scale": "openness",
+   "reverse": false,
+   "pair": "q01"
+  },
+  {
+   "id": "q03",
+   "text": "I prefer familiar routines to new experiences.",
+   "type": "likert",
+   "scale": "openness",
+   "reverse": true
+  },
+  {
+   "id": "q04",
+   "text": "I keep my things in a fixed place.",
+   "type": "likert",
+   "scale": "order",
+   "reverse": false,
+   "pair": "q05"
+  },
+  {
+   "id": "q05",
+   "text": "I like everything to have its own place.",
+   "type": "likert",
+   "scale": "order",
+   "reverse": false,
+   "pair": "q04"
+  },
+  {
+   "id": "q06",
+   "text": "I often leave tasks half done.",
+   "type": "likert",
+   "scale": "order",
+   "reverse": true
+  },
+  {
+   "id": "q07",
+   "text": "I start conversations easily.",
+   "type": "likert",
+   "scale": "sociability",
+   "reverse": false,
+   "pair": "q08"
+  },
+  {
+   "id": "q08",
+   "text": "Meeting new people comes easily to me.",
+   "type": "likert",
+   "scale": "sociability",
+   "reverse": false,
+   "pair": "q07"
+  },
+  {
+   "id": "q09",
+   "text": "I would rather be alone than in a crowd.",
+   "type": "likert",
+   "scale": "sociability",
+   "reverse": true
+  },
+  {
+   "id": "q10",
+   "text": "I stay calm when plans change suddenly.",
+   "type": "likert",
+   "scale": "steadiness",
+   "reverse": false,
+   "pair": "q11"
+  },
+  {
+   "id": "q11",
+   "text": "Sudden changes of plan do not upset me.",
+   "type": "likert",
+   "scale": "steadiness",
+   "reverse": false,
+   "pair": "q10"
+  },
+  {
+   "id": "q12",
+   "text": "Small problems make me anxious.",
+   "type": "likert",
+   "scale": "steadiness",
+   "reverse": true
+  },
+  {
+   "id": "q13",
+   "text": "Which is a prime number?",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "4",
+    "9",
+    "11",
+    "15"
+   ],
+   "key": "11"
+  },
+  {
+   "id": "q14",
+   "text": "How many sides does a hexagon have?",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "key": "6"
+  },
+  {
+   "id": "q15",
+   "text": "Which is the largest number?",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "0.5",
+    "0.25",
+    "0.75",
+    "0.6"
+   ],
+   "key": "0.75"
+  },
+  {
+   "id": "q16",
+   "text": "What comes next: 2, 4, 8, 16, ?",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "18",
+    "24",
+    "32",
+    "20"
+   ],
+   "key": "32"
+  },
+  {
+   "id": "q17",
+   "text": "Which word is the odd one out?",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "apple",
+    "pear",
+    "plum",
+    "chair"
+   ],
+   "key": "chair"
+  },
+  {
+   "id": "q18",
+   "text": "3 + 4 x 2 equals",
+   "type": "keyed",
+   "scale": "knowledge",
+   "options": [
+    "14",
+    "11",
+    "10",
+    "9"
+   ],
+   "key": "11"
+  }
+ ]
+}
