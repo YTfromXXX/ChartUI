@@ -89,7 +89,8 @@ def test_nginx_accepts_the_template(tmp_path):
     ssl = tmp_path / "ssl"
     ssl.mkdir()
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(ssl / "privkey.pem"), "-out", str(ssl / "fullchain.pem"), "-days", "1", "-subj", "/CN=cure-api.com"], check=True, capture_output=True)
-    (tmp_path / "h.conf").write_text(NGINX.replace("/etc/ssl/handshake", str(ssl)).replace("/var/log/nginx/handshake_error.log", str(tmp_path / "handshake_error.log")))        # a non-root runner cannot open /var/log/nginx
+    (tmp_path / "h.conf").write_text(NGINX.replace("/etc/ssl/handshake", str(ssl)).replace("/var/log/nginx/handshake_error.log", str(tmp_path / "handshake_error.log"))
+                                      .replace("listen 80;", "listen 18080;").replace("listen 443 ssl http2;", "listen 18443 ssl http2;"))        # a non-root runner can open neither /var/log/nginx nor ports 80/443
     (tmp_path / "nginx.conf").write_text("pid %s/p.pid;\nerror_log %s/e.log;\nevents {}\nhttp { access_log off; include %s/h.conf; }\n" % (tmp_path, tmp_path, tmp_path))
     r = subprocess.run(["nginx", "-t", "-c", str(tmp_path / "nginx.conf")], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
