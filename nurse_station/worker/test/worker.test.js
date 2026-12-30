@@ -5,6 +5,7 @@ import * as lib from "../src/lib.js";
 
 const VECTOR = JSON.parse(readFileSync(new URL("./hmac_vector.json", import.meta.url), "utf8"));
 const KEY = "k".repeat(40);
+const TAGV = JSON.parse(readFileSync(new URL("./dept_tag_vector.json", import.meta.url), "utf8"));
 const enc = (s) => new TextEncoder().encode(s);
 const AR_OK = "Authentication-Results: mx.cloudflare.net; dkim=pass header.d=sender.example; spf=pass smtp.mailfrom=sender.example; dmarc=pass header.from=sender.example";
 
@@ -87,4 +88,24 @@ test("network and upstream failures give fixed statuses without leaking anything
   assert.strictEqual(await lib.handle(mail(base), env, { ...deps(), fetch: async () => { throw new Error("boom " + KEY); } }), "error_network");
   assert.strictEqual(await lib.handle(mail(base), env, deps(500)), "error_upstream");
   assert.strictEqual(await lib.handle(mail(base), env, deps(302)), "error_upstream");               // redirects are not followed or trusted
+});
+
+test("department tag matches the shared vector, carries no address, and is optional", async () => {
+  assert.strictEqual(await lib.deptTag(enc(TAGV.key_utf8), TAGV.address), TAGV.tag);
+  assert.strictEqual(await lib.deptTag(enc(TAGV.key_utf8), TAGV.address.toUpperCase()), TAGV.tag);
+  assert.strictEqual(await lib.deptTag(enc(TAGV.key_utf8), "no-at-sign"), null);
+  assert.strictEqual(await lib.deptTag(enc(TAGV.key_utf8), undefined), null);
+  const m = mail(base); m.to = TAGV.address;
+  const d = deps();
+  assert.strictEqual(await lib.handle(m, { ...env, NURSE_TAG_KEY: TAGV.key_utf8 }, d), "posted");
+  const text = new TextDecoder().decode(d.calls[0].init.body);
+  assert.strictEqual(JSON.parse(text).routing_meta.dept_tag, TAGV.tag);
+  for (const leak of ["vultr", "server-ops", "sig2.online", "@", TAGV.key_utf8]) assert.ok(!text.includes(leak), leak);
+  const d2 = deps(); const m2 = mail(base); m2.to = TAGV.address;
+  assert.strictEqual(await lib.handle(m2, env, d2), "posted");                                       // no tag key set: untagged, still works
+  assert.ok(!("dept_tag" in JSON.parse(new TextDecoder().decode(d2.calls[0].init.body)).routing_meta));
+  const m3 = mail(base);                                                                              // no recipient known: untagged, not an error
+  const d3 = deps(); assert.strictEqual(await lib.handle(m3, { ...env, NURSE_TAG_KEY: TAGV.key_utf8 }, d3), "posted");
+  assert.ok(!("dept_tag" in JSON.parse(new TextDecoder().decode(d3.calls[0].init.body)).routing_meta));
+  for (const k of ["short", "", 5, null]) { const d4 = deps(); assert.strictEqual(await lib.handle(mail(base), { ...env, NURSE_TAG_KEY: k }, d4), "error_config"); assert.strictEqual(d4.calls.length, 0); }
 });

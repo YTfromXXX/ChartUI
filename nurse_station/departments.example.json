@@ -1,13 +1,129 @@
 {
   "format": "nurse-departments/1",
   "note": "DEMO registry. Engines: luna-6 (offline, no key), candy (optional provider route with luna-6 fallback) or external (a model you run yourself; give it a plain label). `traits` are only what YOU have observed and stay marked unverified; nothing here states what any vendor model can or cannot do.",
-  "areas": ["cloud", "study"],
+  "areas": [
+    "cloud",
+    "study"
+  ],
   "departments": [
-    {"area": "cloud", "department": "flare", "function": "nurse-station",
-     "persona": {"id": "flare_nurse", "engine": "luna-6", "memory": {"scope": "local-hash-chain", "stores_text": false}, "understanding": ["dns", "mail routing", "door states"], "traits": []}},
-    {"area": "cloud", "department": "hot_info", "function": "access",
-     "persona": {"id": "hot_access", "engine": "candy", "memory": {"scope": "session-only", "stores_text": false}, "understanding": ["book rack", "channels"], "traits": []}},
-    {"area": "study", "department": "labs", "function": "forms",
-     "persona": {"id": "labs_intake", "engine": "external", "llm": "my own model A", "memory": {"scope": "none"}, "understanding": ["questionnaires"], "traits": [] }, "domains": ["online"]}
+    {
+      "area": "cloud",
+      "department": "flare",
+      "function": "nurse-station",
+      "persona": {
+        "id": "flare_nurse",
+        "engine": "luna-6",
+        "memory": {
+          "scope": "local-hash-chain",
+          "stores_text": false
+        },
+        "understanding": [
+          "dns",
+          "mail routing",
+          "door states"
+        ],
+        "traits": []
+      },
+      "charge": [
+        "dns",
+        "mail routing",
+        "workers"
+      ]
+    },
+    {
+      "area": "cloud",
+      "department": "hot_info",
+      "function": "access",
+      "persona": {
+        "id": "hot_access",
+        "engine": "candy",
+        "memory": {
+          "scope": "session-only",
+          "stores_text": false
+        },
+        "understanding": [
+          "book rack",
+          "channels"
+        ],
+        "traits": []
+      },
+      "charge": [
+        "book rack",
+        "channels"
+      ]
+    },
+    {
+      "area": "study",
+      "department": "labs",
+      "function": "forms",
+      "persona": {
+        "id": "labs_intake",
+        "engine": "external",
+        "llm": "my own model A",
+        "memory": {
+          "scope": "none"
+        },
+        "understanding": [
+          "questionnaires"
+        ],
+        "traits": []
+      },
+      "domains": [
+        "online"
+      ],
+      "charge": [
+        "questionnaires"
+      ]
+    },
+    {
+      "area": "cloud",
+      "department": "vultr",
+      "function": "server-ops",
+      "charge": [
+        "vultr servers",
+        "firewall",
+        "backups",
+        "tls proxy"
+      ],
+      "persona": {
+        "id": "vultr_ops",
+        "engine": "luna-6",
+        "memory": {
+          "scope": "local-hash-chain",
+          "stores_text": false
+        },
+        "understanding": [
+          "vps",
+          "ssh",
+          "firewall",
+          "snapshots"
+        ],
+        "traits": []
+      }
+    },
+    {
+      "area": "cloud",
+      "department": "apollo",
+      "function": "graph-server",
+      "charge": [
+        "apollo server",
+        "schema merge",
+        "gateway limits"
+      ],
+      "persona": {
+        "id": "apollo_graph",
+        "engine": "luna-6",
+        "memory": {
+          "scope": "session-only",
+          "stores_text": false
+        },
+        "understanding": [
+          "graphql",
+          "schema",
+          "gateway"
+        ],
+        "traits": []
+      }
+    }
   ]
 }

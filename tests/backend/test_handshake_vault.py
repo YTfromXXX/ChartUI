@@ -30,7 +30,7 @@ def check(p, store, now=NOW):
 
 def test_a_valid_handshake_is_accepted_and_stays_provisional(store):
     r = check(payload(), store)
-    assert r == {"accepted": True, "decision": "ACCEPT", "route": "provisional", "reasons": [], "loopGuardTriggered": False, "isProvisional": True}
+    assert r == {"accepted": True, "decision": "ACCEPT", "route": "provisional", "reasons": [], "loopGuardTriggered": False, "isProvisional": True, "department": None}
     assert payload()["timestamp_utc"] == "2026-12-26T05:00:00Z"
 
 
@@ -206,6 +206,7 @@ def test_contract_template_and_rules_match_the_code(store):
     assert check(t, store)["accepted"] is False                                     # the placeholders are rejected on purpose
     filled = copy.deepcopy(t)
     filled["nonce"] = "filled-nonce-0123456789"
+    filled["routing_meta"].pop("dept_tag")                                          # optional; the template shows the slot with a placeholder
     filled["mail_digest"]["raw_message_hash"] = "0" * 64
     assert check(filled, store, now=NOW)["accepted"] is True                       # filled in, the template is valid
     r = CONTRACT["rules"]
@@ -223,3 +224,52 @@ def test_the_validator_never_reads_the_environment_or_the_network():
     assert "os.environ" not in fn and "getenv" not in fn and "open(" not in fn
     mods = {n.names[0].name.split(".")[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Import)} | {n.module.split(".")[0] for n in ast.walk(ast.parse(src)) if isinstance(n, ast.ImportFrom)}
     assert mods <= {"datetime", "hashlib", "hmac", "json", "math", "os", "pathlib", "re", "python_vm_api"}, mods
+
+
+# ---- department tags -----------------------------------------------------------------------------------------------------
+TAGV = json.loads((ROOT / "schema/JSON/dept_tag_vector.json").read_text())
+
+
+def test_the_shared_tag_vector_and_tag_rules():
+    key = TAGV["key_utf8"].encode()
+    assert cb.dept_tag(key, TAGV["address"]) == TAGV["tag"] == cb.dept_tag(key, TAGV["address"].upper())          # case-insensitive recipient
+    assert cb.dept_tag(key, "cloud-flare-nurse-station@sig2.online") != TAGV["tag"]
+    assert cb.dept_tag(b"another-key-another-key-another-key!", TAGV["address"]) != TAGV["tag"]
+    for bad in ((b"short", "a@b.c"), (key, "no-at-sign"), (key, "a@b@c"), (key, 5), ("str-key", "a@b.c")):
+        with pytest.raises(ValueError):
+            cb.dept_tag(*bad)
+    assert "TEST VECTOR ONLY" in TAGV["note"]
+
+
+def with_tag(tag, nonce="tag-nonce-000000000001"):
+    return cb.build_handshake(b"m", "cert_20261226_001", nonce, now=NOW, dept_tag=tag)
+
+
+def test_a_known_tag_names_the_department_and_the_address_is_not_in_the_payload(store):
+    tag = cb.dept_tag(TAGV["key_utf8"].encode(), TAGV["address"])
+    p = with_tag(tag)
+    r = check_dir(p, store, {tag: "cloud-vultr-server-ops"})
+    assert r["accepted"] is True and r["department"] == "cloud-vultr-server-ops" and r["isProvisional"] is True
+    assert "@" not in json.dumps(p) and "vultr" not in json.dumps(p)
+
+
+def check_dir(p, store, departments):
+    return cb.validate_handshake_vault(p, store, now=NOW, departments=departments)
+
+
+def test_unknown_tag_is_refused_without_burning_the_nonce_and_no_tag_is_allowed(store):
+    known = "0123456789abcdef"
+    r = check_dir(with_tag("fedcba9876543210"), store, {known: "cloud-x-y"})
+    assert r["accepted"] is False and r["reasons"] == ["unknown_dept_tag"] and r["department"] is None
+    assert check_dir(with_tag(known), store, {known: "cloud-x-y"})["accepted"] is True                    # same nonce: it was not consumed by the refusal
+    r = check_dir(with_tag(None, "no-tag-nonce-00000001"), store, {known: "cloud-x-y"})
+    assert r["accepted"] is True and r["department"] is None                                             # a generic message without a tag is fine
+    assert check_dir(with_tag("fedcba9876543210", "free-tag-nonce-0000001"), store, None)["accepted"] is True    # no directory given: any well-formed tag passes
+
+
+@pytest.mark.parametrize("bad", ["", "ABCDEF0123456789", "0123456789abcde", "0123456789abcdef0", "0123456789abcdeg", "a@b.c", None, 5, "0123456789abcde "])
+def test_malformed_tags_are_refused(store, bad):
+    p = payload()
+    p["routing_meta"]["dept_tag"] = bad
+    r = check(p, store)
+    assert r["accepted"] is False and "bad_dept_tag" in r["reasons"]

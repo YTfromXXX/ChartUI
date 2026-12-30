@@ -54,18 +54,24 @@ async function hmacHex(keyBytes, bodyBytes) {
   return hex(await crypto.subtle.sign("HMAC", k, bodyBytes));
 }
 
+/** Pseudonymous department tag: first 16 hex of HMAC-SHA256(tagKey, "dept-tag/1\n" + lower-case recipient). The address itself never leaves; the key is not the request key. */
+async function deptTag(keyBytes, address) {
+  if (typeof address !== "string" || address.split("@").length !== 2) return null;
+  return (await hmacHex(keyBytes, new TextEncoder().encode("dept-tag/1\n" + address.toLowerCase()))).slice(0, 16);
+}
+
 function certId(now, hash) {
   const d = new Date(now * 1000).toISOString().slice(0, 10).replace(/-/g, "");
   return "cert_" + d + "_" + String(parseInt(hash.slice(0, 6), 16) % 1000).padStart(3, "0");
 }
 
 /** cure-handshake/v1 body: the hash of the raw message and nothing else about it. */
-async function buildPayload(raw, now, rand) {
+async function buildPayload(raw, now, rand, tag = null) {
   const hash = await sha256Hex(raw);
   return {
     schema: "cure-handshake/v1", direction: "oracle_to_vm_vault", cert_id: certId(now, hash), nonce: b64url(rand(24)),
     timestamp_utc: new Date(now * 1000).toISOString().replace(/\.\d{3}Z$/, "Z"),
-    routing_meta: { area: "sig2", code_namespace: "COMMUNICATE", pairing_driver: "env:GEMINI_FLASH_API_KEY", botanical_set: "default" },
+    routing_meta: { area: "sig2", code_namespace: "COMMUNICATE", pairing_driver: "env:GEMINI_FLASH_API_KEY", botanical_set: "default", ...(tag ? { dept_tag: tag } : {}) },
     rack_binding: { subgraph: "apollo_book_rack", allowed_color_letters: ["S", "R", "B", "P"], default_channel_id: 1, fallback_mode: "luna-6" },
     mail_digest: { algo: "sha256", raw_message_hash: hash, route_type: "prompt_cure_api" },
     guardrails: { popkivy_mod_range: [0.9, 1.07], loop_guard: true, allow_raw_secrets: false, is_provisional: true },
@@ -87,7 +93,12 @@ async function handle(message, env, deps) {
   let url;
   try { url = endpoint(env.HANDSHAKE_URL); } catch { return "error_config"; }
   if (typeof env.HANDSHAKE_HMAC_KEY !== "string" || env.HANDSHAKE_HMAC_KEY.length < 32) return "error_config";
-  const body = new TextEncoder().encode(JSON.stringify(await buildPayload(raw, deps.now(), deps.rand)));
+  let tag = null;
+  if (env.NURSE_TAG_KEY !== undefined) {                                   // optional: tell departments apart without sending any address
+    if (typeof env.NURSE_TAG_KEY !== "string" || env.NURSE_TAG_KEY.length < 32) return "error_config";
+    tag = await deptTag(new TextEncoder().encode(env.NURSE_TAG_KEY), message.to);
+  }
+  const body = new TextEncoder().encode(JSON.stringify(await buildPayload(raw, deps.now(), deps.rand, tag)));
   const sig = await hmacHex(new TextEncoder().encode(env.HANDSHAKE_HMAC_KEY), body);
   let res;
   try {
@@ -96,4 +107,4 @@ async function handle(message, env, deps) {
   return res.status >= 200 && res.status < 300 ? "posted" : "error_upstream";
 }
 
-export { MAX_RAW_BYTES, TRUSTED_AUTHSERV, ALLOWED_HOSTS, REJECT, topHeaders, authResults, passes, sha256Hex, hmacHex, buildPayload, endpoint, handle, readCapped };
+export { deptTag, MAX_RAW_BYTES, TRUSTED_AUTHSERV, ALLOWED_HOSTS, REJECT, topHeaders, authResults, passes, sha256Hex, hmacHex, buildPayload, endpoint, handle, readCapped };

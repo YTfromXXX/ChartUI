@@ -1,0 +1,6 @@
+{
+ "note": "TEST VECTOR ONLY. The key is public and protects nothing. tag = first 16 hex of HMAC-SHA256(key, 'dept-tag/1\\n' + lower-case recipient address).",
+ "key_utf8": "dept-tag-test-key-not-secret-0123456789",
+ "address": "cloud-vultr-server-ops@sig2.online",
+ "tag": "2778c6a3b497b79c"
+}

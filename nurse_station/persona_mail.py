@@ -13,7 +13,10 @@ person's name and never an e-mail address. Output goes to a git-ignored folder b
 (published addresses collect spam and phishing).
 """
 import argparse
+import hashlib
+import hmac
 import json
+import os
 import pathlib
 import re
 import sys
@@ -136,15 +139,36 @@ def from_registry(reg):
         if d.get("local", local) != local:
             raise PersonaError("`local` does not equal area-department-function")
         persona = check_persona(d.get("persona"))
+        charge = d.get("charge", [])
+        if not (isinstance(charge, list) and len(charge) <= 6 and all(isinstance(t, str) and TAG.match(t) for t in charge)):
+            raise PersonaError("charge must be at most 6 short plain tags (what the department is responsible for)")
         for t in d.get("domains", ["online", "com"]):
             dom = domain_for(t)
             addr = "%s@%s" % (local, dom)
             if addr in seen:
                 raise PersonaError("duplicate address in the registry")
             seen.add(addr)
-            out.append({"address": addr, "local": local, "domain": dom, "area": d["area"], "department": d["department"], "function": d["function"], "persona": persona})
+            out.append({"address": addr, "local": local, "domain": dom, "area": d["area"], "department": d["department"], "function": d["function"], "charge": list(charge), "persona": persona})
             if len(out) > MAX_ADDRESSES:
                 raise PersonaError("more than %d addresses requested" % MAX_ADDRESSES)
+    return out
+
+
+def dept_tag(key, address):
+    """First 16 hex of HMAC-SHA256(key, 'dept-tag/1\\n' + lower-case address): the same tag the mail Worker computes. `key` is bytes, at least 32."""
+    if not isinstance(key, (bytes, bytearray)) or len(key) < 32 or not isinstance(address, str) or address.count("@") != 1:
+        raise PersonaError("tag key must be at least 32 bytes and address must be one address")
+    return hmac.new(bytes(key), b"dept-tag/1\n" + address.lower().encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+
+def tag_directory(entries, key):
+    """{tag: {department, domain}} for the server. Contains local parts, so it is private like the directory; the key itself is never written."""
+    out = {}
+    for e in entries:
+        t = dept_tag(key, e["address"])
+        if t in out:
+            raise PersonaError("two addresses share a tag (change the key)")
+        out[t] = {"department": e["local"], "domain": e["domain"]}
     return out
 
 
@@ -160,6 +184,7 @@ def main(argv=None):
     ap.add_argument("--prefixes", default="a", help="comma-separated prefixes (the free string before g-s)")
     ap.add_argument("--tlds", default="online,com")
     ap.add_argument("--out", default=str(ROOT / "chartui_local/nurse"))
+    ap.add_argument("--tag-key-env", default="NURSE_TAG_KEY", help="name of the environment variable holding the tag key (>= 32 characters)")
     a = ap.parse_args(argv)
     try:
         if bool(a.personas) == bool(a.registry):
@@ -179,6 +204,13 @@ def main(argv=None):
     (out / "nurse_aliases.json").write_text(json.dumps(manifest(entries), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     if a.registry:
         (out / "persona_directory.json").write_text(json.dumps({"format": "nurse-directory/1", "isProvisional": True, "entries": entries}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    key = os.environ.get(a.tag_key_env, "").encode("utf-8")
+    if a.registry and key:
+        try:
+            (out / "dept_tags.json").write_text(json.dumps({"format": "nurse-dept-tags/1", "isProvisional": True, "tags": tag_directory(entries, key)}, indent=1) + "\n", encoding="utf-8")
+        except PersonaError as e:
+            print("persona_mail: %s" % e, file=sys.stderr)
+            return 2
     for d, rs in rules(entries).items():
         (out / ("cloudflare_rules_%s.json" % d)).write_text(json.dumps(rs, indent=1) + "\n", encoding="utf-8")
     print("[nurse] addresses=%d domains=%s out=%s" % (len(entries), ",".join(sorted({e["domain"] for e in entries})), out))

@@ -107,14 +107,15 @@ _RULES = json.loads(HANDSHAKE_FILE.read_text(encoding="utf-8"))["rules"]
 MAX_AGE_S, MAX_FUTURE_S = _RULES["max_age_seconds"], _RULES["max_future_seconds"]
 POPKIVY_LO, POPKIVY_HI = _RULES["popkivy_mod_bounds"]
 MIN_NONCE_TTL_S = _RULES["nonce_ttl_must_be_at_least_seconds"]
-_RX = {k: re.compile(_RULES[k]) for k in ("cert_id_pattern", "nonce_pattern", "pairing_driver_pattern", "botanical_set_pattern")}
+_RX = {k: re.compile(_RULES[k]) for k in ("cert_id_pattern", "nonce_pattern", "pairing_driver_pattern", "botanical_set_pattern", "dept_tag_pattern")}
+_OPTIONAL = {"popkivy_mod", "dept_tag"}
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 # strings that look like a credential or a mail address anywhere in the payload
 _SECRETISH = re.compile(r"(@|sk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{16,}|hf_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|-----BEGIN|Bearer\s+\S{8,}|[A-Za-z0-9+/_=-]{40,})")
 _KEYISH = re.compile(r"(sk-[A-Za-z0-9]{8,}|AIza[0-9A-Za-z_-]{16,}|hf_[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{16,}|-----BEGIN|Bearer)")
 _EXEMPT = {("mail_digest", "raw_message_hash"), ("nonce",)}            # long random tokens by design: they get their own strict pattern, plus the key-shape check below
 _KEYS = {"": {"schema", "direction", "cert_id", "nonce", "timestamp_utc", "routing_meta", "rack_binding", "mail_digest", "guardrails"},
-         "routing_meta": {"area", "code_namespace", "pairing_driver", "botanical_set"},
+         "routing_meta": {"area", "code_namespace", "pairing_driver", "botanical_set", "dept_tag"},
          "rack_binding": {"subgraph", "allowed_color_letters", "default_channel_id", "fallback_mode"},
          "mail_digest": {"algo", "raw_message_hash", "route_type"},
          "guardrails": {"popkivy_mod_range", "popkivy_mod", "loop_guard", "allow_raw_secrets", "is_provisional"}}
@@ -143,10 +144,11 @@ def _num(v):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
-def validate_handshake_vault(payload, nonce_store, now=None):
+def validate_handshake_vault(payload, nonce_store, now=None, departments=None):
     """Validate a cure-handshake/v1 payload and, only if everything else passes, consume its nonce.
 
-    Returns {accepted, decision, route, reasons, loopGuardTriggered, isProvisional}. `reasons` are fixed codes: they never echo any payload value.
+    `departments` (optional) maps dept_tag -> department label; with it, an unknown tag is refused and an accepted result names the department (`department`, else None).
+    Returns {accepted, decision, route, reasons, loopGuardTriggered, isProvisional, department}. `reasons` are fixed codes: they never echo any payload value.
     Out-of-range popkivy parameters trip the loop guard: the request is rejected and the route is the offline luna-6 fallback.
     Raises ValueError only for a misconfigured store (its TTL must outlive the accepted time window), never for a bad payload.
     """
@@ -159,7 +161,7 @@ def validate_handshake_vault(payload, nonce_store, now=None):
         if code not in bad:
             bad.append(code)
 
-    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": bad, "loopGuardTriggered": False, "isProvisional": True}
+    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": bad, "loopGuardTriggered": False, "isProvisional": True, "department": None}
     if not isinstance(payload, dict):
         fail("not_an_object")
         return out
@@ -169,7 +171,7 @@ def validate_handshake_vault(payload, nonce_store, now=None):
         if not isinstance(d, dict):
             fail("missing_or_malformed_" + (path or "root"))
             continue
-        if not set(d) <= allowed or not (allowed - {"popkivy_mod"}) <= set(d):
+        if not set(d) <= allowed or not (allowed - _OPTIONAL) <= set(d):
             fail("unexpected_or_missing_keys_in_" + (path or "root"))
     if bad:
         return out
@@ -196,6 +198,11 @@ def validate_handshake_vault(payload, nonce_store, now=None):
     rm = payload["routing_meta"]
     if rm["area"] not in _RULES["areas"] or rm["code_namespace"] not in _RULES["code_namespaces"]:
         fail("bad_routing_meta")
+    tag = rm.get("dept_tag")
+    if "dept_tag" in rm and (not isinstance(tag, str) or not _RX["dept_tag_pattern"].match(tag)):
+        fail("bad_dept_tag")
+    elif tag is not None and departments is not None and tag not in departments:
+        fail("unknown_dept_tag")
     if not isinstance(rm["pairing_driver"], str) or not _RX["pairing_driver_pattern"].match(rm["pairing_driver"]):
         fail("pairing_driver_must_name_an_env_variable")
     if not isinstance(rm["botanical_set"], str) or not _RX["botanical_set_pattern"].match(rm["botanical_set"]):
@@ -240,15 +247,18 @@ def validate_handshake_vault(payload, nonce_store, now=None):
     if not nonce_store.check_and_record(payload["nonce"], t_now):
         fail("nonce_replay")
         return out
-    out.update(accepted=True, decision="ACCEPT", route="provisional")
+    out.update(accepted=True, decision="ACCEPT", route="provisional", department=(departments or {}).get(tag) if tag is not None else None)
     return out
 
 
-def build_handshake(message, cert_id, nonce, now=None, channel_id=1, botanical_set="default"):
+def build_handshake(message, cert_id, nonce, now=None, channel_id=1, botanical_set="default", dept_tag=None):
     """A valid payload for tests and callers: the digest is the sha256 of `message` (bytes), which itself is never included."""
     t = datetime.datetime.now(datetime.timezone.utc) if now is None else datetime.datetime.fromtimestamp(float(now), datetime.timezone.utc)
+    routing = {"area": "sig2", "code_namespace": "COMMUNICATE", "pairing_driver": "env:GEMINI_FLASH_API_KEY", "botanical_set": botanical_set}
+    if dept_tag is not None:
+        routing["dept_tag"] = dept_tag
     return {"schema": "cure-handshake/v1", "direction": "oracle_to_vm_vault", "cert_id": cert_id, "nonce": nonce, "timestamp_utc": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "routing_meta": {"area": "sig2", "code_namespace": "COMMUNICATE", "pairing_driver": "env:GEMINI_FLASH_API_KEY", "botanical_set": botanical_set},
+            "routing_meta": routing,
             "rack_binding": {"subgraph": "apollo_book_rack", "allowed_color_letters": list(schema_color_letters()), "default_channel_id": channel_id, "fallback_mode": "luna-6"},
             "mail_digest": {"algo": "sha256", "raw_message_hash": hashlib.sha256(message).hexdigest(), "route_type": "prompt_cure_api"},
             "guardrails": {"popkivy_mod_range": [POPKIVY_LO, POPKIVY_HI], "loop_guard": True, "allow_raw_secrets": False, "is_provisional": True}}
@@ -268,9 +278,16 @@ def verify_worker_signature(body, signature_hex, key):
     return hmac.compare_digest(hmac.new(bytes(key), bytes(body), hashlib.sha256).hexdigest(), signature_hex)
 
 
-def handle_worker_request(body, signature_hex, key, nonce_store, now=None):
+def dept_tag(key, address):
+    """The pseudonymous department tag of a recipient: first 16 hex of HMAC-SHA256(key, 'dept-tag/1\\n' + lower-case address). `key` is bytes from the server's secret store."""
+    if not isinstance(key, (bytes, bytearray)) or len(key) < 32 or not isinstance(address, str) or address.count("@") != 1:
+        raise ValueError("tag key must be at least 32 bytes and address must be one address")
+    return hmac.new(bytes(key), b"dept-tag/1\n" + address.lower().encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+
+
+def handle_worker_request(body, signature_hex, key, nonce_store, now=None, departments=None):
     """Authenticate the mail worker, then run the handshake validation. A request that fails authentication is refused BEFORE its body is parsed or any nonce is touched."""
-    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": [], "loopGuardTriggered": False, "isProvisional": True}
+    out = {"accepted": False, "decision": "REJECT", "route": "none", "reasons": [], "loopGuardTriggered": False, "isProvisional": True, "department": None}
     if not isinstance(body, (bytes, bytearray)) or len(body) > MAX_REQUEST_BYTES:
         out["reasons"].append("request_too_large")
         return out
@@ -282,4 +299,4 @@ def handle_worker_request(body, signature_hex, key, nonce_store, now=None):
     except (UnicodeDecodeError, ValueError):
         out["reasons"].append("not_json")
         return out
-    return validate_handshake_vault(payload, nonce_store, now=now)
+    return validate_handshake_vault(payload, nonce_store, now=now, departments=departments)

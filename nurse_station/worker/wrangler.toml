@@ -1,4 +1,6 @@
-# Not deployed from here. No account id, no secret. The HMAC key is a Worker secret you set yourself:  wrangler secret put HANDSHAKE_HMAC_KEY
+# Not deployed from here. No account id, no secret. Two Worker secrets you set yourself:
+#   wrangler secret put HANDSHAKE_HMAC_KEY   (request signing key, >= 32 characters)
+#   wrangler secret put NURSE_TAG_KEY        (optional, >= 32 characters, a DIFFERENT value: makes the keyed department tag)
 name = "mail-pairing"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

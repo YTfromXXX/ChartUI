@@ -27,7 +27,9 @@ def test_the_two_example_addresses_are_built_from_their_parts():
     assert pm.department_local("cloud", "hot_info", "access") == "cloud-hot_info-access"
     e = pm.from_registry(REG)
     addrs = {x["address"] for x in e}
-    assert {"cloud-flare-nurse-station@sig2.online", "cloud-flare-nurse-station@cure-api.com", "cloud-hot_info-access@sig2.online", "cloud-hot_info-access@cure-api.com", "study-labs-forms@sig2.online"} == addrs
+    assert {"cloud-flare-nurse-station@sig2.online", "cloud-flare-nurse-station@cure-api.com", "cloud-hot_info-access@sig2.online", "cloud-hot_info-access@cure-api.com", "study-labs-forms@sig2.online"} <= addrs
+    assert {"cloud-vultr-server-ops@sig2.online", "cloud-vultr-server-ops@cure-api.com", "cloud-apollo-graph-server@sig2.online", "cloud-apollo-graph-server@cure-api.com"} <= addrs
+    assert len(addrs) == 9
     assert all(x["address"].count("@") == 1 and len(x["local"]) <= 64 for x in e)
 
 
@@ -80,9 +82,9 @@ def test_traits_stay_unverified_and_no_vendor_claims_are_made():
 
 def test_cli_department_mode(tmp_path):
     r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path)], capture_output=True, text=True)
-    assert r.returncode == 0 and "[nurse] addresses=5" in r.stdout
+    assert r.returncode == 0 and "[nurse] addresses=9" in r.stdout
     d = json.loads((tmp_path / "persona_directory.json").read_text())
-    assert d["isProvisional"] is True and len(d["entries"]) == 5
+    assert d["isProvisional"] is True and len(d["entries"]) == 9
     rules = json.loads((tmp_path / "cloudflare_rules_sig2.online.json").read_text())
     assert all(x["actions"] == [{"type": "worker", "value": ["mail-pairing"]}] for x in rules)
     both = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--personas", "x.json", "--out", str(tmp_path / "o2")], capture_output=True)
@@ -196,3 +198,51 @@ def test_the_module_is_offline_and_says_what_it_is_not():
         assert bad not in src, bad
     for needed in ("not a diagnosis", "not an IQ", "not reproduced", "git-ignored"):
         assert needed in src, needed
+
+
+# ---- vultr / apollo departments and the pseudonymous tag -----------------------------------------------------------------
+TAGV = json.loads((NS / "worker/test/dept_tag_vector.json").read_text())
+
+
+def test_vultr_and_apollo_departments_exist_with_their_charge():
+    by = {(e["department"], e["domain"]): e for e in pm.from_registry(REG)}
+    v, a = by[("vultr", "sig2.online")], by[("apollo", "cure-api.com")]
+    assert v["local"] == "cloud-vultr-server-ops" and "vultr servers" in v["charge"] and "firewall" in v["charge"]
+    assert a["local"] == "cloud-apollo-graph-server" and "apollo server" in a["charge"]
+    assert v["persona"]["engine"] == a["persona"]["engine"] == "luna-6" and v["persona"]["traitsVerified"] is False
+    for name in ("vultr", "apollo"):
+        t = (NS / "departments" / (name + ".md")).read_text()
+        assert "nothing is provisioned" in t or "No Apollo Server" in t
+
+
+@pytest.mark.parametrize("charge", ["x", ["x"] * 7, [5], ["bad@tag"], ["Upper"]])
+def test_bad_charge_is_refused(charge):
+    r = copy.deepcopy(REG)
+    r["departments"][0]["charge"] = charge
+    with pytest.raises(pm.PersonaError):
+        pm.from_registry(r)
+
+
+def test_tag_matches_the_shared_vector_and_is_keyed():
+    key = TAGV["key_utf8"].encode()
+    assert pm.dept_tag(key, TAGV["address"]) == TAGV["tag"] == pm.dept_tag(key, TAGV["address"].upper())
+    assert pm.dept_tag(b"x" * 40, TAGV["address"]) != TAGV["tag"]
+    for bad in ((b"short", "a@b.c"), (key, "noat"), (key, "a@b@c"), ("str", "a@b.c")):
+        with pytest.raises(pm.PersonaError):
+            pm.dept_tag(*bad)
+
+
+def test_tag_directory_is_unique_and_hides_the_key(tmp_path):
+    key = b"k" * 40
+    d = pm.tag_directory(pm.from_registry(REG), key)
+    assert len(d) == 9 and all(len(t) == 16 for t in d)
+    assert {v["department"] for v in d.values()} >= {"cloud-vultr-server-ops", "cloud-apollo-graph-server"}
+    env = {"PATH": "/usr/bin:/bin", "NURSE_TAG_KEY": key.decode()}
+    r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path)], capture_output=True, text=True, env=env)
+    assert r.returncode == 0
+    text = "".join(f.read_text() for f in tmp_path.iterdir()) + r.stdout + r.stderr
+    assert "k" * 40 not in text and json.loads((tmp_path / "dept_tags.json").read_text())["tags"] == d
+    r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path / "nokey")], capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+    assert r.returncode == 0 and not (tmp_path / "nokey/dept_tags.json").exists()
+    r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path / "short")], capture_output=True, text=True, env={"PATH": "/usr/bin:/bin", "NURSE_TAG_KEY": "short"})
+    assert r.returncode == 2 and "at least 32" in r.stderr and not (tmp_path / "short/dept_tags.json").exists()            # a too-short key is refused loudly, never used
