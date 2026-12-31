@@ -726,6 +726,270 @@ export const LOUNGE = {
   "stopLabel": "休む"
  }
 };
+export const STAGE = {
+ "format": "paper-stage/1",
+ "isProvisional": true,
+ "working_title": "ヴェネチアン・ソリティア・コード(仮)",
+ "note": "A framework for narrating a literary paper over changing backdrops. The story is FICTION: gemRed and gemBlue are invented girls, and the 'what if' of a disturbed grave is a narrative device, not an event about any real person. Titian, Klimt and Warhol appear only as SUBJECTS of the study and never speak; every historical statement is listed as a claim to check and starts UNVERIFIED. Backdrops are drawn in code; no film still, character or text from any film was used. No operational detail of any illicit act is given.",
+ "voice": {
+  "narrator": "luna6",
+  "style": [
+   "Eco: a library as a labyrinth; signs are read, then re-read",
+   "Brown: short sections, each ending on a question",
+   "both are style notes only; no passage of either author is used"
+  ],
+  "stop": "休む"
+ },
+ "characters": {
+  "luna6": {
+   "name": "ルナ6",
+   "gem": "gemBlue",
+   "spin": "aqua",
+   "role": "narrator",
+   "fictional": true
+  },
+  "red": {
+   "name": "紅",
+   "gem": "gemRed",
+   "role": "a girl whose mother's grave was disturbed by people who study bodies (imagined)",
+   "fictional": true
+  },
+  "blue": {
+   "name": "碧",
+   "gem": "gemBlue",
+   "role": "a relative's daughter, from the family of the one who dug (imagined)",
+   "fictional": true
+  },
+  "guest": {
+   "name": "客人",
+   "gem": null,
+   "role": "an invented reader of Eastern and Orient traditions",
+   "fictional": true
+  }
+ },
+ "backdrops": {
+  "canal_morning": {
+   "label": "運河の朝",
+   "palette": {
+    "sky": "#7DB7F2",
+    "wall": "#C9A27A",
+    "wall2": "#B98866",
+    "water": "#2F7A3E",
+    "accent": "#2E6BE6"
+   },
+   "kind": "canal"
+  },
+  "workshop_court": {
+   "label": "工房の中庭",
+   "palette": {
+    "sky": "#BFD9F2",
+    "wall": "#C96F4A",
+    "wall2": "#E3B98F",
+    "water": "#2E6B4F",
+    "accent": "#D7263D"
+   },
+   "kind": "canal"
+  },
+  "archive_hall": {
+   "label": "書庫の回廊",
+   "palette": {
+    "sky": "#0B3A47",
+    "wall": "#3A5B66",
+    "wall2": "#5FD0E8",
+    "water": "#10303A",
+    "accent": "#B08D3C"
+   },
+   "kind": "hall"
+  },
+  "lagoon_night": {
+   "label": "夜のラグーン",
+   "palette": {
+    "sky": "#0E1B3D",
+    "wall": "#26345F",
+    "wall2": "#3E4F86",
+    "water": "#0A1530",
+    "accent": "#E8E3C8"
+   },
+   "kind": "night"
+  },
+  "card_table": {
+   "label": "札の卓",
+   "palette": {
+    "sky": "#0F3B2B",
+    "wall": "#145A3F",
+    "wall2": "#1C7A55",
+    "water": "#0F3B2B",
+    "accent": "#F2EBD3"
+   },
+   "kind": "table"
+  }
+ },
+ "transition": {
+  "kind": "crossfade",
+  "durationMs": 600,
+  "reducedMotion": "cut"
+ },
+ "acts": [
+  {
+   "id": "ki",
+   "label": "起: 札の路地",
+   "backdrop": "canal_morning",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "ジェネシス・メッシュの論文は、台帳を閉じました。"
+    },
+    {
+     "who": "luna6",
+     "text": "次は文学の番です。舞台は、水と札の都、ヴェネチア。"
+    },
+    {
+     "who": "luna6",
+     "text": "一枚の札は、誰の手を渡って、ここへ来たのでしょう。"
+    }
+   ],
+   "claims": [
+    "c_cards_venice"
+   ]
+  },
+  {
+   "id": "sho",
+   "label": "承: 工房の絵と金",
+   "backdrop": "workshop_court",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "工房では、絵は一人の手ではなく、連なる手で生まれました。"
+    },
+    {
+     "who": "luna6",
+     "text": "金箔の象徴と、繰り返す複製。二つの眼で、その連鎖を読みます。"
+    },
+    {
+     "who": "luna6",
+     "text": "同じ図が増えるとき、増えるのは何でしょう。"
+    }
+   ],
+   "claims": [
+    "c_workshop_chain",
+    "c_klimt_symbolism",
+    "c_warhol_serial"
+   ]
+  },
+  {
+   "id": "ten",
+   "label": "転: 紅と碧",
+   "backdrop": "archive_hall",
+   "lines": [
+    {
+     "who": "red",
+     "text": "母の眠る場所が、知るために開かれた。そう想像する夜があります。"
+    },
+    {
+     "who": "blue",
+     "text": "私は、開けた側の家に生まれました。何も知らないままで。"
+    },
+    {
+     "who": "luna6",
+     "text": "現実が誤って動いた。二人は、同じ書庫で出会います。"
+    },
+    {
+     "who": "guest",
+     "text": "同じ体も、見る流儀が違えば、別の絵になります。比べてみましょう。"
+    }
+   ],
+   "claims": [
+    "c_eastern_views"
+   ]
+  },
+  {
+   "id": "ketsu",
+   "label": "結: 札を並べる",
+   "backdrop": "card_table",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "札は、出どころの分かるものから、順に並べます。"
+    },
+    {
+     "who": "red",
+     "text": "名前を呼べるものだけ、場に置きましょう。"
+    },
+    {
+     "who": "blue",
+     "text": "分からないものは、脇に寄せて、待ちます。"
+    },
+    {
+     "who": "luna6",
+     "text": "今夜はここまで。続きは、また明日。"
+    }
+   ],
+   "claims": [
+    "c_solitaire_history"
+   ]
+  }
+ ],
+ "claims": {
+  "c_cards_venice": {
+   "text": "Playing cards were made and regulated in Venice in the 15th century (commonly cited: a state measure of 1441 on the card trade).",
+   "status": "unchecked",
+   "need": "opened primary or scholarly source"
+  },
+  "c_workshop_chain": {
+   "text": "Renaissance Venetian workshops produced work through chains of hands (design, drawing, cutting, printing).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_klimt_symbolism": {
+   "text": "Klimt's gold-leaf work belongs to Symbolism and the Vienna Secession; the owner reads it through feminist culture (an interpretation, not a fact).",
+   "status": "unchecked",
+   "need": "opened source; keep interpretation labelled"
+  },
+  "c_warhol_serial": {
+   "text": "Warhol's serial reproduction comments on mass production and the art industry; the owner reads it also through Black culture (an interpretation to be checked and handled with care).",
+   "status": "unchecked",
+   "need": "opened source; keep interpretation labelled"
+  },
+  "c_eastern_views": {
+   "text": "Eastern medical and Orient cultural traditions describe the body in different frameworks from anatomy; stated as description only, never as medical advice.",
+   "status": "unchecked",
+   "need": "opened source; no efficacy claim"
+  },
+  "c_solitaire_history": {
+   "text": "Solitaire (patience) card games became popular in Europe in the 18th century; any link to Venice is a literary device here, not a historical claim.",
+   "status": "unchecked",
+   "need": "opened source"
+  }
+ },
+ "music": {
+  "status": "not_integrated",
+  "candidates": [
+   {
+    "name": "YouTube",
+    "verified": false
+   },
+   {
+    "name": "Spotify",
+    "verified": false
+   },
+   {
+    "name": "Apple Music",
+    "verified": false
+   }
+  ],
+  "rules": [
+   "owner-named candidates; none is integrated",
+   "each provider's terms (background audio, embedding, regions, keys) are read by the owner before any use",
+   "key in page memory or a server secret, never stored",
+   "metadata only; no audio re-hosted"
+  ]
+ },
+ "references": {
+  "mood_only": [
+   "a film's canal-city stills the owner sent (not copied, not stored, not described shot by shot)"
+  ]
+ }
+};
 export const DIRECTORY = {
  "format": "nurse-directory/1",
  "entries": [

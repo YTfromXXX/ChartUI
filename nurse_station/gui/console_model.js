@@ -201,3 +201,81 @@ export function loungeCards(l, title) {
   const t = title === undefined ? l.titleSlot.default : title;
   return l.lounges.map((x) => ({ id: x.id, label: x.label.split("{~}").join(renderTitleCall("{~}", t)), mood: x.mood, genre: x.music.genre, bpm: x.music.bpmRange.join("-"), tasks: x.tasks.map((k) => ({ id: k, label: l.tasks[k].label })) }));
 }
+
+const STAGE_BANNED = ["ポケモン", "サトシ", "ピカチュウ", "ラティ", "pokemon", "pikachu", "satoshi", "latias", "latios", "掘り方", "手順は", "how to dig"];
+const STAGE_SUBJECTS = ["ティツィアーノ", "クリムト", "ウォーホル", "titian", "klimt", "warhol"];
+
+/** Validate paper-stage/1: fiction, no film material, real people only as subjects (never speakers), claims start unchecked, four acts in order, an always-present stop. */
+export function validatePaperStage(p) {
+  if (!p || p.format !== "paper-stage/1" || p.isProvisional !== true) throw new Error("not_a_provisional_stage");
+  if (!/FICTION/.test(p.note) || !/no film still/.test(p.note) || !/never speak/.test(p.note)) throw new Error("note_must_state_fiction_and_limits");
+  for (const [id, c] of Object.entries(p.characters)) {
+    if (c.fictional !== true) throw new Error("character_must_be_fictional");
+    if (c.gem !== null && !Object.prototype.hasOwnProperty.call(GEMS, c.gem)) throw new Error("unknown_gem");
+    if (STAGE_SUBJECTS.some((n) => (id + c.name + c.role).toLowerCase().includes(n.toLowerCase()))) throw new Error("real_person_cannot_be_a_character");
+  }
+  if (p.characters.red.gem !== "gemRed" || p.characters.blue.gem !== "gemBlue" || p.voice.narrator !== "luna6") throw new Error("gem_roles");
+  if (p.transition.durationMs > 800 || p.transition.reducedMotion !== "cut") throw new Error("transition_limits");
+  if (!p.voice.stop) throw new Error("stop_required");
+  const bd = Object.keys(p.backdrops);
+  for (const [id, b] of Object.entries(p.backdrops)) { if (!["canal", "hall", "night", "table"].includes(b.kind) || !/^#[0-9A-Fa-f]{6}$/.test(b.palette.sky)) throw new Error("bad_backdrop"); }
+  if (JSON.stringify(p.acts.map((a) => a.id)) !== JSON.stringify(["ki", "sho", "ten", "ketsu"])) throw new Error("acts_must_be_ki_sho_ten_ketsu");
+  for (const a of p.acts) {
+    if (!bd.includes(a.backdrop)) throw new Error("unknown_backdrop");
+    if (a.lines.length < 1 || a.lines.length > 5) throw new Error("line_count");
+    for (const l of a.lines) {
+      if (!Object.prototype.hasOwnProperty.call(p.characters, l.who)) throw new Error("bad_speaker");
+      if (typeof l.text !== "string" || l.text.length < 1 || l.text.length > 60 || /[<>]/.test(l.text)) throw new Error("bad_line");
+    }
+    for (const c of a.claims) { if (!p.claims[c]) throw new Error("unknown_claim"); }
+  }
+  for (const [id, c] of Object.entries(p.claims)) { if (c.status !== "unchecked" || !c.need) throw new Error("claims_start_unchecked"); }
+  const blob = JSON.stringify(p).toLowerCase();
+  for (const b of STAGE_BANNED) { if (blob.includes(b.toLowerCase())) throw new Error("banned_word"); }
+  if (p.music.status !== "not_integrated" || p.music.candidates.some((c) => c.verified !== false)) throw new Error("music_must_not_be_integrated");
+  if (p.acts.at(-1).lines.at(-1).who !== "luna6") throw new Error("the_story_ends_with_the_narrator_stopping");
+  return true;
+}
+
+export function stageActs(p) {
+  validatePaperStage(p);
+  return p.acts.map((a) => ({ id: a.id, label: a.label, backdrop: a.backdrop, claims: a.claims.map((c) => ({ id: c, status: p.claims[c].status, text: p.claims[c].text })), lines: a.lines.map((l) => ({ who: l.who, name: p.characters[l.who].name, gem: p.characters[l.who].gem, text: l.text })) }));
+}
+
+/** Plain vector shapes for a backdrop, drawn in code (no image, no film material). Deterministic: the same id always gives the same picture. 800x300 viewBox. */
+export function backdropShapes(p, id) {
+  const b = p.backdrops[id];
+  if (!b || typeof id !== "string" || !Object.prototype.hasOwnProperty.call(p.backdrops, id)) throw new Error("unknown_backdrop");
+  const c = b.palette; const S = [];
+  S.push({ tag: "rect", a: { x: 0, y: 0, width: 800, height: 300, fill: c.sky } });
+  if (b.kind === "canal") {
+    for (let i = 0; i < 7; i++) {
+      const x = 20 + i * 112, h = 110 + ((i * 37) % 70), w = 100;
+      S.push({ tag: "rect", a: { x, y: 190 - h, width: w, height: h, fill: i % 2 ? c.wall : c.wall2 } });
+      S.push({ tag: "path", a: { d: "M " + (x + 30) + " " + (190 - h + 50) + " q 20 -34 40 0 v 34 h -40 z", fill: c.accent, "fill-opacity": "0.7" } });
+      S.push({ tag: "rect", a: { x: x + 10, y: 190 - h - 8, width: w - 20, height: 8, fill: c.wall2 } });
+    }
+    S.push({ tag: "rect", a: { x: 0, y: 190, width: 800, height: 110, fill: c.water } });
+    for (let r = 0; r < 6; r++) S.push({ tag: "line", a: { x1: 40 + r * 120, y1: 220 + (r % 3) * 20, x2: 120 + r * 120, y2: 220 + (r % 3) * 20, stroke: c.sky, "stroke-opacity": "0.5", "stroke-width": "2" } });
+    S.push({ tag: "path", a: { d: "M 330 190 q 70 -50 140 0", fill: "none", stroke: c.wall, "stroke-width": "10" } });
+  } else if (b.kind === "hall") {
+    for (let i = 0; i < 6; i++) {
+      const x = 30 + i * 128;
+      S.push({ tag: "rect", a: { x, y: 30, width: 100, height: 220, fill: c.wall } });
+      for (let r = 0; r < 5; r++) S.push({ tag: "rect", a: { x: x + 8, y: 40 + r * 42, width: 84, height: 30, fill: r % 2 ? c.wall2 : c.accent, "fill-opacity": "0.55" } });
+    }
+    S.push({ tag: "rect", a: { x: 0, y: 250, width: 800, height: 50, fill: c.water } });
+  } else if (b.kind === "night") {
+    S.push({ tag: "circle", a: { cx: 600, cy: 70, r: 34, fill: c.accent } });
+    for (let i = 0; i < 9; i++) S.push({ tag: "rect", a: { x: 20 + i * 88, y: 150 - ((i * 29) % 40), width: 70, height: 60 + ((i * 29) % 40), fill: i % 2 ? c.wall : c.wall2 } });
+    S.push({ tag: "rect", a: { x: 0, y: 210, width: 800, height: 90, fill: c.water } });
+    S.push({ tag: "line", a: { x1: 560, y1: 220, x2: 640, y2: 220, stroke: c.accent, "stroke-opacity": "0.6", "stroke-width": "3" } });
+    S.push({ tag: "line", a: { x1: 575, y1: 240, x2: 625, y2: 240, stroke: c.accent, "stroke-opacity": "0.4", "stroke-width": "3" } });
+  } else {
+    S.push({ tag: "rect", a: { x: 0, y: 0, width: 800, height: 300, fill: c.wall } });
+    S.push({ tag: "ellipse", a: { cx: 400, cy: 170, rx: 380, ry: 120, fill: c.wall2 } });
+    for (let i = 0; i < 7; i++) S.push({ tag: "rect", a: { x: 90 + i * 90, y: 90 + (i % 2) * 8, width: 58, height: 82, rx: 6, fill: c.accent, stroke: c.wall, "stroke-width": "2" } });
+    for (let i = 0; i < 4; i++) S.push({ tag: "rect", a: { x: 140 + i * 130, y: 190, width: 58, height: 82, rx: 6, fill: c.accent, stroke: c.wall, "stroke-width": "2", "fill-opacity": "0.85" } });
+  }
+  return S;
+}

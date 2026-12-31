@@ -162,7 +162,7 @@ def test_console_in_a_real_browser():
     assert o["errors"] == [] and o["foreign"] == [] and o["injected"] == 0
     assert (o["sideStart"], o["sideBlue"], o["sideRed"]) == ("#D7263D", "#2E6BE6", "#D7263D") and o["bg"] == o["bgAfter"] == "#E6FAFF"
     assert o["header"] == "知識旅行 — 医者と批評家" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
-    assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 3
+    assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 4
 
 
 # ---- the gemRed kit --------------------------------------------------------------------------------------------------------------
@@ -215,3 +215,45 @@ def test_lounge_wellbeing_rules_forbid_hooks_and_keep_a_stop():
     assert LOUNGE["wellbeing"]["stopLabel"] == "休む" and any("no streaks" in r for r in LOUNGE["wellbeing"]["rules"]) and any("no push" in r for r in LOUNGE["wellbeing"]["rules"])
     assert LOUNGE["scenes"][-1]["lounge"] == "*" and all(t["local_only"] for t in LOUNGE["tasks"].values())
     assert LOUNGE["affiliate"]["label"] == "PR" and any("PR" in r for r in LOUNGE["travel"]["rules"]) and any("no tracking before" in r for r in LOUNGE["travel"]["rules"])
+
+
+# ---- the paper stage -------------------------------------------------------------------------------------------------------------
+STAGE = json.loads((NS / "play/paper_stage.json").read_text(encoding="utf-8"))
+
+
+def test_paper_stage_uses_no_film_material_and_real_artists_never_speak():
+    blob = json.dumps(STAGE, ensure_ascii=False).lower()
+    for bad in ("ポケモン", "サトシ", "ピカチュウ", "ラティ", "pokemon", "pikachu", "satoshi", "latias", "latios"):
+        assert bad not in blob, bad
+    assert "no film still" in STAGE["note"] and "never speak" in STAGE["note"] and "FICTION" in STAGE["note"]
+    spoken = " ".join(c["name"] + c["role"] for c in STAGE["characters"].values()) + " ".join(l["text"] for a in STAGE["acts"] for l in a["lines"])
+    assert not [n for n in ("ティツィアーノ", "ティツィアーノ", "クリムト", "ウォーホル", "Titian", "Klimt", "Warhol") if n in spoken]
+
+
+def test_paper_stage_follows_ki_sho_ten_ketsu_with_the_requested_cast_and_gems():
+    assert [a["id"] for a in STAGE["acts"]] == ["ki", "sho", "ten", "ketsu"]
+    ch = STAGE["characters"]
+    assert ch["luna6"]["gem"] == "gemBlue" and ch["luna6"]["spin"] == "aqua" and ch["red"]["gem"] == "gemRed" and ch["blue"]["gem"] == "gemBlue" and ch["guest"]["gem"] is None
+    assert all(c["fictional"] for c in ch.values()) and STAGE["voice"]["stop"] == "休む" and STAGE["acts"][-1]["lines"][-1]["who"] == "luna6"
+    assert all(len(l["text"]) <= 60 for a in STAGE["acts"] for l in a["lines"])
+
+
+def test_paper_stage_claims_are_unchecked_and_never_present_interpretation_as_fact():
+    assert all(c["status"] == "unchecked" and c["need"] for c in STAGE["claims"].values())
+    assert {c for a in STAGE["acts"] for c in a["claims"]} <= set(STAGE["claims"])
+    assert "interpretation" in STAGE["claims"]["c_klimt_symbolism"]["text"] and "interpretation" in STAGE["claims"]["c_warhol_serial"]["text"]
+    assert "literary device" in STAGE["claims"]["c_solitaire_history"]["text"] and "never as medical advice" in STAGE["claims"]["c_eastern_views"]["text"]
+    assert not [k for k, v in STAGE["claims"].items() if "verified" in v["status"] and v["status"] != "unchecked"]
+
+
+def test_paper_stage_music_candidates_are_named_not_integrated():
+    m = STAGE["music"]
+    assert m["status"] == "not_integrated" and [c["name"] for c in m["candidates"]] == ["YouTube", "Spotify", "Apple Music"] and all(c["verified"] is False for c in m["candidates"])
+    assert any("terms" in r for r in m["rules"]) and any("never stored" in r for r in m["rules"])
+    assert STAGE["transition"]["reducedMotion"] == "cut" and STAGE["transition"]["durationMs"] <= 800
+
+
+def test_paper_stage_has_no_operational_detail_of_any_illicit_act():
+    story = json.dumps([STAGE["acts"], STAGE["characters"]], ensure_ascii=False)
+    for bad in ("掘り方", "手順は", "道具", "夜中に掘", "how to", "shovel"):
+        assert bad not in story, bad

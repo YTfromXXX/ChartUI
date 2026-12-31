@@ -1,5 +1,5 @@
-import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE } from "./demo_data.js";
-import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows, loungeScenes, loungeCards, validateLounge } from "./console_model.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE } from "./demo_data.js";
+import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows, loungeScenes, loungeCards, validateLounge, stageActs, backdropShapes } from "./console_model.js";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -53,6 +53,24 @@ function renderPlan() {
 $("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
 for (const r of kitRows(KIT)) $("kit").appendChild(el("li", { "data-kind": r.kind }, [el("b", { text: r.label }), el("span", { text: " (" + r.kind + ", " + r.status + ")" })]));
 
+let psAct = 0, psRested = false;
+function renderStage2() {
+  const acts = stageActs(STAGE);
+  $("psTitle").textContent = STAGE.working_title;
+  const a = acts[psAct];
+  const back = $("psBack"); back.replaceChildren();
+  for (const sh of backdropShapes(STAGE, a.backdrop)) { const n = document.createElementNS(SVGNS, sh.tag); for (const [k, v] of Object.entries(sh.a)) n.setAttribute(k, String(v)); back.appendChild(n); }
+  back.setAttribute("data-backdrop", a.backdrop);
+  $("psAct").textContent = a.label + " (" + (psAct + 1) + " / " + acts.length + ")";
+  const box = $("psLines"); box.replaceChildren();
+  if (psRested) box.appendChild(el("p", { class: "line", text: "おやすみなさい。続きは、またいつでも。" }));
+  else for (const l of a.lines) box.appendChild(el("p", { class: "line", "data-gem": String(l.gem) }, [el("b", { text: l.name + "：" }), el("span", { text: l.text })]));
+  $("psClaims").textContent = "要確認の主張(未確認): " + a.claims.map((c) => c.id).join(", ");
+}
+$("psNext").addEventListener("click", () => { if (!psRested && psAct < STAGE.acts.length - 1) psAct += 1; renderStage2(); });
+$("psPrev").addEventListener("click", () => { if (!psRested && psAct > 0) psAct -= 1; renderStage2(); });
+$("psRest").addEventListener("click", () => { psRested = true; renderStage2(); });
+renderStage2();
 let lTitle = LOUNGE.titleSlot.default, lIdx = 0, rested = false;
 function renderLounge() {
   validateLounge(LOUNGE);

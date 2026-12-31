@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import * as m from "../console_model.js";
-import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE } from "../demo_data.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE } from "../demo_data.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -119,4 +119,24 @@ test("the lounge story is fiction, design-only, fills the title slot safely and 
     (l) => { l.scenes[1].lines[0].text = "<b>x</b>"; }, (l) => { l.scenes[1].lines[0].who = "aster"; }, (l) => { l.scenes.at(-1).lounge = "A"; }, (l) => { l.tasks.ledger_check.local_only = false; },
     (l) => { l.lounges[0].tasks = ["nope"]; }, (l) => { l.musicApi.rules = ["ok"]; }, (l) => { l.wellbeing.stopLabel = ""; }, (l) => { l.lounges[0].music.bpmRange = [140, 90]; }];
   for (const edit of cases) { const l = clone(LOUNGE); edit(l); assert.throws(() => m.validateLounge(l)); }
+});
+
+test("the paper stage is fiction, four acts in order, claims unchecked, and backdrops are plain deterministic shapes", () => {
+  assert.ok(m.validatePaperStage(STAGE));
+  const acts = m.stageActs(STAGE);
+  assert.deepStrictEqual(acts.map((a) => a.id), ["ki", "sho", "ten", "ketsu"]);
+  assert.deepStrictEqual(acts.map((a) => a.backdrop), ["canal_morning", "workshop_court", "archive_hall", "card_table"]);
+  assert.ok(acts.every((a) => a.claims.every((c) => c.status === "unchecked")));
+  const speakers = new Set(acts.flatMap((a) => a.lines.map((l) => l.who))); assert.deepStrictEqual([...speakers].sort(), ["blue", "guest", "luna6", "red"]);
+  for (const id of Object.keys(STAGE.backdrops)) {
+    const a = m.backdropShapes(STAGE, id), b = m.backdropShapes(STAGE, id);
+    assert.deepStrictEqual(a, b); assert.ok(a.length > 5 && a.every((s) => ["rect", "circle", "ellipse", "path", "line"].includes(s.tag)));
+    const text = JSON.stringify(a); for (const bad of ["script", "href", "http", "url(", "onload"]) assert.ok(!text.includes(bad), bad);
+  }
+  for (const bad of ["__proto__", "toString", "nope", ""]) assert.throws(() => m.backdropShapes(STAGE, bad), /unknown_backdrop/);
+  const cases = [(p) => { p.characters.luna6.fictional = false; }, (p) => { p.characters.guest.name = "ウォーホル"; }, (p) => { p.acts[0].lines[0].text = "ポケモンの話"; }, (p) => { p.acts[1].lines[0].who = "warhol"; },
+    (p) => { p.claims.c_cards_venice.status = "verified"; }, (p) => { p.acts[0].backdrop = "nope"; }, (p) => { p.acts[0].claims = ["nope"]; }, (p) => { p.transition.durationMs = 5000; }, (p) => { p.transition.reducedMotion = "fade"; },
+    (p) => { p.acts.reverse(); }, (p) => { p.music.status = "connected"; }, (p) => { p.music.candidates[0].verified = true; }, (p) => { p.voice.stop = ""; }, (p) => { p.acts[3].lines.at(-1).who = "red"; },
+    (p) => { p.acts[0].lines[0].text = "<b>x</b>"; }, (p) => { p.note = "A true history."; }, (p) => { p.characters.red.gem = "gemBlue"; }, (p) => { p.backdrops.canal_morning.kind = "photo"; }];
+  for (const edit of cases) { const p = clone(STAGE); edit(p); assert.throws(() => m.validatePaperStage(p)); }
 });

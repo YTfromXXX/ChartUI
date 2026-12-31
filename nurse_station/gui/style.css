@@ -50,3 +50,10 @@ body.sf .room[data-room="corridor"] { border-top: 4px solid #E0A03A; }
 .room.active { box-shadow: 0 0 0 2px #5FD0E8, 0 0 14px rgba(95,208,232,.6); }
 body.sf #lounge { background: linear-gradient(135deg, rgba(23,63,148,.08), rgba(95,208,232,.12)); border-radius: 16px; padding: 4px 14px 10px; }
 @media (max-width: 860px) { .lounge { grid-template-columns: 1fr; } }
+
+.stageBox { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; }
+.stageBox svg { display: block; width: 100%; height: 260px; transition: opacity .6s; }
+.psLines { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.72)); color: #fff; }
+.psLines .line { margin: 3px 0; text-shadow: 0 1px 2px #000; }
+.psLines .line b { color: #fff; }
+.psLines .line[data-gem="gemRed"] b { color: #FF9AA8; } .psLines .line[data-gem="gemBlue"] b { color: #9FC3FF; }
