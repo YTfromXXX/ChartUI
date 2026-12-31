@@ -160,3 +160,44 @@ export function kitRows(kit) {
   validateKit(kit);
   return kit.belongings.map((b) => ({ id: b.id, kind: b.kind, label: b.kind === "play" ? renderTitleCall(b.template, b.default) : b.label, status: "unverified" }));
 }
+
+const LOUNGE_BANNED = ["lounge neo", "zuenos", "mild seven", "nutaku", "セックス", "エロ", "全裸"];
+
+/** Validate lounge-trip/1: fiction, design-only music and travel slots, an always-visible stop, no streak or urgency wording, no real venue names. */
+export function validateLounge(l) {
+  if (!l || l.format !== "lounge-trip/1" || l.isProvisional !== true) throw new Error("not_a_provisional_lounge");
+  if (l.narrator.fictional !== true || l.heroine.fictional !== true || l.heroine.adult !== true) throw new Error("characters_must_be_fictional_adults");
+  if (l.musicApi.status !== "not_integrated" || l.travel.status !== "not_integrated" || l.affiliate.status !== "not_integrated") throw new Error("slots_must_not_be_integrated");
+  if (l.travel.links.length !== 0) throw new Error("no_links_until_the_owner_supplies_them");
+  if (!l.musicApi.rules.some((r) => r.includes("never stored")) || !l.travel.rules.some((r) => r.includes("PR"))) throw new Error("missing_safety_rules");
+  if (l.affiliate.label !== "PR" || !l.wellbeing.stopLabel) throw new Error("disclosure_and_stop_required");
+  renderTitleCall(l.titleSlot.template, l.titleSlot.default);
+  const ids = new Set(l.lounges.map((x) => x.id));
+  for (const [id, t] of Object.entries(l.tasks)) { if (t.local_only !== true || (t.lounge !== "*" && !ids.has(t.lounge))) throw new Error("bad_task"); }
+  for (const x of l.lounges) { for (const t of x.tasks) if (!l.tasks[t]) throw new Error("unknown_task"); if (x.music.bpmRange[0] >= x.music.bpmRange[1]) throw new Error("bad_bpm"); }
+  const seen = new Set();
+  for (const sc of l.scenes) {
+    if (seen.has(sc.id) || (sc.lounge !== "*" && !ids.has(sc.lounge))) throw new Error("bad_scene");
+    seen.add(sc.id);
+    for (const line of sc.lines) { if (line.who !== l.narrator.id || line.text.length < 1 || line.text.length > 60 || /[<>]/.test(line.text)) throw new Error("bad_line"); }
+  }
+  const blob = JSON.stringify(l).toLowerCase();
+  for (const b of LOUNGE_BANNED) { if (blob.includes(b.toLowerCase())) throw new Error("banned_word"); }
+  for (const w of ["連続", "ストリーク", "残りわずか", "今すぐ", "見逃", "limited time", "streak"]) { if (JSON.stringify(l.scenes).includes(w) || JSON.stringify(l.tasks).includes(w)) throw new Error("urgency_wording"); }
+  if (l.scenes.at(-1).lounge !== "*") throw new Error("the_story_must_end_by_stopping");
+  return true;
+}
+
+/** Scenes with the {~} slot filled by a safe title. Text is plain; the caller sets it with textContent. */
+export function loungeScenes(l, title) {
+  validateLounge(l);
+  const t = title === undefined ? l.titleSlot.default : title;
+  const fill = (s) => s.split("{~}").join(renderTitleCall("{~}", t));
+  return l.scenes.map((sc) => ({ id: sc.id, lounge: sc.lounge, lines: sc.lines.map((x) => fill(x.text)) }));
+}
+
+export function loungeCards(l, title) {
+  validateLounge(l);
+  const t = title === undefined ? l.titleSlot.default : title;
+  return l.lounges.map((x) => ({ id: x.id, label: x.label.split("{~}").join(renderTitleCall("{~}", t)), mood: x.mood, genre: x.music.genre, bpm: x.music.bpmRange.join("-"), tasks: x.tasks.map((k) => ({ id: k, label: l.tasks[k].label })) }));
+}

@@ -1,5 +1,5 @@
-import { PLAY, TAXONOMY, DIRECTORY, KIT } from "./demo_data.js";
-import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows } from "./console_model.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE } from "./demo_data.js";
+import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows, loungeScenes, loungeCards, validateLounge } from "./console_model.js";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -52,6 +52,29 @@ function renderPlan() {
 }
 $("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
 for (const r of kitRows(KIT)) $("kit").appendChild(el("li", { "data-kind": r.kind }, [el("b", { text: r.label }), el("span", { text: " (" + r.kind + ", " + r.status + ")" })]));
+
+let lTitle = LOUNGE.titleSlot.default, lIdx = 0, rested = false;
+function renderLounge() {
+  validateLounge(LOUNGE);
+  const scenes = loungeScenes(LOUNGE, lTitle);
+  $("lunaFairy").replaceChildren(fairy({ gem: "gemBlue", underwater: true }, "Luna-6, aqua spin"));
+  const cards = $("cards"); cards.replaceChildren();
+  for (const k of loungeCards(LOUNGE, lTitle)) cards.appendChild(el("div", { class: "room", "data-lounge": k.id }, [el("h3", { text: k.label }), el("p", { class: "note", text: k.mood }), el("p", { class: "note", text: k.genre + " / BPM " + k.bpm + " (仮)" })]));
+  $("narr").textContent = rested ? "おやすみなさい。続きは、またいつでも。" : scenes[lIdx].lines.join(" ");
+  for (const room of cards.children) room.classList.toggle("active", !rested && (scenes[lIdx].lounge === "*" || room.getAttribute("data-lounge") === scenes[lIdx].lounge));
+  const ul = $("tasks"); ul.replaceChildren();
+  for (const [id, t] of Object.entries(LOUNGE.tasks)) {
+    const box = el("input", { type: "checkbox", id: "task-" + id }); const lab = el("label", { for: "task-" + id, text: " " + t.label + " (この画面の中だけ)" });
+    ul.appendChild(el("li", {}, [box, lab]));
+  }
+  $("prbox").textContent = LOUNGE.affiliate.label + ": " + LOUNGE.affiliate.disclosure + " (リンクは未設定)";
+  $("slots").textContent = "音楽API: 未接続(メタデータのみ・鍵は保存しない) / 旅行・提携: 未接続(Trip.com は名前のみ・未確認)";
+}
+$("lnext").addEventListener("click", () => { if (!rested && lIdx < LOUNGE.scenes.length - 1) lIdx += 1; renderLounge(); });
+$("lprev").addEventListener("click", () => { if (!rested && lIdx > 0) lIdx -= 1; renderLounge(); });
+$("rest").addEventListener("click", () => { rested = true; renderLounge(); });
+$("loungeIn").addEventListener("input", (e) => { try { loungeScenes(LOUNGE, e.target.value); lTitle = e.target.value; $("loungeErr").textContent = ""; renderLounge(); } catch { $("loungeErr").textContent = "1〜40文字。< > & 引用符は使えません。"; } });
+renderLounge();
 renderPlan();
 $("next").addEventListener("click", () => { cursor.next(); renderStage(); });
 $("prev").addEventListener("click", () => { cursor.prev(); renderStage(); });

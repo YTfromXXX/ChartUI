@@ -32,6 +32,21 @@
         <div class="row"><button id="prev" type="button">前へ</button><button id="next" type="button">次へ</button></div>
       </div>
     </section>
+    <section aria-label="lounge trip" id="lounge">
+      <h2>ラウンジ旅 (DEMO / 設計のみ)</h2>
+      <div class="lounge">
+        <div id="lunaFairy" class="lunaFairy"></div>
+        <div class="narration">
+          <label>ラウンジ名 <input id="loungeIn" type="text" maxlength="40" autocomplete="off" value="B"></label> <span id="loungeErr" role="status"></span>
+          <div id="cards" class="plan"></div>
+          <p id="narr" class="narr" aria-live="polite"></p>
+          <div class="row"><button id="lprev" type="button">前へ</button><button id="lnext" type="button">次へ</button><button id="rest" type="button">休む</button></div>
+          <ul id="tasks" class="tasks"></ul>
+          <p class="pr" id="prbox"></p>
+          <p class="demo" id="slots"></p>
+        </div>
+      </div>
+    </section>
     <section aria-label="gemRed belongings">
       <h2>gemRed 持ち物 (DEMO / 未確認)</h2>
       <ul id="kit"></ul>

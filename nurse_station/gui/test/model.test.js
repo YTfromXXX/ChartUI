@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import * as m from "../console_model.js";
-import { PLAY, TAXONOMY, DIRECTORY, KIT } from "../demo_data.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE } from "../demo_data.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -105,4 +105,18 @@ test("the gemRed kit is provisional, unintegrated, unverified and has a safe tit
   const cases = [(k) => { k.source.status = "connected"; }, (k) => { k.belongings[0].verified = true; }, (k) => { k.belongings[3].template = "no slot"; }, (k) => { k.belongings[0].label = "<b>x</b>"; },
     (k) => { k.belongings[1].id = "gospel"; }, (k) => { k.gospelsReference.verified = true; }, (k) => { k.gospelsReference.rows[0].people = Array(13).fill("x"); }, (k) => { k.isProvisional = false; }];
   for (const edit of cases) { const k = clone(KIT); edit(k); assert.throws(() => m.validateKit(k)); }
+});
+
+test("the lounge story is fiction, design-only, fills the title slot safely and ends by stopping", () => {
+  assert.ok(m.validateLounge(LOUNGE));
+  const sc = m.loungeScenes(LOUNGE, "ネオ風");
+  assert.ok(sc[2].lines[0].startsWith("ネオ風は")); assert.ok(m.loungeScenes(LOUNGE)[2].lines[0].startsWith("Bは"));
+  assert.throws(() => m.loungeScenes(LOUNGE, "<b>"), /bad_title/);
+  const cards = m.loungeCards(LOUNGE); assert.deepStrictEqual(cards.map((c) => c.label), ["ラウンジA(コインロッカーIDM)", "ラウンジB"]);
+  assert.strictEqual(LOUNGE.scenes.at(-1).lounge, "*"); assert.strictEqual(LOUNGE.wellbeing.stopLabel, "休む");
+  const cases = [(l) => { l.musicApi.status = "connected"; }, (l) => { l.travel.status = "connected"; }, (l) => { l.travel.links = [{ url: "https://x.example" }]; }, (l) => { l.affiliate.label = "ad"; },
+    (l) => { l.heroine.adult = false; }, (l) => { l.narrator.fictional = false; }, (l) => { l.scenes[0].lines[0].text = "Lounge Neo へようこそ"; }, (l) => { l.scenes[1].lines[0].text = "今すぐ来ないと損です"; },
+    (l) => { l.scenes[1].lines[0].text = "<b>x</b>"; }, (l) => { l.scenes[1].lines[0].who = "aster"; }, (l) => { l.scenes.at(-1).lounge = "A"; }, (l) => { l.tasks.ledger_check.local_only = false; },
+    (l) => { l.lounges[0].tasks = ["nope"]; }, (l) => { l.musicApi.rules = ["ok"]; }, (l) => { l.wellbeing.stopLabel = ""; }, (l) => { l.lounges[0].music.bpmRange = [140, 90]; }];
+  for (const edit of cases) { const l = clone(LOUNGE); edit(l); assert.throws(() => m.validateLounge(l)); }
 });

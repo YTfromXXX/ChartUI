@@ -41,3 +41,12 @@ body.sf .room[data-room="library"] { border-top: 4px solid #B08D3C; }
 body.sf .room[data-room="observation"] { border-top: 4px solid #2E6BE6; }
 body.sf .room[data-room="serverhall"] { border-top: 4px solid #0F6B43; }
 body.sf .room[data-room="corridor"] { border-top: 4px solid #E0A03A; }
+
+.lounge { display: grid; grid-template-columns: 160px 1fr; gap: 14px; }
+.lunaFairy svg { width: 100%; }
+.narr { font-size: 16px; min-height: 3em; padding: 10px 12px; border-left: 4px solid #5FD0E8; background: rgba(255,255,255,.7); border-radius: 8px; }
+.tasks { list-style: none; padding: 0; font-size: 13px; }
+.pr { font-size: 12px; border: 1px dashed #B08D3C; padding: 4px 8px; border-radius: 8px; display: inline-block; }
+.room.active { box-shadow: 0 0 0 2px #5FD0E8, 0 0 14px rgba(95,208,232,.6); }
+body.sf #lounge { background: linear-gradient(135deg, rgba(23,63,148,.08), rgba(95,208,232,.12)); border-radius: 16px; padding: 4px 14px 10px; }
+@media (max-width: 860px) { .lounge { grid-template-columns: 1fr; } }

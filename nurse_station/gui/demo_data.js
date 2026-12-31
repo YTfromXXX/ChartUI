@@ -539,6 +539,193 @@ export const KIT = {
   ]
  }
 };
+export const LOUNGE = {
+ "format": "lounge-trip/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL after-work lounge story told by Luna-6 (aqua spin). The lounges and the office worker are invented; no real venue, brand or person is named or implied to be a partner, and the pictures you sent were not copied. The music API and the travel/affiliate slots are DESIGN ONLY: nothing is connected, fetched or tracked. Romance is light imagination, never explicit.",
+ "narrator": {
+  "id": "luna6",
+  "name": "ルナ6",
+  "gem": "gemBlue",
+  "spin": "aqua",
+  "fictional": true
+ },
+ "heroine": {
+  "id": "aster",
+  "name": "アスター",
+  "fictional": true,
+  "adult": true,
+  "note": "an invented office worker; not based on any real person"
+ },
+ "titleSlot": {
+  "template": "ラウンジ{~}",
+  "default": "B",
+  "note": "the slot you wrote as a venue name is a free title; the default is generic"
+ },
+ "lounges": [
+  {
+   "id": "A",
+   "label": "ラウンジA(コインロッカーIDM)",
+   "mood": "低音とネオンの緑。荷物はコインロッカーに預けて身軽になる。",
+   "music": {
+    "genre": "IDM",
+    "bpmRange": [
+     90,
+     140
+    ]
+   },
+   "tasks": [
+    "ledger_check",
+    "stop_for_today"
+   ]
+  },
+  {
+   "id": "B",
+   "label": "ラウンジ{~}",
+   "mood": "青い光のカウンター。静かな会話と、ゆっくりした曲。",
+   "music": {
+    "genre": "lounge",
+    "bpmRange": [
+     70,
+     100
+    ]
+   },
+   "tasks": [
+    "deck_key_field",
+    "stop_for_today"
+   ]
+  }
+ ],
+ "tasks": {
+  "ledger_check": {
+   "label": "台帳の収支を確認する",
+   "lounge": "A",
+   "local_only": true
+  },
+  "deck_key_field": {
+   "label": "デッキの鍵欄の注意書きを読む",
+   "lounge": "B",
+   "local_only": true
+  },
+  "stop_for_today": {
+   "label": "今日はここまでにする",
+   "lounge": "*",
+   "local_only": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "l1",
+   "lounge": "A",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "仕事帰りのアスターは、緑の光の扉を押しました。"
+    },
+    {
+     "who": "luna6",
+     "text": "荷物はコインロッカーへ。心も少し、軽くなります。"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "lounge": "A",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "低い音が床を渡ります。先に台帳を見てから、聴きましょう。"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "lounge": "B",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "{~}は青い光。カウンターの端の席が、空いていました。"
+    },
+    {
+     "who": "luna6",
+     "text": "隣の誰かと、天気の話だけ。それで十分な夜です。"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "lounge": "B",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "曲は、ここでは小さく。選ぶのは、いつもアスター自身です。"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "lounge": "*",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "今日はここまで。続きは、また明日。"
+    }
+   ]
+  }
+ ],
+ "musicApi": {
+  "status": "not_integrated",
+  "providerClass": "E2",
+  "named": [],
+  "rules": [
+   "a provider is chosen by the owner; none is chosen yet",
+   "the key is typed into page memory or kept as a server secret; never stored, never in a repository",
+   "only metadata is requested: title, artist, bpm, mood",
+   "no audio is fetched, stored or re-hosted by this project",
+   "provider terms and regional availability are checked by the owner before use",
+   "answers are labelled not verified"
+  ],
+  "metadataFields": [
+   "title",
+   "artist",
+   "bpm",
+   "mood"
+  ]
+ },
+ "travel": {
+  "status": "not_integrated",
+  "named": [
+   {
+    "name": "Trip.com (owner-named)",
+    "verified": false,
+    "integration": "none"
+   }
+  ],
+  "links": [],
+  "rules": [
+   "no link is shown until the owner supplies a real, permitted link",
+   "every affiliate or paid link carries the visible label PR",
+   "no tracking before the person agrees",
+   "no paid result is presented as neutral advice",
+   "no review, rating or partnership is invented"
+  ]
+ },
+ "affiliate": {
+  "label": "PR",
+  "disclosure": "提携リンクを含む場合は、必ず「PR」と表示します。",
+  "status": "not_integrated"
+ },
+ "wellbeing": {
+  "rules": [
+   "no streaks or counters of days",
+   "no countdowns or scarcity messages",
+   "no guilt or fear wording",
+   "a stop button is always visible",
+   "no push notifications"
+  ],
+  "stopLabel": "休む"
+ }
+};
 export const DIRECTORY = {
  "format": "nurse-directory/1",
  "entries": [

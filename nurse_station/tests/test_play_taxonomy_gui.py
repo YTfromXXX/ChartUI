@@ -162,7 +162,7 @@ def test_console_in_a_real_browser():
     assert o["errors"] == [] and o["foreign"] == [] and o["injected"] == 0
     assert (o["sideStart"], o["sideBlue"], o["sideRed"]) == ("#D7263D", "#2E6BE6", "#D7263D") and o["bg"] == o["bgAfter"] == "#E6FAFF"
     assert o["header"] == "知識旅行 — 医者と批評家" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
-    assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 2
+    assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 3
 
 
 # ---- the gemRed kit --------------------------------------------------------------------------------------------------------------
@@ -183,3 +183,35 @@ def test_gem_red_kit_quotes_no_scripture_and_keeps_the_gospel_table_short_and_un
     for b in kit["belongings"]:
         assert len(b["note"]) <= 400 and "http" not in b["note"] and "@" not in b["note"]
     assert "The revelation from Jesus Christ" not in json.dumps(kit)                # no English passage is copied from a translation
+
+
+# ---- the lounge story and the music/travel design slots --------------------------------------------------------------------------
+LOUNGE = json.loads((NS / "play/lounge_trip.json").read_text(encoding="utf-8"))
+
+
+def test_lounge_story_is_fiction_names_no_real_venue_and_connects_nothing():
+    blob = json.dumps(LOUNGE, ensure_ascii=False).lower()
+    for bad in ("lounge neo", "zuenos", "mild seven", "nutaku", "http://", "https://"):
+        assert bad not in blob, bad
+    assert "FICTIONAL" in LOUNGE["note"] and "DESIGN ONLY" in LOUNGE["note"] and LOUNGE["narrator"]["spin"] == "aqua" and LOUNGE["narrator"]["gem"] == "gemBlue"
+    assert LOUNGE["heroine"]["fictional"] and LOUNGE["heroine"]["adult"]
+    for k in ("musicApi", "travel", "affiliate"):
+        assert LOUNGE[k]["status"] == "not_integrated"
+    assert LOUNGE["travel"]["links"] == [] and LOUNGE["travel"]["named"][0]["integration"] == "none" and LOUNGE["travel"]["named"][0]["verified"] is False
+
+
+def test_music_api_design_follows_the_e2_rules():
+    m = LOUNGE["musicApi"]
+    assert m["providerClass"] == "E2" and TAX["classes"]["E2"]["keyPolicy"] == "byo-key-memory-only" and m["named"] == []
+    assert m["metadataFields"] == ["title", "artist", "bpm", "mood"]
+    text = " ".join(m["rules"])
+    assert "never stored" in text and "no audio is fetched, stored or re-hosted" in text and "provider terms" in text and "not verified" in text
+
+
+def test_lounge_wellbeing_rules_forbid_hooks_and_keep_a_stop():
+    story = json.dumps([LOUNGE["scenes"], LOUNGE["tasks"], LOUNGE["lounges"]], ensure_ascii=False)
+    for bad in ("連続", "ストリーク", "残りわずか", "今すぐ", "見逃", "streak", "limited time"):
+        assert bad not in story, bad
+    assert LOUNGE["wellbeing"]["stopLabel"] == "休む" and any("no streaks" in r for r in LOUNGE["wellbeing"]["rules"]) and any("no push" in r for r in LOUNGE["wellbeing"]["rules"])
+    assert LOUNGE["scenes"][-1]["lounge"] == "*" and all(t["local_only"] for t in LOUNGE["tasks"].values())
+    assert LOUNGE["affiliate"]["label"] == "PR" and any("PR" in r for r in LOUNGE["travel"]["rules"]) and any("no tracking before" in r for r in LOUNGE["travel"]["rules"])
