@@ -1,0 +1,1480 @@
+{
+ "format": "solitaire-200/1",
+ "isProvisional": true,
+ "title": {
+  "ja": "ソリティア・コード 200",
+  "en": "SOLITAIRE CODE 200",
+  "subtitle_en": "A patience game of provenance for the nurse station"
+ },
+ "note": "A layout for 200 question cards. The cards are EMPTY: the project owner's emailed 200-question test is not bundled or reproduced, and nothing here is a diagnostic or an IQ test (ratios compare answers; they say nothing about a person's condition). A card may be laid only when its provenance record is USE.",
+ "layout": {
+  "canals": [
+   {
+    "id": "observe",
+    "ja": "観察",
+    "en": "OBSERVE",
+    "cards": 25
+   },
+   {
+    "id": "source",
+    "ja": "出どころ",
+    "en": "SOURCE",
+    "cards": 25
+   },
+   {
+    "id": "test",
+    "ja": "確かめ",
+    "en": "TEST",
+    "cards": 25
+   },
+   {
+    "id": "play",
+    "ja": "遊び",
+    "en": "PLAY",
+    "cards": 25
+   },
+   {
+    "id": "avatar",
+    "ja": "姿",
+    "en": "AVATAR",
+    "cards": 25
+   },
+   {
+    "id": "story",
+    "ja": "物語",
+    "en": "STORY",
+    "cards": 25
+   },
+   {
+    "id": "care",
+    "ja": "いたわり",
+    "en": "CARE",
+    "cards": 25
+   },
+   {
+    "id": "rest",
+    "ja": "休み",
+    "en": "REST",
+    "cards": 25
+   }
+  ],
+  "total": 200,
+  "rule": "8 canals x 25 cards; cards are turned over in order within a canal"
+ },
+ "placement": {
+  "gate": "provenance_record.decide",
+  "requires": "USE",
+  "unknown_origin": "set aside (QUARANTINE), never laid"
+ },
+ "slots": [
+  {
+   "id": "Q001",
+   "canal": "observe",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q002",
+   "canal": "observe",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q003",
+   "canal": "observe",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q004",
+   "canal": "observe",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q005",
+   "canal": "observe",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q006",
+   "canal": "observe",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q007",
+   "canal": "observe",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q008",
+   "canal": "observe",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q009",
+   "canal": "observe",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q010",
+   "canal": "observe",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q011",
+   "canal": "observe",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q012",
+   "canal": "observe",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q013",
+   "canal": "observe",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q014",
+   "canal": "observe",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q015",
+   "canal": "observe",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q016",
+   "canal": "observe",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q017",
+   "canal": "observe",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q018",
+   "canal": "observe",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q019",
+   "canal": "observe",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q020",
+   "canal": "observe",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q021",
+   "canal": "observe",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q022",
+   "canal": "observe",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q023",
+   "canal": "observe",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q024",
+   "canal": "observe",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q025",
+   "canal": "observe",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q026",
+   "canal": "source",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q027",
+   "canal": "source",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q028",
+   "canal": "source",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q029",
+   "canal": "source",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q030",
+   "canal": "source",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q031",
+   "canal": "source",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q032",
+   "canal": "source",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q033",
+   "canal": "source",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q034",
+   "canal": "source",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q035",
+   "canal": "source",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q036",
+   "canal": "source",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q037",
+   "canal": "source",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q038",
+   "canal": "source",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q039",
+   "canal": "source",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q040",
+   "canal": "source",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q041",
+   "canal": "source",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q042",
+   "canal": "source",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q043",
+   "canal": "source",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q044",
+   "canal": "source",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q045",
+   "canal": "source",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q046",
+   "canal": "source",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q047",
+   "canal": "source",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q048",
+   "canal": "source",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q049",
+   "canal": "source",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q050",
+   "canal": "source",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q051",
+   "canal": "test",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q052",
+   "canal": "test",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q053",
+   "canal": "test",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q054",
+   "canal": "test",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q055",
+   "canal": "test",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q056",
+   "canal": "test",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q057",
+   "canal": "test",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q058",
+   "canal": "test",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q059",
+   "canal": "test",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q060",
+   "canal": "test",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q061",
+   "canal": "test",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q062",
+   "canal": "test",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q063",
+   "canal": "test",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q064",
+   "canal": "test",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q065",
+   "canal": "test",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q066",
+   "canal": "test",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q067",
+   "canal": "test",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q068",
+   "canal": "test",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q069",
+   "canal": "test",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q070",
+   "canal": "test",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q071",
+   "canal": "test",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q072",
+   "canal": "test",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q073",
+   "canal": "test",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q074",
+   "canal": "test",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q075",
+   "canal": "test",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q076",
+   "canal": "play",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q077",
+   "canal": "play",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q078",
+   "canal": "play",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q079",
+   "canal": "play",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q080",
+   "canal": "play",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q081",
+   "canal": "play",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q082",
+   "canal": "play",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q083",
+   "canal": "play",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q084",
+   "canal": "play",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q085",
+   "canal": "play",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q086",
+   "canal": "play",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q087",
+   "canal": "play",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q088",
+   "canal": "play",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q089",
+   "canal": "play",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q090",
+   "canal": "play",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q091",
+   "canal": "play",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q092",
+   "canal": "play",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q093",
+   "canal": "play",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q094",
+   "canal": "play",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q095",
+   "canal": "play",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q096",
+   "canal": "play",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q097",
+   "canal": "play",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q098",
+   "canal": "play",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q099",
+   "canal": "play",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q100",
+   "canal": "play",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q101",
+   "canal": "avatar",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q102",
+   "canal": "avatar",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q103",
+   "canal": "avatar",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q104",
+   "canal": "avatar",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q105",
+   "canal": "avatar",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q106",
+   "canal": "avatar",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q107",
+   "canal": "avatar",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q108",
+   "canal": "avatar",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q109",
+   "canal": "avatar",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q110",
+   "canal": "avatar",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q111",
+   "canal": "avatar",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q112",
+   "canal": "avatar",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q113",
+   "canal": "avatar",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q114",
+   "canal": "avatar",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q115",
+   "canal": "avatar",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q116",
+   "canal": "avatar",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q117",
+   "canal": "avatar",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q118",
+   "canal": "avatar",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q119",
+   "canal": "avatar",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q120",
+   "canal": "avatar",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q121",
+   "canal": "avatar",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q122",
+   "canal": "avatar",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q123",
+   "canal": "avatar",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q124",
+   "canal": "avatar",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q125",
+   "canal": "avatar",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q126",
+   "canal": "story",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q127",
+   "canal": "story",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q128",
+   "canal": "story",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q129",
+   "canal": "story",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q130",
+   "canal": "story",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q131",
+   "canal": "story",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q132",
+   "canal": "story",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q133",
+   "canal": "story",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q134",
+   "canal": "story",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q135",
+   "canal": "story",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q136",
+   "canal": "story",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q137",
+   "canal": "story",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q138",
+   "canal": "story",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q139",
+   "canal": "story",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q140",
+   "canal": "story",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q141",
+   "canal": "story",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q142",
+   "canal": "story",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q143",
+   "canal": "story",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q144",
+   "canal": "story",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q145",
+   "canal": "story",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q146",
+   "canal": "story",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q147",
+   "canal": "story",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q148",
+   "canal": "story",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q149",
+   "canal": "story",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q150",
+   "canal": "story",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q151",
+   "canal": "care",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q152",
+   "canal": "care",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q153",
+   "canal": "care",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q154",
+   "canal": "care",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q155",
+   "canal": "care",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q156",
+   "canal": "care",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q157",
+   "canal": "care",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q158",
+   "canal": "care",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q159",
+   "canal": "care",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q160",
+   "canal": "care",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q161",
+   "canal": "care",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q162",
+   "canal": "care",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q163",
+   "canal": "care",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q164",
+   "canal": "care",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q165",
+   "canal": "care",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q166",
+   "canal": "care",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q167",
+   "canal": "care",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q168",
+   "canal": "care",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q169",
+   "canal": "care",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q170",
+   "canal": "care",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q171",
+   "canal": "care",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q172",
+   "canal": "care",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q173",
+   "canal": "care",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q174",
+   "canal": "care",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q175",
+   "canal": "care",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q176",
+   "canal": "rest",
+   "row": 1,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q177",
+   "canal": "rest",
+   "row": 2,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q178",
+   "canal": "rest",
+   "row": 3,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q179",
+   "canal": "rest",
+   "row": 4,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q180",
+   "canal": "rest",
+   "row": 5,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q181",
+   "canal": "rest",
+   "row": 6,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q182",
+   "canal": "rest",
+   "row": 7,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q183",
+   "canal": "rest",
+   "row": 8,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q184",
+   "canal": "rest",
+   "row": 9,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q185",
+   "canal": "rest",
+   "row": 10,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q186",
+   "canal": "rest",
+   "row": 11,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q187",
+   "canal": "rest",
+   "row": 12,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q188",
+   "canal": "rest",
+   "row": 13,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q189",
+   "canal": "rest",
+   "row": 14,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q190",
+   "canal": "rest",
+   "row": 15,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q191",
+   "canal": "rest",
+   "row": 16,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q192",
+   "canal": "rest",
+   "row": 17,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q193",
+   "canal": "rest",
+   "row": 18,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q194",
+   "canal": "rest",
+   "row": 19,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q195",
+   "canal": "rest",
+   "row": 20,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q196",
+   "canal": "rest",
+   "row": 21,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q197",
+   "canal": "rest",
+   "row": 22,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q198",
+   "canal": "rest",
+   "row": 23,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q199",
+   "canal": "rest",
+   "row": 24,
+   "prompt": null,
+   "status": "empty"
+  },
+  {
+   "id": "Q200",
+   "canal": "rest",
+   "row": 25,
+   "prompt": null,
+   "status": "empty"
+  }
+ ],
+ "ratios": {
+  "basis": "nurse_station/assessment.py",
+  "note": "questionnaire-ratio comparison only; never a diagnosis, never IQ"
+ },
+ "logo": {
+  "file": "logo.svg",
+  "concept": "a playing card whose upper half is a canal-bridge arch and whose lower half holds the figure 200; deep aqua and ivory with a thin gold rule; wordmark SOLITAIRE CODE in spaced capitals, '200' in a numeral set apart",
+  "tagline_en": "Lay only what you can name."
+ }
+}

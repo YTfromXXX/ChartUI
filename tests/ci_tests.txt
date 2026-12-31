@@ -49,3 +49,4 @@ tests/backend/test_research_ledger.py
 nurse_station/tests/test_provenance_record.py
 nurse_station/tests/test_play_taxonomy_gui.py
 tests/backend/test_venetian_ledger.py
+nurse_station/tests/test_solitaire200.py
