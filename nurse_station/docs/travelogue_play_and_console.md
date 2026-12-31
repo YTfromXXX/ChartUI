@@ -21,6 +21,9 @@ node --test nurse_station/gui/test/model.test.js
 ```
 Checked in a real browser (Chromium via Playwright): no console errors, no request outside the page's own origin, the gem switch changes only the side menu, the six scenes reach "channel 15", a hostile title (`<img onerror=...>`) is refused and injects nothing. The page carries a strict CSP (`default-src 'none'; script-src 'self'; style-src 'self'`).
 
+### 4b. Inside the Next.js monitor (ple-harness)
+The same console is also a React client component at `/monitor/nurse` in the ple-harness app (route group `(monitor)`, Bootstrap side). It uses pinned copies of `gui/console_model.js` and `gui/demo_data.js` (synced with `intake/sync_from_chartui.py`, not edited there), colours are set through the CSSOM (no inline style attributes), and a browser check found no console errors and no outside requests on that page. The ple-harness pages other than this one still try to reach the not-yet-running gateway on 127.0.0.1:4000.
+
 ## 5. Pop-up weather frame and the aqua-garden scene
 The central screen is the iframe monitor (`monitor/monitor_bridge.js`: sandboxed, fixed message types) showing a weather-map frame with the DEMO label always visible. **I did not use meteum.ai or any other site's maps**: no scraping; a real forecast needs an official API under its own terms (see `docs/assistants_design.md`). The "photographer-real" Unity fairy is a target in the spec (`scenes.aqua_garden`: gemBlue winged forecaster, umbrella, underwater caustics, reduced-motion off-switch, new motion `umbrella_hold`); no scene, model or image service has been chosen or run.
 
