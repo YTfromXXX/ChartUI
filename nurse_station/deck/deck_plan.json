@@ -1,0 +1,595 @@
+{
+ "format": "deck-plan/1",
+ "isProvisional": true,
+ "title": {
+  "ja": "ソリティア・コード 200",
+  "en": "SOLITAIRE CODE 200"
+ },
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapter 1 (gemBlue's narration) is written out; chapters 2-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "deck": {
+  "aspect": "16:9",
+  "clicks": 200,
+  "slide_per_click": true,
+  "stop": "休む"
+ },
+ "characters": {
+  "luna6": "ルナ6(語り・ナビゲーター)",
+  "blue": "碧(gemBlue)",
+  "red": "紅(gemRed)",
+  "guest": "客人",
+  "none": "(話者なし)"
+ },
+ "input_types": {
+  "click": "クリックのみ",
+  "reflect": "考えるだけ(入力も保存もしない)",
+  "choice": "3択(同じ形・事前選択なし・休むを含む)",
+  "board_click": "小さな札あそびのクリック(時間・点数・失敗表示なし)",
+  "memo": "短いメモ(200字以内・この画面の中だけ・個人情報不可)"
+ },
+ "animations": {
+  "card_fan_in": {
+   "durationMs": 600,
+   "description": "札が画面の端から扇状に広がる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "card_flip_question": {
+   "durationMs": 600,
+   "description": "札が裏返り、「?」が現れる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "ink_ripple": {
+   "durationMs": 800,
+   "description": "水面に墨の波紋がゆっくり広がる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  }
+ },
+ "images": {
+  "logo_solitaire200": {
+   "source": "code_drawn",
+   "file": "solitaire200/logo.svg"
+  },
+  "window_lights": {
+   "source": "code_drawn",
+   "description": "夜の窓の灯りのシルエット(文字なし)"
+  },
+  "empty_chair": {
+   "source": "code_drawn",
+   "description": "書庫の光の中の空の椅子(文字なし)"
+  },
+  "red_blue_cards": {
+   "source": "code_drawn",
+   "description": "赤い札と青い札(文字なし)"
+  }
+ },
+ "mini_games": {
+  "pairs_match": {
+   "rules": [
+    "札を2枚めくって組み合わせる",
+    "時間制限・点数・失敗の表示なし",
+    "いつでも休める"
+   ]
+  },
+  "solitaire_lay": {
+   "rules": [
+    "札は出どころの記録が USE のものだけ置ける(solitaire200)",
+    "この章の札は見本(DEMO)",
+    "点数なし"
+   ]
+  }
+ },
+ "sections": [
+  {
+   "id": "ch1",
+   "canal": "observe",
+   "act": "ki",
+   "title": "碧の語り: 知らされずに育つ",
+   "clicks": 25,
+   "detail": "detailed"
+  },
+  {
+   "id": "ch2",
+   "canal": "source",
+   "act": "ki",
+   "title": "出どころを問う: 札と台帳",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "narration",
+     "board",
+     "image_only"
+    ],
+    "board": "solitaire_lay: 台帳の主張を札にして置く",
+    "inputs": [
+     "click",
+     "board_click"
+    ],
+    "animations": [
+     "ledger_open"
+    ],
+    "image_only": [
+     "ledger_page"
+    ]
+   }
+  },
+  {
+   "id": "ch3",
+   "canal": "test",
+   "act": "sho",
+   "title": "工房の分業: 手が連なる",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "narration",
+     "animation",
+     "image_only"
+    ],
+    "board": null,
+    "inputs": [
+     "click",
+     "reflect"
+    ],
+    "animations": [
+     "workshop_chain"
+    ],
+    "image_only": [
+     "workshop_court"
+    ]
+   }
+  },
+  {
+   "id": "ch4",
+   "canal": "play",
+   "act": "sho",
+   "title": "札遊び: ソリティアの一局",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "board",
+     "narration"
+    ],
+    "board": "solitaire_lay: 8本の運河に札を置く一局(点数なし)",
+    "inputs": [
+     "board_click",
+     "click"
+    ],
+    "animations": [
+     "card_deal"
+    ],
+    "image_only": []
+   }
+  },
+  {
+   "id": "ch5",
+   "canal": "avatar",
+   "act": "ten",
+   "title": "紅との出会い",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "pair_chat",
+     "narration"
+    ],
+    "board": null,
+    "inputs": [
+     "choice",
+     "click"
+    ],
+    "animations": [
+     "two_cards_meet"
+    ],
+    "image_only": [
+     "red_blue_cards"
+    ]
+   }
+  },
+  {
+   "id": "ch6",
+   "canal": "story",
+   "act": "ten",
+   "title": "客人の比較: 体を見る流儀",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "narration",
+     "board"
+    ],
+    "board": "pairs_match: 見方と枠組みを組み合わせる(効果の主張なし)",
+    "inputs": [
+     "click",
+     "board_click",
+     "memo"
+    ],
+    "animations": [
+     "frame_overlay"
+    ],
+    "image_only": [
+     "two_frames"
+    ]
+   }
+  },
+  {
+   "id": "ch7",
+   "canal": "care",
+   "act": "ketsu",
+   "title": "いたわり: 休むことを選ぶ",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "pair_chat",
+     "narration"
+    ],
+    "board": null,
+    "inputs": [
+     "choice",
+     "reflect"
+    ],
+    "animations": [
+     "lamp_dim"
+    ],
+    "image_only": [
+     "night_window"
+    ]
+   }
+  },
+  {
+   "id": "ch8",
+   "canal": "rest",
+   "act": "ketsu",
+   "title": "札を並べる: 今夜はここまで",
+   "clicks": 25,
+   "detail": "outline",
+   "planned": {
+    "kinds": [
+     "board",
+     "narration",
+     "image_only"
+    ],
+    "board": "solitaire_lay: 出どころの分かる札だけ並べて終える",
+    "inputs": [
+     "board_click",
+     "click"
+    ],
+    "animations": [
+     "cards_settle"
+    ],
+    "image_only": [
+     "lagoon_dawn"
+    ]
+   }
+  }
+ ],
+ "chapter1": [
+  {
+   "n": 1,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "logo_solitaire200",
+   "note": "タイトルカード(英語ロゴ)"
+  },
+  {
+   "n": 2,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "card_fan_in",
+   "note": "札が扇のように広がる"
+  },
+  {
+   "n": 3,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "これは、碧という人の、静かな夜の話です。",
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 4,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "碧は、両親の仕事を、知らされずに育ちました。",
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 5,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "window_lights",
+   "note": "灯りのともる窓のシルエット。文字なし"
+  },
+  {
+   "n": 6,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "夜になると、窓の灯りの数を、数える子でした。",
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 7,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "数が合う日は、安心して眠れました。",
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 8,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "あなたにも、数えて安心する癖はありますか。書かなくて大丈夫です。",
+   "backdrop": "canal_morning",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ。入力も保存もなし。クリックで次へ"
+   }
+  },
+  {
+   "n": 9,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "家の話は、いつも途中で、別の話に変わりました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 10,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "card_flip_question",
+   "rest_offer": true,
+   "note": "裏返した札に「?」。ここで休む案内"
+  },
+  {
+   "n": 11,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "知らされないことは、空白として、胸に残ります。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 12,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "空白は、聞いてはいけない場所のように見えました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 13,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "札を二枚めくって、組み合わせてみましょう。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "board_click",
+    "what": "札を2枚クリック(時間制限・点数・失敗の表示なし)"
+   },
+   "game": "pairs_match",
+   "pairs": [
+    [
+     "聞けなかったこと",
+     "あとで聞いたこと"
+    ],
+    [
+     "空白",
+     "出どころ"
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "親戚に、掘った側の人がいたと、後で聞きました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 15,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "empty_chair",
+   "note": "書庫の光の中の空の椅子。文字なし"
+  },
+  {
+   "n": 16,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "何も知らなかった私を、責めてよいのか、分かりません。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 17,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "ここで、碧の気持ちを、どう受け止めますか。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "choice",
+    "what": "3つの返し方から1つ(同じ形・事前選択なし)",
+    "options": [
+     {
+      "id": "listen",
+      "label": "そのまま聞く"
+     },
+     {
+      "id": "reflect",
+      "label": "言い換えて返す"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー、ルナ6がナビゲーター"
+  },
+  {
+   "n": 18,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "選んだ受け止め方は、この先の語りの調子にだけ使われます。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 19,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "知らなかったことは、償いを免れる理由になるのか。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 20,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "ink_ripple",
+   "rest_offer": true,
+   "note": "水面に墨の波紋。点滅なし"
+  },
+  {
+   "n": 21,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "答えは、ここでは出しません。置いておく場所を作ります。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 22,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "最初の一枚を、卓に置きましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "見本の札(DEMO)を卓へクリックで置く"
+   },
+   "game": "solitaire_lay",
+   "card": "名前を呼べる事実(見本・DEMO)"
+  },
+  {
+   "n": 23,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "札は、出どころの分かるものから、並べます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 24,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次の章で、紅という人に出会います。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 25,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "red_blue_cards",
+   "rest_offer": true,
+   "note": "赤い札と青い札が並ぶ。章の終わり"
+  }
+ ],
+ "keynote": {
+  "hint": "1クリック=1スライド。Keynote の「マジックムーブ」(PowerPoint なら「変形」)で、背景と札の移動をつなげる。動きを減らす設定の人には、同じ内容を静止画の切り替えで出す。"
+ }
+}

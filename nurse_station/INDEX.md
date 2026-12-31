@@ -1,0 +1,47 @@
+# nurse_station: 案内図 (INDEX)
+
+フォルダは移動していません(テストや書き出しスクリプトがパスに依存するため)。どこに何があるかを、ここで案内します。ここに書いたパスは、テストが「実在するか」を確かめます。
+
+## 読む順番
+1. `README.md`: 全体の説明
+2. `docs/paper_stage_framework.md`: 論文ステージ(起承転結・背景・主張の確認状況)
+3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語りから)
+4. `solitaire200/HANDOFF.md`: Mac や次の作業場所への引き継ぎ
+
+## 物語・台本・デッキ
+- `play/fairy_play.json`: 妖精の旅の戯曲(チャンネル14)
+- `play/paper_stage.json`: 論文ステージ(4幕・背景・要確認の主張・選択場面・メモ欄)
+- `play/gem_backstory.json`: 紅と碧の生い立ち(架空)と、語りの借用枠(空)
+- `play/gem_red_kit.json`: gemRed の持ち物(未連携・未確認)
+- `play/lounge_trip.json`: ルナ6のラウンジ話(音楽API・旅行の枠は設計のみ)
+- `deck/deck_plan.json`: 200クリックのデッキ計画(1クリック=1スライド)
+- `deck/deck_plan.py`: 計画の検査と `deck/storyboard.md` の生成
+- `solitaire200/spec.json`: 200枚の札の配置(空)と、英語タイトル
+- `solitaire200/logo.svg`: 英語ロゴ
+
+## 画面(コンソール)
+- `gui/index.html`: コンソール本体(`python -m http.server --bind 127.0.0.1 -d nurse_station/gui 8300`)
+- `gui/console_model.js`: 画面の純粋なモデルと検証
+- `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
+
+## 調査と出どころ
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(いまは検証済み 0)
+- `provenance_record.py`: 出どころの関門(由来不明は隔離)
+
+## 安全・部署・メール
+- `care_safety.py`: ケア部署の安全な振り分け
+- `departments.example.json`: 部署と看護師
+- `persona_mail.py`: ペルソナのメールの別名(自分のドメインだけ)
+- `command_layer.py`: 緊急時の確認レイヤー(実行はしない)
+- `llm_taxonomy.json`: モデルの8クラス(ルナ6に見せる範囲)
+
+## 配備・検証
+- `deploy/vultr`: systemd とリバースプロキシのひな型
+- `worker`: メール受け口(中身を見ない)
+- `unity/humanoid_spec.json`: ヒューマノイドの動き・表情の仕様
+- `tests`: テスト一式
+- `github/nurse_station.yml`: CI(書き出し時に `.github/workflows` へ入る)
+
+## 生成物と手書きの区別
+- 生成物: `gui/demo_data.js`、`deck/storyboard.md`。元の JSON を直してから、`python nurse_station/gui/build_demo.py` と `python nurse_station/deck/deck_plan.py` を実行する。
+- 手書き: 上記の JSON と文書。

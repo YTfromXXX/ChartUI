@@ -1,0 +1,117 @@
+"""Checker and storyboard writer for deck/deck_plan.json: the 200-click deck plan (chapter 1 written out, 2-8 outlined). Offline."""
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent
+KINDS = ("narration", "image_only", "animation", "input", "board", "pair_chat")
+INPUT_TYPES = ("click", "reflect", "choice", "board_click", "memo")
+PRESSURE = ("今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残りわずか", "残り時間", "見逃", "急い", "ここだけ", "最後のチャンス")
+REAL = ("ティツィアーノ", "クリムト", "ウォーホル", "ヴェサリウス", "ハンター", "ポケモン", "サトシ", "ピカチュウ", "ラティ")
+BACKDROPS = ("canal_morning", "workshop_court", "archive_hall", "lagoon_night", "card_table")
+
+
+class DeckError(ValueError):
+    pass
+
+
+def load(path=None):
+    return json.loads(pathlib.Path(path or HERE / "deck_plan.json").read_text(encoding="utf-8"))
+
+
+def check(p):
+    if p.get("format") != "deck-plan/1" or p.get("isProvisional") is not True:
+        raise DeckError("not a provisional deck-plan/1")
+    for needle in ("Fiction", "no film material", "no pressure", "no input collects personal data", "a stop is always available"):
+        if needle not in p["note"]:
+            raise DeckError("note must state: " + needle)
+    d = p["deck"]
+    if d["clicks"] != 200 or d["slide_per_click"] is not True or not d["stop"]:
+        raise DeckError("200 clicks, one slide per click, with a stop")
+    secs = p["sections"]
+    if sum(s["clicks"] for s in secs) != 200 or len(secs) != 8 or [s["id"] for s in secs] != ["ch%d" % i for i in range(1, 9)]:
+        raise DeckError("8 sections of clicks summing to 200")
+    if [s["act"] for s in secs] != ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]:
+        raise DeckError("sections must follow ki, sho, ten, ketsu")
+    for s in secs[1:]:
+        if s["detail"] != "outline" or not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
+            raise DeckError("%s: outline needs planned mechanics and known input types" % s["id"])
+        for a in s["planned"]["animations"]:
+            pass
+    items = p["chapter1"]
+    if [i["n"] for i in items] != list(range(1, 26)) or secs[0]["clicks"] != 25 or secs[0]["detail"] != "detailed":
+        raise DeckError("chapter 1 must be clicks 1..25")
+    for it in items:
+        n = it["n"]
+        if it["kind"] not in KINDS or it["speaker"] not in p["characters"] or it["backdrop"] not in BACKDROPS:
+            raise DeckError("click %d: bad kind, speaker or backdrop" % n)
+        if it["kind"] in ("narration", "input", "board", "pair_chat"):
+            t = it["text"]
+            if not isinstance(t, str) or not (1 <= len(t) <= 60) or any(c in t for c in "<>@\n") or it["speaker"] == "none":
+                raise DeckError("click %d: a spoken line needs a speaker and 1-60 plain characters" % n)
+        if it["kind"] in ("image_only", "animation") and (it["text"] is not None or it["speaker"] != "none"):
+            raise DeckError("click %d: image-only and animation clicks carry no text" % n)
+        if it["kind"] == "image_only" and (it.get("image") not in p["images"] or p["images"][it["image"]]["source"] != "code_drawn"):
+            raise DeckError("click %d: images must be code-drawn (owner-supplied pictures need a USE provenance record first)" % n)
+        if it["kind"] == "animation":
+            a = p["animations"].get(it.get("animation"))
+            if not a or a["reducedMotion"] != "cut" or a["flashes"] != 0 or a["durationMs"] > 800:
+                raise DeckError("click %d: animation must be known, <=800 ms, flash-free, cut when motion is reduced" % n)
+        if it["input"]["type"] not in p["input_types"]:
+            raise DeckError("click %d: unknown input type" % n)
+        if it["input"]["type"] == "choice":
+            o = it["input"]["options"]
+            if len(o) != 3 or len({x["id"] for x in o}) != 3 or "rest" not in [x["id"] for x in o] or "preselected" in it["input"]:
+                raise DeckError("click %d: a choice has 3 equal options, includes rest, none preselected" % n)
+        if it["kind"] == "board" and it["game"] not in p["mini_games"]:
+            raise DeckError("click %d: unknown mini game" % n)
+        if n % 10 == 0 and not it.get("rest_offer"):
+            raise DeckError("click %d: a rest offer at every 10th click" % n)
+    blob = json.dumps(p, ensure_ascii=False)
+    for w in PRESSURE:
+        if w in blob:
+            raise DeckError("pressure wording: " + w)
+    for w in REAL:
+        if w in blob:
+            raise DeckError("real person or film name: " + w)
+    if items[0]["kind"] != "image_only" or p["chapter1"][-1]["rest_offer"] is not True:
+        raise DeckError("chapter 1 opens with the title card and closes with a rest offer")
+    return True
+
+
+def storyboard(p):
+    check(p)
+    ch = p["characters"]
+    out = ["# 台本と脚本: 第1章「碧の語り」(クリック 1〜25) と、第2〜8章の骨子", "",
+           "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。", "",
+           "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |", "|---|---|---|---|---|---|"]
+    for it in p["chapter1"]:
+        screen = ["背景: " + it["backdrop"]]
+        if it.get("image"):
+            screen.append("画像のみ: " + it["image"])
+        if it.get("animation"):
+            a = p["animations"][it["animation"]]
+            screen.append("動き: %s(%dms、%s)" % (it["animation"], a["durationMs"], a["description"]))
+        if it.get("game"):
+            screen.append("札あそび: " + it["game"])
+        if it.get("note"):
+            screen.append(it["note"])
+        if it.get("rest_offer"):
+            screen.append("休む案内を出す")
+        inp = it["input"]["what"]
+        if it["input"]["type"] == "choice":
+            inp += ": " + " / ".join(o["label"] for o in it["input"]["options"])
+        out.append("| %d | %s | %s | %s | %s | %s |" % (it["n"], it["kind"], ch[it["speaker"]], it["text"] or "(なし)", "<br>".join(screen), inp))
+    out += ["", "## 第2〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
+    for s in p["sections"][1:]:
+        pl = s["planned"]
+        out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (s["id"], s["canal"], s["act"], s["title"], ", ".join(pl["kinds"]), pl["board"] or "-", ", ".join(pl["inputs"]), ", ".join(pl["animations"]) or "-", ", ".join(pl["image_only"]) or "-"))
+    out += ["", "## 入力の種類", ""] + ["- `%s`: %s" % (k, v) for k, v in p["input_types"].items()]
+    out += ["", "## 動き(すべて 0.8 秒以内・点滅なし・動きを減らす設定では切り替えのみ)", ""] + ["- `%s`: %s(%dms)" % (k, v["description"], v["durationMs"]) for k, v in p["animations"].items()]
+    out += ["", "## 札あそび", ""] + ["- `%s`: %s" % (k, " / ".join(v["rules"])) for k, v in p["mini_games"].items()]
+    out += ["", "## Keynote / PowerPoint", "", p["keynote"]["hint"], ""]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    (HERE / "storyboard.md").write_text(storyboard(load()), encoding="utf-8")
+    print("wrote storyboard.md")
