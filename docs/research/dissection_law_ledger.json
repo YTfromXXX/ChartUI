@@ -1,8 +1,16 @@
 {
  "format": "research-ledger/1",
  "topic": "When did medical dissection stop being treated as a crime (Japan, Korea), and how do law, cemeteries and inheritance meet? A first pass from one web search each on 2026-12-31.",
- "rule": "Pacioli check: every claim must be backed by at least one listed source (credit), and every listed source must back at least one claim (no orphan entries). A claim may be marked 'verified' only with a primary source that was OPENED or two independent sources; nothing here is verified yet.",
+ "rule": "Pacioli check: every claim must be backed by at least one listed source (credit), and every listed source must back at least one claim (no orphan entries). A claim may be marked 'verified' only with a primary source that was OPENED or two independent sources that were opened. Claims C1, C2 and C9-C13 are verified against the statute text itself (S7); everything else is still second-hand.",
  "sources": [
+  {
+   "id": "S7",
+   "title": "Corpse Dissection and Preservation Act: statute text from the e-Gov law-data API (main provision, 22 article blocks)",
+   "url": "https://laws.e-gov.go.jp/api/1/lawdata/324AC0000000204",
+   "kind": "primary-law-text",
+   "opened": true,
+   "note": "opened and parsed 2026-12-31; sha256 of the XML bytes 093a2e14c9d02fa1181a2179965fe67e32d05b5baebc1449e5cf6c771cb39286; verbatim text in docs/research/shitai_kaibo_hozonho_text.md; the text uses 拘禁刑, so it reflects a recent revision, but the enforcement date was not checked"
+  },
   {
    "id": "S1",
    "title": "Corpse Dissection and Preservation Act (昭和24年法律第204号), law-translation site",
@@ -57,23 +65,23 @@
    "id": "C1",
    "scope": "JP",
    "text": "The Corpse Dissection and Preservation Act is Act No. 204 of 1949 (昭和24年).",
-   "status": "reported",
+   "status": "verified",
    "sources": [
+    "S7",
     "S1",
     "S2"
    ],
-   "caveat": "the number was read from a page title in search results"
+   "caveat": "S1 and S2 were not opened; S7 (the statute text) carries the verification. Promulgated 10 June 1949 (Showa 24)"
   },
   {
    "id": "C2",
    "scope": "JP",
-   "text": "The 1949 Act makes the permission of the head of the public health centre the rule for dissection and states its purpose as serving medical education or research; certain accredited doctors are exempt from permission (Article 2).",
-   "status": "reported",
+   "text": "Article 2(1): whoever wants to dissect a body must beforehand obtain the permission of the head of the public health centre of the place, except in listed cases (a doctor, dentist or other person accredited by the Minister; a professor or associate professor of anatomy, pathology or forensic medicine at a medical university; the supervising-doctor autopsies of Article 8; autopsies under the Code of Criminal Procedure, the Food Sanitation Act, the Quarantine Act, and the 2012 Act on investigating the cause of death or identity of bodies handled by the police). Article 2(2): the head may grant permission only where it is especially needed for public health or medical education or research. Article 1 states the Act's purpose as improving public health and serving medical education or research.",
+   "status": "verified",
    "sources": [
-    "S3",
-    "S4"
+    "S7"
    ],
-   "caveat": "second-hand summary; read the Act itself"
+   "caveat": "quoted from the statute text; the list of exceptions is as amended up to the fetched version"
   },
   {
    "id": "C3",
@@ -136,7 +144,57 @@
     "S6"
    ],
    "caveat": "a gap, not a finding"
+  },
+  {
+   "id": "C9",
+   "scope": "JP",
+   "text": "Article 7: whoever dissects a body must obtain the consent of the bereaved family, except (among others) when nobody has claimed the body 30 days after death was confirmed, when two doctors who treated the patient find the dissection especially necessary and the family cannot be found or reached in time, and in the cases of Article 2(1)(3)(4)(7), the Food Sanitation Act and the Quarantine Act.",
+   "status": "verified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "paraphrase of the statute; the exact wording is in shitai_kaibo_hozonho_text.md"
+  },
+  {
+   "id": "C10",
+   "scope": "JP",
+   "text": "Articles 12-15: the mayor may deliver an unclaimed body to the head of a medical university on request; that head must hand the body back if a claimant asks within 30 days of confirmed death (Art. 14); after that period, if an heir or another person closely connected to the dead asks, the whole or part of the body must be handed back, unless the body is exceptionally hard to obtain and its keeping is needed for medical education or research (Art. 15).",
+   "status": "verified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "paraphrase; Article 15 is where the statute speaks of heirs (相続人), the only mention of inheritance in the main text"
+  },
+  {
+   "id": "C11",
+   "scope": "JP",
+   "text": "Articles 13 and 21 tie the Act to burial law: a body delivery certificate counts as the permission and the burial or cremation permit under Articles 5(1) and 8 of the Graveyards and Burial Act (Act No. 48 of 1948) for burial or cremation carried out by the university head, and that head bears the costs of transport, burial or cremation and a grave marker.",
+   "status": "verified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "paraphrase; the main text never regulates graveyards or inheritance of graves themselves"
+  },
+  {
+   "id": "C12",
+   "scope": "JP",
+   "text": "Article 20: whoever dissects a body or keeps all or part of it must take care not to lack due respect (礼意) in handling it.",
+   "status": "verified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "paraphrase"
+  },
+  {
+   "id": "C13",
+   "scope": "JP",
+   "text": "Penalties: violating Article 2(1) (dissection without the required permission), Article 14 or Article 15 is punishable by up to six months' imprisonment without work (拘禁刑) or a fine of up to 30,000 yen (Art. 22); violating Article 9 (dissection room) or Article 19 (keeping a body or part without family consent and permission) by a fine of up to 20,000 yen (Art. 23).",
+   "status": "verified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "paraphrase; whether other statutes (for example the Criminal Code's offence of damaging a corpse) apply to dissection outside this Act was NOT checked here"
   }
  ],
- "answerSoFar": "There is no single 'day' the search supports. In Japan the picture is a sequence (an old practice of forbidding or avoiding dissection, a first recorded dissection in 1754, a 1908 ordinance that punished unauthorised dissection, and the 1949 Act that makes it lawful under permission). In Korea the sources found date teaching dissection to 1910 and say nothing about a statute. Both need primary sources and a legal historian."
+ "answerSoFar": "Japan: the statute itself (opened and verbatim in shitai_kaibo_hozonho_text.md) makes dissection lawful with the permission of the head of the public health centre, with family consent, in a dissection room, with due respect, and punishes dissection without the required permission (Art. 2(1)) and refusing to return a body to a claimant (Arts. 14-15); it ties unclaimed bodies to burial law and to heirs' claims (Art. 15). It does not itself mark a 'day' on which dissection stopped being a crime: earlier history (1754, the 1908 ordinance, Meiji-period notices, the Criminal Code) is still second-hand or unchecked. Korea: only teaching-dissection dates (1910) and no statute found."
 }
