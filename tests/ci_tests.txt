@@ -46,3 +46,4 @@ nurse_station/tests/test_humanoid_and_monitor.py
 nurse_station/tests/test_vultr_templates.py
 nurse_station/tests/test_care_departments.py
 tests/backend/test_research_ledger.py
+nurse_station/tests/test_provenance_record.py

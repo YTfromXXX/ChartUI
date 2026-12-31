@@ -49,3 +49,5 @@ Test the layer: `python -m pytest -q nurse_station/tests` (the command-layer tes
 Left-side mail assistant, iframe monitor and Unity humanoid design: `docs/humanoid_and_monitor_design.md` (`unity/humanoid_spec.json`, `monitor/monitor_bridge.js`). The `/handshake` receiver they report on is `python_vm_api/handshake_server.py` in ChartUI.
 
 Care departments (皮膚科 / 精神科): `care-derma-guide` and `care-psych-guide`, general information only, nothing stored, with a keyword safety router (`care_safety.py`), the transcribed image reading (`derma_reference.json`) and the limits: `docs/care_departments.md`. The wording needs review by clinicians before real use.
+
+Provenance gate for persona material (`provenance_record.py`: unknown origin is quarantined) and the "Fabrica for personas" concept: `docs/persona_research_fabrica.md`.
