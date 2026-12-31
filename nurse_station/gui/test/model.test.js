@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import * as m from "../console_model.js";
-import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE } from "../demo_data.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE, BACKSTORY } from "../demo_data.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -139,4 +139,30 @@ test("the paper stage is fiction, four acts in order, claims unchecked, and back
     (p) => { p.acts.reverse(); }, (p) => { p.music.status = "connected"; }, (p) => { p.music.candidates[0].verified = true; }, (p) => { p.voice.stop = ""; }, (p) => { p.acts[3].lines.at(-1).who = "red"; },
     (p) => { p.acts[0].lines[0].text = "<b>x</b>"; }, (p) => { p.note = "A true history."; }, (p) => { p.characters.red.gem = "gemBlue"; }, (p) => { p.backdrops.canal_morning.kind = "photo"; }];
   for (const edit of cases) { const p = clone(STAGE); edit(p); assert.throws(() => m.validatePaperStage(p)); }
+});
+
+test("the choice scene is neutral: three equal options, nothing pre-selected, no pressure wording, a rest option", () => {
+  assert.ok(m.validateChoice(STAGE));
+  const v = m.choiceView(STAGE); assert.deepStrictEqual(v.options.map((o) => o.label), ["LOVE STORY", "MYSTERY", "休む"]); assert.strictEqual(v.afterAct, "ten");
+  assert.deepStrictEqual(m.toneFor(STAGE, "love"), { rest: false, tone: "love" }); assert.deepStrictEqual(m.toneFor(STAGE, "rest"), { rest: true, tone: null }); assert.throws(() => m.toneFor(STAGE, "x"), /unknown_option/);
+  const cases = [(p) => { p.choice.preselected = "love"; }, (p) => { p.choice.urgency = true; }, (p) => { p.choice.stored = true; }, (p) => { p.choice.equalWeight = false; }, (p) => { p.choice.options.pop(); },
+    (p) => { p.choice.options[2].id = "other"; }, (p) => { p.choice.options[0].effect = "今すぐ選ばないと後悔します"; }, (p) => { p.choice.prompt = "残りわずか。みんなが選んでいます"; }, (p) => { p.choice.afterAct = "nope"; }, (p) => { p.choice.options[1].label = "LOVE STORY"; }];
+  for (const edit of cases) { const p = clone(STAGE); edit(p); assert.throws(() => m.validateChoice(p)); }
+});
+
+test("comments are in-memory plain text with no links, addresses or markup, capped per act", () => {
+  const b = new m.CommentBoard(STAGE);
+  assert.strictEqual(b.add("ten", "書庫の場面は、もう少し静かに。"), 1); assert.deepStrictEqual(b.list("ten"), ["書庫の場面は、もう少し静かに。"]); assert.deepStrictEqual(b.list("ki"), []);
+  for (const bad of ["", "   ", "x".repeat(201), "<b>x</b>", "see https://x.example", "www.x.example", "name at-sign: \u0040", "line\nbreak", null, 5]) assert.throws(() => b.add("ten", bad), /bad_comment/, String(bad));
+  assert.throws(() => b.add("nope", "ok"), /unknown_act/); assert.throws(() => b.list("__proto__"), /unknown_act/);
+  for (let i = 1; i < STAGE.comments.maxPerAct; i++) b.add("ten", "m" + i);
+  assert.throws(() => b.add("ten", "one more"), /comment_limit/);
+});
+
+test("the backstory sheets are fictional adults tied to the stage, and the borrowed-voice slots stay empty", () => {
+  assert.ok(m.validateBackstory(BACKSTORY, STAGE));
+  assert.deepStrictEqual(Object.keys(BACKSTORY.sheets), ["red", "blue"]); assert.strictEqual(BACKSTORY.voiceSlots.slots.every((x) => x.phrase === null), true);
+  const cases = [(b) => { b.sheets.red.adult = false; }, (b) => { b.sheets.red.gem = "gemBlue"; }, (b) => { b.voiceSlots.slots[0].phrase = "copied words"; }, (b) => { b.voiceSlots.verified = true; }, (b) => { b.sheets.blue.timeline[0].text = "ウォーホルの話"; },
+    (b) => { b.sheets.blue.timeline = b.sheets.blue.timeline.slice(0, 2); }, (b) => { b.sheets.blue.linkedActs = ["nope"]; }, (b) => { b.sheets.red.limits = []; }, (b) => { b.note = "A true story."; }, (b) => { b.sheets.red.timeline[0].text = "<b>"; }];
+  for (const edit of cases) { const b = clone(BACKSTORY); edit(b); assert.throws(() => m.validateBackstory(b, STAGE)); }
 });

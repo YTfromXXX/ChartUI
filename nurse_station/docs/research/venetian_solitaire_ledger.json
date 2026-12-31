@@ -1,0 +1,145 @@
+{
+ "format": "research-ledger/1",
+ "topic": "Venetian Solitaire Code: historical claims behind the paper stage",
+ "rule": "A claim is 'verified' only with an opened primary source or two opened sources. On 2026-12-31 web search returned summaries only, and the four pages tried through the fetch tool did not open (their hosts are outside the session's allowed network). So NOTHING here is verified; every sourced claim is 'reported' and says what the summaries said.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Dodgson, Catalogue of Early German and Flemish Woodcuts (1903), vol. 1, p. 22 (Heidelberg digital library)",
+   "url": "https://digi.ub.uni-heidelberg.de/diglit/dodgson1903bd1/0022",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened (host not reachable). Summary seen: describes the 1441 Venetian order as forbidding import of foreign printed pictures and cards."
+  },
+  {
+   "id": "S2",
+   "title": "World of Playing Cards, early history of playing cards and timeline",
+   "url": "https://www.wopc.co.uk/history/earlyrefs",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened (host not reachable). Content not seen."
+  },
+  {
+   "id": "S3",
+   "title": "National Gallery of Art, Washington: Titian (artist page)",
+   "url": "https://www.nga.gov/artists/1932-titian",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened (host not reachable). Summary seen: assistants produced replicas and variants after his designs; the workshop's technical procedures remain unclear."
+  },
+  {
+   "id": "S4",
+   "title": "David Parlett, history of patience (solitaire) card games",
+   "url": "https://parlettgames.uk/histocs/patience.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened (host not reachable). Summary seen: earliest firm card-game references are late 18th / early 19th century; OED earliest 1801; origin uncertain."
+  },
+  {
+   "id": "S5",
+   "title": "The Week (UK): a brief history of Solitaire, Patience, and other card games for one",
+   "url": "https://theweek.com/articles/558738/brief-history-solitaire-patience-other-card-games",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary seen: origin murky; Baltic/German/Scandinavian suggestions."
+  },
+  {
+   "id": "S6",
+   "title": "Web search summaries, 2026-12-31 (cards in Venice; solitaire origin; Titian workshop)",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "summaries only; consumer sites repeated late-18th-century and Baltic claims without primary citations, and a Bastille legend traced to an 1801 English book was reported as a myth"
+  },
+  {
+   "id": "S7",
+   "title": "No search yet for Klimt, Warhol or Eastern-medicine claims",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "placeholder: these claims have not been researched"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "scope": "GENERAL",
+   "stageClaim": "c_cards_venice",
+   "text": "A Venetian order of 11 October 1441 is cited as forbidding the import of foreign printed playing cards and figures, to protect the city's card makers.",
+   "status": "reported",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "caveat": "reported by summaries of secondary and older sources; the governing body is named differently (Senate vs Signoria); not opened, not verified"
+  },
+  {
+   "id": "C2",
+   "scope": "GENERAL",
+   "stageClaim": "c_workshop_chain",
+   "text": "Titian's workshop used assistants to produce replicas and variants of his designs; separating his own hand from the workshop's is difficult and the technical procedures are unclear.",
+   "status": "reported-single-source",
+   "sources": [
+    "S3"
+   ],
+   "caveat": "from a museum page summary; not opened; says nothing about the Fabrica illustrations"
+  },
+  {
+   "id": "C3",
+   "scope": "GENERAL",
+   "stageClaim": "c_solitaire_history",
+   "text": "The earliest firm references to solitaire/patience as a card game are late 18th to early 19th century (OED earliest 1801); a 1746 'solitaire' most likely means the peg board game; the origin is uncertain.",
+   "status": "reported",
+   "sources": [
+    "S4",
+    "S5"
+   ],
+   "caveat": "two unopened secondary pages; consumer sites disagree; not verified"
+  },
+  {
+   "id": "C4",
+   "scope": "GENERAL",
+   "stageClaim": "c_venice_solitaire_link",
+   "text": "No source found in the searches ties solitaire's origin to Venice; the paper's 'Venetian solitaire' is therefore a literary device.",
+   "status": "search-gap",
+   "sources": [
+    "S6"
+   ],
+   "caveat": "a gap in one round of searching, not a proof of absence"
+  },
+  {
+   "id": "C5",
+   "scope": "GENERAL",
+   "stageClaim": "c_klimt_symbolism",
+   "text": "Klimt's gold-leaf work belongs to Symbolism and the Vienna Secession (the feminist-culture reading is the owner's interpretation).",
+   "status": "unverified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "not researched yet"
+  },
+  {
+   "id": "C6",
+   "scope": "GENERAL",
+   "stageClaim": "c_warhol_serial",
+   "text": "Warhol's serial reproduction comments on mass production and the art industry (the Black-culture reading is the owner's interpretation and needs a careful, sourced treatment).",
+   "status": "unverified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "not researched yet"
+  },
+  {
+   "id": "C7",
+   "scope": "GENERAL",
+   "stageClaim": "c_eastern_views",
+   "text": "Eastern medical and Orient cultural traditions describe the body in frameworks different from anatomy (description only, no efficacy claim).",
+   "status": "unverified",
+   "sources": [
+    "S7"
+   ],
+   "caveat": "not researched yet; never medical advice"
+  }
+ ],
+ "answerSoFar": "Cards in Venice (1441) and solitaire's late-18th-century date are reported by summaries but unopened; Titian's workshop-assistants point is from one unopened museum page; Venice and solitaire are not linked in anything found. Nothing is verified."
+}

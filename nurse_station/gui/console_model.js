@@ -234,6 +234,7 @@ export function validatePaperStage(p) {
   for (const b of STAGE_BANNED) { if (blob.includes(b.toLowerCase())) throw new Error("banned_word"); }
   if (p.music.status !== "not_integrated" || p.music.candidates.some((c) => c.verified !== false)) throw new Error("music_must_not_be_integrated");
   if (p.acts.at(-1).lines.at(-1).who !== "luna6") throw new Error("the_story_ends_with_the_narrator_stopping");
+  if (p.choice) validateChoice(p);
   return true;
 }
 
@@ -278,4 +279,61 @@ export function backdropShapes(p, id) {
     for (let i = 0; i < 4; i++) S.push({ tag: "rect", a: { x: 140 + i * 130, y: 190, width: 58, height: 82, rx: 6, fill: c.accent, stroke: c.wall, "stroke-width": "2", "fill-opacity": "0.85" } });
   }
   return S;
+}
+
+const PRESSURE = ["今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残り", "見逃", "急い", "ここだけ", "最後のチャンス"];
+
+/** The choice scene: three equal options, nothing pre-selected, no pressure wording, a rest option, nothing stored. */
+export function validateChoice(p) {
+  const c = p.choice;
+  if (!c || c.preselected !== null || c.order !== "fixed" || c.equalWeight !== true || c.urgency !== false || c.stored !== false) throw new Error("choice_must_be_neutral");
+  if (!p.acts.some((a) => a.id === c.afterAct)) throw new Error("choice_after_unknown_act");
+  if (c.options.length !== 3 || new Set(c.options.map((o) => o.id)).size !== 3 || new Set(c.options.map((o) => o.label)).size !== 3) throw new Error("choice_options");
+  if (c.options.filter((o) => o.id === "rest").length !== 1 || !c.options.some((o) => o.label === "LOVE STORY") || !c.options.some((o) => o.id === "mystery")) throw new Error("choice_needs_love_mystery_rest");
+  for (const o of c.options) { if (o.effect.length > 40 || o.label.length > 20 || /[<>]/.test(o.effect + o.label)) throw new Error("choice_text"); }
+  const text = [c.prompt, ...c.options.flatMap((o) => [o.label, o.effect])].join(" ");
+  if (PRESSURE.some((w) => text.includes(w))) throw new Error("pressure_wording");
+  return true;
+}
+
+export function choiceView(p) { validateChoice(p); return { prompt: p.choice.prompt, afterAct: p.choice.afterAct, options: p.choice.options.map((o) => ({ id: o.id, label: o.label, effect: o.effect })) }; }
+
+/** Tone of the narration after a choice: a label only. It changes nothing else and is not stored. */
+export function toneFor(p, optionId) {
+  validateChoice(p);
+  const o = p.choice.options.find((x) => x.id === optionId);
+  if (!o) throw new Error("unknown_option");
+  return o.id === "rest" ? { rest: true, tone: null } : { rest: false, tone: o.id };
+}
+
+/** In-memory comments for the paper stage: short plain text, no links, no addresses, a cap per act. Nothing is saved or sent. */
+export class CommentBoard {
+  constructor(p) { this.max = p.comments.maxPerAct; this.len = p.comments.maxLength; this.acts = new Set(p.acts.map((a) => a.id)); this.by = new Map(); }
+  add(actId, text) {
+    if (!this.acts.has(actId)) throw new Error("unknown_act");
+    if (typeof text !== "string") throw new Error("bad_comment");
+    const t = text.trim();
+    if (t.length < 1 || t.length > this.len || /[<>]/.test(t) || /https?:|www\./i.test(t) || /@/.test(t) || /[\u0000-\u001f]/.test(t)) throw new Error("bad_comment");
+    const list = this.by.get(actId) || [];
+    if (list.length >= this.max) throw new Error("comment_limit");
+    list.push(t); this.by.set(actId, list); return list.length;
+  }
+  list(actId) { if (!this.acts.has(actId)) throw new Error("unknown_act"); return [...(this.by.get(actId) || [])]; }
+}
+
+/** Validate backstory-sheet/1: fictional adults, no instructions, wants/fears/limits present, voice slots empty until the owner supplies attributed phrases. */
+export function validateBackstory(b, stage) {
+  if (!b || b.format !== "backstory-sheet/1" || b.isProvisional !== true || !/FICTIONAL/.test(b.note)) throw new Error("not_a_provisional_backstory");
+  const acts = new Set(stage.acts.map((a) => a.id));
+  for (const [id, s] of Object.entries(b.sheets)) {
+    if (!stage.characters[id] || s.gem !== stage.characters[id].gem || s.adult !== true) throw new Error("sheet_must_match_a_fictional_adult");
+    if (s.timeline.length < 3 || s.timeline.length > 8 || new Set(s.timeline.map((t) => t.id)).size !== s.timeline.length) throw new Error("timeline");
+    for (const t of s.timeline) { if (!["event", "feeling", "question"].includes(t.kind) || t.text.length < 1 || t.text.length > 60 || /[<>]/.test(t.text)) throw new Error("timeline_item"); }
+    if (!s.wants.length || !s.fears.length || !s.limits.length || s.linkedActs.some((a) => !acts.has(a))) throw new Error("sheet_fields");
+    if (STAGE_BANNED.some((w) => JSON.stringify(s).toLowerCase().includes(w.toLowerCase())) || STAGE_SUBJECTS.some((w) => JSON.stringify(s).toLowerCase().includes(w.toLowerCase()))) throw new Error("banned_word");
+  }
+  const v = b.voiceSlots;
+  if (v.verified !== false || v.status !== "awaiting_owner_phrases" || v.slots.some((x) => x.phrase !== null)) throw new Error("voice_slots_must_stay_empty_until_attributed");
+  if (!/No words were borrowed/.test(v.rule)) throw new Error("voice_rule");
+  return true;
 }

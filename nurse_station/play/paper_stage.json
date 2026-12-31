@@ -121,7 +121,8 @@
     }
    ],
    "claims": [
-    "c_cards_venice"
+    "c_cards_venice",
+    "c_venice_solitaire_link"
    ]
   },
   {
@@ -231,6 +232,11 @@
    "text": "Solitaire (patience) card games became popular in Europe in the 18th century; any link to Venice is a literary device here, not a historical claim.",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_venice_solitaire_link": {
+   "text": "No source found ties solitaire's origin to Venice; 'Venetian solitaire' is a literary device in this paper.",
+   "status": "unchecked",
+   "need": "keep as a stated device unless a source is opened"
   }
  },
  "music": {
@@ -259,6 +265,53 @@
  "references": {
   "mood_only": [
    "a film's canal-city stills the owner sent (not copied, not stored, not described shot by shot)"
+  ]
+ },
+ "ledger": {
+  "file": "docs/research/venetian_solitaire_ledger.json",
+  "note": "stage claims are mirrored there; the ledger, not the stage file, records source status"
+ },
+ "choice": {
+  "id": "after_ten",
+  "afterAct": "ten",
+  "prompt": "この先の語り口を選んでください。どれを選んでも、同じ札の卓にたどり着きます。",
+  "options": [
+   {
+    "id": "love",
+    "label": "LOVE STORY",
+    "effect": "二人の距離を、静かに描く"
+   },
+   {
+    "id": "mystery",
+    "label": "MYSTERY",
+    "effect": "書庫の謎を、追いかける"
+   },
+   {
+    "id": "rest",
+    "label": "休む",
+    "effect": "ここで、終える"
+   }
+  ],
+  "preselected": null,
+  "order": "fixed",
+  "equalWeight": true,
+  "urgency": false,
+  "stored": false,
+  "rules": [
+   "no option is pre-selected or visually favoured",
+   "no scarcity, countdown, social-pressure or regret wording",
+   "the choice changes only the tone of the narration and is stored nowhere",
+   "the rest option is always present"
+  ]
+ },
+ "comments": {
+  "mode": "local_memory_only",
+  "maxPerAct": 20,
+  "maxLength": 200,
+  "rules": [
+   "comments live in the page and vanish on reload",
+   "no names, addresses, links or personal details",
+   "shown as plain text only"
   ]
  }
 }

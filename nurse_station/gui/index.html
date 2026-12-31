@@ -38,6 +38,19 @@
       <p id="psAct" class="note"></p>
       <div class="row"><button id="psPrev" type="button">前へ</button><button id="psNext" type="button">次へ</button><button id="psRest" type="button">休む</button></div>
       <p id="psClaims" class="demo"></p>
+      <div id="choiceBox" class="choiceBox" hidden>
+        <p id="choicePrompt"></p>
+        <div id="choiceBtns" class="row"></div>
+        <p id="choiceTone" class="note" role="status"></p>
+      </div>
+      <div class="comments">
+        <h3>この幕へのメモ (この画面の中だけ・閉じると消えます)</h3>
+        <textarea id="cmIn" rows="2" maxlength="200" aria-label="memo"></textarea>
+        <div class="row"><button id="cmAdd" type="button">メモを追加</button><span id="cmErr" role="status"></span></div>
+        <ul id="cmList"></ul>
+      </div>
+      <h3>生い立ちメモ (架空・仮)</h3>
+      <div id="bio" class="plan"></div>
     </section>
     <section aria-label="lounge trip" id="lounge">
       <h2>ラウンジ旅 (DEMO / 設計のみ)</h2>

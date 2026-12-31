@@ -57,3 +57,8 @@ body.sf #lounge { background: linear-gradient(135deg, rgba(23,63,148,.08), rgba(
 .psLines .line { margin: 3px 0; text-shadow: 0 1px 2px #000; }
 .psLines .line b { color: #fff; }
 .psLines .line[data-gem="gemRed"] b { color: #FF9AA8; } .psLines .line[data-gem="gemBlue"] b { color: #9FC3FF; }
+
+.choiceBox { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: rgba(255,255,255,.75); margin: 8px 0; }
+.choiceBox button { flex: 1 1 0; }
+.comments textarea { width: 100%; max-width: 520px; }
+.comments ul { font-size: 13px; }

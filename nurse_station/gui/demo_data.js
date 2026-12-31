@@ -849,7 +849,8 @@ export const STAGE = {
     }
    ],
    "claims": [
-    "c_cards_venice"
+    "c_cards_venice",
+    "c_venice_solitaire_link"
    ]
   },
   {
@@ -959,6 +960,11 @@ export const STAGE = {
    "text": "Solitaire (patience) card games became popular in Europe in the 18th century; any link to Venice is a literary device here, not a historical claim.",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_venice_solitaire_link": {
+   "text": "No source found ties solitaire's origin to Venice; 'Venetian solitaire' is a literary device in this paper.",
+   "status": "unchecked",
+   "need": "keep as a stated device unless a source is opened"
   }
  },
  "music": {
@@ -987,6 +993,166 @@ export const STAGE = {
  "references": {
   "mood_only": [
    "a film's canal-city stills the owner sent (not copied, not stored, not described shot by shot)"
+  ]
+ },
+ "ledger": {
+  "file": "docs/research/venetian_solitaire_ledger.json",
+  "note": "stage claims are mirrored there; the ledger, not the stage file, records source status"
+ },
+ "choice": {
+  "id": "after_ten",
+  "afterAct": "ten",
+  "prompt": "この先の語り口を選んでください。どれを選んでも、同じ札の卓にたどり着きます。",
+  "options": [
+   {
+    "id": "love",
+    "label": "LOVE STORY",
+    "effect": "二人の距離を、静かに描く"
+   },
+   {
+    "id": "mystery",
+    "label": "MYSTERY",
+    "effect": "書庫の謎を、追いかける"
+   },
+   {
+    "id": "rest",
+    "label": "休む",
+    "effect": "ここで、終える"
+   }
+  ],
+  "preselected": null,
+  "order": "fixed",
+  "equalWeight": true,
+  "urgency": false,
+  "stored": false,
+  "rules": [
+   "no option is pre-selected or visually favoured",
+   "no scarcity, countdown, social-pressure or regret wording",
+   "the choice changes only the tone of the narration and is stored nowhere",
+   "the rest option is always present"
+  ]
+ },
+ "comments": {
+  "mode": "local_memory_only",
+  "maxPerAct": 20,
+  "maxLength": 200,
+  "rules": [
+   "comments live in the page and vanish on reload",
+   "no names, addresses, links or personal details",
+   "shown as plain text only"
+  ]
+ }
+};
+export const BACKSTORY = {
+ "format": "backstory-sheet/1",
+ "isProvisional": true,
+ "note": "FICTIONAL backstories for the invented characters 紅 (gemRed) and 碧 (gemBlue). They describe no real person or family. Nothing is said about how any act was carried out; the disturbed grave is only something the characters know and feel. Written as adults.",
+ "sheets": {
+  "red": {
+   "name": "紅",
+   "gem": "gemRed",
+   "adult": true,
+   "linkedActs": [
+    "ten",
+    "ketsu"
+   ],
+   "timeline": [
+    {
+     "id": "r1",
+     "kind": "event",
+     "text": "母を亡くし、母の庭の灯りだけが家に残った。"
+    },
+    {
+     "id": "r2",
+     "kind": "event",
+     "text": "母の墓が開かれたと知った日、世界の色が一段落ちた。"
+    },
+    {
+     "id": "r3",
+     "kind": "feeling",
+     "text": "知るために使われた、という言葉を受け止めきれない。"
+    },
+    {
+     "id": "r4",
+     "kind": "question",
+     "text": "学ぶことと、持ち主に聞かないことは、両立するのか。"
+    }
+   ],
+   "wants": [
+    "母の名を呼べる形で、記録に残したい"
+   ],
+   "fears": [
+    "出どころの分からないものが、場に並ぶこと"
+   ],
+   "voice": "短く、静か。怒りは語尾に出ず、問いになる。",
+   "limits": [
+    "復讐を語らない",
+    "特定の人や職業を責めない"
+   ]
+  },
+  "blue": {
+   "name": "碧",
+   "gem": "gemBlue",
+   "adult": true,
+   "linkedActs": [
+    "ten",
+    "ketsu"
+   ],
+   "timeline": [
+    {
+     "id": "b1",
+     "kind": "event",
+     "text": "両親の仕事を、知らされずに育った。"
+    },
+    {
+     "id": "b2",
+     "kind": "event",
+     "text": "親戚に、掘った側の人がいたと後で聞いた。"
+    },
+    {
+     "id": "b3",
+     "kind": "feeling",
+     "text": "何も知らなかった自分を、責めてよいのか分からない。"
+    },
+    {
+     "id": "b4",
+     "kind": "question",
+     "text": "知らなかったことは、償いを免れる理由になるのか。"
+    }
+   ],
+   "wants": [
+    "事実を一つずつ、置き直したい"
+   ],
+   "fears": [
+    "知らないふりを、続けてしまうこと"
+   ],
+   "voice": "丁寧で、ためらいがち。言い直しながら、最後は正直に言う。",
+   "limits": [
+    "言い訳を語らない",
+    "誰かを庇うために事実を曲げない"
+   ]
+  }
+ },
+ "writerQuestions": [
+  "二人が初めて目を合わせる場所は、書庫のどこか。",
+  "紅は、碧に何を問えば、責めずに聞けるか。",
+  "碧は、知っていることと知らなかったことを、どう分けて話すか。",
+  "札を並べる場で、二人は最初の一枚に何を置くか。"
+ ],
+ "voiceSlots": {
+  "source": "MothBlast (a game the owner named; not checked)",
+  "status": "awaiting_owner_phrases",
+  "verified": false,
+  "rule": "No words were borrowed from this game: its text is someone's work and was not seen here. Short phrases (at most 200 characters) that you read yourself can be added through provenance_record.py as kind 'quote' with the screen or page reference; until then the slots stay empty.",
+  "slots": [
+   {
+    "for": "red",
+    "phrase": null
+   },
+   {
+    "for": "blue",
+    "phrase": null
+   }
   ]
  }
 };

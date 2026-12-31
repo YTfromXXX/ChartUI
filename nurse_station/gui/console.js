@@ -1,5 +1,5 @@
-import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE } from "./demo_data.js";
-import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows, loungeScenes, loungeCards, validateLounge, stageActs, backdropShapes } from "./console_model.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT, LOUNGE, STAGE, BACKSTORY } from "./demo_data.js";
+import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows, loungeScenes, loungeCards, validateLounge, stageActs, backdropShapes, choiceView, toneFor, CommentBoard, validateBackstory } from "./console_model.js";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -53,7 +53,23 @@ function renderPlan() {
 $("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
 for (const r of kitRows(KIT)) $("kit").appendChild(el("li", { "data-kind": r.kind }, [el("b", { text: r.label }), el("span", { text: " (" + r.kind + ", " + r.status + ")" })]));
 
-let psAct = 0, psRested = false;
+let psAct = 0, psRested = false, psTone = "";
+const board = new CommentBoard(STAGE);
+validateBackstory(BACKSTORY, STAGE);
+function renderExtras(actId) {
+  const cv = choiceView(STAGE);
+  const box = $("choiceBox"); box.hidden = psRested || actId !== cv.afterAct;
+  $("choicePrompt").textContent = cv.prompt;
+  const btns = $("choiceBtns"); btns.replaceChildren();
+  for (const o of cv.options) { const b = el("button", { type: "button", title: o.effect }, []); b.textContent = o.label + " — " + o.effect; b.addEventListener("click", () => { const t = toneFor(STAGE, o.id); if (t.rest) { psRested = true; } psTone = t.rest ? "" : "語り口: " + o.label; renderStage2(); }); btns.appendChild(b); }
+  $("choiceTone").textContent = psTone;
+  const ul = $("cmList"); ul.replaceChildren();
+  for (const t of board.list(actId)) ul.appendChild(el("li", { text: t }));
+}
+const bio = $("bio");
+for (const [id, s] of Object.entries(BACKSTORY.sheets)) bio.appendChild(el("div", { class: "room", "data-sheet": id }, [el("h3", { text: s.name + " (" + s.gem + ")" }), el("ul", {}, s.timeline.map((t) => el("li", { text: t.text }))), el("p", { class: "note", text: "望み: " + s.wants.join(" / ") })]));
+bio.appendChild(el("div", { class: "room" }, [el("h3", { text: "語りの借用枠" }), el("p", { class: "note", text: "MothBlast: 未確認・空欄(あなたが読んだ短い文を、出典つきで入れてください)" })]));
+$("cmAdd").addEventListener("click", () => { try { board.add(STAGE.acts[psAct].id, $("cmIn").value); $("cmIn").value = ""; $("cmErr").textContent = ""; renderStage2(); } catch { $("cmErr").textContent = "1〜200文字。< > @ とリンクは使えません。"; } });
 function renderStage2() {
   const acts = stageActs(STAGE);
   $("psTitle").textContent = STAGE.working_title;
@@ -65,9 +81,10 @@ function renderStage2() {
   const box = $("psLines"); box.replaceChildren();
   if (psRested) box.appendChild(el("p", { class: "line", text: "おやすみなさい。続きは、またいつでも。" }));
   else for (const l of a.lines) box.appendChild(el("p", { class: "line", "data-gem": String(l.gem) }, [el("b", { text: l.name + "：" }), el("span", { text: l.text })]));
+  renderExtras(a.id);
   $("psClaims").textContent = "要確認の主張(未確認): " + a.claims.map((c) => c.id).join(", ");
 }
-$("psNext").addEventListener("click", () => { if (!psRested && psAct < STAGE.acts.length - 1) psAct += 1; renderStage2(); });
+$("psNext").addEventListener("click", () => { psTone = ""; if (!psRested && psAct < STAGE.acts.length - 1) psAct += 1; renderStage2(); });
 $("psPrev").addEventListener("click", () => { if (!psRested && psAct > 0) psAct -= 1; renderStage2(); });
 $("psRest").addEventListener("click", () => { psRested = true; renderStage2(); });
 renderStage2();

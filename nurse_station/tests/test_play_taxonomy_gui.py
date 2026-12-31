@@ -257,3 +257,37 @@ def test_paper_stage_has_no_operational_detail_of_any_illicit_act():
     story = json.dumps([STAGE["acts"], STAGE["characters"]], ensure_ascii=False)
     for bad in ("掘り方", "手順は", "道具", "夜中に掘", "how to", "shovel"):
         assert bad not in story, bad
+
+
+# ---- ledger link, backstory, choice scene ----------------------------------------------------------------------------------------
+LEDGER = json.loads((NS / "docs/research/venetian_solitaire_ledger.json").read_text(encoding="utf-8"))
+BIO = json.loads((NS / "play/gem_backstory.json").read_text(encoding="utf-8"))
+
+
+def test_every_stage_claim_has_a_ledger_entry_and_nothing_is_verified_without_an_opened_source():
+    by_stage = {c["stageClaim"]: c for c in LEDGER["claims"]}
+    assert set(by_stage) == set(STAGE["claims"])
+    assert not [c for c in LEDGER["claims"] if c["status"] == "verified"] and not [s for s in LEDGER["sources"] if s["opened"]]
+    assert by_stage["c_venice_solitaire_link"]["status"] == "search-gap" and by_stage["c_klimt_symbolism"]["status"] == "unverified"
+    assert all(c["status"] == "unchecked" for c in STAGE["claims"].values()) and STAGE["ledger"]["file"] == "docs/research/venetian_solitaire_ledger.json"
+    assert "NOTHING here is verified" in LEDGER["rule"]
+
+
+def test_backstory_is_fiction_and_borrows_no_game_words():
+    assert "FICTIONAL" in BIO["note"] and all(s["adult"] for s in BIO["sheets"].values()) and BIO["sheets"]["red"]["gem"] == "gemRed" and BIO["sheets"]["blue"]["gem"] == "gemBlue"
+    v = BIO["voiceSlots"]
+    assert v["status"] == "awaiting_owner_phrases" and v["verified"] is False and all(s["phrase"] is None for s in v["slots"]) and "No words were borrowed" in v["rule"]
+    story = json.dumps([{k: v for k, v in x.items() if k != "limits"} for x in BIO["sheets"].values()], ensure_ascii=False)   # the limits list names what is refused
+    assert all("復讐を語らない" in x["limits"] for x in [BIO["sheets"]["red"]])
+    for bad in ("ウォーホル", "クリムト", "ティツィアーノ", "掘り方", "手順", "道具", "復讐"):
+        assert bad not in story, bad
+    assert all(len(t["text"]) <= 60 for s in BIO["sheets"].values() for t in s["timeline"])
+
+
+def test_choice_scene_has_no_pressure_and_the_comment_rules_keep_things_local():
+    c = STAGE["choice"]
+    assert c["preselected"] is None and c["urgency"] is False and c["stored"] is False and c["equalWeight"] is True and [o["id"] for o in c["options"]] == ["love", "mystery", "rest"]
+    text = c["prompt"] + " ".join(o["label"] + o["effect"] for o in c["options"])
+    for bad in ("今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残り", "見逃", "急い"):
+        assert bad not in text, bad
+    assert STAGE["comments"]["mode"] == "local_memory_only" and STAGE["comments"]["maxLength"] == 200 and any("vanish on reload" in r for r in STAGE["comments"]["rules"])
