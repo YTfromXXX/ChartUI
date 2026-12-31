@@ -46,3 +46,6 @@ Names you wrote (ChatGPT key, Gemini free-user key, nano-b3, sam3.1) are placed 
 
 ## 8. Images you sent
 Two screenshots (a tour-company assistant window with a green fairy; two fairy portraits). I copied neither their layout nor their text nor their artwork; the fairies here are modest, abstract vector silhouettes drawn in code. No third-party art, brand or text is in the repository.
+
+## 9. SF hospital interior skin and floor plan (2026-12-31)
+From the two Keynote files you sent: `g:sNurseStation.key` holds **no text** (its slides are image-only), and `ytpromote.key` holds only a few words plus a different promotional design with third-party logos and a QR code, so **neither text nor design was taken from them**, and the `.key` files are not stored in any repository. The look follows the six pictures you attached, as a mood only: clinical white and aqua, scrub blue, burgundy accents, cyan hologram grid lines, brass and amber lamps, rack-hall glass. It is pure CSS (no images, nothing copied from any picture) and can be switched off with the "SF病院スキン" button. The floor plan maps every department to one room (reception, library, observation, server hall) plus a corridor for status; a test fails if a department is missing from the plan or placed twice.

@@ -115,3 +115,22 @@ export function directoryRows(dir) {
   const seen = new Set();
   return dir.entries.filter((e) => (seen.has(e.local) ? false : seen.add(e.local))).map((e) => ({ local: e.local, charge: e.charge || [], nurses: (e.nurses || []).map((n) => ({ id: n.id, role: n.role, gem: n.gem })) }));
 }
+
+/** Wings of the SF hospital: which room each department sits in. Every department is in exactly one wing; the corridor holds no department. */
+export const WARDS = [
+  { id: "reception", label: "受付 Reception", look: "white-and-cyan", note: "mail gateway (content-blind)", locals: ["cloud-flare-nurse-station", "cloud-hot_info-access"] },
+  { id: "library", label: "書庫 Library", look: "brass-and-green-lamp", note: "forms, ledger, provenance", locals: ["study-labs-forms"] },
+  { id: "observation", label: "観察室 Observation", look: "hologram-and-scrubs", note: "general information only; nothing stored", locals: ["care-derma-guide", "care-psych-guide"] },
+  { id: "serverhall", label: "サーバー室 Server hall", look: "racks-and-cyan-glass", note: "plans only; a human runs every step", locals: ["cloud-vultr-server-ops", "cloud-apollo-graph-server"] },
+  { id: "corridor", label: "時計の廊下 Corridor", look: "hourglass-and-amber", note: "status and time; no department", locals: [] },
+];
+
+/** Rows for the floor plan. Throws if a department is missing from the plan or placed twice, so the plan can never drift from the directory. */
+export function wardRows(dir) {
+  const locals = directoryRows(dir).map((d) => d.local);
+  const placed = WARDS.flatMap((w) => w.locals);
+  if (new Set(placed).size !== placed.length) throw new Error("department_placed_twice");
+  for (const l of locals) if (!placed.includes(l)) throw new Error("department_not_in_plan");
+  for (const l of placed) if (!locals.includes(l)) throw new Error("plan_names_unknown_department");
+  return WARDS.map((w) => ({ id: w.id, label: w.label, look: w.look, note: w.note, departments: [...w.locals] }));
+}

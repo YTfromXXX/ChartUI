@@ -22,3 +22,22 @@ table { border-collapse:collapse; width:100%; font-size:12px; background:#fff; }
 th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } #stage { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* SF hospital skin: clinical white and aqua, cyan hologram lines, brass and amber accents, scrub blue, burgundy. Pure CSS; no images, so nothing is copied from any picture. */
+body.sf { background: radial-gradient(1200px 500px at 85% -10%, rgba(124,203,219,.45), transparent 60%), linear-gradient(180deg, #F4FDFF 0%, var(--bg) 60%, #D3F1F7 100%); }
+body.sf main { background-image: linear-gradient(rgba(46,107,230,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(46,107,230,.07) 1px, transparent 1px); background-size: 32px 32px; }
+body.sf #stage { background: rgba(255,255,255,.62); border-color: #5FD0E8; box-shadow: 0 0 0 1px rgba(95,208,232,.35), 0 8px 28px rgba(23,63,148,.12); }
+body.sf h1 { letter-spacing: .04em; border-left: 6px solid #5FD0E8; padding-left: 10px; }
+body.sf th { background: #173F94; color: #fff; }
+body.sf aside { box-shadow: inset -2px 0 0 rgba(255,255,255,.35); }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0 16px; }
+.room { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #fff; }
+.room h3 { margin: 0 0 4px; font-size: 14px; }
+.room .note { margin: 0 0 6px; font-size: 11px; opacity: .8; }
+.room ul { margin: 0; padding-left: 16px; font-size: 12px; word-break: break-all; }
+body.sf .room { border-color: #5FD0E8; background: rgba(255,255,255,.7); }
+body.sf .room[data-room="reception"] { border-top: 4px solid #5FD0E8; }
+body.sf .room[data-room="library"] { border-top: 4px solid #B08D3C; }
+body.sf .room[data-room="observation"] { border-top: 4px solid #2E6BE6; }
+body.sf .room[data-room="serverhall"] { border-top: 4px solid #0F6B43; }
+body.sf .room[data-room="corridor"] { border-top: 4px solid #E0A03A; }

@@ -83,3 +83,15 @@ test("model and page have no network, storage, eval or markup injection", () => 
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.ok(html.includes("default-src 'none'") && html.includes("script-src 'self'") && !/<script(?![^>]*\bsrc=)/.test(html) && !/\son[a-z]+=/.test(html));
 });
+
+test("the floor plan places every department in exactly one wing and cannot drift", () => {
+  const rows = m.wardRows(DIRECTORY);
+  assert.deepStrictEqual(rows.map((r) => r.id), ["reception", "library", "observation", "serverhall", "corridor"]);
+  assert.deepStrictEqual(rows.flatMap((r) => r.departments).sort(), DIRECTORY.entries.map((e) => e.local).filter((x, i, a) => a.indexOf(x) === i).sort());
+  assert.deepStrictEqual(rows.find((r) => r.id === "observation").departments, ["care-derma-guide", "care-psych-guide"]);
+  assert.deepStrictEqual(rows.find((r) => r.id === "corridor").departments, []);
+  const missing = clone(DIRECTORY); missing.entries.push({ local: "new-dept-x", charge: [], nurses: [] });
+  assert.throws(() => m.wardRows(missing), /department_not_in_plan/);
+  const gone = clone(DIRECTORY); gone.entries = gone.entries.filter((e) => e.local !== "study-labs-forms");
+  assert.throws(() => m.wardRows(gone), /plan_names_unknown_department/);
+});

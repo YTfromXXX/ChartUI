@@ -1,5 +1,5 @@
 import { PLAY, TAXONOMY, DIRECTORY } from "./demo_data.js";
-import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows } from "./console_model.js";
+import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows } from "./console_model.js";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -44,6 +44,14 @@ function renderTaxonomy() {
   for (const r of taxonomyRows(TAXONOMY)) body.appendChild(el("tr", {}, [r.id, r.label, r.tier, r.access, r.leaves, r.key, r.consent ? "yes" : "no", r.named.join(", ")].map((t) => el("td", { text: t }))));
 }
 
+function renderPlan() {
+  const box = $("plan"); box.replaceChildren();
+  for (const w of wardRows(DIRECTORY)) {
+    box.appendChild(el("div", { class: "room", "data-room": w.id }, [el("h3", { text: w.label }), el("p", { class: "note", text: w.note }), el("ul", {}, w.departments.map((d) => el("li", { text: d })))]));
+  }
+}
+$("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
+renderPlan();
 $("next").addEventListener("click", () => { cursor.next(); renderStage(); });
 $("prev").addEventListener("click", () => { cursor.prev(); renderStage(); });
 $("gemRed").addEventListener("click", () => { sideGem = "gemRed"; applyTheme(); renderSide(); });
