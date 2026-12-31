@@ -1,0 +1,85 @@
+{
+  "format": "derma-reference/1",
+  "isProvisional": true,
+  "note": "What an image of a HIFU facial-device product page showed, transcribed for the dermatology department's 'reading product claims' topic. Every number and claim below is AS SHOWN ON THAT PAGE and is UNVERIFIED here; none is medical advice, and nothing here recommends a device. The brand name, price and contact address on the page are deliberately not stored.",
+  "source": {
+    "kind": "screenshot of a retail product page",
+    "language": "ja",
+    "brandStored": false,
+    "priceStored": false,
+    "contactStored": false
+  },
+  "layersShown": [
+    {
+      "order": 1,
+      "ja": "表皮",
+      "en": "epidermis"
+    },
+    {
+      "order": 2,
+      "ja": "真皮",
+      "en": "dermis"
+    },
+    {
+      "order": 3,
+      "ja": "皮下脂肪",
+      "en": "subcutaneous fat"
+    },
+    {
+      "order": 4,
+      "ja": "筋膜",
+      "en": "fascia"
+    },
+    {
+      "order": 5,
+      "ja": "SMAS筋膜",
+      "en": "SMAS (superficial musculoaponeurotic system)"
+    }
+  ],
+  "depthMarkersShownMm": [
+    1.5,
+    3.0,
+    4.5
+  ],
+  "depthMarkerNote": "Three marker lines with these labels run from the skin surface into the block; which layer each marker lands in is read from the picture only roughly (about the dermis, the fat, and the SMAS level) and is a marketing diagram, not an anatomy reference.",
+  "cartridgeLabelsShown": {
+    "SD": [
+      "SD 1.5",
+      "SD 3.0",
+      "SD 4.5"
+    ],
+    "HP": [
+      "HP 1.5",
+      "HP 2.0",
+      "HP 3.0",
+      "HP 4.5",
+      "HP 6.0",
+      "HP 9.0",
+      "HP 13.0"
+    ],
+    "countClaimed": 10,
+    "countFromLabels": 10,
+    "meaningOfPrefixes": "not stated on the page; not guessed here"
+  },
+  "claimsShown": [
+    "臨床深度仕様 (clinical-depth specification)",
+    "表皮からSMAS筋膜へ (from the epidermis to the SMAS fascia)",
+    "3D組織浸透 (3D tissue penetration)",
+    "10カートリッジ構成 (10-cartridge configuration)",
+    "寿命20,000ショット (20,000-shot life)",
+    "1年間保証 (one-year warranty)",
+    "SPA Pro サロン向け (a salon-use category exists on the site)"
+  ],
+  "claimsStatus": "unverified",
+  "whatTheDepartmentMaySay": [
+    "Skin has layers; a product page may draw them to sell something; a diagram is not a clinical study.",
+    "'Clinical' in a product name or picture is not proof of clinical evidence: ask for the study, the approval status in your country and who may lawfully use the device.",
+    "Energy-based devices that heat tissue at depth can injure skin and nerves when misused; a clinician decides whether any such treatment is suitable.",
+    "Questions about a particular face, a lump, a change in a mole, or pain belong with a dermatologist."
+  ],
+  "whatTheDepartmentNeverSays": [
+    "that a device is safe, effective, approved or worth buying",
+    "a diagnosis, a treatment plan or a setting for any device",
+    "that any figure on the page is confirmed"
+  ]
+}

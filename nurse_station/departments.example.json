@@ -1,7 +1,8 @@
 {
   "format": "nurse-departments/1",
-  "note": "DEMO registry. Engines: luna-6 (offline, no key), candy (optional provider route with luna-6 fallback) or external (a model you run yourself; give it a plain label). `traits` are only what YOU have observed and stay marked unverified; nothing here states what any vendor model can or cannot do.",
+  "note": "DEMO registry. Engines: luna-6 (offline, no key), candy (optional provider route with luna-6 fallback) or external (a model you run yourself; give it a plain label). `traits` are only what YOU have observed and stay marked unverified; nothing here states what any vendor model can or cannot do. The `care` departments (dermatology and psychiatry) give general information only: no diagnosis, no treatment or product recommendation, no medication advice, nothing stored; see docs/care_departments.md.",
   "areas": [
+    "care",
     "cloud",
     "study"
   ],
@@ -149,6 +150,82 @@
         },
         {
           "id": "tae",
+          "role": "scribe"
+        }
+      ]
+    },
+    {
+      "area": "care",
+      "department": "derma",
+      "function": "guide",
+      "charge": [
+        "skin basics",
+        "skin layers",
+        "product claims check"
+      ],
+      "persona": {
+        "id": "derma_guide",
+        "engine": "luna-6",
+        "memory": {
+          "scope": "none",
+          "stores_text": false
+        },
+        "understanding": [
+          "skin layers",
+          "general skin care",
+          "reading product claims"
+        ],
+        "traits": []
+      },
+      "nurses": [
+        {
+          "id": "hana",
+          "role": "greeter"
+        },
+        {
+          "id": "kei",
+          "role": "watcher"
+        },
+        {
+          "id": "yui",
+          "role": "scribe"
+        }
+      ]
+    },
+    {
+      "area": "care",
+      "department": "psych",
+      "function": "guide",
+      "charge": [
+        "wellbeing basics",
+        "crisis routing",
+        "questionnaire support"
+      ],
+      "persona": {
+        "id": "psych_guide",
+        "engine": "luna-6",
+        "memory": {
+          "scope": "none",
+          "stores_text": false
+        },
+        "understanding": [
+          "general wellbeing",
+          "when to seek help",
+          "questionnaire etiquette"
+        ],
+        "traits": []
+      },
+      "nurses": [
+        {
+          "id": "nao",
+          "role": "greeter"
+        },
+        {
+          "id": "ran",
+          "role": "watcher"
+        },
+        {
+          "id": "mei",
           "role": "scribe"
         }
       ]

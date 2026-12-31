@@ -29,7 +29,8 @@ def test_the_two_example_addresses_are_built_from_their_parts():
     addrs = {x["address"] for x in e}
     assert {"cloud-flare-nurse-station@sig2.online", "cloud-flare-nurse-station@cure-api.com", "cloud-hot_info-access@sig2.online", "cloud-hot_info-access@cure-api.com", "study-labs-forms@sig2.online"} <= addrs
     assert {"cloud-vultr-server-ops@sig2.online", "cloud-vultr-server-ops@cure-api.com", "cloud-apollo-graph-server@sig2.online", "cloud-apollo-graph-server@cure-api.com"} <= addrs
-    assert len(addrs) == 9
+    assert {"care-derma-guide@sig2.online", "care-derma-guide@cure-api.com", "care-psych-guide@sig2.online", "care-psych-guide@cure-api.com"} <= addrs
+    assert len(addrs) == 13
     assert all(x["address"].count("@") == 1 and len(x["local"]) <= 64 for x in e)
 
 
@@ -82,9 +83,9 @@ def test_traits_stay_unverified_and_no_vendor_claims_are_made():
 
 def test_cli_department_mode(tmp_path):
     r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path)], capture_output=True, text=True)
-    assert r.returncode == 0 and "[nurse] addresses=9" in r.stdout
+    assert r.returncode == 0 and "[nurse] addresses=13" in r.stdout
     d = json.loads((tmp_path / "persona_directory.json").read_text())
-    assert d["isProvisional"] is True and len(d["entries"]) == 9
+    assert d["isProvisional"] is True and len(d["entries"]) == 13
     rules = json.loads((tmp_path / "cloudflare_rules_sig2.online.json").read_text())
     assert all(x["actions"] == [{"type": "worker", "value": ["mail-pairing"]}] for x in rules)
     both = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--personas", "x.json", "--out", str(tmp_path / "o2")], capture_output=True)
@@ -235,7 +236,7 @@ def test_tag_matches_the_shared_vector_and_is_keyed():
 def test_tag_directory_is_unique_and_hides_the_key(tmp_path):
     key = b"k" * 40
     d = pm.tag_directory(pm.from_registry(REG), key)
-    assert len(d) == 9 and all(len(t) == 16 for t in d)
+    assert len(d) == 13 and all(len(t) == 16 for t in d)
     assert {v["department"] for v in d.values()} >= {"cloud-vultr-server-ops", "cloud-apollo-graph-server"}
     env = {"PATH": "/usr/bin:/bin", "NURSE_TAG_KEY": key.decode()}
     r = subprocess.run([sys.executable, str(NS / "persona_mail.py"), "--registry", str(NS / "departments.example.json"), "--out", str(tmp_path)], capture_output=True, text=True, env=env)
