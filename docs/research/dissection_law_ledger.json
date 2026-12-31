@@ -1,0 +1,142 @@
+{
+ "format": "research-ledger/1",
+ "topic": "When did medical dissection stop being treated as a crime (Japan, Korea), and how do law, cemeteries and inheritance meet? A first pass from one web search each on 2026-12-31.",
+ "rule": "Pacioli check: every claim must be backed by at least one listed source (credit), and every listed source must back at least one claim (no orphan entries). A claim may be marked 'verified' only with a primary source that was OPENED or two independent sources; nothing here is verified yet.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Corpse Dissection and Preservation Act (昭和24年法律第204号), law-translation site",
+   "url": "https://www.japaneselawtranslation.go.jp/ja/laws/view/417",
+   "kind": "primary-law-text",
+   "opened": false,
+   "note": "title with the Act number was visible in the search results; the page was not opened"
+  },
+  {
+   "id": "S2",
+   "title": "House of Representatives database entry for the 1949 Act",
+   "url": "https://www.shugiin.go.jp/Internet/itdb_housei.nsf/html/houritsu/00519490610204.htm",
+   "kind": "primary-law-record",
+   "opened": false,
+   "note": "seen in search results; not opened"
+  },
+  {
+   "id": "S3",
+   "title": "Japan Medical Association document on medical foundations (h05.pdf)",
+   "url": "https://med.or.jp:443/dl-med/doctor/member/kiso/h05.pdf",
+   "kind": "secondary",
+   "opened": false,
+   "note": "the search summary attributed the Act's purpose and its absorption of earlier rules to this document; not opened"
+  },
+  {
+   "id": "S4",
+   "title": "Web search summary (Japanese query on dissection law history)",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "a tool-made summary of several pages, without pinpoint citations: weak evidence for the claims that cite only it"
+  },
+  {
+   "id": "S5",
+   "title": "A brief review of anatomy education in Korea (SKKU)",
+   "url": "https://pure.skku.edu/en/publications/a-brief-review-of-anatomy-education-in-korea-encompassing-its-pas/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "the search summary said it dates hands-on dissection to 1910; a single source; not opened"
+  },
+  {
+   "id": "S6",
+   "title": "Review of Korean Studies article on views of the body entering Joseon",
+   "url": "https://www.accesson.kr/rks/v.13/1/149/7690",
+   "kind": "secondary",
+   "opened": false,
+   "note": "the search summary said Western views of the body and dissection entered Joseon from the late 17th century and challenged the Neo-Confucian view of the body; not opened"
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "scope": "JP",
+   "text": "The Corpse Dissection and Preservation Act is Act No. 204 of 1949 (昭和24年).",
+   "status": "reported",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "caveat": "the number was read from a page title in search results"
+  },
+  {
+   "id": "C2",
+   "scope": "JP",
+   "text": "The 1949 Act makes the permission of the head of the public health centre the rule for dissection and states its purpose as serving medical education or research; certain accredited doctors are exempt from permission (Article 2).",
+   "status": "reported",
+   "sources": [
+    "S3",
+    "S4"
+   ],
+   "caveat": "second-hand summary; read the Act itself"
+  },
+  {
+   "id": "C3",
+   "scope": "JP",
+   "text": "The Act replaced earlier rules, including the Meiji-41 (1908) police-offence ordinance that fined people for dissecting or keeping a body without permission.",
+   "status": "reported",
+   "sources": [
+    "S3",
+    "S4"
+   ],
+   "caveat": "second-hand summary; the ordinance text was not seen"
+  },
+  {
+   "id": "C4",
+   "scope": "JP",
+   "text": "Yamawaki Tōyō dissected an executed prisoner in Kyoto in 1754 (Hōreki 4), usually cited as Japan's first recorded dissection of its kind; Sugita Genpaku and others observed one in Edo 17 years later, leading to Kaitai Shinsho.",
+   "status": "reported",
+   "sources": [
+    "S4"
+   ],
+   "caveat": "widely repeated history, but here backed only by a search summary"
+  },
+  {
+   "id": "C5",
+   "scope": "JP",
+   "text": "A Meiji-2 (1869) permission for dissection was NOT confirmed: the search returned nothing on it.",
+   "status": "search-gap",
+   "sources": [
+    "S4"
+   ],
+   "caveat": "a gap, not a finding; ask a medical historian (for example the standard work on the history of Japanese anatomy)"
+  },
+  {
+   "id": "C6",
+   "scope": "KR",
+   "text": "One review dates hands-on dissection in Korea to 1910; it also says modern anatomy came with Western missionary doctors in late Joseon.",
+   "status": "reported-single-source",
+   "sources": [
+    "S5"
+   ],
+   "caveat": "single source; the date is for teaching dissection, not for a legal boundary"
+  },
+  {
+   "id": "C7",
+   "scope": "KR",
+   "text": "A scholarly article says Western views of the body and of dissection entered Joseon from the late 17th century and challenged the Neo-Confucian view of the body.",
+   "status": "reported",
+   "sources": [
+    "S6"
+   ],
+   "caveat": "says nothing in the excerpt about a statute banning dissection"
+  },
+  {
+   "id": "C8",
+   "scope": "KR",
+   "text": "No source naming a specific Joseon statute that banned dissection, or the Severance-era cadaver law, was found in this pass.",
+   "status": "search-gap",
+   "sources": [
+    "S5",
+    "S6"
+   ],
+   "caveat": "a gap, not a finding"
+  }
+ ],
+ "answerSoFar": "There is no single 'day' the search supports. In Japan the picture is a sequence (an old practice of forbidding or avoiding dissection, a first recorded dissection in 1754, a 1908 ordinance that punished unauthorised dissection, and the 1949 Act that makes it lawful under permission). In Korea the sources found date teaching dissection to 1910 and say nothing about a statute. Both need primary sources and a legal historian."
+}
