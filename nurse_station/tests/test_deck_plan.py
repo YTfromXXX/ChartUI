@@ -79,6 +79,7 @@ def test_index_lists_only_paths_that_exist():
     paths = re.findall(r"^- `([^`]+)`", idx, re.M)
     paths = [p for p in paths if "/" in p or "." in p]
     assert len(paths) >= 20
-    missing = [p for p in paths if not (NS / p).exists() and not p.startswith(("python ", "nurse_station/"))]
+    relocated = {"github/nurse_station.yml": NS.parent / ".github/workflows/nurse_station.yml"}          # the export moves the CI file
+    missing = [p for p in paths if not (NS / p).exists() and not (p in relocated and relocated[p].exists()) and not p.startswith(("python ", "nurse_station/"))]
     assert missing == []
     assert "移動していません" in idx and "生成物" in idx
