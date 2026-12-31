@@ -1,5 +1,5 @@
-import { PLAY, TAXONOMY, DIRECTORY } from "./demo_data.js";
-import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows } from "./console_model.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT } from "./demo_data.js";
+import { GEMS, theme, renderTitleCall, PlayCursor, fairyShapes, taxonomyRows, directoryRows, wardRows, kitRows } from "./console_model.js";
 
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (id) => document.getElementById(id);
@@ -51,6 +51,7 @@ function renderPlan() {
   }
 }
 $("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
+for (const r of kitRows(KIT)) $("kit").appendChild(el("li", { "data-kind": r.kind }, [el("b", { text: r.label }), el("span", { text: " (" + r.kind + ", " + r.status + ")" })]));
 renderPlan();
 $("next").addEventListener("click", () => { cursor.next(); renderStage(); });
 $("prev").addEventListener("click", () => { cursor.prev(); renderStage(); });

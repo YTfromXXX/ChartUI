@@ -1,0 +1,134 @@
+{
+ "format": "gem-kit/1",
+ "isProvisional": true,
+ "gem": "gemRed",
+ "owner": "sorrel",
+ "note": "Belongings of the gemRed side-menu fairy, as the owner described them. Everything is DEMO/PROVISIONAL. No music service, no game site and no account is connected; nothing is fetched. Scripture is referred to by title and book only; no passage is reproduced.",
+ "source": {
+  "label": "music API, or a game site the owner named",
+  "status": "not_integrated",
+  "named": [
+   "Nutaku.com (owner-named, adult-oriented game site; no integration, no automation, not checked)"
+  ],
+  "rule": "a music API may be added later only through the E2 rules of llm_taxonomy.json (key in memory or on the server, never stored); a game site is never automated"
+ },
+ "belongings": [
+  {
+   "id": "gospel",
+   "kind": "gospel",
+   "label": "ゴルゴダの丘の福音書(天文学)",
+   "verified": false,
+   "note": "the title as written by the owner; it is not one of the four canonical Gospels, so it is treated as an unverified, possibly fictional work"
+  },
+  {
+   "id": "revelation",
+   "kind": "revelation",
+   "label": "黙示録(引用 / Suggestion)",
+   "verified": false,
+   "note": "The pasted text says the English word 'Suggestion' does not appear in the main English translations of the Book of Revelation. That is plausible but unchecked here. Quote only short, attributed passages through provenance_record.py."
+  },
+  {
+   "id": "paper",
+   "kind": "paper",
+   "label": "論文(NOTIFICATION)",
+   "verified": false,
+   "note": "a slot for a short paper or notice; the content is the owner's to supply"
+  },
+  {
+   "id": "play",
+   "kind": "play",
+   "label": "戯曲({~}オイディプス)",
+   "template": "{~}オイディプス",
+   "default": "王",
+   "verified": false,
+   "note": "Sophocles' tragedy is an ancient public-domain work; the owner's spelling 'オイドュプス' is read as 'オイディプス'. The {~} slot is the title call."
+  }
+ ],
+ "gospelsReference": {
+  "verified": false,
+  "note": "from the owner's pasted table; general knowledge, not checked against the texts",
+  "rows": [
+   {
+    "book": "マタイによる福音書",
+    "people": [
+     "イエス",
+     "ヨセフ",
+     "マリア",
+     "洗礼者ヨハネ",
+     "ペトロ",
+     "十二使徒",
+     "ピラト",
+     "ヘロデ大王"
+    ],
+    "places": [
+     "ベツレヘム",
+     "エジプト",
+     "ガリラヤ(カファルナウム)",
+     "山上の垂訓の山",
+     "エルサレム"
+    ]
+   },
+   {
+    "book": "マルコによる福音書",
+    "people": [
+     "イエス",
+     "洗礼者ヨハネ",
+     "ペトロ",
+     "ヤコブ",
+     "ヨハネ",
+     "ピラト",
+     "アリマタヤのヨセフ"
+    ],
+    "places": [
+     "ヨルダン川",
+     "荒れ野",
+     "ガリラヤ湖周辺",
+     "デカポリス",
+     "エルサレム",
+     "ゴルゴタ"
+    ]
+   },
+   {
+    "book": "ルカによる福音書",
+    "people": [
+     "イエス",
+     "マリア",
+     "ザカリア",
+     "エリサベト",
+     "シメオン",
+     "ザアカイ",
+     "マリアとマルタ"
+    ],
+    "places": [
+     "ナザレ",
+     "ベツレヘム",
+     "ガリラヤ",
+     "サマリア",
+     "エリコ",
+     "エルサレム",
+     "エマオ"
+    ]
+   },
+   {
+    "book": "ヨハネによる福音書",
+    "people": [
+     "イエス",
+     "洗礼者ヨハネ",
+     "ニコデモ",
+     "サマリアの女",
+     "ラザロ",
+     "トマス",
+     "マグダラのマリア"
+    ],
+    "places": [
+     "カナ",
+     "サマリア(スカル)",
+     "ベトザタの池",
+     "ベタニア",
+     "エルサレム",
+     "ティベリアス湖"
+    ]
+   }
+  ]
+ }
+}

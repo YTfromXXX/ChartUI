@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import * as m from "../console_model.js";
-import { PLAY, TAXONOMY, DIRECTORY } from "../demo_data.js";
+import { PLAY, TAXONOMY, DIRECTORY, KIT } from "../demo_data.js";
 
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
@@ -94,4 +94,15 @@ test("the floor plan places every department in exactly one wing and cannot drif
   assert.throws(() => m.wardRows(missing), /department_not_in_plan/);
   const gone = clone(DIRECTORY); gone.entries = gone.entries.filter((e) => e.local !== "study-labs-forms");
   assert.throws(() => m.wardRows(gone), /plan_names_unknown_department/);
+});
+
+test("the gemRed kit is provisional, unintegrated, unverified and has a safe title slot", () => {
+  assert.ok(m.validateKit(KIT));
+  const rows = m.kitRows(KIT);
+  assert.deepStrictEqual(rows.map((r) => r.kind), ["gospel", "revelation", "paper", "play"]);
+  assert.strictEqual(rows.find((r) => r.kind === "play").label, "王オイディプス");
+  assert.ok(rows.every((r) => r.status === "unverified")); assert.strictEqual(KIT.owner, "sorrel"); assert.strictEqual(PLAY.characters.sorrel.gem, KIT.gem);
+  const cases = [(k) => { k.source.status = "connected"; }, (k) => { k.belongings[0].verified = true; }, (k) => { k.belongings[3].template = "no slot"; }, (k) => { k.belongings[0].label = "<b>x</b>"; },
+    (k) => { k.belongings[1].id = "gospel"; }, (k) => { k.gospelsReference.verified = true; }, (k) => { k.gospelsReference.rows[0].people = Array(13).fill("x"); }, (k) => { k.isProvisional = false; }];
+  for (const edit of cases) { const k = clone(KIT); edit(k); assert.throws(() => m.validateKit(k)); }
 });

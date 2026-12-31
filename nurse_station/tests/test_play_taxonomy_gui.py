@@ -163,3 +163,23 @@ def test_console_in_a_real_browser():
     assert (o["sideStart"], o["sideBlue"], o["sideRed"]) == ("#D7263D", "#2E6BE6", "#D7263D") and o["bg"] == o["bgAfter"] == "#E6FAFF"
     assert o["header"] == "知識旅行 — 医者と批評家" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
     assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 2
+
+
+# ---- the gemRed kit --------------------------------------------------------------------------------------------------------------
+def test_gem_red_kit_belongs_to_the_side_menu_fairy_and_integrates_nothing():
+    kit = json.loads((NS / "play/gem_red_kit.json").read_text(encoding="utf-8"))
+    assert kit["gem"] == "gemRed" and kit["owner"] == "sorrel" and PLAY["characters"][kit["owner"]]["gem"] == "gemRed" and PLAY["characters"][kit["owner"]]["sideMenu"]
+    assert kit["source"]["status"] == "not_integrated" and "no integration" in kit["source"]["named"][0] and "never stored" in kit["source"]["rule"]
+    assert [b["kind"] for b in kit["belongings"]] == ["gospel", "revelation", "paper", "play"] and all(b["verified"] is False for b in kit["belongings"])
+    assert kit["belongings"][3]["template"].count("{~}") == 1
+    assert "no passage is reproduced" in kit["note"]
+
+
+def test_gem_red_kit_quotes_no_scripture_and_keeps_the_gospel_table_short_and_unverified():
+    kit = json.loads((NS / "play/gem_red_kit.json").read_text(encoding="utf-8"))
+    rows = kit["gospelsReference"]["rows"]
+    assert kit["gospelsReference"]["verified"] is False and [r["book"] for r in rows] == ["マタイによる福音書", "マルコによる福音書", "ルカによる福音書", "ヨハネによる福音書"]
+    assert all(len(x) <= 20 for r in rows for x in r["people"] + r["places"])
+    for b in kit["belongings"]:
+        assert len(b["note"]) <= 400 and "http" not in b["note"] and "@" not in b["note"]
+    assert "The revelation from Jesus Christ" not in json.dumps(kit)                # no English passage is copied from a translation
