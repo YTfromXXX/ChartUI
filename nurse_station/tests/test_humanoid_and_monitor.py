@@ -33,7 +33,7 @@ def test_nothing_in_the_spec_diagnoses_or_claims_live_data():
 
 
 def test_every_motion_respects_limits_speeds_and_returns_home():
-    assert len(SPEC["motions"]) == 8
+    assert len(SPEC["motions"]) == 9 and "umbrella_hold" in SPEC["motions"]
     for name, m in SPEC["motions"].items():
         for bone, axes in m["tracks"].items():
             assert bone in hs.HUMAN_BONES
@@ -70,7 +70,7 @@ def test_the_validator_catches_bad_specs(edit, needle):
 
 def test_events_cover_every_state_the_monitor_bridge_can_produce():
     # monitor.state values and the events eventFor() returns in monitor_bridge.js
-    for ev in ("loading", "ready", "blocked", "error", "provisional", "point", "idle", "answer_taken"):
+    for ev in ("loading", "ready", "blocked", "error", "provisional", "point", "idle", "answer_taken", "forecast_umbrella"):
         assert ev in SPEC["events"], ev
     assert SPEC["events"]["blocked"]["expression"] == "apology" and SPEC["events"]["ready"]["motion"] == "greet"
     assert SPEC["reducedMotion"]["allowedMotions"] == ["idle_breathe"] and SPEC["reducedMotion"]["captionsAlwaysOn"] is True
@@ -85,3 +85,10 @@ def test_monitor_bridge_node_tests():
     r = subprocess.run(["node", "--test", "test/bridge.test.js"], cwd=NS / "monitor", capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stdout + r.stderr
     assert "iframeAttrs" in (NS / "monitor/monitor_bridge.js").read_text()
+
+
+def test_the_aqua_garden_scene_is_a_target_not_a_claim():
+    sc = SPEC["scenes"]["aqua_garden"]
+    assert sc["character"] in SPEC["characters"] and sc["variant"] == {"wings": True, "gem": "gemBlue", "umbrella": True, "underwater": True}
+    assert "no model or service has been chosen or run" in sc["note"] and "unverified" in sc["imageTools"] and "DEMO label always visible" in sc["popup"]
+    assert SPEC["events"]["forecast_umbrella"]["motion"] == "umbrella_hold"

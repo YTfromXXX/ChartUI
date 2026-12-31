@@ -1,0 +1,165 @@
+import copy
+import functools
+import http.server
+import importlib.util
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import threading
+import pytest
+
+NS = pathlib.Path(__file__).resolve().parents[1]
+GUI = NS / "gui"
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+tx = load(NS / "llm_taxonomy.py", "llm_taxonomy")
+bd = load(GUI / "build_demo.py", "build_demo")
+PLAY = json.loads((NS / "play/fairy_play.json").read_text(encoding="utf-8"))
+TAX = tx.load()
+REAL = ["vesalius", "ヴェサリウス", "calcar", "カルカール", "hunter", "ハンター", "titian", "tiziano", "ティツィアーノ", "テツィアーノ", "byrne", "burke", "ヘア", "バーク", "brodie", "knox", "stevenson"]
+
+
+# ---- the play --------------------------------------------------------------------------------------------------------------------
+def test_play_is_fiction_with_invented_plant_named_fairies_and_no_real_person():
+    assert PLAY["isProvisional"] is True and "FICTIONAL" in PLAY["note"] and "not the historical people" in PLAY["note"] and "nothing in the play is a historical record" in PLAY["note"]
+    assert all(c["fictional"] is True for c in PLAY["characters"].values())
+    blob = json.dumps(PLAY, ensure_ascii=False).lower()
+    assert not [n for n in REAL if n.lower() in blob]
+
+
+def test_gems_and_the_side_menu_follow_the_request():
+    ch = PLAY["characters"]
+    assert ch["sorrel"]["gem"] == "gemRed" and ch["calla"]["gem"] == "gemBlue" and ch["yarrow"]["gem"] == "gemGreen" and ch["moll"]["gem"] is None
+    assert [k for k, c in ch.items() if c["sideMenu"]] == ["sorrel"] and PLAY["setting"]["sideMenuGem"] == "gemRed" and PLAY["setting"]["palette"] == "aqua"
+    assert PLAY["title"]["template"].count("{~}") == 1 and PLAY["title"]["default"] == "医者と批評家"
+
+
+def test_scenes_tell_the_story_and_hand_over_to_the_next_channel():
+    ids = [s["id"] for s in PLAY["scenes"]]
+    assert ids == ["s1", "s2", "s3", "s4", "s5", "s6"] and PLAY["channel"] == 14 and PLAY["scenes"][-1]["next"]["channel"] == 15 and all("next" not in s for s in PLAY["scenes"][:-1])
+    for s in PLAY["scenes"]:
+        for l in s["lines"]:
+            assert l["who"] in PLAY["characters"] and 1 <= len(l["text"]) <= 60 and not re.search(r"[<>]", l["text"])
+    story = " ".join(l["text"] for s in PLAY["scenes"] for l in s["lines"])
+    assert "出どころ" in story and "同意" in story and "工房" in story and "傘" in " ".join(s["setting"] for s in PLAY["scenes"]) and "デモ" in story
+
+
+def test_the_play_gives_no_how_to_and_stays_off_graphic_detail():
+    story = json.dumps(PLAY["scenes"], ensure_ascii=False)               # the scenes themselves (the note may say what the play is not)
+    for bad in ("遺体", "死体", "墓を", "掘り出", "盗", "手口", "方法は", "how to", "shovel", "スコップ"):
+        assert bad not in story, bad
+    assert [l for s in PLAY["scenes"] for l in s["lines"] if l["who"] == "sorrel" and "使えない" in l["text"]]            # the surgeon refuses material of unknown origin
+
+
+def test_the_channel_proposal_is_marked_as_a_placeholder():
+    assert "placeholder" in PLAY["scenes"][-1]["next"]["note"] and "proposal" in PLAY["note"]
+
+
+# ---- the taxonomy ----------------------------------------------------------------------------------------------------------------
+KEYS = ("access", "modality", "determinism", "memory", "keyPolicy", "dataLeaves")
+
+
+def test_shipped_taxonomy_is_consistent_and_every_class_classifies_to_itself():
+    assert tx.check(TAX) is True and len(TAX["classes"]) == 8
+    for cid, c in TAX["classes"].items():
+        assert tx.classify(TAX, {k: c[k] for k in KEYS}) == cid
+    assert tx.classify(TAX, {**{k: TAX["classes"]["E1"][k] for k in KEYS}, "memory": "none", "modality": "speech"}) is None
+
+
+def test_luna_sees_only_id_label_and_rules():
+    v = tx.luna_view(TAX, "E3")
+    assert set(v) == {"classId", "label", "rules"} and v["classId"] == "E3" and v["rules"] and "example" not in json.dumps(v) and "nano" not in json.dumps(v)
+    assert set(TAX["lunaSees"]) == {"classId", "label", "rules"}
+
+
+def test_user_named_models_sit_in_classes_but_stay_unverified():
+    names = {u["name"]: u for u in TAX["userNamed"]}
+    assert names["nano-b3"]["class"] == "E3" and names["sam3.1"]["class"] == "E4"
+    assert names["ChatGPT key (entry deck A)"]["class"] == names["Gemini free-user key (entry deck B)"]["class"] == "E2"
+    assert all(u["verified"] is False and "not checked" in u["note"] for u in TAX["userNamed"])
+
+
+def test_the_rules_of_the_classes_follow_from_what_leaves_the_machine():
+    C = TAX["classes"]
+    assert C["E1"]["tier"] == "T0" and C["E1"]["keyPolicy"] == "no-key" and C["E1"]["departments"] == ["*"]
+    assert C["E3"]["consentRequired"] and C["E3"]["keyPolicy"] == "server-secret" and C["E7"]["consentRequired"]
+    assert C["E8"]["planOnly"] and C["E8"]["tier"] == "T3" and C["E2"]["keyPolicy"] == "byo-key-memory-only"
+    assert tx.allowed_in(TAX, "E1", "care-derma-guide") and not tx.allowed_in(TAX, "E3", "care-derma-guide") and not tx.allowed_in(TAX, "E8", "care-psych-guide")
+    for dep in ("care-derma-guide", "care-psych-guide"):
+        assert [c for c in C if tx.allowed_in(TAX, c, dep) and C[c]["dataLeaves"] != "none"] == []                   # health departments never get an external model
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda t: t["classes"]["E1"].update(dataLeaves="query-text"), "T0"),
+    (lambda t: t["classes"]["E2"].update(keyPolicy="no-key"), "key policy"),
+    (lambda t: t["classes"]["E3"].update(consentRequired=False), "consent"),
+    (lambda t: t["classes"]["E3"].update(keyPolicy="byo-key-memory-only"), "consent"),
+    (lambda t: t["classes"]["E8"].update(planOnly=False), "plan-only"),
+    (lambda t: t["classes"]["E2"].update(planOnly=True), "planOnly"),
+    (lambda t: t["classes"]["E2"].update(rules=["answers carry a label"]), "never in storage"),
+    (lambda t: t["classes"]["E5"].update(access="telepathy"), "not in the dimension"),
+    (lambda t: t["classes"]["E5"].update(rules=[]), "needs rules"),
+    (lambda t: t["userNamed"][2].update(verified=True), "unverified"),
+    (lambda t: t["userNamed"][2].update(note="works great"), "unverified"),
+    (lambda t: t["userNamed"][2].update(**{"class": "E99"}), "unverified"),
+    (lambda t: t.update(lunaSees=["classId", "label", "rules", "example"]), "luna-6"),
+])
+def test_the_validator_catches_unsafe_taxonomies(edit, needle):
+    t = copy.deepcopy(TAX)
+    edit(t)
+    with pytest.raises(tx.TaxonomyError, match=needle):
+        tx.check(t)
+
+
+def test_classify_needs_a_full_profile():
+    for bad in ({}, {"access": "offline-engine"}, None, 5):
+        with pytest.raises(tx.TaxonomyError):
+            tx.classify(TAX, bad)
+
+
+# ---- the console -----------------------------------------------------------------------------------------------------------------
+def test_demo_data_is_current_and_holds_no_addresses():
+    assert (GUI / "demo_data.js").read_text(encoding="utf-8") == bd.build()
+    assert "@" not in (GUI / "demo_data.js").read_text(encoding="utf-8").split("export const PLAY")[0] + "".join((GUI / "demo_data.js").read_text(encoding="utf-8").split("export const DIRECTORY")[1:])
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node is not installed")
+def test_model_node_tests():
+    r = subprocess.run(["node", "--test", "test/model.test.js"], cwd=GUI, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+
+def _global_playwright():
+    if shutil.which("node") is None or shutil.which("npm") is None:
+        return None
+    root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    return root if root and (pathlib.Path(root) / "playwright").exists() else None
+
+
+@pytest.mark.skipif(_global_playwright() is None, reason="Playwright is not installed globally")
+def test_console_in_a_real_browser():
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(GUI)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        r = subprocess.run(["node", "test/smoke.mjs", "http://127.0.0.1:%d/" % srv.server_address[1]], cwd=GUI, capture_output=True, text=True, timeout=180, env=dict(os.environ, NODE_PATH=_global_playwright()))
+    finally:
+        srv.shutdown()
+    assert r.returncode == 0, r.stderr
+    o = json.loads(r.stdout)
+    assert o["errors"] == [] and o["foreign"] == [] and o["injected"] == 0
+    assert (o["sideStart"], o["sideBlue"], o["sideRed"]) == ("#D7263D", "#2E6BE6", "#D7263D") and o["bg"] == o["bgAfter"] == "#E6FAFF"
+    assert o["header"] == "知識旅行 — 医者と批評家" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
+    assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 2

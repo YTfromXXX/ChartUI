@@ -1,0 +1,144 @@
+{
+ "format": "fairy-play/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL play for the nurse station. The characters are invented fairies (named after plants) who stand for ideas: an illustrator, a surgeon, a digger and a guide. They are not the historical people the idea was sparked by, speak no words attributed to anyone real, and nothing in the play is a historical record or a description of how to obtain anything. The channel numbers are a proposal.",
+ "title": {
+  "template": "知識旅行 — {~}",
+  "default": "医者と批評家"
+ },
+ "characters": {
+  "yarrow": {
+   "name": "ヤロウ",
+   "role": "旅の案内役(タイトルコール)",
+   "gem": "gemGreen",
+   "fictional": true,
+   "sideMenu": false
+  },
+  "sorrel": {
+   "name": "ソレル",
+   "role": "外科の妖精(医者の考え方)",
+   "gem": "gemRed",
+   "fictional": true,
+   "sideMenu": true
+  },
+  "calla": {
+   "name": "カラ",
+   "role": "絵の妖精(批評家の目)",
+   "gem": "gemBlue",
+   "fictional": true,
+   "sideMenu": false
+  },
+  "moll": {
+   "name": "モル",
+   "role": "土を掘る妖精",
+   "gem": null,
+   "fictional": true,
+   "sideMenu": false
+  }
+ },
+ "setting": {
+  "scene": "aqua_garden",
+  "palette": "aqua",
+  "sideMenuGem": "gemRed",
+  "note": "the garden and the body of the travelogue stay aqua; only the side-menu fairy turns red"
+ },
+ "channel": 14,
+ "scenes": [
+  {
+   "id": "s1",
+   "setting": "水色のアクア庭園の夜。水の中に灯りがゆれる。",
+   "lines": [
+    {
+     "who": "yarrow",
+     "text": "ようこそ。今夜の旅のタイトルは、{~}。"
+    },
+    {
+     "who": "yarrow",
+     "text": "医者の手と、批評家の目。庭園で、二人が出会います。"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "setting": "庭の隅。モルが土の中から顔を出す。",
+   "lines": [
+    {
+     "who": "moll",
+     "text": "ねえ、先生。誰も探さないものなら、あるよ。"
+    },
+    {
+     "who": "sorrel",
+     "text": "誰も探さない? それは、誰のものでもない、という意味?"
+    },
+    {
+     "who": "moll",
+     "text": "持ち主のことは、聞かないのが決まりさ。"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "setting": "ソレルは、しばらく黙って、手を止める。",
+   "lines": [
+    {
+     "who": "sorrel",
+     "text": "学ぶには、本物が要る。でも、出どころの分からないものは、使えない。"
+    },
+    {
+     "who": "sorrel",
+     "text": "急いでいる今夜こそ、決まりをゆるめてはいけないのね。"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "setting": "傘をさした水色の羽の妖精が、水の中で天気予報を告げる。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "庭の水位の予報です。表示はデモで、本物の予報ではありません。"
+    },
+    {
+     "who": "yarrow",
+     "text": "天気は変わるわ。確かめてから、信じましょう。"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "setting": "カラが、ソレルの隣に立つ。手には、白い紙。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "私は、見たものを描く。でも、誰の手を借りたかも、描いておく。"
+    },
+    {
+     "who": "sorrel",
+     "text": "出どころ、同意、確かめた人。全部、帳面に書く。"
+    },
+    {
+     "who": "moll",
+     "text": "……それなら、掘るのは、種のほうがいい。ちゃんと植える種。"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "setting": "庭の奥に、灯りのともった工房の扉が見える。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "工房へ行きましょう。描くには、記録が要るわ。"
+    },
+    {
+     "who": "yarrow",
+     "text": "次のチャンネルへ。旅の続きは、そこで。"
+    }
+   ],
+   "next": {
+    "channel": 15,
+    "note": "placeholder: a dedicated 'workshop' channel is not defined yet"
+   }
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "format": "llm-taxonomy/1",
+ "isProvisional": true,
+ "note": "A classification of model KINDS by how they are reached and what leaves the machine, not a ranking and not a claim about any vendor's product. luna-6 is told only the class id, label and rules (never a vendor's marketing or a capability claim). Names the owner wrote (user-named) are placed in a class but marked unverified: their capabilities were not checked.",
+ "dimensions": {
+  "access": [
+   "offline-engine",
+   "local-model",
+   "browser-only",
+   "free-tier-key",
+   "paid-key"
+  ],
+  "modality": [
+   "text",
+   "image-generate",
+   "image-edit",
+   "segmentation",
+   "speech",
+   "3d-animation",
+   "planner"
+  ],
+  "determinism": [
+   "deterministic",
+   "sampled"
+  ],
+  "memory": [
+   "none",
+   "session",
+   "local-hash-chain"
+  ],
+  "keyPolicy": [
+   "no-key",
+   "byo-key-memory-only",
+   "server-secret"
+  ],
+  "dataLeaves": [
+   "none",
+   "query-text",
+   "user-media"
+  ],
+  "tier": [
+   "T0",
+   "T1",
+   "T2",
+   "T3"
+  ]
+ },
+ "tiers": {
+  "T0": "no external call at all",
+  "T1": "external call carrying query text only",
+  "T2": "external call carrying the person's photos, audio or video (consent required)",
+  "T3": "agentic use: may only produce plans (executed:false), never act"
+ },
+ "classes": {
+  "E1": {
+   "label": "deterministic retrieval engine",
+   "example": "luna-6",
+   "access": "offline-engine",
+   "modality": "text",
+   "determinism": "deterministic",
+   "memory": "local-hash-chain",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers only from project files",
+    "ends with its mode footer",
+    "no network"
+   ],
+   "departments": [
+    "*"
+   ]
+  },
+  "E2": {
+   "label": "provider text model, owner's key",
+   "example": "candy route (free-tier or paid key)",
+   "access": "free-tier-key",
+   "modality": "text",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "byo-key-memory-only",
+   "dataLeaves": "query-text",
+   "tier": "T1",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers carry [mode: provider / not verified / PROVISIONAL]",
+    "never changes a signature or door state",
+    "falls back to luna-6",
+    "key lives in page memory or a server secret, never in storage"
+   ],
+   "departments": [
+    "cloud-apollo-graph-server",
+    "cloud-vultr-server-ops",
+    "study-labs-forms"
+   ]
+  },
+  "E3": {
+   "label": "image generation or editing service",
+   "example": "owner-named image service",
+   "access": "paid-key",
+   "modality": "image-edit",
+   "determinism": "sampled",
+   "memory": "none",
+   "keyPolicy": "server-secret",
+   "dataLeaves": "user-media",
+   "tier": "T2",
+   "consentRequired": true,
+   "planOnly": false,
+   "rules": [
+    "only with the person's consent for each photo",
+    "output is marked AI-made",
+    "no photos of other people without their consent",
+    "key on the server only"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops"
+   ]
+  },
+  "E4": {
+   "label": "image segmentation model",
+   "example": "owner-named segmentation model",
+   "access": "local-model",
+   "modality": "segmentation",
+   "determinism": "deterministic",
+   "memory": "none",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "runs on the device where possible",
+    "masks only; no identification of people",
+    "nothing stored"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops",
+    "cloud-apollo-graph-server"
+   ]
+  },
+  "E5": {
+   "label": "small self-run language model",
+   "example": "a model the owner runs",
+   "access": "local-model",
+   "modality": "text",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers labelled not verified",
+    "no claim of expertise",
+    "output never overrides a ledger or a signature"
+   ],
+   "departments": [
+    "study-labs-forms",
+    "cloud-hot_info-access"
+   ]
+  },
+  "E6": {
+   "label": "character animation (humanoid, expressions, lip-sync)",
+   "example": "Unity humanoid driven by humanoid_spec.json",
+   "access": "local-model",
+   "modality": "3d-animation",
+   "determinism": "deterministic",
+   "memory": "none",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "limits and speeds from the spec",
+    "reduced-motion mode",
+    "captions always on"
+   ],
+   "departments": [
+    "*"
+   ]
+  },
+  "E7": {
+   "label": "speech synthesis or recognition",
+   "example": "owner-chosen speech service",
+   "access": "paid-key",
+   "modality": "speech",
+   "determinism": "sampled",
+   "memory": "none",
+   "keyPolicy": "server-secret",
+   "dataLeaves": "user-media",
+   "tier": "T2",
+   "consentRequired": true,
+   "planOnly": false,
+   "rules": [
+    "microphone only after the person turns it on",
+    "no recording stored by default",
+    "never in a moving vehicle's driving screen except short fixed cues"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops"
+   ]
+  },
+  "E8": {
+   "label": "agentic planner",
+   "example": "any model asked to propose steps",
+   "access": "free-tier-key",
+   "modality": "planner",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "byo-key-memory-only",
+   "dataLeaves": "query-text",
+   "tier": "T3",
+   "consentRequired": false,
+   "planOnly": true,
+   "rules": [
+    "output is a plan with executed:false",
+    "only allow-listed verbs",
+    "a human approves and runs every step",
+    "key lives in page memory or a server secret, never in storage"
+   ],
+   "departments": [
+    "cloud-apollo-graph-server"
+   ]
+  }
+ },
+ "userNamed": [
+  {
+   "name": "ChatGPT key (entry deck A)",
+   "class": "E2",
+   "verified": false,
+   "note": "name as written by the owner; capabilities and terms not checked"
+  },
+  {
+   "name": "Gemini free-user key (entry deck B)",
+   "class": "E2",
+   "verified": false,
+   "note": "name as written by the owner; capabilities and terms not checked"
+  },
+  {
+   "name": "nano-b3",
+   "class": "E3",
+   "verified": false,
+   "note": "name as written by the owner; existence and capabilities not checked"
+  },
+  {
+   "name": "sam3.1",
+   "class": "E4",
+   "verified": false,
+   "note": "name as written by the owner; existence and capabilities not checked"
+  }
+ ],
+ "lunaSees": [
+  "classId",
+  "label",
+  "rules"
+ ]
+}

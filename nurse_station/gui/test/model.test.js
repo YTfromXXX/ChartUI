@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert";
+import { readFileSync } from "node:fs";
+import * as m from "../console_model.js";
+import { PLAY, TAXONOMY, DIRECTORY } from "../demo_data.js";
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+test("themes keep the body aqua and give the side menu only the chosen gem", () => {
+  const red = m.theme("gemRed"), blue = m.theme("gemBlue");
+  assert.strictEqual(red["--side-base"], "#D7263D"); assert.strictEqual(blue["--side-base"], "#2E6BE6");
+  for (const k of ["--bg", "--panel", "--ink", "--line"]) assert.strictEqual(red[k], blue[k]);
+  for (const bad of ["gemPink", "", "__proto__", "toString", null, 5]) assert.throws(() => m.theme(bad), /unknown_gem/);
+});
+
+test("title call fills the single {~} slot with safe plain text", () => {
+  assert.strictEqual(m.renderTitleCall("知識旅行 — {~}", "医者と批評家"), "知識旅行 — 医者と批評家");
+  for (const bad of ["", "   ", "x".repeat(41), "<b>", "a&b", 'q"q', "it's", "{~}", "a{b", "line\nbreak", null, 5]) assert.throws(() => m.renderTitleCall("t {~}", bad), /bad_title/, String(bad));
+  for (const t of ["no slot", "{~} and {~}", null]) assert.throws(() => m.renderTitleCall(t, "ok"), /template_needs_exactly_one_slot/);
+});
+
+test("the shipped play is valid, fictional and hands over to the next channel", () => {
+  assert.ok(m.validatePlay(PLAY));
+  assert.strictEqual(PLAY.channel, 14); assert.strictEqual(PLAY.scenes.at(-1).next.channel, 15);
+  assert.strictEqual(PLAY.setting.sideMenuGem, "gemRed"); assert.strictEqual(PLAY.setting.palette, "aqua");
+  const who = Object.entries(PLAY.characters);
+  assert.deepStrictEqual(who.map(([, c]) => c.gem).sort(), [null, "gemBlue", "gemGreen", "gemRed"].sort());
+  assert.ok(who.every(([, c]) => c.fictional === true));
+  assert.strictEqual(who.filter(([, c]) => c.sideMenu).length, 1); assert.strictEqual(PLAY.characters.sorrel.gem, "gemRed");
+});
+
+test("real people's names cannot enter a character or a line", () => {
+  for (const name of ["ヴェサリウス", "Vesalius", "カルカール", "John Hunter", "ハンター", "Tiziano", "Burke"]) {
+    const a = clone(PLAY); a.characters.sorrel.name = name; assert.throws(() => m.validatePlay(a), /real_person_name_in_character/, name);
+    const b = clone(PLAY); b.scenes[1].lines[0].text = "これは " + name + " の話"; assert.throws(() => m.validatePlay(b), /real_person_name_in_line/, name);
+  }
+  const c = clone(PLAY); c.characters.calla.fictional = false; assert.throws(() => m.validatePlay(c), /character_must_be_fictional/);
+});
+
+test("other play violations are refused with fixed reasons", () => {
+  const cases = [
+    [(p) => { p.format = "x"; }, /not_a_provisional_play/], [(p) => { p.isProvisional = false; }, /not_a_provisional_play/], [(p) => { p.channel = 20; }, /bad_channel/],
+    [(p) => { p.scenes[0].lines[0].who = "nobody"; }, /bad_line/], [(p) => { p.scenes[0].lines[0].text = "x".repeat(61); }, /bad_line/], [(p) => { p.scenes[0].lines[0].text = "<b>x</b>"; }, /markup_in_line/],
+    [(p) => { p.scenes[1].id = "s1"; }, /scene_ids/], [(p) => { p.scenes.at(-1).next.channel = 14; }, /bad_next_channel/], [(p) => { delete p.scenes.at(-1).next; }, /last_scene/],
+    [(p) => { p.setting.sideMenuGem = "gemBlue"; }, /side_menu_fairy_must_match/], [(p) => { p.characters.moll.sideMenu = true; }, /side_menu_fairy_must_match/], [(p) => { p.characters.calla.gem = "gemPink"; }, /unknown_gem/],
+    [(p) => { p.title.template = "no slot"; }, /title_template/], [(p) => { p.note = "A true history."; }, /note_must_say_it_is_fiction/], [(p) => { p.scenes = []; }, /scene_count/],
+  ];
+  for (const [edit, re] of cases) { const p = clone(PLAY); edit(p); assert.throws(() => m.validatePlay(p), re); }
+});
+
+test("the cursor walks the scenes, substitutes the title, and reports the hand-over once", () => {
+  const c = new m.PlayCursor(PLAY);
+  assert.strictEqual(c.channel, 14); assert.ok(c.lines()[0].text.includes("医者と批評家"));
+  assert.ok(c.lines("星の旅")[0].text.includes("星の旅") && !c.lines("星の旅")[0].text.includes("{~}"));
+  assert.throws(() => c.lines("<x>"), /bad_title/);
+  let n = 0; while (c.next().moved) n += 1;
+  assert.strictEqual(n, PLAY.scenes.length - 1); assert.ok(c.done); assert.strictEqual(c.channel, 15);
+  assert.strictEqual(c.prev(), false);
+  assert.deepStrictEqual(c.next().handover, { channel: 15, note: PLAY.scenes.at(-1).next.note });
+  const d = new m.PlayCursor(PLAY); assert.strictEqual(d.prev(), false); assert.strictEqual(d.channel, 14);
+});
+
+test("fairy shapes are plain vector data in the gem colour, with optional umbrella and water", () => {
+  const plain = m.fairyShapes({ gem: "gemBlue" }), full = m.fairyShapes({ gem: "gemBlue", umbrella: true, underwater: true });
+  assert.ok(full.length > plain.length); assert.ok(plain.some((s) => s.a.fill === "#2E6BE6"));
+  const text = JSON.stringify(full);
+  for (const bad of ["script", "href", "onload", "url(", "http"]) assert.ok(!text.includes(bad), bad);
+  assert.ok(full.every((s) => ["ellipse", "circle", "path", "line"].includes(s.tag)));
+  assert.throws(() => m.fairyShapes({ gem: "x" }), /unknown_gem/);
+});
+
+test("rows for the tables come from the data and show owner-named models as unverified", () => {
+  const rows = m.taxonomyRows(TAXONOMY);
+  assert.strictEqual(rows.length, 8); assert.deepStrictEqual(rows.find((r) => r.id === "E3").named, ["nano-b3 (unverified)"]); assert.ok(rows.find((r) => r.id === "E1").leaves === "none");
+  assert.ok(rows.find((r) => r.id === "E8").planOnly === true);
+  const dir = m.directoryRows(DIRECTORY);
+  assert.ok(dir.some((d) => d.local === "cloud-vultr-server-ops" && d.nurses.length === 3) && dir.every((d) => !JSON.stringify(d).includes("@")));
+});
+
+test("model and page have no network, storage, eval or markup injection", () => {
+  const src = ["../console_model.js", "../console.js"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8")).join("\n").split("\n").filter((l) => !/^\s*(\/\/|\/\*)/.test(l)).join("\n");
+  for (const bad of ["fetch(", "XMLHttpRequest", "WebSocket", "localStorage", "sessionStorage", "document.cookie", "innerHTML", "outerHTML", "insertAdjacentHTML", "eval(", "new Function", "document.write", "import("]) assert.ok(!src.includes(bad), bad);
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.ok(html.includes("default-src 'none'") && html.includes("script-src 'self'") && !/<script(?![^>]*\bsrc=)/.test(html) && !/\son[a-z]+=/.test(html));
+});

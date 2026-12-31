@@ -738,6 +738,75 @@
      ]
     }
    }
+  },
+  "umbrella_hold": {
+   "loop": false,
+   "hold": true,
+   "durationMs": 1400,
+   "tracks": {
+    "RightUpperArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       700,
+       -40
+      ],
+      [
+       1400,
+       -40
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       700,
+       10
+      ],
+      [
+       1400,
+       10
+      ]
+     ]
+    },
+    "RightLowerArm": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       700,
+       70
+      ],
+      [
+       1400,
+       70
+      ]
+     ]
+    },
+    "Head": {
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       700,
+       -6
+      ],
+      [
+       1400,
+       -6
+      ]
+     ]
+    }
+   }
   }
  },
  "gaze": {
@@ -786,6 +855,11 @@
    "expression": "neutral",
    "motion": "idle_breathe",
    "line": null
+  },
+  "forecast_umbrella": {
+   "expression": "smile_soft",
+   "motion": "umbrella_hold",
+   "line": "provisional"
   }
  },
  "reducedMotion": {
@@ -809,5 +883,25 @@
   "skinnedMeshes": 2,
   "blendshapes": 22,
   "webglTargetFps": 30
+ },
+ "scenes": {
+  "aqua_garden": {
+   "note": "photographic-real style target for the central screen; no model or service has been chosen or run",
+   "character": "weather_forecaster",
+   "variant": {
+    "wings": true,
+    "gem": "gemBlue",
+    "umbrella": true,
+    "underwater": true
+   },
+   "lighting": {
+    "palette": "aqua",
+    "rimLight": "#8FB4FF",
+    "caustics": "slow, low contrast; off in reduced motion"
+   },
+   "popup": "iframe monitor (monitor_bridge.js): weather map frame, DEMO label always visible",
+   "sideMenuFairy": "gemRed (only the side menu changes colour; the garden stays aqua)",
+   "imageTools": "owner-named image and segmentation services are placed in classes E3/E4 of llm_taxonomy.json and are unverified"
+  }
  }
 }

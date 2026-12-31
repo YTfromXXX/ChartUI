@@ -1,0 +1,24 @@
+:root { --bg:#E6FAFF; --panel:#CFF3FA; --ink:#0B3A47; --line:#7CCBDB; --side-base:#D7263D; --side-light:#FF7A8A; --side-dark:#8F1224; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; background:var(--bg); color:var(--ink); }
+.app { display:grid; grid-template-columns: 260px 1fr; min-height:100vh; }
+aside { background: linear-gradient(180deg, var(--side-light), var(--side-base) 40%, var(--side-dark)); color:#fff; padding:16px; }
+aside h2 { font-size:14px; margin:16px 0 6px; }
+aside ul { list-style:none; margin:0; padding:0; font-size:12px; }
+aside li { margin-bottom:6px; word-break:break-all; }
+.sideFairy svg { width:100%; max-height:220px; }
+.gemName { font-size:12px; margin:4px 0; }
+main { padding:16px 24px; }
+h1 { font-size:22px; margin:0 0 6px; }
+.demo { font-size:12px; color:#8a5a00; }
+#stage { display:grid; grid-template-columns: 220px 1fr; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+.stageFairy svg { width:100%; }
+.setting { font-style:italic; }
+.line { margin:6px 0; }
+.line[data-gem="gemRed"] b { color:#8F1224; } .line[data-gem="gemBlue"] b { color:#173F94; } .line[data-gem="gemGreen"] b { color:#0F6B43; }
+button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; color:var(--ink); }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+table { border-collapse:collapse; width:100%; font-size:12px; background:#fff; }
+th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } #stage { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

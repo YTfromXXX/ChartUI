@@ -51,3 +51,5 @@ Left-side mail assistant, iframe monitor and Unity humanoid design: `docs/humano
 Care departments (皮膚科 / 精神科): `care-derma-guide` and `care-psych-guide`, general information only, nothing stored, with a keyword safety router (`care_safety.py`), the transcribed image reading (`derma_reference.json`) and the limits: `docs/care_departments.md`. The wording needs review by clinicians before real use.
 
 Provenance gate for persona material (`provenance_record.py`: unknown origin is quarantined) and the "Fabrica for personas" concept: `docs/persona_research_fabrica.md`.
+
+Fairy travelogue play (fictional characters), the console GUI (`gui/`, run with `python -m http.server`) and the model classes for luna-6 (`llm_taxonomy.json`): `docs/travelogue_play_and_console.md`.

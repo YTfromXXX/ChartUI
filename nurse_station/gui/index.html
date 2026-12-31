@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Nurse station console (DEMO / PROVISIONAL)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside id="side" aria-label="side menu">
+    <div id="sideFairy" class="sideFairy"></div>
+    <p class="gemName">side-menu fairy: <span id="sideGem"></span></p>
+    <div class="row"><button id="gemRed" type="button">gemRed</button><button id="gemBlue" type="button">gemBlue</button><button id="gemGreen" type="button">gemGreen</button></div>
+    <h2>Departments</h2>
+    <ul id="depts"></ul>
+  </aside>
+  <main>
+    <header>
+      <h1 id="titleCall"></h1>
+      <label>title <input id="titleIn" type="text" maxlength="40" autocomplete="off"></label> <span id="titleErr" role="status"></span>
+      <p class="demo">DEMO / PROVISIONAL: a fictional play and a design tool. No model, key or network is used.</p>
+    </header>
+    <section id="stage" aria-label="play">
+      <div id="stageFairy" class="stageFairy"></div>
+      <div class="script">
+        <p>channel <b id="channelNo"></b> · scene <b id="sceneNo"></b></p>
+        <p id="setting" class="setting"></p>
+        <div id="lines"></div>
+        <p id="handover" role="status"></p>
+        <div class="row"><button id="prev" type="button">前へ</button><button id="next" type="button">次へ</button></div>
+      </div>
+    </section>
+    <section aria-label="model classes">
+      <h2>Model classes (luna-6 sees only id, label and rules)</h2>
+      <table><thead><tr><th>id</th><th>label</th><th>tier</th><th>access</th><th>data leaves</th><th>key</th><th>consent</th><th>owner-named (unverified)</th></tr></thead><tbody id="taxBody"></tbody></table>
+    </section>
+  </main>
+</div>
+<script type="module" src="console.js"></script>
+</body>
+</html>
