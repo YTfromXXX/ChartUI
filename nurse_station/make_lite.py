@@ -4,6 +4,7 @@
   python nurse_station/make_lite.py [out.tgz] [--frontend]     (--frontend: the screen only)
 
 The bundle unpacks into one folder, nurse_station_lite/. Offline; standard library only."""
+import gzip
 import hashlib
 import io
 import pathlib
@@ -42,7 +43,7 @@ def _collect(files=None):
 def build(out="nurse_station_lite.tgz", frontend=False):
     files = _collect(FRONTEND if frontend else None)
     bio = io.BytesIO()
-    with tarfile.open(fileobj=bio, mode="w:gz", compresslevel=9) as tf:
+    with gzip.GzipFile(fileobj=bio, mode="wb", compresslevel=9, mtime=0) as gz, tarfile.open(fileobj=gz, mode="w") as tf:      # mtime=0: the same input always gives the same bytes
         for rel in sorted(files):
             info = tarfile.TarInfo("nurse_station_lite/" + rel)
             info.size = len(files[rel])

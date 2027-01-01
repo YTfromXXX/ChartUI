@@ -13,7 +13,7 @@ D = dr.load()
 
 def test_play_is_valid_original_fiction_with_four_acts_and_the_requested_frame():
     assert dr.check(D) is True
-    assert [a["id"] for a in D["acts"]] == ["a1", "a2", "a3", "a4"] and "ORIGINAL play" in D["note"] and "does not reproduce" in D["note"]
+    assert [a["id"] for a in D["acts"]] == ["a1", "a2", "a3", "a4", "a5"] and "ORIGINAL play" in D["note"] and "does not reproduce" in D["note"]
     txt = json.dumps(D, ensure_ascii=False)
     for frame in ("赤い", "看護師", "老婆", "石", "木々", "揺れ"):
         assert frame in txt, frame
@@ -35,18 +35,18 @@ def test_nurses_comfort_the_women_are_called_by_name_and_the_grave_meeting_is_la
 
 
 def test_trees_sway_far_away_flash_free_and_the_play_ends_with_a_rest_offer():
-    a4 = D["acts"][3]
+    a4 = D["acts"][4]
     assert "点滅なし" in json.dumps(a4, ensure_ascii=False) and any("遠くで" in l["text"] for l in a4["lines"])
     assert a4["lines"][-1]["who"] == "luna6" and "休んでもかまいません" in a4["lines"][-1]["text"]
 
 
 @pytest.mark.parametrize("edit,needle", [
-    (lambda d: d["acts"].pop(), "four acts"), (lambda d: d["acts"][0]["lines"][1].update(text="ソープの仕事を見せる"), "banned"), (lambda d: d["acts"][1]["lines"][1].update(text="血が流れた"), "banned"),
+    (lambda d: d["acts"].pop(), "five acts"), (lambda d: d["acts"][0]["lines"][1].update(text="ソープの仕事を見せる"), "banned"), (lambda d: d["acts"][1]["lines"][1].update(text="血が流れた"), "banned"),
     (lambda d: d["acts"][0]["lines"][1].update(text="この薬で治る"), "banned"), (lambda d: d["acts"][0]["lines"][1].update(text="今すぐ来て"), "banned"), (lambda d: d["acts"][0]["lines"][1].update(text="シャファクの場面"), "banned"),
     (lambda d: d["acts"][0]["lines"][1].update(who="nobody"), "known speaker"), (lambda d: d["acts"][0]["lines"][1].update(text="あ" * 61), "known speaker"),
     (lambda d: d["acts"][2].update(label="(創作)"), "imagination"), (lambda d: d["acts"][2]["lines"][2].update(text="声が聞こえます"), "imagination"),
-    (lambda d: d["acts"][0].update(label="実話"), "fiction"), (lambda d: d["acts"][3]["lines"][-1].update(text="おしまい"), "rest offer"),
-    (lambda d: d["acts"][3]["lines"][0].update(dir="木々が揺れる"), "flash-free"), (lambda d: d["guards"].pop(), "six guards"), (lambda d: d.update(note="play"), "must state"),
+    (lambda d: d["acts"][0].update(label="実話"), "fiction"), (lambda d: d["acts"][4]["lines"][-1].update(text="おしまい"), "rest offer"),
+    (lambda d: d["acts"][4]["lines"][0].update(dir="木々が揺れる"), "flash-free"), (lambda d: d["guards"].pop(), "six guards"), (lambda d: d.update(note="play"), "must state"),
     (lambda d: d["acts"][0]["lines"][0].update(text="a" + chr(64) + "b.example"), "address"),
 ])
 def test_the_checker_rejects_unsafe_variants(edit, needle):
@@ -73,4 +73,26 @@ def test_provenance_is_checked(edit):
     d = copy.deepcopy(D)
     edit(d)
     with pytest.raises(dr.DramaError, match="provenance"):
+        dr.check(d)
+
+
+def test_climax_brings_the_red_heels_and_the_blue_nurse_together_without_heat_being_put_out_or_any_flash():
+    c = D["acts"][3]
+    assert c["id"] == "a4" and "赤いハイヒール" in c["title"] and "青いナース" in c["title"] and "想像" in c["label"]
+    who = [l["who"] for l in c["lines"]]
+    assert {"gul_young", "neslin", "gul", "luna6"} <= set(who) and who[0] == "luna6" and who[-1] == "luna6"
+    txt = " ".join(l["text"] for l in c["lines"])
+    assert "消さなくていい" in txt and "静けさ" in txt and "置きましょう" in txt and "紫の空" in txt
+    assert "点滅なし" in json.dumps(c, ensure_ascii=False) and D["speakers"]["gul_young"].startswith("若いギュル(記憶の中・架空")
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda d: d["acts"][3]["lines"].pop(), "climax"), (lambda d: d["acts"][3].update(title="四、二人"), "climax"), (lambda d: d["acts"][3].update(label="(創作)"), "climax"),
+    (lambda d: d["acts"][3]["lines"][-1].update(dir="空が変わる"), "climax"), (lambda d: d["acts"][3]["lines"][6].update(dir="何もしない"), "climax"),
+    (lambda d: d["acts"][3]["lines"][2].update(text="熱は、治療で治ります。"), "banned"),
+])
+def test_climax_checker_rejects_variants(edit, needle):
+    d = copy.deepcopy(D)
+    edit(d)
+    with pytest.raises(dr.DramaError, match=needle):
         dr.check(d)

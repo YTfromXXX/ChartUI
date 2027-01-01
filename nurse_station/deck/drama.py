@@ -26,8 +26,8 @@ def check(d):
     for needle in ("ORIGINAL play", "does not reproduce", "All characters are fictional", "OFF STAGE", "no sexual act, no violence and no medical detail", "comfort, not treatment or advice", "labelled so"):
         if needle not in d["note"]:
             raise DramaError("note must state: " + needle)
-    if [a["id"] for a in d["acts"]] != ["a1", "a2", "a3", "a4"]:
-        raise DramaError("four acts")
+    if [a["id"] for a in d["acts"]] != ["a1", "a2", "a3", "a4", "a5"]:
+        raise DramaError("five acts")
     blob = json.dumps({k: v for k, v in d.items() if k not in ("note", "guards", "provenance")}, ensure_ascii=False)
     for w in SEXUAL + VIOLENT + MEDICAL + PRESSURE + REAL:
         if w in blob:
@@ -46,7 +46,13 @@ def check(d):
     txt3 = " ".join(l["text"] for l in a3["lines"])
     if "想像" not in a3["label"] or "ここから先は、ギュルの想像です" not in txt3 or "(声)" not in txt3:
         raise DramaError("the meeting at the grave is labelled as imagination")
-    a4 = d["acts"][3]
+    c4 = d["acts"][3]
+    ct = " ".join(l["text"] + l.get("dir", "") for l in c4["lines"])
+    if "赤いハイヒール" not in c4["title"] or "青いナース" not in c4["title"] or "想像" not in c4["label"] or "赤" not in ct or "青" not in ct or "紫" not in ct:
+        raise DramaError("the climax brings the red heels and the blue nurse together under a violet sky")
+    if not {"gul_young", "neslin", "gul", "luna6"} <= {l["who"] for l in c4["lines"]} or "点滅なし" not in json.dumps(c4, ensure_ascii=False) or "靴を脱ぎ" not in ct or "静けさ" not in ct:
+        raise DramaError("the climax: both personas speak, the heat is set down, the colour change is slow and flash-free")
+    a4 = d["acts"][4]
     if not any("揺れ" in l["text"] for l in a4["lines"]) or "点滅なし" not in json.dumps(a4, ensure_ascii=False):
         raise DramaError("the trees sway far away, flash-free")
     if "休んでもかまいません" not in a4["lines"][-1]["text"] or a4["lines"][-1]["who"] != "luna6":
