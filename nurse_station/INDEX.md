@@ -29,6 +29,7 @@
 - `play/purple_unity_spec.json` と `docs/purple_unity_spec.md`: 背中モニターの Unity 用の描画仕様(仕様のみ、数字は仮)。基準の関数と検査は `deck/purple_unity.py`
 - `play/gem_purple_profile.json`: gemPurple(紫)の架空のプロフィールと、好きな映画・漫画(題名だけ)。検査は `deck/purple_profile.py`
 - `play/red_istanbul_drama.json`: 戯曲「木々の揺れる丘」(創作、四幕)。検査は `deck/drama.py`
+- `play/botanical_shop.json` と `.html`: 紫と紅のボタニカルショップの窓(デモ。背景の木と花瓶と花。購入はポイントのデモで、出金不可)。生成と検査は `deck/botanical_shop.py`
 - `play/narrator_positions.json`: 碧のナレーションの年齢設定と、風刺画を解説するファブリカの視点(架空の成人のみ。嫉妬は年齢の差から、名前を呼ぶだけ)。検査は `deck/narrator_positions.py`
 - `play/ch7_api_plan.json`: 第7章の25クリックに、25個の API と LLM の想定を割り当てた計画(何も呼ばない、鍵なし)。検査は `deck/ch7_plan.py`
 - `play/market_tables.json`: 成人向けゲーム、配信の経路、出会い系アプリ、メルカリと NFT の市場の表(すべて仮・未検証)。検査は `deck/market_tables.py`

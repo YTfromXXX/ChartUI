@@ -1,0 +1,141 @@
+{
+ "format": "botanical-shop/1",
+ "isProvisional": true,
+ "title": "ボタニカルショップ 紫と紅(デモ)",
+ "note": "A FICTIONAL botanical shop window run by gemPurple and gemRed, a DEMO: a flower arrangement in a vase in front of a maple, a ginkgo or a pine bonsai whose colour and size the visitor adjusts. There is no real purchase or payment: the 'order memo' only adds up in-game points, which are provisional (仮), are not money and cannot be withdrawn (see play/fabrica_plan.json). The five vases are imagined forms 'in the style of' a country, not authentic crafts and not ranked. It is calm: no pressure, no scarcity, no timer, no stored or sent data. Everything is code-drawn; no photo or real product is used.",
+ "fictional": true,
+ "keepers": {
+  "gemPurple": "紫",
+  "gemRed": "紅"
+ },
+ "keeper_voice": {
+  "purple": [
+   "ゆっくり見ていってください。急かしません。",
+   "色は、名前を呼んで選んでみてください。",
+   "大きさは、あとで変えても構いません。"
+  ],
+  "red": [
+   "赤でも青でも、あなたの色でいい。",
+   "花瓶の形は、どれも想像の形です。",
+   "休みたくなったら、休んでね。"
+  ]
+ },
+ "trees": [
+  {
+   "id": "maple",
+   "label": "もみじ",
+   "default_hue": 8
+  },
+  {
+   "id": "ginkgo",
+   "label": "イチョウ",
+   "default_hue": 48
+  },
+  {
+   "id": "pine",
+   "label": "松の盆栽",
+   "default_hue": 140
+  }
+ ],
+ "vases": [
+  {
+   "id": "japan",
+   "country": "日本",
+   "label": "日本風",
+   "note": "丸みのある陶器風の花器(想像の形)"
+  },
+  {
+   "id": "china",
+   "country": "中国",
+   "label": "中国風",
+   "note": "細い首の磁器風の瓶(想像の形)"
+  },
+  {
+   "id": "italy",
+   "country": "イタリア",
+   "label": "イタリア風",
+   "note": "取っ手のある広い壺風(想像の形)"
+  },
+  {
+   "id": "turkey",
+   "country": "トルコ",
+   "label": "トルコ風",
+   "note": "丸いお腹の、模様入りの花瓶風(想像の形)"
+  },
+  {
+   "id": "egypt",
+   "country": "エジプト",
+   "label": "エジプト風",
+   "note": "細長い壺風(想像の形)"
+  }
+ ],
+ "adjust": {
+  "hue": [
+   0,
+   360
+  ],
+  "size_percent": [
+   60,
+   140
+  ],
+  "stems": [
+   1,
+   7
+  ],
+  "flower_colours": [
+   "白",
+   "黄",
+   "桃",
+   "藤"
+  ],
+  "note": "背景の木の色合い(0〜360の全域)と大きさは、自由に調整できる。花の色の意味づけはしない"
+ },
+ "points": {
+  "base": 50,
+  "per_stem": 10,
+  "per_size_percent": 0.2,
+  "vase_fee": {
+   "japan": 40,
+   "china": 50,
+   "italy": 45,
+   "turkey": 55,
+   "egypt": 35
+  },
+  "provisional": true,
+  "money": false,
+  "withdrawable": false,
+  "note": "合計は、遊びの中だけの印(仮・出金不可)"
+ },
+ "examples": [
+  {
+   "size": 100,
+   "stems": 3,
+   "vase": "japan",
+   "points": 140
+  },
+  {
+   "size": 60,
+   "stems": 1,
+   "vase": "egypt",
+   "points": 107
+  },
+  {
+   "size": 140,
+   "stems": 7,
+   "vase": "turkey",
+   "points": 203
+  }
+ ],
+ "preview": "play/botanical_shop.html(ブラウザで開ける1ファイル。生成は deck/botanical_shop.py)",
+ "story_link": "第8章のお花の選択(色とかたち)の、続きにあたる店。お墓に供える花を、ゆっくり組む場所として使える",
+ "guards": [
+  "a demo: no real purchase, payment or account",
+  "points are not money and cannot be withdrawn",
+  "no input that takes personal or payment data",
+  "no pressure, scarcity, countdown or upsell",
+  "vases are imagined forms, not authentic crafts, and not ranked",
+  "no storage and no network",
+  "code-drawn only: no photo or real product",
+  "a rest is always fine"
+ ]
+}
