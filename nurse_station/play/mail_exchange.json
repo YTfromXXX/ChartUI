@@ -1,0 +1,101 @@
+{
+ "format": "mail-exchange/1",
+ "isProvisional": true,
+ "note": "DRAFTS only: nothing is sent by Claude, and no address is stored; mail appears as empty slots. mail carries no commands. Sending is done the way the cadence says: the owner sends by hand. The gems are fictional characters (3D AI infra engineers) and the mails are story material, not real infrastructure instructions.",
+ "routes": {
+  "gemBlue": {
+   "to": "project mailboxes (two)",
+   "slots": [
+    "{CURE_API_MAIL_COM}",
+    "{CURE_API_SIG2_MAIL_ONLINE}"
+   ],
+   "duty": "CS2 の世界市場の調べもの、様々なトラフィック状況、iOS アプリに入れる15秒の的当て練習シーン、天気予報の連絡"
+  },
+  "gemRed": {
+   "to": "the owner's own mailbox (one)",
+   "slots": [
+    "{OWNER_ICLOUD}"
+   ],
+   "duty": "自由に、プロジェクトの展開を話す"
+  }
+ },
+ "format_rules": [
+  "turns: alternate between the two sides, one reply each",
+  "subject up to 60 characters, body up to 900 characters",
+  "the reminder count goes at the END of every mail",
+  "the stop word ends the thread at once"
+ ],
+ "cadence": {
+  "sender": "owner by hand",
+  "automatic_sending": false,
+  "suggested": "週に1回ほど(あなたが決める)"
+ },
+ "stop_word": "停止",
+ "reminders": {
+  "cap": 3,
+  "reset_on_reply": true,
+  "count_goes_at_end": true,
+  "only_to_owner_addresses": true,
+  "blame_words": false,
+  "who": "通知の権限を任された人(と、アシスタント)が、送った催促の回数を書く"
+ },
+ "research_tasks": [
+  {
+   "id": "r1",
+   "what": "CS2 の世界市場の調べもの(台帳に報告として記録。数字は仮)",
+   "status": "未実施"
+  },
+  {
+   "id": "r2",
+   "what": "様々なトラフィック状況で、15秒のシーンが問題なく動くかの机上の検討",
+   "status": "未実施"
+  },
+  {
+   "id": "r3",
+   "what": "iOS アプリへの組み込みの手順(審査の決まりの確認を含む)",
+   "status": "未実施"
+  }
+ ],
+ "rounds": [
+  {
+   "id": "round1",
+   "mails": [
+    {
+     "from": "gemBlue",
+     "topic": "weather",
+     "subject": "天気予報(下書き): {WEATHER_SOURCE} より",
+     "reminder_n": 0,
+     "body": "こんにちは、gemBlue です。今週の天気は、{WEATHER_SOURCE}(気象庁など、あなたが選んだ出典)の予報を、そのまま書き写してください。私は予報を作りません。\n日付: {DATE}\n予報: {FORECAST_TEXT}\n--\n催促: 0回 (上限3回、返信が来たら 0 に戻ります)\n配信の停止は「停止」と返信してください。"
+    },
+    {
+     "from": "gemRed",
+     "topic": "free",
+     "subject": "プロジェクトの展開の話",
+     "reminder_n": 0,
+     "body": "gemRed です。今日は、ファブリカの4つの層を、私の目で見直します。教材はカードの形、段階は自分で選ぶ札、アプリは彼が自分で選んで加わる話、運用は台本だけの作業票でした。\n次に話したいのは、二人のヒロインの最初の場面です。どんな出会いが好きですか。\n--\n催促: 0回 (上限3回、返信が来たら 0 に戻ります)\n配信の停止は「停止」と返信してください。"
+    },
+    {
+     "from": "gemBlue",
+     "topic": "aim",
+     "subject": "15秒の的当て練習シーン(案)",
+     "reminder_n": 0,
+     "body": "gemBlue です。iOS アプリに入れる15秒のシーンの案です。丸い的だけが出て、人も武器も出しません。15秒で止まり、最後に「休む」を選べます。記録も順位もありません。\n詳しくは play/aim_scene.json を見てください。CS2 の調べものは、まだ始めていません。\n--\n催促: 0回 (上限3回、返信が来たら 0 に戻ります)\n配信の停止は「停止」と返信してください。"
+    },
+    {
+     "from": "gemRed",
+     "topic": "free",
+     "subject": "Re: プロジェクトの展開の話",
+     "reminder_n": 0,
+     "body": "(あなたの返信への返事は、ここに書きます)\n返信が来たので、催促の数は 0 に戻しました。\n--\n催促: 0回 (上限3回、返信が来たら 0 に戻ります)\n配信の停止は「停止」と返信してください。"
+    },
+    {
+     "from": "gemBlue",
+     "topic": "weather",
+     "subject": "Re: 天気予報(下書き)",
+     "reminder_n": 1,
+     "body": "返信がまだ届いていないので、一度だけ、念のためにお知らせします。予定は変わりません。\n--\n催促: 1回 (上限3回、返信が来たら 0 に戻ります)\n配信の停止は「停止」と返信してください。"
+    }
+   ]
+  }
+ ]
+}

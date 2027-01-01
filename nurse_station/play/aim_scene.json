@@ -1,0 +1,48 @@
+{
+ "format": "aim-scene/1",
+ "isProvisional": true,
+ "note": "A 15 seconds target practice scene for the iOS app's e-sports entrance: abstract circles only, no people, no weapons, no violence. It is not affiliated with any game, company or brand, and nothing of any game is copied. Market research for CS2 is a separate, not yet done task.",
+ "duration_seconds": 15,
+ "rest_button": true,
+ "collects_personal_data": false,
+ "streaks": false,
+ "leaderboard": false,
+ "timer_pressure_text": false,
+ "targets": {
+  "shape": "circle",
+  "count": 6,
+  "colors": [
+   "淡い緑",
+   "淡い青",
+   "淡い桃色"
+  ]
+ },
+ "timeline": [
+  {
+   "t": 0,
+   "text": "丸い的が、ゆっくり現れます"
+  },
+  {
+   "t": 5,
+   "text": "的が、少しずつ動きます"
+  },
+  {
+   "t": 10,
+   "text": "的が、ゆっくり止まります"
+  },
+  {
+   "t": 15,
+   "text": "おしまい。休んでもかまいません"
+  }
+ ],
+ "stages": [
+  "やさしい",
+  "ふつう",
+  "くわしい"
+ ],
+ "guards": [
+  "no score pressure",
+  "no streak or daily reminder",
+  "a rest is always offered"
+ ]
+}
