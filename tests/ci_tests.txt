@@ -63,3 +63,4 @@ nurse_station/tests/test_animation_script.py
 nurse_station/tests/test_red_walk.py
 nurse_station/tests/test_prewriting.py
 nurse_station/tests/test_lite_preview.py
+nurse_station/tests/test_fabrica_plan.py

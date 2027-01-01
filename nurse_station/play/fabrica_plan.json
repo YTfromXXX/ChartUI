@@ -1,0 +1,182 @@
+{
+ "format": "fabrica-plan/1",
+ "isProvisional": true,
+ "note": "A design plan, not a product: nothing here is built, opened or connected. Every market figure is PROVISIONAL (仮) and is never presented as money, credit or anything that can be withdrawn. The four platform versions are PLANNED only. No mailbox, account or address is touched or stored: mail appears only as empty slots. The heroines' story is all-ages. No real friend's data, no child's data and no personal data is collected.",
+ "layers": {
+  "content": {
+   "title": "教材の中身: 友達のセーブデータ",
+   "motif": "PS2 のメモリーカード(進み具合を分け合う道具)",
+   "fictional_only": true,
+   "real_persons_data": false,
+   "what": "架空のキャラクターの記録だけを、カードの形で見せる"
+  },
+  "stages": {
+   "title": "段階の区分: 時代の目印",
+   "self_chosen": true,
+   "collects_personal_data": false,
+   "asks_age": false,
+   "labels": [
+    {
+     "id": "memory_card",
+     "ja": "メモリーカードの時代",
+     "hint": "PS2 のカード"
+    },
+    {
+     "id": "removable",
+     "ja": "取り外せるカードの時代",
+     "hint": "PSP と microSD"
+    },
+    {
+     "id": "built_in",
+     "ja": "本体に入ったままの時代",
+     "hint": "DS のカートリッジのセーブ"
+    }
+   ],
+   "rules": [
+    "目印は自分で選ぶ札で、集計に使わない",
+    "学校の決まりを破る行動をすすめない",
+    "段階で優劣をつけない"
+   ]
+  },
+  "app": {
+   "title": "iOS アプリと画面: 二人のヒロインと、彼",
+   "platform": "ios",
+   "status": "計画中",
+   "all_ages": true,
+   "sexual_content": false,
+   "characters": {
+    "heroines": {
+     "count": 2,
+     "age": "unspecified_or_adult",
+     "real_persons": false
+    },
+    "boy": {
+     "chooses_to_join": true,
+     "can_decline": true,
+     "rest_button": true,
+     "no_pressure": true
+    }
+   },
+   "story": "二人のヒロインの恋の行方に、彼が自分で選んで加わる。キャラクターたちは、彼が「演じてみる」のを助ける。断っても休んでもよい",
+   "scenes": [
+    "出会い",
+    "相談",
+    "練習",
+    "断る場面",
+    "休む場面"
+   ]
+  },
+  "operations": {
+   "title": "運用: インフラ作業票",
+   "simulation_only": true,
+   "touches_real_servers": false,
+   "tasks": [
+    "証明書の更新",
+    "バックアップの復元練習",
+    "ログの整理",
+    "DNS の変更確認"
+   ]
+  }
+ },
+ "platforms": [
+  {
+   "id": "new_age",
+   "label": "NEW AGE 版",
+   "status": "計画中"
+  },
+  {
+   "id": "windows",
+   "label": "Windows 版",
+   "status": "計画中"
+  },
+  {
+   "id": "android",
+   "label": "Android 版",
+   "status": "計画中"
+  },
+  {
+   "id": "ios",
+   "label": "iOS 版",
+   "status": "計画中"
+  }
+ ],
+ "points": {
+  "name": "ゲーム内ポイント",
+  "withdrawable": false,
+  "exchangeable_for_money": false,
+  "note": "出金や換金はない。遊びの中だけの印で、数字は仮"
+ },
+ "figures": [
+  {
+   "id": "f_segments",
+   "label": "段階の札の数",
+   "value": 3,
+   "status": "仮"
+  },
+  {
+   "id": "f_platforms",
+   "label": "計画中の版の数",
+   "value": 4,
+   "status": "仮"
+  }
+ ],
+ "mail": {
+  "providers": [
+   "mail.com",
+   "mail.online"
+  ],
+  "rules": [
+   "no address is stored here: only empty slots",
+   "mail carries no commands",
+   "the gems read and draft, they never execute",
+   "sending and receiving is done by the owner by hand",
+   "no mailbox or account is opened by Claude"
+  ],
+  "slots": {
+   "gemRed": [
+    "{RED_MAIL_COM}",
+    "{RED_MAIL_ONLINE}"
+   ],
+   "gemBlue": [
+    "{BLUE_MAIL_COM}",
+    "{BLUE_MAIL_ONLINE}"
+   ],
+   "gemGreen": [
+    "{GREEN_MAIL_COM}",
+    "{GREEN_MAIL_ONLINE}"
+   ]
+  }
+ },
+ "gems": {
+  "gemGreen": {
+   "role": "LLM 拡張装置",
+   "departments": [
+    "study-labs-forms"
+   ],
+   "taxonomy_ref": "llm_taxonomy.json",
+   "note": "NurseStation に、そのままの形で置く"
+  },
+  "gemRed": {
+   "role": "架空のインフラエンジニア(3D AI)",
+   "duty": "未定(あなたが決める)"
+  },
+  "gemBlue": {
+   "role": "架空のインフラエンジニア(3D AI)",
+   "duty": "未定(あなたが決める)"
+  }
+ },
+ "round": {
+  "steps": [
+   "シナリオカード(あなた): 送り手の空欄、件名の種類、本文の骨子",
+   "下書き(Claude 窓口): 各 gem の口調で返信の下書き",
+   "作業票のシミュレーション(台本だけ)",
+   "台帳への記入(決まったことと未決のこと。未確認は「報告」)"
+  ],
+  "first_topic": "未定(あなたが決める)"
+ },
+ "open_decisions": [
+  "gemRed と gemBlue の持ち場",
+  "1 回目のシナリオの題材",
+  "Departments 表示の不具合を先に直すか"
+ ]
+}
