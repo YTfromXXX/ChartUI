@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h3yZfM3BGoi5YwbM91P+GZmoMEG+hjoe52jIVPX2/q0='; style-src 'sha256-R4zotYx5Am4Mu0RLaG6RhwAVb8F0UTXgIMOtBWrUroc='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Nurse station console (DEMO / PROVISIONAL)</title>
+<style>:root { --bg:#E6FAFF; --panel:#CFF3FA; --ink:#0B3A47; --line:#7CCBDB; --side-base:#D7263D; --side-light:#FF7A8A; --side-dark:#8F1224; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; background:var(--bg); color:var(--ink); }
+.app { display:grid; grid-template-columns: 260px 1fr; min-height:100vh; }
+aside { background: linear-gradient(180deg, var(--side-light), var(--side-base) 40%, var(--side-dark)); color:#fff; padding:16px; }
+aside h2 { font-size:14px; margin:16px 0 6px; }
+aside ul { list-style:none; margin:0; padding:0; font-size:12px; }
+aside li { margin-bottom:6px; word-break:break-all; }
+.sideFairy svg { width:100%; max-height:220px; }
+.gemName { font-size:12px; margin:4px 0; }
+main { padding:16px 24px; }
+h1 { font-size:22px; margin:0 0 6px; }
+.demo { font-size:12px; color:#8a5a00; }
+#stage { display:grid; grid-template-columns: 220px 1fr; gap:16px; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; margin:12px 0; }
+.stageFairy svg { width:100%; }
+.setting { font-style:italic; }
+.line { margin:6px 0; }
+.line[data-gem="gemRed"] b { color:#8F1224; } .line[data-gem="gemBlue"] b { color:#173F94; } .line[data-gem="gemGreen"] b { color:#0F6B43; }
+button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 14px; cursor:pointer; color:var(--ink); }
+.row { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+table { border-collapse:collapse; width:100%; font-size:12px; background:#fff; }
+th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+@media (max-width: 860px) { .app { grid-template-columns: 1fr; } #stage { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* SF hospital skin: clinical white and aqua, cyan hologram lines, brass and amber accents, scrub blue, burgundy. Pure CSS; no images, so nothing is copied from any picture. */
+body.sf { background: radial-gradient(1200px 500px at 85% -10%, rgba(124,203,219,.45), transparent 60%), linear-gradient(180deg, #F4FDFF 0%, var(--bg) 60%, #D3F1F7 100%); }
+body.sf main { background-image: linear-gradient(rgba(46,107,230,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(46,107,230,.07) 1px, transparent 1px); background-size: 32px 32px; }
+body.sf #stage { background: rgba(255,255,255,.62); border-color: #5FD0E8; box-shadow: 0 0 0 1px rgba(95,208,232,.35), 0 8px 28px rgba(23,63,148,.12); }
+body.sf h1 { letter-spacing: .04em; border-left: 6px solid #5FD0E8; padding-left: 10px; }
+body.sf th { background: #173F94; color: #fff; }
+body.sf aside { box-shadow: inset -2px 0 0 rgba(255,255,255,.35); }
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0 16px; }
+.room { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: #fff; }
+.room h3 { margin: 0 0 4px; font-size: 14px; }
+.room .note { margin: 0 0 6px; font-size: 11px; opacity: .8; }
+.room ul { margin: 0; padding-left: 16px; font-size: 12px; word-break: break-all; }
+body.sf .room { border-color: #5FD0E8; background: rgba(255,255,255,.7); }
+body.sf .room[data-room="reception"] { border-top: 4px solid #5FD0E8; }
+body.sf .room[data-room="library"] { border-top: 4px solid #B08D3C; }
+body.sf .room[data-room="observation"] { border-top: 4px solid #2E6BE6; }
+body.sf .room[data-room="serverhall"] { border-top: 4px solid #0F6B43; }
+body.sf .room[data-room="corridor"] { border-top: 4px solid #E0A03A; }
+
+.lounge { display: grid; grid-template-columns: 160px 1fr; gap: 14px; }
+.lunaFairy svg { width: 100%; }
+.narr { font-size: 16px; min-height: 3em; padding: 10px 12px; border-left: 4px solid #5FD0E8; background: rgba(255,255,255,.7); border-radius: 8px; }
+.tasks { list-style: none; padding: 0; font-size: 13px; }
+.pr { font-size: 12px; border: 1px dashed #B08D3C; padding: 4px 8px; border-radius: 8px; display: inline-block; }
+.room.active { box-shadow: 0 0 0 2px #5FD0E8, 0 0 14px rgba(95,208,232,.6); }
+body.sf #lounge { background: linear-gradient(135deg, rgba(23,63,148,.08), rgba(95,208,232,.12)); border-radius: 16px; padding: 4px 14px 10px; }
+@media (max-width: 860px) { .lounge { grid-template-columns: 1fr; } }
+
+.stageBox { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #000; }
+.stageBox svg { display: block; width: 100%; height: 260px; transition: opacity .6s; }
+.psLines { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.72)); color: #fff; }
+.psLines .line { margin: 3px 0; text-shadow: 0 1px 2px #000; }
+.psLines .line b { color: #fff; }
+.psLines .line[data-gem="gemRed"] b { color: #FF9AA8; } .psLines .line[data-gem="gemBlue"] b { color: #9FC3FF; }
+
+.choiceBox { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: rgba(255,255,255,.75); margin: 8px 0; }
+.choiceBox button { flex: 1 1 0; }
+.comments textarea { width: 100%; max-width: 520px; }
+.comments ul { font-size: 13px; }
+
+.sideTitle { font-family: Georgia, "Times New Roman", serif; font-size: 15px; letter-spacing: .04em; margin: 8px 0 4px; padding: 6px 8px; border-left: 3px solid #fff; background: rgba(255,255,255,.14); border-radius: 0 8px 8px 0; word-break: break-all; }
+</style>
+</head>
+<body class="sf">
+<div class="app">
+  <aside id="side" aria-label="side menu">
+    <div id="sideFairy" class="sideFairy"></div>
+    <p id="sideTitle" class="sideTitle" aria-label="travelogue title"></p>
+    <p class="gemName">side-menu fairy: <span id="sideGem"></span></p>
+    <div class="row"><button id="gemRed" type="button">gemRed</button><button id="gemBlue" type="button">gemBlue</button><button id="gemGreen" type="button">gemGreen</button></div>
+    <h2>Departments</h2>
+    <ul id="depts"></ul>
+  </aside>
+  <main>
+    <header>
+      <h1 id="titleCall"></h1>
+      <label>title <input id="titleIn" type="text" maxlength="40" autocomplete="off"></label> <span id="titleErr" role="status"></span>
+      <p class="demo">DEMO / PROVISIONAL: a fictional play and a design tool. No model, key or network is used.</p>
+    </header>
+    <section id="stage" aria-label="play">
+      <div id="stageFairy" class="stageFairy"></div>
+      <div class="script">
+        <p>channel <b id="channelNo"></b> · scene <b id="sceneNo"></b></p>
+        <p id="setting" class="setting"></p>
+        <div id="lines"></div>
+        <p id="handover" role="status"></p>
+        <div class="row"><button id="prev" type="button">前へ</button><button id="next" type="button">次へ</button></div>
+      </div>
+    </section>
+    <section aria-label="paper stage" id="paperStage">
+      <h2>論文ステージ: <span id="psTitle"></span> (DEMO / 仮)</h2>
+      <div class="stageBox"><svg id="psBack" viewBox="0 0 800 300" role="img" aria-label="backdrop"></svg><div id="psLines" class="psLines" aria-live="polite"></div></div>
+      <p id="psAct" class="note"></p>
+      <div class="row"><button id="psPrev" type="button">前へ</button><button id="psNext" type="button">次へ</button><button id="psRest" type="button">休む</button></div>
+      <p id="psClaims" class="demo"></p>
+      <div id="choiceBox" class="choiceBox" hidden>
+        <p id="choicePrompt"></p>
+        <div id="choiceBtns" class="row"></div>
+        <p id="choiceTone" class="note" role="status"></p>
+      </div>
+      <div class="comments">
+        <h3>この幕へのメモ (この画面の中だけ・閉じると消えます)</h3>
+        <textarea id="cmIn" rows="2" maxlength="200" aria-label="memo"></textarea>
+        <div class="row"><button id="cmAdd" type="button">メモを追加</button><span id="cmErr" role="status"></span></div>
+        <ul id="cmList"></ul>
+      </div>
+      <h3>生い立ちメモ (架空・仮)</h3>
+      <div id="bio" class="plan"></div>
+    </section>
+    <section aria-label="lounge trip" id="lounge">
+      <h2>ラウンジ旅 (DEMO / 設計のみ)</h2>
+      <div class="lounge">
+        <div id="lunaFairy" class="lunaFairy"></div>
+        <div class="narration">
+          <label>ラウンジ名 <input id="loungeIn" type="text" maxlength="40" autocomplete="off" value="B"></label> <span id="loungeErr" role="status"></span>
+          <div id="cards" class="plan"></div>
+          <p id="narr" class="narr" aria-live="polite"></p>
+          <div class="row"><button id="lprev" type="button">前へ</button><button id="lnext" type="button">次へ</button><button id="rest" type="button">休む</button></div>
+          <ul id="tasks" class="tasks"></ul>
+          <p class="pr" id="prbox"></p>
+          <p class="demo" id="slots"></p>
+        </div>
+      </div>
+    </section>
+    <section aria-label="gemRed belongings">
+      <h2>gemRed 持ち物 (DEMO / 未確認)</h2>
+      <ul id="kit"></ul>
+    </section>
+    <section aria-label="floor plan">
+      <h2>Floor plan (SF hospital skin)</h2>
+      <div class="row"><button id="skin" type="button" aria-pressed="true">SF病院スキン: ON</button></div>
+      <div id="plan" class="plan"></div>
+    </section>
+    <section aria-label="model classes">
+      <h2>Model classes (luna-6 sees only id, label and rules)</h2>
+      <table><thead><tr><th>id</th><th>label</th><th>tier</th><th>access</th><th>data leaves</th><th>key</th><th>consent</th><th>owner-named (unverified)</th></tr></thead><tbody id="taxBody"></tbody></table>
+    </section>
+  </main>
+</div>
+<script>(function () {
+// GENERATED by nurse_station/gui/build_demo.py. Do not edit.
+const PLAY = {
+ "format": "fairy-play/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL play for the nurse station. The characters are invented fairies (named after plants) who stand for ideas: an illustrator, a surgeon, a digger and a guide. They are not the historical people the idea was sparked by, speak no words attributed to anyone real, and nothing in the play is a historical record or a description of how to obtain anything. The channel numbers are a proposal.",
+ "title": {
+  "template": "知識旅行 — {~}",
+  "default": "医者と批評家"
+ },
+ "characters": {
+  "yarrow": {
+   "name": "ヤロウ",
+   "role": "旅の案内役(タイトルコール)",
+   "gem": "gemGreen",
+   "fictional": true,
+   "sideMenu": false
+  },
+  "sorrel": {
+   "name": "ソレル",
+   "role": "外科の妖精(医者の考え方)",
+   "gem": "gemRed",
+   "fictional": true,
+   "sideMenu": true
+  },
+  "calla": {
+   "name": "カラ",
+   "role": "絵の妖精(批評家の目)",
+   "gem": "gemBlue",
+   "fictional": true,
+   "sideMenu": false
+  },
+  "moll": {
+   "name": "モル",
+   "role": "土を掘る妖精",
+   "gem": null,
+   "fictional": true,
+   "sideMenu": false
+  }
+ },
+ "setting": {
+  "scene": "aqua_garden",
+  "palette": "aqua",
+  "sideMenuGem": "gemRed",
+  "note": "the garden and the body of the travelogue stay aqua; only the side-menu fairy turns red"
+ },
+ "channel": 14,
+ "scenes": [
+  {
+   "id": "s1",
+   "setting": "水色のアクア庭園の夜。水の中に灯りがゆれる。",
+   "lines": [
+    {
+     "who": "yarrow",
+     "text": "ようこそ。今夜の旅のタイトルは、{~}。"
+    },
+    {
+     "who": "yarrow",
+     "text": "医者の手と、批評家の目。庭園で、二人が出会います。"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "setting": "庭の隅。モルが土の中から顔を出す。",
+   "lines": [
+    {
+     "who": "moll",
+     "text": "ねえ、先生。誰も探さないものなら、あるよ。"
+    },
+    {
+     "who": "sorrel",
+     "text": "誰も探さない? それは、誰のものでもない、という意味?"
+    },
+    {
+     "who": "moll",
+     "text": "持ち主のことは、聞かないのが決まりさ。"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "setting": "ソレルは、しばらく黙って、手を止める。",
+   "lines": [
+    {
+     "who": "sorrel",
+     "text": "学ぶには、本物が要る。でも、出どころの分からないものは、使えない。"
+    },
+    {
+     "who": "sorrel",
+     "text": "急いでいる今夜こそ、決まりをゆるめてはいけないのね。"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "setting": "傘をさした水色の羽の妖精が、水の中で天気予報を告げる。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "庭の水位の予報です。表示はデモで、本物の予報ではありません。"
+    },
+    {
+     "who": "yarrow",
+     "text": "天気は変わるわ。確かめてから、信じましょう。"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "setting": "カラが、ソレルの隣に立つ。手には、白い紙。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "私は、見たものを描く。でも、誰の手を借りたかも、描いておく。"
+    },
+    {
+     "who": "sorrel",
+     "text": "出どころ、同意、確かめた人。全部、帳面に書く。"
+    },
+    {
+     "who": "moll",
+     "text": "……それなら、掘るのは、種のほうがいい。ちゃんと植える種。"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "setting": "庭の奥に、灯りのともった工房の扉が見える。",
+   "lines": [
+    {
+     "who": "calla",
+     "text": "工房へ行きましょう。描くには、記録が要るわ。"
+    },
+    {
+     "who": "yarrow",
+     "text": "次のチャンネルへ。旅の続きは、そこで。"
+    }
+   ],
+   "next": {
+    "channel": 15,
+    "note": "placeholder: a dedicated 'workshop' channel is not defined yet"
+   }
+  }
+ ]
+};
+const TAXONOMY = {
+ "format": "llm-taxonomy/1",
+ "isProvisional": true,
+ "note": "A classification of model KINDS by how they are reached and what leaves the machine, not a ranking and not a claim about any vendor's product. luna-6 is told only the class id, label and rules (never a vendor's marketing or a capability claim). Names the owner wrote (user-named) are placed in a class but marked unverified: their capabilities were not checked.",
+ "dimensions": {
+  "access": [
+   "offline-engine",
+   "local-model",
+   "browser-only",
+   "free-tier-key",
+   "paid-key"
+  ],
+  "modality": [
+   "text",
+   "image-generate",
+   "image-edit",
+   "segmentation",
+   "speech",
+   "3d-animation",
+   "planner"
+  ],
+  "determinism": [
+   "deterministic",
+   "sampled"
+  ],
+  "memory": [
+   "none",
+   "session",
+   "local-hash-chain"
+  ],
+  "keyPolicy": [
+   "no-key",
+   "byo-key-memory-only",
+   "server-secret"
+  ],
+  "dataLeaves": [
+   "none",
+   "query-text",
+   "user-media"
+  ],
+  "tier": [
+   "T0",
+   "T1",
+   "T2",
+   "T3"
+  ]
+ },
+ "tiers": {
+  "T0": "no external call at all",
+  "T1": "external call carrying query text only",
+  "T2": "external call carrying the person's photos, audio or video (consent required)",
+  "T3": "agentic use: may only produce plans (executed:false), never act"
+ },
+ "classes": {
+  "E1": {
+   "label": "deterministic retrieval engine",
+   "example": "luna-6",
+   "access": "offline-engine",
+   "modality": "text",
+   "determinism": "deterministic",
+   "memory": "local-hash-chain",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers only from project files",
+    "ends with its mode footer",
+    "no network"
+   ],
+   "departments": [
+    "*"
+   ]
+  },
+  "E2": {
+   "label": "provider text model, owner's key",
+   "example": "candy route (free-tier or paid key)",
+   "access": "free-tier-key",
+   "modality": "text",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "byo-key-memory-only",
+   "dataLeaves": "query-text",
+   "tier": "T1",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers carry [mode: provider / not verified / PROVISIONAL]",
+    "never changes a signature or door state",
+    "falls back to luna-6",
+    "key lives in page memory or a server secret, never in storage"
+   ],
+   "departments": [
+    "cloud-apollo-graph-server",
+    "cloud-vultr-server-ops",
+    "study-labs-forms"
+   ]
+  },
+  "E3": {
+   "label": "image generation or editing service",
+   "example": "owner-named image service",
+   "access": "paid-key",
+   "modality": "image-edit",
+   "determinism": "sampled",
+   "memory": "none",
+   "keyPolicy": "server-secret",
+   "dataLeaves": "user-media",
+   "tier": "T2",
+   "consentRequired": true,
+   "planOnly": false,
+   "rules": [
+    "only with the person's consent for each photo",
+    "output is marked AI-made",
+    "no photos of other people without their consent",
+    "key on the server only"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops"
+   ]
+  },
+  "E4": {
+   "label": "image segmentation model",
+   "example": "owner-named segmentation model",
+   "access": "local-model",
+   "modality": "segmentation",
+   "determinism": "deterministic",
+   "memory": "none",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "runs on the device where possible",
+    "masks only; no identification of people",
+    "nothing stored"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops",
+    "cloud-apollo-graph-server"
+   ]
+  },
+  "E5": {
+   "label": "small self-run language model",
+   "example": "a model the owner runs",
+   "access": "local-model",
+   "modality": "text",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "answers labelled not verified",
+    "no claim of expertise",
+    "output never overrides a ledger or a signature"
+   ],
+   "departments": [
+    "study-labs-forms",
+    "cloud-hot_info-access"
+   ]
+  },
+  "E6": {
+   "label": "character animation (humanoid, expressions, lip-sync)",
+   "example": "Unity humanoid driven by humanoid_spec.json",
+   "access": "local-model",
+   "modality": "3d-animation",
+   "determinism": "deterministic",
+   "memory": "none",
+   "keyPolicy": "no-key",
+   "dataLeaves": "none",
+   "tier": "T0",
+   "consentRequired": false,
+   "planOnly": false,
+   "rules": [
+    "limits and speeds from the spec",
+    "reduced-motion mode",
+    "captions always on"
+   ],
+   "departments": [
+    "*"
+   ]
+  },
+  "E7": {
+   "label": "speech synthesis or recognition",
+   "example": "owner-chosen speech service",
+   "access": "paid-key",
+   "modality": "speech",
+   "determinism": "sampled",
+   "memory": "none",
+   "keyPolicy": "server-secret",
+   "dataLeaves": "user-media",
+   "tier": "T2",
+   "consentRequired": true,
+   "planOnly": false,
+   "rules": [
+    "microphone only after the person turns it on",
+    "no recording stored by default",
+    "never in a moving vehicle's driving screen except short fixed cues"
+   ],
+   "departments": [
+    "cloud-vultr-server-ops"
+   ]
+  },
+  "E8": {
+   "label": "agentic planner",
+   "example": "any model asked to propose steps",
+   "access": "free-tier-key",
+   "modality": "planner",
+   "determinism": "sampled",
+   "memory": "session",
+   "keyPolicy": "byo-key-memory-only",
+   "dataLeaves": "query-text",
+   "tier": "T3",
+   "consentRequired": false,
+   "planOnly": true,
+   "rules": [
+    "output is a plan with executed:false",
+    "only allow-listed verbs",
+    "a human approves and runs every step",
+    "key lives in page memory or a server secret, never in storage"
+   ],
+   "departments": [
+    "cloud-apollo-graph-server"
+   ]
+  }
+ },
+ "userNamed": [
+  {
+   "name": "ChatGPT key (entry deck A)",
+   "class": "E2",
+   "verified": false,
+   "note": "name as written by the owner; capabilities and terms not checked"
+  },
+  {
+   "name": "Gemini free-user key (entry deck B)",
+   "class": "E2",
+   "verified": false,
+   "note": "name as written by the owner; capabilities and terms not checked"
+  },
+  {
+   "name": "nano-b3",
+   "class": "E3",
+   "verified": false,
+   "note": "name as written by the owner; existence and capabilities not checked"
+  },
+  {
+   "name": "sam3.1",
+   "class": "E4",
+   "verified": false,
+   "note": "name as written by the owner; existence and capabilities not checked"
+  }
+ ],
+ "lunaSees": [
+  "classId",
+  "label",
+  "rules"
+ ]
+};
+const KIT = {
+ "format": "gem-kit/1",
+ "isProvisional": true,
+ "gem": "gemRed",
+ "owner": "sorrel",
+ "note": "Belongings of the gemRed side-menu fairy, as the owner described them. Everything is DEMO/PROVISIONAL. No music service, no game site and no account is connected; nothing is fetched. Scripture is referred to by title and book only; no passage is reproduced.",
+ "source": {
+  "label": "music API, or a game site the owner named",
+  "status": "not_integrated",
+  "named": [
+   "Nutaku.com (owner-named, adult-oriented game site; no integration, no automation, not checked)"
+  ],
+  "rule": "a music API may be added later only through the E2 rules of llm_taxonomy.json (key in memory or on the server, never stored); a game site is never automated"
+ },
+ "belongings": [
+  {
+   "id": "gospel",
+   "kind": "gospel",
+   "label": "ゴルゴダの丘の福音書(天文学)",
+   "verified": false,
+   "note": "the title as written by the owner; it is not one of the four canonical Gospels, so it is treated as an unverified, possibly fictional work"
+  },
+  {
+   "id": "revelation",
+   "kind": "revelation",
+   "label": "黙示録(引用 / Suggestion)",
+   "verified": false,
+   "note": "The pasted text says the English word 'Suggestion' does not appear in the main English translations of the Book of Revelation. That is plausible but unchecked here. Quote only short, attributed passages through provenance_record.py."
+  },
+  {
+   "id": "paper",
+   "kind": "paper",
+   "label": "論文(NOTIFICATION)",
+   "verified": false,
+   "note": "a slot for a short paper or notice; the content is the owner's to supply"
+  },
+  {
+   "id": "play",
+   "kind": "play",
+   "label": "戯曲({~}オイディプス)",
+   "template": "{~}オイディプス",
+   "default": "王",
+   "verified": false,
+   "note": "Sophocles' tragedy is an ancient public-domain work; the owner's spelling 'オイドュプス' is read as 'オイディプス'. The {~} slot is the title call."
+  }
+ ],
+ "gospelsReference": {
+  "verified": false,
+  "note": "from the owner's pasted table; general knowledge, not checked against the texts",
+  "rows": [
+   {
+    "book": "マタイによる福音書",
+    "people": [
+     "イエス",
+     "ヨセフ",
+     "マリア",
+     "洗礼者ヨハネ",
+     "ペトロ",
+     "十二使徒",
+     "ピラト",
+     "ヘロデ大王"
+    ],
+    "places": [
+     "ベツレヘム",
+     "エジプト",
+     "ガリラヤ(カファルナウム)",
+     "山上の垂訓の山",
+     "エルサレム"
+    ]
+   },
+   {
+    "book": "マルコによる福音書",
+    "people": [
+     "イエス",
+     "洗礼者ヨハネ",
+     "ペトロ",
+     "ヤコブ",
+     "ヨハネ",
+     "ピラト",
+     "アリマタヤのヨセフ"
+    ],
+    "places": [
+     "ヨルダン川",
+     "荒れ野",
+     "ガリラヤ湖周辺",
+     "デカポリス",
+     "エルサレム",
+     "ゴルゴタ"
+    ]
+   },
+   {
+    "book": "ルカによる福音書",
+    "people": [
+     "イエス",
+     "マリア",
+     "ザカリア",
+     "エリサベト",
+     "シメオン",
+     "ザアカイ",
+     "マリアとマルタ"
+    ],
+    "places": [
+     "ナザレ",
+     "ベツレヘム",
+     "ガリラヤ",
+     "サマリア",
+     "エリコ",
+     "エルサレム",
+     "エマオ"
+    ]
+   },
+   {
+    "book": "ヨハネによる福音書",
+    "people": [
+     "イエス",
+     "洗礼者ヨハネ",
+     "ニコデモ",
+     "サマリアの女",
+     "ラザロ",
+     "トマス",
+     "マグダラのマリア"
+    ],
+    "places": [
+     "カナ",
+     "サマリア(スカル)",
+     "ベトザタの池",
+     "ベタニア",
+     "エルサレム",
+     "ティベリアス湖"
+    ]
+   }
+  ]
+ },
+ "learned": {
+  "how": "the character's knowledge sheet for the story; nothing is trained, uploaded or sent to any model",
+  "items": [
+   {
+    "id": "diocletian_era",
+    "topic": "ディオクレティアヌス紀元(殉教者紀元)とコプト暦の起点",
+    "claims": [
+     "c_diocletian_era"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "blue_portrait_gap",
+    "topic": "青い肌の肖像画: 見つからなかった。近い事実(灰青色と取れる記述、エジプシャン・ブルーの使い方)だけを知っている",
+    "claims": [
+     "c_blue_portrait_gap"
+    ],
+    "status": "search-gap"
+   },
+   {
+    "id": "judah",
+    "topic": "ユダ王国と、前587/586年のエルサレム陥落(年代は出典で違う)",
+    "claims": [
+     "c_judah"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "horses",
+    "topic": "聖マルコ大聖堂の馬の像: コンスタンティノープルから(1204年)",
+    "claims": [
+     "c_horses_of_st_mark"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "istanbul",
+    "topic": "イスタンブール(コンスタンティノープル): 330年に献じられ、1453年に陥落、1930年に正式名(報告)",
+    "claims": [
+     "c_constantinople_istanbul"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "blue_candidate",
+    "topic": "持ち主が見つけた、青みの強い教皇の肖像画の候補: 誰かは未特定、青みは加工の可能性、ディオクレティアヌスの肖像ではない",
+    "claims": [
+     "c_blue_pope_candidate"
+    ],
+    "status": "unverified"
+   },
+   {
+    "id": "edict_303",
+    "topic": "303年の勅令: 教会の破壊と聖書の焼却(報告)。アレクサンドリアの図書館を焼いた資料は見つからず(空白)",
+    "claims": [
+     "c_diocletian_edict_303",
+     "c_diocletian_library_gap"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "split_mausoleum",
+    "topic": "ディオクレティアヌスの霊廟は聖堂になり、石棺の行方は諸説(報告)",
+    "claims": [
+     "c_split_mausoleum"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "imperial_library",
+    "topic": "コンスタンティノープルの帝室図書館: 475年の火災、532年の火は聖ソフィア聖堂へ(報告)。犯人は名指さない",
+    "claims": [
+     "c_imperial_library_475",
+     "c_nika_hagia_sophia"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "theory_sheet",
+    "topic": "蛇(0)と木(1)、ドゥルーズ=ガタリの語彙(比喩のみ)、ファブリカの時代の医学の枠(歴史のみ)。詳細は play/gem_red_theory.json",
+    "claims": [
+     "c_deleuze_guattari",
+     "c_fabrica_era_education",
+     "c_serpent_tree"
+    ],
+    "status": "reported"
+   }
+  ],
+  "rule": "every item is reported, a gap, or unverified; none is verified; the owner's blue-skinned portrait is not affirmed"
+ }
+};
+const LOUNGE = {
+ "format": "lounge-trip/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL after-work lounge story told by Luna-6 (aqua spin). The lounges and the office worker are invented; no real venue, brand or person is named or implied to be a partner, and the pictures you sent were not copied. The music API and the travel/affiliate slots are DESIGN ONLY: nothing is connected, fetched or tracked. Romance is light imagination, never explicit.",
+ "narrator": {
+  "id": "luna6",
+  "name": "ルナ6",
+  "gem": "gemBlue",
+  "spin": "aqua",
+  "fictional": true
+ },
+ "heroine": {
+  "id": "aster",
+  "name": "アスター",
+  "fictional": true,
+  "adult": true,
+  "note": "an invented office worker; not based on any real person"
+ },
+ "titleSlot": {
+  "template": "ラウンジ{~}",
+  "default": "B",
+  "note": "the slot you wrote as a venue name is a free title; the default is generic"
+ },
+ "lounges": [
+  {
+   "id": "A",
+   "label": "ラウンジA(コインロッカーIDM)",
+   "mood": "低音とネオンの緑。荷物はコインロッカーに預けて身軽になる。",
+   "music": {
+    "genre": "IDM",
+    "bpmRange": [
+     90,
+     140
+    ]
+   },
+   "tasks": [
+    "ledger_check",
+    "stop_for_today"
+   ]
+  },
+  {
+   "id": "B",
+   "label": "ラウンジ{~}",
+   "mood": "青い光のカウンター。静かな会話と、ゆっくりした曲。",
+   "music": {
+    "genre": "lounge",
+    "bpmRange": [
+     70,
+     100
+    ]
+   },
+   "tasks": [
+    "deck_key_field",
+    "stop_for_today"
+   ]
+  }
+ ],
+ "tasks": {
+  "ledger_check": {
+   "label": "台帳の収支を確認する",
+   "lounge": "A",
+   "local_only": true
+  },
+  "deck_key_field": {
+   "label": "デッキの鍵欄の注意書きを読む",
+   "lounge": "B",
+   "local_only": true
+  },
+  "stop_for_today": {
+   "label": "今日はここまでにする",
+   "lounge": "*",
+   "local_only": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "l1",
+   "lounge": "A",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "仕事帰りのアスターは、緑の光の扉を押しました。"
+    },
+    {
+     "who": "luna6",
+     "text": "荷物はコインロッカーへ。心も少し、軽くなります。"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "lounge": "A",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "低い音が床を渡ります。先に台帳を見てから、聴きましょう。"
+    }
+   ]
+  },
+  {
+   "id": "l3",
+   "lounge": "B",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "{~}は青い光。カウンターの端の席が、空いていました。"
+    },
+    {
+     "who": "luna6",
+     "text": "隣の誰かと、天気の話だけ。それで十分な夜です。"
+    }
+   ]
+  },
+  {
+   "id": "l4",
+   "lounge": "B",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "曲は、ここでは小さく。選ぶのは、いつもアスター自身です。"
+    }
+   ]
+  },
+  {
+   "id": "l5",
+   "lounge": "*",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "今日はここまで。続きは、また明日。"
+    }
+   ]
+  }
+ ],
+ "musicApi": {
+  "status": "not_integrated",
+  "providerClass": "E2",
+  "named": [],
+  "rules": [
+   "a provider is chosen by the owner; none is chosen yet",
+   "the key is typed into page memory or kept as a server secret; never stored, never in a repository",
+   "only metadata is requested: title, artist, bpm, mood",
+   "no audio is fetched, stored or re-hosted by this project",
+   "provider terms and regional availability are checked by the owner before use",
+   "answers are labelled not verified"
+  ],
+  "metadataFields": [
+   "title",
+   "artist",
+   "bpm",
+   "mood"
+  ]
+ },
+ "travel": {
+  "status": "not_integrated",
+  "named": [
+   {
+    "name": "Trip.com (owner-named)",
+    "verified": false,
+    "integration": "none"
+   }
+  ],
+  "links": [],
+  "rules": [
+   "no link is shown until the owner supplies a real, permitted link",
+   "every affiliate or paid link carries the visible label PR",
+   "no tracking before the person agrees",
+   "no paid result is presented as neutral advice",
+   "no review, rating or partnership is invented"
+  ]
+ },
+ "affiliate": {
+  "label": "PR",
+  "disclosure": "提携リンクを含む場合は、必ず「PR」と表示します。",
+  "status": "not_integrated"
+ },
+ "wellbeing": {
+  "rules": [
+   "no streaks or counters of days",
+   "no countdowns or scarcity messages",
+   "no guilt or fear wording",
+   "a stop button is always visible",
+   "no push notifications"
+  ],
+  "stopLabel": "休む"
+ }
+};
+const STAGE = {
+ "format": "paper-stage/1",
+ "isProvisional": true,
+ "working_title": "ヴェネチアン・ソリティア・コード(仮)",
+ "note": "A framework for narrating a literary paper over changing backdrops. The story is FICTION: gemRed and gemBlue are invented girls, and the 'what if' of a disturbed grave is a narrative device, not an event about any real person. Titian, Klimt and Warhol appear only as SUBJECTS of the study and never speak; every historical statement is listed as a claim to check and starts UNVERIFIED. Backdrops are drawn in code; no film still, character or text from any film was used. No operational detail of any illicit act is given.",
+ "voice": {
+  "narrator": "luna6",
+  "style": [
+   "Eco: a library as a labyrinth; signs are read, then re-read",
+   "Brown: short sections, each ending on a question",
+   "both are style notes only; no passage of either author is used"
+  ],
+  "stop": "休む"
+ },
+ "characters": {
+  "luna6": {
+   "name": "ルナ6",
+   "gem": "gemBlue",
+   "spin": "aqua",
+   "role": "narrator",
+   "fictional": true
+  },
+  "red": {
+   "name": "紅",
+   "gem": "gemRed",
+   "role": "a girl whose mother's grave was disturbed by people who study bodies (imagined)",
+   "fictional": true
+  },
+  "blue": {
+   "name": "碧",
+   "gem": "gemBlue",
+   "role": "a relative's daughter, from the family of the one who dug (imagined)",
+   "fictional": true
+  },
+  "guest": {
+   "name": "客人",
+   "gem": null,
+   "role": "an invented reader of Eastern and Orient traditions",
+   "fictional": true
+  }
+ },
+ "backdrops": {
+  "canal_morning": {
+   "label": "運河の朝",
+   "palette": {
+    "sky": "#7DB7F2",
+    "wall": "#C9A27A",
+    "wall2": "#B98866",
+    "water": "#2F7A3E",
+    "accent": "#2E6BE6"
+   },
+   "kind": "canal"
+  },
+  "workshop_court": {
+   "label": "工房の中庭",
+   "palette": {
+    "sky": "#BFD9F2",
+    "wall": "#C96F4A",
+    "wall2": "#E3B98F",
+    "water": "#2E6B4F",
+    "accent": "#D7263D"
+   },
+   "kind": "canal"
+  },
+  "archive_hall": {
+   "label": "書庫の回廊",
+   "palette": {
+    "sky": "#0B3A47",
+    "wall": "#3A5B66",
+    "wall2": "#5FD0E8",
+    "water": "#10303A",
+    "accent": "#B08D3C"
+   },
+   "kind": "hall"
+  },
+  "lagoon_night": {
+   "label": "夜のラグーン",
+   "palette": {
+    "sky": "#0E1B3D",
+    "wall": "#26345F",
+    "wall2": "#3E4F86",
+    "water": "#0A1530",
+    "accent": "#E8E3C8"
+   },
+   "kind": "night"
+  },
+  "card_table": {
+   "label": "札の卓",
+   "palette": {
+    "sky": "#0F3B2B",
+    "wall": "#145A3F",
+    "wall2": "#1C7A55",
+    "water": "#0F3B2B",
+    "accent": "#F2EBD3"
+   },
+   "kind": "table"
+  }
+ },
+ "transition": {
+  "kind": "crossfade",
+  "durationMs": 600,
+  "reducedMotion": "cut"
+ },
+ "acts": [
+  {
+   "id": "ki",
+   "label": "起: 札の路地",
+   "backdrop": "canal_morning",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "ジェネシス・メッシュの論文は、台帳を閉じました。"
+    },
+    {
+     "who": "luna6",
+     "text": "次は文学の番です。舞台は、水と札の都、ヴェネチア。"
+    },
+    {
+     "who": "luna6",
+     "text": "一枚の札は、誰の手を渡って、ここへ来たのでしょう。"
+    }
+   ],
+   "claims": [
+    "c_cards_venice",
+    "c_venice_solitaire_link"
+   ]
+  },
+  {
+   "id": "sho",
+   "label": "承: 工房の絵と金",
+   "backdrop": "workshop_court",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "工房では、絵は一人の手ではなく、連なる手で生まれました。"
+    },
+    {
+     "who": "luna6",
+     "text": "金箔の象徴と、繰り返す複製。二つの眼で、その連鎖を読みます。"
+    },
+    {
+     "who": "luna6",
+     "text": "同じ図が増えるとき、増えるのは何でしょう。"
+    }
+   ],
+   "claims": [
+    "c_workshop_chain",
+    "c_klimt_symbolism",
+    "c_warhol_serial"
+   ]
+  },
+  {
+   "id": "ten",
+   "label": "転: 紅と碧",
+   "backdrop": "archive_hall",
+   "lines": [
+    {
+     "who": "red",
+     "text": "母の眠る場所が、知るために開かれた。そう想像する夜があります。"
+    },
+    {
+     "who": "blue",
+     "text": "私は、開けた側の家に生まれました。何も知らないままで。"
+    },
+    {
+     "who": "luna6",
+     "text": "現実が誤って動いた。二人は、同じ書庫で出会います。"
+    },
+    {
+     "who": "guest",
+     "text": "同じ体も、見る流儀が違えば、別の絵になります。比べてみましょう。"
+    }
+   ],
+   "claims": [
+    "c_eastern_views"
+   ]
+  },
+  {
+   "id": "ketsu",
+   "label": "結: 札を並べる",
+   "backdrop": "card_table",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "札は、出どころの分かるものから、順に並べます。"
+    },
+    {
+     "who": "red",
+     "text": "名前を呼べるものだけ、場に置きましょう。"
+    },
+    {
+     "who": "blue",
+     "text": "分からないものは、脇に寄せて、待ちます。"
+    },
+    {
+     "who": "luna6",
+     "text": "今夜はここまで。続きは、また明日。"
+    }
+   ],
+   "claims": [
+    "c_solitaire_history"
+   ]
+  }
+ ],
+ "claims": {
+  "c_cards_venice": {
+   "text": "Playing cards were made and regulated in Venice in the 15th century (commonly cited: a state measure of 1441 on the card trade).",
+   "status": "unchecked",
+   "need": "opened primary or scholarly source"
+  },
+  "c_workshop_chain": {
+   "text": "Renaissance Venetian workshops produced work through chains of hands (design, drawing, cutting, printing).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_klimt_symbolism": {
+   "text": "Klimt's gold-leaf work belongs to Symbolism and the Vienna Secession; the owner reads it through feminist culture (an interpretation, not a fact).",
+   "status": "unchecked",
+   "need": "opened source; keep interpretation labelled"
+  },
+  "c_warhol_serial": {
+   "text": "Warhol's serial reproduction comments on mass production and the art industry; the owner reads it also through Black culture (an interpretation to be checked and handled with care).",
+   "status": "unchecked",
+   "need": "opened source; keep interpretation labelled"
+  },
+  "c_eastern_views": {
+   "text": "Eastern medical and Orient cultural traditions describe the body in different frameworks from anatomy; stated as description only, never as medical advice.",
+   "status": "unchecked",
+   "need": "opened source; no efficacy claim"
+  },
+  "c_solitaire_history": {
+   "text": "Solitaire (patience) card games became popular in Europe in the 18th century; any link to Venice is a literary device here, not a historical claim.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_venice_solitaire_link": {
+   "text": "No source found ties solitaire's origin to Venice; 'Venetian solitaire' is a literary device in this paper.",
+   "status": "unchecked",
+   "need": "keep as a stated device unless a source is opened"
+  },
+  "c_wittgenstein_klimt_family": {
+   "text": "Klimt's 1905 portrait of a Wittgenstein daughter and the family's Secession patronage; no link of Ludwig Wittgenstein to Klimt's workshop was found.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cranach_passional": {
+   "text": "A 1521 pamphlet of paired woodcuts against the papacy: art used as polemic against an institution.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_sylvius_vesalius": {
+   "text": "Galenist opposition to Vesalius after the Fabrica: a printed attack and a printed defence.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_veronese_inquisition": {
+   "text": "Veronese before the Venetian Holy Office in 1573; a retitled painting.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_titian_critique_gap": {
+   "text": "No source found of a Titian painting used as an attack; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_klimt_medicine_controversy": {
+   "text": "Klimt's Faculty paintings (Philosophy, Medicine) and the University of Vienna: opposition, non-installation, later loss.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_klimt_after_his_death": {
+   "text": "Nazi-era seizures of Klimt paintings from Jewish collectors happened after Klimt's death; restitution followed.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_basquiat_warhol": {
+   "text": "The Basquiat-Warhol collaboration (c. 1983-85) and its 1985 reception; no overlap with Klimt.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanaoka_anesthesia": {
+   "text": "Hanaoka Seishu's 1804 breast-cancer surgery under oral general anesthesia (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanaoka_family_story": {
+   "text": "The family-volunteer story, tied to a novel; reported and dramatized, not established.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanaoka_training_kyoto": {
+   "text": "Hanaoka's training in Kyoto; no support for Aichi; birth province Kii is general knowledge.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_bellini_teacher": {
+   "text": "Giovanni Bellini as teacher of Titian and Giorgione (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_tarot_origin": {
+   "text": "Tarot began as a 15th-century Italian card game; divination came later (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanged_man_name_gap": {
+   "text": "The Hanged Man's early Italian name was not found; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_mark_relics": {
+   "text": "St Mark's relics: Alexandria, Venice (828), the 1968 partial return (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_aaron_rod": {
+   "text": "Aaron's rod: in the Ark per Hebrews, hidden per a rabbinic tradition, no artifact confirmed (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_seneca_astra": {
+   "text": "Seneca's 'no easy road from earth to the stars' (Hercules Furens) (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_virgil_astra": {
+   "text": "Virgil's 'sic itur ad astra' (owner-pasted only).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_seneca_time": {
+   "text": "Seneca's Letter 1: time alone is ours (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_pacioli": {
+   "text": "Pacioli the friar, the 1494 Summa printed in Venice; the household is fiction.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_mark_features": {
+   "text": "Mark's traditional features and the absence of an authentic likeness (unresearched).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_diocletian_era": {
+   "text": "The Era of Diocletian and the Coptic calendar's starting point (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_blue_portrait_gap": {
+   "text": "No blue-skinned Diocletian portrait found; nearby facts reported; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_judah": {
+   "text": "The Kingdom of Judah, its end in 587 or 586 BCE (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_horses_of_st_mark": {
+   "text": "The horses of St Mark: Constantinople 1204 to Venice (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_constantinople_istanbul": {
+   "text": "Constantinople and Istanbul (unresearched).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_blue_pope_candidate": {
+   "text": "The owner's blue-toned papal portrait candidate: unidentified; colour possibly processed.",
+   "status": "unchecked",
+   "need": "original source and caption"
+  },
+  "c_staff_notation": {
+   "text": "Guido of Arezzo and the staff notation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_guidonian_hand": {
+   "text": "The Guidonian hand (reported; tradition).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_gongche": {
+   "text": "Gongche notation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hamparsum": {
+   "text": "Hamparsum notation and Ottoman pitch (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_canon_avicenna": {
+   "text": "Ibn Sina's Canon of Medicine (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_neijing": {
+   "text": "The Huangdi Neijing as a way of drawing the body (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_diocletian_edict_303": {
+   "text": "The 303 edict: churches destroyed, scriptures burned (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_alexandria_siege": {
+   "text": "Diocletian's siege of Alexandria 297-298 and the pillar honouring him (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_diocletian_library_gap": {
+   "text": "No source that Diocletian destroyed Alexandria's library; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_split_mausoleum": {
+   "text": "Diocletian's mausoleum at Split became a cathedral; the sarcophagus's fate is uncertain (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_imperial_library_475": {
+   "text": "The Imperial Library of Constantinople damaged by fire in 475; no culprit named (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_nika_hagia_sophia": {
+   "text": "The Nika riot fire reaching St Sophia in 532 (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_pamuk_red": {
+   "text": "Pamuk's My Name Is Red as a mood for a fictional workshop (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_fabrica_era_education": {
+   "text": "Padua's medical curriculum and the Fabrica's Galenic remnants (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_circulation_harvey": {
+   "text": "Colombo and Harvey on the circulation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_circulation_gap": {
+   "text": "Ibn al-Nafis and Servetus not covered; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_deleuze_guattari": {
+   "text": "Deleuze and Guattari's terms, with the Sokal-Bricmont caveat (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_asclepius_caduceus": {
+   "text": "The Rod of Asclepius and the caduceus (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_serpent_tree": {
+   "text": "The serpent and the tree as the owner's 0 and 1 (general knowledge, unsearched).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_qarawiyyin": {
+   "text": "al-Qarawiyyin Mosque, Fez: founded 857-859; the university claim disputed (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_byblos_alphabet": {
+   "text": "Byblos, the Ahiram sarcophagus and the Phoenician alphabet (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_umayyad_mosque": {
+   "text": "The Umayyad Mosque of Damascus over a temple and a church (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_erhu": {
+   "text": "The erhu: two strings, python skin, a bow between the strings (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_muses": {
+   "text": "The nine Muses (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_grottesche": {
+   "text": "The word grotesque and the buried Domus Aurea (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_erhu_gongche": {
+   "text": "An erhu playing gongche: the story's invention (unverified).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_film_big_short": {
+   "text": "The Big Short (2015): title and content only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_film_funny_games": {
+   "text": "Funny Games U.S. (2007): title and a content note only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_film_boogie_nights": {
+   "text": "Boogie Nights (1997): title and a content note only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_novel_neuromancer": {
+   "text": "Neuromancer (1984): a novel, not a film (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  }
+ },
+ "music": {
+  "status": "not_integrated",
+  "candidates": [
+   {
+    "name": "YouTube",
+    "verified": false
+   },
+   {
+    "name": "Spotify",
+    "verified": false
+   },
+   {
+    "name": "Apple Music",
+    "verified": false
+   }
+  ],
+  "rules": [
+   "owner-named candidates; none is integrated",
+   "each provider's terms (background audio, embedding, regions, keys) are read by the owner before any use",
+   "key in page memory or a server secret, never stored",
+   "metadata only; no audio re-hosted"
+  ]
+ },
+ "references": {
+  "mood_only": [
+   "a film's canal-city stills the owner sent (not copied, not stored, not described shot by shot)"
+  ]
+ },
+ "ledger": {
+  "file": "docs/research/venetian_solitaire_ledger.json",
+  "note": "stage claims are mirrored there; the ledger, not the stage file, records source status"
+ },
+ "choice": {
+  "id": "after_ten",
+  "afterAct": "ten",
+  "prompt": "この先の語り口を選んでください。どれを選んでも、同じ札の卓にたどり着きます。",
+  "options": [
+   {
+    "id": "love",
+    "label": "LOVE STORY",
+    "effect": "二人の距離を、静かに描く"
+   },
+   {
+    "id": "mystery",
+    "label": "MYSTERY",
+    "effect": "書庫の謎を、追いかける"
+   },
+   {
+    "id": "rest",
+    "label": "休む",
+    "effect": "ここで、終える"
+   }
+  ],
+  "preselected": null,
+  "order": "fixed",
+  "equalWeight": true,
+  "urgency": false,
+  "stored": false,
+  "rules": [
+   "no option is pre-selected or visually favoured",
+   "no scarcity, countdown, social-pressure or regret wording",
+   "the choice changes only the tone of the narration and is stored nowhere",
+   "the rest option is always present"
+  ]
+ },
+ "comments": {
+  "mode": "local_memory_only",
+  "maxPerAct": 20,
+  "maxLength": 200,
+  "rules": [
+   "comments live in the page and vanish on reload",
+   "no names, addresses, links or personal details",
+   "shown as plain text only"
+  ]
+ }
+};
+const BACKSTORY = {
+ "format": "backstory-sheet/1",
+ "isProvisional": true,
+ "note": "FICTIONAL backstories for the invented characters 紅 (gemRed) and 碧 (gemBlue). They describe no real person or family. Nothing is said about how any act was carried out; the disturbed grave is only something the characters know and feel. Written as adults.",
+ "sheets": {
+  "red": {
+   "name": "紅",
+   "gem": "gemRed",
+   "adult": true,
+   "linkedActs": [
+    "ten",
+    "ketsu"
+   ],
+   "timeline": [
+    {
+     "id": "r1",
+     "kind": "event",
+     "text": "母を亡くし、母の庭の灯りだけが家に残った。"
+    },
+    {
+     "id": "r2",
+     "kind": "event",
+     "text": "母の墓が開かれたと知った日、世界の色が一段落ちた。"
+    },
+    {
+     "id": "r3",
+     "kind": "feeling",
+     "text": "知るために使われた、という言葉を受け止めきれない。"
+    },
+    {
+     "id": "r4",
+     "kind": "question",
+     "text": "学ぶことと、持ち主に聞かないことは、両立するのか。"
+    }
+   ],
+   "wants": [
+    "母の名を呼べる形で、記録に残したい"
+   ],
+   "fears": [
+    "出どころの分からないものが、場に並ぶこと"
+   ],
+   "voice": "短く、静か。怒りは語尾に出ず、問いになる。",
+   "limits": [
+    "復讐を語らない",
+    "特定の人や職業を責めない"
+   ]
+  },
+  "blue": {
+   "name": "碧",
+   "gem": "gemBlue",
+   "adult": true,
+   "linkedActs": [
+    "ten",
+    "ketsu"
+   ],
+   "timeline": [
+    {
+     "id": "b1",
+     "kind": "event",
+     "text": "両親の仕事を、知らされずに育った。"
+    },
+    {
+     "id": "b2",
+     "kind": "event",
+     "text": "親戚に、掘った側の人がいたと後で聞いた。"
+    },
+    {
+     "id": "b3",
+     "kind": "feeling",
+     "text": "何も知らなかった自分を、責めてよいのか分からない。"
+    },
+    {
+     "id": "b4",
+     "kind": "question",
+     "text": "知らなかったことは、償いを免れる理由になるのか。"
+    }
+   ],
+   "wants": [
+    "事実を一つずつ、置き直したい"
+   ],
+   "fears": [
+    "知らないふりを、続けてしまうこと"
+   ],
+   "voice": "丁寧で、ためらいがち。言い直しながら、最後は正直に言う。",
+   "limits": [
+    "言い訳を語らない",
+    "誰かを庇うために事実を曲げない"
+   ]
+  }
+ },
+ "writerQuestions": [
+  "二人が初めて目を合わせる場所は、書庫のどこか。",
+  "紅は、碧に何を問えば、責めずに聞けるか。",
+  "碧は、知っていることと知らなかったことを、どう分けて話すか。",
+  "札を並べる場で、二人は最初の一枚に何を置くか。"
+ ],
+ "voiceSlots": {
+  "source": "MothBlast (a game the owner named; not checked)",
+  "status": "awaiting_owner_phrases",
+  "verified": false,
+  "rule": "No words were borrowed from this game: its text is someone's work and was not seen here. Short phrases (at most 200 characters) that you read yourself can be added through provenance_record.py as kind 'quote' with the screen or page reference; until then the slots stay empty.",
+  "slots": [
+   {
+    "for": "red",
+    "phrase": null
+   },
+   {
+    "for": "blue",
+    "phrase": null
+   }
+  ]
+ }
+};
+const DIRECTORY = {
+ "format": "nurse-directory/1",
+ "entries": [
+  {
+   "local": "cloud-flare-nurse-station",
+   "charge": [
+    "dns",
+    "mail routing",
+    "workers"
+   ],
+   "nurses": []
+  },
+  {
+   "local": "cloud-hot_info-access",
+   "charge": [
+    "book rack",
+    "channels"
+   ],
+   "nurses": []
+  },
+  {
+   "local": "study-labs-forms",
+   "charge": [
+    "questionnaires"
+   ],
+   "nurses": []
+  },
+  {
+   "local": "cloud-vultr-server-ops",
+   "charge": [
+    "vultr servers",
+    "firewall",
+    "backups",
+    "tls proxy"
+   ],
+   "nurses": [
+    {
+     "id": "ao",
+     "role": "watcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "mio",
+     "role": "dispatcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "sei",
+     "role": "scribe",
+     "gem": "gemBlue"
+    }
+   ]
+  },
+  {
+   "local": "cloud-apollo-graph-server",
+   "charge": [
+    "apollo server",
+    "schema merge",
+    "gateway limits"
+   ],
+   "nurses": [
+    {
+     "id": "gin",
+     "role": "watcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "rin",
+     "role": "dispatcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "tae",
+     "role": "scribe",
+     "gem": "gemBlue"
+    }
+   ]
+  },
+  {
+   "local": "care-derma-guide",
+   "charge": [
+    "skin basics",
+    "skin layers",
+    "product claims check"
+   ],
+   "nurses": [
+    {
+     "id": "hana",
+     "role": "greeter",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "kei",
+     "role": "watcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "yui",
+     "role": "scribe",
+     "gem": "gemBlue"
+    }
+   ]
+  },
+  {
+   "local": "care-psych-guide",
+   "charge": [
+    "wellbeing basics",
+    "crisis routing",
+    "questionnaire support"
+   ],
+   "nurses": [
+    {
+     "id": "nao",
+     "role": "greeter",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "ran",
+     "role": "watcher",
+     "gem": "gemBlue"
+    },
+    {
+     "id": "mei",
+     "role": "scribe",
+     "gem": "gemBlue"
+    }
+   ]
+  }
+ ]
+};
+
+// Pure model of the nurse-station console: themes, title call, play validation and cursor, fairy shapes. No DOM, no network, no storage.
+const GEMS = {
+  gemRed: { base: "#D7263D", light: "#FF7A8A", dark: "#8F1224" },
+  gemBlue: { base: "#2E6BE6", light: "#8FB4FF", dark: "#173F94" },
+  gemGreen: { base: "#1FA76B", light: "#7DE0B2", dark: "#0F6B43" },
+};
+const AQUA = { bg: "#E6FAFF", panel: "#CFF3FA", ink: "#0B3A47", line: "#7CCBDB" };
+const BANNED_REAL_NAMES = ["vesalius", "ヴェサリウス", "calcar", "カルカール", "hunter", "ハンター", "titian", "tiziano", "ティツィアーノ", "テツィアーノ", "byrne", "burke", "hare", "ヘア", "バーク", "brodie", "knox", "stevenson", "スティーブンソン"];
+const TITLE_SLOT = "{~}";
+const MAX_TITLE = 40;
+const MAX_LINE = 60;
+
+/** Colours for the whole console: the body stays aqua, only the side menu takes the chosen gem. */
+function theme(sideMenuGem) {
+  if (!Object.prototype.hasOwnProperty.call(GEMS, sideMenuGem)) throw new Error("unknown_gem");
+  const g = GEMS[sideMenuGem];
+  return { "--bg": AQUA.bg, "--panel": AQUA.panel, "--ink": AQUA.ink, "--line": AQUA.line, "--side-base": g.base, "--side-light": g.light, "--side-dark": g.dark };
+}
+
+/** Fill the {~} slot of a title call. The result is plain text: the caller must set it with textContent. */
+function renderTitleCall(template, title) {
+  if (typeof template !== "string" || template.split(TITLE_SLOT).length !== 2) throw new Error("template_needs_exactly_one_slot");
+  if (typeof title !== "string" || title.trim().length < 1 || title.length > MAX_TITLE || /[<>&"'\u0000-\u001f]/.test(title) || title.includes("{") || title.includes("}")) throw new Error("bad_title");
+  return template.replace(TITLE_SLOT, title.trim());
+}
+
+const hasBanned = (s) => BANNED_REAL_NAMES.some((n) => String(s).toLowerCase().includes(n.toLowerCase()));
+
+/** Validate a fairy-play/1 document. Throws a fixed reason. Characters must be fictional and must not carry the name of a real person. */
+function validatePlay(play) {
+  if (!play || play.format !== "fairy-play/1" || play.isProvisional !== true) throw new Error("not_a_provisional_play");
+  const ids = Object.keys(play.characters || {});
+  if (ids.length < 2 || ids.length > 8) throw new Error("character_count");
+  for (const id of ids) {
+    const c = play.characters[id];
+    if (c.fictional !== true) throw new Error("character_must_be_fictional");
+    if (c.gem !== null && !Object.prototype.hasOwnProperty.call(GEMS, c.gem)) throw new Error("unknown_gem");
+    if (hasBanned(id) || hasBanned(c.name) || hasBanned(c.role)) throw new Error("real_person_name_in_character");
+  }
+  if (typeof play.title.template !== "string" || play.title.template.split(TITLE_SLOT).length !== 2) throw new Error("title_template");
+  renderTitleCall(play.title.template, play.title.default);
+  if (!Object.prototype.hasOwnProperty.call(GEMS, play.setting.sideMenuGem)) throw new Error("unknown_gem");
+  if (!Number.isInteger(play.channel) || play.channel < 1 || play.channel > 19) throw new Error("bad_channel");
+  const seen = new Set();
+  let sideMenuOwners = ids.filter((i) => play.characters[i].sideMenu).length;
+  if (sideMenuOwners !== 1 || play.characters[ids.find((i) => play.characters[i].sideMenu)].gem !== play.setting.sideMenuGem) throw new Error("side_menu_fairy_must_match_the_setting");
+  if (!Array.isArray(play.scenes) || play.scenes.length < 1 || play.scenes.length > 30) throw new Error("scene_count");
+  for (const s of play.scenes) {
+    if (typeof s.id !== "string" || seen.has(s.id)) throw new Error("scene_ids");
+    seen.add(s.id);
+    if (!Array.isArray(s.lines) || s.lines.length < 1 || s.lines.length > 8) throw new Error("line_count");
+    for (const l of s.lines) {
+      if (!ids.includes(l.who) || typeof l.text !== "string" || l.text.length < 1 || l.text.length > MAX_LINE) throw new Error("bad_line");
+      if (hasBanned(l.text)) throw new Error("real_person_name_in_line");
+      if (/[<>]/.test(l.text)) throw new Error("markup_in_line");
+    }
+    if (s.next !== undefined && (!Number.isInteger(s.next.channel) || s.next.channel < 1 || s.next.channel > 19 || s.next.channel === play.channel)) throw new Error("bad_next_channel");
+  }
+  if (!play.scenes[play.scenes.length - 1].next) throw new Error("the_last_scene_must_hand_over_to_the_next_channel");
+  if (!/not (a )?historical record|no .*historical record|nothing in the play is a historical record/i.test(play.note)) throw new Error("note_must_say_it_is_fiction");
+  return true;
+}
+
+/** Steps through the scenes. It never loops and never jumps channels by itself: the hand-over is reported when the last scene is passed. */
+class PlayCursor {
+  constructor(play) { validatePlay(play); this.play = play; this.i = 0; this.channel = play.channel; this.done = false; }
+  get scene() { return this.play.scenes[this.i]; }
+  lines(title) {
+    const t = title === undefined ? this.play.title.default : title;
+    return this.scene.lines.map((l) => ({ who: l.who, name: this.play.characters[l.who].name, gem: this.play.characters[l.who].gem, text: l.text.split(TITLE_SLOT).join(renderTitleCall(TITLE_SLOT, t)) }));
+  }
+  next() {
+    if (this.i < this.play.scenes.length - 1) { this.i += 1; return { moved: true, handover: null }; }
+    this.done = true;
+    const h = this.scene.next;
+    this.channel = h.channel;
+    return { moved: false, handover: { channel: h.channel, note: h.note || "" } };
+  }
+  prev() { if (this.i > 0 && !this.done) { this.i -= 1; return true; } return false; }
+}
+
+/** Shapes (not markup) of a modest, abstract fairy silhouette in a gem colour, optionally holding an umbrella and standing in water. */
+function fairyShapes({ gem, umbrella = false, underwater = false }) {
+  if (!Object.prototype.hasOwnProperty.call(GEMS, gem)) throw new Error("unknown_gem");
+  const g = GEMS[gem];
+  const s = [
+    { tag: "ellipse", a: { cx: 60, cy: 100, rx: 34, ry: 62, transform: "rotate(-24 60 100)", fill: g.light, "fill-opacity": "0.5", stroke: g.base, "stroke-width": "2" } },
+    { tag: "ellipse", a: { cx: 160, cy: 100, rx: 34, ry: 62, transform: "rotate(24 160 100)", fill: g.light, "fill-opacity": "0.5", stroke: g.base, "stroke-width": "2" } },
+    { tag: "circle", a: { cx: 110, cy: 60, r: 24, fill: "#F3D9C6" } },
+    { tag: "path", a: { d: "M 86 56 q 24 -34 48 0 q -6 -8 -24 -10 q -18 2 -24 10 z", fill: g.dark } },
+    { tag: "path", a: { d: "M 92 86 L 128 86 L 110 200 Z", fill: g.base, stroke: g.dark, "stroke-width": "2" } },
+    { tag: "line", a: { x1: 96, y1: 100, x2: 72, y2: 140, stroke: "#F3D9C6", "stroke-width": "6", "stroke-linecap": "round" } },
+    { tag: "line", a: { x1: 124, y1: 100, x2: 148, y2: 140, stroke: "#F3D9C6", "stroke-width": "6", "stroke-linecap": "round" } },
+    { tag: "line", a: { x1: 104, y1: 200, x2: 102, y2: 240, stroke: "#F3D9C6", "stroke-width": "5", "stroke-linecap": "round" } },
+    { tag: "line", a: { x1: 116, y1: 200, x2: 118, y2: 240, stroke: "#F3D9C6", "stroke-width": "5", "stroke-linecap": "round" } },
+    { tag: "circle", a: { cx: 102, cy: 61, r: 3, fill: "#2b2b2b" } },
+    { tag: "circle", a: { cx: 118, cy: 61, r: 3, fill: "#2b2b2b" } },
+  ];
+  if (umbrella) {
+    s.push({ tag: "path", a: { d: "M 30 20 q 80 -60 160 0 z", fill: g.base, stroke: g.dark, "stroke-width": "2" } });
+    s.push({ tag: "line", a: { x1: 110, y1: 20, x2: 110, y2: 86, stroke: g.dark, "stroke-width": "3" } });
+  }
+  if (underwater) {
+    for (const [cx, cy, r] of [[40, 200, 5], [70, 230, 3], [180, 210, 6], [150, 245, 4], [30, 120, 3]]) s.push({ tag: "circle", a: { cx, cy, r, fill: "none", stroke: AQUA.line, "stroke-width": "2" } });
+  }
+  return s;
+}
+
+function taxonomyRows(t) {
+  return Object.entries(t.classes).map(([id, c]) => ({ id, label: c.label, tier: c.tier, access: c.access, leaves: c.dataLeaves, key: c.keyPolicy, consent: c.consentRequired, planOnly: c.planOnly,
+    named: t.userNamed.filter((u) => u.class === id).map((u) => u.name + " (unverified)") }));
+}
+
+function directoryRows(dir) {
+  const seen = new Set();
+  return dir.entries.filter((e) => (seen.has(e.local) ? false : seen.add(e.local))).map((e) => ({ local: e.local, charge: e.charge || [], nurses: (e.nurses || []).map((n) => ({ id: n.id, role: n.role, gem: n.gem })) }));
+}
+
+/** Wings of the SF hospital: which room each department sits in. Every department is in exactly one wing; the corridor holds no department. */
+const WARDS = [
+  { id: "reception", label: "受付 Reception", look: "white-and-cyan", note: "mail gateway (content-blind)", locals: ["cloud-flare-nurse-station", "cloud-hot_info-access"] },
+  { id: "library", label: "書庫 Library", look: "brass-and-green-lamp", note: "forms, ledger, provenance", locals: ["study-labs-forms"] },
+  { id: "observation", label: "観察室 Observation", look: "hologram-and-scrubs", note: "general information only; nothing stored", locals: ["care-derma-guide", "care-psych-guide"] },
+  { id: "serverhall", label: "サーバー室 Server hall", look: "racks-and-cyan-glass", note: "plans only; a human runs every step", locals: ["cloud-vultr-server-ops", "cloud-apollo-graph-server"] },
+  { id: "corridor", label: "時計の廊下 Corridor", look: "hourglass-and-amber", note: "status and time; no department", locals: [] },
+];
+
+/** Rows for the floor plan. Throws if a department is missing from the plan or placed twice, so the plan can never drift from the directory. */
+function wardRows(dir) {
+  const locals = directoryRows(dir).map((d) => d.local);
+  const placed = WARDS.flatMap((w) => w.locals);
+  if (new Set(placed).size !== placed.length) throw new Error("department_placed_twice");
+  for (const l of locals) if (!placed.includes(l)) throw new Error("department_not_in_plan");
+  for (const l of placed) if (!locals.includes(l)) throw new Error("plan_names_unknown_department");
+  return WARDS.map((w) => ({ id: w.id, label: w.label, look: w.look, note: w.note, departments: [...w.locals] }));
+}
+
+/** Validate gem-kit/1: provisional, nothing integrated, nothing verified by default, no long quotation, a single {~} slot in the play template. */
+function validateKit(kit) {
+  if (!kit || kit.format !== "gem-kit/1" || kit.isProvisional !== true || !Object.prototype.hasOwnProperty.call(GEMS, kit.gem)) throw new Error("not_a_provisional_kit");
+  if (kit.source.status !== "not_integrated") throw new Error("source_must_not_be_integrated");
+  if (!Array.isArray(kit.belongings) || kit.belongings.length < 1 || kit.belongings.length > 12) throw new Error("belongings_count");
+  const ids = new Set();
+  for (const b of kit.belongings) {
+    if (typeof b.id !== "string" || ids.has(b.id)) throw new Error("belonging_ids");
+    ids.add(b.id);
+    if (b.verified !== false) throw new Error("belongings_start_unverified");
+    if (typeof b.label !== "string" || b.label.length < 1 || b.label.length > 40 || /[<>]/.test(b.label)) throw new Error("bad_label");
+    if (typeof b.note !== "string" || b.note.length > 400) throw new Error("bad_note");
+    if (b.kind === "play") { renderTitleCall(b.template, b.default); }
+  }
+  for (const r of kit.gospelsReference.rows) {
+    if (r.people.length > 12 || r.places.length > 12 || [...r.people, ...r.places].some((x) => x.length > 20 || /[<>]/.test(x))) throw new Error("reference_row_too_long");
+  }
+  if (kit.gospelsReference.verified !== false) throw new Error("reference_must_be_unverified");
+  return true;
+}
+
+function kitRows(kit) {
+  validateKit(kit);
+  return kit.belongings.map((b) => ({ id: b.id, kind: b.kind, label: b.kind === "play" ? renderTitleCall(b.template, b.default) : b.label, status: "unverified" }));
+}
+
+const LOUNGE_BANNED = ["lounge neo", "zuenos", "mild seven", "nutaku", "セックス", "エロ", "全裸"];
+
+/** Validate lounge-trip/1: fiction, design-only music and travel slots, an always-visible stop, no streak or urgency wording, no real venue names. */
+function validateLounge(l) {
+  if (!l || l.format !== "lounge-trip/1" || l.isProvisional !== true) throw new Error("not_a_provisional_lounge");
+  if (l.narrator.fictional !== true || l.heroine.fictional !== true || l.heroine.adult !== true) throw new Error("characters_must_be_fictional_adults");
+  if (l.musicApi.status !== "not_integrated" || l.travel.status !== "not_integrated" || l.affiliate.status !== "not_integrated") throw new Error("slots_must_not_be_integrated");
+  if (l.travel.links.length !== 0) throw new Error("no_links_until_the_owner_supplies_them");
+  if (!l.musicApi.rules.some((r) => r.includes("never stored")) || !l.travel.rules.some((r) => r.includes("PR"))) throw new Error("missing_safety_rules");
+  if (l.affiliate.label !== "PR" || !l.wellbeing.stopLabel) throw new Error("disclosure_and_stop_required");
+  renderTitleCall(l.titleSlot.template, l.titleSlot.default);
+  const ids = new Set(l.lounges.map((x) => x.id));
+  for (const [id, t] of Object.entries(l.tasks)) { if (t.local_only !== true || (t.lounge !== "*" && !ids.has(t.lounge))) throw new Error("bad_task"); }
+  for (const x of l.lounges) { for (const t of x.tasks) if (!l.tasks[t]) throw new Error("unknown_task"); if (x.music.bpmRange[0] >= x.music.bpmRange[1]) throw new Error("bad_bpm"); }
+  const seen = new Set();
+  for (const sc of l.scenes) {
+    if (seen.has(sc.id) || (sc.lounge !== "*" && !ids.has(sc.lounge))) throw new Error("bad_scene");
+    seen.add(sc.id);
+    for (const line of sc.lines) { if (line.who !== l.narrator.id || line.text.length < 1 || line.text.length > 60 || /[<>]/.test(line.text)) throw new Error("bad_line"); }
+  }
+  const blob = JSON.stringify(l).toLowerCase();
+  for (const b of LOUNGE_BANNED) { if (blob.includes(b.toLowerCase())) throw new Error("banned_word"); }
+  for (const w of ["連続", "ストリーク", "残りわずか", "今すぐ", "見逃", "limited time", "streak"]) { if (JSON.stringify(l.scenes).includes(w) || JSON.stringify(l.tasks).includes(w)) throw new Error("urgency_wording"); }
+  if (l.scenes.at(-1).lounge !== "*") throw new Error("the_story_must_end_by_stopping");
+  return true;
+}
+
+/** Scenes with the {~} slot filled by a safe title. Text is plain; the caller sets it with textContent. */
+function loungeScenes(l, title) {
+  validateLounge(l);
+  const t = title === undefined ? l.titleSlot.default : title;
+  const fill = (s) => s.split("{~}").join(renderTitleCall("{~}", t));
+  return l.scenes.map((sc) => ({ id: sc.id, lounge: sc.lounge, lines: sc.lines.map((x) => fill(x.text)) }));
+}
+
+function loungeCards(l, title) {
+  validateLounge(l);
+  const t = title === undefined ? l.titleSlot.default : title;
+  return l.lounges.map((x) => ({ id: x.id, label: x.label.split("{~}").join(renderTitleCall("{~}", t)), mood: x.mood, genre: x.music.genre, bpm: x.music.bpmRange.join("-"), tasks: x.tasks.map((k) => ({ id: k, label: l.tasks[k].label })) }));
+}
+
+const STAGE_BANNED = ["ポケモン", "サトシ", "ピカチュウ", "ラティ", "pokemon", "pikachu", "satoshi", "latias", "latios", "掘り方", "手順は", "how to dig"];
+const STAGE_SUBJECTS = ["ティツィアーノ", "クリムト", "ウォーホル", "titian", "klimt", "warhol"];
+
+/** Validate paper-stage/1: fiction, no film material, real people only as subjects (never speakers), claims start unchecked, four acts in order, an always-present stop. */
+function validatePaperStage(p) {
+  if (!p || p.format !== "paper-stage/1" || p.isProvisional !== true) throw new Error("not_a_provisional_stage");
+  if (!/FICTION/.test(p.note) || !/no film still/.test(p.note) || !/never speak/.test(p.note)) throw new Error("note_must_state_fiction_and_limits");
+  for (const [id, c] of Object.entries(p.characters)) {
+    if (c.fictional !== true) throw new Error("character_must_be_fictional");
+    if (c.gem !== null && !Object.prototype.hasOwnProperty.call(GEMS, c.gem)) throw new Error("unknown_gem");
+    if (STAGE_SUBJECTS.some((n) => (id + c.name + c.role).toLowerCase().includes(n.toLowerCase()))) throw new Error("real_person_cannot_be_a_character");
+  }
+  if (p.characters.red.gem !== "gemRed" || p.characters.blue.gem !== "gemBlue" || p.voice.narrator !== "luna6") throw new Error("gem_roles");
+  if (p.transition.durationMs > 800 || p.transition.reducedMotion !== "cut") throw new Error("transition_limits");
+  if (!p.voice.stop) throw new Error("stop_required");
+  const bd = Object.keys(p.backdrops);
+  for (const [id, b] of Object.entries(p.backdrops)) { if (!["canal", "hall", "night", "table"].includes(b.kind) || !/^#[0-9A-Fa-f]{6}$/.test(b.palette.sky)) throw new Error("bad_backdrop"); }
+  if (JSON.stringify(p.acts.map((a) => a.id)) !== JSON.stringify(["ki", "sho", "ten", "ketsu"])) throw new Error("acts_must_be_ki_sho_ten_ketsu");
+  for (const a of p.acts) {
+    if (!bd.includes(a.backdrop)) throw new Error("unknown_backdrop");
+    if (a.lines.length < 1 || a.lines.length > 5) throw new Error("line_count");
+    for (const l of a.lines) {
+      if (!Object.prototype.hasOwnProperty.call(p.characters, l.who)) throw new Error("bad_speaker");
+      if (typeof l.text !== "string" || l.text.length < 1 || l.text.length > 60 || /[<>]/.test(l.text)) throw new Error("bad_line");
+    }
+    for (const c of a.claims) { if (!p.claims[c]) throw new Error("unknown_claim"); }
+  }
+  for (const [id, c] of Object.entries(p.claims)) { if (c.status !== "unchecked" || !c.need) throw new Error("claims_start_unchecked"); }
+  const blob = JSON.stringify(p).toLowerCase();
+  for (const b of STAGE_BANNED) { if (blob.includes(b.toLowerCase())) throw new Error("banned_word"); }
+  if (p.music.status !== "not_integrated" || p.music.candidates.some((c) => c.verified !== false)) throw new Error("music_must_not_be_integrated");
+  if (p.acts.at(-1).lines.at(-1).who !== "luna6") throw new Error("the_story_ends_with_the_narrator_stopping");
+  if (p.choice) validateChoice(p);
+  return true;
+}
+
+function stageActs(p) {
+  validatePaperStage(p);
+  return p.acts.map((a) => ({ id: a.id, label: a.label, backdrop: a.backdrop, claims: a.claims.map((c) => ({ id: c, status: p.claims[c].status, text: p.claims[c].text })), lines: a.lines.map((l) => ({ who: l.who, name: p.characters[l.who].name, gem: p.characters[l.who].gem, text: l.text })) }));
+}
+
+/** Plain vector shapes for a backdrop, drawn in code (no image, no film material). Deterministic: the same id always gives the same picture. 800x300 viewBox. */
+function backdropShapes(p, id) {
+  const b = p.backdrops[id];
+  if (!b || typeof id !== "string" || !Object.prototype.hasOwnProperty.call(p.backdrops, id)) throw new Error("unknown_backdrop");
+  const c = b.palette; const S = [];
+  S.push({ tag: "rect", a: { x: 0, y: 0, width: 800, height: 300, fill: c.sky } });
+  if (b.kind === "canal") {
+    for (let i = 0; i < 7; i++) {
+      const x = 20 + i * 112, h = 110 + ((i * 37) % 70), w = 100;
+      S.push({ tag: "rect", a: { x, y: 190 - h, width: w, height: h, fill: i % 2 ? c.wall : c.wall2 } });
+      S.push({ tag: "path", a: { d: "M " + (x + 30) + " " + (190 - h + 50) + " q 20 -34 40 0 v 34 h -40 z", fill: c.accent, "fill-opacity": "0.7" } });
+      S.push({ tag: "rect", a: { x: x + 10, y: 190 - h - 8, width: w - 20, height: 8, fill: c.wall2 } });
+    }
+    S.push({ tag: "rect", a: { x: 0, y: 190, width: 800, height: 110, fill: c.water } });
+    for (let r = 0; r < 6; r++) S.push({ tag: "line", a: { x1: 40 + r * 120, y1: 220 + (r % 3) * 20, x2: 120 + r * 120, y2: 220 + (r % 3) * 20, stroke: c.sky, "stroke-opacity": "0.5", "stroke-width": "2" } });
+    S.push({ tag: "path", a: { d: "M 330 190 q 70 -50 140 0", fill: "none", stroke: c.wall, "stroke-width": "10" } });
+  } else if (b.kind === "hall") {
+    for (let i = 0; i < 6; i++) {
+      const x = 30 + i * 128;
+      S.push({ tag: "rect", a: { x, y: 30, width: 100, height: 220, fill: c.wall } });
+      for (let r = 0; r < 5; r++) S.push({ tag: "rect", a: { x: x + 8, y: 40 + r * 42, width: 84, height: 30, fill: r % 2 ? c.wall2 : c.accent, "fill-opacity": "0.55" } });
+    }
+    S.push({ tag: "rect", a: { x: 0, y: 250, width: 800, height: 50, fill: c.water } });
+  } else if (b.kind === "night") {
+    S.push({ tag: "circle", a: { cx: 600, cy: 70, r: 34, fill: c.accent } });
+    for (let i = 0; i < 9; i++) S.push({ tag: "rect", a: { x: 20 + i * 88, y: 150 - ((i * 29) % 40), width: 70, height: 60 + ((i * 29) % 40), fill: i % 2 ? c.wall : c.wall2 } });
+    S.push({ tag: "rect", a: { x: 0, y: 210, width: 800, height: 90, fill: c.water } });
+    S.push({ tag: "line", a: { x1: 560, y1: 220, x2: 640, y2: 220, stroke: c.accent, "stroke-opacity": "0.6", "stroke-width": "3" } });
+    S.push({ tag: "line", a: { x1: 575, y1: 240, x2: 625, y2: 240, stroke: c.accent, "stroke-opacity": "0.4", "stroke-width": "3" } });
+  } else {
+    S.push({ tag: "rect", a: { x: 0, y: 0, width: 800, height: 300, fill: c.wall } });
+    S.push({ tag: "ellipse", a: { cx: 400, cy: 170, rx: 380, ry: 120, fill: c.wall2 } });
+    for (let i = 0; i < 7; i++) S.push({ tag: "rect", a: { x: 90 + i * 90, y: 90 + (i % 2) * 8, width: 58, height: 82, rx: 6, fill: c.accent, stroke: c.wall, "stroke-width": "2" } });
+    for (let i = 0; i < 4; i++) S.push({ tag: "rect", a: { x: 140 + i * 130, y: 190, width: 58, height: 82, rx: 6, fill: c.accent, stroke: c.wall, "stroke-width": "2", "fill-opacity": "0.85" } });
+  }
+  return S;
+}
+
+const PRESSURE = ["今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残り", "見逃", "急い", "ここだけ", "最後のチャンス"];
+
+/** The choice scene: three equal options, nothing pre-selected, no pressure wording, a rest option, nothing stored. */
+function validateChoice(p) {
+  const c = p.choice;
+  if (!c || c.preselected !== null || c.order !== "fixed" || c.equalWeight !== true || c.urgency !== false || c.stored !== false) throw new Error("choice_must_be_neutral");
+  if (!p.acts.some((a) => a.id === c.afterAct)) throw new Error("choice_after_unknown_act");
+  if (c.options.length !== 3 || new Set(c.options.map((o) => o.id)).size !== 3 || new Set(c.options.map((o) => o.label)).size !== 3) throw new Error("choice_options");
+  if (c.options.filter((o) => o.id === "rest").length !== 1 || !c.options.some((o) => o.label === "LOVE STORY") || !c.options.some((o) => o.id === "mystery")) throw new Error("choice_needs_love_mystery_rest");
+  for (const o of c.options) { if (o.effect.length > 40 || o.label.length > 20 || /[<>]/.test(o.effect + o.label)) throw new Error("choice_text"); }
+  const text = [c.prompt, ...c.options.flatMap((o) => [o.label, o.effect])].join(" ");
+  if (PRESSURE.some((w) => text.includes(w))) throw new Error("pressure_wording");
+  return true;
+}
+
+function choiceView(p) { validateChoice(p); return { prompt: p.choice.prompt, afterAct: p.choice.afterAct, options: p.choice.options.map((o) => ({ id: o.id, label: o.label, effect: o.effect })) }; }
+
+/** Tone of the narration after a choice: a label only. It changes nothing else and is not stored. */
+function toneFor(p, optionId) {
+  validateChoice(p);
+  const o = p.choice.options.find((x) => x.id === optionId);
+  if (!o) throw new Error("unknown_option");
+  return o.id === "rest" ? { rest: true, tone: null } : { rest: false, tone: o.id };
+}
+
+/** In-memory comments for the paper stage: short plain text, no links, no addresses, a cap per act. Nothing is saved or sent. */
+class CommentBoard {
+  constructor(p) { this.max = p.comments.maxPerAct; this.len = p.comments.maxLength; this.acts = new Set(p.acts.map((a) => a.id)); this.by = new Map(); }
+  add(actId, text) {
+    if (!this.acts.has(actId)) throw new Error("unknown_act");
+    if (typeof text !== "string") throw new Error("bad_comment");
+    const t = text.trim();
+    if (t.length < 1 || t.length > this.len || /[<>]/.test(t) || /https?:|www\./i.test(t) || /@/.test(t) || /[\u0000-\u001f]/.test(t)) throw new Error("bad_comment");
+    const list = this.by.get(actId) || [];
+    if (list.length >= this.max) throw new Error("comment_limit");
+    list.push(t); this.by.set(actId, list); return list.length;
+  }
+  list(actId) { if (!this.acts.has(actId)) throw new Error("unknown_act"); return [...(this.by.get(actId) || [])]; }
+}
+
+/** Validate backstory-sheet/1: fictional adults, no instructions, wants/fears/limits present, voice slots empty until the owner supplies attributed phrases. */
+function validateBackstory(b, stage) {
+  if (!b || b.format !== "backstory-sheet/1" || b.isProvisional !== true || !/FICTIONAL/.test(b.note)) throw new Error("not_a_provisional_backstory");
+  const acts = new Set(stage.acts.map((a) => a.id));
+  for (const [id, s] of Object.entries(b.sheets)) {
+    if (!stage.characters[id] || s.gem !== stage.characters[id].gem || s.adult !== true) throw new Error("sheet_must_match_a_fictional_adult");
+    if (s.timeline.length < 3 || s.timeline.length > 8 || new Set(s.timeline.map((t) => t.id)).size !== s.timeline.length) throw new Error("timeline");
+    for (const t of s.timeline) { if (!["event", "feeling", "question"].includes(t.kind) || t.text.length < 1 || t.text.length > 60 || /[<>]/.test(t.text)) throw new Error("timeline_item"); }
+    if (!s.wants.length || !s.fears.length || !s.limits.length || s.linkedActs.some((a) => !acts.has(a))) throw new Error("sheet_fields");
+    if (STAGE_BANNED.some((w) => JSON.stringify(s).toLowerCase().includes(w.toLowerCase())) || STAGE_SUBJECTS.some((w) => JSON.stringify(s).toLowerCase().includes(w.toLowerCase()))) throw new Error("banned_word");
+  }
+  const v = b.voiceSlots;
+  if (v.verified !== false || v.status !== "awaiting_owner_phrases" || v.slots.some((x) => x.phrase !== null)) throw new Error("voice_slots_must_stay_empty_until_attributed");
+  if (!/No words were borrowed/.test(v.rule)) throw new Error("voice_rule");
+  return true;
+}
+
+
+
+const SVGNS = "http://www.w3.org/2000/svg";
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, kids = []) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) { if (k === "text") e.textContent = v; else e.setAttribute(k, v); } kids.forEach((c) => e.appendChild(c)); return e; };
+
+function fairy(opts, label) {
+  const svg = document.createElementNS(SVGNS, "svg");
+  svg.setAttribute("viewBox", "0 0 220 260"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", label);
+  for (const sh of fairyShapes(opts)) { const n = document.createElementNS(SVGNS, sh.tag); for (const [k, v] of Object.entries(sh.a)) n.setAttribute(k, String(v)); svg.appendChild(n); }
+  return svg;
+}
+
+const cursor = new PlayCursor(PLAY);
+let title = PLAY.title.default;
+let sideGem = PLAY.setting.sideMenuGem;
+
+function applyTheme() { const t = theme(sideGem); for (const [k, v] of Object.entries(t)) document.documentElement.style.setProperty(k, v); $("sideGem").textContent = sideGem; }
+
+function renderHeader() { const t = renderTitleCall(PLAY.title.template, title); $("titleCall").textContent = t; $("sideTitle").textContent = t; }
+
+function renderSide() {
+  const box = $("sideFairy"); box.replaceChildren(fairy({ gem: sideGem }, "side-menu fairy, " + sideGem));
+  const list = $("depts"); list.replaceChildren();
+  for (const d of directoryRows(DIRECTORY)) {
+    const li = el("li", {}, [el("strong", { text: d.local }), el("span", { text: " " + d.nurses.map((n) => n.id + ":" + n.role).join(" ") })]);
+    list.appendChild(li);
+  }
+}
+
+function renderStage() {
+  $("channelNo").textContent = String(cursor.channel);
+  $("sceneNo").textContent = (cursor.i + 1) + " / " + PLAY.scenes.length;
+  $("setting").textContent = cursor.scene.setting;
+  const lines = $("lines"); lines.replaceChildren();
+  for (const l of cursor.lines(title)) lines.appendChild(el("p", { class: "line", "data-gem": String(l.gem) }, [el("b", { text: l.name + "：" }), el("span", { text: l.text })]));
+  const stage = $("stageFairy"); stage.replaceChildren(fairy({ gem: "gemBlue", umbrella: true, underwater: true }, "winged fairy with an umbrella under water, gemBlue"));
+  $("handover").textContent = cursor.done ? "次のチャンネル " + cursor.channel + " へ(" + (cursor.scene.next.note || "") + ")" : "";
+}
+
+function renderTaxonomy() {
+  const body = $("taxBody"); body.replaceChildren();
+  for (const r of taxonomyRows(TAXONOMY)) body.appendChild(el("tr", {}, [r.id, r.label, r.tier, r.access, r.leaves, r.key, r.consent ? "yes" : "no", r.named.join(", ")].map((t) => el("td", { text: t }))));
+}
+
+function renderPlan() {
+  const box = $("plan"); box.replaceChildren();
+  for (const w of wardRows(DIRECTORY)) {
+    box.appendChild(el("div", { class: "room", "data-room": w.id }, [el("h3", { text: w.label }), el("p", { class: "note", text: w.note }), el("ul", {}, w.departments.map((d) => el("li", { text: d })))]));
+  }
+}
+$("skin").addEventListener("click", () => { const on = document.body.classList.toggle("sf"); $("skin").setAttribute("aria-pressed", String(on)); $("skin").textContent = "SF病院スキン: " + (on ? "ON" : "OFF"); });
+for (const r of kitRows(KIT)) $("kit").appendChild(el("li", { "data-kind": r.kind }, [el("b", { text: r.label }), el("span", { text: " (" + r.kind + ", " + r.status + ")" })]));
+
+let psAct = 0, psRested = false, psTone = "";
+const board = new CommentBoard(STAGE);
+validateBackstory(BACKSTORY, STAGE);
+function renderExtras(actId) {
+  const cv = choiceView(STAGE);
+  const box = $("choiceBox"); box.hidden = psRested || actId !== cv.afterAct;
+  $("choicePrompt").textContent = cv.prompt;
+  const btns = $("choiceBtns"); btns.replaceChildren();
+  for (const o of cv.options) { const b = el("button", { type: "button", title: o.effect }, []); b.textContent = o.label + " — " + o.effect; b.addEventListener("click", () => { const t = toneFor(STAGE, o.id); if (t.rest) { psRested = true; } psTone = t.rest ? "" : "語り口: " + o.label; renderStage2(); }); btns.appendChild(b); }
+  $("choiceTone").textContent = psTone;
+  const ul = $("cmList"); ul.replaceChildren();
+  for (const t of board.list(actId)) ul.appendChild(el("li", { text: t }));
+}
+const bio = $("bio");
+for (const [id, s] of Object.entries(BACKSTORY.sheets)) bio.appendChild(el("div", { class: "room", "data-sheet": id }, [el("h3", { text: s.name + " (" + s.gem + ")" }), el("ul", {}, s.timeline.map((t) => el("li", { text: t.text }))), el("p", { class: "note", text: "望み: " + s.wants.join(" / ") })]));
+bio.appendChild(el("div", { class: "room" }, [el("h3", { text: "語りの借用枠" }), el("p", { class: "note", text: "MothBlast: 未確認・空欄(あなたが読んだ短い文を、出典つきで入れてください)" })]));
+$("cmAdd").addEventListener("click", () => { try { board.add(STAGE.acts[psAct].id, $("cmIn").value); $("cmIn").value = ""; $("cmErr").textContent = ""; renderStage2(); } catch { $("cmErr").textContent = "1〜200文字。< > @ とリンクは使えません。"; } });
+function renderStage2() {
+  const acts = stageActs(STAGE);
+  $("psTitle").textContent = STAGE.working_title;
+  const a = acts[psAct];
+  const back = $("psBack"); back.replaceChildren();
+  for (const sh of backdropShapes(STAGE, a.backdrop)) { const n = document.createElementNS(SVGNS, sh.tag); for (const [k, v] of Object.entries(sh.a)) n.setAttribute(k, String(v)); back.appendChild(n); }
+  back.setAttribute("data-backdrop", a.backdrop);
+  $("psAct").textContent = a.label + " (" + (psAct + 1) + " / " + acts.length + ")";
+  const box = $("psLines"); box.replaceChildren();
+  if (psRested) box.appendChild(el("p", { class: "line", text: "おやすみなさい。続きは、またいつでも。" }));
+  else for (const l of a.lines) box.appendChild(el("p", { class: "line", "data-gem": String(l.gem) }, [el("b", { text: l.name + "：" }), el("span", { text: l.text })]));
+  renderExtras(a.id);
+  $("psClaims").textContent = "要確認の主張(未確認): " + a.claims.map((c) => c.id).join(", ");
+}
+$("psNext").addEventListener("click", () => { psTone = ""; if (!psRested && psAct < STAGE.acts.length - 1) psAct += 1; renderStage2(); });
+$("psPrev").addEventListener("click", () => { if (!psRested && psAct > 0) psAct -= 1; renderStage2(); });
+$("psRest").addEventListener("click", () => { psRested = true; renderStage2(); });
+renderStage2();
+let lTitle = LOUNGE.titleSlot.default, lIdx = 0, rested = false;
+function renderLounge() {
+  validateLounge(LOUNGE);
+  const scenes = loungeScenes(LOUNGE, lTitle);
+  $("lunaFairy").replaceChildren(fairy({ gem: "gemBlue", underwater: true }, "Luna-6, aqua spin"));
+  const cards = $("cards"); cards.replaceChildren();
+  for (const k of loungeCards(LOUNGE, lTitle)) cards.appendChild(el("div", { class: "room", "data-lounge": k.id }, [el("h3", { text: k.label }), el("p", { class: "note", text: k.mood }), el("p", { class: "note", text: k.genre + " / BPM " + k.bpm + " (仮)" })]));
+  $("narr").textContent = rested ? "おやすみなさい。続きは、またいつでも。" : scenes[lIdx].lines.join(" ");
+  for (const room of cards.children) room.classList.toggle("active", !rested && (scenes[lIdx].lounge === "*" || room.getAttribute("data-lounge") === scenes[lIdx].lounge));
+  const ul = $("tasks"); ul.replaceChildren();
+  for (const [id, t] of Object.entries(LOUNGE.tasks)) {
+    const box = el("input", { type: "checkbox", id: "task-" + id }); const lab = el("label", { for: "task-" + id, text: " " + t.label + " (この画面の中だけ)" });
+    ul.appendChild(el("li", {}, [box, lab]));
+  }
+  $("prbox").textContent = LOUNGE.affiliate.label + ": " + LOUNGE.affiliate.disclosure + " (リンクは未設定)";
+  $("slots").textContent = "音楽API: 未接続(メタデータのみ・鍵は保存しない) / 旅行・提携: 未接続(Trip.com は名前のみ・未確認)";
+}
+$("lnext").addEventListener("click", () => { if (!rested && lIdx < LOUNGE.scenes.length - 1) lIdx += 1; renderLounge(); });
+$("lprev").addEventListener("click", () => { if (!rested && lIdx > 0) lIdx -= 1; renderLounge(); });
+$("rest").addEventListener("click", () => { rested = true; renderLounge(); });
+$("loungeIn").addEventListener("input", (e) => { try { loungeScenes(LOUNGE, e.target.value); lTitle = e.target.value; $("loungeErr").textContent = ""; renderLounge(); } catch { $("loungeErr").textContent = "1〜40文字。< > & 引用符は使えません。"; } });
+renderLounge();
+renderPlan();
+$("next").addEventListener("click", () => { cursor.next(); renderStage(); });
+$("prev").addEventListener("click", () => { cursor.prev(); renderStage(); });
+$("gemRed").addEventListener("click", () => { sideGem = "gemRed"; applyTheme(); renderSide(); });
+$("gemBlue").addEventListener("click", () => { sideGem = "gemBlue"; applyTheme(); renderSide(); });
+$("gemGreen").addEventListener("click", () => { sideGem = "gemGreen"; applyTheme(); renderSide(); });
+$("titleIn").addEventListener("input", (e) => {
+  try { renderTitleCall(PLAY.title.template, e.target.value); title = e.target.value; $("titleErr").textContent = ""; renderHeader(); renderStage(); } catch { $("titleErr").textContent = "1〜40文字。< > & 引用符は使えません。"; }
+});
+$("titleIn").value = title;
+applyTheme(); renderHeader(); renderSide(); renderStage(); renderTaxonomy();
+
+})();
+</script>
+</body>
+</html>

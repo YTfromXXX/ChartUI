@@ -49,6 +49,9 @@
 ## 画面(コンソール)
 - `gui/index.html`: コンソール本体(`python -m http.server --bind 127.0.0.1 -d nurse_station/gui 8300`)
 - `gui/console_model.js`: 画面の純粋なモデルと検証
+- `gui/console_single.html`: **生成物**。画面を1ファイルにしたもの(ダブルクリックで開く。`gui/build_single.py` が作る)
+- `gui/serve.py`: 見ながらデザインする用の、自分のパソコンの中だけのサーバー
+- `make_lite.py`: 軽量版(画面と20問の道具とデータ、約100KB)を作る。説明は `docs/lite_readme.md`
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
