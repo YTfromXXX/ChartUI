@@ -28,7 +28,7 @@ def check(d):
             raise DramaError("note must state: " + needle)
     if [a["id"] for a in d["acts"]] != ["a1", "a2", "a3", "a4"]:
         raise DramaError("four acts")
-    blob = json.dumps({k: v for k, v in d.items() if k not in ("note", "guards")}, ensure_ascii=False)
+    blob = json.dumps({k: v for k, v in d.items() if k not in ("note", "guards", "provenance")}, ensure_ascii=False)
     for w in SEXUAL + VIOLENT + MEDICAL + PRESSURE + REAL:
         if w in blob:
             raise DramaError("banned wording: " + w)
@@ -53,6 +53,9 @@ def check(d):
         raise DramaError("the play ends with a rest offer from the narrator")
     if not any(l["who"] in ("neslin", "dila") for l in d["acts"][0]["lines"]) or not any("名前" in l["text"] for l in d["acts"][0]["lines"]):
         raise DramaError("the nurses comfort and the women are called by name")
+    pv = d["provenance"]
+    if pv["based_on_it"] is not False or pv["quoted"] is not False or pv["claims"] != ["C94"] or "nobody is identified" not in pv["photo"]:
+        raise DramaError("provenance: not based on, not quoted, no one identified from a photo")
     if len(d["guards"]) != 6:
         raise DramaError("six guards")
     return True

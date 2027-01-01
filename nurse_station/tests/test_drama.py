@@ -54,3 +54,23 @@ def test_the_checker_rejects_unsafe_variants(edit, needle):
     edit(d)
     with pytest.raises(dr.DramaError, match=needle):
         dr.check(d)
+
+
+def test_provenance_records_the_owners_link_as_a_title_only_and_identifies_nobody_from_a_photo():
+    led = json.loads((NS / "docs/research/venetian_solitaire_ledger.json").read_text(encoding="utf-8"))
+    c = [x for x in led["claims"] if x["id"] == "C94"][0]
+    assert c["status"] == "reported" and "レイラの最後の10分38秒" in c["text"] and "not quoted" in c["caveat"] + " not quoted" and "not based on it" in c["caveat"]
+    src = [s for s in led["sources"] if s["id"] == "S166"][0]
+    assert src["opened"] is False and "?" not in src["url"] and src["url"].endswith("B08GY3YLMK")
+    pv = D["provenance"]
+    assert pv["based_on_it"] is False and pv["quoted"] is False and "nobody is identified" in pv["photo"]
+    body = json.dumps({k: v for k, v in D.items() if k not in ("note", "guards", "provenance")}, ensure_ascii=False)
+    assert "シャファク" not in body and "レイラ" not in body
+
+
+@pytest.mark.parametrize("edit", [lambda d: d["provenance"].update(based_on_it=True), lambda d: d["provenance"].update(quoted=True), lambda d: d["provenance"].update(claims=[]), lambda d: d["provenance"].update(photo="the person is named")])
+def test_provenance_is_checked(edit):
+    d = copy.deepcopy(D)
+    edit(d)
+    with pytest.raises(dr.DramaError, match="provenance"):
+        dr.check(d)

@@ -1322,6 +1322,14 @@
    "kind": "secondary",
    "opened": false,
    "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S166",
+   "title": "Amazon.co.jp product page named by the owner's link (address trimmed to the product code; tracking parameters dropped)",
+   "url": "https://www.amazon.co.jp/dp/B08GY3YLMK",
+   "kind": "secondary",
+   "opened": false,
+   "note": "not opened; title and author are read only from the owner's link text"
   }
  ],
  "claims": [
@@ -2434,6 +2442,17 @@
     "S164"
    ],
    "caveat": "addresses in the plan come from memory and are marked memory-unconfirmed"
+  },
+  {
+   "id": "C94",
+   "scope": "GENERAL",
+   "stageClaim": "c_owner_book_link",
+   "text": "The owner's link names a Japanese e-book titled 'レイラの最後の10分38秒' by エリフ・シャファク (Elif Shafak) on Amazon Japan.",
+   "status": "reported",
+   "sources": [
+    "S166"
+   ],
+   "caveat": "title and author read from the link text only; the page was not opened; whether this is the work the owner half-remembers is not known; nothing of its text is quoted and the original play is not based on it"
   }
  ],
  "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention. Added (later still): the owner's four viewing titles (The Big Short, Funny Games U.S., Boogie Nights, and the novel Neuromancer) as titles and content notes only."

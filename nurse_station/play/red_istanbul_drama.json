@@ -156,5 +156,14 @@
   "the meeting at the grave is labelled as imagination",
   "no real person, author or group is portrayed",
   "a rest is offered at the end"
- ]
+ ],
+ "provenance": {
+  "owner_reference": "the owner's link names a Japanese e-book (ledger claim C94); it is recorded as a title only",
+  "based_on_it": false,
+  "claims": [
+   "C94"
+  ],
+  "photo": "a photo sent by the owner was not used and nobody is identified from it",
+  "quoted": false
+ }
 }

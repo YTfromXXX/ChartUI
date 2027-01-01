@@ -1485,6 +1485,11 @@ export const STAGE = {
    "text": "For these the official documentation address was not confirmed by any search: the five LLM providers, The Colo…(reported)",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_owner_book_link": {
+   "text": "The owner's link names a Japanese e-book by Elif Shafak (reported).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {
