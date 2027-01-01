@@ -1,0 +1,56 @@
+import copy
+import importlib.util
+import json
+import pathlib
+import pytest
+
+NS = pathlib.Path(__file__).resolve().parents[1]
+_s = importlib.util.spec_from_file_location("drama", NS / "deck/drama.py")
+dr = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(dr)
+D = dr.load()
+
+
+def test_play_is_valid_original_fiction_with_four_acts_and_the_requested_frame():
+    assert dr.check(D) is True
+    assert [a["id"] for a in D["acts"]] == ["a1", "a2", "a3", "a4"] and "ORIGINAL play" in D["note"] and "does not reproduce" in D["note"]
+    txt = json.dumps(D, ensure_ascii=False)
+    for frame in ("赤い", "看護師", "老婆", "石", "木々", "揺れ"):
+        assert frame in txt, frame
+
+
+def test_the_livelihood_stays_off_stage_and_no_sexual_violent_or_medical_content_appears():
+    blob = json.dumps({k: v for k, v in D.items() if k not in ("note", "guards")}, ensure_ascii=False)
+    for w in dr.SEXUAL + dr.VIOLENT + dr.MEDICAL + dr.PRESSURE + dr.REAL:
+        assert w not in blob, w
+    assert "仕事の場面は出さない" in blob and "OFF STAGE" in D["note"]
+
+
+def test_nurses_comfort_the_women_are_called_by_name_and_the_grave_meeting_is_labelled_imagination():
+    a1 = D["acts"][0]["lines"]
+    assert any(l["who"] == "neslin" for l in a1) and any("名前で呼" in l["text"] for l in a1)
+    a3 = D["acts"][2]
+    assert "想像" in a3["label"] and any("ここから先は、ギュルの想像です" in l["text"] for l in a3["lines"])
+    assert all(l["text"].startswith("(声)") for l in a3["lines"] if l["who"] in ("ayla", "mine"))
+
+
+def test_trees_sway_far_away_flash_free_and_the_play_ends_with_a_rest_offer():
+    a4 = D["acts"][3]
+    assert "点滅なし" in json.dumps(a4, ensure_ascii=False) and any("遠くで" in l["text"] for l in a4["lines"])
+    assert a4["lines"][-1]["who"] == "luna6" and "休んでもかまいません" in a4["lines"][-1]["text"]
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda d: d["acts"].pop(), "four acts"), (lambda d: d["acts"][0]["lines"][1].update(text="ソープの仕事を見せる"), "banned"), (lambda d: d["acts"][1]["lines"][1].update(text="血が流れた"), "banned"),
+    (lambda d: d["acts"][0]["lines"][1].update(text="この薬で治る"), "banned"), (lambda d: d["acts"][0]["lines"][1].update(text="今すぐ来て"), "banned"), (lambda d: d["acts"][0]["lines"][1].update(text="シャファクの場面"), "banned"),
+    (lambda d: d["acts"][0]["lines"][1].update(who="nobody"), "known speaker"), (lambda d: d["acts"][0]["lines"][1].update(text="あ" * 61), "known speaker"),
+    (lambda d: d["acts"][2].update(label="(創作)"), "imagination"), (lambda d: d["acts"][2]["lines"][2].update(text="声が聞こえます"), "imagination"),
+    (lambda d: d["acts"][0].update(label="実話"), "fiction"), (lambda d: d["acts"][3]["lines"][-1].update(text="おしまい"), "rest offer"),
+    (lambda d: d["acts"][3]["lines"][0].update(dir="木々が揺れる"), "flash-free"), (lambda d: d["guards"].pop(), "six guards"), (lambda d: d.update(note="play"), "must state"),
+    (lambda d: d["acts"][0]["lines"][0].update(text="a" + chr(64) + "b.example"), "address"),
+])
+def test_the_checker_rejects_unsafe_variants(edit, needle):
+    d = copy.deepcopy(D)
+    edit(d)
+    with pytest.raises(dr.DramaError, match=needle):
+        dr.check(d)

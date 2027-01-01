@@ -1,0 +1,160 @@
+{
+ "format": "drama/1",
+ "isProvisional": true,
+ "title": "木々の揺れる丘(戯曲・創作)",
+ "setting": "赤いイスタンブール(架空の現代の街)",
+ "note": "An ORIGINAL play (創作). It does not reproduce, adapt or imitate the scenes, lines, characters or plot of any book, film or play; only a general frame was taken from the owner's memory: a red Istanbul, women who stood by one another, nurses who cared for them, an old woman, a meeting at a graveside and trees swaying far away. All characters are fictional and no real person, author or group is portrayed. The women's livelihood is kept OFF STAGE: no sexual act, no violence and no medical detail is shown. The nurses give comfort, not treatment or advice. The meeting at the grave is the old woman's memory and imagination, and is labelled so. Nothing here is a claim about any real place, people or tradition.",
+ "speakers": {
+  "luna6": "ルナ6(語り)",
+  "gul": "ギュル(老婆・架空)",
+  "neslin": "ネスリン(看護師・架空)",
+  "ayla": "アイラ(友人・架空・記憶の中)",
+  "mine": "ミネ(友人・架空・記憶の中)",
+  "dila": "ディラ(若い看護師・架空)"
+ },
+ "acts": [
+  {
+   "id": "a1",
+   "title": "一、夜の病棟(ギュルの記憶)",
+   "label": "(創作・記憶)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】赤い街の、古い病院。夜の病棟に、灯りが一つ。",
+     "dir": "舞台は暗い。毛布と、湯気の立つ茶碗"
+    },
+    {
+     "who": "neslin",
+     "text": "眠れないなら、茶を淹れましょう。砂糖は、いくつ?"
+    },
+    {
+     "who": "ayla",
+     "text": "二つ。今夜は、甘くしたい気分なの。"
+    },
+    {
+     "who": "dila",
+     "text": "お名前を、もう一度。呼びたいんです。"
+    },
+    {
+     "who": "mine",
+     "text": "私たちの仕事は、夜の仕事と呼ばれる。でも、ここでは名前で呼んで。",
+     "dir": "仕事の場面は出さない。声だけ"
+    },
+    {
+     "who": "neslin",
+     "text": "ここでは、名前で呼びます。みんな、同じ毛布です。"
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "title": "二、赤い路地",
+   "label": "(創作・記憶)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】路地の壁は、夕日で赤い。布と香辛料の匂い。",
+     "dir": "若いギュルと友人たちが、低い椅子に座る"
+    },
+    {
+     "who": "ayla",
+     "text": "怒ってばかりだと、疲れるわ。笑うのも、闘い方よ。"
+    },
+    {
+     "who": "mine",
+     "text": "笑いながら、名前を書いておく。忘れられないように。"
+    },
+    {
+     "who": "luna6",
+     "text": "彼女たちは、議論し、笑い、次の日の約束をしました。",
+     "dir": "ギュル(若い)は、頷くだけ"
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "title": "三、丘の墓地",
+   "label": "(創作・老婆の想像)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】時は流れ、丘の墓地。老婆のギュルが、杖をついて来ます。",
+     "dir": "石が並ぶ。風が、少し"
+    },
+    {
+     "who": "gul",
+     "text": "遅くなったわね。お茶を、持ってきたの。",
+     "dir": "石の前に、二つの茶碗を置く"
+    },
+    {
+     "who": "luna6",
+     "text": "ここから先は、ギュルの想像です。声は、記憶の中から聞こえます。",
+     "dir": "照明が、淡くなる"
+    },
+    {
+     "who": "ayla",
+     "text": "(声)甘くしてくれた?"
+    },
+    {
+     "who": "gul",
+     "text": "二つ、入れたわ。あなたの好みでしょう。"
+    },
+    {
+     "who": "mine",
+     "text": "(声)名前は、書いてくれたのね。"
+    },
+    {
+     "who": "gul",
+     "text": "ええ。石に、ちゃんと。ここに、ある。",
+     "dir": "石に触れる"
+    },
+    {
+     "who": "neslin",
+     "text": "ギュルさん、風が冷たくなります。上着を、どうぞ。",
+     "dir": "看護師が、そっと肩に上着をかける"
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "title": "四、遠くの木々",
+   "label": "(創作)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】丘の向こうに、木々が並んでいます。遠くで、ゆっくり揺れます。",
+     "dir": "背景の木々が、静かに揺れる(点滅なし)"
+    },
+    {
+     "who": "gul",
+     "text": "あの木は、あの頃から、あそこにあったかしら。"
+    },
+    {
+     "who": "neslin",
+     "text": "分かりません。でも、今日も、揺れています。"
+    },
+    {
+     "who": "gul",
+     "text": "揺れるのは、生きているからよ。石は、揺れない。だから、私が揺れるの。"
+    },
+    {
+     "who": "luna6",
+     "text": "老婆は、ゆっくり座り、目を閉じました。木々は、揺れつづけます。",
+     "dir": "暗転。最後まで、木々の音だけ"
+    },
+    {
+     "who": "luna6",
+     "text": "今夜は、ここまで。休んでもかまいません。続きは、また今度。"
+    }
+   ]
+  }
+ ],
+ "guards": [
+  "original: no scene, line, character or plot of any work is reproduced",
+  "the livelihood of the women is off stage: no sexual act, no violence",
+  "nurses comfort; no treatment, diagnosis or advice is given",
+  "the meeting at the grave is labelled as imagination",
+  "no real person, author or group is portrayed",
+  "a rest is offered at the end"
+ ]
+}
