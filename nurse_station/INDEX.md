@@ -19,6 +19,9 @@
 - `deck/insertion_plan.py`: その検査
 - `play/cyber_venice_world.json`: サイバー・ヴェネチアの世界観(連想を形として、ギルガメッシュの骨格、宅録選手)
 - `deck/cyber_world.py`: その検査
+- `play/travel_log.json`: 400光年の航海日誌(暦を天気の計器に)
+- `deck/travel_log.py`: その検査
+- `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物(未連携・未確認)
 - `play/lounge_trip.json`: ルナ6のラウンジ話(音楽API・旅行の枠は設計のみ)
@@ -33,7 +36,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張28・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張33・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

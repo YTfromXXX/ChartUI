@@ -75,6 +75,12 @@ def check(p):
             raise DeckError("click %d: unknown mini game" % n)
         if n % 10 == 0 and not it.get("rest_offer"):
             raise DeckError("click %d: a rest offer at every 10th click" % n)
+        if it.get("staging"):
+            st = p["styles"].get(it["staging"]["style"])
+            if not st or not any("点滅・ちらつきなし" in r for r in st["rules"]) or not any("(創作)" in r for r in st["rules"]):
+                raise DeckError("click %d: staging needs a known, flash-free style that labels rumours as fiction" % n)
+            if "うわさ" in (it["text"] or "") and "(創作)" not in it["text"]:
+                raise DeckError("click %d: a rumour line is labelled (創作)" % n)
         if it.get("weather") and not ("デモ" in (it["text"] or "") or "DEMO" in (it.get("note") or "")):
             raise DeckError("click %d: a weather scene must show DEMO" % n)
     blob = json.dumps(p, ensure_ascii=False)
@@ -112,6 +118,8 @@ def _rows(p, chapter):
             screen.append("動き: %s(%dms、%s)" % (it["animation"], a["durationMs"], a["description"]))
         if it.get("game"):
             screen.append("札あそび: " + it["game"])
+        if it.get("staging"):
+            screen.append("演出(%s): %s" % (it["staging"]["style"], "、".join(it["staging"]["elements"])))
         if it.get("weather"):
             screen.append("天気(DEMO表示)")
         if it.get("note"):

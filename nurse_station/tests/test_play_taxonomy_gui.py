@@ -161,7 +161,7 @@ def test_console_in_a_real_browser():
     o = json.loads(r.stdout)
     assert o["errors"] == [] and o["foreign"] == [] and o["injected"] == 0
     assert (o["sideStart"], o["sideBlue"], o["sideRed"]) == ("#D7263D", "#2E6BE6", "#D7263D") and o["bg"] == o["bgAfter"] == "#E6FAFF"
-    assert o["header"] == "知識旅行 — 医者と批評家" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
+    assert o["sideTitle"] == o["header"] == "知識旅行 — 医者と批評家" and o["sideTitle2"] == o["header2"] == "知識旅行 — 星の旅" and o["header2"] == "知識旅行 — 星の旅" and o["header3"] == o["header2"] and "使えません" in o["err"]
     assert (o["channel0"], o["channelEnd"]) == ("14", "15") and "15" in o["handover"] and o["depts"] == 7 and o["taxRows"] == 8 and o["svgs"] == 4
 
 

@@ -45,7 +45,7 @@ def test_full_flow(tmp_path):
     run("verify", "--bundle", b, ok=False)                           # edit breaks it
 
     st = str(tmp_path / "st.json")
-    run("handover-make", "--role", "frame", "--old-pub", pa, "--new-pub", pb, "--note", "n", "--out", st, ok=True)
+    run("handover-make", "--role", "frame", "--old-pub=" + pa, "--new-pub=" + pb, "--note", "n", "--out", st, ok=True)      # the equals form: a base64url key may start with "-"
     run("handover-verify", "--statement", st, ok=False)
     run("handover-sign", "--statement", st, "--key", k1, ok=True)
     run("handover-verify", "--statement", st, ok=False)              # only the outgoing holder
@@ -56,3 +56,10 @@ def test_full_flow(tmp_path):
     s["note"] = "changed"
     json.dump(s, open(st, "w"))
     run("handover-verify", "--statement", st, ok=False)
+
+
+def test_a_public_key_starting_with_a_dash_works_in_the_equals_form(tmp_path):
+    st = str(tmp_path / "st.json")
+    run("handover-make", "--role", "frame", "--old-pub=-AAAA", "--new-pub=-BBBB", "--note", "n", "--out", st, ok=True)
+    assert json.load(open(st))["from"] == "-AAAA"
+    assert run("handover-make", "--role", "frame", "--old-pub", "-AAAA", "--new-pub", "-BBBB", "--out", str(tmp_path / "x.json"), ok=False)     # the spaced form is ambiguous and is refused

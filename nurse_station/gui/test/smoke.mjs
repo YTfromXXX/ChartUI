@@ -12,7 +12,7 @@ p.on("request", (r) => { if (!r.url().startsWith(base) && !r.url().startsWith("d
 await p.goto(base, { waitUntil: "networkidle" });
 const v = (name) => p.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
 out.sideStart = await v("--side-base"); out.bg = await v("--bg");
-out.header = await p.innerText("#titleCall");
+out.header = await p.innerText("#titleCall"); out.sideTitle = await p.innerText("#sideTitle");
 out.depts = await p.locator("#depts li").count();
 out.taxRows = await p.locator("#taxBody tr").count();
 out.svgs = await p.locator("svg[role=img]").count();
@@ -21,7 +21,7 @@ await p.click("#gemRed"); out.sideRed = await v("--side-base");
 out.channel0 = await p.innerText("#channelNo");
 for (let i = 0; i < 6; i++) await p.click("#next");
 out.channelEnd = await p.innerText("#channelNo"); out.handover = await p.innerText("#handover");
-await p.fill("#titleIn", "星の旅"); out.header2 = await p.innerText("#titleCall");
+await p.fill("#titleIn", "星の旅"); out.header2 = await p.innerText("#titleCall"); out.sideTitle2 = await p.innerText("#sideTitle");
 await p.fill("#titleIn", "<img src=x onerror=alert(1)>"); out.err = await p.innerText("#titleErr"); out.header3 = await p.innerText("#titleCall");
 out.injected = await p.locator("img").count();
 out.sideText = await p.innerText("#side");

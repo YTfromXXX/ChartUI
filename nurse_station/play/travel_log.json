@@ -1,0 +1,278 @@
+{
+ "format": "travel-log/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL 400-light-year travelogue narrated by Luna-6: the 200 clicks are the route (2 light-years per click, 25 clicks and 50 light-years per chapter). Calendars are the 'weather instrument': each leg reads a date through a calendar, labelled DEMO. This is not a weather forecast, not a navigation aid and not for use while driving; the route shows pace and order only (never right or wrong); the Islamic calendar is the tabular approximation; the Japanese and Hebrew calendars are not implemented. No real person speaks.",
+ "scale": {
+  "total_ly": 400,
+  "clicks": 200,
+  "ly_per_click": 2
+ },
+ "hud": {
+  "states": [
+   "on_course",
+   "resting",
+   "paused"
+  ],
+  "not_for_driving": true,
+  "label": "DEMO",
+  "stop": "休む"
+ },
+ "instruments": {
+  "gregorian": true,
+  "julian": true,
+  "coptic": true,
+  "islamic_tabular": true,
+  "gregorian+coptic": true,
+  "japanese": false,
+  "hebrew": false
+ },
+ "legs": [
+  {
+   "id": "leg1",
+   "chapter": "ch1",
+   "clicks": [
+    1,
+    25
+   ],
+   "ly": [
+    0,
+    50
+   ],
+   "port": "ヴェネツィア(札の路地)",
+   "instrument": "gregorian",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    1,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Koiak月23日)、イスラム暦(表計算)1448年(Rajab月22日)。",
+   "log": [
+    "航海日誌・0光年。札の路地から、出港します。",
+    "2光年ごとに、一枚、札をめくります。",
+    "ここは基準の暦、グレゴリオ暦の空です。"
+   ],
+   "claims": [
+    "c_pacioli"
+   ],
+   "status": "written"
+  },
+  {
+   "id": "leg2",
+   "chapter": "ch2",
+   "clicks": [
+    26,
+    50
+   ],
+   "ly": [
+    50,
+    100
+   ],
+   "port": "バーゼル(印刷所)",
+   "instrument": "julian",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    2,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Tobi月24日)、イスラム暦(表計算)1448年(Sha'ban月23日)。",
+   "log": [
+    "50光年。木版が、紙に刷られていく港です。",
+    "ユリウス暦は、13日おくれの空でした。",
+    "刷った札の出どころを、台帳に書き留めます。"
+   ],
+   "claims": [
+    "c_venice_solitaire_link"
+   ],
+   "status": "written"
+  },
+  {
+   "id": "leg3",
+   "chapter": "ch3",
+   "clicks": [
+    51,
+    75
+   ],
+   "ly": [
+    100,
+    150
+   ],
+   "port": "ヴェネツィア(工房)",
+   "instrument": "julian",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    3,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Meshir月22日)、イスラム暦(表計算)1448年(Ramadan月22日)。",
+   "log": [
+    "100光年。筆が手から手へ渡る、工房の港です。",
+    "分業の航路は速く、責任の置き場が見えにくい。",
+    "名前をいくつ刻むか、札に問いを置きます。"
+   ],
+   "claims": [
+    "c_bellini_teacher"
+   ],
+   "status": "written"
+  },
+  {
+   "id": "leg4",
+   "chapter": "ch4",
+   "clicks": [
+    76,
+    100
+   ],
+   "ly": [
+    150,
+    200
+   ],
+   "port": "アレクサンドリア",
+   "instrument": "coptic",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    4,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Paremhat月23日)、イスラム暦(表計算)1448年(Shawwal月23日)。",
+   "log": [
+    "150光年。獅子と猫のいる、海の向こうの街です。",
+    "殉教者紀元の暦は、284年8月29日から数えます。",
+    "星へ行く道に、近道はありません。"
+   ],
+   "claims": [
+    "c_diocletian_era",
+    "c_mark_relics"
+   ],
+   "status": "written"
+  },
+  {
+   "id": "leg5",
+   "chapter": "ch5",
+   "clicks": [
+    101,
+    125
+   ],
+   "ly": [
+    200,
+    250
+   ],
+   "port": "サイバー・ヴェネチア(水上の映画館)",
+   "instrument": "gregorian+coptic",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    5,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Paremoude月23日)、イスラム暦(表計算)1448年(Dhu al-Qa'dah月24日)。",
+   "log": [
+    "200光年。水の上の映画館に、二枚の札が並びます。",
+    "グレゴリオ暦とコプト暦を、並べて空を読みます。",
+    "道なり。休憩所は、次の25クリック先です。"
+   ],
+   "claims": [
+    "c_diocletian_era"
+   ],
+   "status": "written"
+  },
+  {
+   "id": "leg6",
+   "chapter": "ch6",
+   "clicks": [
+    126,
+    150
+   ],
+   "ly": [
+    250,
+    300
+   ],
+   "port": "イスタンブール(予定)",
+   "instrument": "islamic_tabular",
+   "unimplemented": [],
+   "example_date": [
+    2027,
+    6,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Pashons月24日)、イスラム暦(表計算)1448年(Dhu al-Hijjah月25日)。",
+   "log": [
+    "250光年(予定)。東と西を結ぶ、海峡の港です。",
+    "イスラム暦は、月の満ち欠けで数える空です(表計算)。",
+    "この港の記録は、まだ未調査です。"
+   ],
+   "claims": [
+    "c_constantinople_istanbul",
+    "c_horses_of_st_mark"
+   ],
+   "status": "outline"
+  },
+  {
+   "id": "leg7",
+   "chapter": "ch7",
+   "clicks": [
+    151,
+    175
+   ],
+   "ly": [
+    300,
+    350
+   ],
+   "port": "江戸・紀伊(予定)",
+   "instrument": "japanese",
+   "unimplemented": [
+    "和暦"
+   ],
+   "example_date": [
+    2027,
+    7,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Paoni月24日)、イスラム暦(表計算)1449年(Muharram月26日)。",
+   "log": [
+    "300光年(予定)。同意を問う、静かな港です。",
+    "和暦の空は、まだ読み取れません(未実装)。",
+    "宅録選手の場面へ向かいます。"
+   ],
+   "claims": [
+    "c_hanaoka_anesthesia"
+   ],
+   "status": "outline"
+  },
+  {
+   "id": "leg8",
+   "chapter": "ch8",
+   "clicks": [
+    176,
+    200
+   ],
+   "ly": [
+    350,
+    400
+   ],
+   "port": "エルサレム・ユダ(予定)",
+   "instrument": "hebrew",
+   "unimplemented": [
+    "ヘブライ暦"
+   ],
+   "example_date": [
+    2027,
+    8,
+    1
+   ],
+   "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Epip月25日)、イスラム暦(表計算)1449年(Safar月27日)。",
+   "log": [
+    "350光年(予定)。壁と記録の港です。",
+    "ヘブライ暦の空は、まだ読み取れません(未実装)。",
+    "400光年。台帳の壁に、確かめた札を並べて終えます。"
+   ],
+   "claims": [
+    "c_judah",
+    "c_aaron_rod"
+   ],
+   "status": "outline"
+  }
+ ]
+}

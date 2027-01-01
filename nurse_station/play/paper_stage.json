@@ -342,6 +342,31 @@
    "text": "Mark's traditional features and the absence of an authentic likeness (unresearched).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_diocletian_era": {
+   "text": "The Era of Diocletian and the Coptic calendar's starting point (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_blue_portrait_gap": {
+   "text": "No blue-skinned Diocletian portrait found; nearby facts reported; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_judah": {
+   "text": "The Kingdom of Judah, its end in 587 or 586 BCE (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_horses_of_st_mark": {
+   "text": "The horses of St Mark: Constantinople 1204 to Venice (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_constantinople_istanbul": {
+   "text": "Constantinople and Istanbul (unresearched).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

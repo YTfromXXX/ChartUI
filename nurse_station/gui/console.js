@@ -18,7 +18,7 @@ let sideGem = PLAY.setting.sideMenuGem;
 
 function applyTheme() { const t = theme(sideGem); for (const [k, v] of Object.entries(t)) document.documentElement.style.setProperty(k, v); $("sideGem").textContent = sideGem; }
 
-function renderHeader() { $("titleCall").textContent = renderTitleCall(PLAY.title.template, title); }
+function renderHeader() { const t = renderTitleCall(PLAY.title.template, title); $("titleCall").textContent = t; $("sideTitle").textContent = t; }
 
 function renderSide() {
   const box = $("sideFairy"); box.replaceChildren(fairy({ gem: sideGem }, "side-menu fairy, " + sideGem));

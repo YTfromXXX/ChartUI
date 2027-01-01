@@ -354,6 +354,70 @@
    "kind": "search-summary",
    "opened": false,
    "note": "placeholder: the 'stub-fingered' tradition and the iconography of the lion are general knowledge, unsearched"
+  },
+  {
+   "id": "S45",
+   "title": "Era of the Martyrs (encyclopedia article)",
+   "url": "https://www.Wikipedia.com/wiki/Anno_Martyrum",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the era counts from Diocletian's accession; year 1 began on Thout 1 (29 August 284); the Coptic Church has used it from the 5th century."
+  },
+  {
+   "id": "S46",
+   "title": "Egyptian Blue in Romano-Egyptian mummy portraits (Getty)",
+   "url": "https://www.getty.edu/publications/mummyportraits/part-one/5/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the blue pigment is used mostly in backgrounds and to model faces."
+  },
+  {
+   "id": "S47",
+   "title": "The symbolism and iconography in Diocletian's portraits and statues",
+   "url": "https://historyrise.com/article/the-symbolism-and-iconography-in-diocletians-portraits-and-statues/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: official portraits were idealized; a Byzantine writer's description of Diocletian uses a word that may mean gray-blue, ambiguous as to skin or eyes."
+  },
+  {
+   "id": "S48",
+   "title": "Kingdom of Judah (encyclopedia article)",
+   "url": "https://Www.wikipedia.org/wiki/Ancient_Judah",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a southern kingdom after the split (dated c. 922 or c. 930 BCE in different sources) until Babylon's capture of Jerusalem in 587 or 586 BCE."
+  },
+  {
+   "id": "S49",
+   "title": "Destruction of Jerusalem and Babylonian Exile (Boston University)",
+   "url": "https://www.bu.edu/mzank/Jerusalem/cp/exile.htm",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the fall is dated 587 or 586 BCE by different historians; many people were taken to Babylon."
+  },
+  {
+   "id": "S50",
+   "title": "Horses of Saint Mark (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Horses_of_Saint_Mark",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: looted from Constantinople in 1204 by Venetian forces (Doge Enrico Dandolo), set on St Mark's Basilica, taken by Napoleon, returned, moved inside in the 1980s; origin (Roman or Greek) is unclear."
+  },
+  {
+   "id": "S51",
+   "title": "No search result for Constantinople and Istanbul (330 to 1453), 2027-01-01",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "summaries only: the search covered the horses but nothing on Constantinople's founding, Hagia Sophia or the 1453 Ottoman conquest"
+  },
+  {
+   "id": "S52",
+   "title": "No source found for a blue-skinned Diocletian portrait, 2027-01-01",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "summaries only: no source describes a blue-skinned portrait of Diocletian or any Anno Martyrum depiction with blue skin"
   }
  ],
  "claims": [
@@ -686,7 +750,65 @@
     "S44"
    ],
    "caveat": "not researched; the 'stub-fingered' detail must be opened before any use beyond a labelled hearsay line"
+  },
+  {
+   "id": "C29",
+   "scope": "GENERAL",
+   "stageClaim": "c_diocletian_era",
+   "text": "The Era of Diocletian (Era of the Martyrs) counts years from Diocletian's accession; its first day was Thout 1 (29 August 284 Julian); the Coptic Church has used it since about the 5th century, and the Coptic calendar starts its count from the same point.",
+   "status": "reported",
+   "sources": [
+    "S45"
+   ],
+   "caveat": "one unopened page; conversions differ by a year depending on how the year is counted"
+  },
+  {
+   "id": "C30",
+   "scope": "GENERAL",
+   "stageClaim": "c_blue_portrait_gap",
+   "text": "No source was found for a blue-skinned portrait of Diocletian. Nearby facts: a Byzantine description of him uses a word that may mean gray-blue (skin or eyes unclear), and Egyptian blue was used in Roman-era Egyptian portraits mainly for backgrounds and face modelling.",
+   "status": "search-gap",
+   "sources": [
+    "S52",
+    "S46",
+    "S47"
+   ],
+   "caveat": "a gap in one round of searching; the origin of the owner's 'blue skin' idea is unknown (a misreading of the description and the Egyptian-blue convention are guesses, not findings)"
+  },
+  {
+   "id": "C31",
+   "scope": "GENERAL",
+   "stageClaim": "c_judah",
+   "text": "The Kingdom of Judah lasted from the split of the Hebrew kingdom (dated c. 922 or c. 930 BCE) until Babylon took Jerusalem in 587 or 586 BCE; many people were taken to Babylon; King Josiah's reform was not covered by the results.",
+   "status": "reported",
+   "sources": [
+    "S48",
+    "S49"
+   ],
+   "caveat": "unopened; the start and the fall are dated differently by different sources"
+  },
+  {
+   "id": "C32",
+   "scope": "GENERAL",
+   "stageClaim": "c_horses_of_st_mark",
+   "text": "The bronze horses on St Mark's Basilica were taken from Constantinople by Venetian forces in 1204 (Doge Enrico Dandolo), later taken by Napoleon and returned, and moved inside in the 1980s (replicas outside); their origin is unclear.",
+   "status": "reported",
+   "sources": [
+    "S50"
+   ],
+   "caveat": "one unopened page; the installation date varies (1254 or early 13th century)"
+  },
+  {
+   "id": "C33",
+   "scope": "GENERAL",
+   "stageClaim": "c_constantinople_istanbul",
+   "text": "Constantinople (dedicated in 330, fell to the Ottomans in 1453, now Istanbul) was the Byzantine capital: general knowledge, not in the results.",
+   "status": "unverified",
+   "sources": [
+    "S51"
+   ],
+   "caveat": "not researched; do not state any date in a caption beyond a labelled hearsay line"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched)."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched)."
 }

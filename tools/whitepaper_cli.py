@@ -11,6 +11,7 @@ Runs on the signer's own machine. A private key lives only in a file you create 
           self-asserted note stored next to the key id (not signed, proves nothing about who holds the key)
   verify  --bundle paper.bundle.json [--min 2]       exit 0 only if >= min distinct valid signers
   handover-make   --role R --old-pub B64 --new-pub B64 [--note N] --out st.json
+                  (a base64url key can start with '-': write --old-pub=B64 and --new-pub=B64 with an equals sign)
   handover-sign   --statement st.json --key my.sigkey     signs as the old or the new holder (by matching key)
   handover-verify --statement st.json                     exit 0 only if BOTH holders signed this exact statement
 """

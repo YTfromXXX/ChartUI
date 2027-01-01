@@ -130,5 +130,51 @@
     ]
    }
   ]
+ },
+ "learned": {
+  "how": "the character's knowledge sheet for the story; nothing is trained, uploaded or sent to any model",
+  "items": [
+   {
+    "id": "diocletian_era",
+    "topic": "ディオクレティアヌス紀元(殉教者紀元)とコプト暦の起点",
+    "claims": [
+     "c_diocletian_era"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "blue_portrait_gap",
+    "topic": "青い肌の肖像画: 見つからなかった。近い事実(灰青色と取れる記述、エジプシャン・ブルーの使い方)だけを知っている",
+    "claims": [
+     "c_blue_portrait_gap"
+    ],
+    "status": "search-gap"
+   },
+   {
+    "id": "judah",
+    "topic": "ユダ王国と、前587/586年のエルサレム陥落(年代は出典で違う)",
+    "claims": [
+     "c_judah"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "horses",
+    "topic": "聖マルコ大聖堂の馬の像: コンスタンティノープルから(1204年)",
+    "claims": [
+     "c_horses_of_st_mark"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "istanbul",
+    "topic": "イスタンブール(コンスタンティノープル): 未調査",
+    "claims": [
+     "c_constantinople_istanbul"
+    ],
+    "status": "unverified"
+   }
+  ],
+  "rule": "every item is reported, a gap, or unverified; none is verified; the owner's blue-skinned portrait is not affirmed"
  }
 }

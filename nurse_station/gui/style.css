@@ -62,3 +62,5 @@ body.sf #lounge { background: linear-gradient(135deg, rgba(23,63,148,.08), rgba(
 .choiceBox button { flex: 1 1 0; }
 .comments textarea { width: 100%; max-width: 520px; }
 .comments ul { font-size: 13px; }
+
+.sideTitle { font-family: Georgia, "Times New Roman", serif; font-size: 15px; letter-spacing: .04em; margin: 8px 0 4px; padding: 6px 8px; border-left: 3px solid #fff; background: rgba(255,255,255,.14); border-radius: 0 8px 8px 0; word-break: break-all; }
