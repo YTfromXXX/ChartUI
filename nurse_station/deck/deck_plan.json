@@ -5,7 +5,7 @@
   "ja": "ソリティア・コード 200",
   "en": "SOLITAIRE CODE 200"
  },
- "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) 3 (the workshop chain) and 4 (the friar and four cats, the long conversation at the midpoint) are written out; chapters 5-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) 3 (the workshop chain) 4 (the friar and four cats, the long conversation at the midpoint) and 5 (the meeting of 紅 and 碧 in the cyber-Venice cinema mood) are written out; chapters 6-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
  "deck": {
   "aspect": "16:9",
   "clicks": 200,
@@ -94,6 +94,18 @@
    "description": "星がゆっくり昇る",
    "reducedMotion": "cut",
    "flashes": 0
+  },
+  "dusk_light": {
+   "durationMs": 800,
+   "description": "光が琥珀から青へゆっくり変わる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "two_cards_meet": {
+   "durationMs": 800,
+   "description": "赤い札と青い札が寄り、端が触れて止まる",
+   "reducedMotion": "cut",
+   "flashes": 0
   }
  },
  "images": {
@@ -168,6 +180,18 @@
   "ch4_end": {
    "source": "code_drawn",
    "description": "休憩所の札(前半の終わり)"
+  },
+  "ch5_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "seaside_cinema": {
+   "source": "code_drawn",
+   "description": "桟橋の先の小さなスクリーンと夕暮れの海(雰囲気だけ。人物・文字なし。実在の作品の場面ではない)"
+  },
+  "ch5_end": {
+   "source": "code_drawn",
+   "description": "赤い札と青い札が並ぶ休憩所の札"
   }
  },
  "mini_games": {
@@ -225,24 +249,7 @@
    "act": "ten",
    "title": "紅との出会い",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "pair_chat",
-     "narration"
-    ],
-    "board": null,
-    "inputs": [
-     "choice",
-     "click"
-    ],
-    "animations": [
-     "two_cards_meet"
-    ],
-    "image_only": [
-     "red_blue_cards"
-    ]
-   }
+   "detail": "detailed"
   },
   {
    "id": "ch6",
@@ -1680,6 +1687,325 @@
    "image": "ch4_end",
    "rest_offer": true,
    "note": "休憩所の札。前半の終わり"
+  }
+ ],
+ "chapter5": [
+  {
+   "n": 101,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch5_title",
+   "note": "章の題だけの札「第5章 紅との出会い」"
+  },
+  {
+   "n": 102,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "第5章です。水の上に、小さな映画館が浮かぶ、夕暮れ。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 103,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "seaside_cinema",
+   "note": "桟橋の先の小さなスクリーン。夕暮れの海。雰囲気だけで、人物・文字なし"
+  },
+  {
+   "n": 104,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "サイバー・ヴェネチアの水路は、回線。灯りは、見ている人の数です。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 105,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "dusk_light",
+   "note": "光が、琥珀から青へ、ゆっくり変わる。点滅なし"
+  },
+  {
+   "n": 106,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "誰もいない客席に、赤い札が、一枚だけ置かれていました。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 107,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "その席は、私が取っておいたの。……あなたが、碧ね。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 108,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "はい。……紅さん、ですよね。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 109,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "名前を呼べる人と会うのは、久しぶり。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 110,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "二人は、まだ、目を合わせません。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 111,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "二人の話を、どの距離で聞きますか。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "choice",
+    "what": "3つから1つ(同じ形・事前選択なし)。語りの間の取り方にだけ使う",
+    "options": [
+     {
+      "id": "near",
+      "label": "そばで聞く"
+     },
+     {
+      "id": "far",
+      "label": "少し離れて聞く"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー(曲の雰囲気を決める人)、ルナ6がナビゲーター"
+  },
+  {
+   "n": 112,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "私は、掘った側の家の親戚の娘です。何も知らずに、育ちました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 113,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "母の眠る場所が、知るために開かれた。そう想像する夜があるの。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 114,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "責めたいのは、人ではなくて、聞かれなかったことなの。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 115,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "札を二枚めくって、二人の言葉を、組み合わせましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "札を2枚クリック(時間制限・点数・失敗の表示なし)"
+   },
+   "game": "pairs_match",
+   "pairs": [
+    [
+     "聞かれなかったこと",
+     "出どころ"
+    ],
+    [
+     "知らなかったこと",
+     "空白"
+    ]
+   ]
+  },
+  {
+   "n": 116,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "知らなかったことは、償いを免れる理由に、なるのでしょうか。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 117,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "わからない。でも、あなたを責める札は、ここには置かないわ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 118,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "two_cards_meet",
+   "note": "赤い札と青い札が、ゆっくり寄り、端が触れて止まる。点滅なし"
+  },
+  {
+   "n": 119,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "答えは出しません。二枚の札を、並べて置きます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 120,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】ある江戸の外科医の話を、後の章で聞きます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_hanaoka_anesthesia"
+   ],
+   "rest_offer": true
+  },
+  {
+   "n": 121,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "痛みを取る薬のために、誰の体を使ったのか。それも、聞いてみたいの。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 122,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "その話も、一緒に、聞かせてください。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 123,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "あなたが、聞かれなかったことは、ありますか。書かなくて大丈夫です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ。入力も保存もなし。クリックで次へ"
+   }
+  },
+  {
+   "n": 124,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次の章では、客人が、体を見る流儀を、見せてくれます。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 125,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch5_end",
+   "rest_offer": true,
+   "note": "赤い札と青い札が並ぶ。休憩所の札"
   }
  ]
 }

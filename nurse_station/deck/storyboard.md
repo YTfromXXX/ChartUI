@@ -1,4 +1,4 @@
-# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5〜8章の骨子
+# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6〜8章の骨子
 
 生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。
 
@@ -122,11 +122,40 @@
 | 99 | narration | スノウ(架空の白猫) | 星の札は進む札。吊るされた男は、待つ札ね。 | 背景: lagoon_night | クリックで次へ |
 | 100 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch4_end<br>休憩所の札。前半の終わり<br>休む案内を出す | クリックで次へ |
 
-## 第5〜8章の骨子(各25クリック)
+## 第5章 紅との出会い
+
+| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |
+|---|---|---|---|---|---|
+| 101 | image_only | (話者なし) | (なし) | 背景: lagoon_night<br>画像のみ: ch5_title<br>章の題だけの札「第5章 紅との出会い」 | クリックで次へ |
+| 102 | narration | ルナ6(語り・ナビゲーター) | 第5章です。水の上に、小さな映画館が浮かぶ、夕暮れ。 | 背景: lagoon_night | クリックで次へ |
+| 103 | image_only | (話者なし) | (なし) | 背景: lagoon_night<br>画像のみ: seaside_cinema<br>桟橋の先の小さなスクリーン。夕暮れの海。雰囲気だけで、人物・文字なし | クリックで次へ |
+| 104 | narration | ルナ6(語り・ナビゲーター) | サイバー・ヴェネチアの水路は、回線。灯りは、見ている人の数です。 | 背景: lagoon_night | クリックで次へ |
+| 105 | animation | (話者なし) | (なし) | 背景: lagoon_night<br>動き: dusk_light(800ms、光が琥珀から青へゆっくり変わる)<br>光が、琥珀から青へ、ゆっくり変わる。点滅なし | クリックで次へ |
+| 106 | narration | 碧(gemBlue) | 誰もいない客席に、赤い札が、一枚だけ置かれていました。 | 背景: lagoon_night | クリックで次へ |
+| 107 | narration | 紅(gemRed) | その席は、私が取っておいたの。……あなたが、碧ね。 | 背景: lagoon_night | クリックで次へ |
+| 108 | narration | 碧(gemBlue) | はい。……紅さん、ですよね。 | 背景: lagoon_night | クリックで次へ |
+| 109 | narration | 紅(gemRed) | 名前を呼べる人と会うのは、久しぶり。 | 背景: lagoon_night | クリックで次へ |
+| 110 | narration | ルナ6(語り・ナビゲーター) | 二人は、まだ、目を合わせません。 | 背景: lagoon_night<br>休む案内を出す | クリックで次へ |
+| 111 | pair_chat | ルナ6(語り・ナビゲーター) | 二人の話を、どの距離で聞きますか。 | 背景: lagoon_night | 3つから1つ(同じ形・事前選択なし)。語りの間の取り方にだけ使う: そばで聞く / 少し離れて聞く / 休む |
+| 112 | narration | 碧(gemBlue) | 私は、掘った側の家の親戚の娘です。何も知らずに、育ちました。 | 背景: archive_hall | クリックで次へ |
+| 113 | narration | 紅(gemRed) | 母の眠る場所が、知るために開かれた。そう想像する夜があるの。 | 背景: archive_hall | クリックで次へ |
+| 114 | narration | 紅(gemRed) | 責めたいのは、人ではなくて、聞かれなかったことなの。 | 背景: archive_hall | クリックで次へ |
+| 115 | board | ルナ6(語り・ナビゲーター) | 札を二枚めくって、二人の言葉を、組み合わせましょう。 | 背景: card_table<br>札あそび: pairs_match | 札を2枚クリック(時間制限・点数・失敗の表示なし) |
+| 116 | narration | 碧(gemBlue) | 知らなかったことは、償いを免れる理由に、なるのでしょうか。 | 背景: card_table | クリックで次へ |
+| 117 | narration | 紅(gemRed) | わからない。でも、あなたを責める札は、ここには置かないわ。 | 背景: card_table | クリックで次へ |
+| 118 | animation | (話者なし) | (なし) | 背景: card_table<br>動き: two_cards_meet(800ms、赤い札と青い札が寄り、端が触れて止まる)<br>赤い札と青い札が、ゆっくり寄り、端が触れて止まる。点滅なし | クリックで次へ |
+| 119 | narration | ルナ6(語り・ナビゲーター) | 答えは出しません。二枚の札を、並べて置きます。 | 背景: card_table | クリックで次へ |
+| 120 | narration | ルナ6(語り・ナビゲーター) | 【報告あり・未確認】ある江戸の外科医の話を、後の章で聞きます。 | 背景: card_table<br>休む案内を出す | クリックで次へ |
+| 121 | narration | 紅(gemRed) | 痛みを取る薬のために、誰の体を使ったのか。それも、聞いてみたいの。 | 背景: card_table | クリックで次へ |
+| 122 | narration | 碧(gemBlue) | その話も、一緒に、聞かせてください。 | 背景: card_table | クリックで次へ |
+| 123 | input | ルナ6(語り・ナビゲーター) | あなたが、聞かれなかったことは、ありますか。書かなくて大丈夫です。 | 背景: card_table | 考えるだけ。入力も保存もなし。クリックで次へ |
+| 124 | narration | ルナ6(語り・ナビゲーター) | 次の章では、客人が、体を見る流儀を、見せてくれます。 | 背景: archive_hall | クリックで次へ |
+| 125 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch5_end<br>赤い札と青い札が並ぶ。休憩所の札<br>休む案内を出す | クリックで次へ |
+
+## 第6〜8章の骨子(各25クリック)
 
 | 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |
 |---|---|---|---|---|---|---|---|---|
-| ch5 | avatar | ten | 紅との出会い | pair_chat, narration | - | choice, click | two_cards_meet | red_blue_cards |
 | ch6 | story | ten | 客人の比較: 体を見る流儀 | narration, board | pairs_match: 見方と枠組みを組み合わせる(効果の主張なし) | click, board_click, memo | frame_overlay | two_frames |
 | ch7 | care | ketsu | いたわり: 休むことを選ぶ | pair_chat, narration | - | choice, reflect | lamp_dim | night_window |
 | ch8 | rest | ketsu | 札を並べる: 今夜はここまで | board, narration, image_only | solitaire_lay: 出どころの分かる札だけ並べて終える | board_click, click | cards_settle | lagoon_dawn |
@@ -160,6 +189,8 @@
 - `print_run`: 同じ札が十枚、静かに積み重なる(800ms)
 - `lineage_lines`: 師から弟子へ細い線が枝分かれして伸びる(800ms)
 - `star_rise`: 星がゆっくり昇る(800ms)
+- `dusk_light`: 光が琥珀から青へゆっくり変わる(800ms)
+- `two_cards_meet`: 赤い札と青い札が寄り、端が触れて止まる(800ms)
 
 ## 札あそび
 

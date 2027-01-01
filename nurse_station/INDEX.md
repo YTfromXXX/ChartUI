@@ -5,7 +5,7 @@
 ## 読む順番
 1. `README.md`: 全体の説明
 2. `docs/paper_stage_framework.md`: 論文ステージ(起承転結・背景・主張の確認状況)
-3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う、第3章 工房の分業、第4章 札遊び)
+3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う、第3章 工房の分業、第4章 札遊び、第5章 紅との出会い)
 4. `docs/research_notes_and_discussion.md`: 調査メモ(名前と出典の状況)、ルート表示と天気、議論の材料
 5. `solitaire200/HANDOFF.md`: Mac や次の作業場所への引き継ぎ
 
