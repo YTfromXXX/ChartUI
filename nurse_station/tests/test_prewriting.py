@@ -74,9 +74,9 @@ def test_memo_has_a_real_snapshot_the_open_decisions_and_hints_and_is_not_a_diag
     s.answer("q18", "4回に分ける")
     memo = s.memo()
     snap = pw.status_snapshot()
-    assert snap["chapters_written"] == ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7"] and snap["clicks_written"] == 175 and snap["clicks_total"] == 200 and snap["chapters_outlined"] == ["ch8"]
+    assert snap["chapters_written"] == ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch7", "ch8"] and snap["clicks_written"] == 200 and snap["clicks_total"] == 200 and snap["chapters_outlined"] == []
     assert snap["verified"] == 0 and snap["sources_opened"] == 0 and snap["claims"] > 0 and snap["ch7_title"] == "いたわり: 赤い港の姿"
-    for needle in ("診断でも、助言でも、あなたについての分析でもありません", "書き出し済み: ch1、ch2、ch3、ch4、ch5、ch6、ch7(175 / 200クリック)", "**検証済み0**", "舞台は赤いイスタンブール", "江戸の外科医の話の量: 報告の字幕だけ", "25クリックのまま", "検証済みの主張は、まだ0件", "## 決めていないこと"):
+    for needle in ("診断でも、助言でも、あなたについての分析でもありません", "書き出し済み: ch1、ch2、ch3、ch4、ch5、ch6、ch7、ch8(200 / 200クリック)", "骨子だけ: なし", "**検証済み0**", "舞台は赤いイスタンブール", "江戸の外科医の話の量: 報告の字幕だけ", "25クリックのまま", "検証済みの主張は、まだ0件", "## 決めていないこと"):
         assert needle in memo, needle
     assert "q01 第7章の題「赤い港」は、どの港を指しますか? → 赤いイスタンブール" in memo and "(未回答)" in memo
     for bad in ("あなたは", "傾向", "性格", "病", "診断します"):

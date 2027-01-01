@@ -33,11 +33,8 @@ def check(p):
         raise DeckError("8 sections of clicks summing to 200")
     if [s["act"] for s in secs] != ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]:
         raise DeckError("sections must follow ki, sho, ten, ketsu")
-    if [s["detail"] for s in secs] != ["detailed"] * 7 + ["outline"]:
-        raise DeckError("chapters 1-7 are detailed, 8 is an outline")
-    for s in secs[7:]:
-        if not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
-            raise DeckError("%s: outline needs planned mechanics and known input types" % s["id"])
+    if [s["detail"] for s in secs] != ["detailed"] * 8:
+        raise DeckError("all eight chapters are detailed")
     if [i["n"] for i in p["chapter1"]] != list(range(1, 26)):
         raise DeckError("chapter 1 must be clicks 1..25")
     if [i["n"] for i in p["chapter2"]] != list(range(26, 51)):
@@ -52,7 +49,9 @@ def check(p):
         raise DeckError("chapter 6 must be clicks 126..150")
     if [i["n"] for i in p["chapter7"]] != list(range(151, 176)):
         raise DeckError("chapter 7 must be clicks 151..175")
-    items = p["chapter1"] + p["chapter2"] + p["chapter3"] + p["chapter4"] + p["chapter5"] + p["chapter6"] + p["chapter7"]
+    if [i["n"] for i in p["chapter8"]] != list(range(176, 201)):
+        raise DeckError("chapter 8 must be clicks 176..200")
+    items = p["chapter1"] + p["chapter2"] + p["chapter3"] + p["chapter4"] + p["chapter5"] + p["chapter6"] + p["chapter7"] + p["chapter8"]
     for it in items:
         n = it["n"]
         if it["kind"] not in KINDS or it["speaker"] not in p["characters"] or it["backdrop"] not in BACKDROPS:
@@ -113,6 +112,7 @@ def check(p):
     if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter3"][-1].get("rest_offer") is not True or p["chapter4"][-1].get("rest_offer") is not True or p["chapter5"][-1].get("rest_offer") is not True or p["chapter6"][-1].get("rest_offer") is not True or p["chapter6"][0]["kind"] != "image_only" or p["chapter5"][0]["kind"] != "image_only" or p["chapter4"][0]["kind"] != "image_only" or p["chapter2"][0]["kind"] != "image_only" or p["chapter3"][0]["kind"] != "image_only":
         raise DeckError("each detailed chapter opens with a title card and closes with a rest offer")
     _check_ch7(p)
+    _check_ch8(p)
     h = p["route_hud"]
     if h["weather"]["slot"]["status"] != "not_integrated" or h["weather"]["slot"]["verified"] is not False or h["weather"]["label"] != "DEMO":
         raise DeckError("the weather provider must stay unintegrated and labelled DEMO")
@@ -144,6 +144,47 @@ def _check_ch7(p):
     for w in ("鍵を入力", "キーを入力", "購入", "売る", "買う", "投資", "@"):
         if w in blob:
             raise DeckError("chapter 7 never asks for a key and never trades: " + w)
+
+
+def _check_ch8(p):
+    ch = p["chapter8"]
+    by = {i["n"]: i for i in ch}
+    if ch[0]["kind"] != "image_only" or ch[0]["image"] != "ch8_title" or ch[-1]["kind"] != "image_only" or ch[-1]["image"] != "ch8_end" or ch[-1].get("rest_offer") is not True:
+        raise DeckError("chapter 8 opens with its title card and closes with a rest card")
+    if [i["n"] for i in ch if i.get("rest_offer")] != [180, 190, 200]:
+        raise DeckError("rest offers at 180, 190 and 200")
+    if {i["speaker"] for i in ch} != {"none", "luna6", "blue", "red", "purple"}:
+        raise DeckError("chapter 8 has Luna-6, blue, red and purple")
+    blue = [i["n"] for i in ch if i["speaker"] == "blue"]
+    red = [i["n"] for i in ch if i["speaker"] == "red"]
+    purple = [i["n"] for i in ch if i["speaker"] == "purple"]
+    if len(blue) < 5 or len(red) < 4 or len(purple) < 4 or len(blue) <= max(len(red), len(purple)):
+        raise DeckError("blue's own problem has the most lines; red and purple are supporting")
+    if blue[:2] != [178, 179] or blue[-2:] != [196, 197] or max(blue[:2]) > min(red) or min(blue[-2:]) < max(purple) or not (max(red) < [n for n in blue if n not in (178, 179, 196, 197)][0] < min(purple)):
+        raise DeckError("blue's problem opens the chapter and is answered after both supporting stories")
+    mails = [i for i in ch if i.get("mail")]
+    if [(m["n"], m["mail"]["from"]) for m in mails] != [(181, "red"), (189, "purple")]:
+        raise DeckError("two mail cards, red first and purple second")
+    for m in mails:
+        if m["mail"]["stored"] is not False or not (m["mail"]["to_slot"].startswith("{") and m["mail"]["to_slot"].endswith("}")):
+            raise DeckError("a mail card has an empty slot for the address and stores nothing")
+    # storytelling order for each supporting gem: the mail, then the 'behind the scenes' line, then their own words
+    for first, mail_n, behind_n, who in ((182, 181, 184, "red"), (189, 189, 192, "purple")):
+        own = [i["n"] for i in ch if i["speaker"] == who]
+        if not (mail_n < behind_n < min(x for x in own if x > behind_n)) or "裏側" not in by[behind_n]["text"] or by[behind_n]["speaker"] != "luna6":
+            raise DeckError("%s: the mail first, then the behind-the-scenes line, then her own words" % who)
+    if "表向き" not in by[183]["text"] or "表向き" not in by[191]["text"]:
+        raise DeckError("each supporting gem first gives the outward side of the mail")
+    if by[182]["text"].find("空欄") < 0 or "便りは命令を運ばない" not in by[182]["note"] or "催促: 0回" not in by[181]["note"]:
+        raise DeckError("the mails leave the address blank, carry no command and show the reminder count")
+    if by[198]["input"]["type"] != "choice" or [o["id"] for o in by[198]["input"]["options"]] != ["report", "blank", "rest"] or by[199]["input"]["type"] != "memo":
+        raise DeckError("a three-way choice with rest and an optional memo")
+    blob = " ".join((i["text"] or "") + (i.get("note") or "") for i in ch)
+    for w in ("復讐", "憎", "許さない", "責め", "つけ回", "見張", "診断", "病気", "@", "icloud", "mail.com", "mail.online"):
+        if w in blob:
+            raise DeckError("chapter 8: banned wording: " + w)
+    if "蛇のまま" not in by[197]["text"] or "報告" not in by[197]["text"] or "まだ一枚も刻めていません" not in by[178]["text"]:
+        raise DeckError("blue's problem is the empty wall and the honest 'reported' card")
 
 
 def _rows(p, chapter):
@@ -178,14 +219,10 @@ HEAD = ["", "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画�
 
 def storyboard(p):
     check(p)
-    out = ["# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6章「客人の比較」(126〜150)、第7章「いたわり: 赤い港の姿」(151〜175)、第8章の骨子", "",
+    out = ["# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6章「客人の比較」(126〜150)、第7章「いたわり: 赤い港の姿」(151〜175)、第8章「札を並べる: 今夜はここまで」(176〜200)", "",
            "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。"]
-    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"]), ("## 第3章 工房の分業: 手が連なる", p["chapter3"]), ("## 第4章 札遊び: 修道士と四匹の猫", p["chapter4"]), ("## 第5章 紅との出会い", p["chapter5"]), ("## 第6章 客人の比較: 体を見る流儀", p["chapter6"]), ("## 第7章 いたわり: 赤い港の姿", p["chapter7"])):
+    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"]), ("## 第3章 工房の分業: 手が連なる", p["chapter3"]), ("## 第4章 札遊び: 修道士と四匹の猫", p["chapter4"]), ("## 第5章 紅との出会い", p["chapter5"]), ("## 第6章 客人の比較: 体を見る流儀", p["chapter6"]), ("## 第7章 いたわり: 赤い港の姿", p["chapter7"]), ("## 第8章 札を並べる: 今夜はここまで", p["chapter8"])):
         out += ["", title] + HEAD + _rows(p, chapter)
-    out += ["", "## 第8章の骨子(25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
-    for s in p["sections"][7:]:
-        pl = s["planned"]
-        out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (s["id"], s["canal"], s["act"], s["title"], ", ".join(pl["kinds"]), pl["board"] or "-", ", ".join(pl["inputs"]), ", ".join(pl["animations"]) or "-", ", ".join(pl["image_only"]) or "-"))
     h = p["route_hud"]
     out += ["", "## ルート表示と天気(ドライバー=利用者、ナビゲーター=ルナ6)", "", "- ドライバー: " + h["roles"]["driver"], "- ナビゲーター: " + h["roles"]["navigator"], "- 道のり: " + h["route"]["meaning"],
             "- 表示する状態: " + ", ".join(h["route"]["states"]) + "(正しさや優劣の状態は持たない)", "- 天気の枠: " + h["weather"]["slot"]["named_by_owner"] + "(未連携・未確認)。" + h["weather"]["rule"], "- 安全: " + h["driving_safety"]]

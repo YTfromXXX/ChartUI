@@ -242,6 +242,18 @@
   "ch7_end": {
    "source": "code_drawn",
    "description": "休憩所の札(赤と青の灯りが並ぶ)"
+  },
+  "ch8_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "mail_card": {
+   "source": "code_drawn",
+   "description": "宛先の空欄のある封筒の札(文字なし。宛先は描かない)"
+  },
+  "ch8_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札(赤・青・紫の札が並ぶ。デッキの終わり)"
   }
  },
  "mini_games": {
@@ -348,25 +360,7 @@
    "act": "ketsu",
    "title": "札を並べる: 今夜はここまで",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "board",
-     "narration",
-     "image_only"
-    ],
-    "board": "solitaire_lay: 出どころの分かる札だけ並べて終える",
-    "inputs": [
-     "board_click",
-     "click"
-    ],
-    "animations": [
-     "cards_settle"
-    ],
-    "image_only": [
-     "lagoon_dawn"
-    ]
-   }
+   "detail": "detailed"
   }
  ],
  "chapter1": [
@@ -2821,6 +2815,341 @@
    "api": "luna_hf",
    "note": "休憩所の札。赤と青の灯りが並ぶ",
    "image": "ch7_end",
+   "rest_offer": true
+  }
+ ],
+ "chapter8": [
+  {
+   "n": 176,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "章の題だけの札「第8章 札を並べる: 今夜はここまで」",
+   "image": "ch8_title"
+  },
+  {
+   "n": 177,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "第8章です。今夜は、札を並べて、終わりにします。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "卓に、三色の札の影が並ぶ"
+  },
+  {
+   "n": 178,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "碧です。私の台帳の壁は、まだ一枚も刻めていません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "水色の灯りの下の、空の壁"
+  },
+  {
+   "n": 179,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "確かめたことだけを刻む。そう決めたのは、私自身です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "壁の前の、小さな碧"
+  },
+  {
+   "n": 180,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "ここで、少し休みましょう。続きは、二通の便りの話です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ(入力も保存もしない)"
+   },
+   "note": "休む案内を出す。考えるだけ",
+   "rest_offer": true
+  },
+  {
+   "n": 181,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "宛先の空欄のある封筒の札。末尾に「催促: 0回 (上限3回)」の行。宛先は描かない",
+   "image": "mail_card",
+   "mail": {
+    "from": "red",
+    "to_slot": "{OWNER_ICLOUD}",
+    "stored": false
+   }
+  },
+  {
+   "n": 182,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "紅からの便りが届きました。宛先は空欄のまま、読みます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "便りは命令を運ばない。読むだけ"
+  },
+  {
+   "n": 183,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "便りには、ファブリカの話を書いた。表向きは、それだけ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "便りの文面の影(文字なし)"
+  },
+  {
+   "n": 184,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "ここから先は、便りの裏側。紅が、自分で話します。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "札が裏返り、裏側が見える",
+   "animation": "card_flip_question"
+  },
+  {
+   "n": 185,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "本当は、返信を三回書き直したの。碧のことが、気になって。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "書き直した札が三枚重なる"
+  },
+  {
+   "n": 186,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "碧は青くて、冷たく見えた。怖かったのは、私の熱のほう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "赤い札と青い札が、少し離れて置かれる"
+  },
+  {
+   "n": 187,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "熱を名前で呼んで、札に置けた。碧にも、空白の札を置いていい。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "赤い札が、空白の札の隣に置かれる"
+  },
+  {
+   "n": 188,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "空白の札。それなら、私にも、置けるかもしれません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "青い札が、空白の札に、そっと触れる"
+  },
+  {
+   "n": 189,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次は、紫からの便り。こちらも、宛先は空欄です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "宛先の空欄のある封筒の札",
+   "mail": {
+    "from": "purple",
+    "to_slot": "{CURE_API_MAIL_COM}",
+    "stored": false
+   }
+  },
+  {
+   "n": 190,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "少し休んでから、紫の話を聞きましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ(入力も保存もしない)"
+   },
+   "note": "休む案内を出す。考えるだけ",
+   "rest_offer": true
+  },
+  {
+   "n": 191,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "紫です。暦と祝日の便りを書きました。表向きは、それだけ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "暦の札が、国ごとに並ぶ"
+  },
+  {
+   "n": 192,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "ここから先は、裏側。紫が、自分で話します。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "札が裏返り、裏側が見える",
+   "animation": "card_flip_question"
+  },
+  {
+   "n": 193,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "待ちすぎて、約束に遅れた日があります。碧との約束でした。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "藤色の札が、卓の端で止まる"
+  },
+  {
+   "n": 194,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "碧の壁が空いていると、知っていた。急かさないと、決めていた。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "藤色の札と、空の壁"
+  },
+  {
+   "n": 195,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "急かさないことと、見ているだけなのは、違うと気づきました。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "藤色の札が、青い札に少し寄る"
+  },
+  {
+   "n": 196,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "二通の便りを、読みました。私はまだ、壁に刻めません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "青い札が、赤と紫の札を見る"
+  },
+  {
+   "n": 197,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "でも、「報告」の札なら置ける。確かめた日まで、蛇のままで。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "「報告」の札が、壁の前に一枚置かれる",
+   "image": "blank_card"
+  },
+  {
+   "n": 198,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "いま、札に置くものを選んでください。休むのも、選べます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "choice",
+    "what": "いま、札に置くもの",
+    "options": [
+     {
+      "id": "report",
+      "label": "「報告」の札"
+     },
+     {
+      "id": "blank",
+      "label": "空白の札"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "note": "三つの札が卓に並ぶ。どれも同じ形"
+  },
+  {
+   "n": 199,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "最後に、置きたい言葉があれば、短く。書かなくても構いません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "memo",
+    "what": "短いメモ(200字以内・この画面の中だけ・個人情報不可)。書かなくてもよい"
+   },
+   "note": "赤、青、紫の札が、卓に並ぶ。紫の空"
+  },
+  {
+   "n": 200,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "休憩所の札。赤・青・紫の札が並ぶ。今夜はここまで",
+   "image": "ch8_end",
    "rest_offer": true
   }
  ]

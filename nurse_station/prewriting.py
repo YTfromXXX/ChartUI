@@ -137,7 +137,7 @@ def make_memo(session, snap):
     lines = ["# 第7章「いたわり: 赤い港の姿」執筆前のメモ", "",
              "これは、整理のためのメモです。診断でも、助言でも、あなたについての分析でもありません。答えは、このメモにしか残りません。", "", "## 現在の状況(プロジェクトの見取り図)", "",
              "- 書き出し済み: %s(%d / %dクリック)" % ("、".join(snap["chapters_written"]), snap["clicks_written"], snap["clicks_total"]),
-             "- 骨子だけ: %s(第7章の題: %s)" % ("、".join(snap["chapters_outlined"]), snap["ch7_title"]),
+             "- 骨子だけ: %s(第7章の題: %s)" % ("、".join(snap["chapters_outlined"]) or "なし", snap["ch7_title"]),
              "- 台帳: 主張%d、出典%d(開いた出典%d)、**検証済み%d**、空白%d。状態の内訳: %s" % (snap["claims"], snap["sources"], snap["sources_opened"], snap["verified"], snap["gaps"], "、".join("%s=%d" % kv for kv in sorted(snap["status_counts"].items()))),
              "- 航海日誌で書き出し済みの区間: %s" % "、".join(snap["travel_log_written"]), ""]
     for b in s["batches"]:

@@ -15,7 +15,7 @@ CH = {i["n"]: i for i in PLAN["chapter7"]}
 
 def test_chapter_7_is_written_out_as_clicks_151_to_175_and_the_deck_is_valid():
     assert dp.check(PLAN) is True
-    assert list(CH) == list(range(151, 176)) and PLAN["sections"][6]["detail"] == "detailed" and PLAN["sections"][7]["detail"] == "outline"
+    assert list(CH) == list(range(151, 176)) and PLAN["sections"][6]["detail"] == "detailed" and PLAN["sections"][7]["detail"] == "detailed"
     assert all(1 <= len(i["text"]) <= 60 for i in CH.values()) and {i["backdrop"] for i in CH.values()} == {"red_port"}
     assert CH[151]["kind"] == "narration" and "第7章 いたわり: 赤い港の姿" in CH[151]["note"]
 
