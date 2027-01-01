@@ -149,6 +149,36 @@
     ],
     "default": 0,
     "note": "1なら、最初の模様だけを静止して見せる"
+   },
+   {
+    "name": "_TouchPos",
+    "type": "Vector",
+    "range": [
+     0,
+     1
+    ],
+    "default": "(0.5, 0.5)",
+    "note": "触れた位置(0から1の座標)。保存しない"
+   },
+   {
+    "name": "_TouchAge",
+    "type": "Float",
+    "range": [
+     -1,
+     3
+    ],
+    "default": -1,
+    "note": "触れてからの秒数。-1なら、触れていない"
+   },
+   {
+    "name": "_TouchTint",
+    "type": "Float",
+    "range": [
+     0,
+     0.1
+    ],
+    "default": 0,
+    "note": "動きを減らす設定のときだけ使う、淡い藤色の明るさの変化(上限0.1)"
    }
   ],
   "rules": [
@@ -205,6 +235,7 @@
   ],
   "files": [
    "unity/PurpleMonitor/Runtime/PurpleMotifTiming.cs",
+   "unity/PurpleMonitor/Runtime/PurpleTouchRipple.cs",
    "unity/PurpleMonitor/Runtime/WanderPlaces.cs",
    "unity/PurpleMonitor/Runtime/PurpleMonitorDriver.cs",
    "unity/PurpleMonitor/Tests/PurpleMotifTimingTests.cs"
@@ -328,5 +359,47 @@
    "人の特徴の描き分け"
   ],
   "note": "民族や人種の遺伝子を示す表示は作らない。人を区分して映す仕組みは、偏見や決めつけにつながるため。代わりに、場所と時代だけを示す"
+ },
+ "touch": {
+  "kind": "ripple",
+  "what": "窓に触れると、線と模様が、やさしく波打つ。反応するのは線だけ",
+  "duration_seconds": 3.0,
+  "speed_uv_per_s": 0.08,
+  "width_uv": 0.08,
+  "wavelength_uv": 0.12,
+  "amplitude_uv": 0.012,
+  "min_interval_seconds": 1.0,
+  "tint_peak": 0.1,
+  "max_displacement_speed_uv_per_s": 0.06,
+  "max_tint_slope_per_s": 0.2,
+  "max_wave_hz": 1.0,
+  "formula": "offset(dist, age) = amplitude * smoothstep(age/attack) * (1 - age/duration)^2 * exp(-((dist - speed*age)/width)^2) * sin(2*pi*(dist - speed*age)/wavelength)",
+  "tint_formula": "tint(age) = tint_peak * sin(pi*age/duration)^2",
+  "layers_affected": [
+   "column",
+   "arches",
+   "motifs"
+  ],
+  "never_affected": [
+   "silhouette"
+  ],
+  "reduced_motion": "tint only",
+  "input": {
+   "kind": "uv point",
+   "stored": false,
+   "sent": false
+  },
+  "events": [
+   "TouchRippleStarted(Vector2 uv)"
+  ],
+  "never": [
+   "へこみ、痕、あざ、傷、血の色",
+   "肌や体の変形",
+   "触れた位置や回数の保存と送信",
+   "点滅や急な明るさの変化",
+   "音"
+  ],
+  "note": "触れた反応は、線がゆっくり揺れるだけ。1秒以内の触れ方は無視して、急な動きを避ける。動きを減らす設定では、揺れの代わりに、淡い藤色の明るさが、ゆっくり上がって下がるだけ",
+  "attack_seconds": 0.4
  }
 }

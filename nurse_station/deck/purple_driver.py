@@ -100,6 +100,60 @@ def places_cs():
 """ % body
 
 
+def touch_cs():
+    T = _pu().TOUCH
+    return HEADER + """using System;
+
+namespace GemPurple.Monitor
+{
+    /// <summary>The gentle touch ripple. Mirrors deck/purple_unity.py: ripple_offset, tint, TouchGate. It moves lines only, never the silhouette; there is no dent, mark or colour of injury. No UnityEngine dependency.</summary>
+    public static class PurpleTouchRipple
+    {
+        public const double Duration = @@D@@;
+        public const double Speed = @@S@@;
+        public const double Width = @@W@@;
+        public const double Wavelength = @@L@@;
+        public const double Amplitude = @@A@@;
+        public const double MinInterval = @@M@@;
+        public const double TintPeak = @@P@@;
+        public const double Attack = @@K@@;
+
+        /// <summary>Displacement (uv units) of a line at distance dist from the touch point, age seconds after the touch.</summary>
+        public static double Offset(double dist, double age)
+        {
+            if (age < 0 || age > Duration || dist < 0) return 0.0;
+            double r = Speed * age;
+            double z = (dist - r) / Width;
+            double fade = 1.0 - age / Duration;
+            double x = Math.Min(1.0, age / Attack);
+            double attack = x * x * (3.0 - 2.0 * x);
+            return Amplitude * attack * fade * fade * Math.Exp(-(z * z)) * Math.Sin(2.0 * Math.PI * (dist - r) / Wavelength);
+        }
+
+        /// <summary>Soft lilac brightness change used instead of the wave when reduced motion is on.</summary>
+        public static double Tint(double age)
+        {
+            if (age < 0 || age > Duration) return 0.0;
+            double s = Math.Sin(Math.PI * age / Duration);
+            return TintPeak * s * s;
+        }
+    }
+
+    /// <summary>Ignores touches that come sooner than MinInterval after the last accepted one.</summary>
+    public sealed class PurpleTouchGate
+    {
+        double last = double.NaN;
+
+        public bool TryAccept(double now)
+        {
+            if (double.IsNaN(last) || now - last >= PurpleTouchRipple.MinInterval) { last = now; return true; }
+            return false;
+        }
+    }
+}
+""".replace("@@D@@", repr(T["duration"])).replace("@@S@@", repr(T["speed"])).replace("@@W@@", repr(T["width"])).replace("@@L@@", repr(T["wavelength"])).replace("@@A@@", repr(T["amplitude"])).replace("@@M@@", repr(T["min_interval"])).replace("@@P@@", repr(T["tint_peak"])).replace("@@K@@", repr(T["attack"]))
+
+
 DRIVER_CS = HEADER + """using System;
 using UnityEngine;
 
@@ -116,13 +170,23 @@ namespace GemPurple.Monitor
         static readonly int MotifB = Shader.PropertyToID("_MotifB");
         static readonly int OpacityB = Shader.PropertyToID("_OpacityB");
         static readonly int ReducedMotionId = Shader.PropertyToID("_ReducedMotion");
+        static readonly int TouchPosId = Shader.PropertyToID("_TouchPos");
+        static readonly int TouchAgeId = Shader.PropertyToID("_TouchAge");
+        static readonly int TouchTintId = Shader.PropertyToID("_TouchTint");
 
         MaterialPropertyBlock block;
         double elapsed;
+        double clock;
+        double touchAge = -1.0;
+        Vector2 touchPos = new Vector2(0.5f, 0.5f);
+        readonly PurpleTouchGate gate = new PurpleTouchGate();
         int lastPlace = -1;
 
         /// <summary>Raised when the monitor starts passing through another place of the travel log: (index 0-7, place label).</summary>
         public event Action<int, string> WanderPlaceChanged;
+
+        /// <summary>Raised when a touch starts a ripple. The position is not stored or sent anywhere.</summary>
+        public event Action<Vector2> TouchRippleStarted;
 
         public bool Paused { get; private set; }
         public bool ReducedMotion { get; private set; }
@@ -132,11 +196,31 @@ namespace GemPurple.Monitor
         public void Pause() { Paused = true; }
         public void Resume() { Paused = false; }
 
+        /// <summary>A touch at uv (0 to 1). Ignored while paused, when not finite, or within the minimum interval of the last touch.</summary>
+        public void Touch(Vector2 uv)
+        {
+            if (Paused || float.IsNaN(uv.x) || float.IsNaN(uv.y) || float.IsInfinity(uv.x) || float.IsInfinity(uv.y)) return;
+            if (!gate.TryAccept(clock)) return;
+            touchPos = new Vector2(Mathf.Clamp01(uv.x), Mathf.Clamp01(uv.y));
+            touchAge = 0.0;
+            TouchRippleStarted?.Invoke(touchPos);
+        }
+
         void Awake() { block = new MaterialPropertyBlock(); Apply(); }
 
         void Update()
         {
-            if (!Paused && !ReducedMotion) elapsed += Time.unscaledDeltaTime;
+            double dt = Time.unscaledDeltaTime;
+            clock += dt;
+            if (!Paused)
+            {
+                if (!ReducedMotion) elapsed += dt;
+                if (touchAge >= 0.0)
+                {
+                    touchAge += dt;
+                    if (touchAge > PurpleTouchRipple.Duration) touchAge = -1.0;
+                }
+            }
             Apply();
         }
 
@@ -151,6 +235,9 @@ namespace GemPurple.Monitor
             block.SetFloat(MotifB, b);
             block.SetFloat(OpacityB, b == a ? 0f : (float)PurpleMotifTiming.Opacity(b, elapsed, ReducedMotion));
             block.SetFloat(ReducedMotionId, ReducedMotion ? 1f : 0f);
+            block.SetVector(TouchPosId, new Vector4(touchPos.x, touchPos.y, 0f, 0f));
+            block.SetFloat(TouchAgeId, ReducedMotion ? -1f : (float)touchAge);
+            block.SetFloat(TouchTintId, ReducedMotion ? (float)PurpleTouchRipple.Tint(touchAge) : 0f);
             target.SetPropertyBlock(block);
             if (a != lastPlace)
             {
@@ -175,6 +262,9 @@ def tests_cs():
     rows = []
     for t in (0, 1.2, 2.4, 5, 8, 9.2, 10, 10.2, 12.4, 20, 79.9, 80, 90):
         rows.append("            new[] { %s, %s, %s }," % (t, round(pu.opacity(0, t), 6), round(pu.opacity(1, t), 6)))
+    rr = []
+    for d, a in ((0.05, 0.0), (0.05, 0.5), (0.05, 1.0), (0.1, 1.5), (0.2, 2.0), (0.3, 3.0), (0.05, 3.5), (0.0, 1.5)):
+        rr.append("            new[] { %s, %s, %s, %s }," % (d, a, repr(round(pu.ripple_offset(d, a), 10)), repr(round(pu.tint(a), 10))))
     return HEADER + """using NUnit.Framework;
 
 namespace GemPurple.Monitor.Tests
@@ -231,6 +321,54 @@ namespace GemPurple.Monitor.Tests
             for (int k = 1; k < PurpleMotifTiming.Motifs; k++) Assert.AreEqual(0.0, PurpleMotifTiming.Opacity(k, 33.0, true));
         }
 
+        static readonly double[][] RippleTable =
+        {
+@@R@@
+        };
+
+        [Test]
+        public void RippleMatchesTheReferenceTable()
+        {
+            foreach (var r in RippleTable)
+            {
+                Assert.AreEqual(r[2], PurpleTouchRipple.Offset(r[0], r[1]), 1e-7, "offset at dist " + r[0] + " age " + r[1]);
+                Assert.AreEqual(r[3], PurpleTouchRipple.Tint(r[1]), 1e-7, "tint at age " + r[1]);
+            }
+        }
+
+        [Test]
+        public void RippleIsSmallSlowAndTintIsGentle()
+        {
+            double peak = 0;
+            for (double d = 0; d <= 0.5; d += 0.005)
+            {
+                double prev = PurpleTouchRipple.Offset(d, 0);
+                for (double a = 0.003; a <= 3.0; a += 0.003)
+                {
+                    double cur = PurpleTouchRipple.Offset(d, a);
+                    Assert.LessOrEqual(System.Math.Abs(cur), PurpleTouchRipple.Amplitude + 1e-12);
+                    peak = System.Math.Max(peak, System.Math.Abs(cur - prev) / 0.003);
+                    prev = cur;
+                }
+            }
+            Assert.LessOrEqual(peak, 0.06);
+            for (double a = 0.01; a <= 3.0; a += 0.01)
+                Assert.LessOrEqual(System.Math.Abs(PurpleTouchRipple.Tint(a) - PurpleTouchRipple.Tint(a - 0.01)) / 0.01, 0.2);
+            Assert.AreEqual(0.0, PurpleTouchRipple.Offset(0.05, -0.1));
+            Assert.AreEqual(0.0, PurpleTouchRipple.Offset(0.05, 3.5));
+        }
+
+        [Test]
+        public void TouchesWithinOneSecondAreIgnored()
+        {
+            var g = new PurpleTouchGate();
+            Assert.IsTrue(g.TryAccept(0.0));
+            Assert.IsFalse(g.TryAccept(0.5));
+            Assert.IsTrue(g.TryAccept(1.0));
+            Assert.IsFalse(g.TryAccept(1.5));
+            Assert.IsTrue(g.TryAccept(2.0));
+        }
+
         [Test]
         public void EightPlacesOnePerMotif()
         {
@@ -238,10 +376,10 @@ namespace GemPurple.Monitor.Tests
         }
     }
 }
-""" % "\n".join(rows)
+""".replace("@@R@@", "\n".join(rr)) % "\n".join(rows)
 
 
-FILES = {"Runtime/PurpleMotifTiming.cs": timing_cs, "Runtime/WanderPlaces.cs": places_cs, "Runtime/PurpleMonitorDriver.cs": lambda: DRIVER_CS, "Tests/PurpleMotifTimingTests.cs": tests_cs}
+FILES = {"Runtime/PurpleMotifTiming.cs": timing_cs, "Runtime/PurpleTouchRipple.cs": touch_cs, "Runtime/WanderPlaces.cs": places_cs, "Runtime/PurpleMonitorDriver.cs": lambda: DRIVER_CS, "Tests/PurpleMotifTimingTests.cs": tests_cs}
 
 
 def build_all():

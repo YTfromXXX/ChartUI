@@ -68,6 +68,61 @@ namespace GemPurple.Monitor.Tests
             for (int k = 1; k < PurpleMotifTiming.Motifs; k++) Assert.AreEqual(0.0, PurpleMotifTiming.Opacity(k, 33.0, true));
         }
 
+        static readonly double[][] RippleTable =
+        {
+            new[] { 0.05, 0.0, 0.0, 0.0 },
+            new[] { 0.05, 0.5, 0.0041020685, 0.025 },
+            new[] { 0.05, 1.0, -0.0046336803, 0.075 },
+            new[] { 0.1, 1.5, -0.0024406667, 0.1 },
+            new[] { 0.2, 2.0, 0.0008992817, 0.075 },
+            new[] { 0.3, 3.0, 0.0, 0.0 },
+            new[] { 0.05, 3.5, 0.0, 0.0 },
+            new[] { 0.0, 1.5, 0.0, 0.1 },
+        };
+
+        [Test]
+        public void RippleMatchesTheReferenceTable()
+        {
+            foreach (var r in RippleTable)
+            {
+                Assert.AreEqual(r[2], PurpleTouchRipple.Offset(r[0], r[1]), 1e-7, "offset at dist " + r[0] + " age " + r[1]);
+                Assert.AreEqual(r[3], PurpleTouchRipple.Tint(r[1]), 1e-7, "tint at age " + r[1]);
+            }
+        }
+
+        [Test]
+        public void RippleIsSmallSlowAndTintIsGentle()
+        {
+            double peak = 0;
+            for (double d = 0; d <= 0.5; d += 0.005)
+            {
+                double prev = PurpleTouchRipple.Offset(d, 0);
+                for (double a = 0.003; a <= 3.0; a += 0.003)
+                {
+                    double cur = PurpleTouchRipple.Offset(d, a);
+                    Assert.LessOrEqual(System.Math.Abs(cur), PurpleTouchRipple.Amplitude + 1e-12);
+                    peak = System.Math.Max(peak, System.Math.Abs(cur - prev) / 0.003);
+                    prev = cur;
+                }
+            }
+            Assert.LessOrEqual(peak, 0.06);
+            for (double a = 0.01; a <= 3.0; a += 0.01)
+                Assert.LessOrEqual(System.Math.Abs(PurpleTouchRipple.Tint(a) - PurpleTouchRipple.Tint(a - 0.01)) / 0.01, 0.2);
+            Assert.AreEqual(0.0, PurpleTouchRipple.Offset(0.05, -0.1));
+            Assert.AreEqual(0.0, PurpleTouchRipple.Offset(0.05, 3.5));
+        }
+
+        [Test]
+        public void TouchesWithinOneSecondAreIgnored()
+        {
+            var g = new PurpleTouchGate();
+            Assert.IsTrue(g.TryAccept(0.0));
+            Assert.IsFalse(g.TryAccept(0.5));
+            Assert.IsTrue(g.TryAccept(1.0));
+            Assert.IsFalse(g.TryAccept(1.5));
+            Assert.IsTrue(g.TryAccept(2.0));
+        }
+
         [Test]
         public void EightPlacesOnePerMotif()
         {

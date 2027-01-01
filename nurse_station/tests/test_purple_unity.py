@@ -91,6 +91,50 @@ def test_checker_rejects_unsafe_variants(edit, needle):
         pu.check(u, MON)
 
 
+def test_touch_ripple_reference_is_small_slow_starts_from_rest_and_the_gate_ignores_quick_touches():
+    T = pu.TOUCH
+    assert pu.ripple_offset(0.05, 0) == 0.0 and pu.ripple_offset(0.05, -1) == 0.0 and pu.ripple_offset(0.05, 3.01) == 0.0 and pu.ripple_offset(-0.1, 1) == 0.0
+    peak_off = peak_speed = 0.0
+    for i in range(0, 501, 2):
+        d = i * 0.001
+        prev = pu.ripple_offset(d, 0)
+        for j in range(1, 3001, 2):
+            cur = pu.ripple_offset(d, j * 0.001)
+            peak_off = max(peak_off, abs(cur))
+            peak_speed = max(peak_speed, abs(cur - prev) / 0.002)
+            prev = cur
+    assert peak_off <= T["amplitude"] and peak_speed <= U["touch"]["max_displacement_speed_uv_per_s"] and T["speed"] / T["wavelength"] <= U["touch"]["max_wave_hz"] <= 1.0
+    assert abs(pu.tint(0)) == 0 and abs(pu.tint(3.0)) < 1e-12 and abs(pu.tint(1.5) - T["tint_peak"]) < 1e-12 and max(pu.tint(a * 0.01) for a in range(301)) <= T["tint_peak"] + 1e-12
+    assert max(abs(pu.tint(a * 0.01) - pu.tint((a + 1) * 0.01)) / 0.01 for a in range(299)) <= U["touch"]["max_tint_slope_per_s"]
+    g = pu.TouchGate()
+    assert [g.try_accept(x) for x in (0, 0.5, 0.99, 1.0, 1.4, 2.0)] == [True, False, False, True, False, True]
+
+
+def test_touch_spec_moves_lines_only_and_never_the_silhouette_nor_any_mark_of_injury():
+    tc = U["touch"]
+    assert tc["layers_affected"] == ["column", "arches", "motifs"] and tc["never_affected"] == ["silhouette"] and tc["reduced_motion"] == "tint only"
+    assert tc["input"] == {"kind": "uv point", "stored": False, "sent": False} and len(tc["never"]) == 5 and "へこみ、痕、あざ、傷、血の色" in tc["never"][0]
+    blob = json.dumps({k: v for k, v in tc.items() if k not in ("never", "note")}, ensure_ascii=False)
+    for w in ("血", "痕", "あざ", "傷", "へこみ", "噛", "つね", "肌", "裸"):
+        assert w not in blob, w
+    assert [p["name"] for p in U["shader"]["properties"]][-3:] == ["_TouchPos", "_TouchAge", "_TouchTint"]
+    assert "触れたときの反応(やさしい波)" in pu.markdown(U) and (NS / "docs/purple_unity_spec.md").read_text(encoding="utf-8") == pu.markdown(U)
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda u: u["touch"].update(amplitude_uv=0.05), "match the reference"), (lambda u: u["touch"].update(attack_seconds=0.0), "match the reference"), (lambda u: u["touch"].update(kind="bite"), "ripple"),
+    (lambda u: u["touch"].update(max_wave_hz=3.0), "slow, small and gentle"), (lambda u: u["touch"].update(max_displacement_speed_uv_per_s=0.001), "slowly enough"), (lambda u: u["touch"].update(max_tint_slope_per_s=0.001), "slowly enough"),
+    (lambda u: u["touch"].update(layers_affected=["silhouette", "column"]), "lines only"), (lambda u: u["touch"].update(never_affected=[]), "lines only"), (lambda u: u["touch"].update(reduced_motion="wave"), "lines only"),
+    (lambda u: u["touch"]["input"].update(stored=True), "lines only"), (lambda u: u["touch"]["never"].pop(), "lines only"), (lambda u: u["touch"].update(what="肌にあざを描く"), "banned wording in touch"),
+    (lambda u: u["shader"]["properties"].pop(), "shader properties"),
+])
+def test_touch_checker_rejects_unsafe_variants(edit, needle):
+    u = copy.deepcopy(U)
+    edit(u)
+    with pytest.raises(pu.UnitySpecError, match=needle):
+        pu.check(u, MON)
+
+
 def test_a_mismatch_with_the_monitor_spec_is_caught():
     mon = copy.deepcopy(MON)
     mon["layers"][1]["count"] = 20

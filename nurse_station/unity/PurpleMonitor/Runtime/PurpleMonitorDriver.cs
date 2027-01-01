@@ -16,13 +16,23 @@ namespace GemPurple.Monitor
         static readonly int MotifB = Shader.PropertyToID("_MotifB");
         static readonly int OpacityB = Shader.PropertyToID("_OpacityB");
         static readonly int ReducedMotionId = Shader.PropertyToID("_ReducedMotion");
+        static readonly int TouchPosId = Shader.PropertyToID("_TouchPos");
+        static readonly int TouchAgeId = Shader.PropertyToID("_TouchAge");
+        static readonly int TouchTintId = Shader.PropertyToID("_TouchTint");
 
         MaterialPropertyBlock block;
         double elapsed;
+        double clock;
+        double touchAge = -1.0;
+        Vector2 touchPos = new Vector2(0.5f, 0.5f);
+        readonly PurpleTouchGate gate = new PurpleTouchGate();
         int lastPlace = -1;
 
         /// <summary>Raised when the monitor starts passing through another place of the travel log: (index 0-7, place label).</summary>
         public event Action<int, string> WanderPlaceChanged;
+
+        /// <summary>Raised when a touch starts a ripple. The position is not stored or sent anywhere.</summary>
+        public event Action<Vector2> TouchRippleStarted;
 
         public bool Paused { get; private set; }
         public bool ReducedMotion { get; private set; }
@@ -32,11 +42,31 @@ namespace GemPurple.Monitor
         public void Pause() { Paused = true; }
         public void Resume() { Paused = false; }
 
+        /// <summary>A touch at uv (0 to 1). Ignored while paused, when not finite, or within the minimum interval of the last touch.</summary>
+        public void Touch(Vector2 uv)
+        {
+            if (Paused || float.IsNaN(uv.x) || float.IsNaN(uv.y) || float.IsInfinity(uv.x) || float.IsInfinity(uv.y)) return;
+            if (!gate.TryAccept(clock)) return;
+            touchPos = new Vector2(Mathf.Clamp01(uv.x), Mathf.Clamp01(uv.y));
+            touchAge = 0.0;
+            TouchRippleStarted?.Invoke(touchPos);
+        }
+
         void Awake() { block = new MaterialPropertyBlock(); Apply(); }
 
         void Update()
         {
-            if (!Paused && !ReducedMotion) elapsed += Time.unscaledDeltaTime;
+            double dt = Time.unscaledDeltaTime;
+            clock += dt;
+            if (!Paused)
+            {
+                if (!ReducedMotion) elapsed += dt;
+                if (touchAge >= 0.0)
+                {
+                    touchAge += dt;
+                    if (touchAge > PurpleTouchRipple.Duration) touchAge = -1.0;
+                }
+            }
             Apply();
         }
 
@@ -51,6 +81,9 @@ namespace GemPurple.Monitor
             block.SetFloat(MotifB, b);
             block.SetFloat(OpacityB, b == a ? 0f : (float)PurpleMotifTiming.Opacity(b, elapsed, ReducedMotion));
             block.SetFloat(ReducedMotionId, ReducedMotion ? 1f : 0f);
+            block.SetVector(TouchPosId, new Vector4(touchPos.x, touchPos.y, 0f, 0f));
+            block.SetFloat(TouchAgeId, ReducedMotion ? -1f : (float)touchAge);
+            block.SetFloat(TouchTintId, ReducedMotion ? (float)PurpleTouchRipple.Tint(touchAge) : 0f);
             target.SetPropertyBlock(block);
             if (a != lastPlace)
             {
