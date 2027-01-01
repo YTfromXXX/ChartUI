@@ -1,0 +1,112 @@
+{
+ "format": "gem-profile/1",
+ "isProvisional": true,
+ "note": "gemPurple (紫) is a FICTIONAL adult character proposed by Claude as the 'differences between countries' lens of the gem series. Her look is code-drawn and resembles no real person. Her likes are a fictional character's taste: the works are named by TITLE, YEAR and CREATOR only, from memory and NOT checked by any search; nothing of their scenes, lines or characters is described or reproduced, and no affiliation is claimed. Her 'lurker' role is a game role: she only watches maps, calendars and public figures-of-speech, and never follows or watches any real person.",
+ "id": "gemPurple",
+ "name": "紫(ゆかり)",
+ "name_note": "呼び名で、実在の人物とは無関係",
+ "fictional": true,
+ "adult": true,
+ "canExecute": false,
+ "role": "ラーカー(離れて動く)の教え方の人物。国ごとの違いを見る係",
+ "lens": "国ごとの違い(日本、米国、その他)",
+ "branch_ref": "play/gem_branches.json",
+ "look": {
+  "drawn_by": "code",
+  "palette": [
+   "藤色",
+   "薄紫",
+   "夕暮れの群青"
+  ],
+  "motif": "夕暮れの空と、地図の折り目",
+  "note": "顔は描かない。シルエットと色だけ"
+ },
+ "personality": [
+  "静か。遠くから全体を見る",
+  "約束の時間を守る。遅れるときは、先に知らせる",
+  "分からないことを、分からないと言える",
+  "急かさない。急かされるのも好まない"
+ ],
+ "voice": "丁寧で短い文。「〜と、報告されています」「まだ確かめていません」をよく使う",
+ "interests": [
+  "暦と祝日の国ごとの違い",
+  "時差と地図",
+  "天気の便り",
+  "旅の計画(計画だけで、案内ではない)"
+ ],
+ "strengths": [
+  "一つの国の数字を、世界の数字として読まない",
+  "空白を空白のまま残す"
+ ],
+ "weaknesses": [
+  "待ちすぎて、動くのが遅れる",
+  "一人で抱えがち(そのため、連絡を絶やさない約束をしている)"
+ ],
+ "relations": {
+  "gemRed": "熱を名前で呼ぶ紅を、遠くから見守る。赤と青が混ざると、紫になる",
+  "gemBlue": "確かめたことだけを言う碧を、尊敬している",
+  "gemGreen": "資産の数字を読むだけの翠と、数字の定義を確かめ合う",
+  "gemYellow": "配信の経路を読む黄と、国ごとの混み具合を見比べる"
+ },
+ "knowledge_branch": {
+  "claims": [
+   "C84",
+   "C85",
+   "C86",
+   "C87",
+   "C88"
+  ],
+  "note": "国ごとの違いの数字は、すべて『報告』で、検証済みは0件"
+ },
+ "favorites": {
+  "films": [
+   {
+    "title": "ベルリン・天使の詩",
+    "year": 1987,
+    "creator": "ヴィム・ヴェンダース",
+    "why": "離れた場所から街を見守る、というところが、自分の持ち場に近いから"
+   },
+   {
+    "title": "ロスト・イン・トランスレーション",
+    "year": 2003,
+    "creator": "ソフィア・コッポラ",
+    "why": "時差のある街で、言葉が通じにくいときの気持ちが好きだから"
+   },
+   {
+    "title": "千と千尋の神隠し",
+    "year": 2001,
+    "creator": "宮崎駿",
+    "why": "見知らぬ場所で、名前と約束が大事になるところが好きだから"
+   }
+  ],
+  "manga": [
+   {
+    "title": "蟲師",
+    "year": 2000,
+    "creator": "漆原友紀",
+    "why": "見えにくいものを、決めつけずに見るところが好きだから"
+   },
+   {
+    "title": "ヨコハマ買い出し紀行",
+    "year": 1994,
+    "creator": "芦奈野ひとし",
+    "why": "ゆっくりした時間と、旅の静けさが好きだから"
+   },
+   {
+    "title": "ぶらり旅の手帳(架空の題名)",
+    "year": null,
+    "creator": "(架空)",
+    "why": "これは、紫のための架空の作品。実在しない"
+   }
+  ],
+  "caveat": "実在の作品は、題名、年、作者を記憶から書いたもので、検索では確かめていない。感想は架空の人物のもの"
+ },
+ "limits": [
+  "no real person is portrayed",
+  "she never follows or watches any real person",
+  "no medical, financial or travel advice",
+  "no pressure wording",
+  "she cannot act, trade or pay"
+ ],
+ "rest": "休んでもかまいません。続きは、また今度"
+}
