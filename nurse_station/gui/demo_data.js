@@ -1320,6 +1320,26 @@ export const STAGE = {
    "text": "An erhu playing gongche: the story's invention (unverified).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_film_big_short": {
+   "text": "The Big Short (2015): title and content only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_film_funny_games": {
+   "text": "Funny Games U.S. (2007): title and a content note only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_film_boogie_nights": {
+   "text": "Boogie Nights (1997): title and a content note only (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_novel_neuromancer": {
+   "text": "Neuromancer (1984): a novel, not a film (reported).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

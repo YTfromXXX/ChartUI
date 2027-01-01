@@ -1,0 +1,145 @@
+{
+ "format": "red-walk/1",
+ "isProvisional": true,
+ "note": "A FREE WALK through a fictional RED Istanbul (cyber-Istanbul at sunset: red cloth, lanterns, bright grottesche ornament on tiles) for gemRed, a fictional adult. The listener chooses the order of the places; nothing is forced and a rest is always offered. Her passionate soul is shown as JEALOUSY written as heat and colour: she does not follow, confront or harm anyone, and she ends by naming the feeling. The person she envies may be of the same or the opposite sex (three wordings, equal in tone). 'Grotesque' means only the bright ornament of buried Roman rooms: it is never attached to any religion or to people of any faith. Nothing here is travel advice and no real person speaks.",
+ "palette": [
+  "深紅",
+  "琥珀",
+  "金",
+  "黒",
+  "ぼかした桃色"
+ ],
+ "speakers": {
+  "luna6": "ルナ6(語り)",
+  "red": "紅(gemRed・架空)"
+ },
+ "rival_variants": {
+  "unspecified": "あの人",
+  "he": "あの男の人",
+  "she": "あの女の人"
+ },
+ "start": "market",
+ "min_places_before_roof": 3,
+ "rest": "休む",
+ "places": {
+  "market": {
+   "label": "香辛料の市場",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】赤い街の市場。布と香辛料が、夕日に燃えます。"
+    },
+    {
+     "who": "red",
+     "text": "赤って、こんなにたくさんの名前があるのね。"
+    },
+    {
+     "who": "red",
+     "text": "熱い色は、嫌いじゃない。火は、灰の前の姿だから。"
+    }
+   ]
+  },
+  "tea_house": {
+   "label": "茶屋",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "茶屋の隅で、笑い声が上がります。"
+    },
+    {
+     "who": "red",
+     "text": "{rival}は、肩の力を抜いて、あんなふうに笑うのね。"
+    },
+    {
+     "who": "red",
+     "text": "喉の奥が、熱い。ずるい、と思った。"
+    },
+    {
+     "who": "red",
+     "text": "追いかけない。ただ、この熱さに、名前をつける。"
+    },
+    {
+     "who": "red",
+     "text": "これはジェラシー。名前を呼べる。だから、札に置ける。"
+    }
+   ],
+   "jealousy": true
+  },
+  "alley": {
+   "label": "細密画の路地",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "路地の壁に、明るい色の蔓と鳥の飾りが続きます。"
+    },
+    {
+     "who": "red",
+     "text": "グロテスクって、こんなに明るいのね。埋まっていた色。"
+    },
+    {
+     "who": "luna6",
+     "text": "細密画の工房の窓に、灯りが一つ。"
+    }
+   ]
+  },
+  "ferry": {
+   "label": "海峡の渡し船",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "渡し船が、海峡をゆっくり横切ります。"
+    },
+    {
+     "who": "red",
+     "text": "東の岸と、西の岸。どちらにも、灯りがある。"
+    },
+    {
+     "who": "red",
+     "text": "どちらが上かなんて、水の上では、決まらない。"
+    }
+   ]
+  },
+  "cellar": {
+   "label": "灰の層の地下室(入口)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "階段の下に、灰の層の扉。今夜は、開けません。"
+    },
+    {
+     "who": "red",
+     "text": "掘るなら、持ち主に聞いてから。今夜は、見るだけ。"
+    }
+   ]
+  },
+  "roof": {
+   "label": "屋上",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "屋上から、赤い街の灯りが見渡せます。"
+    },
+    {
+     "who": "red",
+     "text": "熱は、消さなくていい。置く場所を、決めるだけ。"
+    },
+    {
+     "who": "red",
+     "text": "空白の札に、熱を、一枚。まだ蛇のままでいい。"
+    },
+    {
+     "who": "luna6",
+     "text": "答えは出さず、札に置きます。続きは、また明日。"
+    }
+   ],
+   "ending": true
+  }
+ },
+ "guards": [
+  "no following, confronting, harming or watching anyone in secret",
+  "the jealousy is named, not acted on",
+  "no religion is attached to the grotesque",
+  "the three rival wordings are equal in tone",
+  "no pressure: the order is the listener's and a rest is always offered"
+ ]
+}

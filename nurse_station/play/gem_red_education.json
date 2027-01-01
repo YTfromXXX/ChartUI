@@ -1,0 +1,74 @@
+{
+ "format": "gem-red-education/1",
+ "isProvisional": true,
+ "note": "A study plan for the FICTIONAL adult character gemRed (紅) as a traveling philosopher who will go to China: a scholar of the NurseStation method. The owner's phrase 'Scientologist (NurseStation)' is read as 'a scholar of the NurseStation method'; she is not presented as a member of any real religious organisation, and no doctrine of any organisation or religion is taught, mocked or used. No real person is her teacher. The China leg is a plan only, with no claim about any real place, people or tradition beyond the ledger's reported items.",
+ "method": {
+  "name": "ナースステーションの方法",
+  "rules": [
+   "名前を呼べるものだけを、卓に置く",
+   "出どころの分からないものは、脇に寄せて待つ",
+   "確かめた日まで、蛇(0)のまま置く",
+   "掘るなら、持ち主に聞いてからにする",
+   "休むことを、いつでも選べる"
+  ]
+ },
+ "modules": [
+  {
+   "id": "ledger",
+   "title": "台帳の作法",
+   "what": "主張、出典、状態(報告・未確認・空白・検証済み)の読み書き",
+   "link": "docs/research/venetian_solitaire_ledger.json"
+  },
+  {
+   "id": "maps",
+   "title": "地図を比べる",
+   "what": "体の見方と音の書き方を、地図として比べる。優劣はつけない",
+   "link": "deck/deck_plan.json ch6"
+  },
+  {
+   "id": "notation",
+   "title": "音を書く",
+   "what": "五線、工尺譜、ハンパルスム記譜。書けるものと書ききれないもの",
+   "link": "play/gem_red_animation.json"
+  },
+  {
+   "id": "strata",
+   "title": "層を読む",
+   "what": "火の跡と埋められたものを、記録の地層として読む。人の墓や体を軽く扱わない",
+   "link": "play/gem_red_theory.json"
+  },
+  {
+   "id": "naming_feelings",
+   "title": "感情に名前をつける",
+   "what": "ジェラシーや怒りを、行動にせず、名前を呼んで札に置く。治療ではなく、ことばの練習",
+   "link": "play/red_istanbul_walk.json"
+  },
+  {
+   "id": "consent",
+   "title": "同意の作法",
+   "what": "名乗り出ることと、頼まれることの違い。掘る前に聞く",
+   "link": "play/insertion_plan.json"
+  }
+ ],
+ "china_leg": {
+  "status": "plan_only",
+  "goals": [
+   "漢字で音を書く工尺譜の、実物を見る",
+   "二胡の音を、礼をもって聴く",
+   "体を描く枠組みの、別の地図に出会う"
+  ],
+  "rules": [
+   "どの伝統も、上下をつけない",
+   "見聞きしたことは、台帳に「報告」として置く",
+   "旅の案内ではない"
+  ]
+ },
+ "outcome": "台帳の哲学者: 名前を呼べるものだけを置き、待つことを選べる人",
+ "guards": [
+  "not a member of any real organisation and no doctrine is used",
+  "no medical or therapeutic claim",
+  "no stereotype of any people or country",
+  "no real person is a teacher",
+  "she keeps her limits: no revenge, no blaming a person or a profession"
+ ]
+}

@@ -24,6 +24,10 @@
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/cinema_plan.json`: 映画(と小説)の計画。題名と注意書きだけ
+- `play/gem_red_education.json`: gemRed の学びの計画(ナースステーションの方法、中国の旅は計画のみ)
+- `play/red_istanbul_walk.json`: 赤いイスタンブールの自由な散歩(ジェラシーを、名前を呼んで置く)
+- `deck/red_walk.py`: それらの検査と、散歩の歩行
 - `play/gem_red_animation.json`: 灰の層の長いアニメーション台本(紅のプロフィール、37カット、九体のミューズの操り人形)
 - `deck/animation_script.py`: その検査と絵コンテ(`deck/gem_red_animation.md`)の生成
 - `deck/muse_staff.py`: 五線に吊られる九体の人形の絵(`play/muse_staff.svg`)
@@ -45,7 +49,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張60・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張64・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

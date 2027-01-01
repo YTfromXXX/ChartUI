@@ -834,6 +834,70 @@
    "kind": "search-summary",
    "opened": false,
    "note": "placeholder: that an erhu plays from gongche notation is the story's imagination; no source was sought"
+  },
+  {
+   "id": "S105",
+   "title": "The Big Short (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/The_Big_Short",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the 2015 film by Adam McKay (written with Charles Randolph), released on 11 December 2015, based on Michael Lewis's 2010 nonfiction book about the housing bubble and the 2008 crisis."
+  },
+  {
+   "id": "S106",
+   "title": "On the money: how The Big Short and its jerk heroes explain finance (NPR)",
+   "url": "https://www.npr.org/2015/12/11/459344815/on-the-money-how-the-big-short-and-its-jerk-heroes-explain-finance",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S107",
+   "title": "Funny Games (2007 film) (encyclopedia article)",
+   "url": "https://wikipedia.com/wiki/Funny_Games_U.S.",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a 2007 English-language shot-for-shot remake by Michael Haneke of his 1997 Austrian film; a family on holiday is captured and tortured by two young men."
+  },
+  {
+   "id": "S108",
+   "title": "The Funny Games remake is identical to, and as disturbing as, the original (The A.V. Club)",
+   "url": "https://www.avclub.com/the-funny-games-remake-is-identical-to-and-as-disturbin-1798240284",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: critics read the violence as deliberate, a provocation about the audience's relation to screen violence; reception was mixed."
+  },
+  {
+   "id": "S109",
+   "title": "Boogie Nights (Reel Views)",
+   "url": "https://www.reelviews.net/reelviews/boogie-nights",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: rated R (nudity, sexual situations, profanity, violence, drugs); follows a small group in the San Fernando Valley porn industry of the disco era."
+  },
+  {
+   "id": "S110",
+   "title": "Boogie Nights (Rotten Tomatoes)",
+   "url": "https://rottentomatoes.com/m/boogie_nights",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the rating reasons include explicit dialogue, drug use, violence, language, nudity and strong sex scenes."
+  },
+  {
+   "id": "S111",
+   "title": "Neuromancer (encyclopedia article)",
+   "url": "https://Www.Wikipedia.org/wiki/Neuromancer",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: William Gibson's 1984 debut novel, first of the Sprawl trilogy; it won the Nebula, Philip K. Dick and Hugo awards and is credited with coining 'cyberspace'."
+  },
+  {
+   "id": "S112",
+   "title": "Neuromancer by William Gibson (EBSCO Research Starters)",
+   "url": "https://www.ebsco.com/research-starters/literature-and-writing/neuromancer-william-gibson",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a low-level hacker in Chiba City; the story later moves through New York, Istanbul and orbital habitats."
   }
  ],
  "claims": [
@@ -1547,7 +1611,55 @@
     "S104"
    ],
    "caveat": "not researched; shown in the script as a labelled invention"
+  },
+  {
+   "id": "C61",
+   "scope": "GENERAL",
+   "stageClaim": "c_film_big_short",
+   "text": "The Big Short (2015) is a film by Adam McKay, written with Charles Randolph, based on Michael Lewis's 2010 book about the housing bubble and the 2008 financial crisis.",
+   "status": "reported",
+   "sources": [
+    "S105",
+    "S106"
+   ],
+   "caveat": "unopened; used here by title only, with no scene, dialogue or character reproduced"
+  },
+  {
+   "id": "C62",
+   "scope": "GENERAL",
+   "stageClaim": "c_film_funny_games",
+   "text": "Funny Games U.S. (2007) is Michael Haneke's English-language, shot-for-shot remake of his 1997 Austrian film; it is violent and disturbing (a family is held and tortured), and critics read the violence as deliberate.",
+   "status": "reported",
+   "sources": [
+    "S107",
+    "S108"
+   ],
+   "caveat": "unopened; content note only; nothing of the film is depicted"
+  },
+  {
+   "id": "C63",
+   "scope": "GENERAL",
+   "stageClaim": "c_film_boogie_nights",
+   "text": "Boogie Nights (1997) is a film by Paul Thomas Anderson about the San Fernando Valley porn industry of the disco era; it is rated R for nudity, sexual situations, drugs, profanity and violence.",
+   "status": "reported",
+   "sources": [
+    "S109",
+    "S110"
+   ],
+   "caveat": "unopened; content note only; nothing of the film is depicted"
+  },
+  {
+   "id": "C64",
+   "scope": "GENERAL",
+   "stageClaim": "c_novel_neuromancer",
+   "text": "Neuromancer (1984) is a NOVEL by William Gibson (not a film), the first of the Sprawl trilogy, credited with coining 'cyberspace'; its story later moves through New York, Istanbul and orbital habitats.",
+   "status": "reported",
+   "sources": [
+    "S111",
+    "S112"
+   ],
+   "caveat": "unopened; the owner's list links it to Fez; nothing of the text is quoted"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention. Added (later still): the owner's four viewing titles (The Big Short, Funny Games U.S., Boogie Nights, and the novel Neuromancer) as titles and content notes only."
 }

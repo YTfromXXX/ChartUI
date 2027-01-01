@@ -60,3 +60,4 @@ nurse_station/tests/test_travel_log.py
 nurse_station/tests/test_spin_and_theory.py
 nurse_station/tests/test_istanbul_scenes.py
 nurse_station/tests/test_animation_script.py
+nurse_station/tests/test_red_walk.py

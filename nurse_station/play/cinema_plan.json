@@ -1,0 +1,156 @@
+{
+ "format": "cinema-plan/1",
+ "isProvisional": true,
+ "note": "The owner's viewing list: a place, a situation and a title for each stop. TITLES and content notes only: no scene, dialogue, character name, image or plot beat of any film or novel is reproduced, and gemRed never 'acts out' a work. Neuromancer is a NOVEL, not a film. Two of the titles are adult-rated and disturbing; watching them is the owner's own adult choice, and in the story gemRed is free to leave a screen dark. Places are named neutrally; this is not travel advice.",
+ "order": [
+  "casablanca",
+  "agadir",
+  "marrakech",
+  "fez"
+ ],
+ "stations": [
+  {
+   "id": "casablanca",
+   "place": "カサブランカのビジネスホテル",
+   "situation": "リモートワークを行う、証券会社のトレーダー",
+   "time": "夜",
+   "title": {
+    "ja": "マネー・ショート 華麗なる大逆転",
+    "en": "The Big Short"
+   },
+   "kind": "film",
+   "year": 2015,
+   "creator": "Adam McKay",
+   "claims": [
+    "c_film_big_short"
+   ],
+   "content_note": "金融危機を扱う。暴力の描写は中心ではない",
+   "gem_red_does": "トレーダーの隣の椅子で、画面の数字と部屋の静けさを眺める。映画の場面は出さない",
+   "theme_for_story": "市場は、約束の台帳。その約束を、誰が確かめるのか",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】カサブランカの夜。ホテルの一室で、数字が光ります。"
+    },
+    {
+     "who": "red",
+     "text": "数字は、約束の列。確かめた人は、どこにいるの。"
+    },
+    {
+     "who": "luna6",
+     "text": "映画の題名だけを、机の端に置きます。場面は、出しません。"
+    }
+   ]
+  },
+  {
+   "id": "agadir",
+   "place": "アガディールの夜景",
+   "situation": "夜景を見ながら",
+   "time": "夜",
+   "title": {
+    "ja": "ファニーゲーム U.S.A.",
+    "en": "Funny Games U.S."
+   },
+   "kind": "film",
+   "year": 2007,
+   "creator": "Michael Haneke",
+   "claims": [
+    "c_film_funny_games"
+   ],
+   "content_note": "暴力的で、見る人を強く動揺させる作品(成人向け)。この物語では、何も描かない",
+   "gem_red_does": "画面は暗いままにして、窓の外の夜景を見る。見ない選択も、ひとつの選択",
+   "theme_for_story": "画面の暴力と、見る側の関係(批評家はそう読む、と報告)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】アガディールの夜。窓の外に、街の灯りが並びます。"
+    },
+    {
+     "who": "red",
+     "text": "この画面は、暗いままでいい。灯りのほうを、見ている。"
+    },
+    {
+     "who": "luna6",
+     "text": "見ない、という選択も、札に置けます。休んでもかまいません。"
+    }
+   ]
+  },
+  {
+   "id": "marrakech",
+   "place": "マラケシュのリヤドと、アルガンオイル",
+   "situation": "中庭の噴水のそばで、アルガンオイルの香り",
+   "time": "夕方",
+   "title": {
+    "ja": "ブギーナイツ",
+    "en": "Boogie Nights"
+   },
+   "kind": "film",
+   "year": 1997,
+   "creator": "Paul Thomas Anderson",
+   "claims": [
+    "c_film_boogie_nights"
+   ],
+   "content_note": "成人向け(R指定: 性的な描写、薬物、暴力を含む)。この物語では、何も描かない",
+   "gem_red_does": "中庭の噴水のそばで、香りの記憶に浸る。『家族』という言葉だけを、手のひらに置く",
+   "theme_for_story": "集まった人々の、栄えと衰え。選んだ家族(題材のみ。場面は出さない)",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】マラケシュの夕方。中庭に、噴水の音と油の香りが満ちます。"
+    },
+    {
+     "who": "red",
+     "text": "香りは、人によって違う。思い出す顔も、違うのね。"
+    },
+    {
+     "who": "luna6",
+     "text": "『家族』という言葉だけを、札に置きます。場面は、出しません。"
+    }
+   ]
+  },
+  {
+   "id": "fez",
+   "place": "フェズ",
+   "situation": "古い街の、書庫のような一室",
+   "time": "夜",
+   "title": {
+    "ja": "ニューロマンサー",
+    "en": "Neuromancer"
+   },
+   "kind": "novel",
+   "year": 1984,
+   "creator": "William Gibson",
+   "claims": [
+    "c_novel_neuromancer"
+   ],
+   "content_note": "映画ではなく小説。一節も引用しない",
+   "gem_red_does": "灯りのもとで、本の背だけを見て、戻す。読んだふりはしない",
+   "theme_for_story": "電脳空間の着想(サイバー・ヴェネチアの雰囲気のみ)。物語は、のちにイスタンブールも通ると報告される",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】フェズの夜。書庫のような部屋に、灯りが一つ。"
+    },
+    {
+     "who": "red",
+     "text": "この本は、映画じゃないのね。背だけ見て、そっと戻す。"
+    },
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】その物語は、のちにイスタンブールも通ります。"
+    }
+   ]
+  }
+ ],
+ "after": {
+  "next": "イスタンブール(赤い街)",
+  "file": "play/red_istanbul_walk.json",
+  "china": "その先の中国行きは、まだ計画だけ(play/gem_red_education.json)"
+ },
+ "never": [
+  "no scene, dialogue, character or image of any work",
+  "no film is acted out by gemRed",
+  "no graphic content",
+  "no pressure to watch"
+ ]
+}
