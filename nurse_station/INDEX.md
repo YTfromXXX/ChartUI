@@ -5,7 +5,7 @@
 ## 読む順番
 1. `README.md`: 全体の説明
 2. `docs/paper_stage_framework.md`: 論文ステージ(起承転結・背景・主張の確認状況)
-3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う、第3章 工房の分業、第4章 札遊び、第5章 紅との出会い)
+3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う、第3章 工房の分業、第4章 札遊び、第5章 紅との出会い、第6章 客人の比較)
 4. `docs/research_notes_and_discussion.md`: 調査メモ(名前と出典の状況)、ルート表示と天気、議論の材料
 5. `solitaire200/HANDOFF.md`: Mac や次の作業場所への引き継ぎ
 
@@ -36,7 +36,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張34・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張40・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

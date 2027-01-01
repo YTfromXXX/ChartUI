@@ -5,7 +5,7 @@
   "ja": "ソリティア・コード 200",
   "en": "SOLITAIRE CODE 200"
  },
- "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) 3 (the workshop chain) 4 (the friar and four cats, the long conversation at the midpoint) and 5 (the meeting of 紅 and 碧 in the cyber-Venice cinema mood) are written out; chapters 6-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) 3 (the workshop chain) 4 (the friar and four cats, the long conversation at the midpoint) 5 (the meeting of 紅 and 碧 in the cyber-Venice cinema mood) and 6 (the guest's comparison of ways of drawing the body and writing sound) are written out; chapters 7-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
  "deck": {
   "aspect": "16:9",
   "clicks": 200,
@@ -106,6 +106,12 @@
    "description": "赤い札と青い札が寄り、端が触れて止まる",
    "reducedMotion": "cut",
    "flashes": 0
+  },
+  "frame_overlay": {
+   "durationMs": 800,
+   "description": "同じ抽象の輪郭に、格子と流れる線が順に重なる",
+   "reducedMotion": "cut",
+   "flashes": 0
   }
  },
  "images": {
@@ -192,6 +198,22 @@
   "ch5_end": {
    "source": "code_drawn",
    "description": "赤い札と青い札が並ぶ休憩所の札"
+  },
+  "ch6_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "strait_port": {
+   "source": "code_drawn",
+   "description": "海峡の両岸と船の影(人物なし)"
+  },
+  "hand_map": {
+   "source": "code_drawn",
+   "description": "線で描いた手の輪郭と点(音を手に写す地図)"
+  },
+  "ch6_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札"
   }
  },
  "mini_games": {
@@ -257,25 +279,7 @@
    "act": "ten",
    "title": "客人の比較: 体を見る流儀",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "narration",
-     "board"
-    ],
-    "board": "pairs_match: 見方と枠組みを組み合わせる(効果の主張なし)",
-    "inputs": [
-     "click",
-     "board_click",
-     "memo"
-    ],
-    "animations": [
-     "frame_overlay"
-    ],
-    "image_only": [
-     "two_frames"
-    ]
-   }
+   "detail": "detailed"
   },
   {
    "id": "ch7",
@@ -2045,5 +2049,365 @@
     "不安をあおる言葉は使わない"
    ]
   }
+ },
+ "chapter6": [
+  {
+   "n": 126,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch6_title",
+   "note": "章の題だけの札「第6章 客人の比較」"
+  },
+  {
+   "n": 127,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "第6章です。東と西をつなぐ港。この港の記録は、まだ未調査です。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_constantinople_istanbul"
+   ]
+  },
+  {
+   "n": 128,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "strait_port",
+   "note": "海峡の両岸と、行き交う小さな船の影。人物なし、文字なし"
+  },
+  {
+   "n": 129,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "frame_overlay",
+   "note": "同じ抽象の輪郭に、四角い格子と流れる線が、順に重なる。点滅なし"
+  },
+  {
+   "n": 130,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "こんばんは。私は、体の見方を比べ歩く、客人です。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 131,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "比べるだけです。どの見方が正しいかは、決めません。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 132,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "解剖の図は、見えた構造の地図。東の書は、流れと釣り合いの地図。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 133,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】黄帝内経は、漢の時代に編まれたとされます。成立は諸説あります。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_neijing"
+   ]
+  },
+  {
+   "n": 134,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "西の古い書は、体液と気質の釣り合いで、人を説明しました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 135,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】イブン・スィーナーの『医学典範』は、1025年に完成したとされます。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_canon_avicenna"
+   ]
+  },
+  {
+   "n": 136,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "見方と、書の名前を、札で組み合わせましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "札を2枚クリック(時間制限・点数・失敗の表示なし)"
+   },
+   "game": "pairs_match",
+   "pairs": [
+    [
+     "流れと釣り合いの地図",
+     "黄帝内経"
+    ],
+    [
+     "体液と気質の釣り合い",
+     "医学典範"
+    ],
+    [
+     "見えた構造の図",
+     "解剖書"
+    ]
+   ]
+  },
+  {
+   "n": 137,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "どれも、体を描く地図。地図は、描かなかった場所を、持つのね。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 138,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "地図にない場所に、誰かが、いたかもしれません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 139,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】五線の記譜は、グイード・ダレッツォが整えたと伝わります。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_staff_notation"
+   ]
+  },
+  {
+   "n": 140,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "楽譜も同じ。音を写す地図が、土地ごとにあります。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 141,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】手の形に音を割りふる『グイードの手』も、伝承です。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_guidonian_hand"
+   ]
+  },
+  {
+   "n": 142,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "hand_map",
+   "note": "線で描いた手の輪郭に、小さな点が並ぶ。音を手に写す地図の絵。文字なし"
+  },
+  {
+   "n": 143,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】中国の工尺譜は、漢字で音を書き表します。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_gongche"
+   ]
+  },
+  {
+   "n": 144,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】オスマンの音楽は、ハンパルスムの記譜で書かれました。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_hamparsum"
+   ]
+  },
+  {
+   "n": 145,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】五線では、オスマンの音高を写しきれなかったと報告されます。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_hamparsum"
+   ]
+  },
+  {
+   "n": 146,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "写せないものがある。それは欠点ではなく、地図の性格です。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 147,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "どちらの地図の話から、先に聞きますか。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "choice",
+    "what": "3つから1つ(同じ形・事前選択なし)。語りの順番にだけ使う",
+    "options": [
+     {
+      "id": "map_east",
+      "label": "東の地図"
+     },
+     {
+      "id": "map_west",
+      "label": "西の地図"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー(曲の雰囲気を決める人)、ルナ6がナビゲーター"
+  },
+  {
+   "n": 148,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "あなたの地図にない場所を、短く書いても、書かなくても構いません。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "memo",
+    "what": "短いメモ(200字以内・この画面の中だけ・個人情報不可)。書かなくてもよい"
+   }
+  },
+  {
+   "n": 149,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次の章は、江戸の港。地図の外の体が、誰のものかを問います。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 150,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch6_end",
+   "rest_offer": true,
+   "note": "休憩所の札"
+  }
+ ],
+ "guards_medical": {
+  "rule": "the deck describes ways of drawing the body and writing sound; it never claims an effect, a treatment, a diagnosis or advice",
+  "banned": [
+   "治る",
+   "治せ",
+   "効く",
+   "効果が",
+   "治療",
+   "診断",
+   "処方",
+   "予防できる",
+   "健康になる",
+   "病気が"
+  ],
+  "note": "the guest compares; no tradition is ranked above another"
  }
 }

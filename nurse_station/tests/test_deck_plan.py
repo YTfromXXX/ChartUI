@@ -14,7 +14,7 @@ PLAN = dp.load()
 
 def test_plan_is_200_clicks_in_8_chapters_with_chapter_1_written_out():
     assert dp.check(PLAN) is True and sum(s["clicks"] for s in PLAN["sections"]) == 200 and len(PLAN["chapter1"]) == 25
-    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 5 + ["outline"] * 3 and PLAN["deck"]["slide_per_click"] is True
+    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 6 + ["outline"] * 2 and PLAN["deck"]["slide_per_click"] is True
     assert [s["act"] for s in PLAN["sections"]] == ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]
 
 
@@ -77,7 +77,9 @@ def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
         assert re.search(r"^\| %d \|" % n, md, re.M), n
     for n in range(101, 126):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
-    for ch in range(6, 9):
+    for n in range(126, 151):
+        assert re.search(r"^\| %d \|" % n, md, re.M), n
+    for ch in range(7, 9):
         assert "| ch%d |" % ch in md
     assert "休む案内を出す" in md and "マジックムーブ" in md
 
@@ -231,6 +233,44 @@ def test_chapter_5_cinema_is_a_mood_only_and_foreshadows_the_consent_scene_witho
     (lambda p: p["chapter5"][10]["input"]["options"].pop(), "3 equal"), (lambda p: p["sections"][4].update(detail="outline"), "detailed"), (lambda p: p["chapter5"][4].update(animation="nope"), "animation must be known"),
 ])
 def test_the_checker_rejects_broken_chapter_5(edit, needle):
+    p = copy.deepcopy(PLAN)
+    edit(p)
+    with pytest.raises(dp.DeckError, match=needle):
+        dp.check(p)
+
+
+def test_chapter_6_the_guest_compares_ways_of_drawing_the_body_and_writing_sound_without_ranking_or_claiming_effects():
+    ch6 = PLAN["chapter6"]
+    assert [i["n"] for i in ch6] == list(range(126, 151)) and ch6[0]["kind"] == "image_only" and [i["n"] for i in ch6 if i.get("rest_offer")] == [130, 140, 150]
+    assert {i["kind"] for i in ch6} == {"narration", "image_only", "animation", "input", "board", "pair_chat"} and {i["speaker"] for i in ch6} >= {"guest", "luna6", "red", "blue", "none"}
+    text = " ".join(i["text"] or "" for i in ch6)
+    assert "どの見方が正しいかは、決めません" in text and "地図は、描かなかった場所を、持つ" in text and "欠点ではなく、地図の性格" in text
+    for bad in PLAN["guards_medical"]["banned"] + ["優れ", "劣っ", "本物の医学", "迷信"]:
+        assert bad not in text, bad
+    assert "never claims an effect" in PLAN["guards_medical"]["rule"] and "no tradition is ranked" in PLAN["guards_medical"]["note"]
+
+
+def test_chapter_6_reported_captions_carry_the_ledger_claims_and_the_memo_is_local_and_optional():
+    ch6 = {i["n"]: i for i in PLAN["chapter6"]}
+    cited = {133: "c_neijing", 135: "c_canon_avicenna", 139: "c_staff_notation", 141: "c_guidonian_hand", 143: "c_gongche", 144: "c_hamparsum", 145: "c_hamparsum"}
+    stage = json.loads((NS / "play/paper_stage.json").read_text(encoding="utf-8"))
+    for n, c in cited.items():
+        assert ch6[n]["speaker"] == "luna6" and "報告あり・未確認" in ch6[n]["text"] and ch6[n]["claims"] == [c] and c in stage["claims"]
+    memo = ch6[148]["input"]
+    assert memo["type"] == "memo" and "200字以内" in memo["what"] and "個人情報不可" in memo["what"] and "書かなくてもよい" in memo["what"]
+    choice = ch6[147]["input"]
+    assert [o["id"] for o in choice["options"]] == ["map_east", "map_west", "rest"] and "preselected" not in choice and "語りの順番にだけ" in choice["what"]
+    assert "未調査" in ch6[127]["text"] and ch6[127]["claims"] == ["c_constantinople_istanbul"] and PLAN["animations"]["frame_overlay"]["flashes"] == 0
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["chapter6"].pop(), "126..150"), (lambda p: p["chapter6"][4].pop("rest_offer"), "rest offer"), (lambda p: p["chapter6"][-1].pop("rest_offer"), "rest offer|closes"),
+    (lambda p: p["chapter6"][5].update(text="この見方は、病気が治ります。"), "effect, treatment or diagnosis"), (lambda p: p["chapter6"][5].update(text="この療法には、効果があります。"), "effect, treatment or diagnosis|real person"),
+    (lambda p: p["chapter6"][6].update(text="診断の図は、正確です。"), "effect, treatment or diagnosis"), (lambda p: p["chapter6"][3].update(animation="nope"), "animation must be known"),
+    (lambda p: p["sections"][5].update(detail="outline"), "detailed"), (lambda p: p["chapter6"][21]["input"]["options"].pop(), "3 equal"),
+    (lambda p: p["chapter6"][7].update(text="ヴェロネーゼが語る"), "outside a reported caption"),
+])
+def test_the_checker_rejects_broken_chapter_6_and_medical_claims(edit, needle):
     p = copy.deepcopy(PLAN)
     edit(p)
     with pytest.raises(dp.DeckError, match=needle):

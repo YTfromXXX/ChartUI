@@ -1154,6 +1154,36 @@ export const STAGE = {
    "text": "The owner's blue-toned papal portrait candidate: unidentified; colour possibly processed.",
    "status": "unchecked",
    "need": "original source and caption"
+  },
+  "c_staff_notation": {
+   "text": "Guido of Arezzo and the staff notation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_guidonian_hand": {
+   "text": "The Guidonian hand (reported; tradition).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_gongche": {
+   "text": "Gongche notation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hamparsum": {
+   "text": "Hamparsum notation and Ottoman pitch (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_canon_avicenna": {
+   "text": "Ibn Sina's Canon of Medicine (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_neijing": {
+   "text": "The Huangdi Neijing as a way of drawing the body (reported).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

@@ -189,7 +189,7 @@
     250,
     300
    ],
-   "port": "イスタンブール(予定)",
+   "port": "イスタンブール(港の記録は未調査)",
    "instrument": "islamic_tabular",
    "unimplemented": [],
    "example_date": [
@@ -199,15 +199,20 @@
    ],
    "weather_line": "暦の天気(デモ・天気予報ではありません): ユリウス暦は13日おくれ、殉教者紀元1743年(Pashons月24日)、イスラム暦(表計算)1448年(Dhu al-Hijjah月25日)。",
    "log": [
-    "250光年(予定)。東と西を結ぶ、海峡の港です。",
+    "250光年。東と西を結ぶ、海峡の港です。",
     "イスラム暦は、月の満ち欠けで数える空です(表計算)。",
-    "この港の記録は、まだ未調査です。"
+    "この港の記録は、まだ未調査です。体の見方と楽譜を、比べます。"
    ],
    "claims": [
     "c_constantinople_istanbul",
-    "c_horses_of_st_mark"
+    "c_horses_of_st_mark",
+    "c_neijing",
+    "c_canon_avicenna",
+    "c_staff_notation",
+    "c_gongche",
+    "c_hamparsum"
    ],
-   "status": "outline"
+   "status": "written"
   },
   {
    "id": "leg7",

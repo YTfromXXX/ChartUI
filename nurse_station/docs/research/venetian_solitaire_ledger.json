@@ -426,6 +426,70 @@
    "kind": "search-summary",
    "opened": false,
    "note": "an image pasted in chat; where it comes from, who it shows and whether its colour is original are all unknown. Observation only: a tall conical tiara, a white vestment with dark crosses, red robes, a black background, faint inscription fragments at the edges ('ri' on the left, 'P' on the right); skin and vestments look blue or violet while the red stays red, which looks like colour processing"
+  },
+  {
+   "id": "S54",
+   "title": "Guido of Arezzo (encyclopedia article)",
+   "url": "https://wikipedia.com/wiki/Guido_Monaco",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: usually called the inventor (or developer) of the modern staff (four lines, about 1020); solmization credited to him is disputed; life dates differ between sources."
+  },
+  {
+   "id": "S55",
+   "title": "Musical bodies: the Guidonian hand (The Met, Perspectives)",
+   "url": "https://www.metmuseum.org/en/perspectives/musical-bodies-guidonian-hand",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the hand diagram mapping pitches onto the hand is attributed to Guido by tradition; he probably did not draw it."
+  },
+  {
+   "id": "S56",
+   "title": "Gongche notation (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Gongche_notation",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a traditional Chinese notation using characters for notes; origin given as the Tang dynasty, popular in the Song; still used for some instruments and operas; one mirror page carried text addressed to an AI, ignored."
+  },
+  {
+   "id": "S57",
+   "title": "Hampartsoum Limondjian (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Hampartsoum_Limondjian",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the notation named for him became the main notation for Ottoman classical and Western Armenian music until European notation arrived in the 20th century."
+  },
+  {
+   "id": "S58",
+   "title": "Limonciyan, Hamparsum (TDV Islam Ansiklopedisi)",
+   "url": "https://islamansiklopedisi.org.tr/limonciyan-hamparsum",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: he developed a new notation in 1813-1815 after returning to Istanbul; another source says a circle of Armenians developed it shortly before 1812; Western staff notation could not represent the Ottoman pitch system (from a Donizetti table, reported)."
+  },
+  {
+   "id": "S59",
+   "title": "The Canon of Medicine (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/The_Canon_of_Medicine",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a five-book work by Ibn Sina completed in 1025; a standard textbook in European universities for centuries; covers temperaments and humours."
+  },
+  {
+   "id": "S60",
+   "title": "Huangdi Neijing (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Huangdi_Neijing",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: central canon of East Asian medicine; authorship and date uncertain; the attribution to the Yellow Emperor is legendary; today's editions come from an 11th-century editorial office."
+  },
+  {
+   "id": "S61",
+   "title": "Medicine and Healing in Ancient East Asia (Cambridge Elements)",
+   "url": "https://www.cambridge.org/core/elements/medicine-and-healing-in-ancient-east-asia/63BDA5E61EEE44FE0AC23712789C9321",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the text was probably first compiled in the Eastern Han period; the channel (meridian) picture of the body emerged in the early imperial age."
   }
  ],
  "claims": [
@@ -827,7 +891,75 @@
     "S53"
    ],
    "caveat": "the strong blue cast may come from colour processing, not from the original painting; the original source, caption and inscription are needed; it is a papal portrait, not a portrait of Diocletian, so C30 stays a gap"
+  },
+  {
+   "id": "C35",
+   "scope": "GENERAL",
+   "stageClaim": "c_staff_notation",
+   "text": "Guido of Arezzo (born c. 991, died after 1033 or about 1050) is usually credited with the modern staff notation (a four-line staff, about 1020) and with the ut-re-mi syllables, though some scholars say he perfected existing systems.",
+   "status": "reported",
+   "sources": [
+    "S54"
+   ],
+   "caveat": "one unopened page; dates and the extent of his invention are disputed"
+  },
+  {
+   "id": "C36",
+   "scope": "GENERAL",
+   "stageClaim": "c_guidonian_hand",
+   "text": "The Guidonian hand, a medieval teaching diagram mapping pitches onto the parts of the hand, is attributed to Guido by tradition; he probably did not draw it.",
+   "status": "reported",
+   "sources": [
+    "S55"
+   ],
+   "caveat": "unopened; a tradition, not a surviving drawing by him"
+  },
+  {
+   "id": "C37",
+   "scope": "GENERAL",
+   "stageClaim": "c_gongche",
+   "text": "Gongche notation writes notes with Chinese characters; its origin is given as the Tang dynasty and it spread in the Song; it is still used for some traditional instruments and operas.",
+   "status": "reported",
+   "sources": [
+    "S56"
+   ],
+   "caveat": "unopened; the pages are mostly encyclopedia mirrors; dates need a scholarly source"
+  },
+  {
+   "id": "C38",
+   "scope": "GENERAL",
+   "stageClaim": "c_hamparsum",
+   "text": "Hamparsum notation, developed by the Ottoman Armenian musician Hampartsum Limonciyan around 1813-1815 (or shortly before 1812 in a circle around him), became the main notation for Ottoman classical music until European notation spread; a table by Giuseppe Donizetti is reported to show that Western staff notation could not represent the Ottoman pitch system.",
+   "status": "reported",
+   "sources": [
+    "S57",
+    "S58"
+   ],
+   "caveat": "unopened; the dates differ between sources"
+  },
+  {
+   "id": "C39",
+   "scope": "GENERAL",
+   "stageClaim": "c_canon_avicenna",
+   "text": "Ibn Sina's Canon of Medicine (five books, completed in 1025) was a standard textbook in European universities for centuries and treats temperaments and humours.",
+   "status": "reported",
+   "sources": [
+    "S59"
+   ],
+   "caveat": "one unopened page; how long it was used differs between sources (to the 17th or 18th century)"
+  },
+  {
+   "id": "C40",
+   "scope": "GENERAL",
+   "stageClaim": "c_neijing",
+   "text": "The Huangdi Neijing is the central canon of East Asian medicine, most probably first compiled in the Han period; its authorship is uncertain, the attribution to the Yellow Emperor is legendary, and today's editions derive from an 11th-century editorial office. The picture of the body as channels emerged in the early imperial age.",
+   "status": "reported",
+   "sources": [
+    "S60",
+    "S61"
+   ],
+   "caveat": "unopened; described here only as a way of drawing the body, with no claim about any effect or treatment"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound)."
 }

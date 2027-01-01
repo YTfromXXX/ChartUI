@@ -33,9 +33,9 @@ def check(p):
         raise DeckError("8 sections of clicks summing to 200")
     if [s["act"] for s in secs] != ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]:
         raise DeckError("sections must follow ki, sho, ten, ketsu")
-    if [s["detail"] for s in secs] != ["detailed"] * 5 + ["outline"] * 3:
-        raise DeckError("chapters 1-5 are detailed, 6-8 are outlines")
-    for s in secs[5:]:
+    if [s["detail"] for s in secs] != ["detailed"] * 6 + ["outline"] * 2:
+        raise DeckError("chapters 1-6 are detailed, 7-8 are outlines")
+    for s in secs[6:]:
         if not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
             raise DeckError("%s: outline needs planned mechanics and known input types" % s["id"])
     if [i["n"] for i in p["chapter1"]] != list(range(1, 26)):
@@ -48,7 +48,9 @@ def check(p):
         raise DeckError("chapter 4 must be clicks 76..100")
     if [i["n"] for i in p["chapter5"]] != list(range(101, 126)):
         raise DeckError("chapter 5 must be clicks 101..125")
-    items = p["chapter1"] + p["chapter2"] + p["chapter3"] + p["chapter4"] + p["chapter5"]
+    if [i["n"] for i in p["chapter6"]] != list(range(126, 151)):
+        raise DeckError("chapter 6 must be clicks 126..150")
+    items = p["chapter1"] + p["chapter2"] + p["chapter3"] + p["chapter4"] + p["chapter5"] + p["chapter6"]
     for it in items:
         n = it["n"]
         if it["kind"] not in KINDS or it["speaker"] not in p["characters"] or it["backdrop"] not in BACKDROPS:
@@ -87,6 +89,11 @@ def check(p):
     for w in PRESSURE:
         if w in blob:
             raise DeckError("pressure wording: " + w)
+    gm = p["guards_medical"]
+    for it in items:
+        for w in gm["banned"]:
+            if w in (it["text"] or ""):
+                raise DeckError("click %d: no claim of effect, treatment or diagnosis: %s" % (it["n"], w))
     for w in FILM:
         if w in blob:
             raise DeckError("real person or film name: " + w)
@@ -94,7 +101,7 @@ def check(p):
         for w in REAL:
             if w in (it.get("note") or "") or (w in (it["text"] or "") and not (it["speaker"] == "luna6" and "報告あり" in it["text"])):
                 raise DeckError("real person or film name outside a reported caption: " + w)
-    if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter3"][-1].get("rest_offer") is not True or p["chapter4"][-1].get("rest_offer") is not True or p["chapter5"][-1].get("rest_offer") is not True or p["chapter5"][0]["kind"] != "image_only" or p["chapter4"][0]["kind"] != "image_only" or p["chapter2"][0]["kind"] != "image_only" or p["chapter3"][0]["kind"] != "image_only":
+    if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter3"][-1].get("rest_offer") is not True or p["chapter4"][-1].get("rest_offer") is not True or p["chapter5"][-1].get("rest_offer") is not True or p["chapter6"][-1].get("rest_offer") is not True or p["chapter6"][0]["kind"] != "image_only" or p["chapter5"][0]["kind"] != "image_only" or p["chapter4"][0]["kind"] != "image_only" or p["chapter2"][0]["kind"] != "image_only" or p["chapter3"][0]["kind"] != "image_only":
         raise DeckError("each detailed chapter opens with a title card and closes with a rest offer")
     h = p["route_hud"]
     if h["weather"]["slot"]["status"] != "not_integrated" or h["weather"]["slot"]["verified"] is not False or h["weather"]["label"] != "DEMO":
@@ -138,12 +145,12 @@ HEAD = ["", "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画�
 
 def storyboard(p):
     check(p)
-    out = ["# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6〜8章の骨子", "",
+    out = ["# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6章「客人の比較」(126〜150)、第7〜8章の骨子", "",
            "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。"]
-    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"]), ("## 第3章 工房の分業: 手が連なる", p["chapter3"]), ("## 第4章 札遊び: 修道士と四匹の猫", p["chapter4"]), ("## 第5章 紅との出会い", p["chapter5"])):
+    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"]), ("## 第3章 工房の分業: 手が連なる", p["chapter3"]), ("## 第4章 札遊び: 修道士と四匹の猫", p["chapter4"]), ("## 第5章 紅との出会い", p["chapter5"]), ("## 第6章 客人の比較: 体を見る流儀", p["chapter6"])):
         out += ["", title] + HEAD + _rows(p, chapter)
-    out += ["", "## 第6〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
-    for s in p["sections"][5:]:
+    out += ["", "## 第7〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
+    for s in p["sections"][6:]:
         pl = s["planned"]
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (s["id"], s["canal"], s["act"], s["title"], ", ".join(pl["kinds"]), pl["board"] or "-", ", ".join(pl["inputs"]), ", ".join(pl["animations"]) or "-", ", ".join(pl["image_only"]) or "-"))
     h = p["route_hud"]
