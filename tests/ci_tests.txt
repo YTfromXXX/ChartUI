@@ -70,3 +70,4 @@ nurse_station/tests/test_market_tables.py
 nurse_station/tests/test_ch7_plan.py
 nurse_station/tests/test_drama.py
 nurse_station/tests/test_purple_profile.py
+nurse_station/tests/test_purple_monitor.py

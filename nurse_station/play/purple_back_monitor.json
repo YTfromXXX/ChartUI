@@ -1,0 +1,88 @@
+{
+ "format": "back-monitor/1",
+ "isProvisional": true,
+ "title": "gemPurple の背中: 描画研究のモニター(窓)",
+ "note": "A design for a research monitor window shaped like gemPurple's back. gemPurple is a FICTIONAL adult character; the back is a stylised, plain silhouette of a human back in general: no real person's back, no scan, no body detail. The inner drawing is a biomechanical vertical column (like a centipede) crossed by skull-like horizontal arches (like a dragon or reptile skull), over which animal-pattern tattoo motifs fade slowly, forever. The owner named a painter's centipede-like biomechanical patterns only as a mood; this is not a reproduction, a tracing or a use of any work. The loop is slow and flash-free, it can be stopped, it respects reduced motion, and there is no gore, no nudity and no medical imagery. Unity is a DESIGN only here: nothing is built in Unity, and every budget is provisional (仮).",
+ "layers": [
+  {
+   "id": "silhouette",
+   "what": "無地の、一般的な人の背中の形(首、肩、先細りの胴)",
+   "detail": "none"
+  },
+  {
+   "id": "column",
+   "what": "縦の骨格。ムカデのような節と、対の肋状の脚。生体機械風",
+   "count": 24,
+   "note": "24 は、人の背骨の節の数にならった、様式化した数"
+  },
+  {
+   "id": "arches",
+   "what": "横の骨格。ドラゴンやトカゲの頭骨に見立てた形を、背骨から左右へ向けて並べる",
+   "count": 5,
+   "note": "胴の細りに合わせて、下の段ほど小さい"
+  },
+  {
+   "id": "motifs",
+   "what": "動物模様の刺青。蛇、鯉、鶴、虎、豹、羽根、うろこ、蝶",
+   "count": 8,
+   "names": [
+    "snake",
+    "koi",
+    "crane",
+    "tiger",
+    "leopard",
+    "feather",
+    "scales",
+    "butterfly"
+   ]
+  }
+ ],
+ "loop": {
+  "endless": true,
+  "slot_seconds": 10,
+  "loop_seconds": 80,
+  "crossfade_seconds": 2.4,
+  "flashes_per_second": 0,
+  "note": "模様は、10秒ごとに、2.4秒かけてゆっくり入れ替わる。80秒で一巡して、永遠に繰り返す"
+ },
+ "controls": {
+  "pause": true,
+  "reduced_motion": "static first motif",
+  "soft_rest_minutes": 20,
+  "blocking": false,
+  "note": "「とめる」で止まる。動きを減らす設定では、最初の模様だけを静止して見せる。20分たつと、静かな一行(目を休めてもかまいません)が出るだけで、何も止めない"
+ },
+ "unity": {
+  "status": "設計のみ",
+  "pipeline": "URP、Shader Graph、VFX Graph の想定。背中の面に、RenderTexture を貼る",
+  "layers_to_unity": {
+   "silhouette": "メッシュ(低ポリゴン)",
+   "column": "節ごとのインスタンス描画",
+   "arches": "左右対称の5つのメッシュ",
+   "motifs": "8つのテクスチャと、ゆっくりした不透明度のシェーダー"
+  },
+  "budget_provisional": true,
+  "budget": {
+   "fps": 30,
+   "note": "目標値は仮。測ってから決める"
+  },
+  "network": false,
+  "camera": false,
+  "stores_data": false
+ },
+ "inspiration": {
+  "note": "生体機械風の様式(あなたが挙げた画家のムカデのような模様)を、雰囲気としてだけ連想した。作品は、複製も、なぞりも、画像の使用もしない",
+  "reproduces": false,
+  "traces": false,
+  "images_used": false
+ },
+ "preview": "play/purple_back_monitor.html(ブラウザで開ける1ファイル。生成は deck/purple_monitor.py)",
+ "guards": [
+  "fiction: no real person's back and no scan",
+  "no gore, no nudity, no medical imagery",
+  "flash-free and slow; can be stopped; reduced motion is respected",
+  "a soft rest line only, never blocking",
+  "no network, no camera, no stored data",
+  "no work of any artist is reproduced, traced or used"
+ ]
+}
