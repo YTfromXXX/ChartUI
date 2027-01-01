@@ -26,7 +26,10 @@
   "leo": "レオ(架空の獅子風の猫)",
   "petra": "ペトラ(架空の茶トラ猫)",
   "yona": "ヨナ(架空の黒白猫)",
-  "nurse_sg": "ナース SUPERGENESIS-xlv(架空・ナースステーションの看護師長)"
+  "nurse_sg": "ナース SUPERGENESIS-xlv(架空・ナースステーションの看護師長)",
+  "green": "翠(gemGreen)",
+  "yellow": "黄(gemYellow)",
+  "purple": "紫(gemPurple)"
  },
  "input_types": {
   "click": "クリックのみ",
@@ -111,6 +114,18 @@
   "frame_overlay": {
    "durationMs": 800,
    "description": "同じ抽象の輪郭に、格子と流れる線が順に重なる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "lamp_dim": {
+   "durationMs": 800,
+   "description": "港の灯りが、ゆっくり落ちて、また戻る",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "red_port_lights": {
+   "durationMs": 800,
+   "description": "赤い灯りが、岸に沿って順にともる",
    "reducedMotion": "cut",
    "flashes": 0
   }
@@ -215,6 +230,18 @@
   "ch6_end": {
    "source": "code_drawn",
    "description": "休憩所の札"
+  },
+  "red_port": {
+   "source": "code_drawn",
+   "description": "赤い灯りの港の夕景(人物なし、文字なし)"
+  },
+  "harbour_ward": {
+   "source": "code_drawn",
+   "description": "港のナースステーション。毛布と湯気の立つ茶碗の影(人物なし、文字なし)"
+  },
+  "ch7_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札(赤と青の灯りが並ぶ)"
   }
  },
  "mini_games": {
@@ -288,7 +315,7 @@
    "act": "ketsu",
    "title": "いたわり: 赤い港の姿",
    "clicks": 25,
-   "detail": "outline",
+   "detail": "detailed",
    "planned": {
     "kinds": [
      "pair_chat",
@@ -2418,5 +2445,383 @@
    "病気が"
   ],
   "note": "the guest compares; no tradition is ranked above another"
- }
+ },
+ "chapter7": [
+  {
+   "n": 151,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "第7章です。赤い港の夕暮れ。鍵を持つ人の入口、OpenAI(想定)から。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "luna_openai",
+   "note": "章の題の札「第7章 いたわり: 赤い港の姿」。赤い港の夕景",
+   "animation": "red_port_lights"
+  },
+  {
+   "n": 152,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "港の壁の赤に、名前がほしい。メットの収蔵品 API(想定)に聞く。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "red_met",
+   "note": "壁の赤を、一枚ずつ並べる。ナース SUPERGENESIS-xlv の影が、毛布をたたむ",
+   "image": "red_port"
+  },
+  {
+   "n": 153,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "今夜の波と風は、Open-Meteo(想定)の出典を、書き写します。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "blue_weather",
+   "note": "予報は作らない。出典の空欄に、書き写す"
+  },
+  {
+   "n": 154,
+   "kind": "narration",
+   "speaker": "green",
+   "text": "港町の人の数は、e-Stat(想定)の表で読む。読むだけです。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "green_estat",
+   "note": "表の罫線と空欄",
+   "image": "harbour_ward"
+  },
+  {
+   "n": 155,
+   "kind": "input",
+   "speaker": "yellow",
+   "text": "港の通信の混み具合は、Cloudflare Radar(想定)で見ます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "reflect",
+    "what": "ナース SUPERGENESIS-xlv の問診 1/4(考えるだけ。答えは保存しない)"
+   },
+   "api": "yellow_radar",
+   "note": "ナースの問診 1/4。実際の問いは prewriting.py で、答えは保存しない"
+  },
+  {
+   "n": 156,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "この港に集まる国々は、REST Countries(想定)で一つずつ確かめる。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "purple_countries",
+   "note": "国の名前の札が、卓に並ぶ。順番に優劣はない"
+  },
+  {
+   "n": 157,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "Claude を使う人の入口は、Anthropic(想定)。鍵は、ここに入れません。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "choice",
+    "what": "つぎに見る灯り",
+    "options": [
+     {
+      "id": "red",
+      "label": "赤い灯り"
+     },
+     {
+      "id": "blue",
+      "label": "青い灯り"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "api": "luna_anthropic",
+   "note": "二つの灯りと、休む札"
+  },
+  {
+   "n": 158,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "赤の作品は、シカゴ美術館 API(想定)にも。絵と言葉を並べる。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "red_aic",
+   "note": "額の下の題名札。絵は動かない",
+   "animation": "lamp_dim"
+  },
+  {
+   "n": 159,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "港の記録の出どころは、Crossref(想定)で確かめます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "blue_crossref",
+   "note": "帳面の出どころの欄"
+  },
+  {
+   "n": 160,
+   "kind": "input",
+   "speaker": "green",
+   "text": "世界の指標は、世界銀行 API(想定)。国ごとに、分けて読みます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "reflect",
+    "what": "ナース SUPERGENESIS-xlv の問診 2/4(考えるだけ。答えは保存しない)"
+   },
+   "api": "green_worldbank",
+   "note": "ナースの問診 2/4。毛布と茶。休む案内を出す",
+   "rest_offer": true
+  },
+  {
+   "n": 161,
+   "kind": "narration",
+   "speaker": "yellow",
+   "text": "遊びの港の同時接続は、Steam の数(想定)。定義を先に読む。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "yellow_steam",
+   "note": "数字の定義の札。足さない、比べない"
+  },
+  {
+   "n": 162,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "祝日は国ごとに違う。Nager.Date(想定)で、暦を並べます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "purple_nager",
+   "note": "暦の札が、国ごとに並ぶ"
+  },
+  {
+   "n": 163,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "Gemini を使う人の入口は、Google(想定)。鍵は、ここに入れません。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "choice",
+    "what": "つぎに見る灯り",
+    "options": [
+     {
+      "id": "red",
+      "label": "赤い灯り"
+     },
+     {
+      "id": "blue",
+      "label": "青い灯り"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "api": "luna_gemini",
+   "note": "二つの灯りと、休む札"
+  },
+  {
+   "n": 164,
+   "kind": "narration",
+   "speaker": "red",
+   "text": "赤の名前と近い色は、The Color API(想定)で探します。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "red_color",
+   "note": "色見本の札。名前を呼ぶ",
+   "image": "red_port"
+  },
+  {
+   "n": 165,
+   "kind": "input",
+   "speaker": "blue",
+   "text": "研究の広がりは、OpenAlex(想定)。台帳に、報告として書きます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "reflect",
+    "what": "ナース SUPERGENESIS-xlv の問診 3/4(考えるだけ。答えは保存しない)"
+   },
+   "api": "blue_openalex",
+   "note": "ナースの問診 3/4。台帳の壁は、まだ一枚もない"
+  },
+  {
+   "n": 166,
+   "kind": "narration",
+   "speaker": "green",
+   "text": "為替のレートは、Frankfurter(想定)で読む。取引はしません。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "green_frankfurter",
+   "note": "読むだけ。売買も財布もない"
+  },
+  {
+   "n": 167,
+   "kind": "narration",
+   "speaker": "yellow",
+   "text": "ゲームの一覧と評価は、RAWG(想定)。市場の見取り図に使います。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "yellow_rawg",
+   "note": "見取り図の枠。数字はすべて仮"
+  },
+  {
+   "n": 168,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "港の場所と座標は、GeoNames(想定)で調べます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "purple_geonames",
+   "note": "地図の折り目。紫の藤色"
+  },
+  {
+   "n": 169,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "Mistral を使う人の入口も、ここに(想定)。鍵は、入れません。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "choice",
+    "what": "つぎに見る灯り",
+    "options": [
+     {
+      "id": "red",
+      "label": "赤い灯り"
+     },
+     {
+      "id": "blue",
+      "label": "青い灯り"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "api": "luna_mistral",
+   "note": "二つの灯りと、休む札"
+  },
+  {
+   "n": 170,
+   "kind": "input",
+   "speaker": "red",
+   "text": "赤い港の波は、Open-Meteo の海の API(想定)で見ます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "reflect",
+    "what": "ナース SUPERGENESIS-xlv の問診 4/4(考えるだけ。答えは保存しない)"
+   },
+   "api": "red_marine",
+   "note": "ナースの問診 4/4。最後の問いは、休むかどうか。休む案内を出す",
+   "rest_offer": true
+  },
+  {
+   "n": 171,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "昔のページの姿は、Wayback(想定)で確かめます。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "blue_wayback",
+   "note": "帳面の昔の頁"
+  },
+  {
+   "n": 172,
+   "kind": "input",
+   "speaker": "green",
+   "text": "資産の価格は、CoinGecko(想定)で読むだけ。財布はありません。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "memo",
+    "what": "短いメモ(200字以内・この画面の中だけ・個人情報不可)。書かなくてもよい"
+   },
+   "api": "green_coingecko",
+   "note": "読むだけ"
+  },
+  {
+   "n": 173,
+   "kind": "narration",
+   "speaker": "yellow",
+   "text": "IGDB(想定)も、RAWG と見比べます。定義を、そろえてから。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "yellow_igdb",
+   "note": "二つの表を並べる"
+  },
+  {
+   "n": 174,
+   "kind": "narration",
+   "speaker": "purple",
+   "text": "API の一覧そのものは、APIs.guru(想定)。国と分野で仕分ける。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "purple_apisguru",
+   "note": "仕分けの札。空白は空白のまま"
+  },
+  {
+   "n": 175,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "最後の入口は、Hugging Face(想定)。今夜は、ここまで。休んでください。",
+   "backdrop": "red_port",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "api": "luna_hf",
+   "note": "休憩所の札。赤と青の灯りが並ぶ",
+   "image": "ch7_end",
+   "rest_offer": true
+  }
+ ]
 }

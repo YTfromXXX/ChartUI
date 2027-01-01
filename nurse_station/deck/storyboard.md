@@ -1,4 +1,4 @@
-# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6章「客人の比較」(126〜150)、第7〜8章の骨子
+# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4章「札遊び」(76〜100)、第5章「紅との出会い」(101〜125)、第6章「客人の比較」(126〜150)、第7章「いたわり: 赤い港の姿」(151〜175)、第8章の骨子
 
 生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。
 
@@ -182,11 +182,40 @@
 | 149 | narration | ルナ6(語り・ナビゲーター) | 次の章は、江戸の港。地図の外の体が、誰のものかを問います。 | 背景: card_table | クリックで次へ |
 | 150 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch6_end<br>休憩所の札<br>休む案内を出す | クリックで次へ |
 
-## 第7〜8章の骨子(各25クリック)
+## 第7章 いたわり: 赤い港の姿
+
+| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |
+|---|---|---|---|---|---|
+| 151 | narration | ルナ6(語り・ナビゲーター) | 第7章です。赤い港の夕暮れ。鍵を持つ人の入口、OpenAI(想定)から。 | 背景: red_port<br>動き: red_port_lights(800ms、赤い灯りが、岸に沿って順にともる)<br>章の題の札「第7章 いたわり: 赤い港の姿」。赤い港の夕景 | クリックで次へ |
+| 152 | narration | 紅(gemRed) | 港の壁の赤に、名前がほしい。メットの収蔵品 API(想定)に聞く。 | 背景: red_port<br>画像: red_port<br>壁の赤を、一枚ずつ並べる。ナース SUPERGENESIS-xlv の影が、毛布をたたむ | クリックで次へ |
+| 153 | narration | 碧(gemBlue) | 今夜の波と風は、Open-Meteo(想定)の出典を、書き写します。 | 背景: red_port<br>予報は作らない。出典の空欄に、書き写す | クリックで次へ |
+| 154 | narration | 翠(gemGreen) | 港町の人の数は、e-Stat(想定)の表で読む。読むだけです。 | 背景: red_port<br>画像: harbour_ward<br>表の罫線と空欄 | クリックで次へ |
+| 155 | input | 黄(gemYellow) | 港の通信の混み具合は、Cloudflare Radar(想定)で見ます。 | 背景: red_port<br>ナースの問診 1/4。実際の問いは prewriting.py で、答えは保存しない | ナース SUPERGENESIS-xlv の問診 1/4(考えるだけ。答えは保存しない) |
+| 156 | narration | 紫(gemPurple) | この港に集まる国々は、REST Countries(想定)で一つずつ確かめる。 | 背景: red_port<br>国の名前の札が、卓に並ぶ。順番に優劣はない | クリックで次へ |
+| 157 | input | ルナ6(語り・ナビゲーター) | Claude を使う人の入口は、Anthropic(想定)。鍵は、ここに入れません。 | 背景: red_port<br>二つの灯りと、休む札 | つぎに見る灯り: 赤い灯り / 青い灯り / 休む |
+| 158 | narration | 紅(gemRed) | 赤の作品は、シカゴ美術館 API(想定)にも。絵と言葉を並べる。 | 背景: red_port<br>動き: lamp_dim(800ms、港の灯りが、ゆっくり落ちて、また戻る)<br>額の下の題名札。絵は動かない | クリックで次へ |
+| 159 | narration | 碧(gemBlue) | 港の記録の出どころは、Crossref(想定)で確かめます。 | 背景: red_port<br>帳面の出どころの欄 | クリックで次へ |
+| 160 | input | 翠(gemGreen) | 世界の指標は、世界銀行 API(想定)。国ごとに、分けて読みます。 | 背景: red_port<br>ナースの問診 2/4。毛布と茶。休む案内を出す<br>休む案内を出す | ナース SUPERGENESIS-xlv の問診 2/4(考えるだけ。答えは保存しない) |
+| 161 | narration | 黄(gemYellow) | 遊びの港の同時接続は、Steam の数(想定)。定義を先に読む。 | 背景: red_port<br>数字の定義の札。足さない、比べない | クリックで次へ |
+| 162 | narration | 紫(gemPurple) | 祝日は国ごとに違う。Nager.Date(想定)で、暦を並べます。 | 背景: red_port<br>暦の札が、国ごとに並ぶ | クリックで次へ |
+| 163 | input | ルナ6(語り・ナビゲーター) | Gemini を使う人の入口は、Google(想定)。鍵は、ここに入れません。 | 背景: red_port<br>二つの灯りと、休む札 | つぎに見る灯り: 赤い灯り / 青い灯り / 休む |
+| 164 | narration | 紅(gemRed) | 赤の名前と近い色は、The Color API(想定)で探します。 | 背景: red_port<br>画像: red_port<br>色見本の札。名前を呼ぶ | クリックで次へ |
+| 165 | input | 碧(gemBlue) | 研究の広がりは、OpenAlex(想定)。台帳に、報告として書きます。 | 背景: red_port<br>ナースの問診 3/4。台帳の壁は、まだ一枚もない | ナース SUPERGENESIS-xlv の問診 3/4(考えるだけ。答えは保存しない) |
+| 166 | narration | 翠(gemGreen) | 為替のレートは、Frankfurter(想定)で読む。取引はしません。 | 背景: red_port<br>読むだけ。売買も財布もない | クリックで次へ |
+| 167 | narration | 黄(gemYellow) | ゲームの一覧と評価は、RAWG(想定)。市場の見取り図に使います。 | 背景: red_port<br>見取り図の枠。数字はすべて仮 | クリックで次へ |
+| 168 | narration | 紫(gemPurple) | 港の場所と座標は、GeoNames(想定)で調べます。 | 背景: red_port<br>地図の折り目。紫の藤色 | クリックで次へ |
+| 169 | input | ルナ6(語り・ナビゲーター) | Mistral を使う人の入口も、ここに(想定)。鍵は、入れません。 | 背景: red_port<br>二つの灯りと、休む札 | つぎに見る灯り: 赤い灯り / 青い灯り / 休む |
+| 170 | input | 紅(gemRed) | 赤い港の波は、Open-Meteo の海の API(想定)で見ます。 | 背景: red_port<br>ナースの問診 4/4。最後の問いは、休むかどうか。休む案内を出す<br>休む案内を出す | ナース SUPERGENESIS-xlv の問診 4/4(考えるだけ。答えは保存しない) |
+| 171 | narration | 碧(gemBlue) | 昔のページの姿は、Wayback(想定)で確かめます。 | 背景: red_port<br>帳面の昔の頁 | クリックで次へ |
+| 172 | input | 翠(gemGreen) | 資産の価格は、CoinGecko(想定)で読むだけ。財布はありません。 | 背景: red_port<br>読むだけ | 短いメモ(200字以内・この画面の中だけ・個人情報不可)。書かなくてもよい |
+| 173 | narration | 黄(gemYellow) | IGDB(想定)も、RAWG と見比べます。定義を、そろえてから。 | 背景: red_port<br>二つの表を並べる | クリックで次へ |
+| 174 | narration | 紫(gemPurple) | API の一覧そのものは、APIs.guru(想定)。国と分野で仕分ける。 | 背景: red_port<br>仕分けの札。空白は空白のまま | クリックで次へ |
+| 175 | narration | ルナ6(語り・ナビゲーター) | 最後の入口は、Hugging Face(想定)。今夜は、ここまで。休んでください。 | 背景: red_port<br>画像: ch7_end<br>休憩所の札。赤と青の灯りが並ぶ<br>休む案内を出す | クリックで次へ |
+
+## 第8章の骨子(25クリック)
 
 | 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |
 |---|---|---|---|---|---|---|---|---|
-| ch7 | care | ketsu | いたわり: 赤い港の姿 | pair_chat, narration, image_only | - | choice, reflect, memo, click | lamp_dim, red_port_lights | night_window, red_port |
 | ch8 | rest | ketsu | 札を並べる: 今夜はここまで | board, narration, image_only | solitaire_lay: 出どころの分かる札だけ並べて終える | board_click, click | cards_settle | lagoon_dawn |
 
 ## ルート表示と天気(ドライバー=利用者、ナビゲーター=ルナ6)
@@ -221,6 +250,8 @@
 - `dusk_light`: 光が琥珀から青へゆっくり変わる(800ms)
 - `two_cards_meet`: 赤い札と青い札が寄り、端が触れて止まる(800ms)
 - `frame_overlay`: 同じ抽象の輪郭に、格子と流れる線が順に重なる(800ms)
+- `lamp_dim`: 港の灯りが、ゆっくり落ちて、また戻る(800ms)
+- `red_port_lights`: 赤い灯りが、岸に沿って順にともる(800ms)
 
 ## 札あそび
 

@@ -56,7 +56,7 @@ def test_no_key_price_address_pressure_or_trade_wording_and_rest_offers_are_pres
 
 def test_chapter_7_outline_points_at_the_plan_and_the_gem_branches_still_cover_the_same_five_gems():
     s7 = DECK["sections"][6]
-    assert s7["planned"]["api_plan"].startswith("play/ch7_api_plan.json") and s7["detail"] == "outline"
+    assert s7["planned"]["api_plan"].startswith("play/ch7_api_plan.json") and s7["detail"] == "detailed"
     assert set(P["speakers"]) - {"luna6"} == {"red", "blue", "green", "yellow", "purple"} and {g.replace("gem", "").lower() for g in BRANCH["branches"]} == set(P["speakers"]) - {"luna6"}
 
 

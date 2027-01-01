@@ -14,7 +14,7 @@ PLAN = dp.load()
 
 def test_plan_is_200_clicks_in_8_chapters_with_chapter_1_written_out():
     assert dp.check(PLAN) is True and sum(s["clicks"] for s in PLAN["sections"]) == 200 and len(PLAN["chapter1"]) == 25
-    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 6 + ["outline"] * 2 and PLAN["deck"]["slide_per_click"] is True
+    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 7 + ["outline"] and PLAN["deck"]["slide_per_click"] is True
     assert [s["act"] for s in PLAN["sections"]] == ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]
 
 
@@ -66,6 +66,9 @@ def test_the_checker_rejects_unsafe_or_broken_plans(edit, needle):
 
 def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
     md = (NS / "deck/storyboard.md").read_text(encoding="utf-8")
+    for n in range(151, 176):
+        assert re.search(r"^\| %d \|" % n, md, re.M), n
+    assert "## 第8章の骨子(25クリック)" in md and "| ch7 |" not in md
     assert md == dp.storyboard(PLAN) + "" or md.rstrip() == dp.storyboard(PLAN).rstrip()
     for n in range(1, 26):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
@@ -79,8 +82,7 @@ def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
         assert re.search(r"^\| %d \|" % n, md, re.M), n
     for n in range(126, 151):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
-    for ch in range(7, 9):
-        assert "| ch%d |" % ch in md
+    assert "| ch8 |" in md
     assert "休む案内を出す" in md and "マジックムーブ" in md
 
 
