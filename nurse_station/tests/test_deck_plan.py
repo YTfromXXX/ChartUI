@@ -14,7 +14,7 @@ PLAN = dp.load()
 
 def test_plan_is_200_clicks_in_8_chapters_with_chapter_1_written_out():
     assert dp.check(PLAN) is True and sum(s["clicks"] for s in PLAN["sections"]) == 200 and len(PLAN["chapter1"]) == 25
-    assert [s["detail"] for s in PLAN["sections"]] == ["detailed", "detailed"] + ["outline"] * 6 and PLAN["deck"]["slide_per_click"] is True
+    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 3 + ["outline"] * 5 and PLAN["deck"]["slide_per_click"] is True
     assert [s["act"] for s in PLAN["sections"]] == ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]
 
 
@@ -71,7 +71,9 @@ def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
         assert re.search(r"^\| %d \|" % n, md, re.M), n
     for n in range(26, 51):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
-    for ch in range(3, 9):
+    for n in range(51, 76):
+        assert re.search(r"^\| %d \|" % n, md, re.M), n
+    for ch in range(4, 9):
         assert "| ch%d |" % ch in md
     assert "休む案内を出す" in md and "マジックムーブ" in md
 
@@ -121,6 +123,33 @@ def test_route_hud_shows_pace_and_order_never_right_or_wrong_and_the_weather_slo
     (lambda p: p["sections"][1].update(detail="outline"), "detailed"),
 ])
 def test_the_checker_rejects_broken_chapter_2_and_route_rules(edit, needle):
+    p = copy.deepcopy(PLAN)
+    edit(p)
+    with pytest.raises(dp.DeckError, match=needle):
+        dp.check(p)
+
+
+def test_chapter_3_is_written_out_with_bellini_as_a_reported_subject_and_fictional_speakers():
+    ch3 = PLAN["chapter3"]
+    assert [i["n"] for i in ch3] == list(range(51, 76)) and ch3[0]["kind"] == "image_only" and [i["n"] for i in ch3 if i.get("rest_offer")] == [60, 70, 75]
+    assert {i["kind"] for i in ch3} == {"narration", "image_only", "animation", "input", "board", "pair_chat"}
+    assert {i["speaker"] for i in ch3} >= {"orso", "giusto", "bianca", "guest", "blue", "luna6"}
+    for i in ch3:
+        text = i["text"] or ""
+        if any(r in text for r in dp.REAL):
+            assert i["speaker"] == "luna6" and "報告あり" in text                                  # real names only in the narrator's reported captions
+    assert [i["n"] for i in ch3 if "ベッリーニ" in (i["text"] or "")] == [56, 67] and "ティツィアーノ" in ch3[16]["text"]
+    assert all(c in PLAN["characters"] for c in ("orso", "giusto", "bianca")) and "架空" in PLAN["characters"]["orso"]
+    assert {"hands_pass", "print_run", "lineage_lines"} <= set(PLAN["animations"]) and all(PLAN["animations"][a]["durationMs"] <= 800 for a in ("hands_pass", "print_run", "lineage_lines"))
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["chapter3"].pop(), "51..75"), (lambda p: p["chapter3"][1].update(text="ベッリーニが語る"), "outside a reported caption"),
+    (lambda p: p["chapter3"][6].update(text="ベッリーニの話だ"), "outside a reported caption"), (lambda p: p["chapter3"][5].update(text="ベッリーニは多くの弟子を育てた。"), "outside a reported caption"),
+    (lambda p: p["chapter3"][9].pop("rest_offer"), "rest offer"), (lambda p: p["chapter3"][-1].pop("rest_offer"), "rest offer|closes"),
+    (lambda p: p["chapter3"][2].update(animation="nope"), "animation must be known"), (lambda p: p["sections"][2].update(detail="outline"), "detailed"),
+])
+def test_the_checker_rejects_broken_chapter_3(edit, needle):
     p = copy.deepcopy(PLAN)
     edit(p)
     with pytest.raises(dp.DeckError, match=needle):

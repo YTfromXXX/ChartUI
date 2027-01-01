@@ -1025,6 +1025,16 @@ export const STAGE = {
    "text": "Giovanni Bellini as teacher of Titian and Giorgione (reported).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_tarot_origin": {
+   "text": "Tarot began as a 15th-century Italian card game; divination came later (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanged_man_name_gap": {
+   "text": "The Hanged Man's early Italian name was not found; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

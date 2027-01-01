@@ -242,6 +242,38 @@
    "kind": "secondary",
    "opened": false,
    "note": "listed by search; not opened. Summary: the Giorgione-Bellini teaching link rests on one art-introduction site in the results; not corroborated."
+  },
+  {
+   "id": "S31",
+   "title": "Tarot cards history (National Geographic)",
+   "url": "https://www.nationalgeographic.com/history/article/tarot-cards-history-fortune-telling",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: early tarot was a card game in 15th-century Italy with no link to fortune-telling."
+  },
+  {
+   "id": "S32",
+   "title": "Tarot (The Met, Perspectives)",
+   "url": "https://www.metmuseum.org/perspectives/tarot-2",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the Visconti-Sforza deck dated to shortly after 1450; the game's rules have probably changed little."
+  },
+  {
+   "id": "S33",
+   "title": "The colorful history of tarot (Smithsonian Magazine)",
+   "url": "https://www.smithsonianmag.com/arts-culture/colorful-history-tarot-mesmerizing-decks-themselves-180986811/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: late-18th-century French occultists (Court de Gebelin) tied the cards to 'ancient wisdom' with unsubstantiated claims."
+  },
+  {
+   "id": "S34",
+   "title": "Web search summaries (the Hanged Man's Italian name), 2027-01-01",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "summaries only: none of the results mentions the nickname 'Il Traditore' or how the Hanged Man was read in the 15th century"
   }
  ],
  "claims": [
@@ -469,7 +501,31 @@
     "S30"
    ],
    "caveat": "unopened; dates approximate; the workshop-management claim comes from a single summary line"
+  },
+  {
+   "id": "C20",
+   "scope": "GENERAL",
+   "stageClaim": "c_tarot_origin",
+   "text": "Tarot began in mid-15th-century northern Italy as a card game (the Visconti-Sforza decks, shortly after 1450); fortune-telling and 'ancient wisdom' claims were added by French occultists from the late 18th century, without evidence.",
+   "status": "reported",
+   "sources": [
+    "S31",
+    "S32",
+    "S33"
+   ],
+   "caveat": "three unopened secondary pages; the late-18th-century occult claims are described as unsubstantiated"
+  },
+  {
+   "id": "C21",
+   "scope": "GENERAL",
+   "stageClaim": "c_hanged_man_name_gap",
+   "text": "No source found for the Hanged Man's early Italian nickname (the owner's or general-knowledge 'Il Traditore'); how the card was read in the 15th century is not in the results.",
+   "status": "search-gap",
+   "sources": [
+    "S34"
+   ],
+   "caveat": "one round of searching; treat the nickname as unverified"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap."
 }

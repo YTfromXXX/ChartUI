@@ -5,7 +5,7 @@
 ## 読む順番
 1. `README.md`: 全体の説明
 2. `docs/paper_stage_framework.md`: 論文ステージ(起承転結・背景・主張の確認状況)
-3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う)
+3. `deck/storyboard.md`: **200クリックのデッキの台本と脚本**(第1章 碧の語り、第2章 出どころを問う、第3章 工房の分業)
 4. `docs/research_notes_and_discussion.md`: 調査メモ(名前と出典の状況)、ルート表示と天気、議論の材料
 5. `solitaire200/HANDOFF.md`: Mac や次の作業場所への引き継ぎ
 
@@ -17,6 +17,8 @@
 - `deck/venice_scenes.py`: その検査
 - `play/insertion_plan.json`: ベッリーニ・岡青洲・映画館の雰囲気を、どの章に入れるか(同意の場面つき)
 - `deck/insertion_plan.py`: その検査
+- `play/cyber_venice_world.json`: サイバー・ヴェネチアの世界観(連想を形として、ギルガメッシュの骨格、宅録選手)
+- `deck/cyber_world.py`: その検査
 - `play/gem_red_kit.json`: gemRed の持ち物(未連携・未確認)
 - `play/lounge_trip.json`: ルナ6のラウンジ話(音楽API・旅行の枠は設計のみ)
 - `deck/deck_plan.json`: 200クリックのデッキ計画(1クリック=1スライド)
@@ -30,7 +32,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張19・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張21・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

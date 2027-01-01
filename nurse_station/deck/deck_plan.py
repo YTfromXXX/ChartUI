@@ -6,7 +6,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 KINDS = ("narration", "image_only", "animation", "input", "board", "pair_chat")
 INPUT_TYPES = ("click", "reflect", "choice", "board_click", "memo")
 PRESSURE = ("今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残りわずか", "残り時間", "見逃", "急い", "ここだけ", "最後のチャンス")
-REAL = ("ティツィアーノ", "クリムト", "ウォーホル", "ヴェサリウス", "ハンター", "ポケモン", "サトシ", "ピカチュウ", "ラティ")
+REAL = ("ティツィアーノ", "クリムト", "ウォーホル", "ヴェサリウス", "ハンター", "ベッリーニ", "ヴェロネーゼ", "バスキア", "華岡青洲")
+FILM = ("ポケモン", "サトシ", "ピカチュウ", "ラティ")
 BACKDROPS = ("canal_morning", "workshop_court", "archive_hall", "lagoon_night", "card_table")
 
 
@@ -32,16 +33,18 @@ def check(p):
         raise DeckError("8 sections of clicks summing to 200")
     if [s["act"] for s in secs] != ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]:
         raise DeckError("sections must follow ki, sho, ten, ketsu")
-    if [s["detail"] for s in secs] != ["detailed", "detailed"] + ["outline"] * 6:
-        raise DeckError("chapters 1 and 2 are detailed, 3-8 are outlines")
-    for s in secs[2:]:
+    if [s["detail"] for s in secs] != ["detailed"] * 3 + ["outline"] * 5:
+        raise DeckError("chapters 1-3 are detailed, 4-8 are outlines")
+    for s in secs[3:]:
         if not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
             raise DeckError("%s: outline needs planned mechanics and known input types" % s["id"])
     if [i["n"] for i in p["chapter1"]] != list(range(1, 26)):
         raise DeckError("chapter 1 must be clicks 1..25")
     if [i["n"] for i in p["chapter2"]] != list(range(26, 51)):
         raise DeckError("chapter 2 must be clicks 26..50")
-    items = p["chapter1"] + p["chapter2"]
+    if [i["n"] for i in p["chapter3"]] != list(range(51, 76)):
+        raise DeckError("chapter 3 must be clicks 51..75")
+    items = p["chapter1"] + p["chapter2"] + p["chapter3"]
     for it in items:
         n = it["n"]
         if it["kind"] not in KINDS or it["speaker"] not in p["characters"] or it["backdrop"] not in BACKDROPS:
@@ -74,10 +77,14 @@ def check(p):
     for w in PRESSURE:
         if w in blob:
             raise DeckError("pressure wording: " + w)
-    for w in REAL:
+    for w in FILM:
         if w in blob:
             raise DeckError("real person or film name: " + w)
-    if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter2"][0]["kind"] != "image_only":
+    for it in items:
+        for w in REAL:
+            if w in (it.get("note") or "") or (w in (it["text"] or "") and not (it["speaker"] == "luna6" and "報告あり" in it["text"])):
+                raise DeckError("real person or film name outside a reported caption: " + w)
+    if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter3"][-1].get("rest_offer") is not True or p["chapter2"][0]["kind"] != "image_only" or p["chapter3"][0]["kind"] != "image_only":
         raise DeckError("each detailed chapter opens with a title card and closes with a rest offer")
     h = p["route_hud"]
     if h["weather"]["slot"]["status"] != "not_integrated" or h["weather"]["slot"]["verified"] is not False or h["weather"]["label"] != "DEMO":
@@ -119,12 +126,12 @@ HEAD = ["", "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画�
 
 def storyboard(p):
     check(p)
-    out = ["# 台本と脚本: 第1章「碧の語り」(クリック 1〜25)、第2章「出どころを問う」(26〜50)、第3〜8章の骨子", "",
+    out = ["# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4〜8章の骨子", "",
            "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。"]
-    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"])):
+    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"]), ("## 第3章 工房の分業: 手が連なる", p["chapter3"])):
         out += ["", title] + HEAD + _rows(p, chapter)
-    out += ["", "## 第3〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
-    for s in p["sections"][2:]:
+    out += ["", "## 第4〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
+    for s in p["sections"][3:]:
         pl = s["planned"]
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (s["id"], s["canal"], s["act"], s["title"], ", ".join(pl["kinds"]), pl["board"] or "-", ", ".join(pl["inputs"]), ", ".join(pl["animations"]) or "-", ", ".join(pl["image_only"]) or "-"))
     h = p["route_hud"]

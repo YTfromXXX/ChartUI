@@ -1,4 +1,4 @@
-# 台本と脚本: 第1章「碧の語り」(クリック 1〜25)、第2章「出どころを問う」(26〜50)、第3〜8章の骨子
+# 台本と脚本: 第1章「碧の語り」(1〜25)、第2章「出どころを問う」(26〜50)、第3章「工房の分業」(51〜75)、第4〜8章の骨子
 
 生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。
 
@@ -62,11 +62,40 @@
 | 49 | narration | ルナ6(語り・ナビゲーター) | 次のクリックで50。200のうちの、4分の1です。 | 背景: archive_hall | クリックで次へ |
 | 50 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch2_end<br>休憩所の札<br>休む案内を出す | クリックで次へ |
 
-## 第3〜8章の骨子(各25クリック)
+## 第3章 工房の分業: 手が連なる
+
+| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |
+|---|---|---|---|---|---|
+| 51 | image_only | (話者なし) | (なし) | 背景: workshop_court<br>画像のみ: ch3_title<br>章の題だけの札「第3章 工房の分業」 | クリックで次へ |
+| 52 | narration | ルナ6(語り・ナビゲーター) | 第3章です。絵は、一人の手では、できませんでした。 | 背景: workshop_court | クリックで次へ |
+| 53 | animation | (話者なし) | (なし) | 背景: workshop_court<br>動き: hands_pass(800ms、筆が手から手へ渡る(絵は動かない))<br>筆が、弟子から職人へ、手から手へ渡る。絵は動かない | クリックで次へ |
+| 54 | narration | 碧(gemBlue) | 工房には、粉と膠と、夜明け前の光がありました。 | 背景: workshop_court | クリックで次へ |
+| 55 | image_only | (話者なし) | (なし) | 背景: workshop_court<br>画像のみ: workshop_benches<br>作業台が並ぶ工房の絵。人物なし、文字なし | クリックで次へ |
+| 56 | narration | ルナ6(語り・ナビゲーター) | 【報告あり・未確認】ベッリーニは、多くの弟子を育てたと伝わります。 | 背景: workshop_court | クリックで次へ |
+| 57 | narration | オルソ親方(架空・工房の親方の代役) | 下塗りは弟子、顔は私。仕上げは、二人で見る。 | 背景: workshop_court | クリックで次へ |
+| 58 | pair_chat | ルナ6(語り・ナビゲーター) | 工房の、どの机を見に行きますか。 | 背景: workshop_court | 3つから1つ(同じ形・事前選択なし): 下塗りの机 / 木版の台 / 休む |
+| 59 | narration | ジュスト(架空・刷りの弟子) | 同じ図を、十枚。十枚目まで、同じ線で刷れます。 | 背景: workshop_court | クリックで次へ |
+| 60 | animation | (話者なし) | (なし) | 背景: workshop_court<br>動き: print_run(800ms、同じ札が十枚、静かに積み重なる)<br>同じ札が十枚、静かに積み重なる。休む案内を出す<br>休む案内を出す | クリックで次へ |
+| 61 | narration | ビアンカ(架空・木版の彫り師) | 彫るのは私です。線を一本誤れば、全部が誤ります。 | 背景: workshop_court | クリックで次へ |
+| 62 | board | ルナ6(語り・ナビゲーター) | 札を組み合わせて、工房の分業を並べましょう。 | 背景: card_table<br>札あそび: pairs_match | 札を2枚クリック(時間制限・点数・失敗の表示なし) |
+| 63 | narration | ルナ6(語り・ナビゲーター) | 手が連なると、誰の作品と呼べばよいのでしょう。 | 背景: card_table | クリックで次へ |
+| 64 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: signature_plate<br>何も刻まれていない名札。文字なし | クリックで次へ |
+| 65 | narration | 碧(gemBlue) | 名前が一つなら、責任も一つに、見えてしまいます。 | 背景: card_table | クリックで次へ |
+| 66 | input | ルナ6(語り・ナビゲーター) | あなたが誰かと作ったものに、名前はいくつ要りますか。 | 背景: card_table | 考えるだけ。入力も保存もなし。クリックで次へ |
+| 67 | narration | ルナ6(語り・ナビゲーター) | 【報告あり・未確認】ティツィアーノも、ベッリーニに学んだとされます。 | 背景: workshop_court | クリックで次へ |
+| 68 | animation | (話者なし) | (なし) | 背景: workshop_court<br>動き: lineage_lines(800ms、師から弟子へ細い線が枝分かれして伸びる)<br>師から弟子へ、細い線が枝分かれして伸びる | クリックで次へ |
+| 69 | narration | 碧(gemBlue) | 教わった線は、次の手に、渡っていきます。 | 背景: workshop_court | クリックで次へ |
+| 70 | board | ルナ6(語り・ナビゲーター) | 見本の札を、卓に置きましょう。 | 背景: card_table<br>札あそび: solitaire_lay<br>休む案内を出す | 見本の札(DEMO)を卓へクリックで置く |
+| 71 | narration | ルナ6(語り・ナビゲーター) | 分業は速さを生み、責任の置き場を、見えにくくします。 | 背景: card_table | クリックで次へ |
+| 72 | narration | 客人 | 道具が違えば、分け方も違います。各地の工房を比べましょう。 | 背景: archive_hall | クリックで次へ |
+| 73 | image_only | (話者なし) | (なし) | 背景: archive_hall<br>画像のみ: two_workshops<br>東と西の作業台が並ぶ。人物なし、文字なし | クリックで次へ |
+| 74 | narration | ルナ6(語り・ナビゲーター) | 次は、札あそびの一局です。 | 背景: card_table | クリックで次へ |
+| 75 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch3_end<br>休憩所の札<br>休む案内を出す | クリックで次へ |
+
+## 第4〜8章の骨子(各25クリック)
 
 | 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |
 |---|---|---|---|---|---|---|---|---|
-| ch3 | test | sho | 工房の分業: 手が連なる | narration, animation, image_only | - | click, reflect | workshop_chain | workshop_court |
 | ch4 | play | sho | 札遊び: ソリティアの一局 | board, narration | solitaire_lay: 8本の運河に札を置く一局(点数なし) | board_click, click | card_deal | - |
 | ch5 | avatar | ten | 紅との出会い | pair_chat, narration | - | choice, click | two_cards_meet | red_blue_cards |
 | ch6 | story | ten | 客人の比較: 体を見る流儀 | narration, board | pairs_match: 見方と枠組みを組み合わせる(効果の主張なし) | click, board_click, memo | frame_overlay | two_frames |
@@ -98,6 +127,9 @@
 - `ledger_open`: 帳面がゆっくり開く(800ms)
 - `label_swap`: 額の下の題名札が入れ替わる(絵は動かない)(600ms)
 - `card_settle`: 札が卓に落ち着く(600ms)
+- `hands_pass`: 筆が手から手へ渡る(絵は動かない)(800ms)
+- `print_run`: 同じ札が十枚、静かに積み重なる(800ms)
+- `lineage_lines`: 師から弟子へ細い線が枝分かれして伸びる(800ms)
 
 ## 札あそび
 

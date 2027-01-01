@@ -1,0 +1,113 @@
+{
+ "format": "world-bible/1",
+ "isProvisional": true,
+ "note": "A game-like CYBER-VENICE world for the deck. Fiction. Snow Crash and the Epic of Gilgamesh are INSPIRATIONS for structure and mood only: no text, character or plot line of Snow Crash is used; Gilgamesh is an ancient story retold loosely. The spiritual feel is aesthetic (light, bells, geometric figures): nothing here predicts, heals or advises anyone, tarot is used as an image only, and no religion or tradition is mocked or taught as fact. The correspondences below are the OWNER'S ASSOCIATIONS drawn as shapes; they claim no shared historical or theological origin.",
+ "world": {
+  "name": "サイバー・ヴェネチア",
+  "premise": "水路は回線、札は運ばれる小さな荷、刷りは一斉放送。増え続ける写しの中から、出どころの分かる札だけを卓に置く人々の街。",
+  "threat": "出どころの分からない写し(隔離される)",
+  "wall": "台帳。街の壁に、確かめた札を一枚ずつ刻んでいく"
+ },
+ "correspondences": [
+  {
+   "id": "supper_table",
+   "from": "晩餐の卓(食堂の絵)",
+   "to": "札の卓",
+   "shape": "table",
+   "claims": [
+    "c_veronese_inquisition"
+   ],
+   "note": "the painting retitled after the tribunal becomes the table where claims are laid"
+  },
+  {
+   "id": "hanged_man",
+   "from": "吊るされた男(タロットの一枚)",
+   "to": "宙づりの問い(答えを出さずに置く)",
+   "shape": "suspended_line",
+   "claims": [
+    "c_tarot_origin",
+    "c_hanged_man_name_gap"
+   ],
+   "note": "tarot began as a card game; the card's early name is a recorded gap; used as an image of suspension, never as a prediction"
+  },
+  {
+   "id": "jonah",
+   "from": "ヨナ(魚の腹に入り、戻る預言者)",
+   "to": "書庫の奥へ降りて戻る旅",
+   "shape": "spiral",
+   "claims": [],
+   "note": "general knowledge: a descent and a return; no scripture is quoted"
+  },
+  {
+   "id": "descent_tree",
+   "from": "進化の系統樹(ダーウィン)",
+   "to": "師から弟子へ枝分かれする線",
+   "shape": "branching",
+   "claims": [
+    "c_bellini_teacher"
+   ],
+   "note": "Darwin's theory is biology, not theology; only the branching shape is borrowed"
+  },
+  {
+   "id": "eto",
+   "from": "十二支と十干(六十の周期)",
+   "to": "十二の円と六十の周期",
+   "shape": "cycle60",
+   "claims": [],
+   "note": "general knowledge: 12 branches and 10 stems combine into a 60-cycle; used as a geometric motif, not as fortune-telling"
+  }
+ ],
+ "gilgamesh_frame": {
+  "beats": [
+   {
+    "id": "loss",
+    "ja": "大切な人を失い、死を恐れる",
+    "deck": "ch1-ch2",
+    "maps_to": "紅と碧の、それぞれの喪失と空白"
+   },
+   {
+    "id": "journey",
+    "ja": "長い旅に出る",
+    "deck": "ch3-ch5",
+    "maps_to": "工房から書庫へ。出会い"
+   },
+   {
+    "id": "failed_gift",
+    "ja": "手に入れたものを、目の前で失う",
+    "deck": "ch6-ch7",
+    "maps_to": "確かめきれないこと。休むことを選ぶ"
+   },
+   {
+    "id": "wall",
+    "ja": "帰って、街の壁を見る",
+    "deck": "ch8",
+    "maps_to": "台帳の壁に、出どころの分かる札だけを並べる"
+   }
+  ],
+  "note": "the ending keeps the epic's point: what lasts is the wall and the record, not escape from death"
+ },
+ "game_feel": {
+  "quest_log": "8 quests, one per chapter",
+  "relics": "claims move through unchecked, reported, opened, verified; none is verified yet",
+  "no_score": true,
+  "rest_camp": "every 25 clicks",
+  "stop": "休む",
+  "no_pressure": true
+ },
+ "cast": {
+  "takuroku": {
+   "name": "宅録選手",
+   "role": "自宅で音を作り、痛みを鈍らせる音を探す人(サイバー版の、麻酔を探す外科医)",
+   "fictional": true,
+   "analog_note": "stands for the FUNCTION of a lone inventor who tests on people close to them (reported: Hanaoka, ch7); not a portrait; tests only with listeners who opt in and may leave at any time"
+  }
+ },
+ "guards": [
+  "no text, character or plot line of Snow Crash",
+  "no divination, healing or life advice",
+  "no scripture quoted; no tradition mocked",
+  "correspondences are shapes, not claims of common origin",
+  "the test-listener scene is about consent; no harm is shown",
+  "no score, no countdown, a rest every 25 clicks"
+ ]
+}

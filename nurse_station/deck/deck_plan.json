@@ -5,7 +5,7 @@
   "ja": "ソリティア・コード 200",
   "en": "SOLITAIRE CODE 200"
  },
- "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration) and 2 (provenance and the ledger) are written out; chapters 3-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) and 3 (the workshop chain) are written out; chapters 4-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
  "deck": {
   "aspect": "16:9",
   "clicks": 200,
@@ -17,7 +17,10 @@
   "blue": "碧(gemBlue)",
   "red": "紅(gemRed)",
   "guest": "客人",
-  "none": "(話者なし)"
+  "none": "(話者なし)",
+  "orso": "オルソ親方(架空・工房の親方の代役)",
+  "giusto": "ジュスト(架空・刷りの弟子)",
+  "bianca": "ビアンカ(架空・木版の彫り師)"
  },
  "input_types": {
   "click": "クリックのみ",
@@ -62,6 +65,24 @@
    "description": "札が卓に落ち着く",
    "reducedMotion": "cut",
    "flashes": 0
+  },
+  "hands_pass": {
+   "durationMs": 800,
+   "description": "筆が手から手へ渡る(絵は動かない)",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "print_run": {
+   "durationMs": 800,
+   "description": "同じ札が十枚、静かに積み重なる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "lineage_lines": {
+   "durationMs": 800,
+   "description": "師から弟子へ細い線が枝分かれして伸びる",
+   "reducedMotion": "cut",
+   "flashes": 0
   }
  },
  "images": {
@@ -102,6 +123,26 @@
    "description": "道と現在位置を示す進行表示"
   },
   "ch2_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札"
+  },
+  "ch3_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "workshop_benches": {
+   "source": "code_drawn",
+   "description": "作業台が並ぶ工房(人物なし)"
+  },
+  "signature_plate": {
+   "source": "code_drawn",
+   "description": "何も刻まれていない名札"
+  },
+  "two_workshops": {
+   "source": "code_drawn",
+   "description": "東と西の作業台(人物なし)"
+  },
+  "ch3_end": {
    "source": "code_drawn",
    "description": "休憩所の札"
   }
@@ -145,25 +186,7 @@
    "act": "sho",
    "title": "工房の分業: 手が連なる",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "narration",
-     "animation",
-     "image_only"
-    ],
-    "board": null,
-    "inputs": [
-     "click",
-     "reflect"
-    ],
-    "animations": [
-     "workshop_chain"
-    ],
-    "image_only": [
-     "workshop_court"
-    ]
-   }
+   "detail": "detailed"
   },
   {
    "id": "ch4",
@@ -978,5 +1001,339 @@
    "rule": "every weather line and map shows DEMO until a permitted provider is connected"
   },
   "driving_safety": "this is a presentation, not for use while driving; nothing interactive on a moving vehicle's screen; only short fixed cues if ever adapted for a car"
- }
+ },
+ "chapter3": [
+  {
+   "n": 51,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch3_title",
+   "note": "章の題だけの札「第3章 工房の分業」"
+  },
+  {
+   "n": 52,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "第3章です。絵は、一人の手では、できませんでした。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 53,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "hands_pass",
+   "note": "筆が、弟子から職人へ、手から手へ渡る。絵は動かない"
+  },
+  {
+   "n": 54,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "工房には、粉と膠と、夜明け前の光がありました。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 55,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "workshop_benches",
+   "note": "作業台が並ぶ工房の絵。人物なし、文字なし"
+  },
+  {
+   "n": 56,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】ベッリーニは、多くの弟子を育てたと伝わります。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_bellini_teacher"
+   ]
+  },
+  {
+   "n": 57,
+   "kind": "narration",
+   "speaker": "orso",
+   "text": "下塗りは弟子、顔は私。仕上げは、二人で見る。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 58,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "工房の、どの机を見に行きますか。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "choice",
+    "what": "3つから1つ(同じ形・事前選択なし)",
+    "options": [
+     {
+      "id": "desk_ground",
+      "label": "下塗りの机"
+     },
+     {
+      "id": "desk_block",
+      "label": "木版の台"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー(曲の雰囲気を決める人)、ルナ6がナビゲーター"
+  },
+  {
+   "n": 59,
+   "kind": "narration",
+   "speaker": "giusto",
+   "text": "同じ図を、十枚。十枚目まで、同じ線で刷れます。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 60,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "print_run",
+   "rest_offer": true,
+   "note": "同じ札が十枚、静かに積み重なる。休む案内を出す"
+  },
+  {
+   "n": 61,
+   "kind": "narration",
+   "speaker": "bianca",
+   "text": "彫るのは私です。線を一本誤れば、全部が誤ります。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 62,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "札を組み合わせて、工房の分業を並べましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "札を2枚クリック(時間制限・点数・失敗の表示なし)"
+   },
+   "game": "pairs_match",
+   "pairs": [
+    [
+     "下塗り",
+     "弟子"
+    ],
+    [
+     "仕上げ",
+     "親方"
+    ],
+    [
+     "彫り",
+     "彫り師"
+    ]
+   ]
+  },
+  {
+   "n": 63,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "手が連なると、誰の作品と呼べばよいのでしょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 64,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "signature_plate",
+   "note": "何も刻まれていない名札。文字なし"
+  },
+  {
+   "n": 65,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "名前が一つなら、責任も一つに、見えてしまいます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 66,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "あなたが誰かと作ったものに、名前はいくつ要りますか。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ。入力も保存もなし。クリックで次へ"
+   }
+  },
+  {
+   "n": 67,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】ティツィアーノも、ベッリーニに学んだとされます。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_bellini_teacher"
+   ]
+  },
+  {
+   "n": 68,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "lineage_lines",
+   "note": "師から弟子へ、細い線が枝分かれして伸びる"
+  },
+  {
+   "n": 69,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "教わった線は、次の手に、渡っていきます。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 70,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "見本の札を、卓に置きましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "見本の札(DEMO)を卓へクリックで置く"
+   },
+   "game": "solitaire_lay",
+   "card": "工房の分業(報告あり・未確認・見本)",
+   "rest_offer": true
+  },
+  {
+   "n": 71,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "分業は速さを生み、責任の置き場を、見えにくくします。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 72,
+   "kind": "narration",
+   "speaker": "guest",
+   "text": "道具が違えば、分け方も違います。各地の工房を比べましょう。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 73,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "two_workshops",
+   "note": "東と西の作業台が並ぶ。人物なし、文字なし"
+  },
+  {
+   "n": 74,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次は、札あそびの一局です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 75,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch3_end",
+   "rest_offer": true,
+   "note": "休憩所の札"
+  }
+ ]
 }

@@ -30,7 +30,8 @@
    "stand_in": "isha",
    "speaks": false,
    "foreshadow": "ch5",
-   "status": "recommended; the owner decides"
+   "status": "recommended; the owner decides",
+   "cyber_stand_in": "takuroku"
   },
   {
    "id": "coin_locker_cinema",
@@ -84,6 +85,12 @@
    "role": "語り",
    "fictional": true,
    "analog_note": "the narrator"
+  },
+  "takuroku": {
+   "name": "宅録選手",
+   "role": "自宅で音を作り、痛みを鈍らせる音を探す人(サイバー版)",
+   "fictional": true,
+   "analog_note": "the cyber-Venice stand-in for the same function as the Edo surgeon; fictional; see play/cyber_venice_world.json"
   }
  },
  "scene": {
@@ -145,5 +152,16 @@
    "C_provenance_after_the_artist"
   ],
   "note": "proposed as a fourth layer; the owner decides"
+ },
+ "cyber_variant_outline": {
+  "for": "hanaoka",
+  "stand_in": "takuroku",
+  "setting": "サイバー・ヴェネチア(play/cyber_venice_world.json)",
+  "beats": [
+   "宅録選手が、痛みを鈍らせる音を作る",
+   "試す相手は、名乗り出た人だけ。いつでも抜けられる",
+   "「名乗り出ること」と「頼まれること」の違いを、札に置く"
+  ],
+  "rule": "same consent question as the Edo scene; no harm is shown; the real historical events stay only in 'reported' captions"
  }
 }

@@ -35,6 +35,8 @@ def check(p, stage=None, deck=None):
             raise PlanError("a mood carries no historical claim")
         if it.get("stand_in") and it["stand_in"] not in ("orso", "isha"):
             raise PlanError("unknown stand-in")
+        if it.get("cyber_stand_in") and it["cyber_stand_in"] not in p["personas"]:
+            raise PlanError("the cyber stand-in must be a listed persona")
     for pid, q in p["personas"].items():
         if q["fictional"] is not True or any(r in pid + q["name"] + q["role"] for r in REAL) or not q["analog_note"].strip():
             raise PlanError("personas are fictional, unnamed after real people, and state their function")
@@ -62,6 +64,9 @@ def check(p, stage=None, deck=None):
     need = {c["finding"] for c in p["corrections"]}
     if len(p["corrections"]) != 4 or not any("Aichi" in f for f in need) or not any("novel" in f for f in need):
         raise PlanError("the four corrections are required")
+    v = p.get("cyber_variant_outline")
+    if v is not None and (v["stand_in"] not in p["personas"] or "no harm is shown" not in v["rule"] or any(r in json.dumps(v, ensure_ascii=False) for r in REAL)):
+        raise PlanError("the cyber variant names a listed persona, shows no harm and names no real person")
     if p["layer"]["id"] != "D_consent_and_experiment" or "owner decides" not in p["layer"]["note"]:
         raise PlanError("the fourth layer stays a proposal")
     return True

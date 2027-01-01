@@ -56,3 +56,16 @@ def test_the_checker_rejects_unsafe_variants(edit, needle):
     edit(p)
     with pytest.raises(ip.PlanError, match=needle):
         ip.check(p, STAGE, DECK)
+
+
+def test_the_home_recording_player_is_a_fictional_cyber_stand_in_with_the_same_consent_question():
+    assert P["personas"]["takuroku"]["name"] == "宅録選手" and P["personas"]["takuroku"]["fictional"] is True and P["items"][1]["cyber_stand_in"] == "takuroku"
+    v = P["cyber_variant_outline"]
+    assert v["stand_in"] == "takuroku" and "no harm is shown" in v["rule"] and any("名乗り出" in b for b in v["beats"]) and any("いつでも抜けられる" in b for b in v["beats"])
+    assert not any(r in json.dumps(v, ensure_ascii=False) for r in ip.REAL)
+    for edit, needle in ((lambda p: p["items"][1].update(cyber_stand_in="nobody"), "cyber stand-in"), (lambda p: p["cyber_variant_outline"].update(rule="fun"), "cyber variant"),
+                         (lambda p: p["cyber_variant_outline"].update(beats=["華岡青洲の話"]), "cyber variant")):
+        p = copy.deepcopy(P)
+        edit(p)
+        with pytest.raises(ip.PlanError, match=needle):
+            ip.check(p, STAGE, DECK)
