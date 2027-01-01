@@ -84,5 +84,10 @@
   "a soft rest line only, never blocking",
   "no network, no camera, no stored data",
   "no work of any artist is reproduced, traced or used"
- ]
+ ],
+ "touch": {
+  "same_as": "play/purple_unity_spec.json#touch",
+  "browser_preview": true,
+  "note": "窓に触れると、線と模様だけが、やさしく波打つ。シルエットは動かさない。動きを減らす設定では、淡い藤色の明るさが変わるだけ。触れた位置は、保存も送信もしない"
+ }
 }

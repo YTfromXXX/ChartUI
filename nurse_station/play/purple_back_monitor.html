@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-BDhWfBYMVRFEabLLgVa0lbwd7eDpWE+49Cc+wxHaeZA='; script-src 'sha256-7N4at1f+8l/IZ+/QlTGPKDq1BpMnMoRGSgO/RJE/Xx8='; img-src data:; base-uri 'none'; form-action 'none'">
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-BDhWfBYMVRFEabLLgVa0lbwd7eDpWE+49Cc+wxHaeZA='; script-src 'sha256-nApcEOZhm2lKRiG6BYUnTSbXvoe4jaFlf+EUXcauyHM='; img-src data:; base-uri 'none'; form-action 'none'">
 <title>gemPurple back monitor (fiction)</title>
 <style>
 :root{color-scheme:dark}
@@ -21,6 +21,7 @@ button:focus-visible{outline:2px solid #d9b96a}
 <title>gemPurple back monitor: a stylised back, a biomechanical column, skull-like arches and slowly changing animal patterns (fiction)</title>
 <rect x="0" y="0" width="300" height="520" rx="18" fill="#17142e"/>
 <path d="M128 36 Q128 70 104 84 Q56 94 42 140 L48 440 Q150 516 252 440 L258 140 Q244 94 196 84 Q172 70 172 36 Z" fill="#221d45" stroke="#8b78c8" stroke-width="2"/>
+<g class="col">
 <ellipse cx="150" cy="100" rx="7" ry="5.5" fill="#2e2660" stroke="#a99be0" stroke-width="1"/>
 <path d="M143 100 Q130 97 121.4 109" stroke="#6c58b8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 <path d="M157 100 Q170 97 178.6 109" stroke="#6c58b8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
@@ -95,6 +96,8 @@ button:focus-visible{outline:2px solid #d9b96a}
 <path d="M151.7 445 Q168.8 442 180.2 454" stroke="#6c58b8" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 <polyline points="134,100 136.9,115 139,130 140,145 139.5,160 137.6,175 134.8,190 131.9,205 129.5,220 128.1,235 128.2,250 129.8,265 132.3,280 135.3,295 137.9,310 139.6,325 139.9,340 138.8,355 136.5,370 133.5,385 130.7,400 128.7,415 128,430 128.7,445" fill="none" stroke="#4a3d94" stroke-width="1.4" stroke-dasharray="2 5"/>
 <polyline points="166,100 168.9,115 171,130 172,145 171.5,160 169.6,175 166.8,190 163.9,205 161.5,220 160.1,235 160.2,250 161.8,265 164.3,280 167.3,295 169.9,310 171.6,325 171.9,340 170.8,355 168.5,370 165.5,385 162.7,400 160.7,415 160,430 160.7,445" fill="none" stroke="#4a3d94" stroke-width="1.4" stroke-dasharray="2 5"/>
+</g>
+<g class="arc">
 <polygon points="136,150 104,137 54,142 32,152 54,159 90,164 128,159" fill="#2a2350" stroke="#a99be0" stroke-width="1.1" stroke-linejoin="round"/>
 <circle cx="80" cy="148" r="3.6" fill="#17142e" stroke="#a99be0" stroke-width="1"/>
 <line x1="76" y1="159" x2="77" y2="164" stroke="#d9b96a" stroke-width="1"/>
@@ -155,6 +158,7 @@ button:focus-visible{outline:2px solid #d9b96a}
 <line x1="203.1" y1="419.8" x2="202.5" y2="423" stroke="#d9b96a" stroke-width="1"/>
 <line x1="208.9" y1="419.8" x2="208.2" y2="423" stroke="#d9b96a" stroke-width="1"/>
 <line x1="214.6" y1="419.8" x2="214" y2="423" stroke="#d9b96a" stroke-width="1"/>
+</g>
 <g class="motif m1" data-motif="snake">
 <polyline points="150,120 164.6,128 178.6,136 191.3,144 202.2,152 210.8,160 216.7,168 219.7,176 219.6,184 216.4,192 210.2,200 201.5,208 190.4,216 177.6,224 163.5,232 148.9,240 134.3,248 120.4,256 107.8,264 97,272 88.6,280 82.9,288 80.2,296 80.6,304 84,312 90.4,320 99.3,328 110.5,336 123.5,344 137.6,352 152.3,360 166.9,368 180.7,376 193.1,384 203.7,392 211.9,400 217.4,408 219.9,416 219.3,424 215.6,432 209,440" fill="none" stroke="#b9a8f0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
 <circle cx="144.5" cy="118" r="6" fill="#d9b96a"/>
@@ -393,9 +397,27 @@ button:focus-visible{outline:2px solid #d9b96a}
 <ellipse cx="202" cy="230" rx="52" ry="76" transform="rotate(18 202 230)" fill="none" stroke="#b9a8f0" stroke-width="2"/>
 <ellipse cx="190" cy="340" rx="38" ry="56" transform="rotate(-14 190 340)" fill="none" stroke="#d9b96a" stroke-width="2"/>
 </g>
+<rect id="tint" x="0" y="0" width="300" height="520" rx="18" fill="#b9a8f0" opacity="0" pointer-events="none"/>
 </svg>
 </figure>
 <div class="bar"><button id="pause" type="button">とめる</button><span id="note" role="status"></span></div>
-<script>(function(){var box=document.getElementById('win'),b=document.getElementById('pause'),n=document.getElementById('note');
+<script>(function(){var box=document.getElementById('win'),b=document.getElementById('pause'),n=document.getElementById('note'),svg=box.querySelector('svg'),tintEl=document.getElementById('tint');
+/*ripple-begin*/
+var D=3.0,V=0.08,WD=0.08,L=0.12,A=0.012,MI=1.0,TP=0.1,AT=0.4;
+function ripple(dist,age){if(age<0||age>D||dist<0)return 0;var r=V*age,z=(dist-r)/WD,f=1-age/D,x=Math.min(1,age/AT),a=x*x*(3-2*x);return A*a*f*f*Math.exp(-(z*z))*Math.sin(2*Math.PI*(dist-r)/L);}
+function tint(age){if(age<0||age>D)return 0;var s=Math.sin(Math.PI*age/D);return TP*s*s;}
+/*ripple-end*/
+var els=null,last=-1e9,raf=0;
+function prepare(){els=[].slice.call(svg.querySelectorAll('.col > *, .arc > *, .motif > *')).map(function(e){var bb=e.getBBox();return{e:e,cx:(bb.x+bb.width/2)/300,cy:(bb.y+bb.height/2)/520,o:e.getAttribute('transform')||''};});}
+function restore(){if(els)els.forEach(function(x){if(x.o)x.e.setAttribute('transform',x.o);else x.e.removeAttribute('transform');});tintEl.setAttribute('opacity','0');}
+function start(tx,ty,reduced){cancelAnimationFrame(raf);var t0=performance.now();if(!els)prepare();
+function frame(now){var age=(now-t0)/1000;if(age>D){restore();return;}
+if(reduced){tintEl.setAttribute('opacity',String(tint(age)));}
+else{els.forEach(function(x){var dx=x.cx-tx,dy=x.cy-ty,d=Math.sqrt(dx*dx+dy*dy),o=ripple(d,age)*300,ux=d>0?dx/d:0,uy=d>0?dy/d:0;x.e.setAttribute('transform','translate('+(ux*o).toFixed(3)+' '+(uy*o).toFixed(3)+') '+x.o);});}
+raf=requestAnimationFrame(frame);}
+raf=requestAnimationFrame(frame);}
+svg.addEventListener('pointerdown',function(ev){if(box.classList.contains('paused'))return;var now=performance.now()/1000;if(now-last<MI)return;var r=svg.getBoundingClientRect();if(!(r.width>0&&r.height>0))return;
+var tx=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width)),ty=Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height));if(!isFinite(tx)||!isFinite(ty))return;last=now;
+start(tx,ty,window.matchMedia('(prefers-reduced-motion: reduce)').matches);});
 b.addEventListener('click',function(){var p=box.classList.toggle('paused');b.textContent=p?'うごかす':'とめる';});
 setTimeout(function(){n.textContent='目を休めてもかまいません。';},1200000);})();</script></body></html>

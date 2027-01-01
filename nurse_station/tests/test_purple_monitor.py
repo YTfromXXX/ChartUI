@@ -60,7 +60,72 @@ def test_fiction_no_gore_no_nudity_no_scan_no_reproduction_and_unity_is_design_o
     assert prof["fictional"] is True and "顔は描かない" in prof["look"]["note"]
 
 
+def _ripple_js():
+    js = re.search(r"<script>(.*?)</script>", HTML, re.S).group(1)
+    return js.split("/*ripple-begin*/")[1].split("/*ripple-end*/")[0]
+
+
+def _node():
+    import shutil
+    return shutil.which("node")
+
+
+@pytest.mark.skipif(_node() is None, reason="node is not installed")
+def test_the_ripple_in_the_page_equals_the_reference_function_in_python():
+    import subprocess
+    pu = importlib.util.module_from_spec(importlib.util.spec_from_file_location("purple_unity", NS / "deck/purple_unity.py"))
+    pu.__spec__.loader.exec_module(pu)
+    pts = [(d, a) for d in (0, 0.03, 0.05, 0.1, 0.2, 0.35) for a in (-0.5, 0, 0.2, 0.5, 1.0, 1.5, 2.0, 2.9, 3.0, 3.5)]
+    code = _ripple_js() + "\nconst pts=%s;console.log(JSON.stringify(pts.map(p=>[ripple(p[0],p[1]),tint(p[1])])));" % json.dumps(pts)
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    for (d, a), (ro, rt) in zip(pts, json.loads(r.stdout)):
+        assert abs(ro - pu.ripple_offset(d, a)) < 1e-12 and abs(rt - pu.tint(a)) < 1e-12
+
+
+def test_the_page_touch_code_moves_lines_only_ignores_quick_or_paused_touches_and_stores_and_sends_nothing():
+    js = re.search(r"<script>(.*?)</script>", HTML, re.S).group(1)
+    assert "svg.querySelectorAll('.col > *, .arc > *, .motif > *')" in js and "box.classList.contains('paused'))return" in js and "now-last<MI)return" in js
+    assert "prefers-reduced-motion: reduce" in js and "tintEl.setAttribute('opacity'" in js and "isFinite(tx)" in js and "Math.min(1,Math.max(0," in js
+    for bad in ("localStorage", "sessionStorage", "fetch(", "XMLHttpRequest", "sendBeacon", "WebSocket", "innerHTML", "document.cookie", "indexedDB"):
+        assert bad not in js, bad
+    svg = pm.build_svg()
+    assert svg.count('<g class="col">') == 1 and svg.count('<g class="arc">') == 1 and 'id="tint"' in svg and 'pointer-events="none"' in svg
+    assert S["touch"]["same_as"] == "play/purple_unity_spec.json#touch" and S["touch"]["browser_preview"] is True
+
+
+def _pw():
+    import shutil
+    import subprocess
+    if shutil.which("node") is None or shutil.which("npm") is None:
+        return None
+    root = subprocess.run(["npm", "root", "-g"], capture_output=True, text=True).stdout.strip()
+    return root if root and (pathlib.Path(root) / "playwright").exists() else None
+
+
+@pytest.mark.skipif(_pw() is None, reason="Playwright is not installed globally")
+def test_in_a_real_browser_a_touch_ripples_the_lines_not_the_silhouette_and_reduced_motion_uses_only_the_tint():
+    import os
+    import subprocess
+    js = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+async function run(reduced){const ctx=await b.newContext({viewport:{width:360,height:640},reducedMotion:reduced?'reduce':'no-preference'});const p=await ctx.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));p.on('console',m=>{if(m.type()==='error')e.push(m.text())});
+await p.goto('file://%s');const box=await p.locator('svg').boundingBox();
+const cnt=()=>p.evaluate(()=>[...document.querySelectorAll('.col > *, .arc > *, .motif > *')].filter(x=>/translate/.test(x.getAttribute('transform')||'')).length);
+await p.mouse.click(box.x+box.width*0.5,box.y+box.height*0.3);await p.waitForTimeout(800);
+const moved=await cnt();const sil=await p.evaluate(()=>document.querySelector('svg > path').getAttribute('transform'));const tint=await p.evaluate(()=>+document.getElementById('tint').getAttribute('opacity'));
+await p.waitForTimeout(3300);const after=await cnt();const tint2=await p.evaluate(()=>+document.getElementById('tint').getAttribute('opacity'));
+await p.click('#pause');await p.mouse.click(box.x+box.width*0.5,box.y+box.height*0.5);await p.waitForTimeout(300);const paused=await cnt();
+console.log(JSON.stringify({e,moved,sil,tint,after,tint2,paused}));await ctx.close();}
+await run(false);await run(true);await b.close();})()""" % str(NS / "play/purple_back_monitor.html")
+    r = subprocess.run(["node", "-e", js], capture_output=True, text=True, timeout=180, env=dict(os.environ, NODE_PATH=_pw()))
+    assert r.returncode == 0, r.stderr
+    a, b = [json.loads(x) for x in r.stdout.strip().splitlines()]
+    assert a["e"] == [] and a["moved"] > 300 and a["sil"] is None and a["tint"] == 0 and a["after"] == 0 and a["tint2"] == 0 and a["paused"] == 0
+    assert b["e"] == [] and b["moved"] == 0 and 0 < b["tint"] <= 0.1 and b["after"] == 0 and b["tint2"] == 0 and b["paused"] == 0
+
+
 @pytest.mark.parametrize("edit,needle", [
+    (lambda s: s["touch"].update(same_as="x"), "touch"), (lambda s: s["touch"].update(browser_preview=False), "touch"), (lambda s: s["touch"].update(note="肌が動く"), "touch"),
     (lambda s: s["layers"].pop(), "four layers"), (lambda s: s["layers"][1].update(count=12), "layer counts"), (lambda s: s["layers"][3]["names"].pop(), "layer counts"),
     (lambda s: s["loop"].update(flashes_per_second=3), "flash-free"), (lambda s: s["loop"].update(crossfade_seconds=0.2), "flash-free"), (lambda s: s["loop"].update(endless=False), "flash-free"),
     (lambda s: s["controls"].update(pause=False), "pause"), (lambda s: s["controls"].update(blocking=True), "pause"), (lambda s: s["controls"].update(soft_rest_minutes=0), "pause"),

@@ -12,6 +12,14 @@ import re
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 W, H = 300, 520
+
+
+def _touch_constants():
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("purple_unity", HERE / "deck/purple_unity.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m.TOUCH
 MOTIFS = ["snake", "koi", "crane", "tiger", "leopard", "feather", "scales", "butterfly"]
 VERTEBRAE = 24
 ARCHES = 5
@@ -33,6 +41,7 @@ def _base():
     o = ['<rect x="0" y="0" width="%d" height="%d" rx="18" fill="#17142e"/>' % (W, H),
          '<path d="M128 36 Q128 70 104 84 Q56 94 42 140 L48 440 Q150 516 252 440 L258 140 Q244 94 196 84 Q172 70 172 36 Z" fill="#221d45" stroke="#8b78c8" stroke-width="2"/>']
     # vertical column: vertebrae with paired rib-legs, like a biomechanical centipede
+    o.append('<g class="col">')
     for i in range(VERTEBRAE):
         y = 100 + i * 15
         x = 150 + 6 * math.sin(i * 0.5)
@@ -44,7 +53,9 @@ def _base():
     for s in (-1, 1):                       # two thin tubes beside the column
         pts = " ".join("%s,%s" % (f(150 + s * 16 + 6 * math.sin(i * 0.5)), f(100 + i * 15)) for i in range(VERTEBRAE))
         o.append('<polyline points="%s" fill="none" stroke="#4a3d94" stroke-width="1.4" stroke-dasharray="2 5"/>' % pts)
+    o.append("</g>")
     # horizontal skeleton: five skull-like arches, facing outward from the spine, shrinking with the torso
+    o.append('<g class="arc">')
     for k in range(ARCHES):
         y0 = 150 + k * 66
         sc = 1 - k * 0.09
@@ -56,6 +67,7 @@ def _base():
             for t in range(4):
                 tx = 74 + t * 9
                 o.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="#d9b96a" stroke-width="1"/>' % (f(150 + s * tx * sc), f(y0 + 9 * sc), f(150 + s * (tx - 1) * sc), f(y0 + 14 * sc)))
+    o.append("</g>")
     return "\n".join(o)
 
 
@@ -113,6 +125,7 @@ def build_svg():
              "<title>gemPurple back monitor: a stylised back, a biomechanical column, skull-like arches and slowly changing animal patterns (fiction)</title>", _base()]
     for i, m in enumerate(MOTIFS):
         parts.append('<g class="motif m%d" data-motif="%s">\n%s\n</g>' % (i + 1, m, _motif(m)))
+    parts.append('<rect id="tint" x="0" y="0" width="%d" height="%d" rx="18" fill="#b9a8f0" opacity="0" pointer-events="none"/>' % (W, H))
     parts.append("</svg>")
     return "\n".join(parts)
 
@@ -132,9 +145,36 @@ button{background:#2a2350;color:#eee8ff;border:1px solid #8b78c8;border-radius:9
 button:focus-visible{outline:2px solid #d9b96a}
 #note{min-height:1.4em;font-size:13px;opacity:.85}
 """
-JS = """(function(){var box=document.getElementById('win'),b=document.getElementById('pause'),n=document.getElementById('note');
+JS_TEMPLATE = """(function(){var box=document.getElementById('win'),b=document.getElementById('pause'),n=document.getElementById('note'),svg=box.querySelector('svg'),tintEl=document.getElementById('tint');
+/*ripple-begin*/
+var D=@@D@@,V=@@V@@,WD=@@W@@,L=@@L@@,A=@@A@@,MI=@@M@@,TP=@@P@@,AT=@@K@@;
+function ripple(dist,age){if(age<0||age>D||dist<0)return 0;var r=V*age,z=(dist-r)/WD,f=1-age/D,x=Math.min(1,age/AT),a=x*x*(3-2*x);return A*a*f*f*Math.exp(-(z*z))*Math.sin(2*Math.PI*(dist-r)/L);}
+function tint(age){if(age<0||age>D)return 0;var s=Math.sin(Math.PI*age/D);return TP*s*s;}
+/*ripple-end*/
+var els=null,last=-1e9,raf=0;
+function prepare(){els=[].slice.call(svg.querySelectorAll('.col > *, .arc > *, .motif > *')).map(function(e){var bb=e.getBBox();return{e:e,cx:(bb.x+bb.width/2)/@@VW@@,cy:(bb.y+bb.height/2)/@@VH@@,o:e.getAttribute('transform')||''};});}
+function restore(){if(els)els.forEach(function(x){if(x.o)x.e.setAttribute('transform',x.o);else x.e.removeAttribute('transform');});tintEl.setAttribute('opacity','0');}
+function start(tx,ty,reduced){cancelAnimationFrame(raf);var t0=performance.now();if(!els)prepare();
+function frame(now){var age=(now-t0)/1000;if(age>D){restore();return;}
+if(reduced){tintEl.setAttribute('opacity',String(tint(age)));}
+else{els.forEach(function(x){var dx=x.cx-tx,dy=x.cy-ty,d=Math.sqrt(dx*dx+dy*dy),o=ripple(d,age)*@@VW@@,ux=d>0?dx/d:0,uy=d>0?dy/d:0;x.e.setAttribute('transform','translate('+(ux*o).toFixed(3)+' '+(uy*o).toFixed(3)+') '+x.o);});}
+raf=requestAnimationFrame(frame);}
+raf=requestAnimationFrame(frame);}
+svg.addEventListener('pointerdown',function(ev){if(box.classList.contains('paused'))return;var now=performance.now()/1000;if(now-last<MI)return;var r=svg.getBoundingClientRect();if(!(r.width>0&&r.height>0))return;
+var tx=Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width)),ty=Math.min(1,Math.max(0,(ev.clientY-r.top)/r.height));if(!isFinite(tx)||!isFinite(ty))return;last=now;
+start(tx,ty,window.matchMedia('(prefers-reduced-motion: reduce)').matches);});
 b.addEventListener('click',function(){var p=box.classList.toggle('paused');b.textContent=p?'うごかす':'とめる';});
 setTimeout(function(){n.textContent='目を休めてもかまいません。';},1200000);})();"""
+
+
+def _js():
+    T = _touch_constants()
+    return (JS_TEMPLATE.replace("@@D@@", repr(T["duration"])).replace("@@V@@", repr(T["speed"])).replace("@@W@@", repr(T["width"])).replace("@@L@@", repr(T["wavelength"]))
+            .replace("@@A@@", repr(T["amplitude"])).replace("@@M@@", repr(T["min_interval"])).replace("@@P@@", repr(T["tint_peak"])).replace("@@K@@", repr(T["attack"]))
+            .replace("@@VW@@", str(W)).replace("@@VH@@", str(H)))
+
+
+JS = _js()
 
 
 def _h(t):
@@ -171,6 +211,8 @@ def check_spec(s, html):
     g = s["inspiration"]
     if g["reproduces"] is not False or g["traces"] is not False or g["images_used"] is not False:
         raise ValueError("inspiration reproduces, traces and uses nothing")
+    if s["touch"]["same_as"] != "play/purple_unity_spec.json#touch" or s["touch"]["browser_preview"] is not True or "シルエットは動かさない" not in s["touch"]["note"]:
+        raise ValueError("touch: the same gentle ripple as the Unity spec, in the browser preview, the silhouette stays still")
     if len(s["guards"]) != 6:
         raise ValueError("six guards")
     blob = json.dumps({k: v for k, v in s.items() if k not in ("note", "guards", "inspiration")}, ensure_ascii=False)
@@ -185,6 +227,11 @@ def check_spec(s, html):
     csp = re.search(r'content="(default-src[^"]*)"', html).group(1)
     if "style-src '%s'" % _h(css) not in csp or "script-src '%s'" % _h(js) not in csp or not csp.startswith("default-src 'none'"):
         raise ValueError("the policy pins the style and the script by hash")
+    T = _touch_constants()
+    if "/*ripple-begin*/" not in js or "/*ripple-end*/" not in js or "pointerdown" not in js or 'var D=%r,V=%r,WD=%r,L=%r,A=%r,MI=%r,TP=%r,AT=%r;' % (T["duration"], T["speed"], T["width"], T["wavelength"], T["amplitude"], T["min_interval"], T["tint_peak"], T["attack"]) not in js:
+        raise ValueError("the touch ripple in the page uses the reference constants")
+    if 'id="tint"' not in html or ".col > *, .arc > *, .motif > *" not in js:
+        raise ValueError("the ripple moves the column, the arches and the motifs only, and reduced motion uses the tint")
     for bad in ("innerHTML", "fetch(", "XMLHttpRequest", "WebSocket", "localStorage", "sessionStorage", "document.cookie", "eval(", "http://", "https://", "<image", "href=", "<canvas"):
         if bad in html.replace("http://www.w3.org/2000/svg", ""):
             raise ValueError("forbidden in the page: " + bad)
