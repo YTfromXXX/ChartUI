@@ -1,0 +1,203 @@
+{
+ "format": "narrator-positions/1",
+ "isProvisional": true,
+ "note": "A narration-craft design for gemBlue's 'I do not speak until I have checked, and my wall is still empty' voice, and for how the Fabrica explains satirical pictures. It is a FICTIONAL device: every person in it is an invented ADULT (stated age bands are provisional, 仮); 'values' are choices of the narration and the expectations a satire exaggerates, not facts about any real man, woman or age group. Jealousy is named and never acted on: no stalking, revenge or blame. The origin of the feeling is placed in the AGE difference (comparison), gender only changes the words of the expectations. The two pairs the owner named are joined by two symmetric pairs told in the same tone. The satire laughs at an arrangement (attention and freedom unevenly shared), not at people. The pictures are original and only described in words; no real person or artwork is used. Nothing here is sexual, and nothing is advice.",
+ "adult_only": true,
+ "ages": {
+  "older": {
+   "label": "年上",
+   "stated_age_band": "40代(仮)",
+   "note": "確かめ終えた顔に見える側"
+  },
+  "younger": {
+   "label": "年下",
+   "stated_age_band": "20代(仮)",
+   "note": "まだ間違えられる自由がある側"
+  }
+ },
+ "narration_settings": {
+  "source": "play/paper_stage.json の碧の悩み(確かめるまで言わない。台帳の壁は、まだ一枚も刻めていない)",
+  "voices": [
+   {
+    "id": "older_voice",
+    "label": "年上の声",
+    "line": "確かめてから、と決めて、気づけば壁は空のままです。",
+    "tone": "落ち着いて、少し硬い"
+   },
+   {
+    "id": "younger_voice",
+    "label": "年下の声",
+    "line": "確かめるまで、って決めたら、壁がまだ空っぽで。",
+    "tone": "率直で、少し早口"
+   },
+   {
+    "id": "undecided_voice",
+    "label": "年齢を決めない声",
+    "line": "確かめるまで言わない。そう決めたまま、壁は空です。",
+    "tone": "ふつう"
+   }
+  ],
+  "rule": "聞き手が声を選べる(3つは同じ形で、どれも事前選択なし。休むも選べる)"
+ },
+ "pairs": [
+  {
+   "id": "older_man_younger_woman",
+   "requested": true,
+   "older": {
+    "gender": "男性",
+    "stated_age_band": "40代(仮)",
+    "adult": true
+   },
+   "younger": {
+    "gender": "女性",
+    "stated_age_band": "20代(仮)",
+    "adult": true
+   },
+   "value_seed": "年上の語り手は「間違えない」を、年下の語り手は「見てほしい」を大事にする、という設定。そこへ、社会が貼る期待(年上の男性には「頼れる人であれ」、年下の女性には「かわいらしくあれ」)の言葉づかいが重なる。これは物語の道具で、実在の人々の性質ではない",
+   "jealousy_seed": {
+    "older_feels": "まだ間違えられる自由を、うらやむ",
+    "younger_feels": "確かめ終えた顔の落ち着きを、うらやむ",
+    "origin": "age",
+    "note": "嫉妬の起点は、年齢の差による見比べ。性別は、その見比べに貼られる期待の言葉を変えるだけ"
+   },
+   "snake_stance": {
+    "line": "見比べて熱くなる。でも、確かめるまで、巻きついたまま待つ",
+    "acts_on_it": false,
+    "steps": [
+     "熱を感じる",
+     "名前を呼ぶ",
+     "蛇のまま置く(0)",
+     "確かめた日に、木へ(1)"
+    ]
+   },
+   "caricature": "二つの灯り(大きな灯りと小さな灯り)に、一匹の蛇が巻きつく。札に「頼れる」「かわいい」と貼られて、灯りが窮屈そうに見える絵"
+  },
+  {
+   "id": "older_woman_younger_woman",
+   "requested": true,
+   "older": {
+    "gender": "女性",
+    "stated_age_band": "40代(仮)",
+    "adult": true
+   },
+   "younger": {
+    "gender": "女性",
+    "stated_age_band": "20代(仮)",
+    "adult": true
+   },
+   "value_seed": "年上の語り手は「間違えない」を、年下の語り手は「見てほしい」を大事にする、という設定。そこへ、社会が貼る期待(年上の女性には「面倒を見る人であれ」、年下の女性には「若くあれ」)の言葉づかいが重なる。これは物語の道具で、実在の人々の性質ではない",
+   "jealousy_seed": {
+    "older_feels": "まだ間違えられる自由を、うらやむ",
+    "younger_feels": "確かめ終えた顔の落ち着きを、うらやむ",
+    "origin": "age",
+    "note": "嫉妬の起点は、年齢の差による見比べ。性別は、その見比べに貼られる期待の言葉を変えるだけ"
+   },
+   "snake_stance": {
+    "line": "見比べて熱くなる。でも、確かめるまで、巻きついたまま待つ",
+    "acts_on_it": false,
+    "steps": [
+     "熱を感じる",
+     "名前を呼ぶ",
+     "蛇のまま置く(0)",
+     "確かめた日に、木へ(1)"
+    ]
+   },
+   "caricature": "二つの鏡(大きな鏡と小さな鏡)が向かい合い、間に蛇がいる。鏡の縁に「世話役」「若さ」の札が貼られて、映る顔が見えない絵"
+  },
+  {
+   "id": "older_man_younger_man",
+   "requested": false,
+   "older": {
+    "gender": "男性",
+    "stated_age_band": "40代(仮)",
+    "adult": true
+   },
+   "younger": {
+    "gender": "男性",
+    "stated_age_band": "20代(仮)",
+    "adult": true
+   },
+   "value_seed": "年上の語り手は「間違えない」を、年下の語り手は「見てほしい」を大事にする、という設定。そこへ、社会が貼る期待(年上の男性には「強くあれ」、年下の男性には「一人前であれ」)の言葉づかいが重なる。これは物語の道具で、実在の人々の性質ではない",
+   "jealousy_seed": {
+    "older_feels": "まだ間違えられる自由を、うらやむ",
+    "younger_feels": "確かめ終えた顔の落ち着きを、うらやむ",
+    "origin": "age",
+    "note": "嫉妬の起点は、年齢の差による見比べ。性別は、その見比べに貼られる期待の言葉を変えるだけ"
+   },
+   "snake_stance": {
+    "line": "見比べて熱くなる。でも、確かめるまで、巻きついたまま待つ",
+    "acts_on_it": false,
+    "steps": [
+     "熱を感じる",
+     "名前を呼ぶ",
+     "蛇のまま置く(0)",
+     "確かめた日に、木へ(1)"
+    ]
+   },
+   "caricature": "二つの梯子(長い梯子と短い梯子)を、一匹の蛇が上り下りする。段に「強さ」「一人前」の札が貼られて、足場が狭く見える絵"
+  },
+  {
+   "id": "older_woman_younger_man",
+   "requested": false,
+   "older": {
+    "gender": "女性",
+    "stated_age_band": "40代(仮)",
+    "adult": true
+   },
+   "younger": {
+    "gender": "男性",
+    "stated_age_band": "20代(仮)",
+    "adult": true
+   },
+   "value_seed": "年上の語り手は「間違えない」を、年下の語り手は「見てほしい」を大事にする、という設定。そこへ、社会が貼る期待(年上の女性には「落ち着いた人であれ」、年下の男性には「頼もしくあれ」)の言葉づかいが重なる。これは物語の道具で、実在の人々の性質ではない",
+   "jealousy_seed": {
+    "older_feels": "まだ間違えられる自由を、うらやむ",
+    "younger_feels": "確かめ終えた顔の落ち着きを、うらやむ",
+    "origin": "age",
+    "note": "嫉妬の起点は、年齢の差による見比べ。性別は、その見比べに貼られる期待の言葉を変えるだけ"
+   },
+   "snake_stance": {
+    "line": "見比べて熱くなる。でも、確かめるまで、巻きついたまま待つ",
+    "acts_on_it": false,
+    "steps": [
+     "熱を感じる",
+     "名前を呼ぶ",
+     "蛇のまま置く(0)",
+     "確かめた日に、木へ(1)"
+    ]
+   },
+   "caricature": "二本の木(高い木と低い木)の枝の間に、蛇が渡る。枝に「落ち着き」「頼もしさ」の札が貼られて、実がならない絵"
+  }
+ ],
+ "snake_stance": {
+  "meaning": "蛇=0、木=1(play/gem_red_theory.json と同じ考え方): 確かめるまでは0のまま置く。嫉妬は、その0を動かさず、熱だけを名前で呼んで札に置く",
+  "not": [
+   "追いかける",
+   "探る",
+   "責める",
+   "仕返しする"
+  ],
+  "tree_day": "確かめた日に、木(1)へ移す"
+ },
+ "caricature_commentary": {
+  "viewpoint": "風刺画を解説する、私たちのファブリカの視点",
+  "format": [
+   "絵を、文章で描く(実在の人物も作品も使わない)",
+   "何を誇張しているか",
+   "何を描いていないか",
+   "台帳の一行(事実の主張ではなく、設定である)",
+   "休んでもかまいません"
+  ],
+  "stance": "風刺は、人ではなく、仕組み(注目や自由が偏ること)を笑う。嫉妬を、悪者にしない",
+  "claim_status": "設定(事実の主張ではない)"
+ },
+ "guards": [
+  "all persons are invented adults; no minors",
+  "values are narration choices, not facts about real men, women or age groups",
+  "jealousy is named, never acted on",
+  "the origin is age; gender only changes the words of the expectations",
+  "four pairs in the same tone",
+  "the pictures are original and described in words only",
+  "nothing is sexual and nothing is advice"
+ ]
+}

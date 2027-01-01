@@ -75,3 +75,4 @@ nurse_station/tests/test_purple_unity.py
 nurse_station/tests/test_purple_driver.py
 nurse_station/tests/test_ch7_writing.py
 nurse_station/tests/test_ch8_writing.py
+nurse_station/tests/test_narrator_positions.py
