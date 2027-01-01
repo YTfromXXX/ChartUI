@@ -25,6 +25,7 @@
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
 - `play/purple_back_monitor.json` と `.html`: gemPurple の背中を、描画研究のモニター(窓)にする設計と試作(点滅なし、永遠に循環、とめられる)。生成と検査は `deck/purple_monitor.py`
+- `play/purple_unity_spec.json` と `docs/purple_unity_spec.md`: 背中モニターの Unity 用の描画仕様(仕様のみ、数字は仮)。基準の関数と検査は `deck/purple_unity.py`
 - `play/gem_purple_profile.json`: gemPurple(紫)の架空のプロフィールと、好きな映画・漫画(題名だけ)。検査は `deck/purple_profile.py`
 - `play/red_istanbul_drama.json`: 戯曲「木々の揺れる丘」(創作、四幕)。検査は `deck/drama.py`
 - `play/ch7_api_plan.json`: 第7章の25クリックに、25個の API と LLM の想定を割り当てた計画(何も呼ばない、鍵なし)。検査は `deck/ch7_plan.py`

@@ -1,0 +1,312 @@
+{
+ "format": "unity-render-spec/1",
+ "isProvisional": true,
+ "title": "gemPurple の背中モニター: Unity 用の描画仕様",
+ "note": "A rendering SPECIFICATION for the Unity side of the gemPurple back monitor (play/purple_back_monitor.json). Nothing is built in Unity and no Unity project, package or asset is added; every number and budget is provisional (仮) until measured. It covers meshes, shader inputs, the timing function, budgets, tests and provenance. The drawing is FICTIONAL, a stylised back with no real person's back, no scan, no face, no skin simulation and no nudity; it is flash-free, can be stopped and respects reduced motion. No artist's work is reproduced, traced or used; every texture is procedural and baked from this repository's own drawing. No network, no camera, no stored data.",
+ "derives_from": {
+  "spec": "play/purple_back_monitor.json",
+  "drawing": "play/purple_back_monitor.html",
+  "builder": "deck/purple_monitor.py"
+ },
+ "engine": {
+  "unity_version": "LTS 版(版は着手時に確認。いまは未指定)",
+  "pipeline": "URP(3D)。背中の面は正射影のカメラで撮る",
+  "shader_authoring": "Shader Graph(1本)",
+  "vfx_graph": "使わない(必要が出てから)",
+  "status": "設計のみ"
+ },
+ "render_target": {
+  "width": 512,
+  "height": 896,
+  "format": "ARGB32",
+  "msaa": 1,
+  "mips": false,
+  "aspect_note": "描画の比 300:520 に近い(仮)"
+ },
+ "meshes": [
+  {
+   "id": "back_silhouette",
+   "layer": "silhouette",
+   "count": 1,
+   "tris_each": 300,
+   "instancing": false,
+   "note": "無地。首、肩、先細りの胴。頂点の色だけ"
+  },
+  {
+   "id": "vertebra",
+   "layer": "column",
+   "count": 24,
+   "tris_each": 64,
+   "instancing": true,
+   "note": "節ごとの幅は、中央が太い曲線で決める。インスタンスごとに節の番号"
+  },
+  {
+   "id": "rib_ribbon",
+   "layer": "column",
+   "count": 48,
+   "tris_each": 24,
+   "instancing": true,
+   "note": "節ごとに左右一対。長さは胴の細りに合わせる"
+  },
+  {
+   "id": "column_tubes",
+   "layer": "column",
+   "count": 2,
+   "tris_each": 96,
+   "instancing": false,
+   "note": "背骨の脇の細い線(点線風)。節の数の点を結ぶ"
+  },
+  {
+   "id": "skull_arch",
+   "layer": "arches",
+   "count": 10,
+   "tris_each": 90,
+   "instancing": true,
+   "note": "5段×左右。下の段ほど小さい(1.0から0.64まで)。歯の小さな板を含む"
+  },
+  {
+   "id": "motif_plane",
+   "layer": "motifs",
+   "count": 1,
+   "tris_each": 2,
+   "instancing": false,
+   "note": "1枚の板。模様は Texture2DArray の8枚から選ぶ"
+  }
+ ],
+ "shader": {
+  "name": "PurpleBackMonitor",
+  "properties": [
+   {
+    "name": "_BaseColor",
+    "type": "Color",
+    "default": "#221d45",
+    "note": "シルエットの地"
+   },
+   {
+    "name": "_LineColor",
+    "type": "Color",
+    "default": "#a99be0",
+    "note": "線の色"
+   },
+   {
+    "name": "_AccentColor",
+    "type": "Color",
+    "default": "#d9b96a",
+    "note": "金は、小さな点と歯だけ"
+   },
+   {
+    "name": "_MotifArray",
+    "type": "Texture2DArray",
+    "default": "8 layers",
+    "note": "動物模様8枚(蛇、鯉、鶴、虎、豹、羽根、うろこ、蝶)"
+   },
+   {
+    "name": "_MotifA",
+    "type": "Int",
+    "range": [
+     0,
+     7
+    ],
+    "default": 0,
+    "note": "いま見える模様の番号"
+   },
+   {
+    "name": "_OpacityA",
+    "type": "Float",
+    "range": [
+     0,
+     1
+    ],
+    "default": 0,
+    "note": "不透明度(下の関数で決まる)"
+   },
+   {
+    "name": "_MotifB",
+    "type": "Int",
+    "range": [
+     0,
+     7
+    ],
+    "default": 1,
+    "note": "次の模様の番号"
+   },
+   {
+    "name": "_OpacityB",
+    "type": "Float",
+    "range": [
+     0,
+     1
+    ],
+    "default": 0,
+    "note": "不透明度(下の関数で決まる)"
+   },
+   {
+    "name": "_ReducedMotion",
+    "type": "Float",
+    "range": [
+     0,
+     1
+    ],
+    "default": 0,
+    "note": "1なら、最初の模様だけを静止して見せる"
+   }
+  ],
+  "rules": [
+   "the shader never adds up more than 1 of motif opacity",
+   "no per-pixel noise, no flicker, no scanlines",
+   "no time input other than the driver's opacities"
+  ]
+ },
+ "timing": {
+  "motifs": 8,
+  "slot_seconds": 10,
+  "loop_seconds": 80,
+  "keyframes_percent": [
+   0,
+   3,
+   10,
+   13,
+   100
+  ],
+  "keyframe_values": [
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "ramp_seconds": 2.4,
+  "max_opacity_slope_per_second": 0.4167,
+  "flashes_per_second": 0,
+  "max_simultaneous_visible": 2,
+  "note": "模様は、2.4秒かけて現れ、5.6秒見え、2.4秒かけて消える。次の模様は10秒後に始まるので、入れ替わりは、ごく短い薄い重なりを挟んで、下の絵を通る(深い呼吸)。2つの不透明度の和は、決して1を超えない"
+ },
+ "driver": {
+  "component": "PurpleMonitorDriver",
+  "inputs": [
+   "pause (bool)",
+   "reducedMotion (bool, read from the host; not stored)"
+  ],
+  "outputs": [
+   "_MotifA/_OpacityA",
+   "_MotifB/_OpacityB"
+  ],
+  "logic": [
+   "t = paused ? frozenTime : time since start",
+   "opacity_k(t) = 0 if t < 10*k else piecewise(0,1,1,0,0 at 0,3,10,13,100 percent of the 80 s loop measured from 10*k)",
+   "reducedMotion: motif 0 at opacity 1, all others 0, no time input"
+  ],
+  "forbidden": [
+   "PlayerPrefs",
+   "File I/O",
+   "UnityWebRequest",
+   "WebCamTexture",
+   "Microphone"
+  ]
+ },
+ "quality_tiers": [
+  {
+   "id": "low",
+   "motif_texture": 512,
+   "vertebra_tris": 32,
+   "note": "(仮)"
+  },
+  {
+   "id": "medium",
+   "motif_texture": 1024,
+   "vertebra_tris": 64,
+   "note": "(仮)"
+  },
+  {
+   "id": "high",
+   "motif_texture": 2048,
+   "vertebra_tris": 96,
+   "note": "(仮)"
+  }
+ ],
+ "budgets_provisional": {
+  "fps": 30,
+  "draw_calls_max": 8,
+  "triangles_max": 5000,
+  "texture_memory_mb_max": 40,
+  "cpu_ms_max": 1.0,
+  "gpu_ms_max": 2.0,
+  "note": "すべて仮。実機で測ってから決める"
+ },
+ "bake": {
+  "status": "手順のみ(未実施)",
+  "steps": [
+   "各模様のグループを、この描画(deck/purple_monitor.py)から書き出す",
+   "同じ線の太さで、1024×1024 に描く",
+   "Texture2DArray にまとめる(ASTC などの圧縮は実機で決める)"
+  ],
+  "third_party_assets": false
+ },
+ "tests": [
+  {
+   "id": "t_timing",
+   "kind": "EditMode",
+   "what": "ドライバーの不透明度が、基準の関数(Python)の表の値と一致する",
+   "sample_seconds": [
+    0,
+    1.2,
+    2.4,
+    5,
+    8,
+    9.2,
+    10,
+    10.2,
+    12.4,
+    20,
+    79.9,
+    80,
+    90
+   ]
+  },
+  {
+   "id": "t_slope",
+   "kind": "EditMode",
+   "what": "どの時刻でも、不透明度の傾きが 0.4167/秒 以下"
+  },
+  {
+   "id": "t_sum",
+   "kind": "EditMode",
+   "what": "2つの不透明度の和が 1 を超えない。同時に見える模様が2つ以下"
+  },
+  {
+   "id": "t_pause",
+   "kind": "PlayMode",
+   "what": "停止中は、絵が変わらない"
+  },
+  {
+   "id": "t_reduced",
+   "kind": "PlayMode",
+   "what": "動きを減らす設定では、最初の模様だけが静止して見える"
+  },
+  {
+   "id": "t_golden",
+   "kind": "PlayMode",
+   "what": "t=0、5、35 秒の画を、基準の画と見比べる(色の差の上限は測ってから決める)"
+  },
+  {
+   "id": "t_budget",
+   "kind": "PlayMode",
+   "what": "予算の数字(仮)を、実機で測って記録する"
+  }
+ ],
+ "non_goals": [
+  "顔の描画",
+  "肌や体のシミュレーション",
+  "裸や血の表現",
+  "物理演算",
+  "通信、カメラ、録音、データの保存"
+ ],
+ "guards": [
+  "a specification only: nothing is built in Unity",
+  "fiction: no real person's back, no scan, no face",
+  "flash-free, slow, stoppable, reduced motion respected",
+  "no network, no camera, no microphone, no stored data",
+  "no third-party asset and no work of any artist is used",
+  "every number is provisional (仮) until measured"
+ ]
+}
