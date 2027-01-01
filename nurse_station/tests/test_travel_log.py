@@ -73,3 +73,13 @@ def test_the_checker_rejects_unsafe_variants(edit, needle):
     edit(t)
     with pytest.raises(tl.LogError, match=needle):
         tl.check(t, STAGE)
+
+
+def test_the_owner_s_blue_portrait_candidate_is_recorded_as_unverified_and_does_not_close_the_gap():
+    by = {c["stageClaim"]: c for c in LEDGER["claims"] if c.get("stageClaim")}
+    assert by["c_blue_pope_candidate"]["status"] == "unverified" and "not identified" in by["c_blue_pope_candidate"]["text"] and "colour processing" in by["c_blue_pope_candidate"]["caveat"]
+    assert "not a portrait of Diocletian" in by["c_blue_pope_candidate"]["caveat"] and by["c_blue_portrait_gap"]["status"] == "search-gap"
+    item = {i["id"]: i for i in KIT["learned"]["items"]}["blue_candidate"]
+    assert item["status"] == "unverified" and item["claims"] == ["c_blue_pope_candidate"]
+    src = {s["id"]: s for s in LEDGER["sources"]}["S53"]
+    assert src["opened"] is False and src["url"] is None and "source page unknown" in src["title"]

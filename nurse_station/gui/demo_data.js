@@ -580,6 +580,14 @@ export const KIT = {
      "c_constantinople_istanbul"
     ],
     "status": "unverified"
+   },
+   {
+    "id": "blue_candidate",
+    "topic": "持ち主が見つけた、青みの強い教皇の肖像画の候補: 誰かは未特定、青みは加工の可能性、ディオクレティアヌスの肖像ではない",
+    "claims": [
+     "c_blue_pope_candidate"
+    ],
+    "status": "unverified"
    }
   ],
   "rule": "every item is reported, a gap, or unverified; none is verified; the owner's blue-skinned portrait is not affirmed"
@@ -1141,6 +1149,11 @@ export const STAGE = {
    "text": "Constantinople and Istanbul (unresearched).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_blue_pope_candidate": {
+   "text": "The owner's blue-toned papal portrait candidate: unidentified; colour possibly processed.",
+   "status": "unchecked",
+   "need": "original source and caption"
   }
  },
  "music": {

@@ -418,6 +418,14 @@
    "kind": "search-summary",
    "opened": false,
    "note": "summaries only: no source describes a blue-skinned portrait of Diocletian or any Anno Martyrum depiction with blue skin"
+  },
+  {
+   "id": "S53",
+   "title": "Owner-supplied image of a medieval-style papal portrait with a strong blue cast (source page unknown)",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "an image pasted in chat; where it comes from, who it shows and whether its colour is original are all unknown. Observation only: a tall conical tiara, a white vestment with dark crosses, red robes, a black background, faint inscription fragments at the edges ('ri' on the left, 'P' on the right); skin and vestments look blue or violet while the red stays red, which looks like colour processing"
   }
  ],
  "claims": [
@@ -808,7 +816,18 @@
     "S51"
    ],
    "caveat": "not researched; do not state any date in a caption beyond a labelled hearsay line"
+  },
+  {
+   "id": "C34",
+   "scope": "GENERAL",
+   "stageClaim": "c_blue_pope_candidate",
+   "text": "The owner found a blue-toned medieval-style portrait of a pope as a candidate for the 'blue portrait' and says the man appears twice in the list of popes. The sitter is not identified here, the list entry is not checked, and nothing ties it to the Era of Diocletian.",
+   "status": "unverified",
+   "sources": [
+    "S53"
+   ],
+   "caveat": "the strong blue cast may come from colour processing, not from the original painting; the original source, caption and inscription are needed; it is a papal portrait, not a portrait of Diocletian, so C30 stays a gap"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched)."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap."
 }
