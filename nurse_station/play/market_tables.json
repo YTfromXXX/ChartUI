@@ -1,0 +1,209 @@
+{
+ "format": "market-tables/1",
+ "isProvisional": true,
+ "note": "Market-overview tables for the owner's planning, built from search summaries that were NOT opened (ledger claims C75-C90, none verified); every number is provisional (仮) and none is advice. The adult (18+) romance simulation market is described only as an industry: no content, no scene and no title is described. The data is never applied to the kids' iOS app, which has no purchases by design, and age-group payer data is never used to target minors. The gems learn and compare; they cannot buy, sell, trade, pay or hold any asset (no wallet, no key, no account). Numbers with different definitions are never added or compared.",
+ "adult_romance_games": {
+  "age_rating": "18+ only",
+  "rows": [
+   {
+    "id": "a_size",
+    "item": "成人向けのビジュアルノベルの市場規模",
+    "value": "報告どうしが食い違う(約5億ドル、2億ドル超、全体で約3.2億ドルなど)",
+    "claims": [
+     "C75"
+    ],
+    "status": "unverified",
+    "provisional": true
+   },
+   {
+    "id": "a_share",
+    "item": "ダウンロード型の店の占有率",
+    "value": "約8割と主張するページがあるが、元の出典なし",
+    "claims": [
+     "C76"
+    ],
+    "status": "unverified",
+    "provisional": true
+   },
+   {
+    "id": "a_split",
+    "item": "ダウンロード型とストリーミング型の売上の比",
+    "value": "まだ分からない",
+    "claims": [
+     "C77"
+    ],
+    "status": "search-gap",
+    "provisional": true
+   }
+  ],
+  "channels": [
+   {
+    "id": "download",
+    "ja": "ダウンロード型(カセット型)",
+    "meaning": "買い切りで手元に入れる"
+   },
+   {
+    "id": "streaming",
+    "ja": "ストリーミング型",
+    "meaning": "配信で遊ぶ。契約や課金の形が違う"
+   }
+  ]
+ },
+ "distribution": {
+  "rows": [
+   {
+    "id": "d_cloud",
+    "item": "クラウドゲームの2025年の規模",
+    "value": "約14億〜約105億ドル(定義が違う)",
+    "claims": [
+     "C78"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "d_total",
+    "item": "ゲーム全体の売上",
+    "value": "2025年に約2044億ドル、2030年に約2291億ドルの見込み",
+    "claims": [
+     "C79"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "d_cmp",
+    "item": "PC のダウンロードとクラウドの直接の比較",
+    "value": "まだ分からない",
+    "claims": [
+     "C80"
+    ],
+    "status": "search-gap",
+    "provisional": true
+   }
+  ]
+ },
+ "dating_apps": {
+  "rows": [
+   {
+    "id": "p_total",
+    "item": "出会い系アプリの2025年の売上",
+    "value": "約60億ドル。初めて小さく減少。支払う人あたりの売上は約8.9%増",
+    "claims": [
+     "C81"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "p_payers",
+    "item": "使う人のうち支払う人",
+    "value": "約3分の1と報告(男性と高所得者が多い。年代別はなし)",
+    "claims": [
+     "C82"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "p_age",
+    "item": "年代別の支払う人の比率",
+    "value": "まだ分からない(主なアプリについて、出典なし)",
+    "claims": [
+     "C83"
+    ],
+    "status": "search-gap",
+    "provisional": true
+   },
+   {
+    "id": "p_jp",
+    "item": "日本: 課金している男性500人の調査",
+    "value": "20代が47.4%、30代が34.4%(支払う人の中の内訳で、支払う率ではない)",
+    "claims": [
+     "C84"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "p_jp_age",
+    "item": "日本: 全国の年代別の課金率",
+    "value": "まだ分からない",
+    "claims": [
+     "C85"
+    ],
+    "status": "search-gap",
+    "provisional": true
+   },
+   {
+    "id": "p_us",
+    "item": "米国のカジュアルな出会いの2025年の見込み",
+    "value": "約2.98億ドル(推計)。世界の1人あたり売上は約13ドル(2026年の見込み)",
+    "claims": [
+     "C86"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "p_arpu",
+    "item": "日本、インド、ドイツの1人あたり支払い",
+    "value": "まだ分からない",
+    "claims": [
+     "C87"
+    ],
+    "status": "search-gap",
+    "provisional": true
+   }
+  ]
+ },
+ "asset_markets": {
+  "rows": [
+   {
+    "id": "s_mercari",
+    "item": "メルカリ",
+    "value": "2025年6月期のマーケットプレイスの取扱高は約4%増(目標の10%に届かず)。米国は減少",
+    "claims": [
+     "C88"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "s_nft_q",
+    "item": "NFT の取引(DappRadar)",
+    "value": "2024年は約137億ドル(19%減)。2025年の第2四半期は約8.2億ドル(前年同期比80%減)",
+    "claims": [
+     "C89"
+    ],
+    "status": "reported",
+    "provisional": true
+   },
+   {
+    "id": "s_nft_y",
+    "item": "NFT の2025年の年間合計",
+    "value": "約55億〜約160億ドルと、出典で食い違う(使わない)",
+    "claims": [
+     "C90"
+    ],
+    "status": "unverified",
+    "provisional": true
+   }
+  ]
+ },
+ "balance": {
+  "rules": [
+   "定義の違う数字は、足さない、比べない",
+   "食い違う数字は、幅として書くか、使わない",
+   "「まだ分からない」は、空白のまま残す",
+   "大きな数字は、正しさの証拠ではない"
+  ],
+  "reading": "市場を見渡すときは、規模(どれだけ大きいか)、動き(増えているか減っているか)、出どころ(誰が言っているか)の3つを別々に見る"
+ },
+ "guards": [
+  "adult-market data is never used in the kids' app",
+  "no payer data is used to target minors",
+  "no purchase, trade, wallet or key",
+  "no scene, title or content of any adult game is described"
+ ]
+}

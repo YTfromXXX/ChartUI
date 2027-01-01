@@ -572,6 +572,86 @@
    "text": "CS2's world market in revenue terms (sales, skins trading, in-game item market) was not searched: no source re…(reported)",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_adult_vn_size": {
+   "text": "Paid reports give conflicting sizes for the adult (18+) visual novel market: about 500 million US dollars for …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_dlsite_share": {
+   "text": "One statistics page claims a download storefront holds about 80 percent of the Japanese adult visual novel mar…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_adult_split_gap": {
+   "text": "No source found for the split between download-type and streaming-type sales of adult romance simulation games…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cloud_range": {
+   "text": "Cloud gaming's 2025 size ranges from about 1.4 billion (BCG) through about 6.2 billion (Mordor, for 2026) to a…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_game_total": {
+   "text": "Global game content revenue is projected to grow from 204.4 billion US dollars in 2025 to 229.1 billion in 203…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_download_cloud_gap": {
+   "text": "No source found that compares PC digital-download revenue with cloud-streaming revenue directly.…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_dating_total": {
+   "text": "Dating apps are reported to have earned just over 6 billion US dollars in 2025, the first small annual decline…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_dating_payers": {
+   "text": "A survey is reported to find about one third of dating-app users pay, with men and higher-income adults more l…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_payer_age_gap": {
+   "text": "No source found that gives the share of paying users by age group for the main dating apps.…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_japan_payers": {
+   "text": "A Japanese survey of 500 men who pay for matching apps (March 2025) reports that people in their 20s are 47.4 …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_japan_age_gap": {
+   "text": "No source found that gives a national age-by-payer ratio for Japanese matching apps; the large 2025 survey of …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_us_dating": {
+   "text": "Statista's outlook projects about 298 million US dollars for casual dating in the United States in 2025, the l…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_country_arpu_gap": {
+   "text": "No source found for per-user spending in Japan, India or Germany.…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_mercari": {
+   "text": "Mercari's marketplace GMV grew about 4 percent in the year to June 2025 (below its 10 percent target) while US…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_nft_quarters": {
+   "text": "DappRadar is reported to show NFT trading of 13.7 billion US dollars in 2024 (down 19 percent from 16.8 billio…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_nft_2025_total": {
+   "text": "The 2025 full-year NFT trading total is not settled: estimates run from about 5.5 billion to about 16 billion …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

@@ -1,0 +1,128 @@
+{
+ "format": "gem-branches/1",
+ "isProvisional": true,
+ "note": "Each gem fairy's 'learning branch' is a data-level knowledge file merged into one shared trunk (the ledger and the tables), not a git merge and not a change to any live system. The gems are fictional characters who read and compare; they cannot act (canExecute is false), trade, pay or hold assets. Everything stays provisional (仮) and unverified; a merge never turns a reported claim into a verified one.",
+ "trunk": {
+  "ledger": "docs/research/venetian_solitaire_ledger.json",
+  "tables": [
+   "play/cs2_tables.json",
+   "play/market_tables.json"
+  ],
+  "claims": [
+   "C65",
+   "C66",
+   "C67",
+   "C68",
+   "C69",
+   "C70",
+   "C71",
+   "C72",
+   "C73",
+   "C74",
+   "C75",
+   "C76",
+   "C77",
+   "C78",
+   "C79",
+   "C80",
+   "C81",
+   "C82",
+   "C83",
+   "C84",
+   "C85",
+   "C86",
+   "C87",
+   "C88",
+   "C89",
+   "C90"
+  ],
+  "verified": 0
+ },
+ "branches": {
+  "gemRed": {
+   "lens": "出会いの市場",
+   "learned": [
+    "dating_apps"
+   ],
+   "claims": [
+    "C81",
+    "C82",
+    "C83",
+    "C84",
+    "C85",
+    "C86",
+    "C87"
+   ],
+   "note": "支払う人の内訳は、分からない部分をそのまま残す"
+  },
+  "gemBlue": {
+   "lens": "市場を見渡す平衡感覚(台帳の番人)",
+   "learned": [
+    "balance",
+    "adult_romance_games"
+   ],
+   "claims": [
+    "C75",
+    "C76",
+    "C77",
+    "C74"
+   ],
+   "note": "定義の違う数字を足さない。空白を空白として記す"
+  },
+  "gemGreen": {
+   "lens": "資産の市場(メルカリと NFT)",
+   "learned": [
+    "asset_markets"
+   ],
+   "claims": [
+    "C88",
+    "C89",
+    "C90"
+   ],
+   "note": "study-labs-forms を持つ LLM 拡張装置として、読んで整理するだけ"
+  },
+  "gemYellow": {
+   "lens": "配信の経路(ダウンロードとクラウド)",
+   "learned": [
+    "distribution"
+   ],
+   "claims": [
+    "C78",
+    "C79",
+    "C80"
+   ],
+   "note": "数字の定義を正確に読む"
+  },
+  "gemPurple": {
+   "lens": "国ごとの違い(日本、米国、その他)",
+   "learned": [
+    "dating_apps",
+    "asset_markets"
+   ],
+   "claims": [
+    "C84",
+    "C85",
+    "C86",
+    "C87",
+    "C88"
+   ],
+   "note": "一国の数字を、世界の数字として読まない"
+  }
+ },
+ "merge": {
+  "method": "union of branch claims into the trunk; conflicts are kept side by side",
+  "conflicts_kept": [
+   "C75",
+   "C90",
+   "C78"
+  ],
+  "merged": true,
+  "changes_status": false
+ },
+ "guards": [
+  "a merge never raises a claim's status",
+  "no gem acts, trades or pays",
+  "no personal data and no address",
+  "adult-market branches stay out of the kids' app"
+ ]
+}
