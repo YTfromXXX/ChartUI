@@ -11,4 +11,4 @@ def test_venetian_solitaire_ledger_balances_and_claims_nothing_verified():
     spec.loader.exec_module(rl)
     led = json.loads((ROOT / "nurse_station/docs/research/venetian_solitaire_ledger.json").read_text(encoding="utf-8"))
     r = rl.check(led)
-    assert r == {"claims": 7, "sources": 7, "verified": 0, "gaps": 1, "opened": 0}
+    assert r == {"claims": 12, "sources": 17, "verified": 0, "gaps": 2, "opened": 0}

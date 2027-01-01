@@ -1,6 +1,8 @@
-# 台本と脚本: 第1章「碧の語り」(クリック 1〜25) と、第2〜8章の骨子
+# 台本と脚本: 第1章「碧の語り」(クリック 1〜25)、第2章「出どころを問う」(26〜50)、第3〜8章の骨子
 
 生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。
+
+## 第1章 碧の語り
 
 | クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |
 |---|---|---|---|---|---|
@@ -30,17 +32,55 @@
 | 24 | narration | ルナ6(語り・ナビゲーター) | 次の章で、紅という人に出会います。 | 背景: card_table | クリックで次へ |
 | 25 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: red_blue_cards<br>赤い札と青い札が並ぶ。章の終わり<br>休む案内を出す | クリックで次へ |
 
-## 第2〜8章の骨子(各25クリック)
+## 第2章 出どころを問う: 札と台帳
+
+| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |
+|---|---|---|---|---|---|
+| 26 | image_only | (話者なし) | (なし) | 背景: archive_hall<br>画像のみ: ch2_title<br>章の題だけの札「第2章 出どころを問う」。背景は書庫 | クリックで次へ |
+| 27 | narration | ルナ6(語り・ナビゲーター) | 書庫の天気予報です(デモ)。くもりのち、晴れ間。 | 背景: archive_hall<br>天気(DEMO表示) | クリックで次へ |
+| 28 | image_only | (話者なし) | (なし) | 背景: archive_hall<br>画像のみ: weather_map_demo<br>天気(DEMO表示)<br>天気地図の枠。DEMOの表示を常に出す。提供元の地図は未連携 | クリックで次へ |
+| 29 | narration | ルナ6(語り・ナビゲーター) | 天気は変わります。確かめてから、信じましょう。 | 背景: archive_hall | クリックで次へ |
+| 30 | animation | (話者なし) | (なし) | 背景: archive_hall<br>動き: ledger_open(800ms、帳面がゆっくり開く)<br>帳面がゆっくり開く。休む案内を出す<br>休む案内を出す | クリックで次へ |
+| 31 | image_only | (話者なし) | (なし) | 背景: archive_hall<br>画像のみ: ledger_page<br>罫線と空欄だけの帳面のページ。文字なし | クリックで次へ |
+| 32 | narration | 碧(gemBlue) | ここに記録がありました。誰が、どこから来たかを書く帳面です。 | 背景: archive_hall | クリックで次へ |
+| 33 | narration | ルナ6(語り・ナビゲーター) | 主張には、出どころが要ります。札にして、並べてみましょう。 | 背景: card_table | クリックで次へ |
+| 34 | board | ルナ6(語り・ナビゲーター) | 最初の札は、報告だけで、まだ開いていません。 | 背景: card_table<br>札あそび: solitaire_lay | 見本の札(DEMO)を卓へクリックで置く |
+| 35 | narration | ルナ6(語り・ナビゲーター) | 開いていない出典は、確かめたことには、なりません。 | 背景: card_table | クリックで次へ |
+| 36 | pair_chat | ルナ6(語り・ナビゲーター) | 最初の曲の雰囲気を選んでください。曲そのものは、まだ選びません。 | 背景: card_table | 3つから1つ(同じ形・事前選択なし)。曲名や音源は扱わない: 静かな曲 / ゆっくりした曲 / 休む |
+| 37 | narration | ルナ6(語り・ナビゲーター) | 選んだ雰囲気は、音楽の候補を選ぶときのメモです。保存はしません。 | 背景: card_table | クリックで次へ |
+| 38 | narration | 碧(gemBlue) | 題名を変えれば、絵は変わるのでしょうか。 | 背景: workshop_court | クリックで次へ |
+| 39 | animation | (話者なし) | (なし) | 背景: workshop_court<br>動き: label_swap(600ms、額の下の題名札が入れ替わる(絵は動かない))<br>額の下の題名札が、別の札に入れ替わる(題名A→題名B)。絵は動かない | クリックで次へ |
+| 40 | narration | ルナ6(語り・ナビゲーター) | 記録では、絵は残り題名が変わったと報告されます(資料により異なる)。 | 背景: workshop_court<br>休む案内を出す | クリックで次へ |
+| 41 | board | ルナ6(語り・ナビゲーター) | 札を2枚めくって、主張と出どころを組み合わせましょう。 | 背景: card_table<br>札あそび: pairs_match | 札を2枚クリック(時間制限・点数・失敗の表示なし) |
+| 42 | narration | 碧(gemBlue) | 出どころを聞かずに持ち込んだものは、名前を呼べません。 | 背景: card_table | クリックで次へ |
+| 43 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: blank_card<br>何も書かれていない札。文字なし | クリックで次へ |
+| 44 | narration | ルナ6(語り・ナビゲーター) | 探しても見つからなかったことは、空白の札として置きます。 | 背景: card_table | クリックで次へ |
+| 45 | animation | (話者なし) | (なし) | 背景: card_table<br>動き: card_settle(600ms、札が卓に落ち着く)<br>札が卓にそっと落ち着く | クリックで次へ |
+| 46 | input | ルナ6(語り・ナビゲーター) | あなたが、確かめてから信じることは何ですか。書かなくて大丈夫です。 | 背景: card_table | 考えるだけ。入力も保存もなし。クリックで次へ |
+| 47 | narration | ルナ6(語り・ナビゲーター) | もう一度、天気予報です(デモ)。書庫は、静かに晴れています。 | 背景: archive_hall<br>天気(DEMO表示) | クリックで次へ |
+| 48 | image_only | (話者なし) | (なし) | 背景: archive_hall<br>画像のみ: route_hud<br>道の絵と現在位置(クリック48/200)。状態は「道なり・休憩中・一時停止」のどれか。評価の言葉は使わない | クリックで次へ |
+| 49 | narration | ルナ6(語り・ナビゲーター) | 次のクリックで50。200のうちの、4分の1です。 | 背景: archive_hall | クリックで次へ |
+| 50 | image_only | (話者なし) | (なし) | 背景: card_table<br>画像のみ: ch2_end<br>休憩所の札<br>休む案内を出す | クリックで次へ |
+
+## 第3〜8章の骨子(各25クリック)
 
 | 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |
 |---|---|---|---|---|---|---|---|---|
-| ch2 | source | ki | 出どころを問う: 札と台帳 | narration, board, image_only | solitaire_lay: 台帳の主張を札にして置く | click, board_click | ledger_open | ledger_page |
 | ch3 | test | sho | 工房の分業: 手が連なる | narration, animation, image_only | - | click, reflect | workshop_chain | workshop_court |
 | ch4 | play | sho | 札遊び: ソリティアの一局 | board, narration | solitaire_lay: 8本の運河に札を置く一局(点数なし) | board_click, click | card_deal | - |
 | ch5 | avatar | ten | 紅との出会い | pair_chat, narration | - | choice, click | two_cards_meet | red_blue_cards |
 | ch6 | story | ten | 客人の比較: 体を見る流儀 | narration, board | pairs_match: 見方と枠組みを組み合わせる(効果の主張なし) | click, board_click, memo | frame_overlay | two_frames |
 | ch7 | care | ketsu | いたわり: 休むことを選ぶ | pair_chat, narration | - | choice, reflect | lamp_dim | night_window |
 | ch8 | rest | ketsu | 札を並べる: 今夜はここまで | board, narration, image_only | solitaire_lay: 出どころの分かる札だけ並べて終える | board_click, click | cards_settle | lagoon_dawn |
+
+## ルート表示と天気(ドライバー=利用者、ナビゲーター=ルナ6)
+
+- ドライバー: 利用者(曲の雰囲気を決める人。曲名や音源は扱わない)
+- ナビゲーター: ルナ6(ウェザーリポーター。天気と道案内)
+- 道のり: 200クリックの道のり。「順調」は順番と歩みの表示で、答えの正しさや優劣ではない(never right or wrong)
+- 表示する状態: on_course, resting, paused(正しさや優劣の状態は持たない)
+- 天気の枠: meteum.ai (weather maps)(未連携・未確認)。every weather line and map shows DEMO until a permitted provider is connected
+- 安全: this is a presentation, not for use while driving; nothing interactive on a moving vehicle's screen; only short fixed cues if ever adapted for a car
 
 ## 入力の種類
 
@@ -55,6 +95,9 @@
 - `card_fan_in`: 札が画面の端から扇状に広がる(600ms)
 - `card_flip_question`: 札が裏返り、「?」が現れる(600ms)
 - `ink_ripple`: 水面に墨の波紋がゆっくり広がる(800ms)
+- `ledger_open`: 帳面がゆっくり開く(800ms)
+- `label_swap`: 額の下の題名札が入れ替わる(絵は動かない)(600ms)
+- `card_settle`: 札が卓に落ち着く(600ms)
 
 ## 札あそび
 

@@ -237,6 +237,31 @@
    "text": "No source found ties solitaire's origin to Venice; 'Venetian solitaire' is a literary device in this paper.",
    "status": "unchecked",
    "need": "keep as a stated device unless a source is opened"
+  },
+  "c_wittgenstein_klimt_family": {
+   "text": "Klimt's 1905 portrait of a Wittgenstein daughter and the family's Secession patronage; no link of Ludwig Wittgenstein to Klimt's workshop was found.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cranach_passional": {
+   "text": "A 1521 pamphlet of paired woodcuts against the papacy: art used as polemic against an institution.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_sylvius_vesalius": {
+   "text": "Galenist opposition to Vesalius after the Fabrica: a printed attack and a printed defence.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_veronese_inquisition": {
+   "text": "Veronese before the Venetian Holy Office in 1573; a retitled painting.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_titian_critique_gap": {
+   "text": "No source found of a Titian painting used as an attack; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

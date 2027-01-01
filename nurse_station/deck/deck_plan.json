@@ -5,7 +5,7 @@
   "ja": "ソリティア・コード 200",
   "en": "SOLITAIRE CODE 200"
  },
- "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapter 1 (gemBlue's narration) is written out; chapters 2-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration) and 2 (provenance and the ledger) are written out; chapters 3-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
  "deck": {
   "aspect": "16:9",
   "clicks": 200,
@@ -44,6 +44,24 @@
    "description": "水面に墨の波紋がゆっくり広がる",
    "reducedMotion": "cut",
    "flashes": 0
+  },
+  "ledger_open": {
+   "durationMs": 800,
+   "description": "帳面がゆっくり開く",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "label_swap": {
+   "durationMs": 600,
+   "description": "額の下の題名札が入れ替わる(絵は動かない)",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "card_settle": {
+   "durationMs": 600,
+   "description": "札が卓に落ち着く",
+   "reducedMotion": "cut",
+   "flashes": 0
   }
  },
  "images": {
@@ -62,6 +80,30 @@
   "red_blue_cards": {
    "source": "code_drawn",
    "description": "赤い札と青い札(文字なし)"
+  },
+  "ch2_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "weather_map_demo": {
+   "source": "code_drawn",
+   "description": "抽象的な天気地図の枠(DEMOの表示つき)。提供元の地図は使わない"
+  },
+  "ledger_page": {
+   "source": "code_drawn",
+   "description": "罫線と空欄の帳面"
+  },
+  "blank_card": {
+   "source": "code_drawn",
+   "description": "何も書かれていない札"
+  },
+  "route_hud": {
+   "source": "code_drawn",
+   "description": "道と現在位置を示す進行表示"
+  },
+  "ch2_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札"
   }
  },
  "mini_games": {
@@ -95,25 +137,7 @@
    "act": "ki",
    "title": "出どころを問う: 札と台帳",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "narration",
-     "board",
-     "image_only"
-    ],
-    "board": "solitaire_lay: 台帳の主張を札にして置く",
-    "inputs": [
-     "click",
-     "board_click"
-    ],
-    "animations": [
-     "ledger_open"
-    ],
-    "image_only": [
-     "ledger_page"
-    ]
-   }
+   "detail": "detailed"
   },
   {
    "id": "ch3",
@@ -591,5 +615,368 @@
  ],
  "keynote": {
   "hint": "1クリック=1スライド。Keynote の「マジックムーブ」(PowerPoint なら「変形」)で、背景と札の移動をつなげる。動きを減らす設定の人には、同じ内容を静止画の切り替えで出す。"
+ },
+ "chapter2": [
+  {
+   "n": 26,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch2_title",
+   "note": "章の題だけの札「第2章 出どころを問う」。背景は書庫"
+  },
+  {
+   "n": 27,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "書庫の天気予報です(デモ)。くもりのち、晴れ間。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "weather": true
+  },
+  {
+   "n": 28,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "weather_map_demo",
+   "weather": true,
+   "note": "天気地図の枠。DEMOの表示を常に出す。提供元の地図は未連携"
+  },
+  {
+   "n": 29,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "天気は変わります。確かめてから、信じましょう。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 30,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "ledger_open",
+   "rest_offer": true,
+   "note": "帳面がゆっくり開く。休む案内を出す"
+  },
+  {
+   "n": 31,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ledger_page",
+   "note": "罫線と空欄だけの帳面のページ。文字なし"
+  },
+  {
+   "n": 32,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "ここに記録がありました。誰が、どこから来たかを書く帳面です。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 33,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "主張には、出どころが要ります。札にして、並べてみましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 34,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "最初の札は、報告だけで、まだ開いていません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "見本の札(DEMO)を卓へクリックで置く"
+   },
+   "game": "solitaire_lay",
+   "card": "1441年の布告(報告あり・未確認・見本)"
+  },
+  {
+   "n": 35,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "開いていない出典は、確かめたことには、なりません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 36,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "最初の曲の雰囲気を選んでください。曲そのものは、まだ選びません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "choice",
+    "what": "3つから1つ(同じ形・事前選択なし)。曲名や音源は扱わない",
+    "options": [
+     {
+      "id": "mood_quiet",
+      "label": "静かな曲"
+     },
+     {
+      "id": "mood_slow",
+      "label": "ゆっくりした曲"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー(曲の雰囲気を決める人)、ルナ6がナビゲーター(天気と道案内)"
+  },
+  {
+   "n": 37,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "選んだ雰囲気は、音楽の候補を選ぶときのメモです。保存はしません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 38,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "題名を変えれば、絵は変わるのでしょうか。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 39,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "label_swap",
+   "note": "額の下の題名札が、別の札に入れ替わる(題名A→題名B)。絵は動かない"
+  },
+  {
+   "n": 40,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "記録では、絵は残り題名が変わったと報告されます(資料により異なる)。",
+   "backdrop": "workshop_court",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 41,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "札を2枚めくって、主張と出どころを組み合わせましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "札を2枚クリック(時間制限・点数・失敗の表示なし)"
+   },
+   "game": "pairs_match",
+   "pairs": [
+    [
+     "主張",
+     "出どころ"
+    ],
+    [
+     "報告あり",
+     "開いた出典"
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "kind": "narration",
+   "speaker": "blue",
+   "text": "出どころを聞かずに持ち込んだものは、名前を呼べません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 43,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "blank_card",
+   "note": "何も書かれていない札。文字なし"
+  },
+  {
+   "n": 44,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "探しても見つからなかったことは、空白の札として置きます。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 45,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "card_settle",
+   "note": "札が卓にそっと落ち着く"
+  },
+  {
+   "n": 46,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "あなたが、確かめてから信じることは何ですか。書かなくて大丈夫です。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "reflect",
+    "what": "考えるだけ。入力も保存もなし。クリックで次へ"
+   }
+  },
+  {
+   "n": 47,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "もう一度、天気予報です(デモ)。書庫は、静かに晴れています。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "weather": true
+  },
+  {
+   "n": 48,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "route_hud",
+   "note": "道の絵と現在位置(クリック48/200)。状態は「道なり・休憩中・一時停止」のどれか。評価の言葉は使わない"
+  },
+  {
+   "n": 49,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "次のクリックで50。200のうちの、4分の1です。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 50,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch2_end",
+   "rest_offer": true,
+   "note": "休憩所の札"
+  }
+ ],
+ "route_hud": {
+  "roles": {
+   "driver": "利用者(曲の雰囲気を決める人。曲名や音源は扱わない)",
+   "navigator": "ルナ6(ウェザーリポーター。天気と道案内)"
+  },
+  "route": {
+   "meaning": "200クリックの道のり。「順調」は順番と歩みの表示で、答えの正しさや優劣ではない(never right or wrong)",
+   "position": "クリック n / 200",
+   "chapter": "現在の章(8章)",
+   "rest_stops": "25クリックごとの休憩所",
+   "states": [
+    "on_course",
+    "resting",
+    "paused"
+   ],
+   "no_state_for": [
+    "off_route",
+    "wrong",
+    "best"
+   ]
+  },
+  "weather": {
+   "slot": {
+    "named_by_owner": "meteum.ai (weather maps)",
+    "status": "not_integrated",
+    "verified": false,
+    "note": "its terms and embed rules were not found in a search; link-out or embed only if the provider's terms and page headers allow it; no scraping; no key in the repository"
+   },
+   "fallback": "code_drawn_weather_map",
+   "label": "DEMO",
+   "rule": "every weather line and map shows DEMO until a permitted provider is connected"
+  },
+  "driving_safety": "this is a presentation, not for use while driving; nothing interactive on a moving vehicle's screen; only short fixed cues if ever adapted for a car"
  }
 }

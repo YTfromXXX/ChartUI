@@ -32,14 +32,16 @@ def check(p):
         raise DeckError("8 sections of clicks summing to 200")
     if [s["act"] for s in secs] != ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]:
         raise DeckError("sections must follow ki, sho, ten, ketsu")
-    for s in secs[1:]:
-        if s["detail"] != "outline" or not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
+    if [s["detail"] for s in secs] != ["detailed", "detailed"] + ["outline"] * 6:
+        raise DeckError("chapters 1 and 2 are detailed, 3-8 are outlines")
+    for s in secs[2:]:
+        if not s.get("planned") or any(i not in p["input_types"] for i in s["planned"]["inputs"]):
             raise DeckError("%s: outline needs planned mechanics and known input types" % s["id"])
-        for a in s["planned"]["animations"]:
-            pass
-    items = p["chapter1"]
-    if [i["n"] for i in items] != list(range(1, 26)) or secs[0]["clicks"] != 25 or secs[0]["detail"] != "detailed":
+    if [i["n"] for i in p["chapter1"]] != list(range(1, 26)):
         raise DeckError("chapter 1 must be clicks 1..25")
+    if [i["n"] for i in p["chapter2"]] != list(range(26, 51)):
+        raise DeckError("chapter 2 must be clicks 26..50")
+    items = p["chapter1"] + p["chapter2"]
     for it in items:
         n = it["n"]
         if it["kind"] not in KINDS or it["speaker"] not in p["characters"] or it["backdrop"] not in BACKDROPS:
@@ -66,6 +68,8 @@ def check(p):
             raise DeckError("click %d: unknown mini game" % n)
         if n % 10 == 0 and not it.get("rest_offer"):
             raise DeckError("click %d: a rest offer at every 10th click" % n)
+        if it.get("weather") and not ("デモ" in (it["text"] or "") or "DEMO" in (it.get("note") or "")):
+            raise DeckError("click %d: a weather scene must show DEMO" % n)
     blob = json.dumps(p, ensure_ascii=False)
     for w in PRESSURE:
         if w in blob:
@@ -73,18 +77,22 @@ def check(p):
     for w in REAL:
         if w in blob:
             raise DeckError("real person or film name: " + w)
-    if items[0]["kind"] != "image_only" or p["chapter1"][-1]["rest_offer"] is not True:
-        raise DeckError("chapter 1 opens with the title card and closes with a rest offer")
+    if items[0]["kind"] != "image_only" or p["chapter1"][-1].get("rest_offer") is not True or p["chapter2"][-1].get("rest_offer") is not True or p["chapter2"][0]["kind"] != "image_only":
+        raise DeckError("each detailed chapter opens with a title card and closes with a rest offer")
+    h = p["route_hud"]
+    if h["weather"]["slot"]["status"] != "not_integrated" or h["weather"]["slot"]["verified"] is not False or h["weather"]["label"] != "DEMO":
+        raise DeckError("the weather provider must stay unintegrated and labelled DEMO")
+    if set(h["route"]["states"]) != {"on_course", "resting", "paused"} or "never right or wrong" not in h["route"]["meaning"] or {"off_route", "wrong", "best"} - set(h["route"]["no_state_for"]):
+        raise DeckError("route states describe pace and order only, never right or wrong")
+    if "not for use while driving" not in h["driving_safety"]:
+        raise DeckError("driving safety statement required")
     return True
 
 
-def storyboard(p):
-    check(p)
+def _rows(p, chapter):
     ch = p["characters"]
-    out = ["# 台本と脚本: 第1章「碧の語り」(クリック 1〜25) と、第2〜8章の骨子", "",
-           "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。", "",
-           "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |", "|---|---|---|---|---|---|"]
-    for it in p["chapter1"]:
+    res = []
+    for it in chapter:
         screen = ["背景: " + it["backdrop"]]
         if it.get("image"):
             screen.append("画像のみ: " + it["image"])
@@ -93,6 +101,8 @@ def storyboard(p):
             screen.append("動き: %s(%dms、%s)" % (it["animation"], a["durationMs"], a["description"]))
         if it.get("game"):
             screen.append("札あそび: " + it["game"])
+        if it.get("weather"):
+            screen.append("天気(DEMO表示)")
         if it.get("note"):
             screen.append(it["note"])
         if it.get("rest_offer"):
@@ -100,11 +110,26 @@ def storyboard(p):
         inp = it["input"]["what"]
         if it["input"]["type"] == "choice":
             inp += ": " + " / ".join(o["label"] for o in it["input"]["options"])
-        out.append("| %d | %s | %s | %s | %s | %s |" % (it["n"], it["kind"], ch[it["speaker"]], it["text"] or "(なし)", "<br>".join(screen), inp))
-    out += ["", "## 第2〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
-    for s in p["sections"][1:]:
+        res.append("| %d | %s | %s | %s | %s | %s |" % (it["n"], it["kind"], ch[it["speaker"]], it["text"] or "(なし)", "<br>".join(screen), inp))
+    return res
+
+
+HEAD = ["", "| クリック | 種別 | 話者 | 台本(セリフ) | 脚本(画面・動き) | ユーザーの入力 |", "|---|---|---|---|---|---|"]
+
+
+def storyboard(p):
+    check(p)
+    out = ["# 台本と脚本: 第1章「碧の語り」(クリック 1〜25)、第2章「出どころを問う」(26〜50)、第3〜8章の骨子", "",
+           "生成物: `deck/deck_plan.json` から `python nurse_station/deck/deck_plan.py` で作ります。手で直さず、JSON を直してください。"]
+    for title, chapter in (("## 第1章 碧の語り", p["chapter1"]), ("## 第2章 出どころを問う: 札と台帳", p["chapter2"])):
+        out += ["", title] + HEAD + _rows(p, chapter)
+    out += ["", "## 第3〜8章の骨子(各25クリック)", "", "| 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |", "|---|---|---|---|---|---|---|---|---|"]
+    for s in p["sections"][2:]:
         pl = s["planned"]
         out.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (s["id"], s["canal"], s["act"], s["title"], ", ".join(pl["kinds"]), pl["board"] or "-", ", ".join(pl["inputs"]), ", ".join(pl["animations"]) or "-", ", ".join(pl["image_only"]) or "-"))
+    h = p["route_hud"]
+    out += ["", "## ルート表示と天気(ドライバー=利用者、ナビゲーター=ルナ6)", "", "- ドライバー: " + h["roles"]["driver"], "- ナビゲーター: " + h["roles"]["navigator"], "- 道のり: " + h["route"]["meaning"],
+            "- 表示する状態: " + ", ".join(h["route"]["states"]) + "(正しさや優劣の状態は持たない)", "- 天気の枠: " + h["weather"]["slot"]["named_by_owner"] + "(未連携・未確認)。" + h["weather"]["rule"], "- 安全: " + h["driving_safety"]]
     out += ["", "## 入力の種類", ""] + ["- `%s`: %s" % (k, v) for k, v in p["input_types"].items()]
     out += ["", "## 動き(すべて 0.8 秒以内・点滅なし・動きを減らす設定では切り替えのみ)", ""] + ["- `%s`: %s(%dms)" % (k, v["description"], v["durationMs"]) for k, v in p["animations"].items()]
     out += ["", "## 札あそび", ""] + ["- `%s`: %s" % (k, " / ".join(v["rules"])) for k, v in p["mini_games"].items()]

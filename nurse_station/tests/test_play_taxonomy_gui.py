@@ -265,10 +265,10 @@ BIO = json.loads((NS / "play/gem_backstory.json").read_text(encoding="utf-8"))
 
 
 def test_every_stage_claim_has_a_ledger_entry_and_nothing_is_verified_without_an_opened_source():
-    by_stage = {c["stageClaim"]: c for c in LEDGER["claims"]}
+    by_stage = {c["stageClaim"]: c for c in LEDGER["claims"] if c.get("stageClaim")}
     assert set(by_stage) == set(STAGE["claims"])
     assert not [c for c in LEDGER["claims"] if c["status"] == "verified"] and not [s for s in LEDGER["sources"] if s["opened"]]
-    assert by_stage["c_venice_solitaire_link"]["status"] == "search-gap" and by_stage["c_klimt_symbolism"]["status"] == "unverified"
+    assert by_stage["c_venice_solitaire_link"]["status"] == "search-gap" and by_stage["c_klimt_symbolism"]["status"] == "unverified" and by_stage["c_titian_critique_gap"]["status"] == "search-gap"
     assert all(c["status"] == "unchecked" for c in STAGE["claims"].values()) and STAGE["ledger"]["file"] == "docs/research/venetian_solitaire_ledger.json"
     assert "NOTHING here is verified" in LEDGER["rule"]
 

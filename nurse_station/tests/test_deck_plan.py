@@ -14,7 +14,7 @@ PLAN = dp.load()
 
 def test_plan_is_200_clicks_in_8_chapters_with_chapter_1_written_out():
     assert dp.check(PLAN) is True and sum(s["clicks"] for s in PLAN["sections"]) == 200 and len(PLAN["chapter1"]) == 25
-    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] + ["outline"] * 7 and PLAN["deck"]["slide_per_click"] is True
+    assert [s["detail"] for s in PLAN["sections"]] == ["detailed", "detailed"] + ["outline"] * 6 and PLAN["deck"]["slide_per_click"] is True
     assert [s["act"] for s in PLAN["sections"]] == ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]
 
 
@@ -69,7 +69,9 @@ def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
     assert md == dp.storyboard(PLAN) + "" or md.rstrip() == dp.storyboard(PLAN).rstrip()
     for n in range(1, 26):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
-    for ch in range(2, 9):
+    for n in range(26, 51):
+        assert re.search(r"^\| %d \|" % n, md, re.M), n
+    for ch in range(3, 9):
         assert "| ch%d |" % ch in md
     assert "休む案内を出す" in md and "マジックムーブ" in md
 
@@ -83,3 +85,43 @@ def test_index_lists_only_paths_that_exist():
     missing = [p for p in paths if not (NS / p).exists() and not (p in relocated and relocated[p].exists()) and not p.startswith(("python ", "nurse_station/"))]
     assert missing == []
     assert "移動していません" in idx and "生成物" in idx
+
+
+def test_chapter_2_is_written_out_with_the_weather_demo_label_and_gap_and_pending_cards():
+    ch2 = PLAN["chapter2"]
+    assert [i["n"] for i in ch2] == list(range(26, 51)) and ch2[0]["kind"] == "image_only" and ch2[-1]["rest_offer"] is True
+    assert [i["n"] for i in ch2 if i.get("rest_offer")] == [30, 40, 50]
+    weather = [i for i in ch2 if i.get("weather")]
+    assert [i["n"] for i in weather] == [27, 28, 47] and all(("デモ" in (i["text"] or "")) or "DEMO" in i["note"] for i in weather)
+    assert {i["kind"] for i in ch2} == {"narration", "image_only", "animation", "input", "board", "pair_chat"}
+    assert {i["game"] for i in ch2 if i["kind"] == "board"} == {"solitaire_lay", "pairs_match"}
+    tl = [i for i in ch2 if i["kind"] == "pair_chat"][0]
+    assert [o["id"] for o in tl["input"]["options"]] == ["mood_quiet", "mood_slow", "rest"] and "ドライバー" in tl["role"] and "ナビゲーター" in tl["role"]
+    text = " ".join(i["text"] or "" for i in ch2)
+    assert "開いていない出典は" in text and "空白の札" in text                              # the ledger's rules turned into scenes
+    assert "曲名" in tl["input"]["what"] and "保存はしません" in text
+
+
+def test_route_hud_shows_pace_and_order_never_right_or_wrong_and_the_weather_slot_is_unintegrated():
+    h = PLAN["route_hud"]
+    assert set(h["route"]["states"]) == {"on_course", "resting", "paused"} and "never right or wrong" in h["route"]["meaning"]
+    assert {"off_route", "wrong", "best"} <= set(h["route"]["no_state_for"])
+    w = h["weather"]
+    assert w["slot"]["status"] == "not_integrated" and w["slot"]["verified"] is False and w["label"] == "DEMO" and "meteum.ai" in w["slot"]["named_by_owner"]
+    assert "not found in a search" in w["slot"]["note"] and "no scraping" in w["slot"]["note"]
+    assert "not for use while driving" in h["driving_safety"]
+    assert not [i for i in PLAN["chapter1"] + PLAN["chapter2"] if "最適" in json.dumps(i, ensure_ascii=False) or "正解" in json.dumps(i, ensure_ascii=False)]
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["chapter2"].pop(), "26..50"), (lambda p: p["chapter2"][1].update(text="天気予報です。晴れ。"), "DEMO"),
+    (lambda p: p["route_hud"]["weather"]["slot"].update(status="connected"), "unintegrated"), (lambda p: p["route_hud"]["weather"].update(label="LIVE"), "unintegrated"),
+    (lambda p: p["route_hud"]["route"]["states"].append("off_route"), "never right or wrong"), (lambda p: p["route_hud"].update(driving_safety="fine"), "driving safety"),
+    (lambda p: p["chapter2"][4].pop("rest_offer"), "rest offer"), (lambda p: p["chapter2"][-1].pop("rest_offer"), "rest offer|closes"),
+    (lambda p: p["sections"][1].update(detail="outline"), "detailed"),
+])
+def test_the_checker_rejects_broken_chapter_2_and_route_rules(edit, needle):
+    p = copy.deepcopy(PLAN)
+    edit(p)
+    with pytest.raises(dp.DeckError, match=needle):
+        dp.check(p)

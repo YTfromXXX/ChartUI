@@ -58,6 +58,86 @@
    "kind": "search-summary",
    "opened": false,
    "note": "placeholder: these claims have not been researched"
+  },
+  {
+   "id": "S8",
+   "title": "Margaret Stonborough-Wittgenstein (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Margaret_Stonborough-Wittgenstein",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Klimt's 1905 portrait of her, commissioned through her father Karl Wittgenstein, a Secession patron; she was the sister of Ludwig and Paul."
+  },
+  {
+   "id": "S9",
+   "title": "The Wittgenstein Family (Klimt database, benefactors)",
+   "url": "https://klimt-database.com/en/network-vienna-1900/benefactors/the-wittgenstein-family",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Karl supported the Secession and gave the Wiener Werkstätte major commissions; sources differ on the date of the commission."
+  },
+  {
+   "id": "S10",
+   "title": "Passional Christi und Antichristi, introduction (Emory Pitts Theology Library)",
+   "url": "https://digital.pitts.emory.edu/pubs/passional/introduction-article-1/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: May 1521, Wittenberg, about 26 woodcuts contrasting Christ with the Pope as Antichrist; authorship of images and texts disputed."
+  },
+  {
+   "id": "S11",
+   "title": "Passional Christi und Antichristi (Bridwell Library exhibit)",
+   "url": "https://bridwell.omeka.net/exhibits/show/luther/controversies/passionalchristi",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S12",
+   "title": "Vesalius and the Galenist critics (Kelsey Museum exhibition page)",
+   "url": "https://exhibitions.kelsey.lsa.umich.edu/art-science-healing/vesalius3.php",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Sylvius, Vesalius's former teacher, attacked him after the Fabrica; a 1551 treatise; Vesalius answered in 1546 and later."
+  },
+  {
+   "id": "S13",
+   "title": "Dubois, Jacques (Jacobus Sylvius) (encyclopedia entry)",
+   "url": "https://encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/dubois-jacques-latin-jacobus-sylvius",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S14",
+   "title": "Kaplan, Veronese and the Inquisition (Warwick reading PDF)",
+   "url": "https://warwick.ac.uk/fac/arts/ren/jhu/summerschool2019/reading/day_2-paul_kaplan_veronese_and_the_inquisition._the_geopolitcal_context.pdf",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the Venetian Holy Office questioned Veronese in 1573 about a Last Supper for the refectory of SS Giovanni e Paolo."
+  },
+  {
+   "id": "S15",
+   "title": "The Feast in the House of Levi (The Collector)",
+   "url": "https://www.thecollector.com/gallery/the-feast-in-the-house-of-levi-veronese/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: objections to dwarfs, parrots, dogs, buffoons, German halberdiers; the painting was retitled."
+  },
+  {
+   "id": "S16",
+   "title": "Veronese's responses to the Inquisition (Masaryk University PDF)",
+   "url": "https://is.muni.cz/el/phil/podzim2012/DU2702/um/Veronese_s_responses_to_the_Inquisition.pdf",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: says the tribunal required no change to the painting, only a new title; another source says the subject was changed."
+  },
+  {
+   "id": "S17",
+   "title": "Web search summaries (Titian and painting as polemic), 2027-01-01",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "summaries only: portraits of Aretino by Titian, and no source describing a Titian painting used as an attack on a group or institution"
   }
  ],
  "claims": [
@@ -139,7 +219,67 @@
     "S7"
    ],
    "caveat": "not researched yet; never medical advice"
+  },
+  {
+   "id": "C8",
+   "scope": "GENERAL",
+   "stageClaim": "c_wittgenstein_klimt_family",
+   "text": "Klimt painted Margaret Stonborough-Wittgenstein (1905), commissioned through her father Karl Wittgenstein, a patron of the Vienna Secession; Ludwig Wittgenstein was her brother. Nothing found places Ludwig Wittgenstein in Klimt's workshop.",
+   "status": "reported",
+   "sources": [
+    "S8",
+    "S9"
+   ],
+   "caveat": "two unopened secondary pages; sources differ on the commission date; 'Wittgenstein in Klimt's workshop' is not supported by what was found"
+  },
+  {
+   "id": "C9",
+   "scope": "GENERAL",
+   "stageClaim": "c_cranach_passional",
+   "text": "The 1521 Wittenberg pamphlet 'Passional Christi und Antichristi' set about 26 woodcuts of Christ's life against scenes from the Pope's life (the Pope as Antichrist); who drew and who wrote it is disputed (Cranach and his workshop; Luther or Melanchthon).",
+   "status": "reported",
+   "sources": [
+    "S10",
+    "S11"
+   ],
+   "caveat": "unopened; its target is the papacy (an institution); not verified"
+  },
+  {
+   "id": "C10",
+   "scope": "GENERAL",
+   "stageClaim": "c_sylvius_vesalius",
+   "text": "After the 1543 Fabrica, Vesalius's former teacher Jacobus Sylvius (Jacques Dubois) attacked him (a 1551 treatise; the pun 'Vesanus', madman); Renatus Henerus defended Vesalius in 1555.",
+   "status": "reported",
+   "sources": [
+    "S12",
+    "S13"
+   ],
+   "caveat": "unopened secondary pages; details and dates vary between sources; no primary text seen"
+  },
+  {
+   "id": "C11",
+   "scope": "GENERAL",
+   "stageClaim": "c_veronese_inquisition",
+   "text": "In 1573 the Venetian Holy Office questioned Veronese about a Last Supper for SS Giovanni e Paolo (replacing a Titian Last Supper lost in a 1571 fire); it became 'The Feast in the House of Levi'; sources disagree whether only the title changed.",
+   "status": "reported",
+   "sources": [
+    "S14",
+    "S15",
+    "S16"
+   ],
+   "caveat": "unopened; the weight of the summaries favours a change of title, but this is not verified"
+  },
+  {
+   "id": "C12",
+   "scope": "GENERAL",
+   "stageClaim": "c_titian_critique_gap",
+   "text": "No source found shows a Titian painting used to attack a group or institution; Titian painted Aretino, a satirist (general knowledge, unchecked: 'Pope Paul III and His Nephews' is sometimes read as a comment on nepotism).",
+   "status": "search-gap",
+   "sources": [
+    "S17"
+   ],
+   "caveat": "one round of searching, not proof of absence"
   }
  ],
- "answerSoFar": "Cards in Venice (1441) and solitaire's late-18th-century date are reported by summaries but unopened; Titian's workshop-assistants point is from one unopened museum page; Venice and solitaire are not linked in anything found. Nothing is verified."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified."
 }
