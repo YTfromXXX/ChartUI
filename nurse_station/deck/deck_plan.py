@@ -183,6 +183,9 @@ def _check_ch8(p):
     fl = [i for i in ch if i["input"]["type"] == "choice" and i["n"] != 177]
     if [i["n"] for i in fl] != [189, 190] or [[o["id"] for o in i["input"]["options"]] for i in fl] != [["white", "yellow", "rest"], ["single", "bunch", "rest"]] or any("preselected" in i["input"] for i in fl) or min(i["n"] for i in fl) <= 188:
         raise DeckError("two flower choices after the water, each with rest and nothing preselected")
+    bn = [i for i in ch if i.get("banner")]
+    if [i["n"] for i in bn] != [191] or bn[0]["banner"] != {"to": "play/botanical_menu.html", "label": "お花の店をのぞく(任意・デモ)", "calm": True, "urgent": False, "timer": False}:
+        raise DeckError("one calm, optional banner to the botanical menu, at click 191: no urgency, no timer")
     # claims resolve in the ledger and none is verified
     ledger = json.loads((HERE.parent / "docs/research/venetian_solitaire_ledger.json").read_text(encoding="utf-8"))
     stage = json.loads((HERE.parent / "play/paper_stage.json").read_text(encoding="utf-8"))
@@ -230,6 +233,8 @@ def _rows(p, chapter):
             screen.append("天気(DEMO表示)")
         if it.get("note"):
             screen.append(it["note"])
+        if it.get("banner"):
+            screen.append("バナー(任意・急かさない): " + it["banner"]["label"])
         if it.get("rest_offer"):
             screen.append("休む案内を出す")
         inp = it["input"]["what"]

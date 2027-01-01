@@ -89,7 +89,21 @@ def test_red_keeps_her_limits_purple_never_watches_and_nobody_is_pressured_or_me
     assert m["type"] == "memo" and "200字以内" in m["what"] and "この画面の中だけ" in m["what"] and "個人情報不可" in m["what"] and "書かなくてもよい" in m["what"]
 
 
+def test_chapter_8_points_to_the_botanical_menu_with_one_calm_optional_banner_and_the_target_exists():
+    b = CH[191]["banner"]
+    assert b == {"to": "play/botanical_menu.html", "label": "お花の店をのぞく(任意・デモ)", "calm": True, "urgent": False, "timer": False}
+    assert (NS / b["to"]).exists() and [n for n, i in CH.items() if i.get("banner")] == [191]
+    md = (NS / "deck/storyboard.md").read_text(encoding="utf-8")
+    assert "バナー(任意・急かさない): お花の店をのぞく(任意・デモ)" in md
+    blob = json.dumps(CH[191]["banner"], ensure_ascii=False)
+    for w in ("催促", "今すぐ", "限定", "お会計", "支払い", "IBM", "期限"):
+        assert w not in blob, w
+
+
 @pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["chapter8"][15].pop("banner"), "banner"), (lambda p: p["chapter8"][15]["banner"].update(urgent=True), "banner"), (lambda p: p["chapter8"][15]["banner"].update(timer=True), "banner"),
+    (lambda p: p["chapter8"][15]["banner"].update(label="今すぐお花を買う"), "pressure|banner"), (lambda p: p["chapter8"][16].update(banner={"to": "play/botanical_menu.html", "label": "お花の店をのぞく(任意・デモ)", "calm": True, "urgent": False, "timer": False}), "banner"),
+    (lambda p: p["chapter8"][15]["banner"].update(to="https://example.com"), "banner"),
     (lambda p: p["chapter8"].pop(), "176..200"), (lambda p: p["chapter8"][0].update(image="ch7_end"), "title card"), (lambda p: p["chapter8"][-1].pop("rest_offer"), "rest|closes"),
     (lambda p: p["chapter8"][14].pop("rest_offer"), "rest offer"), (lambda p: p["chapter8"][2].update(speaker="red"), "blue's own problem"),
     (lambda p: p["chapter8"][1]["input"]["options"].pop(), "3 equal"), (lambda p: p["chapter8"][1]["input"]["options"].__setitem__(2, {"id": "x", "label": "x"}), "3 equal|voice choice"),

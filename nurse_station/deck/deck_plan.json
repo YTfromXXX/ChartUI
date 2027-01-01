@@ -3086,7 +3086,14 @@
    "note": "花が、石の前にそっと置かれる",
    "claims": [
     "c_grave_visits"
-   ]
+   ],
+   "banner": {
+    "to": "play/botanical_menu.html",
+    "label": "お花の店をのぞく(任意・デモ)",
+    "calm": true,
+    "urgent": false,
+    "timer": false
+   }
   },
   {
    "n": 192,

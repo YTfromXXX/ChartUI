@@ -1,0 +1,144 @@
+{
+ "format": "botanical-menu/1",
+ "isProvisional": true,
+ "title": "ボタニカルショップ 総合メニュー(紅と紫)",
+ "note": "The front menu of the botanical shops run by gemRed and gemPurple: a FICTIONAL demo. The memory-card-like cards are only LISTED here and are empty: gemRed fronts the AI wig cards and gemPurple the classical-dataset cards, but no photo, book or dataset is in them. The owner's AI wig pictures and the family's old books are never copied in; a card can be filled only by registering it with a provenance record (play: provenance_record.py, kind USE) and only by its metadata. The cards are drawn in code: no third-party mark, no logo, no capacity claim. The menu is calm: no pressure, no timer, no scarcity, and no payment reminder; nothing here collects payment or personal data.",
+ "fictional": true,
+ "shops": {
+  "red": {
+   "name": "紅の店: AIウィッグ",
+   "front": "ai_wig",
+   "blurb": "AIウィッグを前面に。札は、まだ空です"
+  },
+  "purple": {
+   "name": "紫の店: 古典のデータセット",
+   "front": "classical_dataset",
+   "blurb": "古い教本の型を、札に。札は、まだ空です"
+  }
+ },
+ "cards": [
+  {
+   "id": "r1",
+   "shop": "red",
+   "kind": "ai_wig",
+   "title": "AIウィッグの札 1(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  },
+  {
+   "id": "r2",
+   "shop": "red",
+   "kind": "ai_wig",
+   "title": "AIウィッグの札 2(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  },
+  {
+   "id": "r3",
+   "shop": "red",
+   "kind": "ai_wig",
+   "title": "AIウィッグの札 3(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  },
+  {
+   "id": "p1",
+   "shop": "purple",
+   "kind": "classical_dataset",
+   "title": "古典の型の札 1(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  },
+  {
+   "id": "p2",
+   "shop": "purple",
+   "kind": "classical_dataset",
+   "title": "古典の型の札 2(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  },
+  {
+   "id": "p3",
+   "shop": "purple",
+   "kind": "classical_dataset",
+   "title": "古典の型の札 3(空)",
+   "title_slot": "empty",
+   "status": "unregistered",
+   "status_label": "登録前",
+   "content": null,
+   "provenance": {
+    "required": true,
+    "record": null,
+    "kind_of_record": "USE"
+   }
+  }
+ ],
+ "registration": {
+  "module": "provenance_record.py",
+  "metadata_only": true,
+  "owner_images_copied_in": false,
+  "owner_books_copied_in": false,
+  "family_details_stored": false,
+  "note": "登録は、題名や出どころなどの記録だけ。あなたの画像や、家族の古い教本の中身は、取り込まない。記録ができるまで、札は空のまま"
+ },
+ "banners": [
+  {
+   "id": "shop_demo",
+   "label": "お花の店のデモをのぞく(任意・購入はポイントだけ・出金不可)",
+   "to": "botanical_shop.html",
+   "urgent": false,
+   "timer": false,
+   "scarcity": false
+  }
+ ],
+ "rest": "休んでもかまいません。続きは、また今度。",
+ "not_built": [
+  "お会計の催促を早めるポップアップ(支払いを急かす仕掛けは作らない)",
+  "第三者のブランドの宣伝や、そのロゴ、提携の主張",
+  "あなたの画像や家族の古い教本の取り込み(出どころの記録が先)"
+ ],
+ "guards": [
+  "a demo: no payment, no account, no personal data",
+  "cards are empty listings until registered by metadata",
+  "no photo, book or dataset of the owner or the family is copied in",
+  "cards are code-drawn with no third-party mark, logo or capacity claim",
+  "no pressure, timer, scarcity or payment reminder",
+  "the only link is a calm, optional one to the demo shop",
+  "a rest is always fine"
+ ]
+}
