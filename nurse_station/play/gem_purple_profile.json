@@ -19,7 +19,22 @@
    "夕暮れの群青"
   ],
   "motif": "夕暮れの空と、地図の折り目",
-  "note": "顔は描かない。シルエットと色だけ"
+  "note": "顔は描かない。シルエットと色だけ。背中の入れ墨は、後ろ姿の下絵(play/gem_purple_back.svg)だけで見せる",
+  "tattoo": {
+   "motif": "百足龍(ムカデのような、節のある長い龍)",
+   "placement": "背中の中央。首の下から腰の上まで、背骨に沿う",
+   "segments": 15,
+   "style": "細い線の藤色と群青。金は小さな点だけ。脚は節ごとに一対",
+   "drawn_by": "code",
+   "svg": "play/gem_purple_back.svg",
+   "visible_when": "後ろ姿の下絵だけ。普段の絵では服で隠れる",
+   "meaning_note": "架空の飾りの図柄。実在のどの団体、伝統、信仰も表さない",
+   "guards": [
+    "decorative line art only",
+    "no real group, tradition or faith is represented",
+    "no nudity: the drawing is a design sheet on a plain silhouette"
+   ]
+  }
  },
  "personality": [
   "静か。遠くから全体を見る",
@@ -36,7 +51,9 @@
  ],
  "strengths": [
   "一つの国の数字を、世界の数字として読まない",
-  "空白を空白のまま残す"
+  "空白を空白のまま残す",
+  "長いものを、一節ずつ数えて読む。百足龍のように、節ごとに確かめて進む",
+  "たくさんの国の数字を、足並みをそろえて、一つずつ見渡せる(同時に比べても、足さない)"
  ],
  "weaknesses": [
   "待ちすぎて、動くのが遅れる",

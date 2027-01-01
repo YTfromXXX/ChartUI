@@ -24,6 +24,13 @@ def check(p, ledger=None):
             raise ProfileError("note must state: " + needle)
     if p["fictional"] is not True or p["adult"] is not True or p["canExecute"] is not False or p["look"]["drawn_by"] != "code" or "顔は描かない" not in p["look"]["note"]:
         raise ProfileError("fictional adult, cannot act, code-drawn, no face")
+    t = p["look"]["tattoo"]
+    if t["drawn_by"] != "code" or t["segments"] != 15 or t["svg"] != "play/gem_purple_back.svg" or "後ろ姿の下絵" not in t["visible_when"] or "表さない" not in t["meaning_note"] or len(t["guards"]) != 3:
+        raise ProfileError("the tattoo is a code-drawn design sheet with 15 segments, shown from behind only, representing no real group")
+    if "百足龍" not in t["motif"] or "背骨に沿う" not in t["placement"]:
+        raise ProfileError("the tattoo is a centipede-like dragon along the spine")
+    if not any("節" in x for x in p["strengths"]) or len(p["strengths"]) != 4:
+        raise ProfileError("strengths name the segment-by-segment reading")
     films, manga = p["favorites"]["films"], p["favorites"]["manga"]
     if len(films) != 3 or len(manga) != 3 or "確かめていない" not in p["favorites"]["caveat"]:
         raise ProfileError("three films and three manga with the caveat")

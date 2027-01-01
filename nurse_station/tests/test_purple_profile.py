@@ -48,3 +48,40 @@ def test_checker_rejects_unsafe_variants(edit, needle):
     edit(p)
     with pytest.raises(pp.ProfileError, match=needle):
         pp.check(p, L)
+
+
+_b = importlib.util.spec_from_file_location("purple_back", NS / "deck/purple_back.py")
+pb = importlib.util.module_from_spec(_b)
+_b.loader.exec_module(pb)
+
+
+def test_tattoo_is_a_centipede_like_dragon_along_the_spine_shown_only_from_behind_and_represents_no_real_group():
+    t = P["look"]["tattoo"]
+    assert "百足龍" in t["motif"] and "背骨に沿う" in t["placement"] and t["segments"] == pb.SEGMENTS == 15 and t["svg"] == "play/gem_purple_back.svg"
+    assert "後ろ姿の下絵" in t["visible_when"] and "表さない" in t["meaning_note"] and "顔は描かない" in P["look"]["note"]
+    assert "no nudity: the drawing is a design sheet on a plain silhouette" in t["guards"]
+    assert any("節" in s for s in P["strengths"]) and len(P["strengths"]) == 4 and any("足さない" in s for s in P["strengths"])
+
+
+def test_svg_is_current_deterministic_self_contained_and_has_fifteen_segments_plus_a_head():
+    svg = (NS / "play/gem_purple_back.svg").read_text(encoding="utf-8")
+    assert svg == pb.build() == pb.build()
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(svg)
+    ns = "{http://www.w3.org/2000/svg}"
+    assert len(root.findall(ns + "ellipse")) == 16 and root.find(ns + "title") is not None and not root.findall(ns + "text")
+    for bad in ("<script", "href", "http://www.w3.org/1999/xlink", "url(", "@import", "onload", "<image", "<foreignObject"):
+        assert bad not in svg, bad
+    assert len(svg) < 12000
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["look"]["tattoo"].update(segments=12), "15 segments"), (lambda p: p["look"]["tattoo"].update(visible_when="いつも見える"), "15 segments"), (lambda p: p["look"]["tattoo"].update(meaning_note="ある団体の印"), "15 segments"),
+    (lambda p: p["look"]["tattoo"]["guards"].pop(), "15 segments"), (lambda p: p["look"]["tattoo"].update(motif="蛇"), "centipede-like dragon"), (lambda p: p["look"]["tattoo"].update(placement="腕"), "centipede-like dragon"),
+    (lambda p: p["strengths"].pop(), "segment-by-segment"), (lambda p: p["look"].pop("tattoo"), "tattoo"),
+])
+def test_tattoo_checker_rejects_variants(edit, needle):
+    p = copy.deepcopy(P)
+    edit(p)
+    with pytest.raises((pp.ProfileError, KeyError), match=needle):
+        pp.check(p, L)
