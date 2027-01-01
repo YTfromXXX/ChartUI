@@ -202,7 +202,14 @@
    "UnityWebRequest",
    "WebCamTexture",
    "Microphone"
-  ]
+  ],
+  "files": [
+   "unity/PurpleMonitor/Runtime/PurpleMotifTiming.cs",
+   "unity/PurpleMonitor/Runtime/WanderPlaces.cs",
+   "unity/PurpleMonitor/Runtime/PurpleMonitorDriver.cs",
+   "unity/PurpleMonitor/Tests/PurpleMotifTimingTests.cs"
+  ],
+  "status": "雛形を書いた(Unity では未実行。この環境に .NET も Unity もない)"
  },
  "quality_tiers": [
   {
@@ -299,7 +306,8 @@
   "肌や体のシミュレーション",
   "裸や血の表現",
   "物理演算",
-  "通信、カメラ、録音、データの保存"
+  "通信、カメラ、録音、データの保存",
+  "人種や民族、遺伝子による人の分類や表示"
  ],
  "guards": [
   "a specification only: nothing is built in Unity",
@@ -308,5 +316,17 @@
   "no network, no camera, no microphone, no stored data",
   "no third-party asset and no work of any artist is used",
   "every number is provisional (仮) until measured"
- ]
+ ],
+ "wander": {
+  "kind": "places",
+  "event": "WanderPlaceChanged(int index, string label)",
+  "source": "play/travel_log.json の8つの区間の場所(模様1つにつき1つ)",
+  "what_it_shows": "いま、旅の日誌のどの場所の記録を通っているか",
+  "never": [
+   "人、民族、人種、遺伝子による分類や表示",
+   "写実的な人体や顔",
+   "人の特徴の描き分け"
+  ],
+  "note": "民族や人種の遺伝子を示す表示は作らない。人を区分して映す仕組みは、偏見や決めつけにつながるため。代わりに、場所と時代だけを示す"
+ }
 }

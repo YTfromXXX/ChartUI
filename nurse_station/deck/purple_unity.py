@@ -75,12 +75,15 @@ def check(u, monitor=None):
         raise UnitySpecError("bake is steps only and uses no third-party asset")
     if [t["id"] for t in u["tests"]] != ["t_timing", "t_slope", "t_sum", "t_pause", "t_reduced", "t_golden", "t_budget"]:
         raise UnitySpecError("seven tests in order")
-    if len(u["guards"]) != 6 or len(u["non_goals"]) != 5 or len(u["quality_tiers"]) != 3:
+    w = u["wander"]
+    if w["kind"] != "places" or "WanderPlaceChanged" not in w["event"] or "play/travel_log.json" not in w["source"] or len(w["never"]) != 3 or "作らない" not in w["note"]:
+        raise UnitySpecError("the wander event reports places of the travel log only, never a people, ethnicity, race or gene")
+    if len(u["guards"]) != 6 or len(u["non_goals"]) != 6 or len(u["quality_tiers"]) != 3:
         raise UnitySpecError("guards, non-goals and tiers")
-    blob = json.dumps({k: v for k, v in u.items() if k not in ("note", "guards")}, ensure_ascii=False)
-    for w in ("血", "裸", "露出", "殺", "解剖", "今すぐ", "限定", "必ず"):
-        if w in blob.replace("裸や血の表現", ""):
-            raise UnitySpecError("banned wording: " + w)
+    blob = json.dumps({k: v for k, v in u.items() if k not in ("note", "guards", "wander", "non_goals")}, ensure_ascii=False)
+    for word in ("血", "裸", "露出", "殺", "解剖", "今すぐ", "限定", "必ず", "民族", "人種", "遺伝", "DNA", "ethnic", "race "):
+        if word in blob:
+            raise UnitySpecError("banned wording: " + word)
     if monitor is not None:
         by_l = {x["id"]: x for x in monitor["layers"]}
         if by_l["column"]["count"] != by["vertebra"]["count"] or by_l["arches"]["count"] * 2 != by["skull_arch"]["count"] or by_l["motifs"]["count"] != tm["motifs"]:

@@ -248,3 +248,10 @@
 - **予算(仮)**: 30fps、描画呼び出し8以下、三角形5000以下、テクスチャ40MB以下(無圧縮の8枚×1024²は約33.6MB)、CPU 1ms、GPU 2ms。品質は低・中・高の3段階。
 - **模様の作り方**: この描画から書き出して Texture2DArray にまとめる手順のみ(未実施)。他人の素材は使わない。試験は7つ(時間、傾き、和、停止、動きを減らす設定、基準の画、予算)。
 - **範囲外**: 顔、肌や体のシミュレーション、裸や血、物理演算、通信、カメラ、録音、保存。
+
+## 29. 追記 (2027-01-01 later still): C# のドライバーの雛形と、「さまよう」イベント(場所の旅)
+`unity/PurpleMonitor/`(生成 `deck/purple_driver.py`、検査 `tests/test_purple_driver.py`)。**この環境には .NET も Unity もなく、C# のコンパイルも実行もできていない**。ファイルの冒頭に「Unity では未実行」と明記した。最初に、Unity の EditMode テストを流してほしい。
+- **ファイル**: `PurpleMotifTiming.cs`(時間の関数。UnityEngine に依存しない純粋な C#。Python の基準の関数と同じ折れ線)、`WanderPlaces.cs`(8つの場所)、`PurpleMonitorDriver.cs`(シェーダーの入力を、`MaterialPropertyBlock` で設定する MonoBehaviour)、`Tests/PurpleMotifTimingTests.cs`(NUnit。基準の表13行、傾き、和、動きを減らす設定)。
+- **ドライバー**: 公開するのは、イベント `WanderPlaceChanged(int, string)`、`Paused`、`ReducedMotion`、`SetReducedMotion`、`Pause`、`Resume` だけ。動きを減らす設定は、ホストから渡す(システムから読まず、保存しない)。PlayerPrefs、ファイル、通信、カメラ、マイクは使わない(Python の検査が、コードの中の禁止 API を探す)。
+- **「さまよう」イベント**: 旅の日誌(`play/travel_log.json`)の**8つの場所**(ヴェネツィア、バーゼル、アレクサンドリア、イスタンブール、…)を、模様1つにつき1つ対応させ、模様が入れ替わるたびに「いま、どの場所の記録を通っているか」を知らせる。
+- **お断りした点**: 「今、どの民族や人種の遺伝子をさまよっているか」を示す表示は作らない。人を民族や人種で分類して映す仕組みは、偏見や決めつけにつながるため。背中を写実的に描いて、人の特徴を描き分けることもしない。代わりに、**場所と時代だけ**を示す。仕様にも(`wander.never`、範囲外)、コードの検査(民族、人種、遺伝、DNA、顔、肌などの語がコードにないこと)にも入れた。
