@@ -124,3 +124,11 @@ console.log(JSON.stringify({e,f,h0,g,act,side,imgs,rooms:await p.locator('.room'
     assert r.returncode == 0, r.stderr
     o = json.loads(r.stdout)
     assert o["e"] == [] and o["f"] == [] and o["imgs"] == 0 and o["g"] == "gemBlue" and o["h0"] == "知識旅行 — 医者と批評家" and "承" in o["act"] and o["side"] == "知識旅行 — x" and o["rooms"] >= 5
+
+
+def test_the_frontend_only_bundle_has_the_screen_and_no_data_tools(tmp_path):
+    r = ml.build(str(tmp_path / "fe.tgz"), frontend=True)
+    with tarfile.open(tmp_path / "fe.tgz") as tf:
+        names = sorted(n.split("/", 1)[1] for n in tf.getnames())
+    assert r["files"] == 8 and names == sorted(["README.md"] + ml.FRONTEND) and r["tgz_bytes"] < 60_000
+    assert not [n for n in names if n.startswith(("play/", "deck/", "docs/")) or n == "prewriting.py"]
