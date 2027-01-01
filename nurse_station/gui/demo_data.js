@@ -1470,6 +1470,21 @@ export const STAGE = {
    "text": "The 2025 full-year NFT trading total is not settled: estimates run from about 5.5 billion to about 16 billion …(reported)",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_api_catalogs": {
+   "text": "Four kinds of API catalog were looked at: public-apis (a curated git list), the APIs.guru OpenAPI directory (m…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_api_terms": {
+   "text": "Reported access terms from search summaries: Open-Meteo is free for non-commercial use without a key (attribut…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_api_url_gap": {
+   "text": "For these the official documentation address was not confirmed by any search: the five LLM providers, The Colo…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

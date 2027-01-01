@@ -1,0 +1,593 @@
+{
+ "format": "ch7-api-plan/1",
+ "isProvisional": true,
+ "note": "Chapter 7 (clicks 151-175) as an API ASSUMPTION plan: 25 APIs and LLMs chosen from public API catalogs and shared between five gem fairies (four each, data APIs) and Luna-6 (five LLM entrances for people who hold their own keys). NOTHING is called, no key, token or account is stored or asked for, and no price or limit is promised. Addresses marked memory-unconfirmed come from memory, not from a search; the others were listed by a search whose pages were NOT opened. The 'red port' stays a setting to be decided by the owner's answer to question 1 of the twenty questions.",
+ "chapter": {
+  "id": "ch7",
+  "title": "いたわり: 赤い港の姿",
+  "clicks": [
+   151,
+   175
+  ],
+  "setting": "赤い港(港の選択は、あなたの答えで決める)"
+ },
+ "speakers": {
+  "luna6": "ルナ6(鍵を自分で持つ人のための案内役・架空)",
+  "red": "紅(gemRed)",
+  "blue": "碧(gemBlue)",
+  "green": "翠(gemGreen)",
+  "yellow": "黄(gemYellow)",
+  "purple": "紫(gemPurple)"
+ },
+ "catalogs": [
+  {
+   "id": "public-apis",
+   "url": "https://github.com/public-apis/public-apis",
+   "url_status": "memory-unconfirmed",
+   "what": "公開 API の手選びの一覧(git)"
+  },
+  {
+   "id": "APIs.guru",
+   "url": "https://github.com/APIs-guru/openapi-directory",
+   "url_status": "search-confirmed",
+   "what": "OpenAPI の定義の一覧(週ごとに更新と報告)"
+  },
+  {
+   "id": "postman",
+   "url": "https://learning.postman.com/docs/postman-api-network/explore/find/browse",
+   "url_status": "search-confirmed",
+   "what": "Postman の公開 API のネットワーク"
+  },
+  {
+   "id": "rapidapi",
+   "url": "https://rapidapi.com/hub",
+   "url_status": "memory-unconfirmed",
+   "what": "API の市場(今の状態は未確認)"
+  }
+ ],
+ "apis": {
+  "luna_openai": {
+   "id": "luna_openai",
+   "name": "OpenAI API",
+   "kind": "llm",
+   "catalog": "(LLM 事業者の文書)",
+   "url": "https://platform.openai.com/docs",
+   "url_status": "memory-unconfirmed",
+   "product": "OpenAI API(Chat 系のモデル)",
+   "search_query": "OpenAI API docs",
+   "auth": "key (user-held)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "料金と規約は未確認",
+   "text": "鍵を自分で持つ人のための、OpenAI の入口。鍵は、ここに入れません",
+   "status": "想定"
+  },
+  "red_met": {
+   "id": "red_met",
+   "name": "The Met Collection API",
+   "kind": "data",
+   "catalog": "public-apis(芸術)",
+   "url": "https://www.metmuseum.org/perspectives/met-collection-api-2",
+   "url_status": "search-confirmed",
+   "product": "メトロポリタン美術館のコレクション API",
+   "search_query": "Metropolitan Museum of Art Collection API",
+   "auth": "none",
+   "auth_status": "search-confirmed",
+   "terms_note": "CC0 のデータと報告",
+   "text": "赤い色の作品を探す API。紅が、窓口になります",
+   "status": "想定"
+  },
+  "blue_weather": {
+   "id": "blue_weather",
+   "name": "Open-Meteo Forecast API",
+   "kind": "data",
+   "catalog": "public-apis(天気)",
+   "url": "https://open-meteo.com/en/docs",
+   "url_status": "search-confirmed",
+   "product": "Open-Meteo の天気予報 API",
+   "search_query": "Open-Meteo free weather API documentation",
+   "auth": "none (non-commercial)",
+   "auth_status": "search-confirmed",
+   "terms_note": "非営利は無料・鍵なし、出典表示あり(報告)",
+   "text": "天気のメールに書き写す、予報の出典の候補。碧が見ます",
+   "status": "想定"
+  },
+  "green_estat": {
+   "id": "green_estat",
+   "name": "e-Stat API",
+   "kind": "data",
+   "catalog": "public-apis(政府データ)",
+   "url": "https://www.e-stat.go.jp/api/api-info/api-guide/",
+   "url_status": "search-confirmed",
+   "product": "政府統計の総合窓口(e-Stat)の API",
+   "search_query": "e-Stat API 政府統計の総合窓口",
+   "auth": "application ID (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "利用者登録とクレジット表示が必要(報告)",
+   "text": "日本の統計を、表で読む API。翠が整理します",
+   "status": "想定"
+  },
+  "yellow_radar": {
+   "id": "yellow_radar",
+   "name": "Cloudflare Radar API",
+   "kind": "data",
+   "catalog": "public-apis(ネットワーク)",
+   "url": "https://developers.cloudflare.com/radar/",
+   "url_status": "search-confirmed",
+   "product": "Cloudflare Radar の API",
+   "search_query": "Cloudflare Radar API documentation internet traffic trends",
+   "auth": "token (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "非営利ライセンスと報告",
+   "text": "ネットワークの混み具合を見る API。黄が読みます",
+   "status": "想定"
+  },
+  "purple_countries": {
+   "id": "purple_countries",
+   "name": "REST Countries API",
+   "kind": "data",
+   "catalog": "public-apis(地理)",
+   "url": "https://restcountries.com/docs",
+   "url_status": "search-confirmed",
+   "product": "REST Countries",
+   "search_query": "REST Countries API",
+   "auth": "bearer token (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "月ごとの回数の上限あり(報告)",
+   "text": "国の基本情報を引く API。紫が、国ごとの違いを見ます",
+   "status": "想定"
+  },
+  "luna_anthropic": {
+   "id": "luna_anthropic",
+   "name": "Anthropic Claude API",
+   "kind": "llm",
+   "catalog": "(LLM 事業者の文書)",
+   "url": "https://docs.anthropic.com",
+   "url_status": "memory-unconfirmed",
+   "product": "Anthropic の Claude API",
+   "search_query": "Anthropic Claude API docs",
+   "auth": "key (user-held)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "文書の場所は移り変わった(報告)",
+   "text": "Claude を使う人のための入口。鍵は、ここに入れません",
+   "status": "想定"
+  },
+  "red_aic": {
+   "id": "red_aic",
+   "name": "Art Institute of Chicago API",
+   "kind": "data",
+   "catalog": "public-apis(芸術)",
+   "url": "https://api.artic.edu/docs",
+   "url_status": "search-confirmed",
+   "product": "シカゴ美術館の API",
+   "search_query": "Art Institute of Chicago API",
+   "auth": "none",
+   "auth_status": "search-confirmed",
+   "terms_note": "公開アプリは連絡を求められる(報告)",
+   "text": "作品のことばと画像の情報を引く API。紅が見ます",
+   "status": "想定"
+  },
+  "blue_crossref": {
+   "id": "blue_crossref",
+   "name": "Crossref REST API",
+   "kind": "data",
+   "catalog": "public-apis(学術)",
+   "url": "https://crossref.org/documentation/retrieve-metadata/rest-api",
+   "url_status": "search-confirmed",
+   "product": "Crossref の REST API",
+   "search_query": "Crossref REST API documentation",
+   "auth": "none",
+   "auth_status": "search-confirmed",
+   "terms_note": "鍵なし。連絡先を付けると安定(報告)",
+   "text": "論文の出どころを確かめる API。台帳の番人の碧が使う想定です",
+   "status": "想定"
+  },
+  "green_worldbank": {
+   "id": "green_worldbank",
+   "name": "World Bank Indicators API",
+   "kind": "data",
+   "catalog": "APIs.guru(公開 API の定義)",
+   "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api",
+   "url_status": "search-confirmed",
+   "product": "世界銀行の指標 API",
+   "search_query": "World Bank Indicators API",
+   "auth": "none",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "v2 を使う(報告)",
+   "text": "世界の指標を、国ごとに引く API。翠が読みます",
+   "status": "想定"
+  },
+  "yellow_steam": {
+   "id": "yellow_steam",
+   "name": "Steam Web API (GetNumberOfCurrentPlayers)",
+   "kind": "data",
+   "catalog": "public-apis(ゲーム)",
+   "url": "https://developer.valvesoftware.com/wiki/Steam_Web_API",
+   "url_status": "memory-unconfirmed",
+   "product": "Steam Web API の同時接続の数",
+   "search_query": "Steam Web API GetNumberOfCurrentPlayers",
+   "auth": "none (reported by third parties)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "公式の文書は未確認",
+   "text": "ゲームの同時接続の数を引く想定。黄が数字の定義を読みます",
+   "status": "想定"
+  },
+  "purple_nager": {
+   "id": "purple_nager",
+   "name": "Nager.Date API",
+   "kind": "data",
+   "catalog": "public-apis(カレンダー)",
+   "url": "https://date.nager.at/Api",
+   "url_status": "memory-unconfirmed",
+   "product": "Nager.Date の国別の祝日",
+   "search_query": "Nager.Date public holidays API",
+   "auth": "none (unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "文書は未確認",
+   "text": "国ごとの祝日を引く想定。紫が見ます",
+   "status": "想定"
+  },
+  "luna_gemini": {
+   "id": "luna_gemini",
+   "name": "Google Gemini API",
+   "kind": "llm",
+   "catalog": "(LLM 事業者の文書)",
+   "url": "https://ai.google.dev/gemini-api/docs",
+   "url_status": "memory-unconfirmed",
+   "product": "Google の Gemini API",
+   "search_query": "Google Gemini API docs",
+   "auth": "key (user-held)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では、文書があることだけ報告",
+   "text": "Gemini を使う人のための入口。鍵は、ここに入れません",
+   "status": "想定"
+  },
+  "red_color": {
+   "id": "red_color",
+   "name": "The Color API",
+   "kind": "data",
+   "catalog": "public-apis(色)",
+   "url": "https://www.thecolorapi.com/docs",
+   "url_status": "memory-unconfirmed",
+   "product": "The Color API",
+   "search_query": "The Color API documentation",
+   "auth": "none (unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では見つからなかった",
+   "text": "赤の名前と近い色を引く想定。紅の色の札に使います",
+   "status": "想定"
+  },
+  "blue_openalex": {
+   "id": "blue_openalex",
+   "name": "OpenAlex API",
+   "kind": "data",
+   "catalog": "public-apis(学術)",
+   "url": "https://developers.openalex.org/api-reference/introduction",
+   "url_status": "search-confirmed",
+   "product": "OpenAlex の API",
+   "search_query": "OpenAlex API documentation",
+   "auth": "free key (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "鍵は無料(報告)",
+   "text": "研究の広がりを見る API。碧が台帳に「報告」として書きます",
+   "status": "想定"
+  },
+  "green_frankfurter": {
+   "id": "green_frankfurter",
+   "name": "Frankfurter exchange rates API",
+   "kind": "data",
+   "catalog": "public-apis(為替)",
+   "url": "https://frankfurter.dev",
+   "url_status": "memory-unconfirmed",
+   "product": "Frankfurter の為替レート",
+   "search_query": "Frankfurter API documentation",
+   "auth": "none (unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では見つからなかった",
+   "text": "為替のレートを読む想定(読むだけ。取引はしません)",
+   "status": "想定"
+  },
+  "yellow_rawg": {
+   "id": "yellow_rawg",
+   "name": "RAWG Video Games Database API",
+   "kind": "data",
+   "catalog": "public-apis(ゲーム)",
+   "url": "https://rawg.io/apidocs",
+   "url_status": "search-confirmed",
+   "product": "RAWG のゲームデータベース API",
+   "search_query": "RAWG video games database API",
+   "auth": "key (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "鍵が必要(報告)",
+   "text": "ゲームの一覧と評価を引く API。黄が市場の見取り図に使います",
+   "status": "想定"
+  },
+  "purple_geonames": {
+   "id": "purple_geonames",
+   "name": "GeoNames web services",
+   "kind": "data",
+   "catalog": "public-apis(地理)",
+   "url": "https://www.geonames.org/export/web-services.html",
+   "url_status": "memory-unconfirmed",
+   "product": "GeoNames の地名 API",
+   "search_query": "GeoNames web services documentation",
+   "auth": "user name (user-held, unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "文書は未確認",
+   "text": "地名と座標を引く想定。紫が、港の場所を調べます",
+   "status": "想定"
+  },
+  "luna_mistral": {
+   "id": "luna_mistral",
+   "name": "Mistral API",
+   "kind": "llm",
+   "catalog": "(LLM 事業者の文書)",
+   "url": "https://docs.mistral.ai/api/",
+   "url_status": "memory-unconfirmed",
+   "product": "Mistral の API",
+   "search_query": "Mistral API docs",
+   "auth": "key (user-held)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では古い文書の場所だけ",
+   "text": "Mistral を使う人のための入口。鍵は、ここに入れません",
+   "status": "想定"
+  },
+  "red_marine": {
+   "id": "red_marine",
+   "name": "Open-Meteo Marine Weather API",
+   "kind": "data",
+   "catalog": "public-apis(天気)",
+   "url": "https://open-meteo.com/en/docs/marine-weather-api",
+   "url_status": "search-confirmed",
+   "product": "Open-Meteo の海の天気 API",
+   "search_query": "Open-Meteo marine weather API non-commercial",
+   "auth": "none (non-commercial)",
+   "auth_status": "search-confirmed",
+   "terms_note": "波の高さなどを7日分(報告)。出典表示あり",
+   "text": "赤い港の波を見る API。紅が、港の景色に使います",
+   "status": "想定"
+  },
+  "blue_wayback": {
+   "id": "blue_wayback",
+   "name": "Wayback Availability API",
+   "kind": "data",
+   "catalog": "public-apis(アーカイブ)",
+   "url": "https://archive.org/help/wayback_api.php",
+   "url_status": "memory-unconfirmed",
+   "product": "Internet Archive の Wayback の有無の確認",
+   "search_query": "Internet Archive Wayback Availability API",
+   "auth": "none (unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では見つからなかった",
+   "text": "ページの昔の姿があるかを確かめる想定。碧が台帳に使います",
+   "status": "想定"
+  },
+  "green_coingecko": {
+   "id": "green_coingecko",
+   "name": "CoinGecko API",
+   "kind": "data",
+   "catalog": "public-apis(暗号資産)",
+   "url": "https://docs.coingecko.com/",
+   "url_status": "memory-unconfirmed",
+   "product": "CoinGecko の価格データ API",
+   "search_query": "CoinGecko API documentation",
+   "auth": "key (unconfirmed)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では見つからなかった",
+   "text": "資産の価格を読む想定(読むだけ。売買も財布もありません)",
+   "status": "想定"
+  },
+  "yellow_igdb": {
+   "id": "yellow_igdb",
+   "name": "IGDB API",
+   "kind": "data",
+   "catalog": "public-apis(ゲーム)",
+   "url": "https://api-docs.igdb.com/",
+   "url_status": "memory-unconfirmed",
+   "product": "IGDB のゲームデータ API",
+   "search_query": "IGDB API",
+   "auth": "Twitch OAuth (user-held)",
+   "auth_status": "search-confirmed",
+   "terms_note": "無料枠は1秒に4回と報告。公式の文書は未確認",
+   "text": "ゲームの情報を引く想定。黄が、RAWG と見比べます",
+   "status": "想定"
+  },
+  "purple_apisguru": {
+   "id": "purple_apisguru",
+   "name": "APIs.guru directory API",
+   "kind": "data",
+   "catalog": "APIs.guru",
+   "url": "https://api.apis.guru/v2",
+   "url_status": "search-confirmed",
+   "product": "APIs.guru の API 一覧(OpenAPI 定義)",
+   "search_query": "public API catalogs APIs.guru OpenAPI directory",
+   "auth": "none",
+   "auth_status": "search-confirmed",
+   "terms_note": "週ごとに更新と報告",
+   "text": "API の一覧そのものを引く API。紫が、国や分野で仕分けます",
+   "status": "想定"
+  },
+  "luna_hf": {
+   "id": "luna_hf",
+   "name": "Hugging Face Inference Providers",
+   "kind": "llm",
+   "catalog": "(LLM 事業者の文書)",
+   "url": "https://huggingface.co/docs/inference-providers",
+   "url_status": "memory-unconfirmed",
+   "product": "Hugging Face の推論の入口",
+   "search_query": "Hugging Face Inference Providers docs",
+   "auth": "token (user-held)",
+   "auth_status": "memory-unconfirmed",
+   "terms_note": "検索では見つからなかった",
+   "text": "いろいろなモデルを試す人のための入口。鍵は、ここに入れません",
+   "status": "想定"
+  }
+ },
+ "clicks": [
+  {
+   "n": 151,
+   "api": "luna_openai",
+   "speaker": "luna6",
+   "text": "鍵を自分で持つ人のための、OpenAI の入口。鍵は、ここに入れません",
+   "title_card": "いたわり: 赤い港の姿"
+  },
+  {
+   "n": 152,
+   "api": "red_met",
+   "speaker": "red",
+   "text": "赤い色の作品を探す API。紅が、窓口になります"
+  },
+  {
+   "n": 153,
+   "api": "blue_weather",
+   "speaker": "blue",
+   "text": "天気のメールに書き写す、予報の出典の候補。碧が見ます"
+  },
+  {
+   "n": 154,
+   "api": "green_estat",
+   "speaker": "green",
+   "text": "日本の統計を、表で読む API。翠が整理します"
+  },
+  {
+   "n": 155,
+   "api": "yellow_radar",
+   "speaker": "yellow",
+   "text": "ネットワークの混み具合を見る API。黄が読みます"
+  },
+  {
+   "n": 156,
+   "api": "purple_countries",
+   "speaker": "purple",
+   "text": "国の基本情報を引く API。紫が、国ごとの違いを見ます"
+  },
+  {
+   "n": 157,
+   "api": "luna_anthropic",
+   "speaker": "luna6",
+   "text": "Claude を使う人のための入口。鍵は、ここに入れません"
+  },
+  {
+   "n": 158,
+   "api": "red_aic",
+   "speaker": "red",
+   "text": "作品のことばと画像の情報を引く API。紅が見ます"
+  },
+  {
+   "n": 159,
+   "api": "blue_crossref",
+   "speaker": "blue",
+   "text": "論文の出どころを確かめる API。台帳の番人の碧が使う想定です"
+  },
+  {
+   "n": 160,
+   "api": "green_worldbank",
+   "speaker": "green",
+   "text": "世界の指標を、国ごとに引く API。翠が読みます",
+   "rest_offer": "休んでもかまいません。続きは、また今度"
+  },
+  {
+   "n": 161,
+   "api": "yellow_steam",
+   "speaker": "yellow",
+   "text": "ゲームの同時接続の数を引く想定。黄が数字の定義を読みます"
+  },
+  {
+   "n": 162,
+   "api": "purple_nager",
+   "speaker": "purple",
+   "text": "国ごとの祝日を引く想定。紫が見ます"
+  },
+  {
+   "n": 163,
+   "api": "luna_gemini",
+   "speaker": "luna6",
+   "text": "Gemini を使う人のための入口。鍵は、ここに入れません"
+  },
+  {
+   "n": 164,
+   "api": "red_color",
+   "speaker": "red",
+   "text": "赤の名前と近い色を引く想定。紅の色の札に使います"
+  },
+  {
+   "n": 165,
+   "api": "blue_openalex",
+   "speaker": "blue",
+   "text": "研究の広がりを見る API。碧が台帳に「報告」として書きます"
+  },
+  {
+   "n": 166,
+   "api": "green_frankfurter",
+   "speaker": "green",
+   "text": "為替のレートを読む想定(読むだけ。取引はしません)"
+  },
+  {
+   "n": 167,
+   "api": "yellow_rawg",
+   "speaker": "yellow",
+   "text": "ゲームの一覧と評価を引く API。黄が市場の見取り図に使います"
+  },
+  {
+   "n": 168,
+   "api": "purple_geonames",
+   "speaker": "purple",
+   "text": "地名と座標を引く想定。紫が、港の場所を調べます"
+  },
+  {
+   "n": 169,
+   "api": "luna_mistral",
+   "speaker": "luna6",
+   "text": "Mistral を使う人のための入口。鍵は、ここに入れません"
+  },
+  {
+   "n": 170,
+   "api": "red_marine",
+   "speaker": "red",
+   "text": "赤い港の波を見る API。紅が、港の景色に使います",
+   "rest_offer": "休んでもかまいません。続きは、また今度"
+  },
+  {
+   "n": 171,
+   "api": "blue_wayback",
+   "speaker": "blue",
+   "text": "ページの昔の姿があるかを確かめる想定。碧が台帳に使います"
+  },
+  {
+   "n": 172,
+   "api": "green_coingecko",
+   "speaker": "green",
+   "text": "資産の価格を読む想定(読むだけ。売買も財布もありません)"
+  },
+  {
+   "n": 173,
+   "api": "yellow_igdb",
+   "speaker": "yellow",
+   "text": "ゲームの情報を引く想定。黄が、RAWG と見比べます"
+  },
+  {
+   "n": 174,
+   "api": "purple_apisguru",
+   "speaker": "purple",
+   "text": "API の一覧そのものを引く API。紫が、国や分野で仕分けます"
+  },
+  {
+   "n": 175,
+   "api": "luna_hf",
+   "speaker": "luna6",
+   "text": "いろいろなモデルを試す人のための入口。鍵は、ここに入れません",
+   "rest_offer": "休んでもかまいません。続きは、また今度"
+  }
+ ],
+ "claims": [
+  "C91",
+  "C92",
+  "C93"
+ ],
+ "guards": [
+  "no call is made and no key, token or account is stored",
+  "a fairy or Luna-6 reads and explains; none acts, trades or pays (canExecute is false)",
+  "Luna-6 cannot sign",
+  "no price, limit or licence is promised: check each official page",
+  "no pressure wording; a rest is offered at clicks 160, 170 and 175"
+ ]
+}

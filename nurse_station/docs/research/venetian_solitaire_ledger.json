@@ -1218,6 +1218,110 @@
    "kind": "secondary",
    "opened": false,
    "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S153",
+   "title": "Nordic APIs: 13 API directories to help you discover APIs",
+   "url": "https://nordicapis.com/13-api-directories-to-help-you-discover-apis/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S154",
+   "title": "APIs.guru OpenAPI Directory (GitHub)",
+   "url": "https://github.com/APIs-guru/openapi-directory/blob/main/README.md",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S155",
+   "title": "Postman: browse public APIs on the Postman API Network",
+   "url": "https://learning.postman.com/docs/postman-api-network/explore/find/browse",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S156",
+   "title": "e-Stat: API guide",
+   "url": "https://www.e-stat.go.jp/api/api-info/api-guide/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S157",
+   "title": "Cloudflare Radar documentation",
+   "url": "https://developers.cloudflare.com/radar/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S158",
+   "title": "Open-Meteo: marine weather API",
+   "url": "https://open-meteo.com/en/docs/marine-weather-api",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S159",
+   "title": "The Met: Collection API",
+   "url": "https://www.metmuseum.org/perspectives/met-collection-api-2",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S160",
+   "title": "Art Institute of Chicago API documentation",
+   "url": "https://api.artic.edu/docs",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S161",
+   "title": "Crossref REST API documentation",
+   "url": "https://crossref.org/documentation/retrieve-metadata/rest-api",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S162",
+   "title": "OpenAlex API reference",
+   "url": "https://developers.openalex.org/api-reference/introduction",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S163",
+   "title": "World Bank: about the Indicators API",
+   "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S164",
+   "title": "RAWG Video Games Database API",
+   "url": "https://rawg.io/apidocs",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S165",
+   "title": "REST Countries documentation",
+   "url": "https://restcountries.com/docs",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
   }
  ],
  "claims": [
@@ -2286,6 +2390,50 @@
     "S152"
    ],
    "caveat": "conflicting; use no total until DappRadar's own annual report is opened"
+  },
+  {
+   "id": "C91",
+   "scope": "GENERAL",
+   "stageClaim": "c_api_catalogs",
+   "text": "Four kinds of API catalog were looked at: public-apis (a curated git list), the APIs.guru OpenAPI directory (machine-readable definitions, updated weekly, with its own REST API), the Postman API Network (public APIs, collections, workspaces) and RapidAPI (described as a marketplace; its current state was not confirmed).",
+   "status": "reported",
+   "sources": [
+    "S153",
+    "S154",
+    "S155"
+   ],
+   "caveat": "unopened; blog roundups; the public-apis repository page itself was not in the results"
+  },
+  {
+   "id": "C92",
+   "scope": "GENERAL",
+   "stageClaim": "c_api_terms",
+   "text": "Reported access terms from search summaries: Open-Meteo is free for non-commercial use without a key (attribution, daily limits); Cloudflare Radar's API is free with a token under a non-commercial licence; e-Stat needs a registered application ID and a credit line; Crossref needs no key; OpenAlex uses free keys; The Met needs no key (CC0 data); the Art Institute of Chicago asks public-app builders to get in touch; REST Countries uses a bearer token with a monthly quota; RAWG needs a key.",
+   "status": "reported",
+   "sources": [
+    "S156",
+    "S157",
+    "S158",
+    "S159",
+    "S160",
+    "S161",
+    "S162",
+    "S163",
+    "S164",
+    "S165"
+   ],
+   "caveat": "unopened; terms change: check each official page before any real use"
+  },
+  {
+   "id": "C93",
+   "scope": "GENERAL",
+   "stageClaim": "c_api_url_gap",
+   "text": "For these the official documentation address was not confirmed by any search: the five LLM providers, The Color API, the Wayback Availability API, Frankfurter, CoinGecko, Nager.Date, GeoNames, and the official Steam and IGDB pages.",
+   "status": "search-gap",
+   "sources": [
+    "S164"
+   ],
+   "caveat": "addresses in the plan come from memory and are marked memory-unconfirmed"
   }
  ],
  "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention. Added (later still): the owner's four viewing titles (The Big Short, Funny Games U.S., Boogie Nights, and the novel Neuromancer) as titles and content notes only."

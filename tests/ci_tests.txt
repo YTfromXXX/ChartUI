@@ -67,3 +67,4 @@ nurse_station/tests/test_fabrica_plan.py
 nurse_station/tests/test_mail_plan.py
 nurse_station/tests/test_cs2_tables.py
 nurse_station/tests/test_market_tables.py
+nurse_station/tests/test_ch7_plan.py

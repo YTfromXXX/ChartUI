@@ -311,7 +311,8 @@
      "red_port"
     ],
     "interview": "ナース SUPERGENESIS-xlv の問診(執筆前の20問、5問ずつ4回。play/ch7_prewriting.json)",
-    "note": "'赤い港' is to be settled by question 1 (Edo/Kii port, red Istanbul, another port)"
+    "note": "'赤い港' is to be settled by question 1 (Edo/Kii port, red Istanbul, another port)",
+    "api_plan": "play/ch7_api_plan.json(25個の API の想定を、5人の gem とルナ6で分け合う)"
    }
   },
   {

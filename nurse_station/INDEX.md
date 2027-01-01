@@ -24,6 +24,7 @@
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/ch7_api_plan.json`: 第7章の25クリックに、25個の API と LLM の想定を割り当てた計画(何も呼ばない、鍵なし)。検査は `deck/ch7_plan.py`
 - `play/market_tables.json`: 成人向けゲーム、配信の経路、出会い系アプリ、メルカリと NFT の市場の表(すべて仮・未検証)。検査は `deck/market_tables.py`
 - `play/gem_branches.json`: 5体の gem の学習ブランチを、1つの幹(台帳と表)に統合した記録
 - `play/cs2_tables.json`: CS2 の市場調べと、5色の gem の遊び方、武器と入力機器の表(すべて仮・未検証)。検査は `deck/cs2_tables.py`
@@ -61,7 +62,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張90・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張93・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 
