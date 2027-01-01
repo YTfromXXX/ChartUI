@@ -24,6 +24,9 @@
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/gem_red_animation.json`: 灰の層の長いアニメーション台本(紅のプロフィール、37カット、九体のミューズの操り人形)
+- `deck/animation_script.py`: その検査と絵コンテ(`deck/gem_red_animation.md`)の生成
+- `deck/muse_staff.py`: 五線に吊られる九体の人形の絵(`play/muse_staff.svg`)
 - `play/gem_red_theory.json`: gemRed の理論の知識シート(蛇0・木1、ドゥルーズ=ガタリの語彙は比喩、医学史は歴史だけ)
 - `spin_strip.py`: 台帳を蛇(0)と木(1)の地層にする(検証済みだけが木)
 - `spin_geometry.py`: 花(黄金角)と髪(編み)の幾何学
@@ -42,7 +45,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張53・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張60・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

@@ -1285,6 +1285,41 @@ export const STAGE = {
    "text": "The serpent and the tree as the owner's 0 and 1 (general knowledge, unsearched).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_qarawiyyin": {
+   "text": "al-Qarawiyyin Mosque, Fez: founded 857-859; the university claim disputed (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_byblos_alphabet": {
+   "text": "Byblos, the Ahiram sarcophagus and the Phoenician alphabet (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_umayyad_mosque": {
+   "text": "The Umayyad Mosque of Damascus over a temple and a church (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_erhu": {
+   "text": "The erhu: two strings, python skin, a bow between the strings (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_muses": {
+   "text": "The nine Muses (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_grottesche": {
+   "text": "The word grotesque and the buried Domus Aurea (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_erhu_gongche": {
+   "text": "An erhu playing gongche: the story's invention (unverified).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

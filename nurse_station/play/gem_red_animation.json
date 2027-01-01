@@ -1,0 +1,919 @@
+{
+ "format": "animation-script/1",
+ "isProvisional": true,
+ "title": {
+  "ja": "灰の層を歩く: 紅の旅",
+  "en": "Walking the Ash Layers"
+ },
+ "note": "A long animation script for the Istanbul ash-layers scene, centred on gemRed (a FICTIONAL adult character). The route runs through the former land of Judah and the al-Qarawiyyin Mosque, Damascus, Byblos, an erhu playing gongche (the story's invention) and nine Greek Muses. The Muses are MARIONETTES hung on five strings like notes: a stylised suspension that borrows the Hanged Man's pause; no person is hung, shown hurt or in danger, and 'grotesque' means the bright grottesche ornament of buried Roman rooms, not horror. Facts appear only in the narrator's captions marked reported and unverified; no real person speaks; the places are named neutrally and this is not travel advice; nothing is shown that harms an animal. Everything is drawn in code and nothing flashes.",
+ "production": {
+  "style": "明るいグロテスク(grottesche)。桃色、青、金、淡い緑。蔓、円柱、鳥、貝、星の混ざった飾り",
+  "flash": false,
+  "reduced_motion": "cut",
+  "max_shot_seconds": 8,
+  "caption_max_chars": 60,
+  "stop": "休む",
+  "not_for_driving": true,
+  "images": "code_drawn"
+ },
+ "profile": {
+  "id": "red",
+  "name": "紅",
+  "reading": "くれない",
+  "gem": "gemRed",
+  "fictional": true,
+  "adult": true,
+  "role": "灰の層を読む人。火の跡と埋められたものを、記録の地層として読む。",
+  "appearance": {
+   "style": "コードで描く抽象のシルエット。持ち主のイラストは使わない。控えめな装い",
+   "motifs": [
+    "花の冠(黄金角の点)",
+    "三本に編んだ髪(交差する線)",
+    "外套と、台帳を入れた鞄",
+    "刷毛と篩",
+    "蛇の指輪(0)と木のピン(1)"
+   ],
+   "palette": [
+    "赤",
+    "黒",
+    "金の細い線"
+   ]
+  },
+  "voice": "短く、静か。怒りは語尾に出ず、問いになる。(生い立ちシートに合わせる)",
+  "wants": [
+   "母の名を呼べる形で、記録に残したい"
+  ],
+  "fears": [
+   "出どころの分からないものが、場に並ぶこと"
+  ],
+  "limits": [
+   "復讐を語らない",
+   "特定の人や職業を責めない",
+   "人の体や墓を、題材として軽く扱わない"
+  ],
+  "skills": [
+   "層を読む",
+   "蛇(0)と木(1)の地層を見る",
+   "文字と楽譜を、地図として比べる"
+  ],
+  "kit": [
+   "刷毛",
+   "篩",
+   "台帳の鞄",
+   "赤い札",
+   "蛇の指輪",
+   "木のピン"
+  ],
+  "companions": [
+   "ルナ6(語り)",
+   "客人",
+   "四匹の猫(スノウ、レオ、ペトラ、ヨナ)",
+   "碧(同じ卓の、もう一人)"
+  ],
+  "arc": {
+   "start": "灰の層の前で、名前を呼べるものを探している",
+   "middle": "旅先ごとに、札を一枚置き、問いを一つ持ち帰る",
+   "end": "壁には、まだ刻めない。蛇のまま置き、待つことを選ぶ"
+  },
+  "travel_cards": [
+   {
+    "stop": "フェズ",
+    "card": "創建者の名と、異論のある称号",
+    "question": "誰が読めたのか"
+   },
+   {
+    "stop": "ユダの地",
+    "card": "食い違う二つの年代",
+    "question": "違うまま置いてよいか"
+   },
+   {
+    "stop": "ダマスカス",
+    "card": "重なる三つの層",
+    "question": "壁は前の壁を抱えているか"
+   },
+   {
+    "stop": "ビブロス",
+    "card": "枝分かれと絡まる根",
+    "question": "木とリゾームは重なるか"
+   },
+   {
+    "stop": "二胡と工尺譜",
+    "card": "書ける音と書ききれない音",
+    "question": "写せないものは欠点か"
+   },
+   {
+    "stop": "ミューズの宙づり",
+    "card": "九つの音符の休符",
+    "question": "答えを急がずに待てるか"
+   }
+  ]
+ },
+ "speakers": {
+  "luna6": "ルナ6(語り)",
+  "red": "紅(gemRed・架空)",
+  "lin": "楽士リン(架空・二胡)"
+ },
+ "acts": [
+  {
+   "id": "prologue",
+   "label": "序: 灰の層"
+  },
+  {
+   "id": "fez",
+   "label": "フェズ・カラウィーン"
+  },
+  {
+   "id": "judah",
+   "label": "ユダの地"
+  },
+  {
+   "id": "damascus",
+   "label": "ダマスカス"
+  },
+  {
+   "id": "byblos",
+   "label": "ビブロス"
+  },
+  {
+   "id": "erhu",
+   "label": "工尺譜と二胡"
+  },
+  {
+   "id": "muses",
+   "label": "ミューズの宙づり舞"
+  },
+  {
+   "id": "wall",
+   "label": "壁"
+  }
+ ],
+ "muses": [
+  {
+   "id": "calliope",
+   "name": "カリオペ",
+   "domain": "叙事詩",
+   "line_position": 1,
+   "kind": "marionette",
+   "ornament": "蔓と円柱"
+  },
+  {
+   "id": "clio",
+   "name": "クレイオ",
+   "domain": "歴史",
+   "line_position": 2,
+   "kind": "marionette",
+   "ornament": "巻物と鳥"
+  },
+  {
+   "id": "euterpe",
+   "name": "エウテルペ",
+   "domain": "音楽・抒情詩",
+   "line_position": 3,
+   "kind": "marionette",
+   "ornament": "笛と蔓"
+  },
+  {
+   "id": "thalia",
+   "name": "タレイア",
+   "domain": "喜劇",
+   "line_position": 4,
+   "kind": "marionette",
+   "ornament": "仮面と花"
+  },
+  {
+   "id": "melpomene",
+   "name": "メルポメネ",
+   "domain": "悲劇",
+   "line_position": 5,
+   "kind": "marionette",
+   "ornament": "貝と柱"
+  },
+  {
+   "id": "terpsichore",
+   "name": "テルプシコラ",
+   "domain": "舞踊",
+   "line_position": 4,
+   "kind": "marionette",
+   "ornament": "リボンと花"
+  },
+  {
+   "id": "erato",
+   "name": "エラト",
+   "domain": "恋愛詩",
+   "line_position": 3,
+   "kind": "marionette",
+   "ornament": "葉と心の形"
+  },
+  {
+   "id": "polyhymnia",
+   "name": "ポリュヒュムニア",
+   "domain": "賛歌",
+   "line_position": 2,
+   "kind": "marionette",
+   "ornament": "鈴と葉"
+  },
+  {
+   "id": "urania",
+   "name": "ウラニア",
+   "domain": "天文",
+   "line_position": 1,
+   "kind": "marionette",
+   "ornament": "星と鳥"
+  }
+ ],
+ "staff": {
+  "lines": 5,
+  "image": "play/muse_staff.svg",
+  "note": "nine marionettes on five strings: each hangs from a control bar, never from the body of a person"
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "act": "prologue",
+   "seconds": 5,
+   "camera": "ゆっくり寄る",
+   "visual": "作業灯の下の、灰の層のガラス断面(黒、灰、黄土)。層の端に、小さな蛇と木の印",
+   "action": "刷毛が灰をそっと払う",
+   "sound": "低いドローンと、刷毛の音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "灰の層は、記録の地層です。"
+    },
+    {
+     "who": "red",
+     "text": "一枚ずつ、名前を呼べるものを、探すの。"
+    }
+   ],
+   "claims": [
+    "c_diocletian_edict_303"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s02",
+   "act": "prologue",
+   "seconds": 6,
+   "camera": "固定。中景",
+   "visual": "紅のシルエット(コードで描いた抽象の姿)。花の冠と、編んだ髪の線",
+   "action": "花の冠の点が黄金角で増え、髪の三本の線が編まれていく",
+   "sound": "静かな鈴",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "紅。灰の層を読む、旅の人です。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s03",
+   "act": "fez",
+   "seconds": 6,
+   "camera": "ゆっくり横移動",
+   "visual": "夕暮れのタイルの中庭と、連なるアーチ(抽象の形)",
+   "action": "アーチの影が、石畳を順に渡る",
+   "sound": "遠い水音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】フェズのカラウィーン・モスクは、857〜859年の創建です。"
+    }
+   ],
+   "claims": [
+    "c_qarawiyyin"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s04",
+   "act": "fez",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "光の差す書架(本の背の線だけ)",
+   "action": "紅が、一冊に手を止めて、戻す",
+   "sound": "紙の擦れる音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】創建者は、ファーティマ・アル=フィフリとされます。"
+    }
+   ],
+   "claims": [
+    "c_qarawiyyin"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s05",
+   "act": "fez",
+   "seconds": 7,
+   "camera": "ゆっくり引く",
+   "visual": "書架の奥で、灯りがひとつずつ灯る",
+   "action": "紅が、指で本の背をなぞる",
+   "sound": "ゆるい弦の音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】大学の起源と「最古」の称号には、異論があります。"
+    },
+    {
+     "who": "red",
+     "text": "最古かどうかより、誰が読めたかを、知りたい。"
+    }
+   ],
+   "claims": [
+    "c_qarawiyyin"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s06",
+   "act": "fez",
+   "seconds": 5,
+   "camera": "寄る",
+   "visual": "空の札。札の角に、蛇の印",
+   "action": "札は蛇のまま、動かない",
+   "sound": "短い休符",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "札は、まだ蛇。木になるのは、確かめた日です。"
+    }
+   ],
+   "claims": [
+    "c_serpent_tree"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s07",
+   "act": "judah",
+   "seconds": 7,
+   "camera": "広い。ゆっくり下る",
+   "visual": "乾いた丘と、横に積もる石の層(抽象の帯)",
+   "action": "紅が、層に篩をかざす",
+   "sound": "風の音と、低い弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】ユダ王国は、前587年か586年に、バビロンに陥落しました。"
+    }
+   ],
+   "claims": [
+    "c_judah"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s08",
+   "act": "judah",
+   "seconds": 6,
+   "camera": "寄る",
+   "visual": "層の中の、細い黒い一本の帯",
+   "action": "帯が、ゆっくり光る(点滅なし)",
+   "sound": "小さな鐘",
+   "lines": [
+    {
+     "who": "red",
+     "text": "焼けた層は、細い線。でも、読める。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s09",
+   "act": "judah",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "二枚の札が、少しずれて並ぶ(年代の食い違い)",
+   "action": "札のずれは、そのまま置かれる",
+   "sound": "静かな和音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "年代は出典で違います。違うまま、札に置きます。"
+    },
+    {
+     "who": "red",
+     "text": "食い違いも、記録のうち。"
+    }
+   ],
+   "claims": [
+    "c_judah"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s10",
+   "act": "judah",
+   "seconds": 6,
+   "camera": "ゆっくり寄る",
+   "visual": "箱と杖の影(輪郭だけ)が、霧の中に薄く見える",
+   "action": "影は、はっきり見える前に、霧に戻る",
+   "sound": "低い弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】杖と箱は、隠されたという伝承があります。"
+    }
+   ],
+   "claims": [
+    "c_aaron_rod"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s11",
+   "act": "judah",
+   "seconds": 5,
+   "camera": "固定",
+   "visual": "紅が、札を一枚、卓に置く",
+   "action": "札は、静かに落ち着く",
+   "sound": "短い鈴",
+   "lines": [],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s12",
+   "act": "damascus",
+   "seconds": 7,
+   "camera": "広い。縦に移動",
+   "visual": "中庭の断面。下から、神殿、聖堂、モスクの三つの帯が積み重なる",
+   "action": "三つの帯が、順に重なって止まる",
+   "sound": "ゆっくりした弦の上行",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】ウマイヤド・モスクは、神殿と聖堂の跡に、705〜715年に建てられました。"
+    }
+   ],
+   "claims": [
+    "c_umayyad_mosque"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s13",
+   "act": "damascus",
+   "seconds": 6,
+   "camera": "寄る",
+   "visual": "壁の石の継ぎ目",
+   "action": "紅が、継ぎ目に手を置く",
+   "sound": "小さな鐘",
+   "lines": [
+    {
+     "who": "red",
+     "text": "壁は、前の壁を、抱えているのね。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s14",
+   "act": "damascus",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "小さな祠の輪郭(人物なし)",
+   "action": "灯りが一つ、揺れる",
+   "sound": "静かな弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "洗礼者ヨハネにまつわる祠が、今もあるとされます(伝承)。"
+    }
+   ],
+   "claims": [
+    "c_umayyad_mosque"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s15",
+   "act": "damascus",
+   "seconds": 5,
+   "camera": "固定。中景",
+   "visual": "地図の紙が、ゆっくり端から消える",
+   "action": "地図が薄れて、白い札になる",
+   "sound": "無音に近い",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "これは物語の旅です。実際の旅の案内ではありません。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s16",
+   "act": "byblos",
+   "seconds": 7,
+   "camera": "広い",
+   "visual": "夕暮れの港と、石の棺の輪郭(抽象)",
+   "action": "波が、棺の影を洗う",
+   "sound": "波と、低い笛",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】ビブロスの石棺の銘は、長いフェニキア文字の最古級とされます。"
+    }
+   ],
+   "claims": [
+    "c_byblos_alphabet"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s17",
+   "act": "byblos",
+   "seconds": 6,
+   "camera": "寄る",
+   "visual": "文字の形の小さな種が、木のように枝分かれして伸びる",
+   "action": "枝の先に、別の文字が芽吹く",
+   "sound": "澄んだ鈴",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】ギリシア人は文字を取り入れ、母音を足しました。"
+    }
+   ],
+   "claims": [
+    "c_byblos_alphabet"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s18",
+   "act": "byblos",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "枝の下で、根が絡みあう",
+   "action": "根の線が、網の目のように交差する",
+   "sound": "低いうなり",
+   "lines": [
+    {
+     "who": "red",
+     "text": "文字は、木みたいに枝分かれする。でも、根は絡まっているわ。"
+    }
+   ],
+   "claims": [
+    "c_deleuze_guattari"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s19",
+   "act": "byblos",
+   "seconds": 5,
+   "camera": "ゆっくり引く",
+   "visual": "木の絵と、網の絵が、透けて重なる",
+   "action": "二つの絵が、ぴたりと重なって止まる",
+   "sound": "短い和音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "木(1)と、リゾーム。二つの絵を、重ねて置きます。"
+    }
+   ],
+   "claims": [
+    "c_deleuze_guattari",
+    "c_serpent_tree"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s20",
+   "act": "erhu",
+   "seconds": 7,
+   "camera": "固定。中景",
+   "visual": "二胡の線画(抽象の輪郭)。弓が、二本の弦の間を通る",
+   "action": "弓が、ゆっくり往復する",
+   "sound": "二胡の、細く長い音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】二胡は二弦の擦弦楽器。弓は、二本の弦の間を通ります。"
+    }
+   ],
+   "claims": [
+    "c_erhu"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s21",
+   "act": "erhu",
+   "seconds": 6,
+   "camera": "寄る",
+   "visual": "胴の面と、弓の毛の線",
+   "action": "紅が、楽器に小さく頭を下げる",
+   "sound": "ゆるい弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】胴には蛇の皮、弓には馬の毛が使われます。"
+    },
+    {
+     "who": "red",
+     "text": "生きものの一部で、音を作る。だから、丁寧に聞くの。"
+    }
+   ],
+   "claims": [
+    "c_erhu"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s22",
+   "act": "erhu",
+   "seconds": 7,
+   "camera": "ゆっくり上る",
+   "visual": "音の流れから、工、尺、合、四、一の字が、ふわりと浮かぶ",
+   "action": "字が、音の高さの順に並ぶ",
+   "sound": "二胡の旋律と、鈴",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】工尺譜は、漢字で音を書き表します。"
+    }
+   ],
+   "claims": [
+    "c_gongche"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s23",
+   "act": "erhu",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "字の列が、二胡の弦に、そっと降りる",
+   "action": "字が弦の上で震える(点滅なし)",
+   "sound": "短いトレモロ",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "二胡が工尺譜を奏でる場面は、この物語の想像です。"
+    }
+   ],
+   "claims": [
+    "c_erhu_gongche"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s24",
+   "act": "erhu",
+   "seconds": 6,
+   "camera": "寄る",
+   "visual": "楽士のシルエット(架空の楽士リン)",
+   "action": "楽士が、弓をおろす",
+   "sound": "静寂",
+   "lines": [
+    {
+     "who": "lin",
+     "text": "音は、書ける。でも、書ききれない。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s25",
+   "act": "muses",
+   "seconds": 5,
+   "camera": "上から降りる",
+   "visual": "暗闇に、五本の弦が、上から降りてくる",
+   "action": "五本の弦が、横に張られて止まる",
+   "sound": "低い弦の和音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "五本の弦が、降りてきます。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s26",
+   "act": "muses",
+   "seconds": 6,
+   "camera": "ゆっくり寄る",
+   "visual": "九体の小さな操り人形が、箱から、ひとつずつ取り出される",
+   "action": "人形が、操り棒から、ふわりと浮く",
+   "sound": "小さなオルゴール",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】ミューズは九人。ヘシオドスの詩が、最初に名を記すとされます。"
+    }
+   ],
+   "claims": [
+    "c_muses"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s27",
+   "act": "muses",
+   "seconds": 8,
+   "camera": "左から右へ",
+   "visual": "明るい色の人形三体。蔓と円柱と鳥が混ざった飾り(グロテスク)",
+   "action": "三体が、弦に、音符のように掛かる",
+   "sound": "フルートの短い音",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "カリオペ、クレイオ、エウテルペ。"
+    }
+   ],
+   "claims": [
+    "c_muses"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s28",
+   "act": "muses",
+   "seconds": 8,
+   "camera": "左から右へ",
+   "visual": "次の三体。花と貝と柱の飾り",
+   "action": "次の三体が、弦に掛かる",
+   "sound": "鈴と太鼓",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "タレイア、メルポメネ、テルプシコラ。"
+    }
+   ],
+   "claims": [
+    "c_muses"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s29",
+   "act": "muses",
+   "seconds": 8,
+   "camera": "左から右へ",
+   "visual": "最後の三体。星と葉と鳥の飾り",
+   "action": "最後の三体が、弦に掛かり、九つの音符が揃う",
+   "sound": "和音の重なり",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "エラト、ポリュヒュムニア、ウラニア。"
+    }
+   ],
+   "claims": [
+    "c_muses"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s30",
+   "act": "muses",
+   "seconds": 7,
+   "camera": "引く",
+   "visual": "人形の飾りが、洞窟の壁の文様のように広がる",
+   "action": "文様が、壁いっぱいに広がる",
+   "sound": "ゆっくりした弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】グロテスクの語は、洞窟に埋もれた装飾、グロッタに由来します。"
+    }
+   ],
+   "claims": [
+    "c_grottesche"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s31",
+   "act": "muses",
+   "seconds": 7,
+   "camera": "寄る",
+   "visual": "埋もれていた飾りが、明るい桃色と青と金に色づく",
+   "action": "色が、壁の奥から順に立ち上がる",
+   "sound": "明るい鈴",
+   "lines": [
+    {
+     "who": "red",
+     "text": "埋まっていた飾りは、明るい色をしていたのね。"
+    }
+   ],
+   "claims": [
+    "c_grottesche"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s32",
+   "act": "muses",
+   "seconds": 8,
+   "camera": "広い。やや俯瞰",
+   "visual": "二胡の旋律に合わせて、人形が弦から弦へ跳ぶ(旋律の形)",
+   "action": "跳ぶたびに、字(工、尺、合)が、短く光る(点滅なし)",
+   "sound": "二胡と太鼓の軽い旋律",
+   "lines": [],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s33",
+   "act": "muses",
+   "seconds": 7,
+   "camera": "固定",
+   "visual": "九体が、宙で止まる(フェルマータ)。背景に、一本のリボンだけの札の枠(人物なし)",
+   "action": "人形は、操り棒から、静かに吊られて止まる",
+   "sound": "長い一音の余韻",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "吊るされた男は、待つ札。宙づりは、終わりではなく、休符です。"
+    }
+   ],
+   "claims": [
+    "c_tarot_origin"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s34",
+   "act": "muses",
+   "seconds": 6,
+   "camera": "固定",
+   "visual": "止まった人形たちの、影の長い線",
+   "action": "影が、ゆっくり揺れる",
+   "sound": "無音に近い",
+   "lines": [
+    {
+     "who": "red",
+     "text": "動かないで、聞く時間。答えを、急がない。"
+    }
+   ],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s35",
+   "act": "muses",
+   "seconds": 7,
+   "camera": "寄る",
+   "visual": "人形が、弦から、卓の上へ降りて、九枚の札になる",
+   "action": "札が、卓に静かに並ぶ",
+   "sound": "小さな鐘",
+   "lines": [],
+   "claims": [],
+   "flash": false
+  },
+  {
+   "id": "s36",
+   "act": "wall",
+   "seconds": 7,
+   "camera": "広い。見上げる",
+   "visual": "台帳の壁。刻まれた札は、まだ一枚もない",
+   "action": "紅が、壁に手を当てる",
+   "sound": "低い弦",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "台帳の壁には、まだ一枚も刻めません。"
+    },
+    {
+     "who": "red",
+     "text": "いつか木になる日まで、蛇のまま、置いておく。"
+    }
+   ],
+   "claims": [
+    "c_serpent_tree"
+   ],
+   "flash": false
+  },
+  {
+   "id": "s37",
+   "act": "wall",
+   "seconds": 6,
+   "camera": "ゆっくり引く",
+   "visual": "休憩所の札が、壁の前にそっと置かれる",
+   "action": "灯りが、ゆっくり落ちる",
+   "sound": "静寂",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "今夜はここまで。休憩所です。"
+    }
+   ],
+   "claims": [],
+   "flash": false,
+   "rest_offer": true
+  }
+ ]
+}
