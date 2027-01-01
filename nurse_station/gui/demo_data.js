@@ -1005,6 +1005,26 @@ export const STAGE = {
    "text": "The Basquiat-Warhol collaboration (c. 1983-85) and its 1985 reception; no overlap with Klimt.",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_hanaoka_anesthesia": {
+   "text": "Hanaoka Seishu's 1804 breast-cancer surgery under oral general anesthesia (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanaoka_family_story": {
+   "text": "The family-volunteer story, tied to a novel; reported and dramatized, not established.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_hanaoka_training_kyoto": {
+   "text": "Hanaoka's training in Kyoto; no support for Aichi; birth province Kii is general knowledge.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_bellini_teacher": {
+   "text": "Giovanni Bellini as teacher of Titian and Giorgione (reported).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

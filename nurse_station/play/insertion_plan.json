@@ -1,0 +1,149 @@
+{
+ "format": "insertion-plan/1",
+ "isProvisional": true,
+ "note": "Where the owner's three proposals go in the 200-click deck. The book's numbering (No.6) and wording are the owner's, and the book was not opened or quoted. Real people appear only as SUBJECTS in reported captions; the speakers are fictional stand-ins. The family-sacrifice story is shown only as 'reported and dramatized'. No recipe, dose, ingredient amount or preparation is given. No injury is depicted. The coin-locker-cinema idea is a mood only; no text or scene of that work is reproduced.",
+ "items": [
+  {
+   "id": "bellini",
+   "kind": "subject",
+   "slot": "original (not from the book)",
+   "chapter": "ch3",
+   "why": "a master of a Venetian workshop and, as reported, a teacher of Titian and Giorgione: the start of the workshop chain that ch3 is about",
+   "claims": [
+    "c_bellini_teacher"
+   ],
+   "stand_in": "orso",
+   "speaks": false,
+   "status": "recommended; the owner decides"
+  },
+  {
+   "id": "hanaoka",
+   "kind": "subject",
+   "slot": "book No.6 (owner's numbering)",
+   "chapter": "ch7",
+   "why": "knowledge bought with the bodies of people close to the doctor: the paper's question of who pays for knowing, and whether volunteering is consent",
+   "claims": [
+    "c_hanaoka_anesthesia",
+    "c_hanaoka_family_story",
+    "c_hanaoka_training_kyoto"
+   ],
+   "stand_in": "isha",
+   "speaks": false,
+   "foreshadow": "ch5",
+   "status": "recommended; the owner decides"
+  },
+  {
+   "id": "coin_locker_cinema",
+   "kind": "mood",
+   "slot": "owner's favourite scene",
+   "chapter": "ch5",
+   "why": "a seaside cinema at dusk as a backdrop mood for the meeting of 紅 and 碧",
+   "claims": [],
+   "stand_in": null,
+   "speaks": false,
+   "status": "mood only; the owner describes it in their own words; nothing of the work is reproduced"
+  }
+ ],
+ "corrections": [
+  {
+   "owner_text": "愛知で修行",
+   "finding": "the results say he studied in Kyoto at about 23 (reported); nothing supports Aichi",
+   "claim": "c_hanaoka_training_kyoto"
+  },
+  {
+   "owner_text": "{~}国の医者の家系",
+   "finding": "general knowledge, unchecked: Kii province (present-day Wakayama)",
+   "claim": "c_hanaoka_training_kyoto"
+  },
+  {
+   "owner_text": "母と妻を実験台にした",
+   "finding": "the popular account (they volunteered; the wife lost her sight, the mother died) is tied to a novel and its historicity is unknown; the cause of the blindness is doubted",
+   "claim": "c_hanaoka_family_story"
+  },
+  {
+   "owner_text": "世界初の全身麻酔による{~}に成功",
+   "finding": "reported: a breast-cancer resection on 13 October 1804; 'world's first' is the usual claim, unverified; the patient is said to have died about four and a half months later",
+   "claim": "c_hanaoka_anesthesia"
+  }
+ ],
+ "personas": {
+  "isha": {
+   "name": "先生",
+   "role": "痛みを取る薬を探す外科医(江戸の架空の家)",
+   "fictional": true,
+   "analog_note": "stands for the function of a surgeon seeking anesthesia (reported: Hanaoka); not a portrait"
+  },
+  "deshi": {
+   "name": "弟子",
+   "role": "薬の確かめ方を問う弟子",
+   "fictional": true,
+   "analog_note": "stands for the disciples to whom the recipe was passed (reported)"
+  },
+  "luna6": {
+   "name": "ルナ6",
+   "role": "語り",
+   "fictional": true,
+   "analog_note": "the narrator"
+  }
+ },
+ "scene": {
+  "id": "edo_consent",
+  "title": "確かめるのは誰の体か(同意の問い)",
+  "claims": [
+   "c_hanaoka_anesthesia",
+   "c_hanaoka_family_story"
+  ],
+  "backdrop": "lagoon_night",
+  "lines": [
+   {
+    "who": "luna6",
+    "text": "【報告あり・未確認】江戸の外科医が、口から飲む麻酔薬を作ったと伝わります。"
+   },
+   {
+    "who": "isha",
+    "text": "痛みを取る薬があれば、手術で救える人が、増える。"
+   },
+   {
+    "who": "deshi",
+    "text": "先生、薬の確かめは、誰の体で、するのですか。"
+   },
+   {
+    "who": "isha",
+    "text": "動物では、人に効くかどうかまでは、分からない。"
+   },
+   {
+    "who": "luna6",
+    "text": "身内が名乗り出たという話は、小説の影響が大きいとされます。"
+   },
+   {
+    "who": "deshi",
+    "text": "名乗り出ることと、頼まれることは、同じでしょうか。"
+   },
+   {
+    "who": "luna6",
+    "text": "同意は、名乗り出ただけで、足りるのでしょうか。"
+   },
+   {
+    "who": "luna6",
+    "text": "答えは出さず、札に置きます。続きは、また明日。"
+   }
+  ]
+ },
+ "guards": [
+  "no recipe, ingredient amount, dose or preparation",
+  "no depiction of injury or death",
+  "the family story is always labelled reported and dramatized",
+  "the stand-ins never speak as the real family members",
+  "the scene ends with a question and a rest, not a verdict"
+ ],
+ "layer": {
+  "id": "D_consent_and_experiment",
+  "label": "知るための代償と、同意の問い",
+  "after": [
+   "A_concealment_under_scrutiny",
+   "B_serial_print_and_mass_culture",
+   "C_provenance_after_the_artist"
+  ],
+  "note": "proposed as a fourth layer; the owner decides"
+ }
+}

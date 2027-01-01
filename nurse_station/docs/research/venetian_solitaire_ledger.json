@@ -194,6 +194,54 @@
    "kind": "secondary",
    "opened": false,
    "note": "listed by search; not opened. Summary: after 1938 the Bloch-Bauer estate was pursued and paintings changed hands; the Lederer collection was also Aryanized."
+  },
+  {
+   "id": "S25",
+   "title": "華岡青洲が世界初の全身麻酔手術を実施(1804年)(現代ビジネス)",
+   "url": "https://gendai.media/articles/-/57910",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary (general-audience article): surgery on 13 October 1804 with Tsusensan; breast-cancer resection; described as the world's first under general anesthesia; the patient is said to have died about four and a half months later."
+  },
+  {
+   "id": "S26",
+   "title": "華佗、香月牛山、華岡青洲 (東京大学附属図書館 展示)",
+   "url": "https://www.lib.u-tokyo.ac.jp/html/tenjikai/tenjikai2004/tenji/index-c.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S27",
+   "title": "医史跡 (PDF)",
+   "url": "https://www.jrias.or.jp/books/pdf/201812_IRYOSHISEKI_MOROZUMI.pdf",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S28",
+   "title": "華岡青洲 (Into Japan Wáraku)",
+   "url": "https://intojapanwaraku.com/culture/105385/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the main ingredient was datura; the recipe was passed only to disciples and no record of it survives; the family-sacrifice story is tied to the novel 'Hanaoka Seishu no tsuma'; the cause of the wife's blindness is doubted; he studied in Kyoto at about 23."
+  },
+  {
+   "id": "S29",
+   "title": "Giovanni Bellini (encyclopedia article)",
+   "url": "https://wikipedia.com/wiki/Giambellino",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: c. 1430 to 26 November 1516; son of Jacopo, brother of Gentile, brother-in-law of Mantegna; teacher of Giorgione and Titian (reported)."
+  },
+  {
+   "id": "S30",
+   "title": "Giorgione and the High Renaissance in Venice (National Gallery of Art)",
+   "url": "https://nga.gov/features/slideshows/giorgione-and-the-high-renaissance-in-venice.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the Giorgione-Bellini teaching link rests on one art-introduction site in the results; not corroborated."
   }
  ],
  "claims": [
@@ -372,7 +420,56 @@
     "S22"
    ],
    "caveat": "unopened; the start year differs between sources (1983 or 1984); totals differ"
+  },
+  {
+   "id": "C16",
+   "scope": "JP",
+   "stageClaim": "c_hanaoka_anesthesia",
+   "text": "On 13 October 1804 the Edo surgeon Hanaoka Seishu is reported to have removed a breast cancer under general anesthesia with his oral drug Tsusensan, described as the world's first; the patient is said to have died about four and a half months later.",
+   "status": "reported",
+   "sources": [
+    "S25",
+    "S26",
+    "S27"
+   ],
+   "caveat": "general-audience and exhibition pages, unopened; which page stated which detail was not recorded; 'world's first' is the usual claim, not verified here; no recipe or dose is given or wanted"
+  },
+  {
+   "id": "C17",
+   "scope": "JP",
+   "stageClaim": "c_hanaoka_family_story",
+   "text": "The popular story that his mother and wife volunteered in a contest to be test subjects (the wife losing her sight, the mother dying) is tied to Ariyoshi Sawako's novel; how much is historical is unknown; the cause of the wife's blindness is doubted.",
+   "status": "reported",
+   "sources": [
+    "S25",
+    "S28"
+   ],
+   "caveat": "unopened; primary sources (for example the Seishu sensei idan) and medical-history papers are needed; treat as reported and dramatized, never as established fact"
+  },
+  {
+   "id": "C18",
+   "scope": "JP",
+   "stageClaim": "c_hanaoka_training_kyoto",
+   "text": "Hanaoka studied in Kyoto from about age 23 (under Yoshimasu Nangai, reported); nothing found supports training in Aichi; his birth province (the owner's blank '{~}国') is, from general knowledge not in the results, Kii.",
+   "status": "reported",
+   "sources": [
+    "S26",
+    "S28"
+   ],
+   "caveat": "unopened; the Kii birthplace is general knowledge, unchecked"
+  },
+  {
+   "id": "C19",
+   "scope": "GENERAL",
+   "stageClaim": "c_bellini_teacher",
+   "text": "Giovanni Bellini (c. 1430 to 1516) is reported as a teacher of Titian and Giorgione; the Giorgione link rests on one site; his brother Gentile is said to have led the family workshop.",
+   "status": "reported",
+   "sources": [
+    "S29",
+    "S30"
+   ],
+   "caveat": "unopened; dates approximate; the workshop-management claim comes from a single summary line"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified."
 }

@@ -15,6 +15,8 @@
 - `play/gem_backstory.json`: 紅と碧の生い立ち(架空)と、語りの借用枠(空)
 - `play/venice_scenes.json`: ヴェネツィアに置き換えた2つの場面と、架空のペルソナ、層の決定案
 - `deck/venice_scenes.py`: その検査
+- `play/insertion_plan.json`: ベッリーニ・岡青洲・映画館の雰囲気を、どの章に入れるか(同意の場面つき)
+- `deck/insertion_plan.py`: その検査
 - `play/gem_red_kit.json`: gemRed の持ち物(未連携・未確認)
 - `play/lounge_trip.json`: ルナ6のラウンジ話(音楽API・旅行の枠は設計のみ)
 - `deck/deck_plan.json`: 200クリックのデッキ計画(1クリック=1スライド)
@@ -28,7 +30,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張15・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張19・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

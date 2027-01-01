@@ -52,3 +52,4 @@ tests/backend/test_venetian_ledger.py
 nurse_station/tests/test_solitaire200.py
 nurse_station/tests/test_deck_plan.py
 nurse_station/tests/test_venice_scenes.py
+nurse_station/tests/test_insertion_plan.py
