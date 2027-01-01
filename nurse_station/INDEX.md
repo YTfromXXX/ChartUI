@@ -23,7 +23,13 @@
 - `deck/travel_log.py`: その検査
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
-- `play/gem_red_kit.json`: gemRed の持ち物(未連携・未確認)
+- `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/gem_red_theory.json`: gemRed の理論の知識シート(蛇0・木1、ドゥルーズ=ガタリの語彙は比喩、医学史は歴史だけ)
+- `spin_strip.py`: 台帳を蛇(0)と木(1)の地層にする(検証済みだけが木)
+- `spin_geometry.py`: 花(黄金角)と髪(編み)の幾何学
+- `play/spin_flower_hair.svg`: その絵(コードで描いたもの)
+- `play/istanbul_scenes.json`: イスタンブールの2つの場面(細密画の工房、灰の層)
+- `deck/istanbul_scenes.py`: その検査
 - `play/lounge_trip.json`: ルナ6のラウンジ話(音楽API・旅行の枠は設計のみ)
 - `deck/deck_plan.json`: 200クリックのデッキ計画(1クリック=1スライド)
 - `deck/deck_plan.py`: 計画の検査と `deck/storyboard.md` の生成
@@ -36,7 +42,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張40・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張53・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

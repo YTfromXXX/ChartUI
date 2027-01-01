@@ -1,0 +1,145 @@
+{
+ "format": "gem-red-theory/1",
+ "isProvisional": true,
+ "note": "gemRed's knowledge sheet for the story: the owner's snake (0) and tree (1) read as strata of the ledger; the history of ideas about the body and blood from the Fabrica era (history only: no dose, route or advice); and a vocabulary from Deleuze and Guattari, explained in my own words and used only as metaphors for the paper, never as medical or scientific claims (the books were criticized in 1997 for pseudo-scientific language). Nothing is trained or sent to any model. Every definition is an interpretation from secondary knowledge; the pages were not opened.",
+ "spin_code": {
+  "snake": 0,
+  "tree": 1,
+  "rule": "a claim is 1 (tree) only when its ledger status is verified; everything else is 0 (snake)",
+  "today": "see spin_strip.py; no claim is verified yet, so every claim is a snake",
+  "reading": {
+   "0": "coiled, low, unresolved: a claim that is reported, unchecked or a gap",
+   "1": "upright, branching, checked: a claim backed by an opened primary source or two opened sources"
+  },
+  "scripture_images": [
+   "c_serpent_tree"
+  ],
+  "rod_images": [
+   "c_asclepius_caduceus"
+  ],
+  "note": "Aaron's rod becoming a serpent and the rod of Asclepius are the same kind of image, a staff with a snake; the owner's 0 and 1 are an encoding, not a claim about scripture"
+ },
+ "terms": [
+  {
+   "id": "desiring_machine",
+   "jp": "欲望機械",
+   "en": "desiring-machine",
+   "own_words": "a connection that lets something flow and then cuts it; in the paper, the flow of cards and questions between people at the table",
+   "maps_to": "the card table",
+   "claims": [
+    "c_deleuze_guattari"
+   ]
+  },
+  {
+   "id": "body_without_organs",
+   "jp": "器官なき身体",
+   "en": "body without organs",
+   "own_words": "a surface not yet organised into fixed functions; in the paper, the blank card (空白の札)",
+   "maps_to": "the blank card",
+   "claims": [
+    "c_deleuze_guattari"
+   ]
+  },
+  {
+   "id": "rhizome",
+   "jp": "リゾーム",
+   "en": "rhizome",
+   "own_words": "a network with no root, where any point may connect to any other; in the paper, the web of ledger entries, set against the tree (1) of lineage and verification",
+   "maps_to": "the ledger web versus the tree",
+   "claims": [
+    "c_deleuze_guattari"
+   ],
+   "tension": "the owner's tree (1) is a hierarchy of verification; the rhizome is the opposite image; the paper keeps both, and reads the tension as an interpretation"
+  },
+  {
+   "id": "deterritorialization",
+   "jp": "脱領土化と再領土化",
+   "en": "deterritorialization and reterritorialization",
+   "own_words": "leaving a fixed place and then fixing again; in the paper, a claim moving out of hearsay and being fixed in the ledger; also what a hard-coded table does to a person when it fixes them into a code",
+   "maps_to": "the ledger and the hard-coded prescription table",
+   "claims": [
+    "c_deleuze_guattari"
+   ]
+  },
+  {
+   "id": "plateau",
+   "jp": "プラトー",
+   "en": "plateau",
+   "own_words": "a stretch of steady intensity that does not climb to a summit; in the paper, each rest camp (休憩所) at the end of 25 clicks",
+   "maps_to": "the rest camp",
+   "claims": [
+    "c_deleuze_guattari"
+   ]
+  },
+  {
+   "id": "nomad_thought",
+   "jp": "遊牧の思考",
+   "en": "nomad thought",
+   "own_words": "thinking that moves rather than settles; in the paper, the guest who walks between traditions and compares them (ch6)",
+   "maps_to": "the guest (客人)",
+   "claims": [
+    "c_deleuze_guattari"
+   ],
+   "note": "'nomad' versus 'royal' science was not covered by the search; not used beyond this word"
+  }
+ ],
+ "history_of_ideas": {
+  "guard": "history of ideas only: no dose, route, remedy, diagnosis or advice; 'permeability' of the body to substances is a modern idea named only to be contrasted with the older frame",
+  "rows": [
+   {
+    "id": "students",
+    "fabrica_era": "medical students learned from the texts of Hippocrates, Galen, Avicenna and Aristotle and from dissection",
+    "later": "later frames added new observations and methods",
+    "claims": [
+     "c_fabrica_era_education"
+    ],
+    "status": "reported",
+    "note": "a different frame of knowledge, not a lower intelligence"
+   },
+   {
+    "id": "blood",
+    "fabrica_era": "arteries and veins were thought to carry different blood, an idea the Fabrica also kept",
+    "later": "Harvey's 1628 account of the circulation",
+    "claims": [
+     "c_fabrica_era_education",
+     "c_circulation_harvey"
+    ],
+    "status": "reported",
+    "note": "Ibn al-Nafis and Servetus were not covered: a recorded gap (c_circulation_gap)"
+   },
+   {
+    "id": "substances",
+    "fabrica_era": "bodies and remedies were described in terms of humours and qualities (general knowledge)",
+    "later": "the modern idea of how substances pass through the body's barriers",
+    "claims": [
+     "c_canon_avicenna"
+    ],
+    "status": "unverified",
+    "note": "the modern idea is named only as a contrast, with no detail"
+   }
+  ]
+ },
+ "flower_and_hair": {
+  "flower": {
+   "shape": "golden-angle spiral (Vogel's model), 89 dots",
+   "angle_degrees": 137.5078,
+   "image": "play/spin_flower_hair.svg",
+   "reading": "an ordered spiral with a centre",
+   "link": "Pacioli's De divina proportione (1509), c_pacioli"
+  },
+  "hair": {
+   "shape": "three-strand braid",
+   "image": "play/spin_flower_hair.svg",
+   "reading": "strands that cross and have no centre"
+  },
+  "note": "pictures for a story, not claims about biology or medicine"
+ },
+ "hard_coded_note": "the earlier hard-coded prescription table (drug names, doses, verdicts) is the opposite of this sheet: a fixed code laid over a person. It is replaced by reflective prompts; nothing in this repository gives doses or diagnoses.",
+ "guards": [
+  "definitions are interpretations, not quotations",
+  "the terms are metaphors for the paper",
+  "no medical or scientific claim is made with them",
+  "the strata strip counts a claim as a tree only when verified",
+  "no model is trained; nothing is sent anywhere"
+ ]
+}

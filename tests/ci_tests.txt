@@ -57,3 +57,5 @@ nurse_station/tests/test_cyber_world.py
 nurse_station/tests/test_cat_household.py
 nurse_station/tests/test_calendar_weather.py
 nurse_station/tests/test_travel_log.py
+nurse_station/tests/test_spin_and_theory.py
+nurse_station/tests/test_istanbul_scenes.py

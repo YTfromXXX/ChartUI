@@ -168,11 +168,11 @@
    },
    {
     "id": "istanbul",
-    "topic": "イスタンブール(コンスタンティノープル): 未調査",
+    "topic": "イスタンブール(コンスタンティノープル): 330年に献じられ、1453年に陥落、1930年に正式名(報告)",
     "claims": [
      "c_constantinople_istanbul"
     ],
-    "status": "unverified"
+    "status": "reported"
    },
    {
     "id": "blue_candidate",
@@ -181,6 +181,42 @@
      "c_blue_pope_candidate"
     ],
     "status": "unverified"
+   },
+   {
+    "id": "edict_303",
+    "topic": "303年の勅令: 教会の破壊と聖書の焼却(報告)。アレクサンドリアの図書館を焼いた資料は見つからず(空白)",
+    "claims": [
+     "c_diocletian_edict_303",
+     "c_diocletian_library_gap"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "split_mausoleum",
+    "topic": "ディオクレティアヌスの霊廟は聖堂になり、石棺の行方は諸説(報告)",
+    "claims": [
+     "c_split_mausoleum"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "imperial_library",
+    "topic": "コンスタンティノープルの帝室図書館: 475年の火災、532年の火は聖ソフィア聖堂へ(報告)。犯人は名指さない",
+    "claims": [
+     "c_imperial_library_475",
+     "c_nika_hagia_sophia"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "theory_sheet",
+    "topic": "蛇(0)と木(1)、ドゥルーズ=ガタリの語彙(比喩のみ)、ファブリカの時代の医学の枠(歴史のみ)。詳細は play/gem_red_theory.json",
+    "claims": [
+     "c_deleuze_guattari",
+     "c_fabrica_era_education",
+     "c_serpent_tree"
+    ],
+    "status": "reported"
    }
   ],
   "rule": "every item is reported, a gap, or unverified; none is verified; the owner's blue-skinned portrait is not affirmed"

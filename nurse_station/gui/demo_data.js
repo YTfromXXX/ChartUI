@@ -575,11 +575,11 @@ export const KIT = {
    },
    {
     "id": "istanbul",
-    "topic": "イスタンブール(コンスタンティノープル): 未調査",
+    "topic": "イスタンブール(コンスタンティノープル): 330年に献じられ、1453年に陥落、1930年に正式名(報告)",
     "claims": [
      "c_constantinople_istanbul"
     ],
-    "status": "unverified"
+    "status": "reported"
    },
    {
     "id": "blue_candidate",
@@ -588,6 +588,42 @@ export const KIT = {
      "c_blue_pope_candidate"
     ],
     "status": "unverified"
+   },
+   {
+    "id": "edict_303",
+    "topic": "303年の勅令: 教会の破壊と聖書の焼却(報告)。アレクサンドリアの図書館を焼いた資料は見つからず(空白)",
+    "claims": [
+     "c_diocletian_edict_303",
+     "c_diocletian_library_gap"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "split_mausoleum",
+    "topic": "ディオクレティアヌスの霊廟は聖堂になり、石棺の行方は諸説(報告)",
+    "claims": [
+     "c_split_mausoleum"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "imperial_library",
+    "topic": "コンスタンティノープルの帝室図書館: 475年の火災、532年の火は聖ソフィア聖堂へ(報告)。犯人は名指さない",
+    "claims": [
+     "c_imperial_library_475",
+     "c_nika_hagia_sophia"
+    ],
+    "status": "reported"
+   },
+   {
+    "id": "theory_sheet",
+    "topic": "蛇(0)と木(1)、ドゥルーズ=ガタリの語彙(比喩のみ)、ファブリカの時代の医学の枠(歴史のみ)。詳細は play/gem_red_theory.json",
+    "claims": [
+     "c_deleuze_guattari",
+     "c_fabrica_era_education",
+     "c_serpent_tree"
+    ],
+    "status": "reported"
    }
   ],
   "rule": "every item is reported, a gap, or unverified; none is verified; the owner's blue-skinned portrait is not affirmed"
@@ -1182,6 +1218,71 @@ export const STAGE = {
   },
   "c_neijing": {
    "text": "The Huangdi Neijing as a way of drawing the body (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_diocletian_edict_303": {
+   "text": "The 303 edict: churches destroyed, scriptures burned (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_alexandria_siege": {
+   "text": "Diocletian's siege of Alexandria 297-298 and the pillar honouring him (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_diocletian_library_gap": {
+   "text": "No source that Diocletian destroyed Alexandria's library; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_split_mausoleum": {
+   "text": "Diocletian's mausoleum at Split became a cathedral; the sarcophagus's fate is uncertain (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_imperial_library_475": {
+   "text": "The Imperial Library of Constantinople damaged by fire in 475; no culprit named (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_nika_hagia_sophia": {
+   "text": "The Nika riot fire reaching St Sophia in 532 (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_pamuk_red": {
+   "text": "Pamuk's My Name Is Red as a mood for a fictional workshop (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_fabrica_era_education": {
+   "text": "Padua's medical curriculum and the Fabrica's Galenic remnants (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_circulation_harvey": {
+   "text": "Colombo and Harvey on the circulation (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_circulation_gap": {
+   "text": "Ibn al-Nafis and Servetus not covered; a recorded gap.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_deleuze_guattari": {
+   "text": "Deleuze and Guattari's terms, with the Sokal-Bricmont caveat (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_asclepius_caduceus": {
+   "text": "The Rod of Asclepius and the caduceus (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_serpent_tree": {
+   "text": "The serpent and the tree as the owner's 0 and 1 (general knowledge, unsearched).",
    "status": "unchecked",
    "need": "opened source"
   }

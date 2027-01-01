@@ -44,7 +44,7 @@ def test_gem_red_has_learned_the_diocletian_era_and_the_blue_portrait_is_a_gap_n
     L = KIT["learned"]
     assert "nothing is trained, uploaded or sent to any model" in L["how"] and "not affirmed" in L["rule"]
     by = {i["id"]: i for i in L["items"]}
-    assert by["blue_portrait_gap"]["status"] == "search-gap" and by["istanbul"]["status"] == "unverified" and by["diocletian_era"]["status"] == "reported"
+    assert by["blue_portrait_gap"]["status"] == "search-gap" and by["istanbul"]["status"] == "reported" and by["diocletian_era"]["status"] == "reported"
     assert all(i["status"] != "verified" for i in L["items"]) and all(c in STAGE["claims"] for i in L["items"] for c in i["claims"])
     claims = {c["stageClaim"]: c for c in LEDGER["claims"] if c.get("stageClaim")}
     assert claims["c_blue_portrait_gap"]["status"] == "search-gap" and "unknown" in claims["c_blue_portrait_gap"]["caveat"] and claims["c_diocletian_era"]["status"] == "reported"

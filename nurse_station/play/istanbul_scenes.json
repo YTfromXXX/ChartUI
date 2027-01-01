@@ -1,0 +1,141 @@
+{
+ "format": "istanbul-scenes/1",
+ "isProvisional": true,
+ "note": "Two scenes for the travel log's Istanbul port, in a FICTIONAL cyber-Istanbul. The setting of an Ottoman court miniaturists' workshop is a MOOD taken from the general idea of Orhan Pamuk's historical novel (reported, unopened): no character, plot line or passage from the novel is used, and no film or novel name is given to any speaker. The speakers are invented; the reported facts about Diocletian's era, tombs, fires and libraries appear only in the narrator's captions marked 'reported, unverified'; no culprit is named for any fire; the claim that Diocletian burned the Library of Alexandria is NOT made (a recorded gap). Nothing graphic is shown.",
+ "personas": {
+  "naim": {
+   "name": "ナイム親方",
+   "role": "細密画の工房を預かる親方",
+   "fictional": true,
+   "analog_note": "stands for the master of a miniaturists' workshop; invented, not a character from any novel"
+  },
+  "zuhra": {
+   "name": "ズヘラ",
+   "role": "金箔師",
+   "fictional": true,
+   "analog_note": "stands for the gilder; invented, not a character from any novel"
+  },
+  "yus": {
+   "name": "ユース",
+   "role": "見習い",
+   "fictional": true,
+   "analog_note": "stands for the apprentice; invented"
+  },
+  "red": {
+   "name": "紅",
+   "role": "灰の層を読みに来た人(gemRed)",
+   "fictional": true,
+   "analog_note": "the story's gemRed girl, who reads burned and buried records as strata"
+  },
+  "luna6": {
+   "name": "ルナ6",
+   "role": "語り",
+   "fictional": true,
+   "analog_note": "the narrator"
+  }
+ },
+ "scenes": [
+  {
+   "id": "miniature_workshop",
+   "title": "細密画の工房",
+   "backdrop": "workshop_court",
+   "claims": [
+    "c_pamuk_red",
+    "c_constantinople_istanbul"
+   ],
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【創作】サイバー・イスタンブールの、細密画の工房です。実在の作品の再現ではありません。"
+    },
+    {
+     "who": "naim",
+     "text": "目の高さではなく、物語の高さから、描くのだ。"
+    },
+    {
+     "who": "zuhra",
+     "text": "金は、光を足すのではなく、余白を、守るの。"
+    },
+    {
+     "who": "yus",
+     "text": "西の工房では、影と奥行きで、人の顔を描くと聞きました。"
+    },
+    {
+     "who": "naim",
+     "text": "描き方が違えば、見えるものも、書き残されるものも違う。"
+    },
+    {
+     "who": "red",
+     "text": "私は、灰の層を、読みに来ました。火の跡は、記録の地層です。"
+    },
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】コンスタンティノープルは330年に献じられ、1453年に陥落しました。"
+    },
+    {
+     "who": "luna6",
+     "text": "書く手が変わっても、街は、層になって残ります。"
+    }
+   ]
+  },
+  {
+   "id": "ash_layers",
+   "title": "灰の層と、埋められた墓",
+   "backdrop": "lagoon_night",
+   "claims": [
+    "c_diocletian_edict_303",
+    "c_diocletian_library_gap",
+    "c_split_mausoleum",
+    "c_imperial_library_475",
+    "c_nika_hagia_sophia"
+   ],
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】303年の勅令で、聖書の焼却が命じられたと伝わります。"
+    },
+    {
+     "who": "luna6",
+     "text": "この皇帝が、アレクサンドリアの図書館を焼いたという資料は、見つかっていません。"
+    },
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】皇帝の霊廟は、のちに聖堂となり、石棺の行方は諸説あります。"
+    },
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】帝室図書館は、475年の火災で損なわれました。"
+    },
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】532年の暴動の火は、聖ソフィア聖堂にも及びました。"
+    },
+    {
+     "who": "red",
+     "text": "焼けたものと、埋められたものは、別の層に眠るのね。"
+    },
+    {
+     "who": "yus",
+     "text": "埋められたものは、いつか、掘り出されるのでしょうか。"
+    },
+    {
+     "who": "zuhra",
+     "text": "掘るなら、持ち主に聞いてからよ。"
+    },
+    {
+     "who": "naim",
+     "text": "台帳の壁に、確かめた一枚だけを、刻むといい。"
+    },
+    {
+     "who": "luna6",
+     "text": "答えは出さず、札に置きます。続きは、また明日。"
+    }
+   ]
+  }
+ ],
+ "insert": {
+  "after": "ch6 click 140 (an appendix of the Istanbul port) or in ch8",
+  "status": "proposal; the owner decides",
+  "note": "the 200-click budget is unchanged; these scenes are attachable"
+ }
+}
