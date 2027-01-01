@@ -1,0 +1,213 @@
+{
+ "format": "venice-scenes/1",
+ "isProvisional": true,
+ "note": "Two scenes transposed to a FICTIONAL Venice. The speakers are invented stand-ins chosen by FUNCTION (the workshop head, the old professor, the young anatomist, the painter before the tribunal, the clerk, the print hand). No real person speaks; real names appear only in 'analog_note' fields and in the narrator's captions marked 'reported, unverified'. The transposition of the medical dispute into Venice is fiction, not history. No film material. Nothing here describes the motives or psychology of any real person.",
+ "personas": {
+  "orso": {
+   "name": "オルソ親方",
+   "role": "大工房を束ねる老画家(名高い工房の親方の代役)",
+   "setting": "ヴェネツィア・工房",
+   "analog_note": "stands for the function of a great workshop head such as Titian's; not a portrait of him",
+   "fictional": true
+  },
+  "giusto": {
+   "name": "ジュスト",
+   "role": "若い弟子。速く描き、同じ図を何度も刷りに回す",
+   "setting": "ヴェネツィア・刷り場",
+   "analog_note": "stands for the energy of fast, serial street-print work (the layer the owner linked to Warhol-era pop art); not Basquiat or any real artist, and not tied to any real person's identity",
+   "fictional": true
+  },
+  "bianca": {
+   "name": "ビアンカ",
+   "role": "木版の彫り師。同じ図を何枚でも同じに刷る",
+   "setting": "ヴェネツィア・刷り場",
+   "analog_note": "stands for the print chain (block cutters and printers) behind the Fabrica and the 1521 pamphlet",
+   "fictional": true
+  },
+  "piero": {
+   "name": "ピエーロ博士",
+   "role": "古い書を守る老教授",
+   "setting": "ヴェネツィア・書庫",
+   "analog_note": "stands for the role of a former teacher who defended an old authority against a former student (reported: Sylvius against Vesalius)",
+   "fictional": true
+  },
+  "teo": {
+   "name": "テオ",
+   "role": "見たままを図にする若い解剖家",
+   "setting": "ヴェネツィア・書庫",
+   "analog_note": "stands for the role of the young anatomist whose book challenged the old authority (reported: Vesalius)",
+   "fictional": true
+  },
+  "filippo": {
+   "name": "フィリッポ",
+   "role": "食堂の大きな絵を描いた画家",
+   "setting": "ヴェネツィア・修道院",
+   "analog_note": "stands for the role of the painter questioned about his large refectory painting (reported: Veronese, 1573)",
+   "fictional": true
+  },
+  "gaspare": {
+   "name": "ガスパレ書記官",
+   "role": "審問の席で問いを読み上げる書記官(手続きを守る人)",
+   "setting": "ヴェネツィア・審問所",
+   "analog_note": "stands for the procedure of the Holy Office, shown neutrally; no caricature of any church or faith",
+   "fictional": true
+  },
+  "anselmo": {
+   "name": "アンセルモ",
+   "role": "修道院の食堂係。壁に絵を頼んだ側",
+   "setting": "ヴェネツィア・修道院",
+   "analog_note": "stands for the patron who commissioned the painting",
+   "fictional": true
+  },
+  "luna6": {
+   "name": "ルナ6",
+   "role": "語り(報告を読み上げ、台帳の状態を告げる)",
+   "setting": "語り",
+   "analog_note": "the narrator",
+   "fictional": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "library_dispute",
+   "title": "書庫の論争(医学内部の論争)",
+   "claims": [
+    "c_sylvius_vesalius"
+   ],
+   "backdrop": "archive_hall",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】元の師が、弟子の大きな本を攻撃したと伝わります。"
+    },
+    {
+     "who": "piero",
+     "text": "古い書に書かれたことを、若い者が書き換えてよいのか。"
+    },
+    {
+     "who": "teo",
+     "text": "先生、私は、見たものを、そのまま図にしただけです。"
+    },
+    {
+     "who": "piero",
+     "text": "見たものが書と違うなら、それは、見誤りだ。"
+    },
+    {
+     "who": "teo",
+     "text": "では、もう一度、一緒に見ていただけませんか。"
+    },
+    {
+     "who": "bianca",
+     "text": "刷るのは私です。図は、何枚でも、同じに刷れます。"
+    },
+    {
+     "who": "luna6",
+     "text": "師は文で攻め、弟子は書で応じたと、報告されています。"
+    },
+    {
+     "who": "luna6",
+     "text": "正しさは権威ではなく、開いて確かめた出どころで決めます。"
+    }
+   ]
+  },
+  {
+   "id": "refectory_tribunal",
+   "title": "食堂の審問(絵が非難される側だった例)",
+   "claims": [
+    "c_veronese_inquisition",
+    "c_titian_critique_gap"
+   ],
+   "backdrop": "workshop_court",
+   "lines": [
+    {
+     "who": "luna6",
+     "text": "【報告あり・未確認】1573年、審問所が、食堂の大きな絵を問いました。"
+    },
+    {
+     "who": "gaspare",
+     "text": "この絵に、なぜ犬や道化や兵士が、描かれているのですか。"
+    },
+    {
+     "who": "filippo",
+     "text": "宴の場には、人が多いものです。飾りとして、加えました。"
+    },
+    {
+     "who": "gaspare",
+     "text": "聖なる場面に、ふさわしいでしょうか。"
+    },
+    {
+     "who": "filippo",
+     "text": "絵には、ある程度の自由が、許されると考えます。"
+    },
+    {
+     "who": "anselmo",
+     "text": "食堂の壁が、空のままでは、困るのです。"
+    },
+    {
+     "who": "orso",
+     "text": "絵は、見る人の目を借りて、完成するものだ。"
+    },
+    {
+     "who": "luna6",
+     "text": "題名が変わり、絵は残ったと報告されます(資料により異なる)。"
+    },
+    {
+     "who": "luna6",
+     "text": "名前が変わると、誰が何を問えるかが、変わります。"
+    }
+   ]
+  }
+ ],
+ "layers": {
+  "A_concealment_under_scrutiny": {
+   "label": "検閲の下で、問いを抱えたまま絵を守る(題名・飾り・言い換え)",
+   "fits": [
+    "refectory_tribunal",
+    "klimt_faculty_paintings"
+   ],
+   "ledger": [
+    "C11",
+    "C13"
+   ],
+   "order": 1
+  },
+  "B_serial_print_and_mass_culture": {
+   "label": "刷りと反復で、図が大量に広がる(札・木版・ポップアート)",
+   "fits": [
+    "library_dispute"
+   ],
+   "ledger": [
+    "C1",
+    "C9",
+    "C10",
+    "C15"
+   ],
+   "order": 2
+  },
+  "C_provenance_after_the_artist": {
+   "label": "画家の死後に、持ち主と出どころが問われる(押収と返還)",
+   "fits": [
+    "ketsu"
+   ],
+   "ledger": [
+    "C14"
+   ],
+   "order": 3
+  }
+ },
+ "layer_note": "Corrections the layers rest on: Klimt died in 1918, so his workshop did not endure Nazi oppression; the Nazi-era seizures of Klimt paintings from Jewish collectors came later and belong to layer C (provenance). The owner's idea that satire was hidden in erotic imagery is not supported by anything found (unverified).",
+ "decision": {
+  "first": "A_concealment_under_scrutiny",
+  "then": [
+   "B_serial_print_and_mass_culture",
+   "C_provenance_after_the_artist"
+  ],
+  "why": [
+   "today's scene (the tribunal) is exactly layer A",
+   "Klimt's 'Medicine' dispute with the University is the closest medicine-versus-art case in his own time (C13)",
+   "layer B links the 1441 printed-card decree, the Fabrica woodblocks and the 1521 pamphlet, so it fits the next chapter on the workshop chain",
+   "layer C turns the Nazi-era Klimt history into the paper's provenance theme"
+  ],
+  "status": "proposal; the owner decides"
+ }
+}

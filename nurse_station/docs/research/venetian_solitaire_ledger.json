@@ -138,6 +138,62 @@
    "kind": "search-summary",
    "opened": false,
    "note": "summaries only: portraits of Aretino by Titian, and no source describing a Titian painting used as an attack on a group or institution"
+  },
+  {
+   "id": "S18",
+   "title": "The Medicine by Gustav Klimt (Medical University of Vienna)",
+   "url": "https://www.meduniwien.ac.at/web/en/kunst-an-der-meduni-wien/the-medicine-by-gustav-klimt/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the painting was destroyed during the Nazi era (the university's statement)."
+  },
+  {
+   "id": "S19",
+   "title": "Klimt Lost (Google Arts & Culture)",
+   "url": "https://artsandculture.google.com/story/klimt-lost/TgWhKflN48gYLA",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the three faculty paintings are 'certainly considered to be burned'; some researchers doubt how many Klimts burned at Immendorf."
+  },
+  {
+   "id": "S20",
+   "title": "Klimt University of Vienna Ceiling Paintings (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Klimt_University_of_Vienna_Ceiling_Paintings",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: professors' petition against Philosophy (1900); harsh reviews of Medicine (1901); the belief that all three burned in May 1945 is described as unverified."
+  },
+  {
+   "id": "S21",
+   "title": "Warhol / Basquiat Paintings (National Galleries of Scotland record)",
+   "url": "https://www.nationalgalleries.org/es/art-and-artists/93335",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: dates the collaboration to 1984 (other sources say 1983)."
+  },
+  {
+   "id": "S22",
+   "title": "Basquiat and Warhol collaboration (artnet news)",
+   "url": "https://news.artnet.com/art-world/basquiat-warhol-collaboration-fondation-louis-vuitton-2281910",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: about 160 joint paintings, 1983-85; the 1985 Shafrazi show was largely badly reviewed."
+  },
+  {
+   "id": "S23",
+   "title": "Austria must return five Nazi-looted Klimt paintings (The Art Newspaper, 2006)",
+   "url": "https://www.theartnewspaper.com/2006/02/01/austria-must-return-five-nazi-looted-klimt-paintings-to-the-heirs-of-the-jewish-collector-ferdinand-bloch-bauer",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: arbitration returned five Klimt paintings to the heirs of Ferdinand Bloch-Bauer."
+  },
+  {
+   "id": "S24",
+   "title": "Case note: six Klimt paintings, Maria Altmann and Austria (University of Geneva ADR)",
+   "url": "https://plone.unige.ch/art-adr/cases-affaires/6-klimt-paintings-2013-maria-altmann-and-austria",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: after 1938 the Bloch-Bauer estate was pursued and paintings changed hands; the Lederer collection was also Aryanized."
   }
  ],
  "claims": [
@@ -279,7 +335,44 @@
     "S17"
    ],
    "caveat": "one round of searching, not proof of absence"
+  },
+  {
+   "id": "C13",
+   "scope": "GENERAL",
+   "stageClaim": "c_klimt_medicine_controversy",
+   "text": "Klimt's University of Vienna ceiling paintings drew opposition: professors petitioned against Philosophy (1900) and Medicine (1901) got especially harsh reviews; the university did not install them; they went to Schloss Immendorf in 1943 and are believed to have burned in May 1945 (how certain that is, is disputed).",
+   "status": "reported",
+   "sources": [
+    "S18",
+    "S19",
+    "S20"
+   ],
+   "caveat": "unopened; the 1900/1901 dates come from summaries that differ slightly; the destruction is reported as 'certainly considered' by one source and 'unverified' by another"
+  },
+  {
+   "id": "C14",
+   "scope": "GENERAL",
+   "stageClaim": "c_klimt_after_his_death",
+   "text": "The Nazi-era seizure of Klimt paintings from Jewish collectors (the Bloch-Bauer and Lederer collections, after 1938) happened AFTER Klimt's death (he died in 1918: general knowledge, not in the sources seen); restitution followed decades later (five paintings returned in 2006).",
+   "status": "reported",
+   "sources": [
+    "S23",
+    "S24"
+   ],
+   "caveat": "unopened; Klimt's death date was not in the results, so it rests on general knowledge; his workshop did not 'endure Nazi oppression'"
+  },
+  {
+   "id": "C15",
+   "scope": "GENERAL",
+   "stageClaim": "c_basquiat_warhol",
+   "text": "Basquiat and Warhol made about 160 joint paintings around 1983-85; a 1985 New York show was largely badly reviewed and the two drifted apart; Basquiat could not have been at Klimt's workshop (Klimt died in 1918).",
+   "status": "reported",
+   "sources": [
+    "S21",
+    "S22"
+   ],
+   "caveat": "unopened; the start year differs between sources (1983 or 1984); totals differ"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified."
 }

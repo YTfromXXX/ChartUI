@@ -990,6 +990,21 @@ export const STAGE = {
    "text": "No source found of a Titian painting used as an attack; a recorded gap.",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_klimt_medicine_controversy": {
+   "text": "Klimt's Faculty paintings (Philosophy, Medicine) and the University of Vienna: opposition, non-installation, later loss.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_klimt_after_his_death": {
+   "text": "Nazi-era seizures of Klimt paintings from Jewish collectors happened after Klimt's death; restitution followed.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_basquiat_warhol": {
+   "text": "The Basquiat-Warhol collaboration (c. 1983-85) and its 1985 reception; no overlap with Klimt.",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {
