@@ -1490,6 +1490,26 @@ export const STAGE = {
    "text": "The owner's link names a Japanese e-book by Elif Shafak (reported).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_gorinto": {
+   "text": "A gorinto (five-ring tower) stacks a square, a sphere, a roofed, a hemispherical and a jewel-shaped stone to s…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_grave_visits": {
+   "text": "In Japan a grave visit commonly means sweeping, washing off dirt and moss, offering water and flowers, incense…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_tomb_forms": {
+   "text": "Reference sites list many tomb forms: earth mounds (tumuli), Egyptian pyramids that grew out of mastabas as ro…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_tomb_gap": {
+   "text": "No source found for the history of headstones, or for round Roman mausolea specifically, or for sect-by-sect d…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

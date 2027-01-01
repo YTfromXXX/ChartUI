@@ -1330,6 +1330,62 @@
    "kind": "secondary",
    "opened": false,
    "note": "not opened; title and author are read only from the owner's link text"
+  },
+  {
+   "id": "S167",
+   "title": "JAANUS: gorinto (five-ring tower)",
+   "url": "https://projects.mcah.columbia.edu/jaanus/record/gorintō",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S168",
+   "title": "Wakayama Prefecture: one-stone gorinto at Okunoin",
+   "url": "https://www.pref.wakayama.lg.jp/prefg/000200/nagomi/w52/04_05/index.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S169",
+   "title": "MLIT multilingual database: gorinto pagoda",
+   "url": "https://www.mlit.go.jp/tagengo-db/en/R2-01478.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S170",
+   "title": "All About: choosing graves and gravestones (Japan)",
+   "url": "https://allabout.co.jp/gm/gc/71876/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S171",
+   "title": "Matcha: grave visit manners (Japan)",
+   "url": "https://matcha-jp.com/jp/482",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S172",
+   "title": "World History Encyclopedia: tomb",
+   "url": "https://www.worldhistory.org/tomb/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S173",
+   "title": "Wikipedia: tomb",
+   "url": "https://en.wikipedia.org/wiki/Tomb",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Only the search summary was seen."
   }
  ],
  "claims": [
@@ -2453,6 +2509,54 @@
     "S166"
    ],
    "caveat": "title and author read from the link text only; the page was not opened; whether this is the work the owner half-remembers is not known; nothing of its text is quoted and the original play is not based on it"
+  },
+  {
+   "id": "C95",
+   "scope": "GENERAL",
+   "stageClaim": "c_gorinto",
+   "text": "A gorinto (five-ring tower) stacks a square, a sphere, a roofed, a hemispherical and a jewel-shaped stone to stand for earth, water, fire, wind and space; small ones are used as grave markers and memorial towers, and the form varies by period and region.",
+   "status": "reported",
+   "sources": [
+    "S167",
+    "S168",
+    "S169"
+   ],
+   "caveat": "unopened; details of meaning differ by sect and region"
+  },
+  {
+   "id": "C96",
+   "scope": "GENERAL",
+   "stageClaim": "c_grave_visits",
+   "text": "In Japan a grave visit commonly means sweeping, washing off dirt and moss, offering water and flowers, incense and a crouching prayer; explainers say there are few strict rules, customs differ by region and sect, and offerings and flowers are often taken home afterwards.",
+   "status": "reported",
+   "sources": [
+    "S170",
+    "S171"
+   ],
+   "caveat": "unopened; sect-specific differences were not found"
+  },
+  {
+   "id": "C97",
+   "scope": "GENERAL",
+   "stageClaim": "c_tomb_forms",
+   "text": "Reference sites list many tomb forms: earth mounds (tumuli), Egyptian pyramids that grew out of mastabas as royal tombs, mausolea (named after the tomb of Mausolus), rock-cut tombs, and very large Japanese keyhole-shaped mounds.",
+   "status": "reported",
+   "sources": [
+    "S172",
+    "S173"
+   ],
+   "caveat": "unopened; a general reference sample, not a history of every form"
+  },
+  {
+   "id": "C98",
+   "scope": "GENERAL",
+   "stageClaim": "c_tomb_gap",
+   "text": "No source found for the history of headstones, or for round Roman mausolea specifically, or for sect-by-sect differences in grave-visit manners.",
+   "status": "search-gap",
+   "sources": [
+    "S172"
+   ],
+   "caveat": "one round of searching, not a proof of absence"
   }
  ],
  "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention. Added (later still): the owner's four viewing titles (The Big Short, Funny Games U.S., Boogie Nights, and the novel Neuromancer) as titles and content notes only."

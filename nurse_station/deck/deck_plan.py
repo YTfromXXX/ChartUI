@@ -8,7 +8,7 @@ INPUT_TYPES = ("click", "reflect", "choice", "board_click", "memo")
 PRESSURE = ("今すぐ", "限定", "みんな", "選ばないと", "後悔", "他の人", "残りわずか", "残り時間", "見逃", "急い", "ここだけ", "最後のチャンス")
 REAL = ("ティツィアーノ", "クリムト", "ウォーホル", "ヴェサリウス", "ハンター", "ベッリーニ", "ヴェロネーゼ", "バスキア", "華岡青洲")
 FILM = ("ポケモン", "サトシ", "ピカチュウ", "ラティ")
-BACKDROPS = ("canal_morning", "workshop_court", "archive_hall", "lagoon_night", "card_table", "red_port")
+BACKDROPS = ("canal_morning", "workshop_court", "archive_hall", "lagoon_night", "card_table", "red_port", "graveyard_cedar")
 
 
 class DeckError(ValueError):
@@ -153,37 +153,62 @@ def _check_ch8(p):
         raise DeckError("chapter 8 opens with its title card and closes with a rest card")
     if [i["n"] for i in ch if i.get("rest_offer")] != [180, 190, 200]:
         raise DeckError("rest offers at 180, 190 and 200")
-    if {i["speaker"] for i in ch} != {"none", "luna6", "blue", "red", "purple"}:
-        raise DeckError("chapter 8 has Luna-6, blue, red and purple")
-    blue = [i["n"] for i in ch if i["speaker"] == "blue"]
-    red = [i["n"] for i in ch if i["speaker"] == "red"]
-    purple = [i["n"] for i in ch if i["speaker"] == "purple"]
-    if len(blue) < 5 or len(red) < 4 or len(purple) < 4 or len(blue) <= max(len(red), len(purple)):
+    if {i["speaker"] for i in ch} != {"none", "luna6", "blue", "red", "purple", "obaa", "mago", "haha"}:
+        raise DeckError("chapter 8 has Luna-6, blue, red, purple and the family")
+    spk = lambda who: [i["n"] for i in ch if i["speaker"] == who]
+    if spk("blue") != [178, 179, 195, 199] or spk("red") != [193, 194] or spk("purple") != [197, 198] or len(spk("blue")) <= max(len(spk("red")), len(spk("purple"))):
         raise DeckError("blue's own problem has the most lines; red and purple are supporting")
-    if blue[:2] != [178, 179] or blue[-2:] != [196, 197] or max(blue[:2]) > min(red) or min(blue[-2:]) < max(purple) or not (max(red) < [n for n in blue if n not in (178, 179, 196, 197)][0] < min(purple)):
-        raise DeckError("blue's problem opens the chapter and is answered after both supporting stories")
+    # the voice choice: one, with rest, none preselected, equal options; the variants come from the narrator positions design
+    v = by[177]["input"]
+    if v["type"] != "choice" or [o["id"] for o in v["options"]] != ["older_voice", "younger_voice", "rest"] or "preselected" in v or "選ばなくても" not in by[177]["text"]:
+        raise DeckError("one voice choice: older, younger or rest, none preselected, and the story goes on without a choice")
+    np_ = json.loads((HERE.parent / "play/narrator_positions.json").read_text(encoding="utf-8"))
+    voices = {x["id"]: x["line"] for x in np_["narration_settings"]["voices"]}
+    if by[178]["voice_variants"] != {"older_voice": voices["older_voice"], "younger_voice": voices["younger_voice"]} or "まだ一枚も刻めていません" not in by[178]["text"]:
+        raise DeckError("the voice variants of blue's line are those of the narrator positions design")
+    # graves of many countries and eras, then the family, water first, then the flowers
+    if by[181]["image"] != "grave_forms" or by[184]["image"] != "cedar_graves" or any(by[n]["backdrop"] != "graveyard_cedar" for n in range(184, 192)):
+        raise DeckError("grave forms first, then the family in the cedar graveyard")
+    for n in (181, 182, 183):
+        if "報告あり・未確認" not in by[n]["text"] or not by[n].get("claims"):
+            raise DeckError("click %d: a grave form is a reported claim, unverified" % n)
+    if "優劣はありません" not in by[183]["text"] or "優劣はつけない" not in by[181]["note"]:
+        raise DeckError("no form of grave is ranked above another")
+    if not (by[184]["speaker"] == "luna6" and "お水" in by[184]["text"] and "(創作)" in by[184]["text"] and by[185]["speaker"] == "obaa" and "お水" in by[185]["text"] and "お水" in by[188]["text"]):
+        raise DeckError("the family goes first to give water, and the scene is labelled fiction")
+    fam = {i["speaker"] for i in ch if 185 <= i["n"] <= 188}
+    if fam != {"obaa", "mago", "haha"}:
+        raise DeckError("the family has a grandmother, a grandchild and a mother")
+    # the flower choices: two, each with rest, equal options, none preselected, after the water
+    fl = [i for i in ch if i["input"]["type"] == "choice" and i["n"] != 177]
+    if [i["n"] for i in fl] != [189, 190] or [[o["id"] for o in i["input"]["options"]] for i in fl] != [["white", "yellow", "rest"], ["single", "bunch", "rest"]] or any("preselected" in i["input"] for i in fl) or min(i["n"] for i in fl) <= 188:
+        raise DeckError("two flower choices after the water, each with rest and nothing preselected")
+    # claims resolve in the ledger and none is verified
+    ledger = json.loads((HERE.parent / "docs/research/venetian_solitaire_ledger.json").read_text(encoding="utf-8"))
+    stage = json.loads((HERE.parent / "play/paper_stage.json").read_text(encoding="utf-8"))
+    by_claim = {c["stageClaim"]: c for c in ledger["claims"] if c.get("stageClaim")}
+    for i in ch:
+        for c in i.get("claims", []):
+            if c not in by_claim or c not in stage["claims"] or by_claim[c]["status"] == "verified":
+                raise DeckError("click %d: a claim that exists in the ledger and the stage, unverified" % i["n"])
+    # the mails: the mail, then 'behind the scenes', then their own words; blank address, no command
     mails = [i for i in ch if i.get("mail")]
-    if [(m["n"], m["mail"]["from"]) for m in mails] != [(181, "red"), (189, "purple")]:
+    if [(m["n"], m["mail"]["from"]) for m in mails] != [(192, "red"), (196, "purple")]:
         raise DeckError("two mail cards, red first and purple second")
     for m in mails:
-        if m["mail"]["stored"] is not False or not (m["mail"]["to_slot"].startswith("{") and m["mail"]["to_slot"].endswith("}")):
+        if m["speaker"] != "luna6" or m["mail"]["stored"] is not False or not (m["mail"]["to_slot"].startswith("{") and m["mail"]["to_slot"].endswith("}")):
             raise DeckError("a mail card has an empty slot for the address and stores nothing")
-    # storytelling order for each supporting gem: the mail, then the 'behind the scenes' line, then their own words
-    for first, mail_n, behind_n, who in ((182, 181, 184, "red"), (189, 189, 192, "purple")):
-        own = [i["n"] for i in ch if i["speaker"] == who]
-        if not (mail_n < behind_n < min(x for x in own if x > behind_n)) or "裏側" not in by[behind_n]["text"] or by[behind_n]["speaker"] != "luna6":
-            raise DeckError("%s: the mail first, then the behind-the-scenes line, then her own words" % who)
-    if "表向き" not in by[183]["text"] or "表向き" not in by[191]["text"]:
-        raise DeckError("each supporting gem first gives the outward side of the mail")
-    if by[182]["text"].find("空欄") < 0 or "便りは命令を運ばない" not in by[182]["note"] or "催促: 0回" not in by[181]["note"]:
-        raise DeckError("the mails leave the address blank, carry no command and show the reminder count")
-    if by[198]["input"]["type"] != "choice" or [o["id"] for o in by[198]["input"]["options"]] != ["report", "blank", "rest"] or by[199]["input"]["type"] != "memo":
-        raise DeckError("a three-way choice with rest and an optional memo")
+        if "宛先は空欄" not in m["text"] or "表向き" not in m["text"] or "裏側" not in m["text"] or "便りは命令を運ばない" not in m["note"]:
+            raise DeckError("the mails leave the address blank, give the outward side, then the behind-the-scenes, and carry no command")
+    if "催促: 0回" not in by[192]["note"]:
+        raise DeckError("the reminder count is shown on the first mail")
+    if by[199]["input"]["type"] != "memo" or "書かなくてもよい" not in by[199]["input"]["what"]:
+        raise DeckError("an optional memo at the end")
     blob = " ".join((i["text"] or "") + (i.get("note") or "") for i in ch)
-    for w in ("復讐", "憎", "許さない", "責め", "つけ回", "見張", "診断", "病気", "@", "icloud", "mail.com", "mail.online"):
+    for w in ("復讐", "憎", "許さない", "責め", "つけ回", "見張", "診断", "病気", "@", "icloud", "mail.com", "mail.online", "伊達", "新明和", "政宗"):
         if w in blob:
             raise DeckError("chapter 8: banned wording: " + w)
-    if "蛇のまま" not in by[197]["text"] or "報告" not in by[197]["text"] or "まだ一枚も刻めていません" not in by[178]["text"]:
+    if "蛇のまま" not in by[199]["text"] or "報告" not in by[199]["text"] or "まだ一枚も刻めていません" not in by[178]["text"]:
         raise DeckError("blue's problem is the empty wall and the honest 'reported' card")
 
 

@@ -29,7 +29,10 @@
   "nurse_sg": "ナース SUPERGENESIS-xlv(架空・ナースステーションの看護師長)",
   "green": "翠(gemGreen)",
   "yellow": "黄(gemYellow)",
-  "purple": "紫(gemPurple)"
+  "purple": "紫(gemPurple)",
+  "obaa": "おばあさん(架空・家族)",
+  "mago": "孫(架空・家族)",
+  "haha": "母(架空・家族)"
  },
  "input_types": {
   "click": "クリックのみ",
@@ -254,6 +257,14 @@
   "ch8_end": {
    "source": "code_drawn",
    "description": "休憩所の札(赤・青・紫の札が並ぶ。デッキの終わり)"
+  },
+  "grave_forms": {
+   "source": "code_drawn",
+   "description": "各国のお墓のかたちの影を並べた札(五つの石の塔、四角錐、円い建物、立つ石)。文字なし"
+  },
+  "cedar_graves": {
+   "source": "code_drawn",
+   "description": "杉の道と、苔むした石の柱と塔の影(人物なし、文字なし)。どの実在の場所の写真も使わない"
   }
  },
  "mini_games": {
@@ -2834,15 +2845,29 @@
   },
   {
    "n": 177,
-   "kind": "narration",
+   "kind": "input",
    "speaker": "luna6",
-   "text": "第8章です。今夜は、札を並べて、終わりにします。",
+   "text": "第8章です。碧の語りの声を選べます。選ばなくても、進みます。",
    "backdrop": "card_table",
    "input": {
-    "type": "click",
-    "what": "クリックで次へ"
+    "type": "choice",
+    "what": "碧の語りの声",
+    "options": [
+     {
+      "id": "older_voice",
+      "label": "年上の声"
+     },
+     {
+      "id": "younger_voice",
+      "label": "年下の声"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
    },
-   "note": "卓に、三色の札の影が並ぶ"
+   "note": "3つの札。選ばなければ、年齢を決めない声で進む(play/narrator_positions.json)"
   },
   {
    "n": 178,
@@ -2854,7 +2879,11 @@
     "type": "click",
     "what": "クリックで次へ"
    },
-   "note": "水色の灯りの下の、空の壁"
+   "note": "水色の灯りの下の、空の壁。声は、選んだものに差し替える",
+   "voice_variants": {
+    "older_voice": "確かめてから、と決めて、気づけば壁は空のままです。",
+    "younger_voice": "確かめるまで、って決めたら、壁がまだ空っぽで。"
+   }
   },
   {
    "n": 179,
@@ -2872,7 +2901,7 @@
    "n": 180,
    "kind": "input",
    "speaker": "luna6",
-   "text": "ここで、少し休みましょう。続きは、二通の便りの話です。",
+   "text": "ここで、少し休みましょう。続きは、お墓の場所の話です。",
    "backdrop": "card_table",
    "input": {
     "type": "reflect",
@@ -2883,15 +2912,193 @@
   },
   {
    "n": 181,
-   "kind": "image_only",
-   "speaker": "none",
-   "text": null,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "歴代各国のお墓のかたちを、札に並べます(報告あり・未確認)。",
    "backdrop": "card_table",
    "input": {
     "type": "click",
     "what": "クリックで次へ"
    },
-   "note": "宛先の空欄のある封筒の札。末尾に「催促: 0回 (上限3回)」の行。宛先は描かない",
+   "note": "四つの影の札が、卓に並ぶ。どの形にも優劣はつけない",
+   "image": "grave_forms",
+   "claims": [
+    "c_tomb_forms"
+   ]
+  },
+  {
+   "n": 182,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "五輪塔(日本)は、地・水・火・風・空を表すと、報告あり・未確認。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "五つの石を積んだ塔の影。形は時代や地域で変わる",
+   "claims": [
+    "c_gorinto"
+   ]
+  },
+  {
+   "n": 183,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "ピラミッドも霊廟も石の墓碑も、ある。優劣はありません(報告あり・未確認)。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "四角錐、円い建物、立つ石の影が並ぶ",
+   "claims": [
+    "c_tomb_forms"
+   ]
+  },
+  {
+   "n": 184,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "杉の道の、苔むした石の林。家族が、最初にお水を汲みに行きます。(創作)",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "人物は影だけ。水桶とひしゃく",
+   "image": "cedar_graves"
+  },
+  {
+   "n": 185,
+   "kind": "narration",
+   "speaker": "obaa",
+   "text": "まず、お水から。石にも、のどが渇く日があるかもしれないね。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "おばあさんが、水桶を持つ",
+   "claims": [
+    "c_grave_visits"
+   ]
+  },
+  {
+   "n": 186,
+   "kind": "narration",
+   "speaker": "mago",
+   "text": "お水を、かけていい? 苔を傷つけないように、そっとね。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "孫が、ひしゃくを受け取る"
+  },
+  {
+   "n": 187,
+   "kind": "narration",
+   "speaker": "haha",
+   "text": "ええ、ゆっくり少しずつ。しゃがんで、目の高さを合わせて。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "母が、しゃがんで見守る"
+  },
+  {
+   "n": 188,
+   "kind": "narration",
+   "speaker": "obaa",
+   "text": "お名前を、声に出して呼んで。それから、お水をどうぞ。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "水が、石の上を細く流れる。点滅なし"
+  },
+  {
+   "n": 189,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "お水のあとは、お花です。色を選んでください。休むのも選べます。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "choice",
+    "what": "お花の色",
+    "options": [
+     {
+      "id": "white",
+      "label": "白い花"
+     },
+     {
+      "id": "yellow",
+      "label": "黄色い花"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "note": "三つの札。どれも同じ形"
+  },
+  {
+   "n": 190,
+   "kind": "input",
+   "speaker": "luna6",
+   "text": "つぎに、お花のかたち。選んでください。休んでもかまいません。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "choice",
+    "what": "お花のかたち",
+    "options": [
+     {
+      "id": "single",
+      "label": "一輪"
+     },
+     {
+      "id": "bunch",
+      "label": "小さな束"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "note": "三つの札。どれも同じ形",
+   "rest_offer": true
+  },
+  {
+   "n": 191,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "お花は、お参りのあと持ち帰ることもある、と報告あり。便りを開きます。",
+   "backdrop": "graveyard_cedar",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "花が、石の前にそっと置かれる",
+   "claims": [
+    "c_grave_visits"
+   ]
+  },
+  {
+   "n": 192,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "紅の便りです。宛先は空欄。表向きはファブリカの話。裏側は、紅が話します。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "note": "宛先の空欄のある封筒の札。末尾に「催促: 0回 (上限3回)」の行。便りは命令を運ばない",
    "image": "mail_card",
    "mail": {
     "from": "red",
@@ -2900,44 +3107,7 @@
    }
   },
   {
-   "n": 182,
-   "kind": "narration",
-   "speaker": "luna6",
-   "text": "紅からの便りが届きました。宛先は空欄のまま、読みます。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "便りは命令を運ばない。読むだけ"
-  },
-  {
-   "n": 183,
-   "kind": "narration",
-   "speaker": "red",
-   "text": "便りには、ファブリカの話を書いた。表向きは、それだけ。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "便りの文面の影(文字なし)"
-  },
-  {
-   "n": 184,
-   "kind": "narration",
-   "speaker": "luna6",
-   "text": "ここから先は、便りの裏側。紅が、自分で話します。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "札が裏返り、裏側が見える",
-   "animation": "card_flip_question"
-  },
-  {
-   "n": 185,
+   "n": 193,
    "kind": "narration",
    "speaker": "red",
    "text": "本当は、返信を三回書き直したの。碧のことが、気になって。",
@@ -2949,19 +3119,7 @@
    "note": "書き直した札が三枚重なる"
   },
   {
-   "n": 186,
-   "kind": "narration",
-   "speaker": "red",
-   "text": "碧は青くて、冷たく見えた。怖かったのは、私の熱のほう。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "赤い札と青い札が、少し離れて置かれる"
-  },
-  {
-   "n": 187,
+   "n": 194,
    "kind": "narration",
    "speaker": "red",
    "text": "熱を名前で呼んで、札に置けた。碧にも、空白の札を置いていい。",
@@ -2973,7 +3131,7 @@
    "note": "赤い札が、空白の札の隣に置かれる"
   },
   {
-   "n": 188,
+   "n": 195,
    "kind": "narration",
    "speaker": "blue",
    "text": "空白の札。それなら、私にも、置けるかもしれません。",
@@ -2985,16 +3143,17 @@
    "note": "青い札が、空白の札に、そっと触れる"
   },
   {
-   "n": 189,
+   "n": 196,
    "kind": "narration",
    "speaker": "luna6",
-   "text": "次は、紫からの便り。こちらも、宛先は空欄です。",
+   "text": "紫の便りです。宛先は空欄。表向きは暦の話。裏側は、紫が話します。",
    "backdrop": "card_table",
    "input": {
     "type": "click",
     "what": "クリックで次へ"
    },
-   "note": "宛先の空欄のある封筒の札",
+   "note": "宛先の空欄のある封筒の札。便りは命令を運ばない",
+   "image": "mail_card",
    "mail": {
     "from": "purple",
     "to_slot": "{CURE_API_MAIL_COM}",
@@ -3002,48 +3161,10 @@
    }
   },
   {
-   "n": 190,
-   "kind": "input",
-   "speaker": "luna6",
-   "text": "少し休んでから、紫の話を聞きましょう。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "reflect",
-    "what": "考えるだけ(入力も保存もしない)"
-   },
-   "note": "休む案内を出す。考えるだけ",
-   "rest_offer": true
-  },
-  {
-   "n": 191,
+   "n": 197,
    "kind": "narration",
    "speaker": "purple",
-   "text": "紫です。暦と祝日の便りを書きました。表向きは、それだけ。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "暦の札が、国ごとに並ぶ"
-  },
-  {
-   "n": 192,
-   "kind": "narration",
-   "speaker": "luna6",
-   "text": "ここから先は、裏側。紫が、自分で話します。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "札が裏返り、裏側が見える",
-   "animation": "card_flip_question"
-  },
-  {
-   "n": 193,
-   "kind": "narration",
-   "speaker": "purple",
-   "text": "待ちすぎて、約束に遅れた日があります。碧との約束でした。",
+   "text": "待ちすぎて、約束に遅れました。碧の壁が空だと知って、急かさずに。",
    "backdrop": "card_table",
    "input": {
     "type": "click",
@@ -3052,19 +3173,7 @@
    "note": "藤色の札が、卓の端で止まる"
   },
   {
-   "n": 194,
-   "kind": "narration",
-   "speaker": "purple",
-   "text": "碧の壁が空いていると、知っていた。急かさないと、決めていた。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "藤色の札と、空の壁"
-  },
-  {
-   "n": 195,
+   "n": 198,
    "kind": "narration",
    "speaker": "purple",
    "text": "急かさないことと、見ているだけなのは、違うと気づきました。",
@@ -3076,67 +3185,17 @@
    "note": "藤色の札が、青い札に少し寄る"
   },
   {
-   "n": 196,
-   "kind": "narration",
-   "speaker": "blue",
-   "text": "二通の便りを、読みました。私はまだ、壁に刻めません。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "青い札が、赤と紫の札を見る"
-  },
-  {
-   "n": 197,
-   "kind": "narration",
-   "speaker": "blue",
-   "text": "でも、「報告」の札なら置ける。確かめた日まで、蛇のままで。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "click",
-    "what": "クリックで次へ"
-   },
-   "note": "「報告」の札が、壁の前に一枚置かれる",
-   "image": "blank_card"
-  },
-  {
-   "n": 198,
-   "kind": "input",
-   "speaker": "luna6",
-   "text": "いま、札に置くものを選んでください。休むのも、選べます。",
-   "backdrop": "card_table",
-   "input": {
-    "type": "choice",
-    "what": "いま、札に置くもの",
-    "options": [
-     {
-      "id": "report",
-      "label": "「報告」の札"
-     },
-     {
-      "id": "blank",
-      "label": "空白の札"
-     },
-     {
-      "id": "rest",
-      "label": "休む"
-     }
-    ]
-   },
-   "note": "三つの札が卓に並ぶ。どれも同じ形"
-  },
-  {
    "n": 199,
    "kind": "input",
-   "speaker": "luna6",
-   "text": "最後に、置きたい言葉があれば、短く。書かなくても構いません。",
+   "speaker": "blue",
+   "text": "急かされなかったから、迷えた。「報告」の札なら置けます。蛇のままで。",
    "backdrop": "card_table",
    "input": {
     "type": "memo",
     "what": "短いメモ(200字以内・この画面の中だけ・個人情報不可)。書かなくてもよい"
    },
-   "note": "赤、青、紫の札が、卓に並ぶ。紫の空"
+   "note": "「報告」の札が、壁の前に一枚置かれる",
+   "image": "blank_card"
   },
   {
    "n": 200,
