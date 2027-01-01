@@ -14,7 +14,7 @@ PLAN = dp.load()
 
 def test_plan_is_200_clicks_in_8_chapters_with_chapter_1_written_out():
     assert dp.check(PLAN) is True and sum(s["clicks"] for s in PLAN["sections"]) == 200 and len(PLAN["chapter1"]) == 25
-    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 3 + ["outline"] * 5 and PLAN["deck"]["slide_per_click"] is True
+    assert [s["detail"] for s in PLAN["sections"]] == ["detailed"] * 4 + ["outline"] * 4 and PLAN["deck"]["slide_per_click"] is True
     assert [s["act"] for s in PLAN["sections"]] == ["ki", "ki", "sho", "sho", "ten", "ten", "ketsu", "ketsu"]
 
 
@@ -73,7 +73,9 @@ def test_storyboard_markdown_is_current_and_covers_every_click_and_chapter():
         assert re.search(r"^\| %d \|" % n, md, re.M), n
     for n in range(51, 76):
         assert re.search(r"^\| %d \|" % n, md, re.M), n
-    for ch in range(4, 9):
+    for n in range(76, 101):
+        assert re.search(r"^\| %d \|" % n, md, re.M), n
+    for ch in range(5, 9):
         assert "| ch%d |" % ch in md
     assert "休む案内を出す" in md and "マジックムーブ" in md
 
@@ -150,6 +152,40 @@ def test_chapter_3_is_written_out_with_bellini_as_a_reported_subject_and_fiction
     (lambda p: p["chapter3"][2].update(animation="nope"), "animation must be known"), (lambda p: p["sections"][2].update(detail="outline"), "detailed"),
 ])
 def test_the_checker_rejects_broken_chapter_3(edit, needle):
+    p = copy.deepcopy(PLAN)
+    edit(p)
+    with pytest.raises(dp.DeckError, match=needle):
+        dp.check(p)
+
+
+def test_chapter_4_is_the_long_first_half_conversation_with_four_speaking_cats_and_a_fictional_friar():
+    ch4 = PLAN["chapter4"]
+    assert [i["n"] for i in ch4] == list(range(76, 101)) and ch4[0]["kind"] == "image_only" and [i["n"] for i in ch4 if i.get("rest_offer")] == [80, 90, 100]
+    speakers = [i["speaker"] for i in ch4 if i["kind"] == "narration"]
+    assert {"snow", "leo", "petra", "yona", "rucio", "luna6"} <= set(speakers) and len([s for s in speakers if s != "luna6"]) >= 12
+    assert "創作" in ch4[1]["text"] and all("架空" in PLAN["characters"][c] for c in ("rucio", "snow", "leo", "petra", "yona"))
+    stage = json.loads((NS / "play/paper_stage.json").read_text(encoding="utf-8"))
+    claims = {c for i in ch4 for c in i.get("claims", [])}
+    assert claims <= set(stage["claims"]) and {"c_seneca_astra", "c_seneca_time", "c_mark_relics", "c_aaron_rod", "c_tarot_origin", "c_mark_features", "c_virgil_astra", "c_pacioli"} <= claims
+    assert [i["text"] for i in ch4 if i["n"] == 84] == ["Non est ad astra mollis e terris via."]
+    assert {i["kind"] for i in ch4} == {"narration", "image_only", "animation", "board", "pair_chat"} and ch4[-1]["n"] == 100 and PLAN["deck"]["clicks"] == 200
+
+
+def test_tarot_and_scripture_lines_are_labelled_and_the_cat_choice_is_neutral():
+    ch4 = {i["n"]: i for i in PLAN["chapter4"]}
+    for n in (83, 88, 91, 92, 96, 98):
+        assert ch4[n]["speaker"] == "luna6" and "報告あり・未確認" in ch4[n]["text"]
+    assert "連想" in ch4[97]["text"] and "連想は主張ではありません" in ch4[98]["text"] and "未確認" in ch4[93]["text"]
+    choice = ch4[94]["input"]
+    assert [o["id"] for o in choice["options"]] == ["cat_snow", "cat_leo", "rest"] and "preselected" not in choice and "語りの順番にだけ" in choice["what"]
+
+
+@pytest.mark.parametrize("edit,needle", [
+    (lambda p: p["chapter4"].pop(), "76..100"), (lambda p: p["chapter4"][4].pop("rest_offer"), "rest offer"), (lambda p: p["chapter4"][-1].pop("rest_offer"), "rest offer|closes"),
+    (lambda p: p["chapter4"][3].update(text="ヴェロネーゼが語る"), "outside a reported caption"), (lambda p: p["chapter4"][3].update(text="今すぐ並べないと後悔します"), "pressure"),
+    (lambda p: p["chapter4"][18]["input"]["options"].pop(), "3 equal"), (lambda p: p["sections"][3].update(detail="outline"), "detailed"), (lambda p: p["chapter4"][10].update(animation="nope"), "animation must be known"),
+])
+def test_the_checker_rejects_broken_chapter_4(edit, needle):
     p = copy.deepcopy(PLAN)
     edit(p)
     with pytest.raises(dp.DeckError, match=needle):

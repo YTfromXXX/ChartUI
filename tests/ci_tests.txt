@@ -54,3 +54,4 @@ nurse_station/tests/test_deck_plan.py
 nurse_station/tests/test_venice_scenes.py
 nurse_station/tests/test_insertion_plan.py
 nurse_station/tests/test_cyber_world.py
+nurse_station/tests/test_cat_household.py

@@ -1,0 +1,116 @@
+{
+ "format": "cat-household/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL household for chapter 4: a friar who keeps a ledger (a stand-in for the function of Pacioli, who as a Franciscan friar is presumed to have had no wife or household, so the couple who keep the cats are an invention and do not speak) and four house cats who speak. No real person speaks; no real cat is meant. Ancient authors (Seneca, Virgil) are cited only as short attributed quotations and paraphrases; both are public-domain works.",
+ "humans": {
+  "rucio": {
+   "name": "ルーチョ修道士",
+   "role": "帳面をつける修道士(ルカ・パチョーリの機能の代役)",
+   "fictional": true,
+   "analog_note": "stands for the bookkeeping friar of the 1494 Summa (reported); not a portrait",
+   "speaks": true
+  },
+  "hosts": {
+   "name": "家主の夫妻",
+   "role": "猫を飼う夫妻。登場せず、話さない",
+   "fictional": true,
+   "analog_note": "the owner's invention; they never speak",
+   "speaks": false
+  }
+ },
+ "cats": {
+  "snow": {
+   "name": "スノウ",
+   "coat": "白",
+   "trait": "静かな懐疑家。『どうして分かるの?』と問う",
+   "gem": null,
+   "owner_named": true,
+   "fictional": true,
+   "speaks": true,
+   "links": "Seneca's road to the stars"
+  },
+  "leo": {
+   "name": "レオ",
+   "coat": "金茶のたてがみのような毛",
+   "trait": "大仰で、胸を張る。獅子の象徴を名乗る",
+   "gem": null,
+   "fictional": true,
+   "speaks": true,
+   "links": "Mark's lion, the road to Alexandria"
+  },
+  "petra": {
+   "name": "ペトラ",
+   "coat": "茶トラ",
+   "trait": "貸しと借りを数える帳面係",
+   "gem": null,
+   "fictional": true,
+   "speaks": true,
+   "links": "the ledger; Aaron's rod as a question"
+  },
+  "yona": {
+   "name": "ヨナ",
+   "coat": "黒白",
+   "trait": "箱にもぐり、静かになり、また出てくる",
+   "gem": null,
+   "fictional": true,
+   "speaks": true,
+   "links": "descent and return; time that is ours"
+  }
+ },
+ "plan": {
+  "chapter": "ch4",
+  "position": "first half of the deck (clicks 76-100 of 200)",
+  "reason": "the long conversation comes early, as asked",
+  "seneca": [
+   "c_seneca_astra",
+   "c_seneca_time"
+  ],
+  "virgil": [
+   "c_virgil_astra"
+  ],
+  "mark": [
+   "c_mark_relics",
+   "c_mark_features"
+  ],
+  "aaron": [
+   "c_aaron_rod"
+  ],
+  "tarot": [
+   "c_tarot_origin",
+   "c_hanged_man_name_gap"
+  ]
+ },
+ "tarot_associations": [
+  {
+   "id": "star",
+   "card": "星",
+   "to": "『星々へ』(Ad Astra)。進む札",
+   "kind": "owner_association"
+  },
+  {
+   "id": "hanged",
+   "card": "吊るされた男",
+   "to": "宙づり。待つ札",
+   "kind": "owner_association"
+  },
+  {
+   "id": "wands",
+   "card": "棒(バトン)の札",
+   "to": "芽吹くアロンの杖を連想",
+   "kind": "owner_association"
+  },
+  {
+   "id": "strength",
+   "card": "力",
+   "to": "マルコの獅子を連想",
+   "kind": "owner_association"
+  }
+ ],
+ "guards": [
+  "associations are drawn as images, not claimed as history",
+  "no prediction or advice from any card",
+  "scripture is referred to by book, never quoted",
+  "the relic story is reported, with disputes stated",
+  "the hearsay about Mark's finger is labelled unverified"
+ ]
+}

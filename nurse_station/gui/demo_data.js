@@ -1035,6 +1035,41 @@ export const STAGE = {
    "text": "The Hanged Man's early Italian name was not found; a recorded gap.",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_mark_relics": {
+   "text": "St Mark's relics: Alexandria, Venice (828), the 1968 partial return (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_aaron_rod": {
+   "text": "Aaron's rod: in the Ark per Hebrews, hidden per a rabbinic tradition, no artifact confirmed (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_seneca_astra": {
+   "text": "Seneca's 'no easy road from earth to the stars' (Hercules Furens) (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_virgil_astra": {
+   "text": "Virgil's 'sic itur ad astra' (owner-pasted only).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_seneca_time": {
+   "text": "Seneca's Letter 1: time alone is ours (reported).",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_pacioli": {
+   "text": "Pacioli the friar, the 1494 Summa printed in Venice; the household is fiction.",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_mark_features": {
+   "text": "Mark's traditional features and the absence of an authentic likeness (unresearched).",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

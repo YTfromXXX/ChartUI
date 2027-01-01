@@ -274,6 +274,86 @@
    "kind": "search-summary",
    "opened": false,
    "note": "summaries only: none of the results mentions the nickname 'Il Traditore' or how the Hanged Man was read in the 15th century"
+  },
+  {
+   "id": "S35",
+   "title": "Saint Mark's relics (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Saint_Mark%27s_relics",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Venetian merchants took the relics from Alexandria in 828 (Coptic and popular accounts); a relic was presented to Pope Cyril VI in 1968; sources differ on how much."
+  },
+  {
+   "id": "S36",
+   "title": "Venice returned Mark's bones to the Egyptian church (Christian History Institute)",
+   "url": "https://www.christianhistoryinstitute.org/it-happened-today/6/24",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Cyril VI asked Rome for the relics and Paul VI agreed."
+  },
+  {
+   "id": "S37",
+   "title": "The relics of St Mark (Fitzwilliam Museum)",
+   "url": "https://fitzmuseum.cam.ac.uk/explore-our-collection/highlights/context/stories-and-histories/the-relics-of-st-mark",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S38",
+   "title": "Aaron's rod (encyclopedia article)",
+   "url": "https://en.wikipedia.org/wiki/Aaron%27s_rod",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: Hebrews 9:4 places the rod in the Ark; 1 Kings 8:9 lists only the tablets; a rabbinic tradition says Josiah hid the Ark and its contents until Elijah reveals them."
+  },
+  {
+   "id": "S39",
+   "title": "An Ark of the Covenant mystery (Catholic Answers)",
+   "url": "https://catholic.com/magazine/online-edition/an-ark-of-the-covenant-mystery",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Content not seen."
+  },
+  {
+   "id": "S40",
+   "title": "Seneca the Younger (Wikiquote)",
+   "url": "https://en.wikiquote.org/wiki/Lucius_Annaeus_Seneca",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the line 'non est ad astra mollis e terris via' from Hercules Furens, given as line 437 (another list says 178), spoken by Megara."
+  },
+  {
+   "id": "S41",
+   "title": "Seneca, Epistula 1 (Latin text, York University)",
+   "url": "https://www.yorku.ca/pswarney/Texts/seneca/epistula/epistula-1.htm",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: the letter says everything is outside our control and time alone is ours."
+  },
+  {
+   "id": "S42",
+   "title": "Luca Pacioli (MacTutor biography)",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Pacioli/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed by search; not opened. Summary: a Franciscan friar (c. 1445-1517); Summa printed in Venice in 1494; in Milan he worked with Leonardo; De divina proportione (Venice 1509)."
+  },
+  {
+   "id": "S43",
+   "title": "Owner-pasted text on 'Ad Astra' (Japanese encyclopedia, with the Seneca page link)",
+   "url": "https://ja.wikipedia.org/wiki/ルキウス・アンナエウス・セネカ",
+   "kind": "secondary",
+   "opened": false,
+   "note": "the TEXT was pasted by the owner in chat; the page itself was not opened. It says 'sic itur ad astra' comes from Virgil's Aeneid and that another origin is the Seneca line in Hercules Furens."
+  },
+  {
+   "id": "S44",
+   "title": "No search yet for Mark's traditional features",
+   "url": null,
+   "kind": "search-summary",
+   "opened": false,
+   "note": "placeholder: the 'stub-fingered' tradition and the iconography of the lion are general knowledge, unsearched"
   }
  ],
  "claims": [
@@ -525,7 +605,88 @@
     "S34"
    ],
    "caveat": "one round of searching; treat the nickname as unverified"
+  },
+  {
+   "id": "C22",
+   "scope": "GENERAL",
+   "stageClaim": "c_mark_relics",
+   "text": "By Coptic and popular accounts Venetian merchants took Mark's relics from Alexandria in 828; in 1968 Paul VI gave a relic to Pope Cyril VI for Cairo; how much was returned is disputed (a bone particle or a portion) and the traditions disagree about the head.",
+   "status": "reported",
+   "sources": [
+    "S35",
+    "S36",
+    "S37"
+   ],
+   "caveat": "unopened; the 'hidden in pork' story, known to the owner as an urban legend, appeared only in a result title and is a legend"
+  },
+  {
+   "id": "C23",
+   "scope": "GENERAL",
+   "stageClaim": "c_aaron_rod",
+   "text": "Hebrews 9:4 places Aaron's rod in the Ark; 1 Kings 8:9 lists only the tablets; a rabbinic tradition says Josiah hid the Ark and its contents until Elijah reveals them; no artifact has been confirmed.",
+   "status": "reported",
+   "sources": [
+    "S38",
+    "S39"
+   ],
+   "caveat": "unopened; the rod's whereabouts are unknown, and 'urban legend' versions are not sourced here"
+  },
+  {
+   "id": "C24",
+   "scope": "GENERAL",
+   "stageClaim": "c_seneca_astra",
+   "text": "Seneca's Hercules Furens contains the line 'non est ad astra mollis e terris via' (no easy road from earth to the stars), cited as line 437 (another list gives 178).",
+   "status": "reported",
+   "sources": [
+    "S40",
+    "S43"
+   ],
+   "caveat": "unopened; the line number is inconsistent between sources; the 'per aspera ad astra' paraphrase is a later form"
+  },
+  {
+   "id": "C25",
+   "scope": "GENERAL",
+   "stageClaim": "c_virgil_astra",
+   "text": "Virgil's Aeneid is given as the source of 'sic itur ad astra' (cited as 9.641).",
+   "status": "reported-single-source",
+   "sources": [
+    "S43"
+   ],
+   "caveat": "the owner's pasted text only; a search did not confirm the line or its number"
+  },
+  {
+   "id": "C26",
+   "scope": "GENERAL",
+   "stageClaim": "c_seneca_time",
+   "text": "Seneca's Letter 1 to Lucilius says that time alone is ours.",
+   "status": "reported",
+   "sources": [
+    "S41"
+   ],
+   "caveat": "unopened; a paraphrase of the opening idea, not a quotation"
+  },
+  {
+   "id": "C27",
+   "scope": "GENERAL",
+   "stageClaim": "c_pacioli",
+   "text": "Luca Pacioli was a Franciscan friar; his Summa (with a treatise on double-entry bookkeeping) was printed in Venice in 1494; in Milan he worked with Leonardo; De divina proportione appeared in Venice in 1509. As a friar he is presumed not to have had a wife or household (general knowledge), so the 'couple's house cats' scene is fiction.",
+   "status": "reported",
+   "sources": [
+    "S42"
+   ],
+   "caveat": "unopened; birth year is given as c. 1445 or c. 1447; the household is the owner's invention"
+  },
+  {
+   "id": "C28",
+   "scope": "GENERAL",
+   "stageClaim": "c_mark_features",
+   "text": "No authentic likeness or description of Mark is known; later art shows him with a winged lion; an ancient source is said (general knowledge, unchecked) to call him 'stub-fingered'.",
+   "status": "unverified",
+   "sources": [
+    "S44"
+   ],
+   "caveat": "not researched; the 'stub-fingered' detail must be opened before any use beyond a labelled hearsay line"
   }
  ],
- "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap."
+ "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched)."
 }

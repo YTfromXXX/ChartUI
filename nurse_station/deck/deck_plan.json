@@ -5,7 +5,7 @@
   "ja": "ソリティア・コード 200",
   "en": "SOLITAIRE CODE 200"
  },
- "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) and 3 (the workshop chain) are written out; chapters 4-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
+ "note": "A plan for a 200-click deck (one slide per click) that mixes narration, small board-game moves and a pair-chat (user as driver, Luna-6 as navigator). Chapters 1 (gemBlue's narration), 2 (provenance and the ledger) 3 (the workshop chain) and 4 (the friar and four cats, the long conversation at the midpoint) are written out; chapters 5-8 are outlines only. Fiction: no real person speaks; no film material; no pressure or scarcity wording; no input collects personal data; a stop is always available. The pair-chat reading of 'ペアドライバー' is an assumption to confirm.",
  "deck": {
   "aspect": "16:9",
   "clicks": 200,
@@ -20,7 +20,12 @@
   "none": "(話者なし)",
   "orso": "オルソ親方(架空・工房の親方の代役)",
   "giusto": "ジュスト(架空・刷りの弟子)",
-  "bianca": "ビアンカ(架空・木版の彫り師)"
+  "bianca": "ビアンカ(架空・木版の彫り師)",
+  "rucio": "ルーチョ修道士(架空・帳面の修道士)",
+  "snow": "スノウ(架空の白猫)",
+  "leo": "レオ(架空の獅子風の猫)",
+  "petra": "ペトラ(架空の茶トラ猫)",
+  "yona": "ヨナ(架空の黒白猫)"
  },
  "input_types": {
   "click": "クリックのみ",
@@ -81,6 +86,12 @@
   "lineage_lines": {
    "durationMs": 800,
    "description": "師から弟子へ細い線が枝分かれして伸びる",
+   "reducedMotion": "cut",
+   "flashes": 0
+  },
+  "star_rise": {
+   "durationMs": 800,
+   "description": "星がゆっくり昇る",
    "reducedMotion": "cut",
    "flashes": 0
   }
@@ -145,6 +156,18 @@
   "ch3_end": {
    "source": "code_drawn",
    "description": "休憩所の札"
+  },
+  "ch4_title": {
+   "source": "code_drawn",
+   "description": "章の題だけの札"
+  },
+  "cat_table": {
+   "source": "code_drawn",
+   "description": "札の卓を囲む猫のシルエットと修道士の机"
+  },
+  "ch4_end": {
+   "source": "code_drawn",
+   "description": "休憩所の札(前半の終わり)"
   }
  },
  "mini_games": {
@@ -192,24 +215,9 @@
    "id": "ch4",
    "canal": "play",
    "act": "sho",
-   "title": "札遊び: ソリティアの一局",
+   "title": "札遊び: ソリティアの一局(修道士と四匹の猫)",
    "clicks": 25,
-   "detail": "outline",
-   "planned": {
-    "kinds": [
-     "board",
-     "narration"
-    ],
-    "board": "solitaire_lay: 8本の運河に札を置く一局(点数なし)",
-    "inputs": [
-     "board_click",
-     "click"
-    ],
-    "animations": [
-     "card_deal"
-    ],
-    "image_only": []
-   }
+   "detail": "detailed"
   },
   {
    "id": "ch5",
@@ -1334,6 +1342,344 @@
    "image": "ch3_end",
    "rest_offer": true,
    "note": "休憩所の札"
+  }
+ ],
+ "chapter4": [
+  {
+   "n": 76,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch4_title",
+   "note": "章の題だけの札「第4章 札遊び」"
+  },
+  {
+   "n": 77,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【創作】修道士と四匹の猫の卓です。実在の人物の再現ではありません。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_pacioli"
+   ]
+  },
+  {
+   "n": 78,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "cat_table",
+   "note": "札の卓を囲む四匹の猫のシルエットと、修道士の机。文字なし"
+  },
+  {
+   "n": 79,
+   "kind": "narration",
+   "speaker": "snow",
+   "text": "また、同じ札を並べているのね。ルーチョ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 80,
+   "kind": "narration",
+   "speaker": "rucio",
+   "text": "並べ直すと、見えるものが変わるのだよ、スノウ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 81,
+   "kind": "narration",
+   "speaker": "leo",
+   "text": "我が輩は獅子の猫、レオ。星まで、吠えて行こう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 82,
+   "kind": "narration",
+   "speaker": "snow",
+   "text": "星へ行くのに、近道はないって、セネカが言っていたわ。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 83,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】『狂えるヘルクレス』に、楽な星への道はない、とあります。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_seneca_astra"
+   ]
+  },
+  {
+   "n": 84,
+   "kind": "narration",
+   "speaker": "rucio",
+   "text": "Non est ad astra mollis e terris via.",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_seneca_astra"
+   ]
+  },
+  {
+   "n": 85,
+   "kind": "narration",
+   "speaker": "petra",
+   "text": "楽な道はない、という意味ね。だから、帳面をつけるの。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 86,
+   "kind": "animation",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "animation": "star_rise",
+   "note": "卓の上に、星がゆっくり昇る。点滅なし"
+  },
+  {
+   "n": 87,
+   "kind": "narration",
+   "speaker": "yona",
+   "text": "……箱の中から。時間だけは、私たちのものだって。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 88,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】セネカの手紙1に、時間だけが私たちのもの、とあります。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_seneca_time"
+   ]
+  },
+  {
+   "n": 89,
+   "kind": "board",
+   "speaker": "luna6",
+   "text": "札に、星の一語を置いてみましょう。",
+   "backdrop": "card_table",
+   "input": {
+    "type": "board_click",
+    "what": "見本の札(DEMO)を卓へクリックで置く"
+   },
+   "game": "solitaire_lay",
+   "card": "星へ(Ad Astra・見本・DEMO)",
+   "claims": [
+    "c_virgil_astra"
+   ]
+  },
+  {
+   "n": 90,
+   "kind": "narration",
+   "speaker": "leo",
+   "text": "マルコ様の獅子として言おう。旅は、海の向こうの街から始まった。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "rest_offer": true
+  },
+  {
+   "n": 91,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】伝承では、マルコはアレクサンドリア教会の創設者です。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_mark_relics"
+   ]
+  },
+  {
+   "n": 92,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】遺骸は828年にヴェネツィアへ。一部が1968年に返されました。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_mark_relics"
+   ]
+  },
+  {
+   "n": 93,
+   "kind": "narration",
+   "speaker": "yona",
+   "text": "確かな肖像はないの。獅子で描かれるだけ。指が短い話は未確認。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_mark_features"
+   ]
+  },
+  {
+   "n": 94,
+   "kind": "pair_chat",
+   "speaker": "luna6",
+   "text": "どの猫の話を、先に聞きますか。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "choice",
+    "what": "3つから1つ(同じ形・事前選択なし)。語りの順番にだけ使う",
+    "options": [
+     {
+      "id": "cat_snow",
+      "label": "スノウの話"
+     },
+     {
+      "id": "cat_leo",
+      "label": "レオの話"
+     },
+     {
+      "id": "rest",
+      "label": "休む"
+     }
+    ]
+   },
+   "role": "利用者がドライバー、ルナ6がナビゲーター"
+  },
+  {
+   "n": 95,
+   "kind": "narration",
+   "speaker": "petra",
+   "text": "アロンの杖は、どこへ行ったのかしら。箱の中、という話よ。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 96,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】杖は箱の中とも、隠されたとも、伝えられます。",
+   "backdrop": "archive_hall",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_aaron_rod"
+   ]
+  },
+  {
+   "n": 97,
+   "kind": "narration",
+   "speaker": "leo",
+   "text": "芽吹く杖は、タロットの棒の札を、思わせる(連想)。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   }
+  },
+  {
+   "n": 98,
+   "kind": "narration",
+   "speaker": "luna6",
+   "text": "【報告あり・未確認】タロットは15世紀の札遊び。連想は主張ではありません。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_tarot_origin"
+   ]
+  },
+  {
+   "n": 99,
+   "kind": "narration",
+   "speaker": "snow",
+   "text": "星の札は進む札。吊るされた男は、待つ札ね。",
+   "backdrop": "lagoon_night",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "claims": [
+    "c_hanged_man_name_gap"
+   ]
+  },
+  {
+   "n": 100,
+   "kind": "image_only",
+   "speaker": "none",
+   "text": null,
+   "backdrop": "card_table",
+   "input": {
+    "type": "click",
+    "what": "クリックで次へ"
+   },
+   "image": "ch4_end",
+   "rest_offer": true,
+   "note": "休憩所の札。前半の終わり"
   }
  ]
 }
