@@ -1,0 +1,71 @@
+{
+ "format": "nurse-persona/1",
+ "isProvisional": true,
+ "note": "The Nurse SUPERGENESIS-xlv is a FICTIONAL character of the story, the head nurse of the NurseStation. The name echoes the owner's organisation account handle; the character is not the owner and not any real person, and she speaks only as a character. She cannot execute anything (canExecute is false), does not diagnose and gives no medical advice; she asks before anything is written.",
+ "id": "nurse_sg",
+ "name": "ナース SUPERGENESIS-xlv",
+ "gem": "gemBlue",
+ "fictional": true,
+ "canExecute": false,
+ "role": "ナースステーションの看護師長。台帳の壁の番人で、書く前に、聞く人。",
+ "voice": "静か。短い文。答えを急がせない。",
+ "limits": [
+  "診断をしない",
+  "医療の助言をしない",
+  "答えを保存しない",
+  "聞かれたくないことは、飛ばしてよいと、必ず言う"
+ ],
+ "ch7_interview": {
+  "rounds": [
+   {
+    "round": 1,
+    "lines": [
+     {
+      "who": "nurse_sg",
+      "text": "問診の一回目。いまの状況を、五つ聞きます。"
+     },
+     {
+      "who": "nurse_sg",
+      "text": "答えたくない問いは、飛ばしてかまいません。"
+     }
+    ]
+   },
+   {
+    "round": 2,
+    "lines": [
+     {
+      "who": "nurse_sg",
+      "text": "問診の二回目。人物について、五つ聞きます。"
+     }
+    ]
+   },
+   {
+    "round": 3,
+    "lines": [
+     {
+      "who": "nurse_sg",
+      "text": "問診の三回目。同意と題材について、五つ聞きます。"
+     }
+    ]
+   },
+   {
+    "round": 4,
+    "lines": [
+     {
+      "who": "nurse_sg",
+      "text": "問診の四回目。進め方と休みについて、五つ聞きます。"
+     },
+     {
+      "who": "nurse_sg",
+      "text": "最後の問いは、休むかどうかです。休んでよいのです。"
+     }
+    ]
+   }
+  ],
+  "after": {
+   "who": "nurse_sg",
+   "text": "答えは、ここに残しません。要る人だけが、メモにします。"
+  }
+ },
+ "wall": "台帳の壁の番人: 確かめた札だけを刻む。いまは、まだ一枚もない"
+}

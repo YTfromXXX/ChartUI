@@ -1,0 +1,248 @@
+{
+ "format": "prewriting-questions/1",
+ "isProvisional": true,
+ "title": "第7章「いたわり: 赤い港の姿」執筆前の20問",
+ "note": "Twenty questions, four rounds of five, asked by the fictional Nurse SUPERGENESIS-xlv before chapter 7 is written. They are about the STORY and the writing plan only. Every question can be skipped; answers are held in memory and are never saved or sent anywhere; a memo is written only when the person asks for a file. The memo is a tidy summary and a list of open decisions: it is not a diagnosis, not advice and not an analysis of the person. Question 20 is a rest check, and 'yes, rest' stops the session at once.",
+ "rounds": 4,
+ "per_round": 5,
+ "answer_limits": {
+  "text_max_chars": 200
+ },
+ "stop_words": [
+  "q",
+  "quit",
+  "やめる",
+  "休む"
+ ],
+ "batches": [
+  {
+   "id": "b1",
+   "title": "いまの状況",
+   "intro": "問診の一回目。いまの状況を、五つ聞きます。",
+   "questions": [
+    {
+     "id": "q01",
+     "text": "第7章の題「赤い港」は、どの港を指しますか?",
+     "kind": "choice",
+     "purpose": "章の舞台を決める",
+     "skippable": true,
+     "options": [
+      "江戸・紀伊の港",
+      "赤いイスタンブール",
+      "別の港",
+      "まだ決めていない"
+     ]
+    },
+    {
+     "id": "q02",
+     "text": "第6章までで、いちばん書き足したい場面は、どこですか?",
+     "kind": "text",
+     "purpose": "手を入れる場所",
+     "skippable": true
+    },
+    {
+     "id": "q03",
+     "text": "いま、書くのに使える時間は、どのくらいですか?",
+     "kind": "choice",
+     "purpose": "今日の量を決める",
+     "skippable": true,
+     "options": [
+      "短い時間",
+      "半日",
+      "まとまった時間",
+      "今日は休む"
+     ]
+    },
+    {
+     "id": "q04",
+     "text": "書き進める上で、いちばん引っかかっていることは何ですか?",
+     "kind": "text",
+     "purpose": "詰まりの場所",
+     "skippable": true
+    },
+    {
+     "id": "q05",
+     "text": "第7章で、読者に持ち帰ってほしいことを、一言で言うと?",
+     "kind": "text",
+     "purpose": "章の芯",
+     "skippable": true
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "人物",
+   "intro": "問診の二回目。人物について、五つ聞きます。",
+   "questions": [
+    {
+     "id": "q06",
+     "text": "ナース SUPERGENESIS-xlv に、どんな役目を持たせたいですか?",
+     "kind": "choice",
+     "purpose": "ナースの役",
+     "skippable": true,
+     "options": [
+      "問診係",
+      "台帳の番人",
+      "案内役",
+      "その他"
+     ]
+    },
+    {
+     "id": "q07",
+     "text": "ナースの口調は、どれが近いですか?",
+     "kind": "choice",
+     "purpose": "ナースの声",
+     "skippable": true,
+     "options": [
+      "静か",
+      "明るい",
+      "事務的",
+      "その他"
+     ]
+    },
+    {
+     "id": "q08",
+     "text": "紅(gemRed)が第7章で、新しく知ること、出会うことは何ですか?",
+     "kind": "text",
+     "purpose": "紅の動き",
+     "skippable": true
+    },
+    {
+     "id": "q09",
+     "text": "碧(gemBlue)は、第7章でどこにいてほしいですか?",
+     "kind": "choice",
+     "purpose": "碧の位置",
+     "skippable": true,
+     "options": [
+      "同じ場面",
+      "離れた場所",
+      "まだ決めない"
+     ]
+    },
+    {
+     "id": "q10",
+     "text": "宅録選手は、第7章で何を作ろうとしていますか?",
+     "kind": "text",
+     "purpose": "宅録選手の目的",
+     "skippable": true
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "同意と題材",
+   "intro": "問診の三回目。同意と題材について、五つ聞きます。",
+   "questions": [
+    {
+     "id": "q11",
+     "text": "同意の問いを、読者にどんな形で渡したいですか?",
+     "kind": "choice",
+     "purpose": "同意の見せ方",
+     "skippable": true,
+     "options": [
+      "問いだけ",
+      "小さな札あそび",
+      "選択の場面",
+      "その他"
+     ]
+    },
+    {
+     "id": "q12",
+     "text": "江戸の外科医の話は、どこまで出しますか?",
+     "kind": "choice",
+     "purpose": "題材の量",
+     "skippable": true,
+     "options": [
+      "予告だけ",
+      "報告の字幕だけ",
+      "場面として",
+      "出さない"
+     ]
+    },
+    {
+     "id": "q13",
+     "text": "実話として語らず「報告され、小説化された話」と示す方法で、足りていますか?",
+     "kind": "choice",
+     "purpose": "事実の扱い",
+     "skippable": true,
+     "options": [
+      "足りている",
+      "足りない",
+      "分からない"
+     ]
+    },
+    {
+     "id": "q14",
+     "text": "書かないと、あなたが決めていることは何ですか?",
+     "kind": "text",
+     "purpose": "越えない線",
+     "skippable": true
+    },
+    {
+     "id": "q15",
+     "text": "出典を開いて確かめたい主張は、どれですか?",
+     "kind": "text",
+     "purpose": "台帳の優先順",
+     "skippable": true
+    }
+   ]
+  },
+  {
+   "id": "b4",
+   "title": "進め方と休み",
+   "intro": "問診の四回目。進め方と休みについて、五つ聞きます。",
+   "questions": [
+    {
+     "id": "q16",
+     "text": "第7章の長さは、25クリックのままでよいですか?",
+     "kind": "choice",
+     "purpose": "長さ",
+     "skippable": true,
+     "options": [
+      "はい",
+      "増やす",
+      "減らす"
+     ]
+    },
+    {
+     "id": "q17",
+     "text": "画像とアニメーションで、最優先で作りたいものは何ですか?",
+     "kind": "text",
+     "purpose": "制作の優先順",
+     "skippable": true
+    },
+    {
+     "id": "q18",
+     "text": "ナースの問診を、作中でどう見せたいですか?",
+     "kind": "choice",
+     "purpose": "見せ方",
+     "skippable": true,
+     "options": [
+      "4回に分ける",
+      "1回でまとめる",
+      "省く"
+     ]
+    },
+    {
+     "id": "q19",
+     "text": "今日の作業は、どこまでにしますか?",
+     "kind": "text",
+     "purpose": "区切り",
+     "skippable": true
+    },
+    {
+     "id": "q20",
+     "text": "いま、休む必要はありませんか?",
+     "kind": "choice",
+     "purpose": "休みの確認",
+     "skippable": true,
+     "options": [
+      "はい、休む",
+      "少し休んでから",
+      "続ける"
+     ]
+    }
+   ]
+  }
+ ]
+}

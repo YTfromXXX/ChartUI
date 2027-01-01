@@ -24,6 +24,9 @@
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/nurse_supergenesis.json`: 作中のナース SUPERGENESIS-xlv(架空の看護師長)
+- `play/ch7_prewriting.json`: 第7章の執筆前の20問(5問ずつ4回)
+- `prewriting.py`: その問診の道具とメモ(`python nurse_station/prewriting.py`。答えは保存しない)
 - `play/cinema_plan.json`: 映画(と小説)の計画。題名と注意書きだけ
 - `play/gem_red_education.json`: gemRed の学びの計画(ナースステーションの方法、中国の旅は計画のみ)
 - `play/red_istanbul_walk.json`: 赤いイスタンブールの自由な散歩(ジェラシーを、名前を呼んで置く)

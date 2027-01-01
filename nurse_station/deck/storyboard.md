@@ -186,7 +186,7 @@
 
 | 章 | 運河 | 幕 | 題 | 種別 | 札あそび | 必要な入力 | 動き | 画像のみ |
 |---|---|---|---|---|---|---|---|---|
-| ch7 | care | ketsu | いたわり: 休むことを選ぶ | pair_chat, narration | - | choice, reflect | lamp_dim | night_window |
+| ch7 | care | ketsu | いたわり: 赤い港の姿 | pair_chat, narration, image_only | - | choice, reflect, memo, click | lamp_dim, red_port_lights | night_window, red_port |
 | ch8 | rest | ketsu | 札を並べる: 今夜はここまで | board, narration, image_only | solitaire_lay: 出どころの分かる札だけ並べて終える | board_click, click | cards_settle | lagoon_dawn |
 
 ## ルート表示と天気(ドライバー=利用者、ナビゲーター=ルナ6)

@@ -25,7 +25,8 @@
   "snow": "スノウ(架空の白猫)",
   "leo": "レオ(架空の獅子風の猫)",
   "petra": "ペトラ(架空の茶トラ猫)",
-  "yona": "ヨナ(架空の黒白猫)"
+  "yona": "ヨナ(架空の黒白猫)",
+  "nurse_sg": "ナース SUPERGENESIS-xlv(架空・ナースステーションの看護師長)"
  },
  "input_types": {
   "click": "クリックのみ",
@@ -285,25 +286,32 @@
    "id": "ch7",
    "canal": "care",
    "act": "ketsu",
-   "title": "いたわり: 休むことを選ぶ",
+   "title": "いたわり: 赤い港の姿",
    "clicks": 25,
    "detail": "outline",
    "planned": {
     "kinds": [
      "pair_chat",
-     "narration"
+     "narration",
+     "image_only"
     ],
     "board": null,
     "inputs": [
      "choice",
-     "reflect"
+     "reflect",
+     "memo",
+     "click"
     ],
     "animations": [
-     "lamp_dim"
+     "lamp_dim",
+     "red_port_lights"
     ],
     "image_only": [
-     "night_window"
-    ]
+     "night_window",
+     "red_port"
+    ],
+    "interview": "ナース SUPERGENESIS-xlv の問診(執筆前の20問、5問ずつ4回。play/ch7_prewriting.json)",
+    "note": "'赤い港' is to be settled by question 1 (Edo/Kii port, red Istanbul, another port)"
    }
   },
   {
