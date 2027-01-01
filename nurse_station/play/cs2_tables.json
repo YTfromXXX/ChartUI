@@ -1,0 +1,259 @@
+{
+ "format": "cs2-tables/1",
+ "isProvisional": true,
+ "note": "Research tables for the owner's planning, built from search summaries that were NOT opened (ledger claims C65-C74, none verified); every number is provisional (仮). They describe the game's public teaching conventions and in-game items only. Nothing here goes into the kids' iOS scene, which stays abstract circles; the game is not affiliated with this project and nothing of it is copied. The five gem play styles are FICTIONAL teaching personas, not real players. No real person is named, no setting is advice for any child, and nothing is a medical claim.",
+ "market": [
+  {
+   "id": "m_peak",
+   "item": "Steam の同時接続の最高記録",
+   "value": "約186万人(2025年4月12日)",
+   "claims": [
+    "C65"
+   ],
+   "status": "reported",
+   "provisional": true
+  },
+  {
+   "id": "m_2026",
+   "item": "2026年の直近の同時接続",
+   "value": "出典どうしが食い違う(使わない)",
+   "claims": [
+    "C66"
+   ],
+   "status": "unverified",
+   "provisional": true
+  },
+  {
+   "id": "m_prize",
+   "item": "2025年の賞金総額",
+   "value": "約3230万ドル(別の出典は約3104万ドル)。esports 全体は約2.7億ドルと報告",
+   "claims": [
+    "C67"
+   ],
+   "status": "reported",
+   "provisional": true
+  },
+  {
+   "id": "m_view",
+   "item": "2025年の視聴",
+   "value": "esports 全体で33億時間(中国の配信を除く)。同時視聴の最高は約179万で3位",
+   "claims": [
+    "C68"
+   ],
+   "status": "reported",
+   "provisional": true
+  },
+  {
+   "id": "m_rev",
+   "item": "売上や、ゲーム内アイテムの取引の市場",
+   "value": "まだ調べていない",
+   "claims": [
+    "C74"
+   ],
+   "status": "search-gap",
+   "provisional": true
+  }
+ ],
+ "gems": [
+  {
+   "gem": "gemRed",
+   "role": "エントリー(先陣)",
+   "style": "最初に動いて、道を開く。熱く、速い。失敗しても、名前を呼んで次へ進む",
+   "tempo": "速い",
+   "risk": "高い",
+   "team": "後ろの仲間と呼吸を合わせる",
+   "weapon_kinds": [
+    "ライフル",
+    "短機関銃"
+   ],
+   "input_note": "感度は高すぎても低すぎても疲れる。自分の手に合う範囲を探す",
+   "lesson": "先に動く人ほど、休みを取る",
+   "claims": [
+    "C69",
+    "C70",
+    "C71"
+   ]
+  },
+  {
+   "gem": "gemBlue",
+   "role": "指揮(ゲームの進め方を決める)",
+   "style": "地図と所持金を見て、ラウンドごとの計画を立てる。台帳のように、確かめたことだけを言う",
+   "tempo": "ふつう",
+   "risk": "中くらい",
+   "team": "全員の話を聞いて決める",
+   "weapon_kinds": [
+    "ライフル",
+    "拳銃"
+   ],
+   "input_note": "道具の数字より、決まった手順を守る",
+   "lesson": "決める前に、所持金の計算をする",
+   "claims": [
+    "C69",
+    "C71"
+   ]
+  },
+  {
+   "gem": "gemGreen",
+   "role": "サポート(道具で仲間を助ける)",
+   "style": "煙や閃光などの道具で、仲間が動ける場所を作る。LLM 拡張装置のように、裏で支える",
+   "tempo": "ふつう",
+   "risk": "低い",
+   "team": "先陣の動きの少し後ろにつく",
+   "weapon_kinds": [
+    "短機関銃",
+    "拳銃"
+   ],
+   "input_note": "道具の使い方の手順を、紙に書いて覚える",
+   "lesson": "目立たない助けが、勝ち負けを左右する",
+   "claims": [
+    "C69",
+    "C71"
+   ]
+  },
+  {
+   "gem": "gemYellow",
+   "role": "スナイパー(遠くを守る)",
+   "style": "一つの場所を、じっと見て守る。落ち着いた呼吸と、正確な狙い",
+   "tempo": "ゆっくり",
+   "risk": "中くらい",
+   "team": "守る角度を仲間に知らせる",
+   "weapon_kinds": [
+    "スナイパーライフル",
+    "拳銃"
+   ],
+   "input_note": "マウスの感度は低めにする人が多いと報告されるが、人による",
+   "lesson": "高価な武器ほど、失ったときの痛手が大きい(所持金の面で)",
+   "claims": [
+    "C69",
+    "C70",
+    "C71"
+   ],
+   "proposed_new": true
+  },
+  {
+   "gem": "gemPurple",
+   "role": "ラーカー(離れて動く)",
+   "style": "一人で離れた場所にいて、相手の動きを読む。時計のように時間を数える",
+   "tempo": "ゆっくり",
+   "risk": "高い",
+   "team": "連絡を絶やさない",
+   "weapon_kinds": [
+    "ライフル"
+   ],
+   "input_note": "足音を聞くための音の設定を学ぶ",
+   "lesson": "一人で動くときこそ、仲間との約束を守る",
+   "claims": [
+    "C69"
+   ],
+   "proposed_new": true
+  }
+ ],
+ "weapons": {
+  "categories": [
+   {
+    "id": "pistol",
+    "ja": "拳銃",
+    "use": "毎ラウンド持つ最初の武器。所持金が少ないラウンドで使う"
+   },
+   {
+    "id": "rifle",
+    "ja": "ライフル(スナイパーを含む)",
+    "use": "所持金が十分なときの主力。スナイパーは高価で、報酬が小さい"
+   },
+   {
+    "id": "smg",
+    "ja": "短機関銃",
+    "use": "近い距離に強い、比較的安い武器。相手の所持金が少ないときに選ぶ"
+   },
+   {
+    "id": "heavy",
+    "ja": "重い武器(散弾銃、機関銃)",
+    "use": "状況が限られる"
+   }
+  ],
+  "economy_rounds": [
+   {
+    "id": "full",
+    "ja": "フルバイ",
+    "meaning": "所持金を使い切って、主力を買う"
+   },
+   {
+    "id": "half",
+    "ja": "ハーフバイ",
+    "meaning": "道具と安めの武器を買う"
+   },
+   {
+    "id": "eco",
+    "ja": "エコ",
+    "meaning": "買わずに、次のために貯める"
+   },
+   {
+    "id": "anti_eco",
+    "ja": "アンチエコ",
+    "meaning": "相手が貯めているときに、安い武器で備える"
+   }
+  ],
+  "caution": "これはゲームの中の道具の分類で、実在の道具の説明ではない。価格や報酬は出典と更新で違うため、数字は書かない",
+  "claims": [
+   "C71"
+  ]
+ },
+ "input": {
+  "devices": [
+   {
+    "id": "mouse",
+    "ja": "マウス",
+    "facts": [
+     "eDPI=DPI×感度(比べるための計算)",
+     "プロの eDPI は約800〜1200と報告(中央値は800〜830付近)",
+     "DPI は400か800が多い",
+     "ポーリングは1000Hzが標準"
+    ],
+    "claims": [
+     "C70"
+    ]
+   },
+   {
+    "id": "keyboard",
+    "ja": "キーボード",
+    "facts": [
+     "移動や道具の割り当てを決める(具体的な配列は個人差)"
+    ],
+    "claims": [
+     "C70"
+    ]
+   },
+   {
+    "id": "controller",
+    "ja": "コントローラー",
+    "facts": [
+     "公式の対応は出典どうしが食い違う",
+     "精密さではマウスとキーボードが標準と報告"
+    ],
+    "claims": [
+     "C72"
+    ],
+    "status": "unverified"
+   },
+   {
+    "id": "tournament_rules",
+    "ja": "大会のルール",
+    "facts": [
+     "コントローラーが許されるか、使う選手がいるかは、まだ分からない"
+    ],
+    "claims": [
+     "C73"
+    ],
+    "status": "search-gap"
+   }
+  ],
+  "child_note": "子どもには、数字より「手を休める」「長く続けない」ことを先に伝える。感度などの設定をすすめない"
+ },
+ "expansion": [
+  "大会ごとの賞金と視聴(別の調べもの)",
+  "売上とアイテムの市場(C74)",
+  "マウスの感度の個人差(出典を開いてから)",
+  "コントローラーと大会ルールの確認(C73)",
+  "15秒のシーンとの関係: 動く丸を目で追う練習という抽象だけを借りる"
+ ]
+}

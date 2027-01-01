@@ -24,6 +24,7 @@
 - `calendar_weather.py`: 暦の換算(ユリウス・コプト・イスラム表計算)と、デモの天気の一行
 - `play/cat_household.json`: 第4章の修道士と四匹の猫(スノウ、レオ、ペトラ、ヨナ)と、タロットの連想
 - `play/gem_red_kit.json`: gemRed の持ち物と知識シート(未連携・未確認)
+- `play/cs2_tables.json`: CS2 の市場調べと、5色の gem の遊び方、武器と入力機器の表(すべて仮・未検証)。検査は `deck/cs2_tables.py`
 - `play/mail_exchange.json`: gemBlue と gemRed のメールの下書きと規則(送信しない、アドレスは空欄、催促の回数は末尾・上限3回)
 - `play/aim_scene.json`: 15秒の的当て練習シーンの案(丸い的だけ)。検査は `deck/mail_plan.py`
 - `play/fabrica_plan.json`: ファブリカの設計書(仮)。4つの層、3体のgem、メールの空欄、数字はすべて仮。検査は `deck/fabrica_plan.py`
@@ -58,7 +59,7 @@
 - `gui/demo_data.js`: **生成物**(`gui/build_demo.py` が JSON から作る。手で編集しない)
 
 ## 調査と出どころ
-- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張64・検証済み 0)
+- `docs/research/venetian_solitaire_ledger.json`: 史実の台帳(主張74・検証済み 0)
 - `docs/research_notes_and_discussion.md`: 調査メモと議論
 - `provenance_record.py`: 出どころの関門(由来不明は隔離)
 

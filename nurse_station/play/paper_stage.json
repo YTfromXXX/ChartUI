@@ -522,6 +522,56 @@
    "text": "Neuromancer (1984): a novel, not a film (reported).",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_cs2_peak": {
+   "text": "Counter-Strike 2's all-time peak on Steam is reported as 1,862,531 concurrent players on 12 April 2025 (figure…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_2026": {
+   "text": "Some pages dated 2026 give lower recent figures (30-day peak about 1.37 million, 30-day average about 0.80 mil…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_prize": {
+   "text": "Esports Charts data (as summarised by Esports Insider) puts Counter-Strike first by 2025 prize money: about 32…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_viewing": {
+   "text": "Esports watch time is reported as 3.3 billion hours in 2025 (excluding Chinese platforms); Counter-Strike rank…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_roles": {
+   "text": "Guides describe five conventional team roles (entry fragger, AWPer, support, lurker, in-game leader), some add…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_mouse": {
+   "text": "Sources define eDPI as mouse DPI times in-game sensitivity and report pro values mostly between about 800 and …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_weapons": {
+   "text": "Guides group in-game weapons into pistols, rifles (including snipers), submachine guns and heavies (shotguns a…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_controller": {
+   "text": "Sources disagree on Counter-Strike 2 controller support (unofficial or unreliable; a Steam page and a forum th…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_rules_gap": {
+   "text": "Whether tournaments allow controllers, and whether any professional uses one: no source found.…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_cs2_revenue_gap": {
+   "text": "CS2's world market in revenue terms (sales, skins trading, in-game item market) was not searched: no source re…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {
