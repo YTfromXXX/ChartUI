@@ -101,3 +101,4 @@ nurse_station/tests/test_pedestal_game.py
 nurse_station/tests/test_pedestal_play.py
 nurse_station/tests/test_sha_n_plan.py
 nurse_station/tests/test_soroban_88.py
+nurse_station/tests/test_pedestal_soroban.py

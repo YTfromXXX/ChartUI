@@ -1,0 +1,105 @@
+{
+ "format": "pedestal-soroban/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL, provisional controller design, simulated only. The game is the pedestal-card game with the player as the fifth participant (no real network, no money, no stake, no gambling; the points are not money); only the controls are replaced by soroban rods. Not tested with players (not a tested release). No pressure.",
+ "controller": {
+  "rod": "two upper beads (5 each) and five lower beads (1 each), drawn sideways; a rod is one card number 0..15",
+  "states": 18,
+  "values": 16,
+  "duplicate_values": [
+   5,
+   10
+  ],
+  "canonical": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    1
+   ],
+   "2": [
+    0,
+    2
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    4
+   ],
+   "5": [
+    1,
+    0
+   ],
+   "6": [
+    1,
+    1
+   ],
+   "7": [
+    1,
+    2
+   ],
+   "8": [
+    1,
+    3
+   ],
+   "9": [
+    1,
+    4
+   ],
+   "10": [
+    2,
+    0
+   ],
+   "11": [
+    2,
+    1
+   ],
+   "12": [
+    2,
+    2
+   ],
+   "13": [
+    2,
+    3
+   ],
+   "14": [
+    2,
+    4
+   ],
+   "15": [
+    2,
+    5
+   ]
+  },
+  "click": "a bead moved in goes back out with those beyond it; a bead that is out comes in with those between it and the beam",
+  "keyboard": "Enter or Space on a focused bead",
+  "steps": "each rod has minus and plus buttons (0 to 15, stopping at the ends)",
+  "rods_used": {
+   "answer": 3,
+   "message": 1
+  },
+  "accessible_names": {
+   "a0": "台座の1番目",
+   "a1": "台座の2番目",
+   "a2": "台座の3番目",
+   "s": "送るカード"
+  }
+ },
+ "game_logic_unchanged": {
+  "session_block_identical_to": "play/pedestal_play.html",
+  "reference": "deck/pedestal_session.py"
+ },
+ "statuses": {
+  "simulated_only": true,
+  "real_network": false,
+  "money": false,
+  "gambling": false,
+  "tested_with_players": false
+ },
+ "preview": "play/pedestal_soroban.html"
+}
