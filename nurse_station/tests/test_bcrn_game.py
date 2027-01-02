@@ -48,7 +48,7 @@ def test_personas_holdings_candy_burn_and_scene_are_as_designed():
     assert D["burn"]["burned_points"] == [s // 100 for s in D["burn"]["spent_points"]] == [1, 1, 0, 2, 1, 1, 1] and "public fixed rule" in D["burn"]["rule"]
     sc = D["scene"]
     assert [x["who"] for x in sc] == ["紅", "藍", "紅", "朱"] and "ふたつ多く" in sc[0]["line"] and "現実の市場には、つながらない" in sc[2]["line"] and "ゲームの値" in sc[2]["line"] and "お金にはならない" in sc[3]["line"]
-    assert D["game"]["roles"]["takers"] == 2 and "lower its density by 40" in D["game"]["night"] and "density of 100" in D["game"]["table"]
+    assert D["game"]["roles"]["takers"] == 2 and "lower its density by 40" in D["game"]["night"] and "density (opacity) of 100" in D["game"]["table"]
 
 
 @pytest.fixture(scope="module")
