@@ -1,0 +1,34 @@
+{
+ "applause": "a counter on the page only; it is not saved and not shown to anyone",
+ "date": "2027-01-03",
+ "defaults": {
+  "coat": 0,
+  "extra": 0,
+  "hue1": 200,
+  "hue2": 340,
+  "scarf": 0
+ },
+ "models_on_stage": 5,
+ "moods": [
+  "あさ",
+  "ゆうがた",
+  "よる"
+ ],
+ "reads": "face type, wig and outfit from the shared save code; writes three yes/no flags (tried, staged, looked back)",
+ "rules": [
+  "the progress is a count of steps done, kept on the device; no ranking of people",
+  "the models are plain drawings with no likeness of anyone",
+  "a live relay of a real show is not built: it needs the organiser's and every model's consent",
+  "there is no timer, no streak and no reminder; rest is always offered and 'looking back' is itself a step",
+  "nothing is sent: a save code is copied by the player"
+ ],
+ "schema": "mr-stage/1",
+ "steps": [
+  "顔型を えらぶ",
+  "ウィッグを えらぶ",
+  "ふくを えらぶ",
+  "MR の 部屋で ためす",
+  "ステージに あげる",
+  "やすんで ふりかえる"
+ ]
+}

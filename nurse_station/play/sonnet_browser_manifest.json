@@ -304,19 +304,39 @@
    "bytes": 3440
   },
   {
+   "path": "deck/figure_draw.py",
+   "sha256": "4cb6fbad4a3664a8b40cc7f492651b7cf1e418fb4939e763777178393e9d175c",
+   "bytes": 6999
+  },
+  {
+   "path": "deck/mr_stage.py",
+   "sha256": "e592e50a74189c6fcecd151fc8b9040300f8163b4c8d630b1b569d0c4ed7f8fb",
+   "bytes": 12532
+  },
+  {
+   "path": "play/mr_stage.html",
+   "sha256": "2a42359bae5ae3dac12b39e15f7b35e08c568580cc3eae80f9071696fb968c38",
+   "bytes": 23716
+  },
+  {
+   "path": "play/mr_stage.json",
+   "sha256": "90e3bf02320cb3db7342e7ef67b649223a1de5c211be844f2390fdf99fba5dab",
+   "bytes": 1046
+  },
+  {
    "path": "deck/outfit_data.py",
    "sha256": "353099e5070cd8dd38ab788cf927e06943ebe8f5f3a737e76b560ad818919c4d",
    "bytes": 582
   },
   {
    "path": "deck/outfit_picker.py",
-   "sha256": "287418aa9afdb69c688c3a747bddc5a63d6c2ace033d493f51aa44226655d9e4",
-   "bytes": 14393
+   "sha256": "4fefef5ec26915f3795acc020459508dfd4652b19cd88516e980119122f4cc2e",
+   "bytes": 8950
   },
   {
    "path": "play/outfit_picker.html",
-   "sha256": "14d26892ef47d62cb88935d1e6585233d146f1103cd00607da65183f949b1a37",
-   "bytes": 19923
+   "sha256": "dbcefbddcdc2288ccc18979c230030731e84d4ef1c92dedbce0cc6059c5d4232",
+   "bytes": 20488
   },
   {
    "path": "play/outfit_picker.json",
@@ -330,8 +350,8 @@
   },
   {
    "path": "play/hologram_duty_free.html",
-   "sha256": "dd280b2a3567dc2aa58b07e3821b8b21dfd88d9480c3c95630e7a45ec9a0bd92",
-   "bytes": 20258
+   "sha256": "3071224a30b4f66e9b01b2c94138167a2d73892769f9539d712996b4a9646331",
+   "bytes": 20506
   },
   {
    "path": "play/hologram_duty_free.json",
@@ -345,8 +365,8 @@
   },
   {
    "path": "play/rumour_sugoroku.html",
-   "sha256": "e2dd31e941bb7165bf6ba8ee53bd35b8b04091f37fe37c87f750ff5a393e042a",
-   "bytes": 22966
+   "sha256": "6fbb74b36df4f835ef3524241a74c58c1d0e51002c83b1eacff7090186897ac8",
+   "bytes": 23214
   },
   {
    "path": "play/rumour_sugoroku.json",
@@ -360,8 +380,8 @@
   },
   {
    "path": "deck/save_code.py",
-   "sha256": "f575ec81b788285cd704d8815e48fe48f672a07742eda6718892a0bc8aca3d81",
-   "bytes": 7410
+   "sha256": "7bd58e6c58acaef4421db40dfb0866e3c3e54303feb5cd561ecac89a1b787196",
+   "bytes": 7971
   },
   {
    "path": "deck/dashboard_decks.py",
@@ -370,8 +390,8 @@
   },
   {
    "path": "play/dashboard_decks.html",
-   "sha256": "c7dc13bd3d4d1fc5e423d66bc06d0aed4854e739636c3d2be251d285d1660a7a",
-   "bytes": 21981
+   "sha256": "b5589eedd3980dd1c8e20bab0881033c5c9234a6b740c0085064f430804641a1",
+   "bytes": 22229
   },
   {
    "path": "play/dashboard_decks.json",
@@ -380,18 +400,18 @@
   },
   {
    "path": "deck/fairy_travel_start.py",
-   "sha256": "b9ff601befeb12fbc3d8991ea252d0645bed026f483a3cfbe337e3f4fd98bf9a",
-   "bytes": 16830
+   "sha256": "586d298d1fbcb93c00ae10b58d1c8475249a6abcec8942a751cb8f83946bd3f7",
+   "bytes": 17180
   },
   {
    "path": "play/fairy_travel_start.html",
-   "sha256": "6463a05f0160f41027ca7c740470543244ff35cb6e370a7381881ea530fb7b8f",
-   "bytes": 20674
+   "sha256": "2e71fe2e688d9125d662cba5b230c84c128a266b2ae8301b140aa1b343c8405d",
+   "bytes": 21272
   },
   {
    "path": "play/fairy_travel_start.json",
-   "sha256": "c2a8e494a77e57284f9894d58ab3f4eaff2bcc5b45e2ca9a6ff5e9a8d4625ae8",
-   "bytes": 4546
+   "sha256": "76085fcc0a51e51d8ea338a7146247eced2fbb4484554ff8c9d402e23c8e14b4",
+   "bytes": 4606
   },
   {
    "path": "deck/fairy_travel_design.py",
@@ -655,8 +675,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "cd0250e7dca5ca5123c4e44a9568265934c4078b9d90dcc1e59dbd11e72e6791",
-   "bytes": 100578
+   "sha256": "ee8b9d602727792d92763a80f94e386383fdc603cb19458f198088c460308e54",
+   "bytes": 102490
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -739,7 +759,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "7a57f9975511864920b16aba1c5f89f27e3c4b9188b57ad49de46fe29903801b",
+ "manifest_digest_sha256": "638a74ebbf3d633652e1e1da13faa7951b0e5ce739c9b254344fe8bbf2d9bda9",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

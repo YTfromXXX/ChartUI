@@ -78,6 +78,11 @@
   "rumour_turns_max": 400,
   "sections_max": 4,
   "sections_min": 2,
+  "stage_keys": [
+   "tried",
+   "staged",
+   "looked"
+  ],
   "text": 40,
   "wigs": 8
  },
