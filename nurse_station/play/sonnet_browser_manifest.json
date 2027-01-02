@@ -215,13 +215,13 @@
   },
   {
    "path": "play/sonnet_browser_spec.json",
-   "sha256": "ceb4e3e736770bb85cb575983d4e61009e66f50b85bbd26683f0f2c6f654cb3b",
-   "bytes": 3584
+   "sha256": "fd692c9d543a39e1a4ac083352bc7c22aef20dbf8dbbc2c7b68a7d9d8e32bd09",
+   "bytes": 3627
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "4408c1c977a2b870b37d3aa6483114933ab066afef84734c40930af739305e12",
-   "bytes": 12784
+   "sha256": "3b34af05a52eaf52820e7c016f0ef4f7b94bdbfb0550ca03965cbb7ae27d65e9",
+   "bytes": 12797
   },
   {
    "path": "play/layer_council.json",
@@ -374,7 +374,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "16578b91b62344817caf9b08fd615c34407351a805c6942e7c1cdc500535f6d5",
+ "manifest_digest_sha256": "de97de271ce509e49f1e9e8676ae7a5b0115cc8856d35d48ebf6c05ecc5dd624",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

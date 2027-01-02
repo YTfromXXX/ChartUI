@@ -100,7 +100,8 @@
  },
  "bcrn_file": {
   "yen_price": null,
-  "in_game_start_points_option": 1400,
+  "in_game_start_points": 1400,
+  "decided": "2027-01-02, approved by the owner",
   "unit": "game points, not yen",
   "sale_listing_or_price_maintenance": "not done",
   "cryptocurrency_update": "not done"

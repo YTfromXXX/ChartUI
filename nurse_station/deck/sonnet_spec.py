@@ -25,7 +25,7 @@ def build():
             "council": {"coordinator": cou["coordinator"], "forbidden_actions": cou["never_delegated"], "denied_combinations": len(cou["roles"]) * len(cou["layers"]) * len(cou["never_delegated"])},
             "holder_only_procedures": [{"procedure": a, "who": b, "how": c} for a, b, c in HOLDER_ONLY],
             "one_shot": {"implied_yen_per_usd": ob["implied_yen_per_usd"], "per_layer_round_yen": ob["per_layer_round"]["yen_by_device"], "is_a_price": False},
-            "bcrn_file": {"yen_price": None, "in_game_start_points_option": 1400, "unit": "game points, not yen", "sale_listing_or_price_maintenance": "not done", "cryptocurrency_update": "not done"},
+            "bcrn_file": {"yen_price": None, "in_game_start_points": 1400, "decided": "2027-01-02, approved by the owner", "unit": "game points, not yen", "sale_listing_or_price_maintenance": "not done", "cryptocurrency_update": "not done"},
             "updoll_credits": {"earn": ud["earn"], "spend": ud["spend"], "daily_cap": ud["daily_cap"], "never": ud["never"]},
             "design_language_from_the_image_in_words": ["warm greige, grainy background", "black satin ribbon", "record-disc emblem with radial ticks and a dusty rose label", "handwritten wordmark with a small note in the B", "GENESIS MESH as a thin sub-label"],
             "image_handling": {"stored": False, "third_party_photo": True, "caption_with_an_estate_trademark_and_permission_statement_reused": False, "real_person_as_speaker": False},

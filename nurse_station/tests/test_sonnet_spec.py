@@ -74,8 +74,8 @@ def test_the_document_numbers_agree_with_the_records():
 
 def test_bcrn_is_not_priced_in_yen_and_the_declined_items_are_listed():
     b = SPEC["bcrn_file"]
-    assert b["yen_price"] is None and b["in_game_start_points_option"] == 1400 and b["unit"] == "game points, not yen" and b["sale_listing_or_price_maintenance"] == "not done" and b["cryptocurrency_update"] == "not done"
-    assert "円の価格は付けない" in DOC and "1,400「ポイント」" in DOC and "円ではない、お金ではない" in DOC
+    assert b["yen_price"] is None and b["in_game_start_points"] == 1400 and b["decided"].startswith("2027-01-02") and b["unit"] == "game points, not yen" and b["sale_listing_or_price_maintenance"] == "not done" and b["cryptocurrency_update"] == "not done"
+    assert "円の価格は付けない" in DOC and "1,400「ポイント」に決めた" in DOC and "円ではない、お金ではない" in DOC
     sec15 = DOC.split("## 15.")[1]
     for need in ("円の価格・販売・市場への掲載・価格の維持・暗号通貨の更新", "署名権限を隠すこと", "Google Play・Google 検索のページの収集", "APK", "実在の人物の話者化", "第三者の商標の表示"):
         assert need in sec15
