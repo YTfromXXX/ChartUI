@@ -15,16 +15,20 @@ IMAGES = [
     {"id": "body_soap_six_designs", "sha256": "26768f3dfdcea18237d96124af08638b6a14aec0a5361d02992e32e93224fb40", "size": [1104, 980], "shows": "six bottle designs of a 160 mL body soap (seals and a penguin, surfboards, a beach, a deep sea with sharks and cats, polar bears on a beach, paint splashes with a polar bear painter); the maker's line: a clean floral-soap scent"},
 ]
 PRODUCTS = {
-    "fresh_green": "フレッシュグリーン シャンプー(250 mL)", "sparkle_pink": "スパークルピンク シャンプー(250 mL)", "marine_blue": "マリンブルー シャンプー(250 mL)",
-    "sunnys": "サニーズ シャンプー(250 mL)", "cool_spa_conditioner": "クールスパ コンディショナー(50 mL の お試しサイズ)", "body_soap_deep_sea": "ボディソープ(160 mL)の 深い海の デザイン",
+    "fresh_green": "ミントベル フレッシュグリーンシャンプー 50mL", "sparkle_pink": "ミントベル スパークルピンクシャンプー 50mL", "marine_blue": "ミントベル マリンブルーシャンプー 50mL",
+    "sunnys": "ミントベル サニーズシャンプー 50mL", "cool_spa_conditioner": "ミントベル クールスパコンディショナー 50mL", "botanience_shampoo": "ボタニエンス シャンプー 50ml",
 }
 PROFILES = [
     {"fairy": "ヤロウ", "gem": "gemGreen", "role": "旅の案内役", "product": "fresh_green", "why": "緑の瓶と、旅のはじまりの案内役", "lines": ["みどりの 風で、旅の はじまり。", "朝の しらべを、さわやかに。", "ヤロウの おきにいり、フレッシュグリーン。"]},
     {"fairy": "ソレル", "gem": "gemRed", "role": "外科の妖精(医者の考え方)", "product": "sparkle_pink", "why": "赤みのある ピンクの瓶。ソレルは 健康の 話は しない(ゲームの 中の 好みだけ)", "lines": ["きらきらの ピンクで、気分を ととのえる。", "いそがしい 日の あとにも、ひと息。", "ソレルの おふろ時間の おとも。"]},
     {"fairy": "カラ", "gem": "gemBlue", "role": "絵の妖精(批評家の目)", "product": "marine_blue", "why": "青い瓶は、絵の具の青のよう", "lines": ["あおを ひとすじ、てのひらの うみ。", "えのぐの ような、あおい ボトル。", "あした えがく 色は、マリンブルー。"]},
-    {"fairy": "モル", "gem": None, "role": "土を掘る妖精", "product": "body_soap_deep_sea", "why": "深い海の絵を、掘り下げて探す", "lines": ["ふかい うみの 底まで、ほって みたら。", "よるの うみに、小さな ねこが いたよ。", "おふろで さがす、ちいさな たからもの。"]},
+    {"fairy": "モル", "gem": None, "role": "土を掘る妖精", "product": "botanience_shampoo", "why": "土を掘る妖精に、植物の名の ブランド。メーカーの 香りの 説明は「ボタニカルハーブの 香り」", "lines": ["つちを ほったら、ハーブの 庭が ひろがった。", "ボタニカルな 香りの する おふろ。", "モルが みつけた、はっぱの たからもの。"]},
     {"fairy": "紫(ゆかり)", "gem": "gemPurple", "role": "国ごとの違いを見る係", "product": "cool_spa_conditioner", "why": "小さな瓶は旅のかばんに。ホテルの洗面台に置かれるような大きさ", "lines": ["ちいさな ボトルを、旅の かばんに。", "ホテルの 洗面台の、ちいさな おくりもの。", "くにが かわっても、おなじ ひと息。"]},
 ]
+SHOP_SEEN = {"Mintvell": ["マリンブルーセット2026", "マリンブルーシャンプー 50mL", "フレッシュグリーンシャンプー 50mL", "サニーズシャンプー 50mL", "スパークルピンクシャンプー 50mL", "クールスパコンディショナー 50mL"],
+             "Botanience": ["ハイドレート RX セット", "シャンプー 50ml", "トリートメント 50g", "スキャルプサプリ シャンプー 50mL", "スキャルプサプリ トリートメント 40g", "シャンプー ハイドレート RX 50ml", "トリートメント ハイドレート RX 40g", "ストレートヘアオイル モイスト 10mL", "ストレートヘアオイル グロス 10mL", "ユースフルオイル 10mL"],
+             "R-21": ["ストレート ヘアオイル モイスト 10mL", "ストレート ヘアオイル グロス 10mL", "シャンプー 50mL", "トリートメント 40g", "シャンプー EX 50mL", "トリートメント EX 40g"],
+             "R21 Botanielle (a separate line)": ["キャンペーンセット(ポンプ)", "シャンプー 100mL と 500mL(詰替あり)", "トリートメント 100g と 500g(詰替あり)", "ヘアケア 500サイズ詰替セット"]}
 OPEN_SLOTS = [{"product": "sunnys", "note": "Sunny's (orange) has no fairy yet: a new fairy or the owner's choice"}]
 SECOND_MAKER = {"name": "リズム社 (rizumu.co.jp)", "status": "empty", "why": "two web searches found no product line under this name, so nothing was guessed; please paste its brochure or product names", "profiles": []}
 RULES = ["catch-phrases say how it looks, feels in the story or where it is used; never what it does to hair, skin or health", "no ingredients, no prices, no comparisons, no 'best' or 'No.1'",
@@ -33,9 +37,10 @@ RULES = ["catch-phrases say how it looks, feels in the story or where it is used
 
 
 def build():
-    return {"schema": "fairy-shampoo-profiles/1", "date": "2027-01-03", "maker": "SUNCALL (product line: Mintvell), from the owner's brochures", "status": "draft for the play and for a sales conversation; the maker has not agreed",
+    return {"schema": "fairy-shampoo-profiles/1", "date": "2027-01-03", "maker": "SUNCALL (lines: Mintvell and Botanience), from the owner's brochures and the maker's own online shop, read on 2027-01-03; prices are deliberately not recorded", "status": "draft for the play and for a sales conversation; the maker has not agreed",
             "products": PRODUCTS, "profiles": PROFILES, "open_slots": OPEN_SLOTS, "second_maker": SECOND_MAKER, "rules": RULES,
-            "source_note": "product facts come from the owner's pasted brochures (three pictures, recorded below) and are to be confirmed with the maker; a retail listing says an older Marine Blue was renewed, so the current specification must be confirmed too",
+            "source_note": "the product names are the ones on the maker's own online shop (50 mL / 40 g trial sizes); the brochures (three pictures, recorded below) also show 250 mL bottles and a body soap that are not on the shop page; a retail listing says an older Marine Blue was renewed, so the current specification must be confirmed with the maker",
+            "shop_seen": SHOP_SEEN,
             "reference_images": {"stored": False, "why": "both repositories are public and the pictures are the makers' promotional material", "records": IMAGES, "supplied_by": "the owner, from a salon that receives the makers' brochures and free sample sets"}}
 
 

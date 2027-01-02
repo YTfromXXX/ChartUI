@@ -1,6 +1,6 @@
 {
  "date": "2027-01-03",
- "maker": "SUNCALL (product line: Mintvell), from the owner's brochures",
+ "maker": "SUNCALL (lines: Mintvell and Botanience), from the owner's brochures and the maker's own online shop, read on 2027-01-03; prices are deliberately not recorded",
  "open_slots": [
   {
    "note": "Sunny's (orange) has no fairy yet: a new fairy or the owner's choice",
@@ -8,12 +8,12 @@
   }
  ],
  "products": {
-  "body_soap_deep_sea": "ボディソープ(160 mL)の 深い海の デザイン",
-  "cool_spa_conditioner": "クールスパ コンディショナー(50 mL の お試しサイズ)",
-  "fresh_green": "フレッシュグリーン シャンプー(250 mL)",
-  "marine_blue": "マリンブルー シャンプー(250 mL)",
-  "sparkle_pink": "スパークルピンク シャンプー(250 mL)",
-  "sunnys": "サニーズ シャンプー(250 mL)"
+  "botanience_shampoo": "ボタニエンス シャンプー 50ml",
+  "cool_spa_conditioner": "ミントベル クールスパコンディショナー 50mL",
+  "fresh_green": "ミントベル フレッシュグリーンシャンプー 50mL",
+  "marine_blue": "ミントベル マリンブルーシャンプー 50mL",
+  "sparkle_pink": "ミントベル スパークルピンクシャンプー 50mL",
+  "sunnys": "ミントベル サニーズシャンプー 50mL"
  },
  "profiles": [
   {
@@ -56,13 +56,13 @@
    "fairy": "モル",
    "gem": null,
    "lines": [
-    "ふかい うみの 底まで、ほって みたら。",
-    "よるの うみに、小さな ねこが いたよ。",
-    "おふろで さがす、ちいさな たからもの。"
+    "つちを ほったら、ハーブの 庭が ひろがった。",
+    "ボタニカルな 香りの する おふろ。",
+    "モルが みつけた、はっぱの たからもの。"
    ],
-   "product": "body_soap_deep_sea",
+   "product": "botanience_shampoo",
    "role": "土を掘る妖精",
-   "why": "深い海の絵を、掘り下げて探す"
+   "why": "土を掘る妖精に、植物の名の ブランド。メーカーの 香りの 説明は「ボタニカルハーブの 香り」"
   },
   {
    "fairy": "紫(ゆかり)",
@@ -125,6 +125,42 @@
   "status": "empty",
   "why": "two web searches found no product line under this name, so nothing was guessed; please paste its brochure or product names"
  },
- "source_note": "product facts come from the owner's pasted brochures (three pictures, recorded below) and are to be confirmed with the maker; a retail listing says an older Marine Blue was renewed, so the current specification must be confirmed too",
+ "shop_seen": {
+  "Botanience": [
+   "ハイドレート RX セット",
+   "シャンプー 50ml",
+   "トリートメント 50g",
+   "スキャルプサプリ シャンプー 50mL",
+   "スキャルプサプリ トリートメント 40g",
+   "シャンプー ハイドレート RX 50ml",
+   "トリートメント ハイドレート RX 40g",
+   "ストレートヘアオイル モイスト 10mL",
+   "ストレートヘアオイル グロス 10mL",
+   "ユースフルオイル 10mL"
+  ],
+  "Mintvell": [
+   "マリンブルーセット2026",
+   "マリンブルーシャンプー 50mL",
+   "フレッシュグリーンシャンプー 50mL",
+   "サニーズシャンプー 50mL",
+   "スパークルピンクシャンプー 50mL",
+   "クールスパコンディショナー 50mL"
+  ],
+  "R-21": [
+   "ストレート ヘアオイル モイスト 10mL",
+   "ストレート ヘアオイル グロス 10mL",
+   "シャンプー 50mL",
+   "トリートメント 40g",
+   "シャンプー EX 50mL",
+   "トリートメント EX 40g"
+  ],
+  "R21 Botanielle (a separate line)": [
+   "キャンペーンセット(ポンプ)",
+   "シャンプー 100mL と 500mL(詰替あり)",
+   "トリートメント 100g と 500g(詰替あり)",
+   "ヘアケア 500サイズ詰替セット"
+  ]
+ },
+ "source_note": "the product names are the ones on the maker's own online shop (50 mL / 40 g trial sizes); the brochures (three pictures, recorded below) also show 250 mL bottles and a body soap that are not on the shop page; a retail listing says an older Marine Blue was renewed, so the current specification must be confirmed with the maker",
  "status": "draft for the play and for a sales conversation; the maker has not agreed"
 }

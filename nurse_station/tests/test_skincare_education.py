@@ -25,16 +25,17 @@ def test_no_recommendation_no_effect_claim_as_fact_no_price():
     for bad in ("おすすめ", "最高", "一番", "効く", "治る", "治す", "円", "成分が", "うるおう", "発毛"):
         assert bad not in body, bad
     assert "皮膚科" in body and "診断" in body
-    assert "未確認" in J["practice"]["sentence_from_a_retail_listing"] and "メーカーの ページでは なく" in J["practice"]["sentence_from_a_retail_listing"]
-    assert "確認できなかった" in J["practice"]["botanience_note"]
+    assert "メーカーの 公式ショップ" in (NS / "docs/skincare_education.md").read_text(encoding="utf-8") and "short quotes only" in J["practice"]["source"]
+    assert "Botanience" in J["practice"]["brands_on_the_shop"] and "公式の ブランド" in J["practice"]["botanience_note"] and "まちがい" in J["practice"]["botanience_note"]
+    assert all(len(s) < 60 for s in J["practice"]["sentences"])                                                  # short quotes, not the page
     assert any("quoted as 'it says'" in r for r in J["rules"]) and any("no diagnosis" in r for r in J["rules"])
 
 
 def test_the_unread_site_is_recorded_as_pending_and_nothing_is_invented():
-    assert "not read" in J["pending"]["status"] and len(J["pending"]["what_waits"]) == 2
-    assert not re.search(r"https?://|@", json.dumps(J, ensure_ascii=False))
+    assert "prices not recorded" in J["pending"]["status"] and len(J["pending"]["what_waits"]) == 2
+    assert not re.search(r"https?://|@|￥|円", json.dumps(J, ensure_ascii=False))                                    # no address, no price
 
 
 def test_paper_records_the_education():
     paper = (NS / "docs/papers/sonnet_browser_paper.md").read_text(encoding="utf-8")
-    assert all(k in paper for k in ("skincare_education", "ラベルの読み方", "パッチテスト", "小売り"))
+    assert all(k in paper for k in ("skincare_education", "ラベルの読み方", "パッチテスト", "公式のブランド", "価格は記録しない"))

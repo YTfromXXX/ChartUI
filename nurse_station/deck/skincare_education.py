@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Skin- and hair-care EDUCATION units for the gemFairies' BCRN_File (the in-game card; points, not money). One unit per fairy, each with three plain points and one closed question.
 It teaches how to READ a label and how to use a product carefully; it recommends no product, gives no medical advice and repeats no maker's effect claim as fact.
-The R-21 example is a practice sentence taken from a retail listing (cosme.net, not the maker's own page) and is marked unverified; the name 'Botanience' could only be seen in the title of one retail page, so it is not treated as a confirmed series name."""
+The practice sentences are the maker's own words from its online shop (read on 2027-01-03), quoted short and marked as 'it says'; the earlier idea that 'Botanience' was unconfirmed was wrong: it is a brand on the maker's own shop."""
 import json
 import pathlib
 import sys
@@ -21,10 +21,12 @@ UNITS = [
      "question": {"q": "旅さきの 表示は?", "choices": ["ふだんと 同じと 決める", "読んで たしかめる", "読まない"], "answer": 1}},
 ]
 PRACTICE = {"label": "ラベルの 読み方の れんしゅう(商品の すすめでは ありません)",
-            "sentence_from_a_retail_listing": "「21 種類の 植物美容エキスを 配合し、合成香料・合成着色料は 無配合」(R-21 の 小売りの ページの 文。メーカーの ページでは なく、未確認)",
-            "exercise": ["どこまでが 「書いて ある こと」?", "「整える」など、はたらきを 言う 言葉は どれ?(メーカーの 説明で、たしかめた わけでは ない)", "自分の かみや 肌に 合うかは、この 文では わからない。"],
-            "botanience_note": "「ボタニエンス」は、小売りの 1 つの ページの 題にしか 見えず、シリーズ名としては 確認できなかった。"}
-PENDING_HOST = {"url_given_by_owner": "the maker's online shop", "status": "not read: this session's network does not allow the host; the owner is asked to allow it", "what_waits": ["the owner's free choice of products for the profiles", "maker-stated details of R-21 and the Botanience line"]}
+            "source": "the maker's own online shop, a Botanience 50 ml shampoo page, read on 2027-01-03; short quotes only",
+            "sentences": ["「21 種類の 植物美容エキス※1 が 毛髪を 保護し、…」と 書いて ある", "「※1」の あとに、エキスの 名前が ならんで いる(ちゅうしゃくの 読み方)", "「ご使用方法」: 髪を ぬらしてから 適量を とり、洗い、よく すすぐ(これは 使い方の 事実)"],
+            "exercise": ["「保護し」「導きます」のような、はたらきを 言う 言葉に しるしを つけよう(メーカーが そう 言って いる、という 意味)。", "「※」は、言葉の 説明が 下に ある しるし。下まで 読もう。", "知らない 成分の 名前は、そのまま 信じたり、こわがったり せず、メーカーか 専門家に 聞く。", "自分の かみや 肌に 合うかは、この 文では わからない。パッチテストで たしかめる。"],
+            "brands_on_the_shop": ["Mintvell", "Botanience", "R-21", "R21 Botanielle(べつの ライン)"],
+            "botanience_note": "「ボタニエンス」は、メーカーの ショップに 公式の ブランドとして 載って いた(先の 「未確認」は、小売りの ページしか 見て いなかった ための まちがい)。"}
+PENDING_HOST = {"url_given_by_owner": "the maker's online shop", "status": "read on 2027-01-03 after the owner allowed the host; product names only, prices not recorded", "what_waits": ["a longer unit on R-21 (only its product names were read so far)", "the owner's review of the catch-phrases"]}
 RULES = ["education only: no diagnosis, no treatment, no product recommendation", "a maker's or retailer's effect words are quoted as 'it says', never as fact", "no price, no comparison, no 'best'",
          "if skin or scalp trouble continues, see a doctor (stated in the game too)", "the unit gives in-game points like any lesson; points are not money; rest is always offered"]
 
@@ -39,7 +41,7 @@ def main():
     md = ["# スキンケアの きょういく(gemFairy の BCRN_File の 拡張)", "", "ラベルの 読みかたと、あんぜんな つかいかたを まなぶ。商品の すすめ、診断、治療の 話は しない。", ""]
     for u in UNITS:
         md += ["## %s: %s" % (u["fairy"], u["title"])] + ["- " + p for p in u["points"]] + ["", "もんだい: " + u["question"]["q"] + "(" + " / ".join(u["question"]["choices"]) + ")", ""]
-    md += ["## " + PRACTICE["label"], PRACTICE["sentence_from_a_retail_listing"], ""] + ["- " + e for e in PRACTICE["exercise"]] + ["", PRACTICE["botanience_note"], "", "## まだ", "- メーカーの ショップの ページは、この 環境では 読めない(許可が いる)。", ""]
+    md += ["## " + PRACTICE["label"], "出どころ: メーカーの 公式ショップ(2027-01-03 に 読んだ)。みじかい ひよう だけ。", ""] + ["- " + s for s in PRACTICE["sentences"]] + [""] + ["- " + e for e in PRACTICE["exercise"]] + ["", PRACTICE["botanience_note"], "", "## まだ", "- R-21 は 商品名だけ 読んだ。もっと くわしい たんげんは、このあと。", ""]
     (ROOT / "docs/skincare_education.md").write_text("\n".join(md), encoding="utf-8")
     print("wrote play/skincare_education.json and docs/skincare_education.md")
 

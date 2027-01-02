@@ -40,7 +40,8 @@ def test_the_pictures_are_recorded_but_not_stored_and_the_second_maker_is_left_e
     repo_imgs = [p for p in NS.rglob("*") if p.suffix.lower() in (".jpg", ".jpeg") and "mintvell" in p.name.lower()]
     assert not repo_imgs
     assert J["second_maker"]["profiles"] == [] and J["second_maker"]["status"] == "empty" and "guessed" in J["second_maker"]["why"]
-    assert "メーカーの同意はまだない" in MD and "リズム社" in MD
+    assert "メーカーの同意はまだない" in MD and "ボタニエンス シャンプー 50ml" in MD and "prices are deliberately not recorded" in J["maker"]
+    assert set(J["shop_seen"]) >= {"Mintvell", "Botanience", "R-21"} and not re.search(r"￥|円", json.dumps(J, ensure_ascii=False)) and "リズム社" in MD
     assert any("permission of the maker" in r for r in J["rules"]) and any("not endorsed" in r or "endorsed by" in r for r in J["rules"])
 
 

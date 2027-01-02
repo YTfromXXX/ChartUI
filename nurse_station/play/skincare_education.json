@@ -2,22 +2,34 @@
  "date": "2027-01-03",
  "extends": "BCRN_File of each gemFairy (in-game card)",
  "pending": {
-  "status": "not read: this session's network does not allow the host; the owner is asked to allow it",
+  "status": "read on 2027-01-03 after the owner allowed the host; product names only, prices not recorded",
   "url_given_by_owner": "the maker's online shop",
   "what_waits": [
-   "the owner's free choice of products for the profiles",
-   "maker-stated details of R-21 and the Botanience line"
+   "a longer unit on R-21 (only its product names were read so far)",
+   "the owner's review of the catch-phrases"
   ]
  },
  "practice": {
-  "botanience_note": "「ボタニエンス」は、小売りの 1 つの ページの 題にしか 見えず、シリーズ名としては 確認できなかった。",
+  "botanience_note": "「ボタニエンス」は、メーカーの ショップに 公式の ブランドとして 載って いた(先の 「未確認」は、小売りの ページしか 見て いなかった ための まちがい)。",
+  "brands_on_the_shop": [
+   "Mintvell",
+   "Botanience",
+   "R-21",
+   "R21 Botanielle(べつの ライン)"
+  ],
   "exercise": [
-   "どこまでが 「書いて ある こと」?",
-   "「整える」など、はたらきを 言う 言葉は どれ?(メーカーの 説明で、たしかめた わけでは ない)",
-   "自分の かみや 肌に 合うかは、この 文では わからない。"
+   "「保護し」「導きます」のような、はたらきを 言う 言葉に しるしを つけよう(メーカーが そう 言って いる、という 意味)。",
+   "「※」は、言葉の 説明が 下に ある しるし。下まで 読もう。",
+   "知らない 成分の 名前は、そのまま 信じたり、こわがったり せず、メーカーか 専門家に 聞く。",
+   "自分の かみや 肌に 合うかは、この 文では わからない。パッチテストで たしかめる。"
   ],
   "label": "ラベルの 読み方の れんしゅう(商品の すすめでは ありません)",
-  "sentence_from_a_retail_listing": "「21 種類の 植物美容エキスを 配合し、合成香料・合成着色料は 無配合」(R-21 の 小売りの ページの 文。メーカーの ページでは なく、未確認)"
+  "sentences": [
+   "「21 種類の 植物美容エキス※1 が 毛髪を 保護し、…」と 書いて ある",
+   "「※1」の あとに、エキスの 名前が ならんで いる(ちゅうしゃくの 読み方)",
+   "「ご使用方法」: 髪を ぬらしてから 適量を とり、洗い、よく すすぐ(これは 使い方の 事実)"
+  ],
+  "source": "the maker's own online shop, a Botanience 50 ml shampoo page, read on 2027-01-03; short quotes only"
  },
  "rules": [
   "education only: no diagnosis, no treatment, no product recommendation",
