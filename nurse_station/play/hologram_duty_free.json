@@ -1,0 +1,149 @@
+{
+ "brief": {
+  "blue_fairy": "Calla, the painting fairy of gemBlue",
+  "duty_free_note": "duty-free rules differ by country and time; this is a game, not advice; read the official guide before a real trip",
+  "event": "GemBlue's hologram night: a game event; blue goods cost one point less (never below one)",
+  "market": "in-game only: twelve invented goods priced in souvenir points; no real brand, money, payment, order or tax procedure",
+  "source_note": "the owner pasted another AI's literary reading of a living author's novels as an aeroplane-crew metaphor; it is unverified (some titles in it do not match real works); only the shape 'a short low route and a long high route, and a weekly shift' is borrowed, with invented characters; no sentence is copied",
+  "world": "a cyber-space hologram trip: three gates (a low short route, a high long route, the duty-free lounge); a fictional cabin-attendant fairy keeps a weekly shift sheet"
+ },
+ "categories": [
+  "おみやげ",
+  "ひこうき",
+  "ひかり"
+ ],
+ "colours": {
+  "accent": "#5ad1ff",
+  "bg": "#06122b",
+  "muted": "#a9c7e6",
+  "on": "#06122b",
+  "panel": "#0d2147",
+  "text": "#e6f4ff"
+ },
+ "date": "2027-01-03",
+ "event_discount": 1,
+ "gates": [
+  {
+   "idea": "a short low route",
+   "name": "ひくい そら(ちかい たび)"
+  },
+  {
+   "idea": "a long high route",
+   "name": "たかい そら(とおい たび)"
+  },
+  {
+   "idea": "the game market",
+   "name": "めんぜい ラウンジ"
+  }
+ ],
+ "items": [
+  {
+   "blue": true,
+   "category": "おみやげ",
+   "id": "handkerchief",
+   "name": "そらいろの ハンカチ",
+   "points": 3
+  },
+  {
+   "blue": false,
+   "category": "ひこうき",
+   "id": "tin",
+   "name": "ちいさな ひこうきの かんづめ(なかは ひみつの おはなし)",
+   "points": 5
+  },
+  {
+   "blue": false,
+   "category": "おみやげ",
+   "id": "soap",
+   "name": "ほしがたの せっけん(かおりは ゆうがたの くも)",
+   "points": 4
+  },
+  {
+   "blue": true,
+   "category": "ひかり",
+   "id": "bookmark",
+   "name": "ホログラムの しおり",
+   "points": 2
+  },
+  {
+   "blue": true,
+   "category": "ひかり",
+   "id": "glass",
+   "name": "あおい ガラスの たま",
+   "points": 6
+  },
+  {
+   "blue": false,
+   "category": "おみやげ",
+   "id": "notes",
+   "name": "うわさの ふせん(20 まい)",
+   "points": 2
+  },
+  {
+   "blue": true,
+   "category": "ひかり",
+   "id": "poster",
+   "name": "まどの そらの ポスター",
+   "points": 4
+  },
+  {
+   "blue": false,
+   "category": "ひこうき",
+   "id": "pillow",
+   "name": "ひこうきの まくら(てのひらサイズ)",
+   "points": 5
+  },
+  {
+   "blue": false,
+   "category": "おみやげ",
+   "id": "dice",
+   "name": "さいころ(6 つ セット)",
+   "points": 3
+  },
+  {
+   "blue": true,
+   "category": "ひかり",
+   "id": "starmap",
+   "name": "よぞらの ほしの ちず",
+   "points": 7
+  },
+  {
+   "blue": false,
+   "category": "ひこうき",
+   "id": "songcard",
+   "name": "うたの カード(じぶんで かく)",
+   "points": 3
+  },
+  {
+   "blue": false,
+   "category": "おみやげ",
+   "id": "notebook",
+   "name": "みどりいろの ノート",
+   "points": 2
+  }
+ ],
+ "max_per_item": 3,
+ "schema": "hologram-duty-free/1",
+ "shader": {
+  "fallback": "a short text if the device cannot draw it",
+  "kind": "a still fragment shader, one GPU context for the whole visit; a slider sets the hue"
+ },
+ "shift": [
+  {
+   "days": "月〜水",
+   "note": "ちかくを ゆっくり。乗客の ため息を ききながら、あたたかい お茶を わたす。",
+   "route": "低い空の 短い 路線"
+  },
+  {
+   "days": "木",
+   "note": "街の 人の ようすを 見て、メモを とる日。",
+   "route": "地上で 待機"
+  },
+  {
+   "days": "金〜日",
+   "note": "夜を こえて 遠くへ。朝日の 空で、あたらしい はじまりを つげる。",
+   "route": "高い空の 長い 路線"
+  }
+ ],
+ "start_points": 30
+}

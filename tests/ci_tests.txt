@@ -134,3 +134,4 @@ nurse_station/tests/test_fairy_travel_start.py
 nurse_station/tests/test_dashboard_decks.py
 nurse_station/tests/test_travel_dashboard_link.py
 nurse_station/tests/test_rumour_sugoroku.py
+nurse_station/tests/test_hologram_duty_free.py

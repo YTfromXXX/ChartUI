@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/hologram_duty_free.py",
+   "sha256": "096dff1815a85a851e1bd66239784aa1e2acff8ff3a226fdbf70c93a9b282303",
+   "bytes": 14583
+  },
+  {
+   "path": "play/hologram_duty_free.html",
+   "sha256": "a93ba15c72d69ed50469e1548859b37ccc75ba2c01cb3627b071c11fa4b9b6e4",
+   "bytes": 14944
+  },
+  {
+   "path": "play/hologram_duty_free.json",
+   "sha256": "f36f8c42029b2c6e859a094a0bf2359d93390b4479ceb8fda295342285cd7c3f",
+   "bytes": 4005
+  },
+  {
    "path": "deck/rumour_sugoroku.py",
    "sha256": "2c680c50642fb8a800d6d05ed8bc161c246d49287b6df998b3c4957e65e56367",
    "bytes": 19190
@@ -620,8 +635,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "dfe7bafc1fac0e82d7edc80cef609657f761e605b0b0b9ea8d136150be459492",
-   "bytes": 92502
+   "sha256": "1fd1faba8ab35101807f837e9924e663621b4990d89e9a9daec7d7afb884250f",
+   "bytes": 94517
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -704,7 +719,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "f529e013a87fc489b6583c8892d0cd1090b8f4253d071fee7c161156c565e620",
+ "manifest_digest_sha256": "e7503d3b25c6a758cf87e25d170d7e73a987b862be05781c7c4c6323712bf615",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
