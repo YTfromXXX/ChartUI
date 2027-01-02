@@ -1,0 +1,384 @@
+{
+ "format": "poster-v4/1",
+ "isProvisional": true,
+ "title": "ポスター第4案: スピン設計(蛇+ABCD・木-ABCD)と12量子ビットのカード、正直な予定",
+ "note": "A FICTIONAL, provisional plan, code-drawn. The quantum part is a plan: the sixteen 12-qubit cards are simulated on a classical machine (4096 amplitudes) and were not run on hardware; the 750+ qubit circuit is a layout plan only, a plan with no hardware, not built and impossible to simulate classically. The owner's image is not stored and not copied. There is no pressure, timer or payment reminder.",
+ "owner_image": {
+  "stored": false,
+  "copied": false,
+  "body_used": false,
+  "features_used": [
+   "蛇の鱗のような柄(コードで描いた模様として)"
+  ]
+ },
+ "spin_design": {
+  "spins": 8,
+  "configurations": 256,
+  "letters": "ABCD",
+  "snake_sign": "+",
+  "tree_sign": "-",
+  "pairs": "蛇X と 木X を対にして、位相(ZZ)をかける",
+  "bmi_256_meaning": "undecided; one reading offered: 2**8 = 256 configurations of eight spins",
+  "medical_meaning": false
+ },
+ "large_circuit_plan": {
+  "qubits_target": 750,
+  "cards": 64,
+  "qubits_per_card": 12,
+  "total_qubits": 768,
+  "built": false,
+  "run_on_hardware": false,
+  "classical_simulation_possible": false,
+  "hardware_access_of_claude": false,
+  "note": "2の750乗の状態は、古典計算機では保持できない。ここでは、12量子ビットのカードを64枚並べる配置の案だけ"
+ },
+ "roadmap": [
+  {
+   "item": "設計の文章(このポスター)",
+   "status": "済み(デモ)",
+   "note": "このページ"
+  },
+  {
+   "item": "スピン8個の256通りの数え上げ",
+   "status": "済み(計算で確認)",
+   "note": "蛇4つ(+)と木4つ(−)、2の8乗"
+  },
+  {
+   "item": "12量子ビットのカード16枚の、古典計算機での模擬",
+   "status": "済み(計算で確認)",
+   "note": "4096個の振幅を、この環境で計算した"
+  },
+  {
+   "item": "BMI-256 の意味づけ",
+   "status": "未定(あなたが決める)",
+   "note": "BMI は一般に体格指数。医療の意味は持たせず、256通りの案だけ"
+  },
+  {
+   "item": "750量子ビット以上の回路設計",
+   "status": "計画のみ",
+   "note": "64枚×12=768の配置図だけ。作っていない。古典計算機では模擬できない"
+  },
+  {
+   "item": "実機での実行",
+   "status": "未(私には実機へのアクセスがない)",
+   "note": "実機なし。量子の宣伝も、しない"
+  },
+  {
+   "item": "カードの配布・公開",
+   "status": "未(あなたが決める。私は公開しない)",
+   "note": "公開は、あなたの決定。ここは、ファイルを置いただけ"
+  },
+  {
+   "item": "人体の形状の研究",
+   "status": "しない",
+   "note": "画像の人物の体は使わない。医療にあたる内容は、範囲の外"
+  }
+ ],
+ "cards": [
+  {
+   "card": 0,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00000000",
+     "p": 0.929942
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.036794
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00100010",
+     "p": 0.020462
+    }
+   ],
+   "card_number_read_back": 0
+  },
+  {
+   "card": 1,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00000000",
+     "p": 0.744656
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.127763
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00100010",
+     "p": 0.068523
+    }
+   ],
+   "card_number_read_back": 1
+  },
+  {
+   "card": 2,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00000000",
+     "p": 0.506217
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.226007
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00100010",
+     "p": 0.113239
+    }
+   ],
+   "card_number_read_back": 2
+  },
+  {
+   "card": 3,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.283819
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00000000",
+     "p": 0.283819
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00100010",
+     "p": 0.126715
+    }
+   ],
+   "card_number_read_back": 3
+  },
+  {
+   "card": 4,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.277781
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.228188
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00000000",
+     "p": 0.124019
+    }
+   ],
+   "card_number_read_back": 4
+  },
+  {
+   "card": 5,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.322897
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.217475
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.144161
+    }
+   ],
+   "card_number_read_back": 5
+  },
+  {
+   "card": 6,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.374886
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.252491
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00010001",
+     "p": 0.134679
+    }
+   ],
+   "card_number_read_back": 6
+  },
+  {
+   "card": 7,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.364277
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.364277
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01010101",
+     "p": 0.0625
+    }
+   ],
+   "card_number_read_back": 7
+  },
+  {
+   "card": 8,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.441994
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.297689
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11111111",
+     "p": 0.098872
+    }
+   ],
+   "card_number_read_back": 8
+  },
+  {
+   "card": 9,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.454559
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "00110011",
+     "p": 0.202944
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11111111",
+     "p": 0.129869
+    }
+   ],
+   "card_number_read_back": 9
+  },
+  {
+   "card": 10,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.394644
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.176194
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11111111",
+     "p": 0.141777
+    }
+   ],
+   "card_number_read_back": 10
+  },
+  {
+   "card": 11,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.283819
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.283819
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11111111",
+     "p": 0.126715
+    }
+   ],
+   "card_number_read_back": 11
+  },
+  {
+   "card": 12,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.362076
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11101110",
+     "p": 0.199158
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01110111",
+     "p": 0.161653
+    }
+   ],
+   "card_number_read_back": 12
+  },
+  {
+   "card": 13,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.3816
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11101110",
+     "p": 0.257013
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01000100",
+     "p": 0.109024
+    }
+   ],
+   "card_number_read_back": 13
+  },
+  {
+   "card": 14,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.337435
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11101110",
+     "p": 0.277191
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01000100",
+     "p": 0.185605
+    }
+   ],
+   "card_number_read_back": 14
+  },
+  {
+   "card": 15,
+   "norm": 1.0,
+   "top3": [
+    {
+     "spins_snake_ABCD_tree_ABCD": "01100110",
+     "p": 0.25
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "01000100",
+     "p": 0.25
+    },
+    {
+     "spins_snake_ABCD_tree_ABCD": "11001100",
+     "p": 0.25
+    }
+   ],
+   "card_number_read_back": 15
+  }
+ ],
+ "preview": "play/poster_v4.html"
+}
