@@ -71,7 +71,7 @@ def test_the_spec_in_the_nurse_station_agrees_with_this_module():
     assert c["container_hex"] == b.to_hex_356(v) and c["tag"] == v & 63 and c["single_bit_flips_caught"] == sum(1 for i in range(356) if not b.verify_356(v ^ (1 << i))) and d["fingerprint"]["digest_hex"] == format(b.fingerprint_350(SAMPLE), "088x")
     assert d["holdings_in_game"] == {o: n for o, n in zip(b.OWNERS, (5, 7, 5, 3))} or set(d["holdings_in_game"]) == set(b.OWNERS)
     assert d["burn"]["burned_points"] == [b.burn_points(s) for s in d["burn"]["spent_points"]]
-    assert d["implementation"]["existing_files_changed"] is False and d["implementation"]["module"] == "python_vm_api/bcrn_file.py"
+    assert d["implementation"]["existing_files_changed"] == ["python_vm_api/graphql_runtime.py (wiring only, for P3)"] and d["implementation"]["module"] == "python_vm_api/bcrn_file.py"
 
 
 def _card(**over):

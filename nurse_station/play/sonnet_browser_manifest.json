@@ -155,18 +155,23 @@
   },
   {
    "path": "play/bcrn_game.json",
-   "sha256": "15bc44976627a22bf57a00cb5032e36ed4bfcca459dd1acded1f6b1b8c37c5a3",
-   "bytes": 9045
+   "sha256": "4c2dafc99803cf739da2683f07bc8a46f00d6ad43a6efa7e40c0a13d537b5db1",
+   "bytes": 9303
   },
   {
    "path": "play/bcrn_deck.pptx",
-   "sha256": "96af27076483cb6ac3ab6905708e010a77ebcd1174a98ebf9328eb99301dc207",
-   "bytes": 76652
+   "sha256": "d9dfacfe0e7e53ae529a1b2972afe62e9f58bfb9750d4d34968665f772125896",
+   "bytes": 76710
   },
   {
    "path": "play/two_shot_plan.json",
    "sha256": "4b8f662916f16197e6f7dc9de3544fa2f31c3c6d01e072c946e591a3a56c9998",
    "bytes": 4765
+  },
+  {
+   "path": "play/jan_plan.json",
+   "sha256": "fe184d37315992c0830f5f076a6de3cc8e66476e4c1887668f99b2f5fcc3d87e",
+   "bytes": 7658
   },
   {
    "path": "play/sha_circuits/check_n72.qasm",
@@ -190,8 +195,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "9b12c09b1e674559dab8f28f8a4e62261952621e1cd177217c2cbac1c7c82b98",
-   "bytes": 36547
+   "sha256": "09618eec0481c437b7682425cabe6e9c9566d3565b95ae741d95e1cf0f4ed719",
+   "bytes": 38381
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -274,7 +279,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "976ce99a39591c3a373a56304e3000b2dfd4fbc225cdde6ddef37a92699aa729",
+ "manifest_digest_sha256": "24efc363feb7749e41d82be74cc7f415ddf22ec044751d1ee0ced7dcf28bcb29",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

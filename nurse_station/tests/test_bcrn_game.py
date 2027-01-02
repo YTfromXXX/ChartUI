@@ -114,11 +114,11 @@ def test_the_sha_356_container_holds_the_sha_350_fingerprint_and_the_plan_is_hon
     compact = slides[12][0].replace("\n", "").replace("\v", "").replace(" ", "")
     assert c["container_hex"][:45] in compact and c["container_hex"][45:] in compact and "ちょうど 89 桁" in slides[12][0] and "安全のためのものではない" in slides[12][0]
     assert [x["id"] for x in D["plan"]] == ["P%d" % i for i in range(7)] and [x["status_ja"] for x in D["plan"]][:3] == ["済み", "済み(検査つき)", "済み"] and all(x["status"].startswith("not") for x in D["plan"][3:6])
-    assert "python_vm_api/bcrn_file.py" in slides[13][0] and "既存のファイルは変更していない" in slides[13][0] and "範囲の外" in slides[13][0] and all(x["item_ja"] in slides[13][0] for x in D["plan"])
+    assert "python_vm_api/bcrn_file.py" in slides[13][0] and "配線だけ" in slides[13][0] and "範囲の外" in slides[13][0] and all(x["item_ja"] in slides[13][0] for x in D["plan"])
     impl = D["implementation"]
-    assert impl["existing_files_changed"] is False and impl["meters_named"] == {"DAY_CANDY": "day_meter", "Section_Candy": "section_meter", "reason": "candy.py in that folder is CandyMode, a provider route: a different thing"} and "a price, an amount of money or a wallet is refused" in impl["strict_schema"]
+    assert impl["existing_files_changed"] == ["python_vm_api/graphql_runtime.py (wiring only, for P3)"] and impl["meters_named"] == {"DAY_CANDY": "day_meter", "Section_Candy": "section_meter", "reason": "candy.py in that folder is CandyMode, a provider route: a different thing"} and "a price, an amount of money or a wallet is refused" in impl["strict_schema"]
 
 
 def test_the_paper_records_the_container_the_implementation_and_the_folder_naming():
-    for need in ("SHA-356", "89 桁", "`python_vm_api/bcrn_file.py`", "既存のファイルは、1 つも変更していない", "day_meter", "section_meter", "candy.py"):
+    for need in ("SHA-356", "89 桁", "`python_vm_api/bcrn_file.py`", "配線のため", "day_meter", "section_meter", "candy.py"):
         assert need in PAPER

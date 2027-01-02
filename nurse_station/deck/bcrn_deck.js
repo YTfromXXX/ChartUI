@@ -140,8 +140,8 @@ s = pres.addSlide({ masterName: "LIGHT" });
 s.addText("BCRN_File の実装と計画", { placeholder: "title" });
 const prow = [["", "項目", "状態"], ...D.plan.map(x => [x.id, x.item_ja, x.status_ja])];
 s.addTable(prow.map((r, ri) => r.map((c, ci) => ({ text: c, options: { bold: ri === 0 || ci === 0, color: ri === 0 ? C.background1 : C.text1, fill: { color: ri === 0 ? C.accent2 : (ri % 2 ? C.background2 : C.background1) }, fontFace: "Yu Gothic", fontSize: 11 } }))), { x: 0.5, y: 1.25, w: 9.0, colW: [0.6, 5.4, 3.0], rowH: 0.4, border: { type: "solid", color: C.background2, pt: 0.5 }, objectName: "Plan table" });
-T(s, "実装は python_vm_api/bcrn_file.py(新しい1ファイル。既存のファイルは変更していない。名前は、フォルダの流儀に合わせた)。", { x: 0.5, y: 4.85, w: 8.6, h: 0.45, fontSize: 11, color: C.text2, objectName: "Implementation note" });
-s.addNotes("実装は新しい1ファイルだけで、既存のファイルは変えていません。GraphQLに出す、画面に出す、人と遊ぶ、は、まだです。");
+T(s, "実装は python_vm_api/bcrn_file.py と bcrn_rack.py、schema/bcrn_rack.graphql(新しい3ファイル)。既存で変えたのは、graphql_runtime.py の配線だけ。名前は、フォルダの流儀に合わせた。", { x: 0.5, y: 4.85, w: 8.6, h: 0.45, fontSize: 11, color: C.text2, objectName: "Implementation note" });
+s.addNotes("実装は新しい3ファイルで、既存のファイルで変えたのは、GraphQLの配線だけです。あなたが書き換えたP3(gemFairy達に聞く)とP4(Swift環境)は、これからです。");
 
 // 13. what to decide next
 s = pres.addSlide({ masterName: "LIGHT" });

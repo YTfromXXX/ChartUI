@@ -428,3 +428,6 @@
 
 ## 65. 追記 (2027-01-02): P3(GraphQL に出す)と、AWS の 2 発の計画、署名の道具
 **P3**: 札を、GraphQL の読み取りだけの問い合わせとして出した(`schema/bcrn_rack.graphql` と `python_vm_api/bcrn_rack.py`)。`letter_rack` と同じ作りで、型は `Bcrn…`、Query は `bcrn…`(`bcrnFile`、`bcrnValidate`、`bcrnVerifyFingerprint`、`bcrnBurn`)。既存のコードの変更は `graphql_runtime.py` の配線だけ。**基本のスキーマ、`sample_queries.graphql`、自動生成の型は、変更していない**(型の生成は基本のスキーマだけを読むので、再生成は要らない)。価格、金額、ウォレット、市場に当たる名前は、スキーマに無く、足さない(検査あり)。既存の合成の検査 1 件は、3 つ目の部分スキーマを数える形に直した。**2 発の計画**: `play/two_shot_plan.json`。Apollo の 50 ドルは AWS には使えない。私は AWS に接続できず、実行していない。**署名の道具**: `deck/sign_measured_file.py`(保有者側。鍵は指定ファイルから読むだけ)。
+
+## 66. 追記 (2027-01-02): 1月の計画(256量子ビットのIonQ、4日までのlenia_OS、tleibniz_OSの検索語、AWSアカウント、Swift配布)
+`play/jan_plan.json`。256 = 22 個の 12 量子ビットの独立した依頼(1 つの連結した回路ではない)。「100 分割ショット」は 2 通りに読めたので両方を計算(B: 100 ショットを 22 個に分ける約14.6ドル、A: 各 100 ショットで約182.6ドル)。先の 16.6 ドルは 2 依頼の数字だった。lenia_OS は Emerald で 2 依頼(花・蛇)、約 0.92 ドル。AWS のアカウントは、あなただけが取得できる。計画(P0〜P6)は、あなたが書き換えた P3(gemFairy達に聞く)と P4(Swift 環境)に合わせた。GraphQL は P1 に含めて済みとした。`existing_files_changed` は、`graphql_runtime.py` の配線だけと、正直に直した。
