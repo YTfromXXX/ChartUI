@@ -1,0 +1,301 @@
+{
+ "format": "aws-plan/1",
+ "isProvisional": true,
+ "note": "PLAN ONLY. Nothing is connected to AWS, run, benchmarked, signed or published here, and Claude has no AWS access and no keys. The Braket facts are summaries of a documentation and pricing search; the pages were not opened, so they are reported, not verified, and the current AWS pages decide. No key, token, account number or address is stored. No pressure.",
+ "owner_plan_as_told": {
+  "wig": {
+   "materials_yen": 1500,
+   "labour_hours": 3,
+   "includes": "the tarot card event arrangement built into the wig"
+  },
+  "machines": [
+   {
+    "name_as_first_given": "thelm_Leibniz_OS",
+    "name_as_given_now": "tleibniz_OS",
+    "qubits": 756,
+    "spelling_to_confirm": true
+   },
+   {
+    "name": "lenia_OS",
+    "qubits": 744
+   }
+  ],
+  "shot_duration_wish_seconds": 0.03,
+  "deliver": "the 12-qubit file format",
+  "app": {
+   "name": "Sonnet Browser",
+   "platform": "iOS only",
+   "price_incl_tax_yen": 1500,
+   "contains": [
+    "a search engine",
+    "a 3-card tarot (event arrangement) picker"
+   ],
+   "aws_connection": "asked how"
+  }
+ },
+ "braket_reported": {
+  "devices": [
+   {
+    "provider": "IQM",
+    "name": "Garnet",
+    "qubits": 20,
+    "kind": "gate"
+   },
+   {
+    "provider": "IQM",
+    "name": "Emerald",
+    "qubits": 54,
+    "kind": "gate"
+   },
+   {
+    "provider": "Rigetti",
+    "name": "Ankaa-3",
+    "qubits": 84,
+    "kind": "gate"
+   },
+   {
+    "provider": "QuEra",
+    "name": "Aquila",
+    "qubits": "hundreds of atoms",
+    "kind": "analog Hamiltonian simulation"
+   },
+   {
+    "provider": "IonQ",
+    "name": "Forte / Aria",
+    "qubits": "not confirmed",
+    "kind": "gate"
+   }
+  ],
+  "simulators": [
+   "SV1 (state vector)",
+   "DM1 (density matrix)",
+   "TN1 (tensor network)"
+  ],
+  "gate_model_device_with_700_plus_qubits_found": false,
+  "pricing_structure": "a per-task fee plus a per-shot fee that depends on the device; spending limits can be set per device",
+  "shots": "a number of shots per task (for example 10 to 100,000 depending on the device), not a duration",
+  "source_status": "reported: search summaries of the AWS pages, unopened"
+ },
+ "feasibility": {
+  "single_744_or_756_qubit_gate_circuit_on_braket": false,
+  "shot_duration_0_03_s_settable": false,
+  "alternative": "run independent 12-qubit tasks: 744 = 62 x 12 and 756 = 63 x 12, so the 'qubit total' is a tiling, not one connected circuit; benchmark each task's elapsed time and counts instead of setting 0.03 s",
+  "tilings": [
+   {
+    "qubits": 744,
+    "tasks_of_12_qubits": 62,
+    "divides_exactly": true,
+    "independent_tasks": true,
+    "one_connected_circuit": false
+   },
+   {
+    "qubits": 756,
+    "tasks_of_12_qubits": 63,
+    "divides_exactly": true,
+    "independent_tasks": true,
+    "one_connected_circuit": false
+   }
+  ],
+  "classical_joint_simulation_possible": false
+ },
+ "cost_formula": "tasks x (per_task + shots x per_shot), using the rates below",
+ "rates_reported_usd": {
+  "per_task_usd": 0.3,
+  "per_shot_usd_reported": {
+   "IQM Garnet (20 qubits)": 0.00145,
+   "IQM Emerald (54 qubits)": 0.0016,
+   "IonQ Forte": 0.08
+  }
+ },
+ "cost_examples_usd": [
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 62,
+   "shots_per_task": 100,
+   "usd": 27.59
+  },
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 62,
+   "shots_per_task": 1000,
+   "usd": 108.5
+  },
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 63,
+   "shots_per_task": 100,
+   "usd": 28.03
+  },
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 63,
+   "shots_per_task": 1000,
+   "usd": 110.25
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 62,
+   "shots_per_task": 100,
+   "usd": 28.52
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 62,
+   "shots_per_task": 1000,
+   "usd": 117.8
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 63,
+   "shots_per_task": 100,
+   "usd": 28.98
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 63,
+   "shots_per_task": 1000,
+   "usd": 119.7
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 62,
+   "shots_per_task": 100,
+   "usd": 514.6
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 62,
+   "shots_per_task": 1000,
+   "usd": 4978.6
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 63,
+   "shots_per_task": 100,
+   "usd": 522.9
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 63,
+   "shots_per_task": 1000,
+   "usd": 5058.9
+  }
+ ],
+ "connection_steps_owner_side": [
+  [
+   "P1",
+   "AWS の口座と、最小の権限(Braket を使う権限だけ)、多要素認証を整える"
+  ],
+  [
+   "P2",
+   "費用の上限(予算と、装置ごとの支出の上限)を、実行の前に設定する"
+  ],
+  [
+   "P3",
+   "自分の端末に SDK を入れる(pip install amazon-braket-sdk)。鍵はリポジトリにもアプリにも入れない"
+  ],
+  [
+   "P4",
+   "deck/braket_runner_template.py を、ローカルのシミュレータで動かす(AWS に接続しない)"
+  ],
+  [
+   "P5",
+   "シミュレータ(SV1)で、1枚のカードを、少ないショット数で動かす"
+  ],
+  [
+   "P6",
+   "実機で、1枚のカードを、100ショット程度で1回だけ動かし、費用と所要時間を記録する"
+  ],
+  [
+   "P7",
+   "結果のファイル(qcard12)の measured 欄を埋め、要約を計算し、保有者が署名する"
+  ],
+  [
+   "P8",
+   "62 個と 63 個の独立した依頼は、費用を見積もってから、あなたの決定で、実行する"
+  ]
+ ],
+ "ios_app": {
+  "platform": "iOS only",
+  "price_incl_tax_yen": 1500,
+  "holds_aws_credentials": false,
+  "calls_braket_directly": false,
+  "reads": "signed static result files (the qcard12 files), bundled or fetched over HTTPS",
+  "why": "a one-time 1,500 yen price cannot pay for per-use quantum tasks, and credentials must not be in an app",
+  "search_engine": {
+   "decided": false,
+   "note": "still one of the owner's open decisions"
+  },
+  "tarot": {
+   "spread_of": 3,
+   "positions": [
+    "きっかけ",
+    "いま",
+    "つぎ"
+   ],
+   "deck_default": "the 16 qcard12 cards",
+   "ordered_spreads_of_16": 3360,
+   "deck_alternative_major_arcana_22": 9240,
+   "each_card_is_a_12_qubit_file": true,
+   "three_cards_total_qubits": 36,
+   "joint_state_simulable": false,
+   "entertainment_only": true,
+   "no_medical_legal_financial_advice": true
+  },
+  "owner_needs": [
+   "an Apple Developer account (the owner's)",
+   "the store review rules checked",
+   "a privacy statement"
+  ],
+  "claude_can_publish": false
+ },
+ "rules": [
+  [
+   "R1",
+   "シミュレータで確かめてから、実機を使う"
+  ],
+  [
+   "R2",
+   "費用の上限を決めてから、依頼を出す"
+  ],
+  [
+   "R3",
+   "最初は少ないショット数(100程度)で、1回だけ"
+  ],
+  [
+   "R4",
+   "鍵、口座番号、トークンを、リポジトリ、アプリ、会話に入れない"
+  ],
+  [
+   "R5",
+   "結果のファイルは、要約を計算し、保有者が署名する。議長は署名しない"
+  ],
+  [
+   "R6",
+   "0.03秒は約束しない。依頼ごとの所要時間を記録する"
+  ],
+  [
+   "R7",
+   "744と756は、12量子ビットの独立した依頼の数(62と63)として書く。1つの回路とは書かない"
+  ],
+  [
+   "R8",
+   "装置の名前の綴り(thelm_Leibniz_OS と tleibniz_OS)を、あなたが確定する"
+  ],
+  [
+   "R9",
+   "配布と公開は、あなたが決める"
+  ],
+  [
+   "R10",
+   "タロットは娯楽。医療・法律・お金の助言にしない。急がせない。休んでよい"
+  ]
+ ],
+ "statuses": {
+  "connected_to_aws": false,
+  "run_on_hardware": false,
+  "benchmarked": false,
+  "signed": false,
+  "published": false
+ }
+}

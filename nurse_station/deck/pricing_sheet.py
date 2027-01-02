@@ -9,11 +9,11 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-INPUTS = {"tax_rate": 0.10, "materials_yen": 1800, "labour_hours": 2.5, "hourly_yen": 1200, "overhead_rate": 0.10, "target_margin": 0.30, "mother_salon_price_incl_tax": 12000}
+INPUTS = {"tax_rate": 0.10, "materials_yen": 1500, "labour_hours": 3, "hourly_yen": 1200, "overhead_rate": 0.10, "target_margin": 0.30, "mother_salon_price_incl_tax": 12000}
 # REPORTED (an unopened AI overview; not verified): base training wigs of one maker, tax-included yen. The wholesale price where one was given, else the low end of the retail range.
 WIGS = [("FB-606(基礎カット)", "卸", 5445), ("AR-3000EB(レディースベーシック)", "通販(下限)", 6490), ("MC-004 VER.2(メンズベーシック)", "卸", 6380), ("EX-7(毛量バランス)", "卸", 8250),
         ("337S(カット上位)", "通販(下限)", 13420), ("R-008(理容師実技試験系)", "卸", 17930), ("906DE2(美容師実技デザイン巻き系)", "卸", 31515)]
-APP = {"dev_hours": 80, "dev_hourly_yen": 3000, "server_monthly_yen": 0, "months": 12, "store_fee": 0.30, "store_fee_small_business_reported": 0.15, "units": [50, 200, 1000]}
+APP = {"price_incl_tax": 1500, "dev_hours": 80, "dev_hourly_yen": 3000, "server_monthly_yen": 0, "months": 12, "store_fee": 0.30, "store_fee_small_business_reported": 0.15, "units": [50, 200, 1000]}
 
 
 def wig_row(name, kind, incl, inp=INPUTS):
@@ -36,10 +36,18 @@ def app_row(units, inp=INPUTS, app=APP, fee=None):
     return {"units": units, "total_cost": total, "cost_per_unit": round(per_unit, 2), "net_needed": round(net_needed, 2), "price_ex_tax": round(before_fee, 2), "price_incl_tax": round(before_fee * (1 + inp["tax_rate"]), 2)}
 
 
+def breakeven(fee, inp=INPUTS, app=APP):
+    """Units needed at the owner's price of 1,500 yen (tax included): to cover the cost, and to reach the target margin."""
+    import math
+    total = app["dev_hours"] * app["dev_hourly_yen"] + app["server_monthly_yen"] * app["months"]
+    net = app["price_incl_tax"] / (1 + inp["tax_rate"]) * (1 - fee)
+    return {"fee": fee, "net_per_unit": round(net, 2), "total_cost": total, "breakeven_units": math.ceil(total / net), "target_margin_units": math.ceil(total / (net * (1 - inp["target_margin"])))}
+
+
 def build_spec():
     return {"format": "pricing-estimate/1", "isProvisional": True,
             "note": "Arithmetic only, all provisional, and not advice. The base-wig prices are reported by an unopened AI overview and are not verified. The materials, hours, hourly rates, overhead, margin, development cost, unit counts and store fee are assumptions to be replaced by the owner's real numbers. The store fee is general knowledge, not verified. No payment is taken anywhere and no pressure is used. The wig in the owner's photo is a third-party work whose rights are not known; nothing from it is stored.",
-            "inputs": INPUTS, "wigs": [wig_row(*w) for w in WIGS], "app_inputs": APP, "app_rows": [app_row(u) for u in APP["units"]], "app_rows_small_business": [app_row(u, fee=APP["store_fee_small_business_reported"]) for u in APP["units"]],
+            "inputs": INPUTS, "wigs": [wig_row(*w) for w in WIGS], "app_inputs": APP, "app_rows": [app_row(u) for u in APP["units"]], "app_rows_small_business": [app_row(u, fee=APP["store_fee_small_business_reported"]) for u in APP["units"]], "app_at_owner_price": {"standard_fee": breakeven(APP["store_fee"]), "small_business_fee_reported": breakeven(APP["store_fee_small_business_reported"])},
             "sources": {"wig_prices": "reported: an AI overview pasted by the owner, links not opened", "mother_salon_price": "reported by the owner"},
             "rights_flag": "the photographed wig is a third-party work; selling copies or using the photo in a banner needs the rights holders' permission"}
 
@@ -95,7 +103,18 @@ def build_xlsx(path):
         s.cell(r, 4, "=C%d/(1-入力!$B$8)" % r)
         s.cell(r, 5, "=D%d/(1-$B$7)" % r)
         s.cell(r, 6, "=E%d*(1+入力!$B$3)" % r)
-    for col, wd in zip("ABCDEF", (34, 16, 18, 20, 22, 14)):
+    s["A15"], s["A15"].font = "あなたの価格案での損益分岐", Font(bold=True)
+    labels = [("販売価格(税込・円、あなたの案)", APP["price_incl_tax"], None), ("税抜", "=B16/(1+入力!$B$3)", None), ("手数料後の手取り(1本)", "=B17*(1-$B$7)", "=B17*(1-$B$8)"), ("総コスト", "=$B$3*$B$4+$B$5*$B$6", "=B19"),
+              ("損益分岐の本数", "=ROUNDUP(B19/B18,0)", "=ROUNDUP(C19/C18,0)"), ("目標利益率に届く本数", "=ROUNDUP(B19/(B18*(1-入力!$B$8)),0)", "=ROUNDUP(C19/(C18*(1-入力!$B$8)),0)")]
+    s["B15"], s["C15"] = "標準の手数料", "小規模事業者(報告・未確認)"
+    for i, (k, b, c) in enumerate(labels):
+        s.cell(16 + i, 1, k)
+        cell = s.cell(16 + i, 2, b)
+        if i == 0:
+            cell.fill = PatternFill("solid", fgColor="FFF2CC")
+        if c is not None:
+            s.cell(16 + i, 3, c)
+    for col, wd in zip("ABCDEF", (34, 16, 26, 20, 22, 14)):
         s.column_dimensions[col].width = wd
     wb.save(path)
 

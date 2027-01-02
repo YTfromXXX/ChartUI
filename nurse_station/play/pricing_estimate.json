@@ -4,8 +4,8 @@
  "note": "Arithmetic only, all provisional, and not advice. The base-wig prices are reported by an unopened AI overview and are not verified. The materials, hours, hourly rates, overhead, margin, development cost, unit counts and store fee are assumptions to be replaced by the owner's real numbers. The store fee is general knowledge, not verified. No payment is taken anywhere and no pressure is used. The wig in the owner's photo is a third-party work whose rights are not known; nothing from it is stored.",
  "inputs": {
   "tax_rate": 0.1,
-  "materials_yen": 1800,
-  "labour_hours": 2.5,
+  "materials_yen": 1500,
+  "labour_hours": 3,
   "hourly_yen": 1200,
   "overhead_rate": 0.1,
   "target_margin": 0.3,
@@ -17,80 +17,81 @@
    "kind": "卸",
    "base_incl_tax": 5445,
    "base_ex_tax": 4950.0,
-   "cost_ex_tax": 9750.0,
-   "cost_with_overhead": 10725.0,
-   "price_at_target_ex_tax": 15321.43,
-   "price_at_target_incl_tax": 16853.57,
-   "margin_at_mother_price": 0.0169
+   "cost_ex_tax": 10050.0,
+   "cost_with_overhead": 11055.0,
+   "price_at_target_ex_tax": 15792.86,
+   "price_at_target_incl_tax": 17372.14,
+   "margin_at_mother_price": -0.0134
   },
   {
    "model": "AR-3000EB(レディースベーシック)",
    "kind": "通販(下限)",
    "base_incl_tax": 6490,
    "base_ex_tax": 5900.0,
-   "cost_ex_tax": 10700.0,
-   "cost_with_overhead": 11770.0,
-   "price_at_target_ex_tax": 16814.29,
-   "price_at_target_incl_tax": 18495.71,
-   "margin_at_mother_price": -0.0789
+   "cost_ex_tax": 11000.0,
+   "cost_with_overhead": 12100.0,
+   "price_at_target_ex_tax": 17285.71,
+   "price_at_target_incl_tax": 19014.29,
+   "margin_at_mother_price": -0.1092
   },
   {
    "model": "MC-004 VER.2(メンズベーシック)",
    "kind": "卸",
    "base_incl_tax": 6380,
    "base_ex_tax": 5800.0,
-   "cost_ex_tax": 10600.0,
-   "cost_with_overhead": 11660.0,
-   "price_at_target_ex_tax": 16657.14,
-   "price_at_target_incl_tax": 18322.86,
-   "margin_at_mother_price": -0.0688
+   "cost_ex_tax": 10900.0,
+   "cost_with_overhead": 11990.0,
+   "price_at_target_ex_tax": 17128.57,
+   "price_at_target_incl_tax": 18841.43,
+   "margin_at_mother_price": -0.0991
   },
   {
    "model": "EX-7(毛量バランス)",
    "kind": "卸",
    "base_incl_tax": 8250,
    "base_ex_tax": 7500.0,
-   "cost_ex_tax": 12300.0,
-   "cost_with_overhead": 13530.0,
-   "price_at_target_ex_tax": 19328.57,
-   "price_at_target_incl_tax": 21261.43,
-   "margin_at_mother_price": -0.2403
+   "cost_ex_tax": 12600.0,
+   "cost_with_overhead": 13860.0,
+   "price_at_target_ex_tax": 19800.0,
+   "price_at_target_incl_tax": 21780.0,
+   "margin_at_mother_price": -0.2705
   },
   {
    "model": "337S(カット上位)",
    "kind": "通販(下限)",
    "base_incl_tax": 13420,
    "base_ex_tax": 12200.0,
-   "cost_ex_tax": 17000.0,
-   "cost_with_overhead": 18700.0,
-   "price_at_target_ex_tax": 26714.29,
-   "price_at_target_incl_tax": 29385.71,
-   "margin_at_mother_price": -0.7142
+   "cost_ex_tax": 17300.0,
+   "cost_with_overhead": 19030.0,
+   "price_at_target_ex_tax": 27185.71,
+   "price_at_target_incl_tax": 29904.29,
+   "margin_at_mother_price": -0.7444
   },
   {
    "model": "R-008(理容師実技試験系)",
    "kind": "卸",
    "base_incl_tax": 17930,
    "base_ex_tax": 16300.0,
-   "cost_ex_tax": 21100.0,
-   "cost_with_overhead": 23210.0,
-   "price_at_target_ex_tax": 33157.14,
-   "price_at_target_incl_tax": 36472.86,
-   "margin_at_mother_price": -1.1276
+   "cost_ex_tax": 21400.0,
+   "cost_with_overhead": 23540.0,
+   "price_at_target_ex_tax": 33628.57,
+   "price_at_target_incl_tax": 36991.43,
+   "margin_at_mother_price": -1.1578
   },
   {
    "model": "906DE2(美容師実技デザイン巻き系)",
    "kind": "卸",
    "base_incl_tax": 31515,
    "base_ex_tax": 28650.0,
-   "cost_ex_tax": 33450.0,
-   "cost_with_overhead": 36795.0,
-   "price_at_target_ex_tax": 52564.29,
-   "price_at_target_incl_tax": 57820.71,
-   "margin_at_mother_price": -2.3729
+   "cost_ex_tax": 33750.0,
+   "cost_with_overhead": 37125.0,
+   "price_at_target_ex_tax": 53035.71,
+   "price_at_target_incl_tax": 58339.29,
+   "margin_at_mother_price": -2.4031
   }
  ],
  "app_inputs": {
+  "price_incl_tax": 1500,
   "dev_hours": 80,
   "dev_hourly_yen": 3000,
   "server_monthly_yen": 0,
@@ -155,6 +156,22 @@
    "price_incl_tax": 443.7
   }
  ],
+ "app_at_owner_price": {
+  "standard_fee": {
+   "fee": 0.3,
+   "net_per_unit": 954.55,
+   "total_cost": 240000,
+   "breakeven_units": 252,
+   "target_margin_units": 360
+  },
+  "small_business_fee_reported": {
+   "fee": 0.15,
+   "net_per_unit": 1159.09,
+   "total_cost": 240000,
+   "breakeven_units": 208,
+   "target_margin_units": 296
+  }
+ },
  "sources": {
   "wig_prices": "reported: an AI overview pasted by the owner, links not opened",
   "mother_salon_price": "reported by the owner"

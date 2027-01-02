@@ -94,3 +94,4 @@ nurse_station/tests/test_sonnet_paper.py
 nurse_station/tests/test_signing_prep.py
 nurse_station/tests/test_shop_deck.py
 nurse_station/tests/test_pricing_sheet.py
+nurse_station/tests/test_aws_plan.py

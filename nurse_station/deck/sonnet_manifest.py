@@ -7,7 +7,7 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "play/shop_interior_deck.pptx", "play/shop_window_art.png", "play/shop_window_art.svg", "play/gemred_portrait.png", "play/gemred_portrait.svg", "docs/papers/sonnet_browser_paper.md"]
+ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "play/shop_interior_deck.pptx", "play/shop_window_art.png", "play/shop_window_art.svg", "play/gemred_portrait.png", "play/gemred_portrait.svg", "play/aws_plan.json", "play/pricing_estimate.json", "docs/papers/sonnet_browser_paper.md"]
 
 
 def facts_136():
@@ -18,7 +18,7 @@ def facts_136():
 
 def build():
     arts = []
-    for p in ARTIFACTS:
+    for p in ARTIFACTS + sorted(str(q.relative_to(HERE)) for q in (HERE / "play/qcard12").glob("qcard12_*.json")):
         b = (HERE / p).read_bytes()
         arts.append({"path": p, "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)})
     canon = json.dumps(arts, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
