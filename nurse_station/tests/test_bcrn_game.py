@@ -63,12 +63,12 @@ def slides():
     return out
 
 
-def test_the_deck_has_thirteen_slides_with_notes_one_native_chart_no_picture(slides):
-    assert len(slides) == 13 and all(t.strip() and n.strip() for t, n in slides)
+def test_the_deck_has_fifteen_slides_with_notes_one_native_chart_no_picture(slides):
+    assert len(slides) == 15 and all(t.strip() and n.strip() for t, n in slides)
     with zipfile.ZipFile(PPTX) as z:
         names = z.namelist()
     assert not [n for n in names if n.startswith("ppt/media/")] and len([n for n in names if re.match(r"ppt/charts/chart\d+\.xml", n)]) == 1
-    assert "先に、線を引いておきます" in slides[1][0] and "不透明度の奪い合い" in slides[2][0] and "愚者" in slides[3][0] and "SHA-350" in slides[4][0] and "ゲームの中だけの札" in slides[5][0] and "焼却" in slides[7][0] and "次に決めること" in slides[12][0]
+    assert "先に、線を引いておきます" in slides[1][0] and "不透明度の奪い合い" in slides[2][0] and "愚者" in slides[3][0] and "SHA-350" in slides[4][0] and "ゲームの中だけの札" in slides[5][0] and "焼却" in slides[7][0] and "SHA-356" in slides[12][0] and "実装と計画" in slides[13][0] and "次に決めること" in slides[14][0]
 
 
 def test_the_market_phrases_appear_only_on_the_declined_slide_and_the_scene_builds_one_line_at_a_time(slides):
@@ -106,3 +106,19 @@ def test_checker_rejects(edit, needle):
     edit(d)
     with pytest.raises(ValueError, match=needle):
         bg.check(d)
+
+
+def test_the_sha_356_container_holds_the_sha_350_fingerprint_and_the_plan_is_honest(slides):
+    c = D["fingerprint"]["container"]
+    assert c["bits"] == 356 and c["hex_digits"] == 89 == len(c["container_hex"]) and int(c["container_hex"], 16) >> 6 == int(D["fingerprint"]["digest_hex"], 16) and c["tag_bits"] == 6 and c["is_security_feature"] is False and c["single_bit_flips_caught"] == 351 and c["of"] == 356
+    compact = slides[12][0].replace("\n", "").replace("\v", "").replace(" ", "")
+    assert c["container_hex"][:45] in compact and c["container_hex"][45:] in compact and "ちょうど 89 桁" in slides[12][0] and "安全のためのものではない" in slides[12][0]
+    assert [x["id"] for x in D["plan"]] == ["P%d" % i for i in range(7)] and [x["status_ja"] for x in D["plan"]][:3] == ["済み", "済み(検査つき)", "済み"] and all(x["status"].startswith("not") for x in D["plan"][3:6])
+    assert "python_vm_api/bcrn_file.py" in slides[13][0] and "既存のファイルは変更していない" in slides[13][0] and "範囲の外" in slides[13][0] and all(x["item_ja"] in slides[13][0] for x in D["plan"])
+    impl = D["implementation"]
+    assert impl["existing_files_changed"] is False and impl["meters_named"] == {"DAY_CANDY": "day_meter", "Section_Candy": "section_meter", "reason": "candy.py in that folder is CandyMode, a provider route: a different thing"} and "a price, an amount of money or a wallet is refused" in impl["strict_schema"]
+
+
+def test_the_paper_records_the_container_the_implementation_and_the_folder_naming():
+    for need in ("SHA-356", "89 桁", "`python_vm_api/bcrn_file.py`", "既存のファイルは、1 つも変更していない", "day_meter", "section_meter", "candy.py"):
+        assert need in PAPER

@@ -103,3 +103,4 @@ nurse_station/tests/test_sha_n_plan.py
 nurse_station/tests/test_soroban_88.py
 nurse_station/tests/test_pedestal_soroban.py
 nurse_station/tests/test_bcrn_game.py
+tests/test_bcrn_file.py

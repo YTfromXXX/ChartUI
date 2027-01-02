@@ -121,10 +121,32 @@ D.scene.forEach((_, k) => {
   s.addNotes("PowerPointの動きの機能は、使っていません。1枚ごとに、セリフが1行ずつ増えます。『現実の市場』という言い方にして、市場の名前は外しました。");
 });
 
+// 13b. the SHA-356 container
+s = pres.addSlide({ masterName: "LIGHT" });
+s.addText("SHA-350 を、SHA-356 の入れ物に", { placeholder: "title" });
+const fpw = 8.4 * 350 / 356, tagw = 8.4 - fpw;
+R(s, S.rect, { x: 0.5, y: 1.35, w: fpw, h: 0.6, fill: { color: C.accent2 }, objectName: "Fingerprint part" });
+R(s, S.rect, { x: 0.5 + fpw, y: 1.35, w: tagw, h: 0.6, fill: { color: C.accent1 }, objectName: "Tag part" });
+T(s, "350 ビットの指紋", { x: 0.5, y: 1.35, w: fpw, h: 0.6, fontSize: 14, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "Fingerprint label" });
+T(s, "印 6 ビット", { x: 0.5 + fpw - 0.3, y: 2.0, w: 1.4, h: 0.3, fontSize: 11, color: C.accent1, objectName: "Tag label" });
+const chex = D.fingerprint.container.container_hex;
+R(s, S.roundRect, { x: 0.5, y: 2.45, w: 9.0, h: 1.1, rectRadius: 0.08, fill: { color: C.text1 }, objectName: "Container panel" });
+T(s, chex.slice(0, 45) + "\n" + chex.slice(45), { x: 0.7, y: 2.6, w: 8.6, h: 0.8, fontFace: "Courier New", fontSize: 14, color: C.background1, objectName: "Container hex" });
+T(s, [{ text: "356 ビット = 16 進で、ちょうど 89 桁(350 ビットは 87.5 桁で、88 桁に切り上げていた)", options: { bullet: true, breakLine: true } }, { text: "下位 6 ビットは、指紋から計算する印。打ちまちがいを見つける(ランダムな変化の約 64 分の 1 を見逃す)。安全のためのものではない", options: { bullet: true, breakLine: true } }, { text: "この例では、356 回の 1 ビットの変化のうち " + D.fingerprint.container.single_bit_flips_caught + " 回を見つけた", options: { bullet: true } }], { x: 0.5, y: 3.75, w: 9.0, h: 1.5, fontSize: 12, paraSpaceAfter: 4, objectName: "Container notes" });
+s.addNotes("350ビットの指紋を、356ビットの入れ物に入れる形です。下の6ビットは打ちまちがいを見つける印で、安全の仕組みではありません。");
+
+// 13c. implementation and plan
+s = pres.addSlide({ masterName: "LIGHT" });
+s.addText("BCRN_File の実装と計画", { placeholder: "title" });
+const prow = [["", "項目", "状態"], ...D.plan.map(x => [x.id, x.item_ja, x.status_ja])];
+s.addTable(prow.map((r, ri) => r.map((c, ci) => ({ text: c, options: { bold: ri === 0 || ci === 0, color: ri === 0 ? C.background1 : C.text1, fill: { color: ri === 0 ? C.accent2 : (ri % 2 ? C.background2 : C.background1) }, fontFace: "Yu Gothic", fontSize: 11 } }))), { x: 0.5, y: 1.25, w: 9.0, colW: [0.6, 5.4, 3.0], rowH: 0.4, border: { type: "solid", color: C.background2, pt: 0.5 }, objectName: "Plan table" });
+T(s, "実装は python_vm_api/bcrn_file.py(新しい1ファイル。既存のファイルは変更していない。名前は、フォルダの流儀に合わせた)。", { x: 0.5, y: 4.85, w: 8.6, h: 0.45, fontSize: 11, color: C.text2, objectName: "Implementation note" });
+s.addNotes("実装は新しい1ファイルだけで、既存のファイルは変えていません。GraphQLに出す、画面に出す、人と遊ぶ、は、まだです。");
+
 // 13. what to decide next
 s = pres.addSlide({ masterName: "LIGHT" });
 s.addText("次に決めること(あなたの決定)", { placeholder: "title" });
-T(s, [{ text: "ゲームの決まり(夜と昼の細かい順、勝ち負け)を、どこまで詰めるか", options: { bullet: true, breakLine: true } }, { text: "アルカナ9人の力と口ぐせ", options: { bullet: true, breakLine: true } }, { text: "札の「ポイント」の決まり(ゲームの中だけ。お金にしない)", options: { bullet: true, breakLine: true } }, { text: "本物のトークンを出したい場合は、先に、法律の専門家に相談する(この資料の範囲の外)", options: { bullet: true, breakLine: true } }, { text: "各ゲームの個別の設計は、Cure-API の .com のフロントエンドページができてから", options: { bullet: true } }], { x: 0.5, y: 1.4, w: 9.0, h: 3.2, fontSize: 15, paraSpaceAfter: 10, objectName: "Next list" });
+T(s, [{ text: "ゲームの決まり(夜と昼の細かい順、勝ち負け)を、どこまで詰めるか", options: { bullet: true, breakLine: true } }, { text: "アルカナ9人の力と口ぐせ", options: { bullet: true, breakLine: true } }, { text: "札の「ポイント」の決まり(ゲームの中だけ。お金にしない)", options: { bullet: true, breakLine: true } }, { text: "本物のトークンを出したい場合は、先に、法律の専門家に相談する(この資料の範囲の外)", options: { bullet: true, breakLine: true } }, { text: "GraphQL への追加(P3)をするか。型の自動生成の検査も、一緒に直す", options: { bullet: true, breakLine: true } }, { text: "各ゲームの個別の設計は、Cure-API の .com のフロントエンドページができてから", options: { bullet: true } }], { x: 0.5, y: 1.4, w: 9.0, h: 3.2, fontSize: 15, paraSpaceAfter: 10, objectName: "Next list" });
 T(s, REST, { x: 0.5, y: 4.8, w: 9.0, h: 0.4, fontSize: 13, color: C.text2, objectName: "Rest" });
 s.addNotes("次にあなたが決めることの一覧です。");
 

@@ -26,6 +26,23 @@ def digest_hex(n=350):
     return format(sh.sha_n(SAMPLE, n), "0%dx" % ((n + 3) // 4))
 
 
+def _tag6(fp350):
+    return sh.sha_n(b"SHA-356-tag\x00" + fp350.to_bytes(44, "big"), 6)
+
+
+def pack_356(fp350):
+    """The SHA-356 container: the 350-bit fingerprint in the upper 350 bits and a 6-bit check tag in the lower 6 (the same as python_vm_api/bcrn_file.py; the tests check that they agree)."""
+    return (fp350 << 6) | _tag6(fp350)
+
+
+def container_hex():
+    return format(pack_356(sh.sha_n(SAMPLE, 350)), "089x")
+
+
+def flips_caught(value):
+    return sum(1 for i in range(356) if (value ^ (1 << i)) & 63 != _tag6((value ^ (1 << i)) >> 6))
+
+
 def burn_schedule():
     return [s // 100 for s in SPENT]
 
@@ -40,7 +57,17 @@ def build():
             "game": {"name": "不透明度の奪い合い", "table": "nine BCRN_File cards (numbers 1-9) on a 3 x 3 table, each with a density (opacity) of 100",
                      "roles": {"takers": 2, "guards": "the rest", "hidden": True}, "night": "the takers pick one card and lower its density by 40 (they 'cover it from above')", "day": "everyone checks one card's fingerprint (SHA-256) against the public list; a card whose fingerprint does not match is a swap; a card at density 0 cannot be checked", "vote": "talk, then vote out one player",
                      "first_rule": "the right to choose the order of the first fingerprint checks (the 'first arrangement rule') is a card the takers and guards both want", "guards_win": "all nine cards at density 60 or more for three days", "takers_win": "three cards at density 0", "personas": [{"arcana": a, "name": n, "title": t, "power": p} for a, n, t, p in PERSONAS]},
-            "fingerprint": {"name": "SHA-350", "function": "sha_n(data, 350) from deck/sha_n_plan.py", "sample_input": SAMPLE.decode(), "bits": 350, "hex_digits": len(hexd), "digest_hex": hexd, "collision_bits_ideal": 175, "standard": False, "for_real_security": "use SHA-256 or SHA3-256", "aws_0_03_s_shot": "not settable (shots are a count)"},
+            "implementation": {"module": "python_vm_api/bcrn_file.py", "status": "implemented and tested offline (standard library only, no network, no file writing, no key)", "existing_files_changed": False, "folder_naming_followed": "snake_case module and functions, UPPER_CASE constants, LABEL and PROVISIONAL marks, one role per file",
+                               "meters_named": {"DAY_CANDY": "day_meter", "Section_Candy": "section_meter", "reason": "candy.py in that folder is CandyMode, a provider route: a different thing"}, "strict_schema": "a card may hold only its nine listed fields; a price, an amount of money or a wallet is refused",
+                               "functions": ["sha_n", "fingerprint_350", "pack_356", "unpack_356", "verify_356", "to_hex_356", "from_hex_356", "make_file", "validate_file", "matches_payload", "burn_points", "Ledger"]},
+            "plan": [{"id": "P0", "item": "the card, its fingerprint container and the rules, written down", "status": "done", "item_ja": "札と、指紋の入れ物と、決まりを書く", "status_ja": "済み"},
+                     {"id": "P1", "item": "the Python module in python_vm_api (card, SHA-356 container, validation, ledger, fixed burn rule)", "status": "done, tested", "item_ja": "Python のモジュール(札、SHA-356、検証、台帳、固定の焼却)", "status_ja": "済み(検査つき)"},
+                     {"id": "P2", "item": "the deck and this spec", "status": "done", "item_ja": "スライドと、この仕様書", "status_ja": "済み"},
+                     {"id": "P3", "item": "expose the card in the folder's GraphQL (a schema change; the type-generation drift tests must be updated with it)", "status": "not started, the owner decides", "item_ja": "GraphQL に出す(型の自動生成の検査も、一緒に直す)", "status_ja": "未(あなたが決める)"},
+                     {"id": "P4", "item": "the game's front end on the Cure-API .com page", "status": "not started, after that page exists", "item_ja": "Cure-API の .com のページに、ゲームの画面", "status_ja": "未(ページができてから)"},
+                     {"id": "P5", "item": "play the game with people and tune the rules", "status": "not started", "item_ja": "人と遊んで、決まりを調整する", "status_ja": "未"},
+                     {"id": "P6", "item": "anything beyond a game (a real token, a sale, a listing, a price)", "status": "not in scope, a legal professional first", "item_ja": "ゲームの外のこと(本物のトークン、販売、掲載、価格)", "status_ja": "範囲の外(法律の専門家に、先に)"}],
+            "fingerprint": {"name": "SHA-350", "function": "sha_n(data, 350) from deck/sha_n_plan.py", "sample_input": SAMPLE.decode(), "bits": 350, "hex_digits": len(hexd), "digest_hex": hexd, "collision_bits_ideal": 175, "standard": False, "container": {"name": "SHA-356", "bits": 356, "layout": "the 350-bit fingerprint in the upper 350 bits, a 6-bit check tag in the lower 6 bits", "hex_digits": 89, "container_hex": container_hex(), "tag_bits": 6, "tag": pack_356(sh.sha_n(SAMPLE, 350)) & 63, "single_bit_flips_caught": flips_caught(pack_356(sh.sha_n(SAMPLE, 350))), "of": 356, "is_security_feature": False, "purpose": "a typo check that misses about 1 in 64 random changes"}, "for_real_security": "use SHA-256 or SHA3-256", "aws_0_03_s_shot": "not settable (shots are a count)"},
             "holdings_in_game": HOLDINGS, "holdings_note": "the fairy 藍 holds two more than 紅: 7 and 5", "candy": {"definition": "in-game activity meters, counts of in-game actions; they are not prices and not trading signals", "DAY_CANDY": "in-game actions by one fairy, at most once a day", "SECTION_CANDY": "in-game actions by one fairy, several times a day, combined", **CANDY},
             "burn": {"rule": "a public fixed rule: each day one hundredth of the points spent that day leaves the game", "spent_points": SPENT, "burned_points": burn_schedule(), "operated_by_management_to_hold_a_price": False},
             "scene": [{"who": w, "line": l} for w, l in SCENE], "scene_note": "the owner's line, with the market name removed and 'game price' made explicit",
@@ -56,6 +83,11 @@ def check(d):
     fp = d["fingerprint"]
     if fp["digest_hex"] != digest_hex() or fp["hex_digits"] != 88 or fp["bits"] != 350 or int(fp["digest_hex"], 16) >= 2 ** 350 or fp["standard"] is not False:
         raise ValueError("the 350-bit fingerprint must be recomputed")
+    c = fp["container"]
+    if c["container_hex"] != container_hex() or c["hex_digits"] != 89 or len(c["container_hex"]) != 89 or int(c["container_hex"], 16) >> 6 != int(fp["digest_hex"], 16) or c["is_security_feature"] is not False or c["single_bit_flips_caught"] != flips_caught(int(c["container_hex"], 16)) or c["tag"] != int(c["container_hex"], 16) & 63:
+        raise ValueError("the SHA-356 container must be recomputed and hold the SHA-350 fingerprint")
+    if [x["id"] for x in d["plan"]] != ["P%d" % i for i in range(7)] or d["implementation"]["existing_files_changed"] is not False:
+        raise ValueError("the plan and the implementation note")
     if d["holdings_in_game"]["藍"] - d["holdings_in_game"]["紅"] < 2:
         raise ValueError("藍 holds at least two more than 紅")
     if d["burn"]["burned_points"] != burn_schedule() or d["burn"]["operated_by_management_to_hold_a_price"] is not False:
