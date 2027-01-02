@@ -7,7 +7,7 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "docs/papers/sonnet_browser_paper.md"]
+ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "play/shop_interior_deck.pptx", "docs/papers/sonnet_browser_paper.md"]
 
 
 def facts_136():

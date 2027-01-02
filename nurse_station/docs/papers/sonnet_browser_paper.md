@@ -70,5 +70,13 @@ C(n) = ⌈n/12⌉, r(n) = 12·C(n) − n とすると、任意の自然数 n ≥
 ## 8. 再現
 各ページは `deck/*.py` で生成され、`tests/` の検査で確かめられる。ハッシュの一覧は `python deck/sonnet_manifest.py` で作り直せる。
 
+## 補遺A  望遠鏡の背中(§6 の詩的な設問)
+オーナーから、§6 の設問として「望遠鏡を覗いている人の背中を見ている人の顔の数、ダークマターの奥にあるデザイン」が示された。以下は、Claude による一つの読み方であり、正解ではない(合っているかは、オーナーが決める)。
+
+- **顔の数**: 背中を見る人には、覗く人の顔が見えない。素直に数えると **0** である。何人並んでも、誰の顔も、前の人には見えない。
+- **ダークマターの奥のデザイン**: 光では見えないものを、見える形で決めつけない、という設計の心得として読む。ダークマターは宇宙のエネルギーのおよそ 27% と推定される(一般の知識・未確認)。
+
+この設問を、紅の店の店内の一場面にした(`play/shop_interior_deck.pptx`。7枚、すべて図形で描き、写真なし)。**登場人物はすべて創作**で、紅(gemRed)、案内役(アシスタント SUPERGENESIS-xlv)、トム＝サイエンス教授の友人たち(藍、灰、朱。創作)、そして**呼び名の札 2 枚**である。呼び名の札は、オーナーが名前を書く空の枠で、**漫画作品の人物の見た目、台詞、能力は使わない**。案内役の名前のうち、実在の団体を指す語は、外した。台詞の枠は、オーナーが書き足す。
+
 ## 参考(内部のファイル)
-`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`。
+`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`。

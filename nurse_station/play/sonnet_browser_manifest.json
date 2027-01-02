@@ -59,12 +59,17 @@
    "bytes": 5883
   },
   {
+   "path": "play/shop_interior_deck.pptx",
+   "sha256": "1c31f83e5cf59df94388972f8ba2ff585be76c79012319a2614119d791d04e96",
+   "bytes": 39448
+  },
+  {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "9e23e46f1b02ca38764522b786c3f84759905d571abf1489d080be355223db30",
-   "bytes": 9968
+   "sha256": "1f93282ba2287faa996071fd024610560382164348329a9786e9a27fa48114cf",
+   "bytes": 11454
   }
  ],
- "manifest_digest_sha256": "ce5b5c2129bab103aab6e08e0f0c04907074bce8b444136e0f5914a4a882a781",
+ "manifest_digest_sha256": "059b286be0ca94fa1d3ab1037cad4827c072db69bcf6eaedfe97029c2e1a76aa",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

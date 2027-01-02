@@ -1,0 +1,153 @@
+// Builds play/shop_interior_deck.pptx: the shop interior and a scene for the paper's appendix A (the poetic question of section 6).
+// Everything is native shapes: no photo, no third-party picture, no likeness. The cast is FICTIONAL; "name cards" are empty labels.
+// Usage:  NODE_PATH=<dir with pptxgenjs> SKILL_DIR=<pptx skill dir> node deck/shop_deck.js
+const path = require("path");
+const fs = require("fs");
+const pptxgen = require("pptxgenjs");
+const SKILL_DIR = process.env.SKILL_DIR || fs.readdirSync("/root/.claude/skills/synced").map(d => path.join("/root/.claude/skills/synced", d, "pptx")).find(d => fs.existsSync(path.join(d, "scripts/apply_theme.js")));
+const { applyTheme } = require(path.join(SKILL_DIR, "scripts/apply_theme.js"));
+
+const THEME = {
+  name: "RedShop", headFontFace: "Yu Gothic", bodyFontFace: "Yu Gothic",
+  colors: { dk1: "1B1A2E", lt1: "FFFFFF", dk2: "7B2118", lt2: "F7EEE9", accent1: "C0392B", accent2: "2B5F8A", accent3: "3B6D3B", accent4: "D9A441", accent5: "6B4C9A", accent6: "8A6A4A", hlink: "2B5F8A", folHlink: "6B4C9A" },
+};
+const pres = new pptxgen();
+pres.layout = "LAYOUT_16x9";
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+pres.title = "紅の店の店内と、補遺A(§6 望遠鏡の背中)";
+pres.author = "Sonnet Browser (fictional demo)";
+const C = pres.SchemeColor;
+
+pres.defineSlideMaster({ title: "LIGHT", background: { color: C.background1 }, slideNumber: { x: 9.2, y: 5.25, w: 0.5, h: 0.3, fontSize: 10, color: C.text2 },
+  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.8, fontSize: 30, bold: true, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } }] });
+pres.defineSlideMaster({ title: "DARK", background: { color: C.text1 }, slideNumber: { x: 9.2, y: 5.25, w: 0.5, h: 0.3, fontSize: 10, color: C.background2 },
+  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.8, fontSize: 30, bold: true, color: C.background1, align: "left", valign: "middle", margin: 0 }, text: "" } }] });
+
+const T = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, margin: 0, fontFace: "Yu Gothic", color: C.text1, valign: "top" }, o));
+const R = (s, type, o) => s.addShape(type, o);
+const S = pres.ShapeType;
+
+// ---- 1. title
+pres.addSection({ title: "導入" });
+let s = pres.addSlide({ masterName: "DARK", sectionTitle: "導入" });
+T(s, "補遺A  望遠鏡の背中", { x: 0.7, y: 1.5, w: 8.6, h: 1.0, fontSize: 40, bold: true, color: C.background1, objectName: "Title" });
+T(s, "紅の店の店内で、§6 の詩的な設問を、ひとつの場面にする", { x: 0.7, y: 2.6, w: 8.6, h: 0.6, fontSize: 20, color: C.background2, objectName: "Subtitle" });
+T(s, "Sonnet Browser 論文 補遺(デモ・創作。登場人物はすべて創作です)", { x: 0.7, y: 4.5, w: 8.6, h: 0.4, fontSize: 14, color: C.background2, objectName: "Caption" });
+R(s, S.ellipse, { x: 7.3, y: 3.3, w: 1.8, h: 1.8, fill: { color: C.accent1, transparency: 40 }, line: { color: C.accent4, width: 2 }, objectName: "Motif large" });
+R(s, S.ellipse, { x: 7.9, y: 3.9, w: 0.6, h: 0.6, fill: { color: C.accent4 }, objectName: "Motif small" });
+s.addNotes("補遺Aの表紙。すべて図形で描いた絵で、写真は使っていません。登場人物は創作です。");
+
+// ---- 2. interior
+pres.addSection({ title: "店内" });
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "店内" });
+s.addText("店内: 紅の店", { placeholder: "title" });
+R(s, S.rect, { x: 0.5, y: 1.3, w: 5.8, h: 2.9, fill: { color: C.background2 }, objectName: "Wall" });
+R(s, S.rect, { x: 0.5, y: 4.2, w: 5.8, h: 0.9, fill: { color: C.accent6 }, objectName: "Floor" });
+R(s, S.rect, { x: 0.8, y: 2.45, w: 1.9, h: 0.08, fill: { color: C.accent6 }, objectName: "Shelf 1" });
+[[1.0, C.accent3], [1.6, C.accent1], [2.2, C.accent2]].forEach(([x, c], i) => {
+  R(s, S.ellipse, { x: x, y: 1.95, w: 0.4, h: 0.4, fill: { color: c }, line: { color: C.text2, width: 1 }, objectName: "Wig stand head " + (i + 1) });
+  R(s, S.rect, { x: x + 0.19, y: 2.35, w: 0.02, h: 0.1, fill: { color: C.text2 }, objectName: "Wig stand pole " + (i + 1) });
+});
+R(s, S.rect, { x: 0.8, y: 3.3, w: 1.9, h: 0.08, fill: { color: C.accent6 }, objectName: "Shelf 2" });
+[1.0, 1.6, 2.2].forEach((x, i) => R(s, S.roundRect, { x: x, y: 2.85, w: 0.4, h: 0.45, rectRadius: 0.05, fill: { color: C.background1 }, line: { color: C.accent1, width: 1 }, objectName: "Empty card box " + (i + 1) }));
+R(s, S.ellipse, { x: 4.9, y: 1.55, w: 1.0, h: 1.5, fill: { color: C.background1 }, line: { color: C.accent4, width: 4 }, objectName: "Mirror" });
+R(s, S.roundRect, { x: 4.3, y: 3.5, w: 1.9, h: 0.75, rectRadius: 0.08, fill: { color: C.accent6 }, objectName: "Counter" });
+R(s, S.line, { x: 4.45, y: 1.3, w: 0, h: 0.5, line: { color: C.text2, width: 1.5 }, objectName: "Lamp cord" });
+R(s, S.triangle, { x: 4.2, y: 1.8, w: 0.5, h: 0.35, fill: { color: C.accent4 }, objectName: "Lamp shade" });
+[-0.18, 0, 0.18].forEach((dx, i) => R(s, S.roundRect, { x: 3.27 + dx + 0.3, y: 2.0 + (i % 2) * 0.12, w: 0.07, h: 0.5, rectRadius: 0.03, fill: { color: C.accent1 }, objectName: "Wig coil " + (i + 1) }));
+R(s, S.ellipse, { x: 3.3, y: 2.5, w: 0.5, h: 0.55, fill: { color: C.accent1 }, objectName: "gemRed head (faceless)" });
+R(s, S.triangle, { x: 3.05, y: 3.05, w: 1.0, h: 1.3, fill: { color: C.accent1 }, objectName: "gemRed dress" });
+T(s, "絵は、すべて図形で描いた、顔のない影絵です。写真も、他社の絵も、使っていません。", { x: 6.7, y: 1.4, w: 2.8, h: 1.2, fontSize: 14, objectName: "Caption 1" });
+T(s, "棚の空の札の箱は、「登録前」のまま。お団子と、巻きと、流れは、ことばで決まります。", { x: 6.7, y: 2.7, w: 2.8, h: 1.3, fontSize: 14, objectName: "Caption 2" });
+T(s, "紅の髪は、高く立ち上がる巻きと、赤の色合い。", { x: 6.7, y: 4.1, w: 2.8, h: 0.8, fontSize: 14, bold: true, color: C.accent1, objectName: "Caption 3" });
+s.addNotes("店の内装は、壁、床、棚、空の札の箱、鏡、カウンター、つり下げ灯、紅の影絵。すべてコードで描いた図形で、写真は使っていません。");
+
+// ---- 3. cast
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "店内" });
+s.addText("店に集まる人たち(創作)", { placeholder: "title" });
+const cast = [
+  ["紅(gemRed)", "店の主。髪の形と色を、ことばで決める。顔のない影絵。", C.accent1],
+  ["アシスタント SUPERGENESIS-xlv", "創作の案内役。議長の代わりではなく、署名もしない。", C.accent2],
+  ["トム＝サイエンス教授の友人たち", "藍(星を見る人)、灰(数える人)、朱(標本を作る人)。すべて創作。", C.accent3],
+  ["呼び名の札 ×2", "あなたが名前を書く、空の札。見た目・台詞・能力は、使わない。", C.accent5],
+];
+cast.forEach(([name, desc, col], i) => {
+  const x = 0.5 + (i % 2) * 4.6, y = 1.4 + Math.floor(i / 2) * 1.85;
+  R(s, S.roundRect, { x: x, y: y, w: 4.3, h: 1.65, rectRadius: 0.1, fill: { color: C.background2 }, shadow: { type: "outer", color: "000000", opacity: 0.15, blur: 4, offset: 2, angle: 90 }, objectName: "Card " + (i + 1) });
+  R(s, S.ellipse, { x: x + 0.2, y: y + 0.25, w: 0.6, h: 0.6, fill: { color: col }, objectName: "Badge " + (i + 1) });
+  T(s, name, { x: x + 1.0, y: y + 0.2, w: 3.1, h: 0.55, fontSize: 16, bold: true, objectName: "Card name " + (i + 1) });
+  T(s, desc, { x: x + 1.0, y: y + 0.8, w: 3.1, h: 0.75, fontSize: 12, color: C.text2, objectName: "Card text " + (i + 1) });
+});
+s.addNotes("登場人物はすべて創作です。実在の人物は出ません。呼び名の札は空で、あなたが名前を書く枠です。漫画作品のキャラクターの見た目、台詞、能力は使いません。案内役の名前のうち、実在の団体を指す語は外しました。");
+
+// ---- 4. the telescope scene
+pres.addSection({ title: "§6" });
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "§6" });
+s.addText("§6 望遠鏡を覗く人の背中", { placeholder: "title" });
+R(s, S.rect, { x: 0.5, y: 1.3, w: 5.6, h: 3.8, fill: { color: C.text1 }, objectName: "Night" });
+[[1.0, 1.7], [2.2, 1.5], [3.6, 1.9], [4.9, 1.6], [5.5, 2.2]].forEach(([x, y], i) => R(s, S.ellipse, { x: x, y: y, w: 0.1, h: 0.1, fill: { color: C.accent4 }, objectName: "Star " + (i + 1) }));
+R(s, S.rect, { x: 1.75, y: 2.3, w: 2.3, h: 0.22, rotate: -25, fill: { color: C.accent6 }, objectName: "Telescope" });
+R(s, S.ellipse, { x: 1.55, y: 2.6, w: 0.5, h: 0.55, fill: { color: C.text2 }, line: { color: C.background2, width: 1 }, objectName: "Observer head (back)" });
+R(s, S.roundRect, { x: 1.35, y: 3.2, w: 0.9, h: 1.3, rectRadius: 0.2, fill: { color: C.text2 }, line: { color: C.background2, width: 1 }, objectName: "Observer back" });
+R(s, S.ellipse, { x: 0.78, y: 3.4, w: 0.35, h: 0.4, fill: { color: C.accent1 }, objectName: "Watcher head (back)" });
+R(s, S.roundRect, { x: 0.62, y: 3.85, w: 0.65, h: 0.95, rectRadius: 0.15, fill: { color: C.accent1 }, objectName: "Watcher back" });
+T(s, "見える顔の数", { x: 6.5, y: 1.4, w: 3.0, h: 0.4, fontSize: 16, color: C.text2, objectName: "Stat label" });
+T(s, "0", { x: 6.5, y: 1.8, w: 3.0, h: 1.4, fontSize: 80, bold: true, color: C.accent1, objectName: "Stat" });
+T(s, "背中を見る人には、覗く人の顔は見えない。何人並んでも、誰の顔も、前の人には見えない。", { x: 6.5, y: 3.3, w: 3.0, h: 1.6, fontSize: 14, objectName: "Explanation" });
+s.addNotes("§6の設問の私なりの読み方。背中を見る人には顔が見えないので、顔の数は0。列にしても同じ。読み方が合っているかは、あなたの意見で直します。");
+
+// ---- 5. beyond dark matter
+s = pres.addSlide({ masterName: "DARK", sectionTitle: "§6" });
+s.addText("ダークマターの奥にあるデザイン", { placeholder: "title" });
+[[1.2, 3.0], [2.2, 2.4], [3.2, 1.8]].forEach(([d, y], i) => R(s, S.ellipse, { x: 2.5 - d / 2 * 1.15, y: 3.3 - d / 2 * 1.15, w: d * 1.15, h: d * 1.15, fill: { color: C.accent5, transparency: 100 }, line: { color: C.accent5, width: 1.5, dashType: "dash" }, objectName: "Dark ring " + (i + 1) }));
+R(s, S.ellipse, { x: 2.4, y: 3.2, w: 0.2, h: 0.2, fill: { color: C.accent4 }, objectName: "Visible point" });
+T(s, "光では見えないものを、見える形で決めつけない。", { x: 5.0, y: 1.5, w: 4.5, h: 1.0, fontSize: 22, bold: true, color: C.background1, objectName: "Message" });
+T(s, "宇宙のエネルギーのおよそ27%が、ダークマターと推定される(一般の知識・未確認)。見えないから、置かずにおく、という設計の心得として読む。", { x: 5.0, y: 2.7, w: 4.5, h: 1.8, fontSize: 14, color: C.background2, objectName: "Body" });
+s.addNotes("ダークマターの割合は、一般の知識として書きました。この資料では、確かめていません。");
+
+// ---- 6. a short scene
+pres.addSection({ title: "場面" });
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "場面" });
+s.addText("店内の一場面", { placeholder: "title" });
+const lines = [
+  ["紅", C.accent1, "今日の鏡は、少し曇っていますね。"],
+  ["案内役", C.accent2, "曇りは、拭けば晴れます。見えないものは、拭けません。"],
+  ["藍", C.accent3, "望遠鏡の人は、背中しか見せません。"],
+  ["紅", C.accent1, "背中を見る私の顔も、向こうには見えない。"],
+  ["呼び名の札", C.accent5, "(あなたが書く台詞の枠)"],
+  ["案内役", C.accent2, "見えないまま、置いておきましょう。"],
+];
+lines.forEach(([who, col, txt], i) => {
+  const y = 1.3 + i * 0.62;
+  R(s, S.roundRect, { x: 0.5, y: y, w: 1.5, h: 0.46, rectRadius: 0.2, fill: { color: col }, objectName: "Speaker " + (i + 1) });
+  T(s, who, { x: 0.5, y: y, w: 1.5, h: 0.46, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "Speaker name " + (i + 1) });
+  T(s, txt, { x: 2.2, y: y, w: 7.3, h: 0.46, fontSize: 15, valign: "middle", objectName: "Line " + (i + 1) });
+});
+s.addNotes("短い場面。やさしい会話で、誰も急がせません。呼び名の札の台詞は、あなたが書く枠として空けてあります。");
+
+// ---- 7. lines drawn and next
+pres.addSection({ title: "線引き" });
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "線引き" });
+s.addText("使っていないものと、次の一歩", { placeholder: "title" });
+T(s, "使っていないもの", { x: 0.5, y: 1.3, w: 4.3, h: 0.4, fontSize: 18, bold: true, color: C.accent1, objectName: "Left head" });
+T(s, [
+  { text: "写真や他社の絵(すべて図形で描いた)", options: { bullet: true, breakLine: true } },
+  { text: "漫画作品の人物の見た目・台詞・能力", options: { bullet: true, breakLine: true } },
+  { text: "実在の人物と、実在の団体の主張", options: { bullet: true, breakLine: true } },
+  { text: "急がせる言葉(期限、残りわずか、催促)", options: { bullet: true } },
+], { x: 0.5, y: 1.8, w: 4.3, h: 2.6, fontSize: 14, paraSpaceAfter: 8, objectName: "Left list" });
+T(s, "次の一歩(あなたの決定)", { x: 5.2, y: 1.3, w: 4.3, h: 0.4, fontSize: 18, bold: true, color: C.accent2, objectName: "Right head" });
+T(s, [
+  { text: "呼び名の札に、名前を書く", options: { bullet: true, breakLine: true } },
+  { text: "場面の台詞を、あなたが書き足す", options: { bullet: true, breakLine: true } },
+  { text: "§6 の読み方(顔の数は0)が合っているか、決める", options: { bullet: true } },
+], { x: 5.2, y: 1.8, w: 4.3, h: 2.6, fontSize: 14, paraSpaceAfter: 8, objectName: "Right list" });
+T(s, "休んでもかまいません。", { x: 0.5, y: 4.7, w: 9, h: 0.4, fontSize: 13, color: C.text2, objectName: "Rest" });
+s.addNotes("使っていないものと、次にあなたが決めることの一覧です。");
+
+(async () => {
+  const out = path.join(__dirname, "..", "play", "shop_interior_deck.pptx");
+  await pres.writeFile({ fileName: out });
+  await applyTheme(out, THEME);
+  console.log("wrote", out);
+})();
