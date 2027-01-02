@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/skincare_education.py",
+   "sha256": "2afa0e6d9016792887df2b8d7ff0d13c235c144b039dce86421b68d7d5cc26ce",
+   "bytes": 6306
+  },
+  {
+   "path": "play/skincare_education.json",
+   "sha256": "7fe96fc2198544b93eb502f6fc0a21f7981160ae74c6821d605835d35dff5d2e",
+   "bytes": 4705
+  },
+  {
+   "path": "docs/skincare_education.md",
+   "sha256": "b25208dfda997605a43b2ce356d02a68269592b531623de223755267c2610b58",
+   "bytes": 3348
+  },
+  {
    "path": "deck/fairy_shampoo_profiles.py",
    "sha256": "04c9f7d82f4f9f8eec13b9dc864d592d6f2f851da0268dac6e585808e3d58395",
    "bytes": 6916
@@ -535,8 +550,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "e3d08500171a9158d7153bcd7fd12549e75622c90f2ea69ab5ae09258cb4044a",
-   "bytes": 79599
+   "sha256": "99ab1880a48c9b18baf7263280aea18fcd55c478ab45f85173ee340c95df368b",
+   "bytes": 81186
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -619,7 +634,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "0fe7386ee66362637325eaac737f90da66396d64efffa325d71e199c5962cbec",
+ "manifest_digest_sha256": "7f2ba82c93b3d192eb3db3c998c80196188f78314c5b13fbda65f53bd05dafdf",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
