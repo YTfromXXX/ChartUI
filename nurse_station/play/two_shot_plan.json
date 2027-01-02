@@ -1,0 +1,139 @@
+{
+ "format": "two-shot-plan/1",
+ "isProvisional": true,
+ "note": "Arithmetic and a run card only. Claude has no AWS access and has run nothing there. Rates are reported (unopened summaries) and the yen rate is an assumption. Not advice.",
+ "owner_request_as_told": "2 shots of 0.03 s for tleibniz_OS and lenia_OS on Amazon's QPU environment; budget from 30,000 yen down to a few hundred yen",
+ "reading": {
+  "two_shots": "one 12-qubit task per machine (2 tasks); each task has its per-task fee plus a per-shot fee",
+  "shot_duration": "0.03 s cannot be set; the elapsed time of each task is recorded instead (rule R6)",
+  "machines_are_tilings": "744 = 62 x 12 and 756 = 63 x 12 are counts of independent 12-qubit tasks, not one connected circuit (rule R7)"
+ },
+ "machines": [
+  {
+   "name": "tleibniz_OS",
+   "qubits_as_told": 756,
+   "tiling_tasks_of_12": 63,
+   "card": 14,
+   "card_file": "play/qcard12/qcard12_14.json"
+  },
+  {
+   "name": "lenia_OS",
+   "qubits_as_told": 744,
+   "tiling_tasks_of_12": 62,
+   "card": 1,
+   "card_file": "play/qcard12/qcard12_01.json"
+  }
+ ],
+ "assumptions": {
+  "yen_per_usd": 150.0,
+  "budget_yen": 30000,
+  "target_yen": 999,
+  "per_task_usd": 0.3,
+  "per_shot_usd": {
+   "IQM Garnet (20 qubits)": 0.00145,
+   "IQM Emerald (54 qubits)": 0.0016,
+   "IonQ Forte": 0.08
+  }
+ },
+ "scenarios": [
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 2,
+   "shots_per_task": 10,
+   "usd": 0.629,
+   "yen_at_assumed_rate": 94,
+   "within_several_hundred_yen": true,
+   "within_30000_yen": true
+  },
+  {
+   "device": "IQM Garnet (20 qubits)",
+   "tasks": 2,
+   "shots_per_task": 100,
+   "usd": 0.89,
+   "yen_at_assumed_rate": 134,
+   "within_several_hundred_yen": true,
+   "within_30000_yen": true
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 2,
+   "shots_per_task": 10,
+   "usd": 0.632,
+   "yen_at_assumed_rate": 95,
+   "within_several_hundred_yen": true,
+   "within_30000_yen": true
+  },
+  {
+   "device": "IQM Emerald (54 qubits)",
+   "tasks": 2,
+   "shots_per_task": 100,
+   "usd": 0.92,
+   "yen_at_assumed_rate": 138,
+   "within_several_hundred_yen": true,
+   "within_30000_yen": true
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 2,
+   "shots_per_task": 10,
+   "usd": 2.2,
+   "yen_at_assumed_rate": 330,
+   "within_several_hundred_yen": true,
+   "within_30000_yen": true
+  },
+  {
+   "device": "IonQ Forte",
+   "tasks": 2,
+   "shots_per_task": 100,
+   "usd": 16.6,
+   "yen_at_assumed_rate": 2490,
+   "within_several_hundred_yen": false,
+   "within_30000_yen": true
+  }
+ ],
+ "full_tiling_on_garnet": [
+  {
+   "machine": "tleibniz_OS",
+   "tasks": 63,
+   "device": "IQM Garnet (20 qubits)",
+   "shots_per_task": 100,
+   "usd": 28.035,
+   "yen_at_assumed_rate": 4205
+  },
+  {
+   "machine": "lenia_OS",
+   "tasks": 62,
+   "device": "IQM Garnet (20 qubits)",
+   "shots_per_task": 100,
+   "usd": 27.59,
+   "yen_at_assumed_rate": 4138
+  }
+ ],
+ "credits": "The 50 USD Apollo server credit is for that service; it does not pay AWS. AWS credits, if any, are the owner's own and only the owner can see them.",
+ "run_card_owner_side": [
+  "1. Use your own AWS account with single sign-on or a role; no key goes into this repository, the app or a chat",
+  "2. In the Braket console, set a spending limit for the device first (R2), and check the current per-task and per-shot prices and the region",
+  "3. pip install amazon-braket-sdk, then run each card on the local simulator: python deck/braket_runner_template.py --card 14 and --card 1",
+  "4. For each machine, run ONE task: python deck/braket_runner_template.py --card <14 or 1> --device-arn <the ARN from the console> --per-shot-usd <the price shown> --shots 100 --max-usd 1 --i-accept-cost",
+  "5. The runner refuses if the estimate is above --max-usd, writes the measured file next to the card (never over the original) and prints its SHA-256",
+  "6. Sign each measured file yourself: python deck/sign_measured_file.py sign --key <your Ed25519 key> --file <measured file>; the chair does not sign",
+  "7. Verify with the public key you keep elsewhere: python deck/sign_measured_file.py verify --file <file> --sig <file>.sig.json --public-key <key>",
+  "8. Then tell me the counts and the elapsed times; I will record them in the paper as measured, provisional"
+ ],
+ "rules": [
+  "R1 simulator first",
+  "R2 spending limit first",
+  "R3 few shots, once",
+  "R4 no key, account number or token in any file or chat",
+  "R5 the holder signs; Claude never signs",
+  "R6 no promise of 0.03 s",
+  "R7 744 and 756 are task counts",
+  "R9 publishing is the owner's decision"
+ ],
+ "statuses": {
+  "plan": "done",
+  "local_simulator_run": "done in earlier steps (16 cards, parity 4e-16)",
+  "aws_run": "not started, owner only",
+  "signing": "not started, holder only"
+ }
+}

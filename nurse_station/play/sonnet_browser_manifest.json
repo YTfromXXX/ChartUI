@@ -164,6 +164,11 @@
    "bytes": 76652
   },
   {
+   "path": "play/two_shot_plan.json",
+   "sha256": "4b8f662916f16197e6f7dc9de3544fa2f31c3c6d01e072c946e591a3a56c9998",
+   "bytes": 4765
+  },
+  {
    "path": "play/sha_circuits/check_n72.qasm",
    "sha256": "66867bd28da1bdff6735f22f1dcdc14aa5809d4e6c27bed4ad16c77d2b2f990e",
    "bytes": 7524
@@ -185,8 +190,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "cb2cd3bd81872f240ec57ba8d297c7c5c969070dfff36595bd7335ed69c4b15a",
-   "bytes": 34870
+   "sha256": "9b12c09b1e674559dab8f28f8a4e62261952621e1cd177217c2cbac1c7c82b98",
+   "bytes": 36547
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -269,7 +274,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "a9b755836e0edad42d17753d8996d66996148ab215e1fd0844f691ed303f2112",
+ "manifest_digest_sha256": "976ce99a39591c3a373a56304e3000b2dfd4fbc225cdde6ddef37a92699aa729",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

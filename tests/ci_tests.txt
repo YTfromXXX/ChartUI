@@ -105,3 +105,4 @@ nurse_station/tests/test_pedestal_soroban.py
 nurse_station/tests/test_bcrn_game.py
 tests/test_bcrn_file.py
 tests/backend/test_bcrn_rack.py
+nurse_station/tests/test_two_shot_plan.py
