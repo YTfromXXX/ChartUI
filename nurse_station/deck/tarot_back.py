@@ -20,6 +20,28 @@ INK, PAPER = "#0b0b0b", "#f5f1e8"
 PALETTE = S["palette36"]
 ARCANA = ["愚者", "魔術師", "女教皇", "女帝", "皇帝", "教皇", "恋人", "戦車", "力", "隠者", "運命の輪", "正義", "吊るされた男", "死神", "節制", "悪魔", "塔", "星", "月", "太陽", "審判", "世界"]
 PATTERN_COLOURS = [0, 6, 12, 18, 24, 30]           # one colour per mirrored pair of tiles in the pattern designs
+LIGHT_BG, LIGHT_TILE, LIGHT_INK = "#f5f1e8", "#ffffff", "#0b0b0b"     # the LIGHT family: a paper-coloured card with ink silhouettes
+MIN_CONTRAST = 3.0                                 # WCAG's threshold for graphics
+
+
+def _lin(c):
+    c /= 255.0
+    return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def luminance(h):
+    r, g, b = (int(h[i:i + 2], 16) for i in (1, 3, 5))
+    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+
+
+def contrast(a, b):
+    la, lb = sorted((luminance(a), luminance(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+LIGHT_POP_OK = [k for k, c in enumerate(PALETTE) if contrast(c, LIGHT_BG) >= MIN_CONTRAST]            # colours that read on the paper-coloured card
+_TILE_OK = [k for k, c in enumerate(PALETTE) if contrast(c, LIGHT_TILE) >= MIN_CONTRAST]               # colours that read on a white tile
+LIGHT_PATTERN_COLOURS = [_TILE_OK[round(i * (len(_TILE_OK) - 1) / 5)] for i in range(6)]               # six of them, spread over the list
 
 
 def sil(cx, cy, h, rot, fill):
@@ -58,10 +80,37 @@ def design_pattern(coloured):
     return out
 
 
+def design_light_mono():
+    return frame(LIGHT_BG, LIGHT_INK) + [sil(350, 325, 430, 0, LIGHT_INK), sil(350, 875, 430, 180, LIGHT_INK)] + centre_ornament(LIGHT_INK)
+
+
+def design_light_pop(k):
+    c = PALETTE[k]
+    return frame(LIGHT_BG, LIGHT_INK) + [{"t": "rect", "x": 48, "y": 48, "w": 34, "h": H - 96, "rx": 0, "fill": c, "stroke": None}, {"t": "rect", "x": W - 82, "y": 48, "w": 34, "h": H - 96, "rx": 0, "fill": c, "stroke": None},
+                                         sil(350, 325, 430, 0, c), sil(350, 875, 430, 180, c)] + centre_ornament(c)
+
+
+def design_light_pattern(coloured):
+    """The same 3 x 4 mirrored tiles, on a paper-coloured card: white tiles with ink borders, ink or colour silhouettes."""
+    tw, th, gx, gy = 178, 236, 22, 24
+    x0, y0 = (W - (3 * tw + 2 * gx)) / 2, (H - (4 * th + 3 * gy)) / 2
+    out = frame(LIGHT_BG, LIGHT_INK)
+    for i in range(12):
+        r, c = divmod(i, 3)
+        x, y = x0 + c * (tw + gx), y0 + r * (th + gy)
+        col = PALETTE[LIGHT_PATTERN_COLOURS[min(i, 11 - i) % 6]] if coloured else LIGHT_INK
+        out.append({"t": "rect", "x": x, "y": y, "w": tw, "h": th, "rx": 0, "fill": LIGHT_TILE, "stroke": LIGHT_INK})
+        out.append(sil(x + tw / 2, y + th / 2, th - 30, 0 if i < 6 else 180, col))
+    return out
+
+
 def designs():
     d = {"mono": design_mono(), "pattern-mono": design_pattern(False), "pattern-pop": design_pattern(True)}
     for k in range(36):
         d["pop-%d" % k] = design_pop(k)
+    d["light-mono"], d["light-pattern-mono"], d["light-pattern-pop"] = design_light_mono(), design_light_pattern(False), design_light_pattern(True)
+    for k in LIGHT_POP_OK:
+        d["light-pop-%d" % k] = design_light_pop(k)
     return d
 
 
@@ -152,7 +201,12 @@ def build():
     return {"format": "tarot-back/1", "isProvisional": True,
             "note": "Card backs built from the owner's silhouette design (outline traced once from the owner's tile sheets; the pictures themselves are not stored). Tarot is entertainment: not medical, legal or financial advice; no hurry; a rest is fine.",
             "card": {"width": W, "height": H, "ratio": "7:12", "mm": [70, 120]},
-            "designs": {"mono": "white silhouette pair on black", "pattern-mono": "3 x 4 tiles, mirrored pairs, white", "pattern-pop": "3 x 4 tiles, mirrored pairs, palette colours", "pop-0..pop-35": "colour silhouette pair with side bars, one per palette colour"},
+            "designs": {"mono": "white silhouette pair on black", "pattern-mono": "3 x 4 tiles, mirrored pairs, white", "pattern-pop": "3 x 4 tiles, mirrored pairs, palette colours", "pop-0..pop-35": "colour silhouette pair with side bars, one per palette colour",
+                        "light-mono": "ink silhouette pair on a paper-coloured card", "light-pattern-mono": "3 x 4 white tiles with ink borders and ink silhouettes", "light-pattern-pop": "the same with colour silhouettes", "light-pop-K": "colour silhouette pair with side bars on paper, only for the palette colours that read on paper"},
+            "light": {"background": LIGHT_BG, "tile": LIGHT_TILE, "ink": LIGHT_INK, "min_contrast": MIN_CONTRAST, "ink_contrast_on_background": round(contrast(LIGHT_INK, LIGHT_BG), 1),
+                      "pop_allowed": LIGHT_POP_OK, "pop_excluded": [k for k in range(36) if k not in LIGHT_POP_OK], "pop_contrast": {str(k): round(contrast(PALETTE[k], LIGHT_BG), 2) for k in range(36)},
+                      "pattern_colours": LIGHT_PATTERN_COLOURS, "pattern_contrast_on_tile": {str(k): round(contrast(PALETTE[k], LIGHT_TILE), 2) for k in LIGHT_PATTERN_COLOURS},
+                      "why": "a colour is offered on the light card only if it reaches a 3 : 1 contrast with the paper (WCAG's level for graphics); the pale colours would disappear", "source": "the owner showed the designs on light cards with inverted colours; this family is built from that look"},
             "design_ids": list(ds), "rotation_symmetric": {k: is_rotation_symmetric(v) for k, v in ds.items()}, "palette36": PALETTE,
             "silhouette": {"size": [SIL_W, SIL_H], "loops": S["loops"], "points": S["points"], "path_chars": len(S["path"]), "source_sha256": S["source_sha256"], "orientation": "profile facing left; used as an upright/rotated pair"},
             "why_symmetric": "a card turned upside down looks the same from the back, so a reversed card cannot be recognised",
@@ -191,8 +245,9 @@ var D=JSON.parse(document.getElementById("data").textContent);
 var NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
 function back(id){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 "+D.card.width+" "+D.card.height);s.setAttribute("aria-hidden","true");var u=document.createElementNS(NS,"use");u.setAttribute("href","#back-"+id);s.appendChild(u);return s}
-var design="mono",colour=0,seed=1,flipped=[false,false,false],resting=false;
-function current(){return design==="pop"?"pop-"+colour:design}
+var design="mono",family="dark",colour=0,seed=1,flipped=[false,false,false],resting=false;
+function allowed(i){return family==="dark"||D.light.pop_allowed.indexOf(i)>=0}
+function current(){var pre=family==="light"?"light-":"";return design==="pop"?pre+"pop-"+colour:pre+design}
 var root=document.getElementById("app");
 function lcg(s){var st=s&0x7fffffff,a=[];for(var i=0;i<22;i++)a.push(i);
   for(var k=21;k>0;k--){st=(Math.imul(st,1103515245)+12345)&0x7fffffff;var j=(st>>>16)%(k+1);var t=a[k];a[k]=a[j];a[j]=t}return a}
@@ -200,9 +255,11 @@ function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");var b=el("button",{type:"button"},"戻る");b.addEventListener("click",function(){resting=false;render()});r.appendChild(el("br"));r.appendChild(b);root.appendChild(r);return}
   var p1=el("div",{"class":"panel"});p1.appendChild(el("h2",null,"うらの デザイン"));
+  [["dark","くろい カード"],["light","あかるい カード"]].forEach(function(f){var fb=el("button",{type:"button","aria-pressed":String(family===f[0])},f[1]);if(family===f[0])fb.className="on";fb.addEventListener("click",function(){family=f[0];if(!allowed(colour)){colour=D.light.pop_allowed[0]}render()});p1.appendChild(fb)});
+  p1.appendChild(el("br"));
   [["mono","しろ と くろ"],["pop","いろつき"],["pattern-mono","もよう(しろ)"],["pattern-pop","もよう(いろ)"]].forEach(function(d){
     var b=el("button",{type:"button","aria-pressed":String(design===d[0])},d[1]);if(design===d[0])b.className="on";b.addEventListener("click",function(){design=d[0];render()});p1.appendChild(b)});
-  if(design==="pop"){var sw=el("div",{"class":"swatches"});for(var i=0;i<36;i++){(function(i){var b=el("button",{type:"button","class":"sw c"+i,"aria-label":"いろ "+(i+1),"aria-pressed":String(colour===i)});b.addEventListener("click",function(){colour=i;render()});sw.appendChild(b)})(i)}p1.appendChild(sw)}
+  if(design==="pop"){var sw=el("div",{"class":"swatches"});for(var i=0;i<36;i++){if(!allowed(i))continue;(function(i){var b=el("button",{type:"button","class":"sw c"+i,"aria-label":"いろ "+(i+1),"aria-pressed":String(colour===i)});b.addEventListener("click",function(){colour=i;render()});sw.appendChild(b)})(i)}p1.appendChild(sw)}
   p1.appendChild(el("p",{"class":"small"},"どの うらも、さかさまに しても おなじに みえるよ(さかさまの カードが うらから わからない)。"));root.appendChild(p1);
   var p2=el("div",{"class":"panel"});p2.appendChild(el("h2",null,"3まい ひいてみよう"));
   var order=lcg(seed).slice(0,3);var row=el("div",{"class":"row"});

@@ -325,18 +325,18 @@
   },
   {
    "path": "docs/poster_inspection.md",
-   "sha256": "acbc1376a2b99ce0d7c5d27b3e4df673cf30d64580460fde973ee604f411be51",
-   "bytes": 5450
+   "sha256": "b5d50720591dd19e3f1f98b062bbe2caeffa21b92dae8bf390abd10c089bee55",
+   "bytes": 5523
   },
   {
    "path": "play/poster_inspection.json",
-   "sha256": "227c6744119910bea52290979ae2ef168f34bc427188c8a5d2d1c4bf0ae57ef0",
-   "bytes": 6896
+   "sha256": "8e857dfdbd9045bedead634c96bbd7e98594f24f44362631165dac0face82f2c",
+   "bytes": 6987
   },
   {
    "path": "docs/ideal_realm_notes.md",
-   "sha256": "9f7145eb9cd5bc8df60713257e59e6cb8ced326c948cc8a0c32231ac7112ca5e",
-   "bytes": 3673
+   "sha256": "ed2122dbd0b5c2e1a6c24a08124b22e321953817d907cebb8e115371a70e1708",
+   "bytes": 3776
   },
   {
    "path": "play/ideal_realm_poster.svg",
@@ -355,8 +355,8 @@
   },
   {
    "path": "deck/tarot_back.py",
-   "sha256": "b5fcd70d0fd400c6d2b83c849676638e5b2802038884e9c04e075433e666b7d5",
-   "bytes": 15688
+   "sha256": "61e3bc6a9c05b989d0df519a1388ae095797c7113678699ef06cf8ed522c6947",
+   "bytes": 19932
   },
   {
    "path": "deck/tarot_back_trace.py",
@@ -370,13 +370,13 @@
   },
   {
    "path": "play/tarot_back.json",
-   "sha256": "dfe6e5c5d38f76b7251331de68c97a18531a431235d1993dac6f2761e771bf8f",
-   "bytes": 4058
+   "sha256": "9e10cb3daf2cfc06421b546a4c9ba53288f9f7d100f4a7fbce93eb4f7ddf3f78",
+   "bytes": 6685
   },
   {
    "path": "play/tarot_back_gallery.html",
-   "sha256": "aca2c5ba820d10c524ef3a487731a926b7484a8ab5c3af4544c67dac08afbcbb",
-   "bytes": 50804
+   "sha256": "11289e1497f0d09e5d0c4a9895174cfd697e9125c1580b16dcdd9ee6ac3f1c0b",
+   "bytes": 73946
   },
   {
    "path": "play/kids_clefs_and_circles.json",
@@ -475,8 +475,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "a18cca24d547a067ea938696e92448339f42e60eb0b3455cf0b37887b7d18be5",
-   "bytes": 70997
+   "sha256": "befad0ff899c634e37cf264fe59f6b3e6f0ca4723d7591bb3042f758ef08fbfb",
+   "bytes": 72331
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -559,7 +559,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "552aa69ab15f851cbf633aba2d29a6e03dfe82b14a8ab3284a99d4cab86db0ab",
+ "manifest_digest_sha256": "fdcc8f81b62152bf617a86e8e843b6c234b465bcb340725ad2bad194f09c8d15",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

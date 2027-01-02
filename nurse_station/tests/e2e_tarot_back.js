@@ -31,6 +31,16 @@ const { chromium } = require('playwright');
     await pg.locator('button', { hasText: 'ひきなおす' }).click();
   }
   o.afterAgain = await pg.locator('button.card').nth(0).getAttribute('aria-label');
+  // the light family: the same designs on a paper-coloured card (colour 5 is too pale for paper, so the first allowed colour is used)
+  o.light = [];
+  await pg.locator('button', { hasText: 'あかるい カード' }).click();
+  o.light.push(await hrefs());                                   // pop, colour 5 not allowed -> light-pop-0
+  o.lightSwatches = await pg.locator('button.sw').count();
+  await pg.locator('button.sw').nth(1).click();
+  o.light.push(await hrefs());
+  for (const label of ['もよう(しろ)', 'もよう(いろ)', 'しろ と くろ']) { await pg.locator('button', { hasText: label }).first().click(); o.light.push(await hrefs()); }
+  await pg.locator('button', { hasText: 'くろい カード' }).click();
+  o.light.push(await hrefs());
   await pg.locator('button', { hasText: '休む' }).click();
   o.rest = await pg.locator('.rest').innerText();
   await pg.locator('button', { hasText: '戻る' }).click();

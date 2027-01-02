@@ -118,7 +118,8 @@ def test_the_palette_has_36_colours_in_sheet_order():
 # ---------- the designs ----------
 def test_every_design_is_rotation_symmetric_and_the_check_really_detects_asymmetry():
     ds = tb.designs()
-    assert len(ds) == 39 and list(ds)[:3] == ["mono", "pattern-mono", "pattern-pop"] and all(tb.is_rotation_symmetric(v) for v in ds.values())
+    assert len(ds) == 39 + 3 + 17 == 59 and list(ds)[:3] == ["mono", "pattern-mono", "pattern-pop"] and all(tb.is_rotation_symmetric(v) for v in ds.values())
+    assert [k for k in ds if k.startswith("light-") and "pop-" not in k] == ["light-mono", "light-pattern-mono", "light-pattern-pop"] and len([k for k in ds if k.startswith("light-pop-")]) == 17
     assert J["rotation_symmetric"] == {k: True for k in ds} and "a reversed card cannot be recognised" in J["why_symmetric"]
     mono = tb.design_mono()
     bad = [dict(p) for p in mono]
@@ -142,6 +143,47 @@ def test_turning_twice_is_the_identity_and_everything_lies_inside_the_card():
                 assert p["cx"] - w / 2 >= 0 and p["cx"] + w / 2 <= tb.W and p["cy"] - p["h"] / 2 >= 0 and p["cy"] + p["h"] / 2 <= tb.H
 
 
+def _wcag(a, b):
+    """WCAG 2.x contrast ratio, written again here (independent of deck/tarot_back.py)."""
+    def L(h):
+        ch = []
+        for i in (1, 3, 5):
+            v = int(h[i:i + 2], 16) / 255
+            ch.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+    hi, lo = max(L(a), L(b)), min(L(a), L(b))
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_the_light_family_offers_only_colours_that_read_on_paper():
+    lt = J["light"]
+    assert _wcag("#000000", "#ffffff") == pytest.approx(21.0) and _wcag("#ffffff", "#ffffff") == pytest.approx(1.0)                          # the formula itself
+    assert lt["background"] == "#f5f1e8" and lt["min_contrast"] == 3.0 and lt["ink_contrast_on_background"] == round(_wcag(lt["ink"], lt["background"]), 1) == 17.5
+    ok = [k for k in range(36) if _wcag(S["palette36"][k], lt["background"]) >= 3.0]
+    assert ok == lt["pop_allowed"] == tb.LIGHT_POP_OK and len(ok) == 17 and lt["pop_excluded"] == [k for k in range(36) if k not in ok]
+    for k in range(36):
+        assert lt["pop_contrast"][str(k)] == round(_wcag(S["palette36"][k], lt["background"]), 2)
+        assert (k in ok) == (lt["pop_contrast"][str(k)] >= 3.0)
+    assert all(("light-pop-%d" % k in tb.designs()) == (k in ok) for k in range(36))                                                         # a pale colour has no light version at all
+    assert all(_wcag(S["palette36"][k], lt["tile"]) >= 3.0 for k in lt["pattern_colours"]) and len(set(lt["pattern_colours"])) == 6
+    pale = [k for k in range(36) if k not in ok]
+    assert {1, 2, 16, 19, 29} <= set(pale) and {0, 4, 6, 7} <= set(ok)                                                                       # the palest are out; purple, blue, pink-magenta, dark teal are in
+
+
+def test_the_light_designs_use_paper_ink_and_the_same_mirrored_layout():
+    lm = tb.design_light_mono()
+    assert lm[0]["fill"] == "#f5f1e8" and [p["fill"] for p in lm if p["t"] == "sil"] == ["#0b0b0b", "#0b0b0b"] and [p["rot"] for p in lm if p["t"] == "sil"] == [0, 180]
+    dm = tb.design_mono()
+    place = lambda prims: [(p["cx"], p["cy"], p["h"], p["rot"]) for p in prims if p["t"] == "sil"]
+    assert place(lm) == place(dm)                                                                                                            # the silhouettes sit where they sit on the dark card
+    lp = tb.design_light_pattern(True)
+    tiles = [p for p in lp if p["t"] == "rect" and p["w"] == 178]
+    assert len(tiles) == 12 and all(t["fill"] == "#ffffff" and t["stroke"] == "#0b0b0b" for t in tiles)
+    sils = [p for p in lp if p["t"] == "sil"]
+    assert [p["rot"] for p in sils] == [0] * 6 + [180] * 6 and all(sils[i]["fill"] == sils[11 - i]["fill"] for i in range(12))                # mirrored pairs share a colour
+    assert {p["fill"] for p in sils} == {S["palette36"][k] for k in tb.LIGHT_PATTERN_COLOURS}
+
+
 def test_the_pattern_pairs_mirror_through_the_centre_and_share_a_colour():
     sils = [p for p in tb.design_pattern(True) if p["t"] == "sil"]
     assert len(sils) == 12 and [p["rot"] for p in sils] == [0] * 6 + [180] * 6
@@ -154,7 +196,7 @@ def test_svg_is_well_formed_and_uses_the_outline():
     for name in tb.designs():
         root = ET.fromstring(tb.standalone_svg(name))
         uses = [e for e in root.iter() if e.tag.endswith("use")]
-        assert len(uses) == (12 if name.startswith("pattern") else 2), name
+        assert len(uses) == (12 if "pattern" in name else 2), name
     assert tb.W / tb.H == pytest.approx(7 / 12)
 
 
@@ -183,7 +225,7 @@ def test_page_csp_and_code_hygiene():
         assert bad not in js, bad
     assert " style=" not in HTML and "<img" not in HTML and "<link" not in HTML and "https://" not in HTML and "http://" not in HTML.replace("http://www.w3.org/2000/svg", "")
     assert json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', HTML, re.S).group(1)) == J
-    assert HTML.count('<symbol id="back-') == 39 and '<symbol id="nef"' in HTML and len(HTML) < 200_000
+    assert HTML.count('<symbol id="back-') == 59 and '<symbol id="nef"' in HTML and len(HTML) < 200_000
     assert "医療・法律・お金の助言ではありません" in HTML and "いそがなくて いいよ" in HTML and "みらいを いいあてる ものでは ありません" in HTML
 
 
@@ -198,10 +240,11 @@ def test_page_in_a_real_browser_and_its_draw_equals_the_python_draw():
     r = subprocess.run([node, str(NS / "tests/e2e_tarot_back.js"), str(NS / "play/tarot_back_gallery.html")], env=env, capture_output=True, text=True, timeout=180)
     assert r.returncode == 0, r.stderr
     o = json.loads(r.stdout.strip().splitlines()[-1])
-    assert o["errs"] == [] and o["externalRequests"] == [] and o["styleAttrs"] == 0 and o["symbols"] == 39 and o["hasNef"] is True
+    assert o["errs"] == [] and o["externalRequests"] == [] and o["styleAttrs"] == 0 and o["symbols"] == 59 and o["hasNef"] is True
     assert o["uses"] == [["#back-mono"] * 3, ["#back-pop-0"] * 3, ["#back-pattern-mono"] * 3, ["#back-pattern-pop"] * 3, ["#back-mono"] * 3] and o["swatches"] == 36 and o["afterSwatch"] == ["#back-pop-5"] * 3
     want = [["%d %s" % (n, tb.ARCANA[n]) for n in tb.spread(s)] for s in (1, 2, 3)]
     assert o["spreads"] == want                                                                           # the page draws exactly what Python draws
+    assert o["light"] == [["#back-light-pop-0"] * 3, ["#back-light-pop-4"] * 3, ["#back-light-pattern-mono"] * 3, ["#back-light-pattern-pop"] * 3, ["#back-light-mono"] * 3, ["#back-mono"] * 3] and o["lightSwatches"] == 17   # only the colours that read on paper are offered
     assert o["unflipped"] == "うら(おして ひらく)" and o["afterAgain"] == "うら(おして ひらく)" and "やすんでいるよ" in o["rest"]
 
 
@@ -212,5 +255,5 @@ def test_provenance_and_rules_are_stated():
 
 
 def test_paper_records_the_card_back_design():
-    for need in ("tarot_back", "カード裏面", "型抜き", "180 度", "逆位置", "カイ二乗"):
+    for need in ("tarot_back", "カード裏面", "型抜き", "180 度", "逆位置", "カイ二乗", "コントラスト比 3 : 1", "17 色", "明るい版"):
         assert need in PAPER
