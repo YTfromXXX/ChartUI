@@ -83,6 +83,42 @@ final class FairyLessonsTests: XCTestCase {
         }
     }
 
+    private struct TBClef: Decodable { let lines: [String]; let spaces: [String]; let middle_c_position: Int }
+    private struct TBQ: Decodable { let kind: String; let clef: String?; let position: Int?; let answer: String?; let full: String?; let note: String?; let answer_position: Int?; let treble: String?; let steps_lower: Int? }
+    private struct TB: Decodable { let clefs: [String: TBClef]; let quiz: [TBQ]; let bass_vs_treble_steps_lower: Int }
+
+    func testTrebleAndBassUnitAgreesWithPython() throws {
+        var dir = URL(fileURLWithPath: #filePath)
+        for _ in 0..<5 { dir.deleteLastPathComponent() }
+        let tb = try JSONDecoder().decode(TB.self, from: Data(contentsOf: dir.appendingPathComponent("play/treble_bass_lesson.json")))
+        for clef in [Clef.treble, Clef.bass] {
+            let want = try XCTUnwrap(tb.clefs[clef.rawValue])
+            XCTAssertEqual(StaffMath.staffNames(clef).lines, want.lines)
+            XCTAssertEqual(StaffMath.staffNames(clef).spaces, want.spaces)
+            XCTAssertEqual(StaffMath.position(clef: clef, pitch: Pitch(step: Pitch.middleC)), want.middle_c_position)
+        }
+        XCTAssertEqual(-StaffMath.shift(from: .treble, to: .bass), tb.bass_vs_treble_steps_lower)
+        XCTAssertEqual(tb.quiz.count, 27)
+        for q in tb.quiz {
+            switch q.kind {
+            case "position_to_note":
+                let clef = try XCTUnwrap(Clef(rawValue: try XCTUnwrap(q.clef)))
+                let p = StaffMath.pitch(clef: clef, position: try XCTUnwrap(q.position))
+                XCTAssertEqual(String(p.letter), q.answer)
+                XCTAssertEqual(p.name, q.full)
+            case "note_to_position":
+                let clef = try XCTUnwrap(Clef(rawValue: try XCTUnwrap(q.clef)))
+                XCTAssertEqual(StaffMath.position(clef: clef, pitch: try XCTUnwrap(Pitch(name: try XCTUnwrap(q.note)))), q.answer_position)
+            case "treble_vs_bass":
+                let pos = try XCTUnwrap(q.position)
+                XCTAssertEqual(StaffMath.pitch(clef: .treble, position: pos).name, q.treble)
+                XCTAssertEqual(StaffMath.pitch(clef: .bass, position: pos).name, q.answer)
+                XCTAssertEqual(StaffMath.pitch(clef: .treble, position: pos).step - StaffMath.pitch(clef: .bass, position: pos).step, q.steps_lower)
+            default: XCTFail("unknown kind \(q.kind)")
+            }
+        }
+    }
+
     func testPitchNamesRoundTripAndBadNamesAreNil() {
         for step in 0..<60 { XCTAssertEqual(Pitch(name: Pitch(step: step).name)?.step, step) }
         XCTAssertEqual(Pitch(name: "C4")?.step, 28)

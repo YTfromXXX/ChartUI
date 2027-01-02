@@ -114,3 +114,4 @@ tests/test_sigma_botanical_parity.py
 nurse_station/tests/test_sonnet_spec.py
 nurse_station/tests/test_alto_clef.py
 nurse_station/tests/test_kids_clefs.py
+nurse_station/tests/test_treble_bass.py

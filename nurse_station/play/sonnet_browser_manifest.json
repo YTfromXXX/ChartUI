@@ -229,6 +229,16 @@
    "bytes": 15156
   },
   {
+   "path": "play/treble_bass_lesson.json",
+   "sha256": "713b760c48262533f97a2764f770e5bfc1247fceb5c4a6a1e3de750aa0d1523e",
+   "bytes": 7608
+  },
+  {
+   "path": "play/treble_bass_lesson.html",
+   "sha256": "48b7295d7234f2f48ce343a352c7a9e894768fc287dd0dd678b2a46c84a0e631",
+   "bytes": 14642
+  },
+  {
    "path": "play/kids_clefs_and_circles.json",
    "sha256": "ad9ab4c149e041920a69db2ff86018b1ab66623dc5caf65069a30b886ec1414c",
    "bytes": 4581
@@ -250,12 +260,12 @@
   },
   {
    "path": "ios/FairyLessons/Tests/FairyLessonsTests/FairyLessonsTests.swift",
-   "sha256": "6fb14aff013487a0ce3c71bca1e87291ef4828f78587404a8a9f2e3718e6aad3",
-   "bytes": 5593
+   "sha256": "24eadfe994987bb60cc6ebf928b252cf2aa3cb8d2c356d312d4390a4c1514ee3",
+   "bytes": 8003
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "af3466eeba49ef1e17ecdd16a5eb090857d89f21cd90bea64ac095882af5aebe",
+   "sha256": "24088e4b24edf04718c959ca9247a43a6819caf3d0c91730a41fd84db994039e",
    "bytes": 13305
   },
   {
@@ -325,8 +335,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "22e7574c4d90bbc01e143e52cfafe26b95ef25c8dc724285a141b1d717dd81f2",
-   "bytes": 51133
+   "sha256": "bf5da82f614c4b993d01b9128d69a50171a04a91c2cdeb566e5205e8e763a966",
+   "bytes": 52406
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -409,7 +419,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "19fc216cb515a7b5153fb700772f4d6f052d6c99ffbe9c17c7fe75027c0308da",
+ "manifest_digest_sha256": "fe157a5af43adcf42e4c5981a67f5362b9eb8421062f846d272af3980148d81e",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

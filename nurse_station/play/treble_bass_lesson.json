@@ -1,0 +1,318 @@
+{
+ "format": "treble-bass-lesson/1",
+ "isProvisional": true,
+ "note": "Original lesson written from general music knowledge, using the same verified clef arithmetic as the alto unit. Not a complete music education. No text is copied and no picture is stored.",
+ "model": {
+  "pitch": "diatonic step d = 7*octave + letter (C=0..B=6), middle C = C4 = 28",
+  "position": "0 = line 1, 1 = space 1, ..., 8 = line 5; below 0 and above 8 are ledger positions",
+  "bottom_line_steps": {
+   "treble": 30,
+   "bass": 18
+  }
+ },
+ "clefs": {
+  "treble": {
+   "lines": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "spaces": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "landmark": {
+    "note": "G4",
+    "position": 2,
+    "position_name": "line 2"
+   },
+   "middle_c_position": -2,
+   "middle_c_where": "2 below line 1"
+  },
+  "bass": {
+   "lines": [
+    "G2",
+    "B2",
+    "D3",
+    "F3",
+    "A3"
+   ],
+   "spaces": [
+    "A2",
+    "C3",
+    "E3",
+    "G3"
+   ],
+   "landmark": {
+    "note": "F3",
+    "position": 6,
+    "position_name": "line 4"
+   },
+   "middle_c_position": 10,
+   "middle_c_where": "2 above line 5"
+  }
+ },
+ "grand_staff": {
+  "middle_c": "C4",
+  "treble_position": -2,
+  "bass_position": 10,
+  "point": "middle C is one ledger line below the treble staff and one above the bass staff: the two staves meet there"
+ },
+ "bass_vs_treble_steps_lower": 12,
+ "lesson": {
+  "title": "ト音記号とヘ音記号を、妖精達と予習する",
+  "aim": "二つの記号が、どの線を何の音と決めているかを知り、位置から音の名前を言えるようになること。",
+  "steps": [
+   {
+    "n": 1,
+    "title": "ト音記号は、第2線を「ソ(G4)」と決める",
+    "body": "ト音記号のくるりと巻いた部分が、第2線を包んでいます。その線が G4(ソ、日本語で「ト」)。そこから上へ、下へ、アルファベットを一つずつ進めます。"
+   },
+   {
+    "n": 2,
+    "title": "ヘ音記号は、第4線を「ファ(F3)」と決める",
+    "body": "ヘ音記号の二つの点が、第4線をはさんでいます。その線が F3(ファ、日本語で「ヘ」)。"
+   },
+   {
+    "n": 3,
+    "title": "線と間を、下から",
+    "body": "ト音譜表は、線が E G B D F、間が F A C E(間を下から読むと FACE という言葉)。ヘ音譜表は、線が G B D F A、間が A C E G。"
+   },
+   {
+    "n": 4,
+    "title": "中央のドは、二つの譜表のあいだ",
+    "body": "中央のド(C4)は、ト音譜表では下の加線1本目、ヘ音譜表では上の加線1本目に書かれます。二つを重ねたものを、大譜表といいます(ピアノの楽譜)。"
+   },
+   {
+    "n": 5,
+    "title": "同じ位置でも、ヘ音は12つ下",
+    "body": "同じ位置の音は、ヘ音譜表のほうが、音の名前で12つ下(2オクターブ下げて、文字を2つ上げる)。たとえば、第1線は、ト音で E4、ヘ音で G2。"
+   },
+   {
+    "n": 6,
+    "title": "加線は、外へ続ける",
+    "body": "五線の外は、加線を足して、同じ規則で数え続けます。ト音の第5線(F5)の上の間は G5、最初の加線は A5。ヘ音の第1線(G2)の下の間は F2、最初の加線は E2。"
+   },
+   {
+    "n": 7,
+    "title": "休み方",
+    "body": "分からなくても大丈夫です。答えは、いつでも見られます。疲れたら、ここで休みます。急ぎません。"
+   }
+  ],
+  "fairies": {
+   "紅": "線、間、線、間…と、下から声に出して数える。",
+   "藍": "ト音の間は FACE。線や、ヘ音の線と間は、自分の合言葉を作ってよい。",
+   "灰": "ト音記号はアルファベットの G、ヘ音記号は F が、飾られてできた記号。",
+   "朱": "ピアノを想像する。右手はト音、左手はヘ音、まん中の C で出会う。"
+  },
+  "not_written_yet": [
+   "五線と加線、音符の長さ(詳しく)",
+   "テノール記号(子ども向けのページに短く)",
+   "移調楽器の読み替え",
+   "音程と音階",
+   "和音",
+   "記譜法の歴史(ネウマ譜から五線譜へ)"
+  ]
+ },
+ "quiz": [
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 0,
+   "answer": "E",
+   "full": "E4"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 1,
+   "answer": "F",
+   "full": "F4"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 2,
+   "answer": "G",
+   "full": "G4"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 3,
+   "answer": "A",
+   "full": "A4"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 4,
+   "answer": "B",
+   "full": "B4"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 5,
+   "answer": "C",
+   "full": "C5"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 6,
+   "answer": "D",
+   "full": "D5"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 7,
+   "answer": "E",
+   "full": "E5"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "treble",
+   "position": 8,
+   "answer": "F",
+   "full": "F5"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 0,
+   "answer": "G",
+   "full": "G2"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 1,
+   "answer": "A",
+   "full": "A2"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 2,
+   "answer": "B",
+   "full": "B2"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 3,
+   "answer": "C",
+   "full": "C3"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 4,
+   "answer": "D",
+   "full": "D3"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 5,
+   "answer": "E",
+   "full": "E3"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 6,
+   "answer": "F",
+   "full": "F3"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 7,
+   "answer": "G",
+   "full": "G3"
+  },
+  {
+   "kind": "position_to_note",
+   "clef": "bass",
+   "position": 8,
+   "answer": "A",
+   "full": "A3"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "treble",
+   "note": "G4",
+   "answer_position": 2,
+   "answer_text": "line 2"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "treble",
+   "note": "B4",
+   "answer_position": 4,
+   "answer_text": "line 3"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "bass",
+   "note": "F3",
+   "answer_position": 6,
+   "answer_text": "line 4"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "bass",
+   "note": "D3",
+   "answer_position": 4,
+   "answer_text": "line 3"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "treble",
+   "note": "C4",
+   "answer_position": -2,
+   "answer_text": "2 below line 1"
+  },
+  {
+   "kind": "note_to_position",
+   "clef": "bass",
+   "note": "C4",
+   "answer_position": 10,
+   "answer_text": "2 above line 5"
+  },
+  {
+   "kind": "treble_vs_bass",
+   "position": 0,
+   "treble": "E4",
+   "answer": "G2",
+   "steps_lower": 12
+  },
+  {
+   "kind": "treble_vs_bass",
+   "position": 4,
+   "treble": "B4",
+   "answer": "D3",
+   "steps_lower": 12
+  },
+  {
+   "kind": "treble_vs_bass",
+   "position": 8,
+   "treble": "F5",
+   "answer": "A3",
+   "steps_lower": 12
+  }
+ ],
+ "rules": [
+  "no timer, no streak, no score against others, no pressure: a rest is always offered",
+  "answers can always be shown",
+  "the fairies are characters of the game; no real person speaks",
+  "music study only: not medical, legal or financial advice"
+ ]
+}
