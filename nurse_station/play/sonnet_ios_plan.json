@@ -1,0 +1,258 @@
+{
+ "format": "sonnet-ios-plan/1",
+ "isProvisional": true,
+ "title": "Sonnet Browser の iOS アプリ(設計のみ)",
+ "note": "A DESIGN only for a Sonnet Browser iOS app: nothing is built, no Swift was compiled (there is no Xcode here) and nothing can be signed or published from this session. It wraps the browser's offline pages, hosts the invented stylist test and two learning courses (which are not a qualification), and plans roles and two-factor sign-in. No key, token or address is stored in the repository, the app or the logs. No third-party advertisement, trademark statement or licensed picture is used. Nothing here is a national-exam preparation; there is no pressure, timer or scarcity.",
+ "app": {
+  "name": "Sonnet Browser",
+  "platform": "iOS",
+  "web_view": "WKWebView",
+  "offline_pages": true,
+  "canonical_source": "ple-harness: sonnet-browser/",
+  "frozen_copy": "desktop/sonnet",
+  "stores_personal_data": false,
+  "note": "ブラウザの画面は、アプリの中に入れたオフラインのページを見せる。外のページは、利用者が選んだときだけ開く"
+ },
+ "open_decisions": [
+  {
+   "id": "search_engine",
+   "question": "アドレス欄の検索に使う検索サービス",
+   "options": [
+    "利用者が自分で選ぶ(一覧から)",
+    "アプリ内のオフライン索引だけ(sonnet://search/)",
+    "選んだ検索サービスを、設定で付け替えられる"
+   ],
+   "chosen": null
+  },
+  {
+   "id": "pptx_route",
+   "question": "パワーポイントの試験を、アプリでどう扱うか",
+   "options": [
+    "端末の標準のプレビューで開く(取り込みだけ)",
+    "スライドを、アプリ内のカードに変換して出す(オフライン)",
+    "アプリ内の試験画面だけ使い、パワーポイントは使わない"
+   ],
+   "chosen": null
+  },
+  {
+   "id": "first_release",
+   "question": "最初の配布のしかた",
+   "options": [
+    "TestFlight(招待した人だけ)",
+    "自分の端末への書き込み",
+    "App Store へ(審査あり)"
+   ],
+   "chosen": null
+  }
+ ],
+ "courses": {
+  "name": "MENTE 38時間講座(架空・学びの練習)",
+  "hours_total": 38,
+  "qualification": false,
+  "real_persons": false,
+  "not_affiliated_with": [
+   "national exam",
+   "any licensing body",
+   "any brand named in pictures the owner sent"
+  ],
+  "items": [
+   {
+    "id": "stylist_test_course",
+    "title": "美容師テスト学科(架空のシミュレーション)",
+    "hours": 20,
+    "note": "(仮)の時間配分。国家試験の対策ではない"
+   },
+   {
+    "id": "salon_assistant_design",
+    "title": "サロンアシスタント応用デザイン基礎講座",
+    "hours": 18,
+    "note": "(仮)の時間配分。色、かたち、配置の基礎を、練習として学ぶ"
+   }
+  ],
+  "note": "資格や認定ではなく、国家試験とは無関係。架空のシミュレーションと、デザインの基礎の練習だけ"
+ },
+ "exam": {
+  "source": "play/wig_exam.json",
+  "real_participants": false,
+  "upload": false,
+  "note": "出題は、紅のテスト(架空)。参加者の取り込みやアップロードはしない"
+ },
+ "ui_design_basics": {
+  "purpose": "ゲームのテストを見ている間に、美的な感覚を、やさしく磨く",
+  "timer": false,
+  "score_pressure": false,
+  "cards": [
+   {
+    "name": "余白",
+    "exercise": "画面の端から、指1本ぶんあけて並べてみる"
+   },
+   {
+    "name": "整列",
+    "exercise": "3つの札の左端を、そろえてみる"
+   },
+   {
+    "name": "コントラスト",
+    "exercise": "文字と地の明るさの差を、見比べる"
+   },
+   {
+    "name": "色の調和",
+    "exercise": "使う色を3色までにして、並べる"
+   },
+   {
+    "name": "階層",
+    "exercise": "いちばん大事なものを、いちばん大きくする"
+   },
+   {
+    "name": "反復",
+    "exercise": "同じ形を、3回くり返して、まとまりを作る"
+   },
+   {
+    "name": "近接",
+    "exercise": "関係の近いものを、近づけて置く"
+   },
+   {
+    "name": "ゆっくりした動き",
+    "exercise": "動きは、ゆっくり・点滅なしで作る"
+   }
+  ]
+ },
+ "gem_lanes": {
+  "red": "AIウィッグの札と、紅のテスト",
+  "blue": "台帳と、確かめたことの札",
+  "green": "学びの窓口(study-labs-forms)",
+  "yellow": "配信と、混み具合の見取り図",
+  "purple": "年代別の投票と、国ごとの違い",
+  "note": "各 gem は、別々の窓で並行して読む。どの gem も、鍵に触れず、実行もできない"
+ },
+ "auth": {
+  "factors_required": 2,
+  "sensitive_changes_need_two_factors": true,
+  "factor_kinds": [
+   "パスキー",
+   "メールに届く一度きりの確認の番号(アドレスは2つの空欄)",
+   "端末の生体認証"
+  ],
+  "address_slots": [
+   "{ADDRESS_A}",
+   "{ADDRESS_B}"
+  ],
+  "roles": [
+   "owner",
+   "teacher",
+   "assistant",
+   "viewer",
+   "gem_agent"
+  ],
+  "folders": [
+   "courses",
+   "exams",
+   "polls",
+   "shop",
+   "settings",
+   "keys"
+  ],
+  "matrix": {
+   "owner": {
+    "courses": "write",
+    "exams": "write",
+    "polls": "write",
+    "shop": "write",
+    "settings": "write",
+    "keys": "write"
+   },
+   "teacher": {
+    "courses": "write",
+    "exams": "write",
+    "polls": "read",
+    "shop": "read",
+    "settings": "none",
+    "keys": "none"
+   },
+   "assistant": {
+    "courses": "read",
+    "exams": "read",
+    "polls": "write",
+    "shop": "write",
+    "settings": "none",
+    "keys": "none"
+   },
+   "viewer": {
+    "courses": "read",
+    "exams": "read",
+    "polls": "read",
+    "shop": "read",
+    "settings": "none",
+    "keys": "none"
+   },
+   "gem_agent": {
+    "courses": "read",
+    "exams": "read",
+    "polls": "read",
+    "shop": "read",
+    "settings": "none",
+    "keys": "none"
+   }
+  },
+  "keys": {
+   "stored_in": "device keychain, entered by the user",
+   "in_repo": false,
+   "in_app_bundle": false,
+   "logged": false,
+   "sent_by_the_app": false,
+   "note": "API 鍵は、利用者が端末に入れる。このリポジトリにも、アプリの中身にも、記録にも、通信にも、入れない"
+  },
+  "note": "役割ごとの権限の表。鍵のフォルダは、持ち主だけ。役割や鍵の変更は、2つの確認が要る"
+ },
+ "distribution": {
+  "first_route": "TestFlight",
+  "i_can_sign_or_publish": false,
+  "owner_must_provide": [
+   "Apple Developer Program membership",
+   "signing certificates and provisioning",
+   "App Store Connect app record",
+   "privacy policy address",
+   "age-rating answers"
+  ],
+  "store_rules_in_mind": [
+   "no hidden or changing features after review",
+   "digital goods use Apple's purchase system",
+   "no real-money payout",
+   "privacy labels state what is collected (nothing is planned)",
+   "encryption export answers"
+  ],
+  "note": "審査の規約は変わるため、提出の前に、公式の文書で確かめる"
+ },
+ "assets_policy": {
+  "code_drawn_only": true,
+  "third_party_ads_used": false,
+  "trademark_statements_copied": false,
+  "owner_images_need_use_record": true,
+  "sexualized_images_in_the_app": false,
+  "note": "送られた広告や商標の注記を含む画像、ブランドの広告の画面、性的な表現のある AI 画像は、アプリには入れない(審査と年齢区分にも影響する)。入れる画像は、コードで描くか、出どころの記録(USE)を付けたものだけ"
+ },
+ "tests_planned": [
+  "EditMode: the rules and the scoring (ported from the Python reference)",
+  "UI: every screen with reduced motion and large text",
+  "Accessibility: VoiceOver labels on every control",
+  "Privacy: a scan that the app holds no key, token or address",
+  "Sign-in: the role matrix never lets a viewer write or a gem agent reach keys"
+ ],
+ "not_built": [
+  "the Xcode project and any Swift code",
+  "signing, provisioning and App Store publication",
+  "the search service (undecided)",
+  "the PowerPoint import (undecided)",
+  "real sign-in, e-mail sending or key storage",
+  "any use of the pictures the owner sent"
+ ],
+ "guards": [
+  "design only: nothing is built, signed or published",
+  "no key, token or address in the repository, the app or the logs",
+  "two factors for role and key changes",
+  "the courses are learning practice, not a qualification or national-exam preparation",
+  "no third-party advertisement, trademark statement or licensed picture",
+  "nothing sexualized in the app",
+  "no pressure, timer, scarcity or payment reminder",
+  "a rest is always fine"
+ ]
+}

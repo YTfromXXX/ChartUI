@@ -81,3 +81,4 @@ nurse_station/tests/test_botanical_menu.py
 nurse_station/tests/test_wig_exam.py
 nurse_station/tests/test_purple_polls.py
 nurse_station/tests/test_music_personas.py
+nurse_station/tests/test_sonnet_ios_plan.py
