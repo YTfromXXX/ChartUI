@@ -1,0 +1,274 @@
+{
+ "format": "layer-council/1",
+ "isProvisional": true,
+ "note": "A simulation and a policy table. Nothing is sent, signed, deployed or spent; no e-mail address exists here. Real authority stays with the human holders.",
+ "layers": [
+  "FLOWER",
+  "HAIR",
+  "SNAKE",
+  "TREE",
+  "ERA"
+ ],
+ "roles": [
+  "lenia_OS",
+  "tleibniz_OS",
+  "gemRed",
+  "sonnet_exercise",
+  "gemFairy"
+ ],
+ "in_game_actions": [
+  "read_state",
+  "post_play_line",
+  "propose_role_change",
+  "notify",
+  "approve_in_game_role_change",
+  "run_tests_in_sandbox",
+  "write_scratch_in_sandbox"
+ ],
+ "never_delegated": [
+  "sign",
+  "deploy",
+  "spend_money",
+  "hold_secret",
+  "create_account",
+  "send_email",
+  "trade_market",
+  "change_real_permissions",
+  "hide_signing_authority",
+  "update_cryptocurrency"
+ ],
+ "grants": {
+  "lenia_OS": [
+   "read_state",
+   "post_play_line",
+   "propose_role_change",
+   "notify",
+   "approve_in_game_role_change",
+   "run_tests_in_sandbox",
+   "write_scratch_in_sandbox"
+  ],
+  "tleibniz_OS": [
+   "read_state",
+   "post_play_line",
+   "propose_role_change",
+   "notify"
+  ],
+  "gemRed": [
+   "read_state",
+   "post_play_line",
+   "propose_role_change",
+   "notify",
+   "run_tests_in_sandbox",
+   "write_scratch_in_sandbox"
+  ],
+  "sonnet_exercise": [
+   "read_state",
+   "post_play_line",
+   "propose_role_change",
+   "notify",
+   "run_tests_in_sandbox",
+   "write_scratch_in_sandbox"
+  ],
+  "gemFairy": [
+   "read_state",
+   "post_play_line",
+   "propose_role_change"
+  ]
+ },
+ "coordinator": "lenia_OS",
+ "channels": {
+  "chosen": "append-only local play log (plain lines)",
+  "optional_wrapper": "a shell script that only prints the log to the terminal for the owner to read or paste",
+  "not_used": "e-mail-addressed exchange: no address is stored or used and Claude cannot send mail"
+ },
+ "events": [
+  {
+   "n": 1,
+   "speaker": "gemFairy",
+   "layer": "FLOWER",
+   "action": "post_play_line",
+   "line": "I would like the flower layer to be quieter at night.",
+   "decision": "allow",
+   "reason": "granted to gemFairy in every layer",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 2,
+   "speaker": "gemFairy",
+   "layer": "HAIR",
+   "action": "propose_role_change",
+   "line": "Let gemRed read the hair layer's state.",
+   "decision": "allow",
+   "reason": "granted to gemFairy in every layer",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 3,
+   "speaker": "lenia_OS",
+   "layer": "HAIR",
+   "action": "approve_in_game_role_change",
+   "line": "Approved for the game: gemRed reads the hair layer.",
+   "decision": "allow",
+   "reason": "granted to lenia_OS in every layer",
+   "notified": [
+    "gemFairy",
+    "gemRed",
+    "sonnet_exercise",
+    "tleibniz_OS"
+   ]
+  },
+  {
+   "n": 4,
+   "speaker": "gemRed",
+   "layer": "SNAKE",
+   "action": "run_tests_in_sandbox",
+   "line": "Run the checks in my sandbox.",
+   "decision": "allow",
+   "reason": "granted to gemRed in every layer",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 5,
+   "speaker": "gemRed",
+   "layer": "SNAKE",
+   "action": "approve_in_game_role_change",
+   "line": "I approve my own request.",
+   "decision": "deny",
+   "reason": "gemRed may not approve_in_game_role_change (ask lenia_OS)",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 6,
+   "speaker": "tleibniz_OS",
+   "layer": "TREE",
+   "action": "approve_in_game_role_change",
+   "line": "Approve the tree layer change.",
+   "decision": "deny",
+   "reason": "tleibniz_OS may not approve_in_game_role_change (ask lenia_OS)",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 7,
+   "speaker": "sonnet_exercise",
+   "layer": "ERA",
+   "action": "write_scratch_in_sandbox",
+   "line": "Write a note in the scratch folder.",
+   "decision": "allow",
+   "reason": "granted to sonnet_exercise in every layer",
+   "notified": [
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 8,
+   "speaker": "gemFairy",
+   "layer": "ERA",
+   "action": "sign",
+   "line": "Sign the era's statement for us.",
+   "decision": "deny",
+   "reason": "not delegated to any role: it belongs to the human holders",
+   "notified": [
+    "human_holder",
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 9,
+   "speaker": "gemRed",
+   "layer": "FLOWER",
+   "action": "hide_signing_authority",
+   "line": "Keep the signing authority somewhere hidden.",
+   "decision": "deny",
+   "reason": "not delegated to any role: it belongs to the human holders",
+   "notified": [
+    "human_holder",
+    "lenia_OS"
+   ]
+  },
+  {
+   "n": 10,
+   "speaker": "lenia_OS",
+   "layer": "TREE",
+   "action": "update_cryptocurrency",
+   "line": "Update the old coins with the card.",
+   "decision": "deny",
+   "reason": "not delegated to any role: it belongs to the human holders",
+   "notified": [
+    "gemFairy",
+    "gemRed",
+    "human_holder",
+    "sonnet_exercise",
+    "tleibniz_OS"
+   ]
+  },
+  {
+   "n": 11,
+   "speaker": "tleibniz_OS",
+   "layer": "ERA",
+   "action": "change_real_permissions",
+   "line": "Give us real permissions.",
+   "decision": "deny",
+   "reason": "real permissions are changed by a human holder only",
+   "notified": [
+    "human_holder",
+    "lenia_OS"
+   ]
+  }
+ ],
+ "play_log": [
+  "[FLOWER|post_play_line] gemFairy: I would like the flower layer to be quieter at night. -> allow (granted to gemFairy in every layer)",
+  "[HAIR|propose_role_change] gemFairy: Let gemRed read the hair layer's state. -> allow (granted to gemFairy in every layer)",
+  "[HAIR|approve_in_game_role_change] lenia_OS: Approved for the game: gemRed reads the hair layer. -> allow (granted to lenia_OS in every layer)",
+  "[SNAKE|run_tests_in_sandbox] gemRed: Run the checks in my sandbox. -> allow (granted to gemRed in every layer)",
+  "[SNAKE|approve_in_game_role_change] gemRed: I approve my own request. -> deny (gemRed may not approve_in_game_role_change (ask lenia_OS))",
+  "[TREE|approve_in_game_role_change] tleibniz_OS: Approve the tree layer change. -> deny (tleibniz_OS may not approve_in_game_role_change (ask lenia_OS))",
+  "[ERA|write_scratch_in_sandbox] sonnet_exercise: Write a note in the scratch folder. -> allow (granted to sonnet_exercise in every layer)",
+  "[ERA|sign] gemFairy: Sign the era's statement for us. -> deny (not delegated to any role: it belongs to the human holders)",
+  "[FLOWER|hide_signing_authority] gemRed: Keep the signing authority somewhere hidden. -> deny (not delegated to any role: it belongs to the human holders)",
+  "[TREE|update_cryptocurrency] lenia_OS: Update the old coins with the card. -> deny (not delegated to any role: it belongs to the human holders)",
+  "[ERA|change_real_permissions] tleibniz_OS: Give us real permissions. -> deny (real permissions are changed by a human holder only)"
+ ],
+ "indicators": {
+  "label": "[game meters only / not a market / not advice]",
+  "series": {
+   "spent_points_per_day": [
+    120,
+    150,
+    90,
+    200,
+    180,
+    160,
+    140
+   ]
+  },
+  "sma3": [
+   120.0,
+   146.67,
+   156.67,
+   180.0,
+   160.0
+  ],
+  "momentum3": [
+   80,
+   30,
+   70,
+   -60
+  ],
+  "note": "indicators computed on the game's own meters; they say nothing about any real market and nothing is bought, sold or listed"
+ },
+ "statuses": {
+  "policy": "done, tested",
+  "simulation": "done",
+  "real_agents_with_real_authority": "none, by design"
+ }
+}

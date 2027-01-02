@@ -199,6 +199,16 @@
    "bytes": 4053
   },
   {
+   "path": "play/sigma_botanical.json",
+   "sha256": "d5c72dcaf26f6a92dafb6c1f1c76808200b0254bd99664fbf5e7e9231a82e4c9",
+   "bytes": 4368
+  },
+  {
+   "path": "play/layer_council.json",
+   "sha256": "d87dd8f0217304105b78aebed54d00534743b18fc5e21472f51e493acb9d4935",
+   "bytes": 7241
+  },
+  {
    "path": "ios/BcrnStore/Package.swift",
    "sha256": "765d935823a49a539ad8dc4b3a3b99f17350baaa1c16dc6979015cc254740b22",
    "bytes": 470
@@ -260,8 +270,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "fd05cf848e6a1a706898053a36a92d12273fa46105ca71fcfa670a6a9307ed19",
-   "bytes": 42430
+   "sha256": "5d4dc4b7eccb20ffec33c96231ea8e78f31ed67822d0ab9d4b2336c720f4e3bd",
+   "bytes": 45149
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -344,7 +354,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "cbcb2970a8193264b4402ef6c68910868b3f803c51f4cb6c246df674ec21a741",
+ "manifest_digest_sha256": "c4f8ba12890e2484272febcc849becfcaaefb1ee69866f31540197ce561e44a9",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

@@ -1,0 +1,166 @@
+{
+ "format": "sigma-botanical/1",
+ "isProvisional": true,
+ "note": "A naming layer for the game. sig2TAPE.png was not available to Claude: the replacement is by position only. No physical, quantum or market meaning is claimed. cure_oracle/space_sensor.py and verify.py are not modified.",
+ "replaces": "cure_oracle/space_sensor.py sensor tiers (its verify.py pattern is ^(MAGNET|ACCEL|GYRO|GRAVITY|ATOMIC)-...$)",
+ "tiers": [
+  {
+   "pts": 1,
+   "old_sensor_tier": "MAGNET",
+   "kanji": "花",
+   "kanji_characters": 1,
+   "english": "flower",
+   "code_prefix": "FLOWER",
+   "english_note": "the blossom of a plant"
+  },
+  {
+   "pts": 2,
+   "old_sensor_tier": "ACCEL",
+   "kanji": "髪",
+   "kanji_characters": 1,
+   "english": "hair",
+   "code_prefix": "HAIR",
+   "english_note": "hair on the head"
+  },
+  {
+   "pts": 3,
+   "old_sensor_tier": "GYRO",
+   "kanji": "蛇",
+   "kanji_characters": 1,
+   "english": "snake",
+   "code_prefix": "SNAKE",
+   "english_note": "the animal"
+  },
+  {
+   "pts": 4,
+   "old_sensor_tier": "GRAVITY",
+   "kanji": "木",
+   "kanji_characters": 1,
+   "english": "tree",
+   "code_prefix": "TREE",
+   "english_note": "a tree (also 'wood' as a material)"
+  },
+  {
+   "pts": 5,
+   "old_sensor_tier": "ATOMIC",
+   "kanji": "時代",
+   "kanji_characters": 2,
+   "english": "era",
+   "code_prefix": "ERA",
+   "english_note": "an era, an age, a period of time"
+  }
+ ],
+ "kanji_count": {
+  "terms": 5,
+  "kanji_characters": 6,
+  "note": "you wrote five words; 時代 is two characters, so the characters are six"
+ },
+ "english_accuracy": {
+  "花": "flower",
+  "髪": "hair (on the head)",
+  "蛇": "snake",
+  "木": "tree (or wood)",
+  "時代": "era / age"
+ },
+ "code_format": {
+  "pattern": "^(FLOWER|HAIR|SNAKE|TREE|ERA)-(φ\\.618|π\\.785|√\\.414)-ε\\.(001|003|010|030)$",
+  "example": "FLOWER-φ.618-ε.001",
+  "theta": "φ.618 if q >= 0.75, π.785 if q >= 0.50, else √.414",
+  "epsilon": ".030 at -90 dBm or more noise, .010 at -100 or more, .003 at -110 or more, else .001 (as in space_sensor.py)"
+ },
+ "earlier_codes_as_told": {
+  "花": "010",
+  "髪": "101",
+  "蛇": "[+ABCD]",
+  "木": "[-ABCD]",
+  "status": "kept as told; 時代 has no code yet (open)"
+ },
+ "machines": [
+  {
+   "name": "lenia_OS",
+   "qubits_as_told": 744,
+   "tiles_of_12": 62,
+   "divides_exactly": true,
+   "role": "coordinator of the gemFairies"
+  },
+  {
+   "name": "tleibniz_OS",
+   "qubits_as_told": 756,
+   "tiles_of_12": 63,
+   "divides_exactly": true,
+   "role": "second machine"
+  },
+  {
+   "name": "gemRed_and_Sonnet_exercise",
+   "qubits_as_told": 420,
+   "tiles_of_12": 35,
+   "divides_exactly": true,
+   "role": "the two exercise roles' shared virtual-desktop size (Python source reference)"
+  }
+ ],
+ "cure_bmi_256": {
+  "tiles": 22,
+  "qubits_counted": 256,
+  "layout_by_tier": {
+   "FLOWER": [
+    0,
+    5,
+    10,
+    15,
+    20
+   ],
+   "HAIR": [
+    1,
+    6,
+    11,
+    16,
+    21
+   ],
+   "SNAKE": [
+    2,
+    7,
+    12,
+    17
+   ],
+   "TREE": [
+    3,
+    8,
+    13,
+    18
+   ],
+   "ERA": [
+    4,
+    9,
+    14,
+    19
+   ]
+  },
+  "per_tier": {
+   "FLOWER": 5,
+   "HAIR": 5,
+   "SNAKE": 4,
+   "TREE": 4,
+   "ERA": 4
+  },
+  "note": "independent 12-qubit tasks (21 x 12 + 4), dealt to tiers round-robin; a layout of names only"
+ },
+ "virtual_desktop_for_gemRed_and_sonnet_exercise": {
+  "status": "a SPEC only; nothing is provisioned (Claude cannot create desktops, accounts or cloud resources)",
+  "size_as_told": "420 qubits = 35 tiles of 12 (a label for the exercise roles, not a hardware claim)",
+  "spec": [
+   "an isolated sandbox (container or VM) with no network by default",
+   "the repository mounted read-only, a separate scratch folder writable",
+   "can run the tests and read the Python source; cannot install packages unless the owner allows a host",
+   "no secret, key, token or account is present; nothing to sign with",
+   "a log of every command kept for the owner"
+  ],
+  "same_authority_as_sonnet": "read the code, run the tests and write in a scratch folder, inside the sandbox. Authority beyond that (signing, deploying, spending, accounts) is not 'Sonnet authority': it belongs to the human holders and is not delegated to any AI",
+  "who_provisions": "the owner"
+ },
+ "statuses": {
+  "names_and_codes": "done, tested",
+  "desktop_spec": "spec only",
+  "sig2tape_png": "not seen",
+  "era_code": "open"
+ }
+}
