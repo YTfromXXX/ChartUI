@@ -304,6 +304,26 @@
    "bytes": 3440
   },
   {
+   "path": "deck/rumour_sugoroku.py",
+   "sha256": "2c680c50642fb8a800d6d05ed8bc161c246d49287b6df998b3c4957e65e56367",
+   "bytes": 19190
+  },
+  {
+   "path": "play/rumour_sugoroku.html",
+   "sha256": "589e7ab5580d6636f979755800e0d1a86e9cd4f17a5a9ba072ab00156b950476",
+   "bytes": 17919
+  },
+  {
+   "path": "play/rumour_sugoroku.json",
+   "sha256": "21fb625f25886cf4b2384a7d03dafc1b4d7f4dfd2f43ce4abea5b20139a5af96",
+   "bytes": 6332
+  },
+  {
+   "path": "docs/rumour_sugoroku_brief.md",
+   "sha256": "38ed975e9df46fa450a179d9c613f0839d3e4acd5222d5b61d543b5a1ac01e47",
+   "bytes": 2086
+  },
+  {
    "path": "deck/save_code.py",
    "sha256": "ac89ee777b26dec5b7517afd721f92f34d707a1b4e7bfb01f0adb2b0f3f72fc5",
    "bytes": 4882
@@ -600,8 +620,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "c9131557f7b3fae04c45a45a2e6f3f7e9d0c322b5b111d8c79dc23afc290595f",
-   "bytes": 89638
+   "sha256": "dfe7bafc1fac0e82d7edc80cef609657f761e605b0b0b9ea8d136150be459492",
+   "bytes": 92502
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -684,7 +704,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "102c5b4bef1cc954ada9a00b5b5eae5eed351539f1496c2958cc3e6d7e8a705d",
+ "manifest_digest_sha256": "f529e013a87fc489b6583c8892d0cd1090b8f4253d071fee7c161156c565e620",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

@@ -1,0 +1,164 @@
+{
+ "brief": {
+  "next": [
+   "the ticket words from the owner (as an idea)",
+   "outfits for the cabin attendant fairy",
+   "a seat-screen match with simple rules",
+   "more rumours, one keyword each"
+  ],
+  "pillars": [
+   "modern, stylish design (our own palette and drawings)",
+   "Pink_Pos_OS aeroplane gadgets and music knowledge as the tools of the engineers",
+   "a shader-made cabin sky, then a watchable sports moment on the seat screen (invented match)",
+   "Luna-6's journey as an in-game loop: 'souvenir points' for checking rumours, no affiliate system and no commission",
+   "a music-backed rumour sugoroku with Wikipedia checking built in"
+  ],
+  "rules": [
+   "a cabin attendant is drawn faceless and fully uniformed; no real person's likeness",
+   "every rumour is marked as an invention; the keyword is a real phenomenon or folklore to check",
+   "nothing is bought, booked or signed; points are not money",
+   "music is the player's own file and starts only after a click",
+   "the Wikipedia link is a plain link: it sends its search word to Wikipedia only when clicked, and carries no commission code",
+   "rest is always offered"
+  ],
+  "scene_order": [
+   "aeroplane cabin with a cabin attendant",
+   "seat screen with an invented match",
+   "the rumour sugoroku ring",
+   "back to the cabin for the next round"
+  ],
+  "source_note": "the owner pasted two literature-and-travel summaries written by another AI about two real authors; they are unverified, used only for the mood of 'a hotel as a temporary home'; a living author's reported residences are not recorded",
+  "status": "a brief and a first playable page; the rest is planned",
+  "story_fiction": {
+   "not_done": "no real friend, spouse or career is traced or written about; no existing franchise's names or characters are used; a real ticket's artwork is not stored (its words may be described by the owner and used as an idea)",
+   "premise": "a classmate (invented) is chosen to play the commander in a giant-robot stage play; the engineers follow an invented couple's careers through the play's making"
+  },
+  "title": "妖精の エンジニアライフ(下書き): 指示書",
+  "to": "the gemFairy engineers"
+ },
+ "date": "2027-01-03",
+ "music": {
+  "autoplay": false,
+  "sent": false,
+  "source": "the player's own file",
+  "stored": false
+ },
+ "points": {
+  "meaning": "in-game souvenir points, not money",
+  "per_checked_square": 1
+ },
+ "ring": 20,
+ "rumours": [
+  {
+   "keyword": "逃げ水",
+   "text": "ろうかの 先に、いつも 水たまりが 見える。近づくと 消える、という うわさ。",
+   "title": "空港の ながい ろうか"
+  },
+  {
+   "keyword": "蜃気楼",
+   "text": "海の 上に、ひっくりかえった 街が うかぶ、という うわさ。",
+   "title": "さかさまの 街"
+  },
+  {
+   "keyword": "幽霊船",
+   "text": "夜の 港に、だれも のって いない 船が 入ってくる、という うわさ。",
+   "title": "もどらない 船"
+  },
+  {
+   "keyword": "やまびこ",
+   "text": "山に 呼びかけると、少しだけ ちがう ことばで 返ってくる、という うわさ。",
+   "title": "山の こえ"
+  },
+  {
+   "keyword": "鬼火",
+   "text": "夜の 丘に、青い 火が ふわふわ ならぶ、という うわさ。",
+   "title": "丘の 青い 火"
+  },
+  {
+   "keyword": "狐火",
+   "text": "たんぼの 道に、ちいさな あかりが ならんで 歩く、という うわさ。",
+   "title": "きつねの 行列"
+  },
+  {
+   "keyword": "ブロッケン現象",
+   "text": "朝の 山で、自分の かげが 大きな 巨人に なる、という うわさ。",
+   "title": "霧の 巨人"
+  },
+  {
+   "keyword": "緑閃光",
+   "text": "日が しずむ 一しゅんに、緑の 光が 走る、という うわさ。",
+   "title": "みどりの ひとすじ"
+  },
+  {
+   "keyword": "ホタル",
+   "text": "夏の 川ぞいで、光の つぶが 水の 上を まわる、という うわさ。",
+   "title": "夜に 光る 川"
+  },
+  {
+   "keyword": "白夜",
+   "text": "ある 国では、夜でも 空が 明るい ままだ、という うわさ。",
+   "title": "ねむらない 空"
+  },
+  {
+   "keyword": "オーロラ",
+   "text": "冬の 北の 空に、緑の カーテンが ゆれる、という うわさ。",
+   "title": "空の カーテン"
+  },
+  {
+   "keyword": "鳴き砂",
+   "text": "浜の 砂を ふむと、きゅっきゅっと 歌う、という うわさ。",
+   "title": "ささやく 砂"
+  },
+  {
+   "keyword": "雪女",
+   "text": "雪の 夜に、白い 着物の 人が 昔話を する、という うわさ。",
+   "title": "雪の かたりべ"
+  },
+  {
+   "keyword": "座敷わらし",
+   "text": "古い 家の 部屋に、子どもの かげが すわって いる、という うわさ。",
+   "title": "すわる ちいさな かげ"
+  },
+  {
+   "keyword": "河童",
+   "text": "川の 近くで、小さな 手が 足を ちょんと つつく、という うわさ。",
+   "title": "川の いたずら"
+  },
+  {
+   "keyword": "天狗",
+   "text": "森の おくで、赤い 顔の ひとが 風を 呼ぶ、という うわさ。",
+   "title": "森の 高い 鼻"
+  },
+  {
+   "keyword": "人魚",
+   "text": "夕ぐれの 岩の 上で、だれかが 歌って いる、という うわさ。",
+   "title": "海の 歌ひめ"
+  },
+  {
+   "keyword": "学校の怪談",
+   "text": "夜の 校舎には、ふしぎな はなしが 7 つ ある、という うわさ。",
+   "title": "学校の 数"
+  },
+  {
+   "keyword": "日暈",
+   "text": "太陽の まわりに、大きな 光の わが できる、という うわさ。",
+   "title": "空の わっか"
+  },
+  {
+   "keyword": "マヨイガ",
+   "text": "山の 中で、まよい こむと、だれも いない りっぱな 家が ある、という うわさ。",
+   "title": "まよいの 家"
+  }
+ ],
+ "schema": "rumour-sugoroku/1",
+ "seed": 20270103,
+ "shader": {
+  "fallback": "a short text if the device cannot draw it",
+  "kind": "a still fragment shader (no animation loop): a cabin-window sky from dawn through noon to dusk, a slider sets the time of day"
+ },
+ "wikipedia": {
+  "base": "https://ja.wikipedia.org/w/index.php?search=",
+  "commission": null,
+  "sent_when": "only when the player clicks the link"
+ }
+}
