@@ -96,3 +96,4 @@ nurse_station/tests/test_shop_deck.py
 nurse_station/tests/test_pricing_sheet.py
 nurse_station/tests/test_aws_plan.py
 nurse_station/tests/test_ios_release_plan.py
+nurse_station/tests/test_front_end_sheets.py

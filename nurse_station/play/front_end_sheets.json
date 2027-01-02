@@ -1,0 +1,186 @@
+{
+ "format": "front-end-sheets/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL front-end design demo. The owner's header sheet is not stored or copied: only its colours and its '(item):(value)' slot structure are used. The loose-leaf look is redrawn in code from features read in words from a third-party building photo, which is not stored or copied. The news and weather are invented DEMO items and nothing is fetched. The tarot is entertainment, not advice, and the castle has empty slots only. Nothing is typed into storage or sent. No pressure.",
+ "palette": {
+  "navy": "#00195E",
+  "orange": "#F58242",
+  "sky": "#7BBDFF",
+  "paper": "#DCEBFF",
+  "margin_pink": "#F0A6C4",
+  "white": "#FFFFFF"
+ },
+ "palette_source": "colours read from the owner's header sheet (navy, orange) and loose-leaf sheet (sky blue); the pink margin line and the paper tint are our own choices",
+ "owner_sheets": {
+  "header_sheet": {
+   "stored": false,
+   "copied": false,
+   "used": [
+    "colours",
+    "the '(item):(value)' slot"
+   ],
+   "logo_image_used": false,
+   "logo_text_typed_ourselves": "Sonnet Browser"
+  },
+  "loose_leaf_sheet": {
+   "stored": false,
+   "copied": false,
+   "third_party_photo": true,
+   "redrawn_in_code": true,
+   "features_read_in_words": [
+    "淡い青みの、白い装飾的な建物",
+    "アーチの窓",
+    "放射状の飾り",
+    "レースのような曲線",
+    "縦の桃色の線(ルーズリーフの余白線)"
+   ]
+  }
+ },
+ "screens": [
+  {
+   "id": "search",
+   "look": "navy header + orange body",
+   "text_boxes": 1
+  },
+  {
+   "id": "news",
+   "look": "loose-leaf",
+   "content": "NEWS feedback and weather news, DEMO only"
+  },
+  {
+   "id": "tarot",
+   "look": "loose-leaf",
+   "content": "pick 3 of 16 cards for 3 positions"
+  },
+  {
+   "id": "castle",
+   "look": "loose-leaf",
+   "content": "castle of empty slots; rules undecided"
+  }
+ ],
+ "demo_items": {
+  "news": [
+   "静かな検索が、今日の話題になりました(創作)",
+   "棚の空の札が、ひとつ埋まりました(創作)",
+   "紅が、新しい髪型の練習を始めました(創作)"
+  ],
+  "weather": "曇りのち晴れ。最高 18 度、最低 9 度(創作)",
+  "nurse_line": "曇りは、拭けば晴れます。見えないものは、拭けません(創作)"
+ },
+ "contrast": [
+  {
+   "fg": "white",
+   "bg": "navy",
+   "use": "header text",
+   "ratio": 16.15
+  },
+  {
+   "fg": "navy",
+   "bg": "orange",
+   "use": "search body text",
+   "ratio": 6.27
+  },
+  {
+   "fg": "navy",
+   "bg": "paper",
+   "use": "loose-leaf text",
+   "ratio": 13.35
+  },
+  {
+   "fg": "navy",
+   "bg": "white",
+   "use": "cards and panels",
+   "ratio": 16.15
+  },
+  {
+   "fg": "navy",
+   "bg": "sky",
+   "use": "card face",
+   "ratio": 8.12
+  }
+ ],
+ "tarot": {
+  "deck": "the 16 qcard12 cards",
+  "positions": [
+   "きっかけ",
+   "いま",
+   "つぎ"
+  ],
+  "max_selected": 3,
+  "entertainment_only": true,
+  "advice": false,
+  "cards": [
+   [
+    "00000000",
+    0.9299
+   ],
+   [
+    "00000000",
+    0.7447
+   ],
+   [
+    "00000000",
+    0.5062
+   ],
+   [
+    "00000000",
+    0.2838
+   ],
+   [
+    "00010001",
+    0.2778
+   ],
+   [
+    "00110011",
+    0.3229
+   ],
+   [
+    "00110011",
+    0.3749
+   ],
+   [
+    "00110011",
+    0.3643
+   ],
+   [
+    "01110111",
+    0.442
+   ],
+   [
+    "01110111",
+    0.4546
+   ],
+   [
+    "01110111",
+    0.3946
+   ],
+   [
+    "01100110",
+    0.2838
+   ],
+   [
+    "01100110",
+    0.3621
+   ],
+   [
+    "01100110",
+    0.3816
+   ],
+   [
+    "01100110",
+    0.3374
+   ],
+   [
+    "01000100",
+    0.25
+   ]
+  ]
+ },
+ "castle": {
+  "towers": 4,
+  "slots_per_tower": 3,
+  "foundations": 4,
+  "rules": "undecided, the owner's to give"
+ },
+ "preview": "play/front_end_sheets.html"
+}

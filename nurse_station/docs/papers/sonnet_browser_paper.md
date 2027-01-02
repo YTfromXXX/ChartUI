@@ -102,10 +102,11 @@ C(n) = ⌈n/12⌉, r(n) = 12·C(n) − n とすると、任意の自然数 n ≥
 - **優先順位**: まず、フロントエンドのデザインのみ。バックエンドは、その次。
 - **配布の準備**: 申請の文面(名前、サブタイトル、説明、キーワードは、文字数の上限内の**下書き**)、プライバシー(アプリ自身は収集せず、検索語は、選んだ検索エンジンに送られる旨を書く)、審査メモ、Apple の開発者アカウント(オーナーの)。
 - **バックエンド**: AWS は、読み取り専用の静的な配布(非公開の S3 の前に CloudFront)の**テンプレート**で、検査ツールで指摘なし(配備はしていない)。Google Cloud は、**手順書**で、未検証。**AWS Marketplace は、iOS アプリを売る経路ではない**(AWS の顧客に売るソフトの経路)ため、アプリは App Store で売り、開発者ツールを、将来、法人向けに出す場合に、検討する。量子の依頼は、アプリの裏側ではない(§9)。
+- **フロントエンドのデザインシート**(`play/front_end_sheets.html`): 4 つの画面を 1 ページに置いた試作。**検索**(紺のヘッダーに「(項目):(値)」の枠、橙の面。色と枠の構造は、オーナーのヘッダーの見本から読み取った。見本の画像は、保存も複製もしない)、**ナースが選ぶ出力**(NEWS フィードバックと weather news。すべて創作のデモで、ネットからは取らない)、**タロット**(16 枚の12量子ビットのカードから 3 枚を選ぶ。娯楽)、**ソリティアキャッスル**(空の札の置き場だけ。遊び方は未定)。ルーズリーフの見た目(淡い青、縦の桃色の余白線、バインダーの穴)は、オーナーの第三者の建物の写真から、**ことばで特徴を読み取って**、コードで描き直した。文字と背景の対比は、すべて 4.5 以上。
 - **＝ の MR 配置**: 顔のないフェアリーを、2 列 × 5 体、間隔 0.30 m、列の間 0.40 m、目の高さ 1.5 m、前方 2 m に置き、同じ長さの 2 本の列で、＝ に見せる。実機では、試していない。
 - **記号の手引き**: 難しい記号(＝、⌈ ⌉、∀、∈ ℕ、⇔、|、+/−、010/101、2^n、Σ)を、やさしい意味で、一覧にした。親族や人物の関係を表す記号ではない。
 - **ペルソナの根拠の層**: 実在の事実にふれる台詞には、出典の種類と確かさ(報告・確認・想像)を添え、視点を一行で宣言し、短く、段階を踏む。実在の人物を、話し手にしない。
 - **作業を減らす梯子**: 1) スクリプト(python-pptx、Blender の Python、Keynote の自動化)、2) Mac につないだ Claude Code、3) Computer use は最後の手段(遅く、確認が多く、ログインや支払いは任せない)。写真を重ねる Python の画像の層は、オーナー自身か、許諾のある写真だけを使い、引き込みは、期限や残りわずかの圧力ではなく、静けさと好奇心でする。
 
 ## 参考(内部のファイル)
-`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`。
+`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`, `play/front_end_sheets.html`。
