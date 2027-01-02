@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/fairy_travel_start.py",
+   "sha256": "a5b82e12f983609447829bb36fea854fa6acf1637c7b00de59343d3c24a558da",
+   "bytes": 17545
+  },
+  {
+   "path": "play/fairy_travel_start.html",
+   "sha256": "b37af22d4a3686e75517d4b66a6cf5b0b243d0b3a0dca0138e53977735d50925",
+   "bytes": 16098
+  },
+  {
+   "path": "play/fairy_travel_start.json",
+   "sha256": "76bcf61251b95578372e670130f111b64bb4e1379f3c001453146b09aea778f0",
+   "bytes": 2815
+  },
+  {
    "path": "deck/fairy_travel_design.py",
    "sha256": "5416830ae40d8255045d1da829fcfceb85205a35d74161efa79d60dd90216b46",
    "bytes": 10089
@@ -565,8 +580,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "fe25ff5809d5bff2eaf82fcb14898a3e0130c056430d42110e58630b6b369459",
-   "bytes": 84054
+   "sha256": "b6b42d0827cd8df0a8d420071fa6869f1a7755c6fd9bba2474d3867443b7f389",
+   "bytes": 86127
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -649,7 +664,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "b7c54c876bbf53d6327cb055e9f83ebfc5c38186ec7521897aad12ede0621e1e",
+ "manifest_digest_sha256": "f7bbe6abd024bb89b9abea1a9402cca69c027d79c8578cd3b77cda9de3627594",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

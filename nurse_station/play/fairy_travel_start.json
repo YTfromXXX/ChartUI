@@ -1,0 +1,72 @@
+{
+ "data_cube": {
+  "idea": "an outdoor-festival cube: each far stage is heard and shown as if from the same distance, by levelling loudness and size; no location is read",
+  "needs": "the player's own music files; nothing streamed",
+  "status": "planned, not built"
+ },
+ "date": "2027-01-03",
+ "faces": [
+  {
+   "d": "M50,8 C75,8 88,35 86,62 C84,92 66,112 50,112 C34,112 16,92 14,62 C12,35 25,8 50,8 Z",
+   "name": "卵型",
+   "note": "まるみの バランスが とれた かたち"
+  },
+  {
+   "d": "M50,20 C74,20 92,38 92,62 C92,86 74,106 50,106 C26,106 8,86 8,62 C8,38 26,20 50,20 Z",
+   "name": "丸型",
+   "note": "やわらかく 親しみやすい かたち"
+  },
+  {
+   "d": "M50,4 C72,4 82,30 82,60 C82,95 68,116 50,116 C32,116 18,95 18,60 C18,30 28,4 50,4 Z",
+   "name": "面長型",
+   "note": "すらりと 落ち着いた かたち"
+  },
+  {
+   "d": "M14,40 C14,14 40,10 50,30 C60,10 86,14 86,40 C86,74 64,100 50,114 C36,100 14,74 14,40 Z",
+   "name": "ハート型",
+   "note": "ひろい おでこと やさしい あご"
+  },
+  {
+   "d": "M18,16 H82 V78 Q82,112 50,112 Q18,112 18,78 Z",
+   "name": "ベース型",
+   "note": "まっすぐな あごの 力強い かたち"
+  },
+  {
+   "d": "M14,22 Q50,4 86,22 Q84,70 50,114 Q16,70 14,22 Z",
+   "name": "逆三角形型",
+   "note": "すっきり シャープな かたち"
+  }
+ ],
+ "limits": {
+  "playlist": 20,
+  "sections_max": 4,
+  "sections_min": 2,
+  "text": 40
+ },
+ "memory_card": {
+  "checksum": "FNV-1a, detects a broken paste only; it is not a signature",
+  "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names",
+  "save_code": "text the player copies and hands to a friend; nothing is sent or stored"
+ },
+ "room_kinds": [
+  "エントランスラウンジ",
+  "メインフロア",
+  "小さな DJ バー",
+  "屋上の テラス",
+  "野外ステージ",
+  "思い出の 閉店した 店"
+ ],
+ "rooms_rule": "each day has one Day_Candy room and two or more Section_Candy rooms to fill IF the player likes; hopping is never a quota: none, one or many are all fine; no drink is offered or suggested",
+ "schema": "fairy-travel-start/1",
+ "screens": [
+  "honeycomb of six face types",
+  "memory card (playlist titles and a save code)",
+  "trip sheet (day 0 and day 1)"
+ ],
+ "sources_read": {
+  "flight_search_site": "its front page is a dynamic screen and could not be read; no booking or search is done",
+  "pictures": "none copied or stored",
+  "tokyo_club_map_pages": "three public pages were read for titles and floor structure only; one of the venues is listed there as closed; no venue name, picture or text is used in the app"
+ },
+ "who_makes_hotel_designs": "the player's own travel agency or the gemRed fairies' kit, written by the player; the page books nothing and shows no price"
+}
