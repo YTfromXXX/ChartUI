@@ -59,7 +59,8 @@ def build_html(spec):
         sh = spec["shops"][key]
         out.append('<section class="%s"><h2>%s</h2><p>%s</p><div class="shelf">' % (key, sh["name"], sh["blurb"]))
         for i, c in enumerate(c for c in spec["cards"] if c["shop"] == key):
-            out.append('<figure class="card">%s<figcaption>%s<br><span class="tag">%s</span></figcaption></figure>' % (card_svg(key, i), c["title"], c["status_label"]))
+            inner = '%s<figcaption>%s<br><span class="tag">%s</span></figcaption>' % (card_svg(key, i), c["title"], c["status_label"])
+            out.append('<figure class="card">%s</figure>' % (('<a href="%s">%s</a>' % (c["lab_link"], inner)) if c.get("lab_link") else inner))
         out.append("</div></section>")
     b = spec["banners"][0]
     out.append('<p><a href="%s">%s</a></p><p class="rest">%s</p></body></html>\n' % (b["to"], b["label"], spec["rest"]))
@@ -82,6 +83,8 @@ def check(s, html):
             raise ValueError("every card is an empty, unregistered listing that needs a USE provenance record first")
         if c["kind"] != {"red": "ai_wig", "purple": "classical_dataset"}[c["shop"]]:
             raise ValueError("card kinds follow their shop")
+        if (c.get("lab_link") is not None) != (c["shop"] == "red") or (c["shop"] == "red" and c["lab_link"] != "red_shop_lab.html#" + c["id"]):
+            raise ValueError("only the three red cards link to the lab, each to its own preset")
     r = s["registration"]
     if r["module"] != "provenance_record.py" or r["owner_images_copied_in"] is not False or r["owner_books_copied_in"] is not False or r["family_details_stored"] is not False or r["metadata_only"] is not True:
         raise ValueError("registration is metadata only, through the provenance record; nothing of the owner's or the family's is copied in")
@@ -98,8 +101,9 @@ def check(s, html):
     csp = re.search(r'content="(default-src[^"]*)"', html).group(1)
     if "style-src '%s'" % _h(css) not in csp or not csp.startswith("default-src 'none'") or "script-src" in csp or "<script" in html:
         raise ValueError("no script and the style is pinned by hash")
-    if "<input" in html or "<form" in html or "<textarea" in html or "<image" in html or "http://" in html.replace("http://www.w3.org/2000/svg", "") or "https://" in html or html.count("href=") != 1:
-        raise ValueError("no input, no external reference and exactly one local link")
+    hrefs = re.findall(r'href="([^"]*)"', html)
+    if "<input" in html or "<form" in html or "<textarea" in html or "<image" in html or "http://" in html.replace("http://www.w3.org/2000/svg", "") or "https://" in html or sorted(hrefs) != sorted(["botanical_shop.html", "red_shop_lab.html#r1", "red_shop_lab.html#r2", "red_shop_lab.html#r3"]):
+        raise ValueError("no input, no external reference; only the demo shop link and the three lab links")
     if html.count("<figure") != 6 or html.count('class="tag">登録前<') != 6 or "これはデモです" not in html or "休んでもかまいません" not in html:
         raise ValueError("six empty cards, a demo note and a rest")
     return True

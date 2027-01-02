@@ -19,7 +19,7 @@ def test_spec_and_page_are_valid_current_deterministic_and_have_no_script():
     assert bm.check(S, HTML) is True
     assert HTML == bm.build_html(S) == bm.build_html(S) and len(HTML) < 30000
     assert "<script" not in HTML and "script-src" not in HTML and "default-src 'none'" in HTML and "form-action 'none'" in HTML
-    assert HTML.count("<figure") == 6 and HTML.count("href=") == 1 and 'href="botanical_shop.html"' in HTML and (NS / "play/botanical_shop.html").exists()
+    assert HTML.count("<figure") == 6 and HTML.count("href=") == 4 and 'href="botanical_shop.html"' in HTML and all('href="red_shop_lab.html#r%d"' % i in HTML for i in (1, 2, 3)) and (NS / "play/botanical_shop.html").exists()
 
 
 def test_red_fronts_the_ai_wig_first_and_purple_the_classical_datasets_and_all_six_cards_are_empty_listings():

@@ -23,6 +23,11 @@ POS_BACK = ["うなじ", "後ろ", "低い", "ロー"]
 BIG = ["大きく", "大きめ", "ボリューム"]
 SMALL = ["小さく", "小さめ", "控えめ"]
 DEFAULT_WIG = {"shape": 1, "bun_count": 0, "bun_pos": "top", "hue1": 355, "hue3": 335, "size": 100}
+PRESETS = {
+    "r1": {"shape": 1, "bun_count": 0, "bun_pos": "top", "hue1": 150, "hue3": 170, "size": 100},
+    "r2": {"shape": 1, "bun_count": 1, "bun_pos": "top", "hue1": 355, "hue3": 25, "size": 100},
+    "r3": {"shape": 3, "bun_count": 0, "bun_pos": "top", "hue1": 215, "hue3": 190, "size": 100},
+}
 
 
 def _first(q, words):
@@ -118,6 +123,7 @@ function apply(state,ch){var st={};for(var k in state)st[k]=state[k];for(var j i
 var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i);};
 function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
 function clear(g){while(g.firstChild)g.removeChild(g.firstChild);}
+var PRESETS=@@PRESETS@@;
 var state=@@DEFAULT@@,wig=$('wig'),say=$('say');
 function defs(g){var d=el('defs',{},g),a=el('linearGradient',{id:'g1',x1:'0',y1:'0',x2:'0',y2:'1'},d);el('stop',{offset:'0','stop-color':'hsl('+state.hue1+',78%,64%)'},a);el('stop',{offset:'1','stop-color':'hsl('+state.hue1+',66%,28%)'},a);
 var b=el('linearGradient',{id:'g3',x1:'0',y1:'0',x2:'1',y2:'0'},d);el('stop',{offset:'0','stop-color':'hsl('+state.hue3+',80%,58%)','stop-opacity':'0.85'},b);el('stop',{offset:'1','stop-color':'hsl('+state.hue3+',70%,32%)','stop-opacity':'0.1'},b);}
@@ -133,13 +139,15 @@ function fromControls(){state={shape:+document.querySelector('input[name=shape]:
 document.querySelectorAll('input[name=shape],input[name=bun],#hue1,#hue3,#size,#pos').forEach(function(c){c.addEventListener('input',fromControls);c.addEventListener('change',fromControls);});
 $('go').addEventListener('click',function(){var r=parse($('q').value);if(!r.ok){say.textContent=r.ask[0];return;}state=apply(state,r.changes);sync();draw();say.textContent=(r.label?'「'+r.label+'」は、呼び名としてだけ使います。見た目は、言葉で決めました。':'言葉で決めました。')+' 変えたところ: '+Object.keys(r.changes).join('、');});
 $('reset').addEventListener('click',function(){state=@@DEFAULT@@;sync();draw();say.textContent='紅のウィッグにもどしました。';$('q').value='';});
+['r1','r2','r3'].forEach(function(id,i){$('p'+id).addEventListener('click',function(){state={};for(var k in PRESETS[id])state[k]=PRESETS[id][k];sync();draw();say.textContent='札'+(i+1)+'の形にしました。';});});
+var hh=(location.hash||'').replace('#','');if(PRESETS[hh]){state={};for(var k in PRESETS[hh])state[k]=PRESETS[hh][k];}
 sync();draw();})();"""
 
 
 def _js():
     j = lambda v: json.dumps(v, ensure_ascii=False, separators=(",", ":"))
     return (JS_TEMPLATE.replace("@@COLORS@@", j([[n, h] for n, h in COLORS])).replace("@@UP@@", j(UP)).replace("@@SIDE@@", j(SIDE)).replace("@@TWO@@", j(BUN_TWO)).replace("@@ONE@@", j(BUN_ONE))
-            .replace("@@PT@@", j(POS_TOP)).replace("@@PS@@", j(POS_SIDE)).replace("@@PB@@", j(POS_BACK)).replace("@@BIG@@", j(BIG)).replace("@@SMALL@@", j(SMALL)).replace("@@MAXQ@@", str(MAX_QUERY)).replace("@@DEFAULT@@", j(DEFAULT_WIG)))
+            .replace("@@PT@@", j(POS_TOP)).replace("@@PS@@", j(POS_SIDE)).replace("@@PB@@", j(POS_BACK)).replace("@@BIG@@", j(BIG)).replace("@@SMALL@@", j(SMALL)).replace("@@MAXQ@@", str(MAX_QUERY)).replace("@@DEFAULT@@", j(DEFAULT_WIG)).replace("@@PRESETS@@", j(PRESETS)))
 
 
 JS = _js()
@@ -186,7 +194,7 @@ def build_html(spec):
     return ('<!doctype html>\n<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="%s">\n<title>紅の店: ウィッグの実験室(デモ)</title>\n<style>%s</style></head>\n'
             '<body><h1>紅の店: ウィッグの実験室</h1><p class="demo">これはデモです。絵はすべてコードで描いた、顔のないシルエットです。写真や実在の作品は使っていません。入れた文字は、この画面の中だけで、保存も送信もしません。</p>\n'
             '<figure><svg id="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="gemRed shop interior with her wig (fiction)"><title>gemRed shop interior and the wig she wears (fiction, code-drawn)</title>%s<g id="wig"></g></svg></figure>\n'
-            '%s\n<fieldset><legend>ペルソナ型の検索(ことば)</legend><label for="q">例: 「呼び名」のようなお団子ヘアーに改造して</label><br><input id="q" type="text" maxlength="%d" autocomplete="off"><br><button id="go" type="button">検索して改造(デモ)</button><button id="reset" type="button">紅のウィッグにもどす</button></fieldset>\n'
+            '%s\n<fieldset><legend>メニューの札(紅の店)</legend><button id="pr1" type="button">札1の形</button><button id="pr2" type="button">札2の形</button><button id="pr3" type="button">札3の形</button></fieldset>\n<fieldset><legend>ペルソナ型の検索(ことば)</legend><label for="q">例: 「呼び名」のようなお団子ヘアーに改造して</label><br><input id="q" type="text" maxlength="%d" autocomplete="off"><br><button id="go" type="button">検索して改造(デモ)</button><button id="reset" type="button">紅のウィッグにもどす</button></fieldset>\n'
             '<p id="say" role="status"></p><h2>検索の規則(gemたちへ)</h2><ol>%s</ol><h2>美容カリキュラム講座(20時間・仮・資格ではありません)</h2><ol>%s</ol><p class="rest">休んでもかまいません。</p>\n<script>%s</script></body></html>\n') % (csp, CSS, interior(), controls, MAX_QUERY, gems, les, JS)
 
 
@@ -202,6 +210,8 @@ def check(s, html):
     sh = s["shapes"]
     if [x["id"] for x in sh] != [1, 3] or any(x["source_picture_stored"] is not False or x["copied"] is not False or x["read_by"] != "Claude, in words" for x in sh) or sh[0]["direction"] != "上へ" or sh[1]["direction"] != "横へ":
         raise ValueError("two shapes read in words from cards 1 and 3, pictures neither stored nor copied")
+    if s["menu_cards"] != {"r1": PRESETS["r1"], "r2": PRESETS["r2"], "r3": PRESETS["r3"]} or any(s["menu_cards_note"] is None for _ in [0]):
+        raise ValueError("the three menu cards map to the three presets")
     cr = s["color_rules"]
     if cr["direction_1"] != "根もとから毛先へ" or cr["direction_3"] != "左から右へ" or cr["max_colours"] != 3 or cr["hue_range"] != [0, 360]:
         raise ValueError("colour directions 1 and 3, at most three colours")

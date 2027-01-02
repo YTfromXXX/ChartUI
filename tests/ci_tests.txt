@@ -84,3 +84,4 @@ nurse_station/tests/test_music_personas.py
 nurse_station/tests/test_sonnet_ios_plan.py
 nurse_station/tests/test_profile_ui.py
 nurse_station/tests/test_red_shop_lab.py
+nurse_station/tests/test_poster_plan.py

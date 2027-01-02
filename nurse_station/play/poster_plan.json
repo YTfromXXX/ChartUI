@@ -1,0 +1,75 @@
+{
+ "format": "poster-plan/1",
+ "isProvisional": true,
+ "title": "ポスター案と、99点の例(Gemini-Candy版・Sonnet-browser版)",
+ "note": "A FICTIONAL, provisional plan. The poster is code-drawn and original; no owner-supplied picture is stored or used. The two 99-point sheets are invented examples with provisional scores for the owner to review; no real person is named or used as a persona or endorser, and no third-party brand is promoted or claimed as affiliated. There is no pressure, timer or payment reminder.",
+ "poster": {
+  "name": "Sonnet Browser ポスター案",
+  "drawn_by": "code",
+  "photos_used": false,
+  "people_shown": false,
+  "third_party_marks": false,
+  "licence_statement": false,
+  "elements": [
+   "レコード盤の円",
+   "静かな蝶結びの曲線",
+   "題字と一行の説明"
+  ]
+ },
+ "example_sheets": [
+  {
+   "id": "gemini_candy",
+   "label": "Gemini-Candy版(紅のウィッグ試験・創作)",
+   "invented": true,
+   "real_person_used": false,
+   "max_score": 99,
+   "persona_label": "呼び名の札だけ",
+   "scores": {
+    "形の読み取り": 99,
+    "お団子の数と位置": 96,
+    "色の重ね方": 94,
+    "小物との調和": 92,
+    "確かめと振り返り": 95
+   }
+  },
+  {
+   "id": "sonnet_browser",
+   "label": "Sonnet-browser版(紅のウィッグ試験・創作)",
+   "invented": true,
+   "real_person_used": false,
+   "max_score": 99,
+   "persona_label": "呼び名の札だけ",
+   "scores": {
+    "形の読み取り": 93,
+    "お団子の数と位置": 99,
+    "色の重ね方": 95,
+    "小物との調和": 90,
+    "確かめと振り返り": 97
+   }
+  }
+ ],
+ "refused": [
+  {
+   "what": "the third owner-supplied advertising photo as a marketing asset",
+   "why": "third-party advertising photo with a celebrity's rights notice; using it would be unlicensed and imply endorsement"
+  },
+  {
+   "what": "real persons' names as personas or endorsers",
+   "why": "names of real people, one deceased, would imply endorsement or appearance"
+  },
+  {
+   "what": "the sexualized fairy pictures in any marketing",
+   "why": "not used for gemRed or any promotion; store review and age rating"
+  }
+ ],
+ "marketing_rules": [
+  "宣伝の絵は、コードで描いたオリジナルだけを使う",
+  "実在の人物の名前、写真、肖像を使わない",
+  "他社の印や、許諾の文を、自分のものとして載せない",
+  "点数や順位は、仮と書く",
+  "急がせない。期限、残りわずか、催促の文を使わない",
+  "できることだけを書く(まだ作っていないものは、計画と書く)",
+  "休んでもかまいません、を一行入れる"
+ ],
+ "preview": "play/poster_plan.html"
+}

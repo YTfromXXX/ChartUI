@@ -210,5 +210,32 @@
   "the course is not a qualification and teaches no real hair chemistry",
   "no sexualized image of gemRed",
   "no pressure, timer or payment reminder"
- ]
+ ],
+ "menu_cards": {
+  "r1": {
+   "shape": 1,
+   "bun_count": 0,
+   "bun_pos": "top",
+   "hue1": 150,
+   "hue3": 170,
+   "size": 100
+  },
+  "r2": {
+   "shape": 1,
+   "bun_count": 1,
+   "bun_pos": "top",
+   "hue1": 355,
+   "hue3": 25,
+   "size": 100
+  },
+  "r3": {
+   "shape": 3,
+   "bun_count": 0,
+   "bun_pos": "top",
+   "hue1": 215,
+   "hue3": 190,
+   "size": 100
+  }
+ },
+ "menu_cards_note": "メニューの紅の店の札1〜3は、この3つの形に結びつく。札の中身は、空のまま(登録前)。札のウィッグ頭の写真は使わない"
 }

@@ -21,7 +21,7 @@
    "id": "r1",
    "shop": "red",
    "kind": "ai_wig",
-   "title": "AIウィッグの札 1(空)",
+   "title": "AIウィッグの札 1(空・形1)",
    "title_slot": "empty",
    "status": "unregistered",
    "status_label": "登録前",
@@ -30,13 +30,14 @@
     "required": true,
     "record": null,
     "kind_of_record": "USE"
-   }
+   },
+   "lab_link": "red_shop_lab.html#r1"
   },
   {
    "id": "r2",
    "shop": "red",
    "kind": "ai_wig",
-   "title": "AIウィッグの札 2(空)",
+   "title": "AIウィッグの札 2(空・お団子)",
    "title_slot": "empty",
    "status": "unregistered",
    "status_label": "登録前",
@@ -45,13 +46,14 @@
     "required": true,
     "record": null,
     "kind_of_record": "USE"
-   }
+   },
+   "lab_link": "red_shop_lab.html#r2"
   },
   {
    "id": "r3",
    "shop": "red",
    "kind": "ai_wig",
-   "title": "AIウィッグの札 3(空)",
+   "title": "AIウィッグの札 3(空・形3)",
    "title_slot": "empty",
    "status": "unregistered",
    "status_label": "登録前",
@@ -60,7 +62,8 @@
     "required": true,
     "record": null,
     "kind_of_record": "USE"
-   }
+   },
+   "lab_link": "red_shop_lab.html#r3"
   },
   {
    "id": "p1",
