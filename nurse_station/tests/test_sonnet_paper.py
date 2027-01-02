@@ -43,7 +43,7 @@ def test_the_paper_has_the_sections_the_stages_and_states_honestly_what_is_not_d
     for h in ("## 要旨", "## 1. はじめに", "## 2. 設計思想", "## 3. 方法", "## 4. 成果物の段階", "## 5. cure-api のサーバーへの配布(計画)", "## 6. 136 量子ビットと PopKivi-OS について(未確認)", "## 7. 限界", "## 8. 再現"):
         assert h in PAPER
     assert len(re.findall(r"^\| S\d \|", PAPER, re.M)) == 7 and "S5 | cure-api のサーバーへの配布 | 未" in PAPER and "S4 | 保有者による署名 | 未" in PAPER
-    assert "私は PopKivi-OS を知らず、この主張を確かめていない" in PAPER and "配布はしていない" in PAPER and "量子暗号の署名は、行っていない" in PAPER
+    assert "私は PopKivi-OS を実機で確かめていない" in PAPER and "配布はしていない" in PAPER and "量子暗号の署名は、行っていない" in PAPER
     assert "ホログラム装置、750量子ビット以上の回路、実機は、存在しない" in PAPER and "休んでよい" in PAPER
     for bad in ("デプロイ済み", "署名済み", "配布済み", "実機で動かしました", "実機で動かした。", "今すぐ購入", "期間限定", "お急ぎください"):
         assert bad not in PAPER

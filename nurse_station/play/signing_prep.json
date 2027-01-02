@@ -1,0 +1,164 @@
+{
+ "format": "signing-prep/1",
+ "isProvisional": true,
+ "note": "Preparation only. Claude neither signs nor goes to AWS and has not verified the two machines, which the owner names and reports. The signature slots are empty and the holder's own key is used later. The distribution of the inventory list (the botanical CRN identity file) and the memory cards is the owner's declared intention with the place and date left as {あとで記載}; it is a record of intent, not a legal promise and not a promise made by Claude. No key, token, address or contract number is stored here.",
+ "machines": [
+  {
+   "name": "thelm_Leibniz_OS",
+   "qubits": 756,
+   "owner_reported": true,
+   "verified_by_claude": false,
+   "cards_of_12": 63,
+   "spare": 0,
+   "digits_of_states_2_pow_n": 228,
+   "classical_simulation_possible": false
+  },
+  {
+   "name": "lenia_OS",
+   "qubits": 744,
+   "owner_reported": true,
+   "verified_by_claude": false,
+   "cards_of_12": 62,
+   "spare": 0,
+   "digits_of_states_2_pow_n": 224,
+   "classical_simulation_possible": false
+  }
+ ],
+ "venue": {
+  "name": "AWS",
+  "device_attached_note": "owner-reported: a benchmark-list device for AI models is attached; not verified",
+  "claude_can_go": false,
+  "claude_has_aws_access": false
+ },
+ "what_is_signed": {
+  "items": [
+   "the SHA-256 of the deliverable list (play/sonnet_browser_manifest.json)",
+   "the SHA-256 of an evidence bundle of the run logs"
+  ],
+  "not_signed": "the words 'it works' or any claim about qubit count",
+  "signer": "the holder, with their own key",
+  "signed_by_claude": false,
+  "signatures": {
+   "deliverable_list": null,
+   "evidence_bundle": null
+  }
+ },
+ "distribution_intent": {
+  "items": [
+   "在庫リスト(ボタニカルCRNファイル)",
+   "メモリーカード(12量子ビットのカード)"
+  ],
+  "where_and_when": "{あとで記載}",
+  "declared_by": "the owner",
+  "legal_promise": false,
+  "promise_made_by_claude": false,
+  "crn_note": "CRN here is an identity label such as BOTANICAL:CRN:...; no real contract number is stored"
+ },
+ "annealing": {
+  "configurations": 256,
+  "energy_histogram": {
+   "-4": 16,
+   "-2": 64,
+   "0": 96,
+   "2": 64,
+   "4": 16
+  },
+  "ground_energy": -4,
+  "ground_states": 16,
+  "flower": "010",
+  "hair": "101",
+  "flower_xor_hair": "111",
+  "hamming_distance": 3,
+  "extension": {
+   "snake_ABCD": "0101",
+   "tree_ABCD": "1010",
+   "rule": "the 3-bit flower 010 is extended to the four letters as 0101 on the snake; its complement hair 101 as 1010 on the tree",
+   "pairs_anti_aligned": true,
+   "configuration": "01011010",
+   "energy": -4,
+   "is_a_ground_state": true
+  },
+  "method": "exhaustive enumeration on a classical machine; no annealer was used"
+ },
+ "checklist": [
+  {
+   "id": "P1",
+   "item": "2機(thelm_Leibniz_OS 756、lenia_OS 744)の存在と仕様を、オーナーが確認して、文書にする",
+   "status": "未(オーナーが説明する。私は確かめていない)"
+  },
+  {
+   "id": "P2",
+   "item": "AWS の口座・権限を、最小の権限と多要素認証で整える",
+   "status": "未(オーナー)"
+  },
+  {
+   "id": "P3",
+   "item": "署名する対象を決める: 成果物の一覧の要約と、実行記録の要約",
+   "status": "済み(対象の定義のみ)"
+  },
+  {
+   "id": "P4",
+   "item": "実行記録(ログ)の取り方と、その要約の計算方法を決める",
+   "status": "未"
+  },
+  {
+   "id": "P5",
+   "item": "鍵の保管(オフライン、または管理されたサービス)。鍵は私に渡さない",
+   "status": "未(オーナー)"
+  },
+  {
+   "id": "P6",
+   "item": "受け取る側の検証の手順を書く",
+   "status": "済み(下の手順)"
+  },
+  {
+   "id": "P7",
+   "item": "アニーリング配列の設定を凍結して、その要約を記録する",
+   "status": "済み(設定の定義のみ)"
+  },
+  {
+   "id": "P8",
+   "item": "二人確認(保有者と、もう一人)",
+   "status": "未(提案)"
+  },
+  {
+   "id": "P9",
+   "item": "鍵の漏えいに備えた、失効の手順",
+   "status": "未"
+  },
+  {
+   "id": "P10",
+   "item": "利用料の上限を、事前に決める(自己負担)",
+   "status": "未(オーナー)"
+  },
+  {
+   "id": "P11",
+   "item": "AWS と各装置の利用条件を確認する",
+   "status": "未(オーナー)"
+  },
+  {
+   "id": "P12",
+   "item": "署名の日時を記録する",
+   "status": "未(署名のとき)"
+  }
+ ],
+ "security": [
+  "鍵、トークン、メールアドレス、契約番号(CRN の値)を、ファイル、会話、リポジトリに入れない",
+  "署名の鍵は、保有者が持つ。議長(Claude)は署名しない。Luna-6 も署名しない",
+  "署名するのは、見たものの要約だけ。『動いた』という言葉には、署名しない(実行記録の要約に署名する)",
+  "秘密は保存せず、要約(ハッシュ)だけを保存する(Sig2 の仕様と同じ考え方)",
+  "設定を凍結して、署名の後に変えない。変えたら、新しい要約に、新しい署名",
+  "最小の権限、多要素認証、二人確認を、提案として置く",
+  "試行の回数や頻度に上限を置く(総当たりを防ぐ)",
+  "署名の日時と、受け取り側の再計算の結果を、記録する",
+  "鍵の漏えいに備えて、失効の手順と、古い署名の扱いを決める",
+  "量子ビット数は、鍵の長さではない。量子の装置で署名する、とは書かない"
+ ],
+ "receiver_verification": [
+  "受け取った成果物のSHA-256を再計算する",
+  "一覧の要約を再計算して、署名された要約と比べる",
+  "保有者の公開鍵で、署名を検証する(鍵は、保有者から別の道で受け取る)",
+  "実行記録の要約を再計算して、署名された要約と比べる",
+  "一つでも合わなければ、使わない"
+ ]
+}

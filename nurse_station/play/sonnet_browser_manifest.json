@@ -54,12 +54,17 @@
    "bytes": 8623
   },
   {
+   "path": "play/signing_prep.json",
+   "sha256": "1c2b8374cd15c2c213d1cad122732f1579410459d06da8a16a1bf6d26ea22258",
+   "bytes": 5883
+  },
+  {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "2c2f50939e0950b5354e052711187b9d75204e6f548aaca58ef3bdc542e003f9",
-   "bytes": 6805
+   "sha256": "9e23e46f1b02ca38764522b786c3f84759905d571abf1489d080be355223db30",
+   "bytes": 9968
   }
  ],
- "manifest_digest_sha256": "def03224c92eea65ec5a81eff4e4504bc636c1291ad2198c2727340c4f7fb7b3",
+ "manifest_digest_sha256": "ce5b5c2129bab103aab6e08e0f0c04907074bce8b444136e0f5914a4a882a781",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
