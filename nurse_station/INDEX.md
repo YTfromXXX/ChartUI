@@ -29,6 +29,10 @@
 - `play/purple_unity_spec.json` と `docs/purple_unity_spec.md`: 背中モニターの Unity 用の描画仕様(仕様のみ、数字は仮)。基準の関数と検査は `deck/purple_unity.py`
 - `play/gem_purple_profile.json`: gemPurple(紫)の架空のプロフィールと、好きな映画・漫画(題名だけ)。検査は `deck/purple_profile.py`
 - `play/red_istanbul_drama.json`: 戯曲「木々の揺れる丘」(創作、四幕)。検査は `deck/drama.py`
+- `play/card_ballots.json`: メモリーカード S1 と C1 の、項目3つの投票用紙(検査 `deck/card_ballots.py`)
+- `play/wig_exam.json`、`docs/wig_exam.md`: 紅の Updoll 美容師テスト(架空のシミュレーション。12位の計算つき)。計算と検査は `deck/wig_exam.py`
+- `play/purple_polls.json` と `.html`: 紫のソフトストアの投票(成人の自己申告の年代、選ぶだけ、保存しない)。生成と検査は `deck/purple_polls.py`
+- `play/music_personas.json` と `.html`: 音楽ペルソナと衣装(5つの楽器、LLM の入口との遊びの割り当て)。生成と検査は `deck/music_personas.py`
 - `play/botanical_menu.json` と `.html`: ボタニカルショップの総合メニュー(紅=AIウィッグ、紫=古典のデータセット。メモリーカード風の札を、空の「登録前」でリスト)。生成と検査は `deck/botanical_menu.py`
 - `play/botanical_shop.json` と `.html`: 紫と紅のボタニカルショップの窓(デモ。背景の木と花瓶と花。購入はポイントのデモで、出金不可)。生成と検査は `deck/botanical_shop.py`
 - `play/narrator_positions.json`: 碧のナレーションの年齢設定と、風刺画を解説するファブリカの視点(架空の成人のみ。嫉妬は年齢の差から、名前を呼ぶだけ)。検査は `deck/narrator_positions.py`

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-9/sKurH714B9qxPuqSBfSdXgL6qdc83Z7SKMFHVphmY='; script-src 'sha256-m2RpgkeuNI8REHc/k1TQsLgXz4rZPCJheIT8hgVC+f0='; img-src data:; base-uri 'none'; form-action 'none'">
+<title>紫のソフトストア 投票(デモ)</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#ece6f8;color:#2b2350;font-family:system-ui,sans-serif;padding:14px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:19px;margin:4px 0}h2{font-size:15px;margin:0 0 4px}
+.demo{font-size:13px;background:#fff6d9;border:1px solid #d9b96a;border-radius:8px;padding:6px 10px;margin:4px 0;max-width:560px}
+fieldset{border:1px solid #8b78c8;border-radius:10px;margin:8px 0;padding:8px 12px;width:100%;max-width:560px;box-sizing:border-box;background:#f7f3ff}
+legend{font-size:14px}
+label{display:inline-block;font-size:14px;margin:2px 10px 2px 0;white-space:nowrap}
+button{background:#2a2350;color:#eee8ff;border:1px solid #8b78c8;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}
+button:focus-visible,input:focus-visible{outline:2px solid #c0392b}
+#msg{font-size:14px;min-height:1.4em}
+table{border-collapse:collapse;font-size:13px;margin:6px 0;width:100%;max-width:560px;background:#fff}
+th,td{border:1px solid #b9acdf;padding:3px 6px;text-align:left}
+.rest{font-size:13px}
+</style></head>
+<body><h1>紫のソフトストア 投票</h1><p class="demo">これはデモです。選ぶだけで、文字は入力しません。集計は、この画面の中だけで、保存も送信もしません。成人の自己申告の年代だけを使います。</p>
+<fieldset><legend>あなたの年代(自己申告・成人のみ)</legend><label><input type="radio" name="age" value="20代">20代</label><label><input type="radio" name="age" value="30代">30代</label><label><input type="radio" name="age" value="40代">40代</label><label><input type="radio" name="age" value="50代">50代</label><label><input type="radio" name="age" value="60代以上">60代以上</label><label><input type="radio" name="age" value="答えたくない">答えたくない</label></fieldset>
+<fieldset><legend>好きなゲームの種類(3つまで)</legend><label><input type="checkbox" name="games" value="パズル">パズル</label><label><input type="checkbox" name="games" value="ロールプレイング">ロールプレイング</label><label><input type="checkbox" name="games" value="リズム">リズム</label><label><input type="checkbox" name="games" value="アクション">アクション</label><label><input type="checkbox" name="games" value="育成・箱庭">育成・箱庭</label><label><input type="checkbox" name="games" value="ボードゲーム・カード">ボードゲーム・カード</label><label><input type="checkbox" name="games" value="レース">レース</label><label><input type="checkbox" name="games" value="謎解き・推理">謎解き・推理</label><label><input type="checkbox" name="games" value="スポーツ">スポーツ</label><label><input type="checkbox" name="games" value="シミュレーション">シミュレーション</label></fieldset>
+<fieldset><legend>好きな音楽(3つまで)</legend><label><input type="checkbox" name="music" value="ロック(ギター)">ロック(ギター)</label><label><input type="checkbox" name="music" value="ヒップホップ(マイク)">ヒップホップ(マイク)</label><label><input type="checkbox" name="music" value="劇の音楽(二胡)">劇の音楽(二胡)</label><label><input type="checkbox" name="music" value="アニメ・ファンタジー(オカリナ)">アニメ・ファンタジー(オカリナ)</label><label><input type="checkbox" name="music" value="ジャズ(ピアノ)">ジャズ(ピアノ)</label><label><input type="checkbox" name="music" value="クラシック">クラシック</label><label><input type="checkbox" name="music" value="ポップス">ポップス</label><label><input type="checkbox" name="music" value="歌謡曲">歌謡曲</label><label><input type="checkbox" name="music" value="電子音楽">電子音楽</label><label><input type="checkbox" name="music" value="民謡・わらべうた">民謡・わらべうた</label></fieldset>
+<fieldset><legend>好きな楽器のペルソナ(1つ)</legend><label><input type="radio" name="instrument" value="ギター">ギター</label><label><input type="radio" name="instrument" value="マイク">マイク</label><label><input type="radio" name="instrument" value="二胡">二胡</label><label><input type="radio" name="instrument" value="オカリナ">オカリナ</label><label><input type="radio" name="instrument" value="ピアノ">ピアノ</label></fieldset>
+<button id="vote" type="button">集計に入れる(デモ)</button><button id="reset" type="button">集計を空にする</button><p id="msg" role="status"></p><div id="out"></div><p class="rest">休んでもかまいません。</p>
+<script>(function(){
+/*tally-begin*/
+var AGE=["20代","30代","40代","50代","60代以上","答えたくない"],POLLS=[{"id":"games","title":"好きなゲームの種類(3つまで)","options":["パズル","ロールプレイング","リズム","アクション","育成・箱庭","ボードゲーム・カード","レース","謎解き・推理","スポーツ","シミュレーション"],"max":3},{"id":"music","title":"好きな音楽(3つまで)","options":["ロック(ギター)","ヒップホップ(マイク)","劇の音楽(二胡)","アニメ・ファンタジー(オカリナ)","ジャズ(ピアノ)","クラシック","ポップス","歌謡曲","電子音楽","民謡・わらべうた"],"max":3},{"id":"instrument","title":"好きな楽器のペルソナ(1つ)","options":["ギター","マイク","二胡","オカリナ","ピアノ"],"max":1}];
+function newTally(){var t={n:0};POLLS.forEach(function(p){t[p.id]={};p.options.forEach(function(o){t[p.id][o]={};AGE.forEach(function(a){t[p.id][o][a]=0;});});});return t;}
+function addVote(t,age,picks){if(AGE.indexOf(age)<0)throw new Error('age');POLLS.forEach(function(p){var ch=picks[p.id]||[];if(ch.length>p.max)throw new Error('max');var seen={};ch.forEach(function(o){if(p.options.indexOf(o)<0||seen[o])throw new Error('option');seen[o]=1;});});
+POLLS.forEach(function(p){(picks[p.id]||[]).forEach(function(o){t[p.id][o][age]+=1;});});t.n+=1;return t;}
+function total(t,pid,o){var s=0;AGE.forEach(function(a){s+=t[pid][o][a];});return s;}
+/*tally-end*/
+var tally=newTally(),$=function(i){return document.getElementById(i);},msg=$('msg'),out=$('out');
+function limit(p){var boxes=document.querySelectorAll('input[name='+p.id+']'),n=0;boxes.forEach(function(b){if(b.checked)n+=1;});boxes.forEach(function(b){b.disabled=!b.checked&&n>=p.max;});}
+POLLS.forEach(function(p){if(p.max>1)document.querySelectorAll('input[name='+p.id+']').forEach(function(b){b.addEventListener('change',function(){limit(p);});});});
+function picks(){var r={};POLLS.forEach(function(p){r[p.id]=[];document.querySelectorAll('input[name='+p.id+']:checked').forEach(function(b){r[p.id].push(b.value);});});return r;}
+function render(){while(out.firstChild)out.removeChild(out.firstChild);var h=document.createElement('p');h.textContent='この画面の中だけの集計(デモ): '+tally.n+' 票。閉じると消えます。';out.appendChild(h);
+POLLS.forEach(function(p){var t=document.createElement('table'),tr=document.createElement('tr');['「'+p.title+'」','合計'].concat(AGE).forEach(function(x){var th=document.createElement('th');th.textContent=x;tr.appendChild(th);});t.appendChild(tr);
+p.options.forEach(function(o){var r=document.createElement('tr'),c=document.createElement('td');c.textContent=o;r.appendChild(c);var s=document.createElement('td');s.textContent=String(total(tally,p.id,o));r.appendChild(s);AGE.forEach(function(a){var d=document.createElement('td');d.textContent=String(tally[p.id][o][a]);r.appendChild(d);});t.appendChild(r);});out.appendChild(t);});}
+$('vote').addEventListener('click',function(){var a=document.querySelector('input[name=age]:checked');if(!a){msg.textContent='年代を選んでください(「答えたくない」も選べます)。';return;}
+try{addVote(tally,a.value,picks());msg.textContent='集計に入れました(デモ)。この画面の中だけです。';render();}catch(e){msg.textContent='選び方を確かめてください。';}});
+$('reset').addEventListener('click',function(){tally=newTally();msg.textContent='集計を空にしました。';render();});
+render();})();</script></body></html>

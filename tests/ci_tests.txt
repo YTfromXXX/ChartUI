@@ -78,3 +78,6 @@ nurse_station/tests/test_ch8_writing.py
 nurse_station/tests/test_narrator_positions.py
 nurse_station/tests/test_botanical_shop.py
 nurse_station/tests/test_botanical_menu.py
+nurse_station/tests/test_wig_exam.py
+nurse_station/tests/test_purple_polls.py
+nurse_station/tests/test_music_personas.py

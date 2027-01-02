@@ -1,0 +1,296 @@
+{
+ "format": "wig-exam/1",
+ "isProvisional": true,
+ "title": "Updoll 美容師テスト(紅の店・架空のシミュレーション)",
+ "note": "A FICTIONAL simulation for gemRed's botanical shop: a stylist test with invented wig products and invented participants. It is not a real qualification, certification or licence, and the course named here is invented. The products and scores are a provisional (仮) DEMO; no real person is named, nothing is uploaded or stored, and the results are not advice. Wig products that scored 80 or more are sorted into the 99-point and the 89-point groups, and the 12th place of a final ranking that also holds the participants and gemRed herself is computed.",
+ "course": {
+  "name": "MENTE 38時間講座(架空)",
+  "hours": 38,
+  "real_certification": false
+ },
+ "products": [
+  {
+   "id": "W01",
+   "score": 99,
+   "sub": {
+    "cut": 25,
+    "color": 25,
+    "shine": 25,
+    "fit": 24
+   },
+   "detail": 24
+  },
+  {
+   "id": "W02",
+   "score": 99,
+   "sub": {
+    "cut": 25,
+    "color": 24,
+    "shine": 25,
+    "fit": 25
+   },
+   "detail": 25
+  },
+  {
+   "id": "W03",
+   "score": 99,
+   "sub": {
+    "cut": 24,
+    "color": 25,
+    "shine": 25,
+    "fit": 25
+   },
+   "detail": 25
+  },
+  {
+   "id": "W04",
+   "score": 99,
+   "sub": {
+    "cut": 25,
+    "color": 25,
+    "shine": 24,
+    "fit": 25
+   },
+   "detail": 25
+  },
+  {
+   "id": "W05",
+   "score": 99,
+   "sub": {
+    "cut": 25,
+    "color": 25,
+    "shine": 25,
+    "fit": 24
+   },
+   "detail": 24
+  },
+  {
+   "id": "W06",
+   "score": 89,
+   "sub": {
+    "cut": 23,
+    "color": 22,
+    "shine": 22,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W07",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 23,
+    "shine": 22,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W08",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 22,
+    "shine": 23,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W09",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 22,
+    "shine": 22,
+    "fit": 23
+   },
+   "detail": 23
+  },
+  {
+   "id": "W10",
+   "score": 89,
+   "sub": {
+    "cut": 23,
+    "color": 22,
+    "shine": 22,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W11",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 22,
+    "shine": 22,
+    "fit": 23
+   },
+   "detail": 23
+  },
+  {
+   "id": "W12",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 23,
+    "shine": 22,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W13",
+   "score": 89,
+   "sub": {
+    "cut": 22,
+    "color": 22,
+    "shine": 23,
+    "fit": 22
+   },
+   "detail": 22
+  },
+  {
+   "id": "W14",
+   "score": 75,
+   "sub": {
+    "cut": 19,
+    "color": 19,
+    "shine": 19,
+    "fit": 18
+   },
+   "detail": 18
+  },
+  {
+   "id": "W15",
+   "score": 72,
+   "sub": {
+    "cut": 18,
+    "color": 18,
+    "shine": 18,
+    "fit": 18
+   },
+   "detail": 18
+  },
+  {
+   "id": "W16",
+   "score": 60,
+   "sub": {
+    "cut": 15,
+    "color": 15,
+    "shine": 15,
+    "fit": 15
+   },
+   "detail": 15
+  }
+ ],
+ "participants": [
+  {
+   "id": "P01",
+   "score": 100,
+   "detail": 40,
+   "invented": true
+  },
+  {
+   "id": "P02",
+   "score": 94,
+   "detail": 36,
+   "invented": true
+  },
+  {
+   "id": "P03",
+   "score": 89,
+   "detail": 32,
+   "invented": true
+  },
+  {
+   "id": "P04",
+   "score": 83,
+   "detail": 30,
+   "invented": true
+  },
+  {
+   "id": "P05",
+   "score": 72,
+   "detail": 24,
+   "invented": true
+  }
+ ],
+ "gemRed": {
+  "id": "gemRed",
+  "score": 89,
+  "detail": 28,
+  "invented": true
+ },
+ "points": {
+  "q1": 20,
+  "q2": 40,
+  "q3": 40
+ },
+ "rules": {
+  "eligible_threshold": 80,
+  "tie_break": [
+   "score desc",
+   "product before participant before gemRed",
+   "detail desc",
+   "id asc"
+  ],
+  "gemRed_in_ranking": true,
+  "note": "紅(gemRed)自身も、参加者と同じ規則で最終ランキングに入る"
+ },
+ "guards": [
+  "a fictional simulation: not a real qualification, certification or licence",
+  "invented products and invented participants only",
+  "no upload, no account, no stored or sent data",
+  "every score is provisional (仮)",
+  "no pressure, no guarantee, no advice",
+  "gemRed takes part under the same rules as everyone"
+ ],
+ "answer_key": {
+  "q1": 13,
+  "q2": {
+   "99": [
+    "W02",
+    "W03",
+    "W04",
+    "W01",
+    "W05"
+   ],
+   "89": [
+    "W09",
+    "W11",
+    "W06",
+    "W07",
+    "W08",
+    "W10",
+    "W12",
+    "W13"
+   ]
+  },
+  "q3": "W08",
+  "ranking": [
+   "P01",
+   "W02",
+   "W03",
+   "W04",
+   "W01",
+   "W05",
+   "P02",
+   "W09",
+   "W11",
+   "W06",
+   "W07",
+   "W08",
+   "W10",
+   "W12",
+   "W13",
+   "P03",
+   "gemRed",
+   "P04",
+   "P05"
+  ],
+  "pool_size": 19
+ }
+}

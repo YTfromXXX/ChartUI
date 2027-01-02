@@ -1,0 +1,106 @@
+{
+ "format": "purple-polls/1",
+ "isProvisional": true,
+ "title": "紫のソフトストア 投票(デモ)",
+ "note": "gemPurple's soft-store polls, a FICTIONAL demo: favourite games (up to 3), favourite music (up to 3) and a favourite instrument persona (1), by a self-declared ADULT age band. Choices come only from closed lists; there is no text input. The tally exists only in the open page and is never stored or sent. The shop has only a generic 'cluttered-shelf software store' mood: no real store, brand or product is used. It is calm: no pressure, no timer, no prize.",
+ "keeper": "gemPurple",
+ "fictional": true,
+ "adult_only": true,
+ "age_bands": [
+  "20代",
+  "30代",
+  "40代",
+  "50代",
+  "60代以上",
+  "答えたくない"
+ ],
+ "polls": [
+  {
+   "id": "games",
+   "title": "好きなゲームの種類(3つまで)",
+   "format": "pick_up_to_3",
+   "max": 3,
+   "options": [
+    "パズル",
+    "ロールプレイング",
+    "リズム",
+    "アクション",
+    "育成・箱庭",
+    "ボードゲーム・カード",
+    "レース",
+    "謎解き・推理",
+    "スポーツ",
+    "シミュレーション"
+   ]
+  },
+  {
+   "id": "music",
+   "title": "好きな音楽(3つまで)",
+   "format": "pick_up_to_3",
+   "max": 3,
+   "options": [
+    "ロック(ギター)",
+    "ヒップホップ(マイク)",
+    "劇の音楽(二胡)",
+    "アニメ・ファンタジー(オカリナ)",
+    "ジャズ(ピアノ)",
+    "クラシック",
+    "ポップス",
+    "歌謡曲",
+    "電子音楽",
+    "民謡・わらべうた"
+   ]
+  },
+  {
+   "id": "instrument",
+   "title": "好きな楽器のペルソナ(1つ)",
+   "format": "pick_one",
+   "max": 1,
+   "options": [
+    "ギター",
+    "マイク",
+    "二胡",
+    "オカリナ",
+    "ピアノ"
+   ]
+  }
+ ],
+ "formats_pluggable": [
+  {
+   "id": "pick_up_to_3",
+   "implemented": true
+  },
+  {
+   "id": "pick_one",
+   "implemented": true
+  },
+  {
+   "id": "rank_3",
+   "implemented": false,
+   "note": "順位をつける投票。枠だけ用意した(未実装)"
+  }
+ ],
+ "data": {
+  "stored": false,
+  "sent": false,
+  "free_text": false,
+  "personal_fields": [
+   "age band (self-declared, adult)"
+  ],
+  "note": "年代ごとの集計は、開いている間だけ、画面の中にある"
+ },
+ "store_theme": {
+  "mood": "雑多な棚のソフトストア(ナビの声、音楽、ゲームの棚)",
+  "real_brand": false
+ },
+ "preview": "play/purple_polls.html(ブラウザで開ける1ファイル。生成は deck/purple_polls.py)",
+ "guards": [
+  "a demo: no account, no prize, no payment",
+  "adults only, by self-declared band, with a way not to say",
+  "closed lists only: no text input",
+  "nothing is stored or sent",
+  "no real store, brand or product",
+  "no pressure, timer or scarcity",
+  "a rest is always fine"
+ ]
+}

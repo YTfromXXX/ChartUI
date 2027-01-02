@@ -1,0 +1,140 @@
+{
+ "format": "music-personas/1",
+ "isProvisional": true,
+ "title": "音楽ペルソナと衣装(紅たちへ)",
+ "note": "Music-genre persona types and costumes, a FICTIONAL, code-drawn demo: guitar (rock), microphone (hip hop), erhu (drama music), ocarina (fairy animation) and a piano (jazz). Each pairs an instrument with a persona type, a costume and a playful pairing with one of the five LLM entrances of the chapter 7 plan. The pairing is arbitrary: no claim about any model, no key, not connected, and the owner can reassign it. The costumes are offered to all five gems, gemRed first. There is no text input, no storage and no network.",
+ "offered_to": "all five gems",
+ "default_wearer": "red",
+ "gems": [
+  {
+   "id": "red",
+   "name": "紅(gemRed)",
+   "color": "#c0392b"
+  },
+  {
+   "id": "blue",
+   "name": "碧(gemBlue)",
+   "color": "#3b6bd6"
+  },
+  {
+   "id": "green",
+   "name": "翠(gemGreen)",
+   "color": "#2e9b6a"
+  },
+  {
+   "id": "yellow",
+   "name": "黄(gemYellow)",
+   "color": "#d9a400"
+  },
+  {
+   "id": "purple",
+   "name": "紫(gemPurple)",
+   "color": "#6a4cb4"
+  }
+ ],
+ "llm_entrances": [
+  {
+   "id": "openai",
+   "name": "OpenAI API",
+   "auth": "user-held (not connected, no key here)",
+   "source": "play/ch7_api_plan.json"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic Claude API",
+   "auth": "user-held (not connected, no key here)",
+   "source": "play/ch7_api_plan.json"
+  },
+  {
+   "id": "gemini",
+   "name": "Google Gemini API",
+   "auth": "user-held (not connected, no key here)",
+   "source": "play/ch7_api_plan.json"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral API",
+   "auth": "user-held (not connected, no key here)",
+   "source": "play/ch7_api_plan.json"
+  },
+  {
+   "id": "hf",
+   "name": "Hugging Face Inference Providers",
+   "auth": "user-held (not connected, no key here)",
+   "source": "play/ch7_api_plan.json"
+  }
+ ],
+ "pairing": {
+  "arbitrary": true,
+  "claims_about_models": false,
+  "owner_can_reassign": true,
+  "note": "遊びの割り当て。どの入口が、どの楽器に向くか、という主張ではない"
+ },
+ "personas": [
+  {
+   "id": "guitar",
+   "instrument": "ギター",
+   "genre": "ロック",
+   "type": "ロックの相棒",
+   "tone": "まっすぐで、少し熱い",
+   "costume": "星のピンのジャケット",
+   "sample_line": "一音ずつ、ゆっくり合わせていこう。",
+   "llm_pair": "openai",
+   "drawn_by": "code"
+  },
+  {
+   "id": "mic",
+   "instrument": "マイク",
+   "genre": "ヒップホップ",
+   "type": "ヒップホップの語り手",
+   "tone": "軽やかで、言葉あそびが好き",
+   "costume": "キャップと小さな鎖",
+   "sample_line": "韻を踏んで、気持ちを名前で呼ぼう。",
+   "llm_pair": "anthropic",
+   "drawn_by": "code"
+  },
+  {
+   "id": "erhu",
+   "instrument": "二胡",
+   "genre": "劇の音楽",
+   "type": "戯曲の語り部",
+   "tone": "静かで、余韻がある",
+   "costume": "帯と小さな帽子",
+   "sample_line": "幕が下りても、音はそっと残ります。",
+   "llm_pair": "gemini",
+   "drawn_by": "code"
+  },
+  {
+   "id": "ocarina",
+   "instrument": "オカリナ",
+   "genre": "アニメ・ファンタジー",
+   "type": "妖精アニメの案内役",
+   "tone": "やわらかく、ふしぎ",
+   "costume": "花の冠と長いリボン",
+   "sample_line": "小さな笛で、森の道をひらこう。",
+   "llm_pair": "mistral",
+   "drawn_by": "code"
+  },
+  {
+   "id": "piano",
+   "instrument": "ピアノ",
+   "genre": "ジャズ",
+   "type": "ジャズの夜の相棒",
+   "tone": "ゆったりして、大人びている",
+   "costume": "蝶ネクタイと鍵盤の前掛け",
+   "sample_line": "間(ま)も、音楽のうちですよ。",
+   "llm_pair": "hf",
+   "drawn_by": "code"
+  }
+ ],
+ "preview": "play/music_personas.html(ブラウザで開ける1ファイル。生成は deck/music_personas.py)",
+ "guards": [
+  "fiction: every persona and costume is invented and code-drawn",
+  "the LLM pairing is a game, not a claim about any model",
+  "no key, no account, no connection",
+  "no text input, no storage, no network",
+  "costumes offered to all five gems",
+  "no pressure or ranking of instruments or genres",
+  "a rest is always fine"
+ ]
+}

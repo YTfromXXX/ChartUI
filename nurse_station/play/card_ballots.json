@@ -1,0 +1,74 @@
+{
+ "format": "card-ballots/1",
+ "isProvisional": true,
+ "title": "メモリーカードごとの投票用紙(S1 と C1)",
+ "note": "A FICTIONAL design of one ballot with three items for each of the two memory cards the owner pasted: S1 (gemRed's shop) and C1 (gemPurple's shop). The pictures on the owner's cards are never stored here. The S1 ballot is the answer sheet of the invented stylist test (invented participants, no real person); the C1 ballot is gemPurple's three polls. There is no payment and nothing is collected.",
+ "ballots": [
+  {
+   "card": "S1",
+   "shop": "red",
+   "menu_card": "r1",
+   "card_picture_stored": false,
+   "status": "design",
+   "source": "play/wig_exam.json",
+   "title": "Updoll 美容師テストの解答用紙(架空)",
+   "items": [
+    {
+     "ref": "q1",
+     "label": "80点以上の商品は何点ですか",
+     "points": 20
+    },
+    {
+     "ref": "q2",
+     "label": "99点の群と89点の群に仕分ける",
+     "points": 40
+    },
+    {
+     "ref": "q3",
+     "label": "最終ランキングの12位は誰(どの商品)ですか",
+     "points": 40
+    }
+   ],
+   "participants": {
+    "invented": true,
+    "real_persons": false,
+    "upload": false
+   },
+   "gemRed_takes_part": true
+  },
+  {
+   "card": "C1",
+   "shop": "purple",
+   "menu_card": "p1",
+   "card_picture_stored": false,
+   "status": "design",
+   "source": "play/purple_polls.json",
+   "title": "紫のソフトストアの投票用紙",
+   "items": [
+    {
+     "ref": "games",
+     "label": "好きなゲームの種類(3つまで)"
+    },
+    {
+     "ref": "music",
+     "label": "好きな音楽(3つまで)"
+    },
+    {
+     "ref": "instrument",
+     "label": "好きな楽器のペルソナ(1つ)",
+     "options": [
+      "ギター",
+      "マイク",
+      "二胡",
+      "オカリナ",
+      "ピアノ"
+     ],
+     "persona_source": "play/music_personas.json"
+    }
+   ],
+   "adult_only": true,
+   "stored": false
+  }
+ ],
+ "reading_note": "「ライフゲーム3項目に値する投票用紙」は、「各カードに、項目3つの投票用紙」と受け取った(意味が違えば直す)"
+}
