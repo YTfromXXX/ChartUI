@@ -1,0 +1,99 @@
+{
+ "colours": {
+  "blackout": {
+   "accent": "#f6c453",
+   "bg": "#000000",
+   "text": "#f5f1e8"
+  },
+  "bottom": {
+   "accent": "#f6c453",
+   "bg": "#141414",
+   "muted": "#c9c3b6",
+   "text": "#f5f1e8"
+  },
+  "light": {
+   "bg": "#ece6dc",
+   "muted": "#57534e",
+   "panel": "#fffdf8",
+   "text": "#1c1917"
+  }
+ },
+ "date": "2027-01-03",
+ "inspiration": "three music apps' look (a dark player bar, a vinyl icon, a gradient play icon) was read from the owner's pictures; nothing of them is copied: no name, icon, track, artist or layout",
+ "knobs": [
+  {
+   "id": "hue",
+   "max": 359,
+   "min": 0,
+   "name": "いろ",
+   "value": 330
+  },
+  {
+   "id": "size",
+   "max": 120,
+   "min": 80,
+   "name": "おおきさ",
+   "value": 100
+  },
+  {
+   "id": "length",
+   "max": 140,
+   "min": 60,
+   "name": "ながさ",
+   "value": 100
+  }
+ ],
+ "motion": "the record turns only while playing and stops for people who ask their device for less motion",
+ "music": {
+  "autoplay": false,
+  "bundled": false,
+  "sent": false,
+  "source": "the player's own files",
+  "starts_only_after_a_click": true,
+  "stored": false,
+  "streamed": false
+ },
+ "parts": {
+  "blackout": "a dark mode that hides the header and keeps only the bottom bar, for low light",
+  "bottom": "transport (restart, play/pause, loop), master volume, crossfader, a heart that keeps the wig as a favourite",
+  "decks": "two turntables, each with its own file picker; a crossfader mixes them by equal power",
+  "header": "MIDI-style strip: 15 keys choose the colour (hue), 8 pads choose the wig shape, 3 knobs set colour, size and length"
+ },
+ "placement": "the front dashboard panel of SonnetBrowser (a component page; it is placed in front of the other screens)",
+ "schema": "dashboard-decks/1",
+ "wig_preview": "a plain drawing on a plain head; never a real face",
+ "wigs": [
+  {
+   "id": "bob",
+   "name": "ボブ"
+  },
+  {
+   "id": "long",
+   "name": "ロング"
+  },
+  {
+   "id": "pony",
+   "name": "ポニー"
+  },
+  {
+   "id": "bow",
+   "name": "大きなリボン"
+  },
+  {
+   "id": "flower",
+   "name": "花かざり"
+  },
+  {
+   "id": "wave",
+   "name": "なみ"
+  },
+  {
+   "id": "fluffy",
+   "name": "まるい ふわふわ"
+  },
+  {
+   "id": "twin",
+   "name": "ツインテール"
+  }
+ ]
+}
