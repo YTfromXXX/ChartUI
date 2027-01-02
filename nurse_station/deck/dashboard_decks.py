@@ -23,13 +23,13 @@ dh = _load("door_hanger")
 sc = _load("save_code")
 
 WIGS = [
-    {"id": "bob", "name": "ボブ", "parts": [{"t": "path", "d": "M55,112 C55,58 145,58 145,112 L150,152 L50,152 Z"}]},
-    {"id": "long", "name": "ロング", "parts": [{"t": "path", "d": "M52,112 C52,55 148,55 148,112 L158,205 L42,205 Z"}]},
+    {"id": "bob", "name": "ボブ", "back": 1, "parts": [{"t": "path", "d": "M55,112 C55,58 145,58 145,112 L150,152 L50,152 Z"}, {"t": "path", "d": "M56,112 C56,60 144,60 144,112 C120,92 80,92 56,112 Z"}]},
+    {"id": "long", "name": "ロング", "back": 1, "parts": [{"t": "path", "d": "M52,112 C52,55 148,55 148,112 L158,205 L42,205 Z"}, {"t": "path", "d": "M56,112 C56,60 144,60 144,112 C120,92 80,92 56,112 Z"}]},
     {"id": "pony", "name": "ポニー", "parts": [{"t": "path", "d": "M58,108 C58,62 142,62 142,108 C120,92 80,92 58,108 Z"}, {"t": "path", "d": "M140,96 C176,102 180,152 160,178 C158,142 150,122 140,106 Z"}]},
     {"id": "bow", "name": "大きなリボン", "parts": [{"t": "path", "d": "M58,108 C58,62 142,62 142,108 C120,92 80,92 58,108 Z"}, {"t": "ellipse", "cx": 70, "cy": 56, "rx": 26, "ry": 14, "rot": -20}, {"t": "ellipse", "cx": 130, "cy": 56, "rx": 26, "ry": 14, "rot": 20}, {"t": "circle", "cx": 100, "cy": 60, "r": 9}]},
     {"id": "flower", "name": "花かざり", "parts": [{"t": "path", "d": "M56,110 C56,60 144,60 144,110 C122,94 78,94 56,110 Z"}, {"t": "circle", "cx": 78, "cy": 66, "r": 10, "fixed": "#f6a6c1"}, {"t": "circle", "cx": 100, "cy": 58, "r": 11, "fixed": "#f6e27a"}, {"t": "circle", "cx": 122, "cy": 66, "r": 10, "fixed": "#f6a6c1"}]},
-    {"id": "wave", "name": "なみ", "parts": [{"t": "path", "d": "M52,110 C50,58 150,58 148,110 C156,130 138,140 150,160 C160,180 140,190 148,205 L52,205 C60,190 40,180 50,160 C60,140 44,130 52,110 Z"}]},
-    {"id": "fluffy", "name": "まるい ふわふわ", "parts": [{"t": "circle", "cx": 100, "cy": 90, "r": 62}], "behind": True},
+    {"id": "wave", "name": "なみ", "back": 1, "parts": [{"t": "path", "d": "M52,110 C50,58 150,58 148,110 C156,130 138,140 150,160 C160,180 140,190 148,205 L52,205 C60,190 40,180 50,160 C60,140 44,130 52,110 Z"}, {"t": "path", "d": "M56,112 C56,60 144,60 144,112 C120,92 80,92 56,112 Z"}]},
+    {"id": "fluffy", "name": "まるい ふわふわ", "back": 1, "parts": [{"t": "circle", "cx": 100, "cy": 90, "r": 62}]},
     {"id": "twin", "name": "ツインテール", "parts": [{"t": "path", "d": "M58,108 C58,62 142,62 142,108 C120,92 80,92 58,108 Z"}, {"t": "path", "d": "M58,100 C26,106 22,156 42,182 C44,146 50,126 60,110 Z"}, {"t": "path", "d": "M142,100 C174,106 178,156 158,182 C156,146 150,126 140,110 Z"}]},
 ]
 KNOBS = [{"id": "hue", "name": "いろ", "min": 0, "max": 359, "value": 330}, {"id": "size", "name": "おおきさ", "min": 80, "max": 120, "value": 100}, {"id": "length", "name": "ながさ", "min": 60, "max": 140, "value": 100}]
@@ -108,11 +108,13 @@ function picker(l){var w=el("div");w.appendChild(el("label",null,"デッキ "+l+
   i.addEventListener("change",function(){var f=i.files&&i.files[0];if(!f)return;if(audio[l].src)URL.revokeObjectURL(audio[l].src);audio[l].src=URL.createObjectURL(f);audio[l].load();S.playing=false;render()});w.appendChild(i);return w}
 function sv(t,a){var e=document.createElementNS(NS,t);if(a)for(var k in a)e.setAttribute(k,a[k]);return e}
 function wigSvg(){var s=sv("svg",{viewBox:"0 0 200 230","class":"head",role:"img","aria-label":"ウィッグの ぷれびゅー: "+D.wigs[S.wig].name});
-  var inner=sv("g",{transform:"translate(100 110) scale("+(S.size/100).toFixed(3)+" "+((S.size/100)*(S.length/100)).toFixed(3)+") translate(-100 -110)"});
-  D.wigparts[S.wig].forEach(function(p){var e=sv(p.t,{});if(p.t==="path")e.setAttribute("d",p.d);else if(p.t==="circle"){e.setAttribute("cx",p.cx);e.setAttribute("cy",p.cy);e.setAttribute("r",p.r)}else{e.setAttribute("cx",p.cx);e.setAttribute("cy",p.cy);e.setAttribute("rx",p.rx);e.setAttribute("ry",p.ry);e.setAttribute("transform","rotate("+p.rot+" "+p.cx+" "+p.cy+")")}
-    e.setAttribute("fill",p.fixed||"hsl("+S.hue+",65%,52%)");e.setAttribute("stroke","#1c1917");e.setAttribute("stroke-width","2");inner.appendChild(e)});
-  var face=sv("ellipse",{cx:100,cy:120,rx:42,ry:52,fill:"#f3d9b1",stroke:"#1c1917","stroke-width":2});
-  if(D.behind[S.wig]){s.appendChild(inner);s.appendChild(face)}else{s.appendChild(face);s.appendChild(inner)}
+  function grp(list){var g=sv("g",{transform:"translate(100 110) scale("+(S.size/100).toFixed(3)+" "+((S.size/100)*(S.length/100)).toFixed(3)+") translate(-100 -110)"});
+    list.forEach(function(p){var e=sv(p.t,{});if(p.t==="path")e.setAttribute("d",p.d);else if(p.t==="circle"){e.setAttribute("cx",p.cx);e.setAttribute("cy",p.cy);e.setAttribute("r",p.r)}else{e.setAttribute("cx",p.cx);e.setAttribute("cy",p.cy);e.setAttribute("rx",p.rx);e.setAttribute("ry",p.ry);e.setAttribute("transform","rotate("+p.rot+" "+p.cx+" "+p.cy+")")}
+      e.setAttribute("fill",p.fixed||"hsl("+S.hue+",65%,52%)");e.setAttribute("stroke","#1c1917");e.setAttribute("stroke-width","2");g.appendChild(e)});return g}
+  var parts=D.wigparts[S.wig],bk=D.back[S.wig];                                  // the back layer is drawn behind the face, the front layer (fringe, cap, ornaments) over it
+  if(bk>0)s.appendChild(grp(parts.slice(0,bk)));
+  s.appendChild(sv("ellipse",{cx:100,cy:120,rx:42,ry:52,fill:"#f3d9b1",stroke:"#1c1917","stroke-width":2}));
+  if(parts.length>bk)s.appendChild(grp(parts.slice(bk)));
   s.appendChild(sv("path",{d:"M88,150 Q100,160 112,150",fill:"none",stroke:"#1c1917","stroke-width":2}));return s}
 function deckEl(l){var s=sv("svg",{viewBox:"0 0 150 150","class":"deck",role:"img","aria-label":"ターンテーブル "+l});s.appendChild(sv("circle",{cx:75,cy:75,r:70,fill:"#2a2522",stroke:"#1c1917","stroke-width":3}));
   var g=sv("g",{"class":"platter",id:"plat"+l});g.appendChild(sv("circle",{cx:75,cy:75,r:60,fill:"#0b0b0b"}));[52,44,36,28].forEach(function(r){g.appendChild(sv("circle",{cx:75,cy:75,r:r,fill:"none",stroke:"#3a3632","stroke-width":1}))});
@@ -152,7 +154,7 @@ def html():
     data = build()
     data["limits"] = sc.LIMITS
     data["wigparts"] = [w["parts"] for w in WIGS]
-    data["behind"] = [bool(w.get("behind")) for w in WIGS]
+    data["back"] = [w.get("back", 0) for w in WIGS]
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"

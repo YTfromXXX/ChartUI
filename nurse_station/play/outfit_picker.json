@@ -1,0 +1,405 @@
+{
+ "coats": [
+  [
+   {
+    "g": "M72,180 H128 L152,305 H48 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M72,182 L50,250 L62,254 L78,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M128,182 L150,250 L138,254 L122,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": [
+     56,
+     256,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   },
+   {
+    "g": [
+     144,
+     256,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   }
+  ],
+  [
+   {
+    "g": "M66,180 H134 L160,322 H40 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M100,186 V322",
+    "k": "path",
+    "r": "line"
+   },
+   {
+    "g": "M66,182 L44,262 L58,266 L74,204 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M134,182 L156,262 L142,266 L126,204 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": [
+     50,
+     270,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   },
+   {
+    "g": [
+     150,
+     270,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   }
+  ],
+  [
+   {
+    "g": "M60,178 Q100,168 140,178 L168,300 Q100,324 32,300 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M80,190 H120 L128,300 H72 Z",
+    "k": "path",
+    "r": "c1l"
+   }
+  ],
+  [
+   {
+    "g": "M68,180 H132 L140,252 H60 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M68,182 L48,250 L60,254 L74,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M132,182 L152,250 L140,254 L126,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M64,252 H98 L94,322 H60 Z",
+    "k": "path",
+    "r": "c1l"
+   },
+   {
+    "g": "M102,252 H136 L140,322 H106 Z",
+    "k": "path",
+    "r": "c1l"
+   },
+   {
+    "g": [
+     54,
+     258,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   },
+   {
+    "g": [
+     146,
+     258,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   }
+  ],
+  [
+   {
+    "g": "M76,180 H124 L126,226 H74 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M72,182 L50,250 L62,254 L78,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M128,182 L150,250 L138,254 L122,200 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M58,226 Q100,204 142,226 Q172,300 150,318 H50 Q28,300 58,226 Z",
+    "k": "path",
+    "r": "c1l"
+   },
+   {
+    "g": [
+     56,
+     256,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   },
+   {
+    "g": [
+     144,
+     256,
+     7
+    ],
+    "k": "circle",
+    "r": "skin"
+   }
+  ],
+  [
+   {
+    "g": "M62,180 H138 L156,322 H44 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M66,232 H134 V242 H66 Z",
+    "k": "path",
+    "r": "c2"
+   },
+   {
+    "g": "M62,182 L36,270 L60,276 L74,206 Z",
+    "k": "path",
+    "r": "c1"
+   },
+   {
+    "g": "M138,182 L164,270 L140,276 L126,206 Z",
+    "k": "path",
+    "r": "c1"
+   }
+  ]
+ ],
+ "date": "2027-01-03",
+ "defaults": {
+  "coat": 0,
+  "extra": 0,
+  "hue1": 200,
+  "hue2": 340,
+  "scarf": 0
+ },
+ "defaults_when_missing": "face type: egg; wig: bob in a pink hue",
+ "extras": [
+  [],
+  [
+   {
+    "g": [
+     70,
+     80,
+     6
+    ],
+    "k": "circle",
+    "r": "#f6a6c1"
+   },
+   {
+    "g": [
+     85,
+     73,
+     6
+    ],
+    "k": "circle",
+    "r": "#f6e27a"
+   },
+   {
+    "g": [
+     100,
+     70,
+     6
+    ],
+    "k": "circle",
+    "r": "#f6a6c1"
+   },
+   {
+    "g": [
+     115,
+     73,
+     6
+    ],
+    "k": "circle",
+    "r": "#f6e27a"
+   },
+   {
+    "g": [
+     130,
+     80,
+     6
+    ],
+    "k": "circle",
+    "r": "#f6a6c1"
+   }
+  ],
+  [
+   {
+    "g": "M132,72 L135,81 L144,81 L137,87 L140,96 L132,90 L124,96 L127,87 L120,81 L129,81 Z",
+    "k": "path",
+    "r": "#f6e27a"
+   }
+  ],
+  [
+   {
+    "g": "M60,100 Q100,56 140,100",
+    "k": "band",
+    "r": "c2"
+   }
+  ]
+ ],
+ "names": {
+  "coat": [
+   "ワンピース",
+   "ロング コート",
+   "葉の マント",
+   "ジャケットと パンツ",
+   "ふわふわ スカート",
+   "ローブ"
+  ],
+  "extra": [
+   "なし",
+   "花かんむり",
+   "星の ピン",
+   "ヘッドバンド"
+  ],
+  "scarf": [
+   "なし",
+   "ながい マフラー",
+   "リボン",
+   "花の えり"
+  ]
+ },
+ "reads": "face type (honeycomb) and wig (dashboard) from the shared save code; writes an optional 'outfit' into it",
+ "rules": [
+  "every outfit covers the body from the shoulders to the ankles (the lowest edge of each outfit is at or below y = 300 of 340, and the torso starts at the shoulders)",
+  "the figure is a plain drawing with no face features and no likeness of anyone",
+  "nothing in the page can remove a garment: there is no undress control",
+  "colours are chosen by two sliders and a few buttons; nothing is stored or sent"
+ ],
+ "scarves": [
+  [],
+  [
+   {
+    "g": "M72,170 Q100,192 128,170 L130,186 Q100,208 70,186 Z",
+    "k": "path",
+    "r": "c2"
+   },
+   {
+    "g": "M108,190 L126,190 L130,256 L112,256 Z",
+    "k": "path",
+    "r": "c2"
+   }
+  ],
+  [
+   {
+    "g": [
+     82,
+     184,
+     14,
+     8,
+     -20
+    ],
+    "k": "ellipse",
+    "r": "c2"
+   },
+   {
+    "g": [
+     118,
+     184,
+     14,
+     8,
+     20
+    ],
+    "k": "ellipse",
+    "r": "c2"
+   },
+   {
+    "g": [
+     100,
+     186,
+     6
+    ],
+    "k": "circle",
+    "r": "c2"
+   }
+  ],
+  [
+   {
+    "g": [
+     72,
+     182,
+     7
+    ],
+    "k": "circle",
+    "r": "c2"
+   },
+   {
+    "g": [
+     86,
+     192,
+     7
+    ],
+    "k": "circle",
+    "r": "c2"
+   },
+   {
+    "g": [
+     100,
+     196,
+     7
+    ],
+    "k": "circle",
+    "r": "c2"
+   },
+   {
+    "g": [
+     114,
+     192,
+     7
+    ],
+    "k": "circle",
+    "r": "c2"
+   },
+   {
+    "g": [
+     128,
+     182,
+     7
+    ],
+    "k": "circle",
+    "r": "c2"
+   },
+   {
+    "g": [
+     100,
+     196,
+     3
+    ],
+    "k": "circle",
+    "r": "#f6e27a"
+   }
+  ]
+ ],
+ "schema": "outfit-picker/1"
+}

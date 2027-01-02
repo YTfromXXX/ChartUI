@@ -304,14 +304,34 @@
    "bytes": 3440
   },
   {
+   "path": "deck/outfit_data.py",
+   "sha256": "353099e5070cd8dd38ab788cf927e06943ebe8f5f3a737e76b560ad818919c4d",
+   "bytes": 582
+  },
+  {
+   "path": "deck/outfit_picker.py",
+   "sha256": "287418aa9afdb69c688c3a747bddc5a63d6c2ace033d493f51aa44226655d9e4",
+   "bytes": 14393
+  },
+  {
+   "path": "play/outfit_picker.html",
+   "sha256": "14d26892ef47d62cb88935d1e6585233d146f1103cd00607da65183f949b1a37",
+   "bytes": 19923
+  },
+  {
+   "path": "play/outfit_picker.json",
+   "sha256": "b05c32dd94f56970265ac1814319619a56605095bb9bdb1b26f2c43de145b290",
+   "bytes": 5667
+  },
+  {
    "path": "deck/hologram_duty_free.py",
    "sha256": "bcf8ddbb2c1d84410e99eeba65d3f7730e46645ff8d26c87f10bcc966096d019",
    "bytes": 16854
   },
   {
    "path": "play/hologram_duty_free.html",
-   "sha256": "91ca732c307f25c3976901d72a242556fead8ae647364dce44a69895f65ab9a6",
-   "bytes": 19961
+   "sha256": "dd280b2a3567dc2aa58b07e3821b8b21dfd88d9480c3c95630e7a45ec9a0bd92",
+   "bytes": 20258
   },
   {
    "path": "play/hologram_duty_free.json",
@@ -325,8 +345,8 @@
   },
   {
    "path": "play/rumour_sugoroku.html",
-   "sha256": "a40a0840d3b02afeb13c4d5b97ef5f5fcac459398bfdabbafd99460e19f74042",
-   "bytes": 22669
+   "sha256": "e2dd31e941bb7165bf6ba8ee53bd35b8b04091f37fe37c87f750ff5a393e042a",
+   "bytes": 22966
   },
   {
    "path": "play/rumour_sugoroku.json",
@@ -340,18 +360,18 @@
   },
   {
    "path": "deck/save_code.py",
-   "sha256": "bd58cc68abe039a482c5919c1574b1251307dbde3633bb6290a285412e0bd063",
-   "bytes": 6784
+   "sha256": "f575ec81b788285cd704d8815e48fe48f672a07742eda6718892a0bc8aca3d81",
+   "bytes": 7410
   },
   {
    "path": "deck/dashboard_decks.py",
-   "sha256": "e955ed778c6971f0d71b4a68c2f07f51ccc01b03b32f1dbc6f99749f38a43d97",
-   "bytes": 18854
+   "sha256": "664c082d585ee960dd3112906dc770395ab1a014d01bc17287bebb2b7979b30f",
+   "bytes": 19291
   },
   {
    "path": "play/dashboard_decks.html",
-   "sha256": "fe6c24126bd1ebc049fc80de172d606e2620e0c1811d340d7646bbec206c6bdf",
-   "bytes": 21313
+   "sha256": "c7dc13bd3d4d1fc5e423d66bc06d0aed4854e739636c3d2be251d285d1660a7a",
+   "bytes": 21981
   },
   {
    "path": "play/dashboard_decks.json",
@@ -360,18 +380,18 @@
   },
   {
    "path": "deck/fairy_travel_start.py",
-   "sha256": "9c40315b1add00ca918cd765366f2285619d39b42de498b86fffef48c39cd0cf",
-   "bytes": 16364
+   "sha256": "b9ff601befeb12fbc3d8991ea252d0645bed026f483a3cfbe337e3f4fd98bf9a",
+   "bytes": 16830
   },
   {
    "path": "play/fairy_travel_start.html",
-   "sha256": "9ec7fa1a6ec9e8f8be1e10a880697b8720004e83f8f43e7371df76bc1cbc2eee",
-   "bytes": 19712
+   "sha256": "6463a05f0160f41027ca7c740470543244ff35cb6e370a7381881ea530fb7b8f",
+   "bytes": 20674
   },
   {
    "path": "play/fairy_travel_start.json",
-   "sha256": "c42903a337cefca39c20fc56544e34182044548a7d7febcd35fba5edefcb8f73",
-   "bytes": 4100
+   "sha256": "c2a8e494a77e57284f9894d58ab3f4eaff2bcc5b45e2ca9a6ff5e9a8d4625ae8",
+   "bytes": 4546
   },
   {
    "path": "deck/fairy_travel_design.py",
@@ -635,8 +655,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "bb3ae642321a0e04d05744ea18266e4d5f41c5e28eec88cf7ebafaa0eb38f0ae",
-   "bytes": 98406
+   "sha256": "cd0250e7dca5ca5123c4e44a9568265934c4078b9d90dcc1e59dbd11e72e6791",
+   "bytes": 100578
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -719,7 +739,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "fa3b90ab0461b9d41a6b4a0504e60d2fd12d5faab88decb699c62a0700b482b4",
+ "manifest_digest_sha256": "7a57f9975511864920b16aba1c5f89f27e3c4b9188b57ad49de46fe29903801b",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

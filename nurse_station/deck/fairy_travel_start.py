@@ -35,13 +35,14 @@ ROOM_KINDS = ["エントランスラウンジ", "メインフロア", "小さな
 sc = _load("save_code")
 dw = _load("dashboard_decks")
 hf = _load("hologram_duty_free")
+od = _load("outfit_data")
 LIMITS, DEFAULT_STATE = sc.LIMITS, sc.DEFAULT_STATE
 fnv, encode, decode, validate = sc.fnv, sc.encode, sc.decode, sc.validate                  # the save code is shared with the dashboard page
 
 
 def build():
     return {"schema": "fairy-travel-start/1", "date": "2027-01-03", "screens": ["honeycomb of six face types", "memory card (playlist titles and a save code)", "trip sheet (day 0 and day 1)"],
-            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS, "wig_names": [w["name"] for w in dw.WIGS], "item_names": {i[0]: i[1] for i in hf.ITEMS},
+            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS, "wig_names": [w["name"] for w in dw.WIGS], "item_names": {i[0]: i[1] for i in hf.ITEMS}, "outfit_names": {"coat": od.COATS, "scarf": od.SCARVES, "extra": od.EXTRAS},
             "rooms_rule": "each day has one Day_Candy room and two or more Section_Candy rooms to fill IF the player likes; hopping is never a quota: none, one or many are all fine; no drink is offered or suggested",
             "memory_card": {"holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, the wig chosen on the dashboard, and the points and goods from the game market", "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages", "checksum": "FNV-1a, detects a broken paste only; it is not a signature"},
             "sources_read": {"tokyo_club_map_pages": "three public pages were read for titles and floor structure only; one of the venues is listed there as closed; no venue name, picture or text is used in the app",
@@ -94,7 +95,7 @@ function honey(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
     g.appendChild(sv("polygon",{points:pts.join(" ")}));var t=sv("text",{x:cx+c[0],y:cy+c[1]+4});t.textContent=c[2];g.appendChild(t);
     function pick(){S.face=c[3]>=0?c[3]:null;render()}g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});svg.appendChild(g)});
   p.appendChild(svg);if(S.face!==null){p.appendChild(faceSvg(S.face));p.appendChild(el("p",{"class":"res"},D.faces[S.face].name+": "+D.faces[S.face].note))}else p.appendChild(el("p",{"class":"small"},"六角形を えらんでね。「あなた」を えらぶと もとに もどります。"));
-  p.appendChild(el("p",{"class":"wigline"},S.wig?"ウィッグ: "+D.wig_names[S.wig.id]+"(ダッシュボードで えらんだ)":"ウィッグは まだ えらんで いません。"));p.appendChild(el("p",{"class":"small"},"つぎの だんかい: 服、MR の 部屋(じゅんび中)。"));return p}
+  p.appendChild(el("p",{"class":"outfitline"},S.outfit?"ふく: "+D.outfit_names.coat[S.outfit.coat]+" / マフラー: "+D.outfit_names.scarf[S.outfit.scarf]+" / かざり: "+D.outfit_names.extra[S.outfit.extra]:"ふくは まだ えらんで いません。"));p.appendChild(el("p",{"class":"wigline"},S.wig?"ウィッグ: "+D.wig_names[S.wig.id]+"(ダッシュボードで えらんだ)":"ウィッグは まだ えらんで いません。"));p.appendChild(el("p",{"class":"small"},"つぎの だんかい: 服、MR の 部屋(じゅんび中)。"));return p}
 function card(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"メモリーカード"));
   var s=sv("svg",{viewBox:"0 0 230 160","class":"card",role:"img","aria-label":"BCRN の メモリーカード(えが かいた もの)"});s.appendChild(sv("path",{d:"M10,30 Q10,10 30,10 H160 L220,50 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#fdf0d5",stroke:"#1c1917","stroke-width":3}));s.appendChild(sv("path",{d:"M10,84 H220 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#d9480f"}));
   var t=sv("text",{x:24,y:60,"font-size":22,"font-family":"serif",fill:"#1c1917"});t.textContent="S1";s.appendChild(t);var t2=sv("text",{x:24,y:126,"font-size":20,fill:"#ffffff","font-family":"sans-serif"});t2.textContent="BCRN カード";s.appendChild(t2);p.appendChild(s);
@@ -115,7 +116,7 @@ function trip(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");r.insertBefore(doorHanger(),r.firstChild);r.appendChild(el("br"));r.appendChild(btn("もどる",function(){resting=false;render()}));root.appendChild(r);return}
-  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));var nv=top.appendChild(el("p",null));nv.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで かいものを する →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"rumour_sugoroku.html"},"うわさの 旅すごろくで ポイントを ためる →"));root.appendChild(top);
+  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));var nv=top.appendChild(el("p",null));nv.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで かいものを する →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"rumour_sugoroku.html"},"うわさの 旅すごろくで ポイントを ためる →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"outfit_picker.html"},"ふくを えらぶ →"));root.appendChild(top);
   root.appendChild(tab==="honey"?honey():tab==="card"?card():trip())}
 render();
 })();

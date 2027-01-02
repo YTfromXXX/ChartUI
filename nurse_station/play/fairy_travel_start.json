@@ -68,6 +68,11 @@
    "songcard",
    "notebook"
   ],
+  "outfit": {
+   "coat": 6,
+   "extra": 4,
+   "scarf": 4
+  },
   "playlist": 20,
   "rumour_squares": 20,
   "rumour_turns_max": 400,
@@ -80,6 +85,28 @@
   "checksum": "FNV-1a, detects a broken paste only; it is not a signature",
   "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, the wig chosen on the dashboard, and the points and goods from the game market",
   "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages"
+ },
+ "outfit_names": {
+  "coat": [
+   "ワンピース",
+   "ロング コート",
+   "葉の マント",
+   "ジャケットと パンツ",
+   "ふわふわ スカート",
+   "ローブ"
+  ],
+  "extra": [
+   "なし",
+   "花かんむり",
+   "星の ピン",
+   "ヘッドバンド"
+  ],
+  "scarf": [
+   "なし",
+   "ながい マフラー",
+   "リボン",
+   "花の えり"
+  ]
  },
  "room_kinds": [
   "エントランスラウンジ",
