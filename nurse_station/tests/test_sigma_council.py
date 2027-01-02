@@ -29,7 +29,7 @@ def test_names_kanji_counts_and_accurate_english():
     assert [t["kanji"] for t in SJ["tiers"]] == ["花", "髪", "蛇", "木", "時代"] and [t["code_prefix"] for t in SJ["tiers"]] == ["FLOWER", "HAIR", "SNAKE", "TREE", "ERA"]
     assert SJ["kanji_count"]["terms"] == 5 and SJ["kanji_count"]["kanji_characters"] == 6 and "時代 is two characters" in SJ["kanji_count"]["note"]
     assert SJ["english_accuracy"] == {"花": "flower", "髪": "hair (on the head)", "蛇": "snake", "木": "tree (or wood)", "時代": "era / age"}
-    assert "sig2TAPE.png was not available" in SJ["note"] and SJ["statuses"]["sig2tape_png"] == "not seen" and SJ["statuses"]["era_code"] == "open"
+    assert "sig2TAPE.png was not available" in SJ["note"] and SJ["statuses"]["sig2tape_png"] == "not seen" and SJ["statuses"]["era_code"] == "adopted as ERA, no extra number code"
     assert SJ["earlier_codes_as_told"]["花"] == "010" and SJ["earlier_codes_as_told"]["髪"] == "101"
 
 

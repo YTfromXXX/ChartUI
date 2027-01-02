@@ -1,0 +1,149 @@
+{
+ "format": "sonnet-spec/1",
+ "isProvisional": true,
+ "document": "docs/sonnet_browser_spec.md",
+ "note": "Design only, provisional, not advice. Nothing is signed, deployed, paid or created from here.",
+ "app": {
+  "platform": "iOS only",
+  "age": "18+ only",
+  "price_incl_tax_yen": 1500,
+  "price_in_ios_plan_yen": 1500
+ },
+ "cost_model": {
+  "dev_hours": 80,
+  "dev_hourly_yen": 3000,
+  "total_cost_yen": 240000,
+  "breakeven_units_standard_fee": 252,
+  "breakeven_units_reported_low_fee": 208
+ },
+ "google_cloud_trial": {
+  "credit_yen": 47762,
+  "used_yen": 0,
+  "expires": "2027-03-06",
+  "project_name": "sonnet-browser",
+  "yen_per_usd_implied_if_300_usd": 159.2
+ },
+ "botanical_tiers": [
+  "FLOWER",
+  "HAIR",
+  "SNAKE",
+  "TREE",
+  "ERA"
+ ],
+ "era": "adopted as it is, no extra number code",
+ "council": {
+  "coordinator": "lenia_OS",
+  "forbidden_actions": [
+   "sign",
+   "deploy",
+   "spend_money",
+   "hold_secret",
+   "create_account",
+   "send_email",
+   "trade_market",
+   "change_real_permissions",
+   "hide_signing_authority",
+   "update_cryptocurrency"
+  ],
+  "denied_combinations": 250
+ },
+ "holder_only_procedures": [
+  {
+   "procedure": "sign",
+   "who": "holder",
+   "how": "own Ed25519 key; deck/sign_measured_file.py"
+  },
+  {
+   "procedure": "deploy",
+   "who": "owner",
+   "how": "the consoles; Claude cannot connect"
+  },
+  {
+   "procedure": "spend_money",
+   "who": "owner",
+   "how": "the owner's payment methods; no payment or reminder by Claude"
+  },
+  {
+   "procedure": "hold_secret",
+   "who": "owner",
+   "how": "Secret Manager or the device keychain; never in a repository, the app or a chat"
+  },
+  {
+   "procedure": "create_account",
+   "who": "owner",
+   "how": "AWS, Apple, Google, Cloudflare; multi-factor; no daily use of root"
+  },
+  {
+   "procedure": "change_real_permissions",
+   "who": "human holder",
+   "how": "outside the game; the in-game approval by lenia_OS is different"
+  },
+  {
+   "procedure": "hide_signing_authority",
+   "who": "not done",
+   "how": "open signer registry instead (not started)"
+  },
+  {
+   "procedure": "update_cryptocurrency",
+   "who": "not done",
+   "how": "BCRN_File stays an in-game card"
+  }
+ ],
+ "one_shot": {
+  "implied_yen_per_usd": 159.2,
+  "per_layer_round_yen": {
+   "IQM Garnet (20 qubits)": 239.95,
+   "IQM Emerald (54 qubits)": 240.05,
+   "IonQ Forte": 302.5
+  },
+  "is_a_price": false
+ },
+ "bcrn_file": {
+  "yen_price": null,
+  "in_game_start_points_option": 1400,
+  "unit": "game points, not yen",
+  "sale_listing_or_price_maintenance": "not done",
+  "cryptocurrency_update": "not done"
+ },
+ "updoll_credits": {
+  "earn": {
+   "finish_a_day": 3,
+   "help_another_fairy": 2,
+   "write_a_play_line": 1
+  },
+  "spend": {
+   "wig_exchange": 5
+  },
+  "daily_cap": 10,
+  "never": [
+   "buy_with_money",
+   "sell",
+   "withdraw",
+   "transfer_outside_game",
+   "convert_to_token",
+   "convert_to_money",
+   "gift_to_real_person"
+  ]
+ },
+ "design_language_from_the_image_in_words": [
+  "warm greige, grainy background",
+  "black satin ribbon",
+  "record-disc emblem with radial ticks and a dusty rose label",
+  "handwritten wordmark with a small note in the B",
+  "GENESIS MESH as a thin sub-label"
+ ],
+ "image_handling": {
+  "stored": false,
+  "third_party_photo": true,
+  "caption_with_an_estate_trademark_and_permission_statement_reused": false,
+  "real_person_as_speaker": false
+ },
+ "statuses": {
+  "spec": "written, provisional",
+  "swift_app_shell": "not started",
+  "backend_exposed": "no: loopback only",
+  "signing": "holder only",
+  "deploy": "owner only",
+  "payment": "owner only"
+ }
+}

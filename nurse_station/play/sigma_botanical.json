@@ -73,7 +73,7 @@
   "髪": "101",
   "蛇": "[+ABCD]",
   "木": "[-ABCD]",
-  "status": "kept as told; 時代 has no code yet (open)"
+  "status": "kept as told; ERA adopted as it is, with no extra number code (decided 2027-01-02)"
  },
  "machines": [
   {
@@ -161,6 +161,6 @@
   "names_and_codes": "done, tested",
   "desktop_spec": "spec only",
   "sig2tape_png": "not seen",
-  "era_code": "open"
+  "era_code": "adopted as ERA, no extra number code"
  }
 }

@@ -1,0 +1,24 @@
+{
+ "format": "updoll-credits/1",
+ "isProvisional": true,
+ "label": "[game points / not money / PROVISIONAL]",
+ "earn": {
+  "finish_a_day": 3,
+  "help_another_fairy": 2,
+  "write_a_play_line": 1
+ },
+ "spend": {
+  "wig_exchange": 5
+ },
+ "daily_cap": 10,
+ "never": [
+  "buy_with_money",
+  "sell",
+  "withdraw",
+  "transfer_outside_game",
+  "convert_to_token",
+  "convert_to_money",
+  "gift_to_real_person"
+ ],
+ "note": "UpDoll credits are game points given for play. They are not sold, not bought, have no cash value and cannot leave the game. No pressure, no streak, no scarcity, no timer: a rest is always offered."
+}

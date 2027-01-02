@@ -51,7 +51,7 @@ def build():
         "kanji_count": {"terms": 5, "kanji_characters": sum(len(t[0]) for t in TIERS), "note": "you wrote five words; 時代 is two characters, so the characters are six"},
         "english_accuracy": {"花": "flower", "髪": "hair (on the head)", "蛇": "snake", "木": "tree (or wood)", "時代": "era / age"},
         "code_format": {"pattern": CODE.pattern, "example": code_for("FLOWER", 0.8, -125.0), "theta": "φ.618 if q >= 0.75, π.785 if q >= 0.50, else √.414", "epsilon": ".030 at -90 dBm or more noise, .010 at -100 or more, .003 at -110 or more, else .001 (as in space_sensor.py)"},
-        "earlier_codes_as_told": {"花": "010", "髪": "101", "蛇": "[+ABCD]", "木": "[-ABCD]", "status": "kept as told; 時代 has no code yet (open)"},
+        "earlier_codes_as_told": {"花": "010", "髪": "101", "蛇": "[+ABCD]", "木": "[-ABCD]", "status": "kept as told; ERA adopted as it is, with no extra number code (decided 2027-01-02)"},
         "machines": [{"name": n, "qubits_as_told": q, "tiles_of_12": q // TILE, "divides_exactly": q % TILE == 0, "role": r} for n, q, r in MACHINES],
         "cure_bmi_256": {"tiles": 22, "qubits_counted": 256, "layout_by_tier": layout, "per_tier": {k: len(v) for k, v in layout.items()}, "note": "independent 12-qubit tasks (21 x 12 + 4), dealt to tiers round-robin; a layout of names only"},
         "virtual_desktop_for_gemRed_and_sonnet_exercise": {
@@ -60,7 +60,7 @@ def build():
             "spec": ["an isolated sandbox (container or VM) with no network by default", "the repository mounted read-only, a separate scratch folder writable", "can run the tests and read the Python source; cannot install packages unless the owner allows a host", "no secret, key, token or account is present; nothing to sign with", "a log of every command kept for the owner"],
             "same_authority_as_sonnet": "read the code, run the tests and write in a scratch folder, inside the sandbox. Authority beyond that (signing, deploying, spending, accounts) is not 'Sonnet authority': it belongs to the human holders and is not delegated to any AI",
             "who_provisions": "the owner"},
-        "statuses": {"names_and_codes": "done, tested", "desktop_spec": "spec only", "sig2tape_png": "not seen", "era_code": "open"}}
+        "statuses": {"names_and_codes": "done, tested", "desktop_spec": "spec only", "sig2tape_png": "not seen", "era_code": "adopted as ERA, no extra number code"}}
 
 
 def main():

@@ -1,0 +1,120 @@
+{
+ "format": "oneshot-budget/1",
+ "isProvisional": true,
+ "note": "Arithmetic only. The band is the owner's cloud-spend budget, NOT a price of BCRN_File or the app. Rates are reported and unverified; the yen rate is an input (implied 159.2 from the 47,762-yen trial figure). Not advice.",
+ "implied_yen_per_usd": 159.2,
+ "definition": "one task with one shot = per-task fee + one per-shot fee",
+ "examples": [
+  {
+   "band_yen": [
+    100,
+    500
+   ],
+   "one_shot": [
+    {
+     "device": "IQM Garnet (20 qubits)",
+     "usd_per_task": 0.30145,
+     "yen_per_task": 47.99,
+     "tasks_in_lo": 2,
+     "tasks_in_hi": 10,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IQM Emerald (54 qubits)",
+     "usd_per_task": 0.3016,
+     "yen_per_task": 48.01,
+     "tasks_in_lo": 2,
+     "tasks_in_hi": 10,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IonQ Forte",
+     "usd_per_task": 0.38,
+     "yen_per_task": 60.5,
+     "tasks_in_lo": 1,
+     "tasks_in_hi": 8,
+     "one_shot_fits_in_lo": true
+    }
+   ]
+  },
+  {
+   "band_yen": [
+    500,
+    3000
+   ],
+   "one_shot": [
+    {
+     "device": "IQM Garnet (20 qubits)",
+     "usd_per_task": 0.30145,
+     "yen_per_task": 47.99,
+     "tasks_in_lo": 10,
+     "tasks_in_hi": 62,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IQM Emerald (54 qubits)",
+     "usd_per_task": 0.3016,
+     "yen_per_task": 48.01,
+     "tasks_in_lo": 10,
+     "tasks_in_hi": 62,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IonQ Forte",
+     "usd_per_task": 0.38,
+     "yen_per_task": 60.5,
+     "tasks_in_lo": 8,
+     "tasks_in_hi": 49,
+     "one_shot_fits_in_lo": true
+    }
+   ]
+  },
+  {
+   "band_yen": [
+    3000,
+    30000
+   ],
+   "one_shot": [
+    {
+     "device": "IQM Garnet (20 qubits)",
+     "usd_per_task": 0.30145,
+     "yen_per_task": 47.99,
+     "tasks_in_lo": 62,
+     "tasks_in_hi": 625,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IQM Emerald (54 qubits)",
+     "usd_per_task": 0.3016,
+     "yen_per_task": 48.01,
+     "tasks_in_lo": 62,
+     "tasks_in_hi": 624,
+     "one_shot_fits_in_lo": true
+    },
+    {
+     "device": "IonQ Forte",
+     "usd_per_task": 0.38,
+     "yen_per_task": 60.5,
+     "tasks_in_lo": 49,
+     "tasks_in_hi": 495,
+     "one_shot_fits_in_lo": true
+    }
+   ]
+  }
+ ],
+ "per_layer_round": {
+  "meaning": "one one-shot task for each of the five botanical layers (5 tasks)",
+  "tasks": 5,
+  "yen_by_device": {
+   "IQM Garnet (20 qubits)": 239.95,
+   "IQM Emerald (54 qubits)": 240.05,
+   "IonQ Forte": 302.5
+  }
+ },
+ "guards": [
+  "spending limit on the device first (R2)",
+  "the local simulator first (R1)",
+  "the owner submits from the owner's own session; Claude cannot",
+  "a shot duration cannot be set (R6)"
+ ]
+}
