@@ -1,0 +1,50 @@
+{
+ "format": "search-dataset/1",
+ "version": "sample-1",
+ "isProvisional": true,
+ "records": [
+  {
+   "query": "花",
+   "source": "owner-curated",
+   "title": "花(見本)",
+   "url": null,
+   "snippet": "花の検索語の見本。視点を回して見せる表示の題材(見本の文章)。",
+   "retrieved_on": "2027-01-02",
+   "note": "sample text written for the format check; replace with your own curation or API results"
+  },
+  {
+   "query": "蛇",
+   "source": "owner-curated",
+   "title": "蛇(見本)",
+   "url": null,
+   "snippet": "蛇の検索語の見本。視点を回して見せる表示の題材(見本の文章)。",
+   "retrieved_on": "2027-01-02",
+   "note": "sample text written for the format check; replace with your own curation or API results"
+  },
+  {
+   "query": "大人(カードゲーム)",
+   "source": "owner-curated",
+   "title": "大人(カードゲーム)(見本)",
+   "url": null,
+   "snippet": "大人向けのカードゲームの検索語の見本(見本の文章)。",
+   "retrieved_on": "2027-01-02",
+   "note": "sample text written for the format check; replace with your own curation or API results"
+  },
+  {
+   "query": "子供(ボードゲーム)",
+   "source": "owner-curated",
+   "title": "子供(ボードゲーム)(見本)",
+   "url": null,
+   "snippet": "ボードゲームという題材の検索語の見本。18歳以上のアプリの中の題材で、子供の利用者は対象にしない(見本の文章)。",
+   "retrieved_on": "2027-01-02",
+   "note": "sample text written for the format check; replace with your own curation or API results"
+  }
+ ],
+ "manifest": {
+  "sha256_of_records": "ad3f35146271882d55613bd4a577629e5ea5188d2aceed10d70892942d3c12c2",
+  "count": 4,
+  "bytes": 1353,
+  "signature": null,
+  "signature_note": "empty: the holder signs the file with deck/sign_measured_file.py; Claude never signs"
+ }
+}
