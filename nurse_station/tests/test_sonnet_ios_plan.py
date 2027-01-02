@@ -23,7 +23,9 @@ def test_three_decisions_are_left_open_with_nothing_chosen_for_the_owner():
     od = P["open_decisions"]
     assert [d["id"] for d in od] == ["search_engine", "pptx_route", "first_release"] and all(d["chosen"] is None and len(d["options"]) == 3 for d in od)
     assert any("TestFlight" in o for o in od[2]["options"]) and any("sonnet://search/" in o for o in od[0]["options"])
-    assert P["app"]["canonical_source"] == "ple-harness: sonnet-browser/" and P["app"]["frozen_copy"] == "desktop/sonnet" and (NS.parent / "desktop/sonnet/README.md").exists()
+    assert P["app"]["canonical_source"] == "ple-harness: sonnet-browser/" and P["app"]["frozen_copy"] == "desktop/sonnet"
+    if (NS.parent / "desktop").exists():                                   # the NurseStation mirror holds only nurse_station/
+        assert (NS.parent / "desktop/sonnet/README.md").exists()
 
 
 def test_courses_sum_to_38_hours_certify_nothing_and_are_not_national_exam_preparation_and_the_exam_is_the_invented_one():
