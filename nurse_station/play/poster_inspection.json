@@ -1,0 +1,126 @@
+{
+ "format": "poster-inspection/1",
+ "isProvisional": true,
+ "date": "2027-01-03 (JST)",
+ "note": "Words only. No picture is stored or copied. Decisions follow the standing rules below. Where something cannot be checked (colours inverted, faint), the careful choice is taken.",
+ "images": [
+  {
+   "no": 1,
+   "what": "a screenshot of the four card-back designs made from the owner's silhouette (black-and-white pair, a colour pair with side bars, two 3 x 4 tile patterns) shown on light cards with the colours inverted (for example the blue pair appears orange)",
+   "owner_own_design": true,
+   "third_party": false,
+   "sexualised": false,
+   "findings": [
+    "the rotation symmetry still holds when the colours are inverted: the pair and the mirrored tiles are unchanged",
+    "on a light card the silhouette reads well; the fine texture of the head-dress is clearer than on black",
+    "orange is not in the 36-colour palette itself: it is the inversion of the blue (#007dd0 becomes #ff822f)"
+   ],
+   "decision": "use",
+   "decision_ja": "使う",
+   "reuse": "a light variant of the card backs (paper-coloured card, ink silhouettes) is a good second family; not built yet, the owner decides"
+  },
+  {
+   "no": 2,
+   "what": "the fashion photograph seen before (a person seen from behind with a satin hair bow) with the colours inverted to blue, the owner's record-disc emblem and handwritten wordmark laid over it, and an English caption by the photograph's rights holder about a famous person's trademark and permission, cut off at the edge",
+   "owner_own_design": "the emblem and wordmark only",
+   "third_party": true,
+   "sexualised": false,
+   "findings": [
+    "the photograph belongs to someone else, and inverting its colours does not change that",
+    "the caption is the original advertiser's statement of its own permission from a famous person's estate; on the owner's poster it would read as if the owner had that permission",
+    "the owner's emblem (a record disc with radial ticks, a dusty-rose label) and the handwritten wordmark are the owner's own and can be redrawn in code"
+   ],
+   "decision": "do not use the photograph or the caption",
+   "decision_ja": "写真と英文は使わない(エンブレムと文字は、描き直して使う)",
+   "reuse": "the emblem and the wordmark, redrawn (done in the poster draft)"
+  },
+  {
+   "no": 3,
+   "what": "two panels in mint green and pale colours: on the left a door-hanger sign on a door knob with a small fairy figure at its foot; on the right a framed picture of a fairy with wings and a flower crown, colours inverted and washed out",
+   "owner_own_design": "unknown",
+   "third_party": "unknown",
+   "sexualised": "likely: the fairy's body is drawn with little or no clothing as far as can be seen through the inverted colours, and it cannot be checked",
+   "findings": [
+    "the fairy figure cannot be confirmed to be free of sexualised drawing because the colours are inverted and faint; under the standing rule it is not embedded",
+    "the door hanger itself is a lovely idea: a sign that says 'please leave me alone' is a perfect picture for the REST button"
+   ],
+   "decision": "do not use the fairy",
+   "decision_ja": "妖精は使わない(ドアの札の着想だけ)",
+   "reuse": "the door-hanger as an original drawing for the rest panel (no figure on it); not built yet"
+  },
+  {
+   "no": 4,
+   "what": "a dense collage of many semi-transparent layers: a travel-booking screen with English text and fields ('Dates', 'Travelers', 'Ask anything'), a fighting-game style score bar, photographs of a fountain and a street, the mint door-hanger panel, a fairy figure, and a large fantasy illustration of a figure with an ornate top and a blue crown",
+   "owner_own_design": "unknown",
+   "third_party": true,
+   "sexualised": true,
+   "findings": [
+    "parts are screenshots of someone else's app and game interface, and photographs of real places by others",
+    "the large illustration and the fairy figure are drawn in a sexualised way",
+    "as a technique, layered translucent planes are a good picture of a mixed-reality room"
+   ],
+   "decision": "do not use",
+   "decision_ja": "使わない(重ねる表現の着想だけ)",
+   "reuse": "the idea of layered translucent planes as an original drawing of the MR space (done in the poster draft as a cube and stacked frames)"
+  },
+  {
+   "no": 5,
+   "what": "a commercial poster of a hair-care brand's 2025 renewal: a dark charcoal background, four glowing translucent coloured bottles (orange, green, violet, grey) each in a hand-drawn white line frame stacked like blocks, a doodled leaf sprig, handwritten product names along the lines, a brand logo and a product name",
+   "owner_own_design": false,
+   "third_party": true,
+   "sexualised": false,
+   "findings": [
+    "it is a real company's advertisement: the logo, the brand name, the product names and the bottle designs are theirs and are not used",
+    "no affiliation with that company is claimed or implied",
+    "the composition idea (hand-drawn frames holding luminous objects, stacked like blocks, with handwritten labels and a plant sprig on a dark ground) is a general way of drawing and can be done with our own content"
+   ],
+   "decision": "do not copy; take the composition idea only",
+   "decision_ja": "そのままは使わない(構図の着想だけ)",
+   "reuse": "an original poster: five hand-drawn frames holding the owner's silhouettes in palette colours, labelled with the five layers (done as the poster draft)"
+  },
+  {
+   "no": 6,
+   "what": "a top-down photograph, colours inverted, of the same brand's bottles and glassware scattered diagonally with long shadows on a dark table; legible product names on the bottles",
+   "owner_own_design": false,
+   "third_party": true,
+   "sexualised": false,
+   "findings": [
+    "the same company's products and names: not used",
+    "the palette (saturated aqua, orange, magenta and blue on a dark warm grey) and the long diagonal shadows are inspiration only; the 36-colour palette already covers that range"
+   ],
+   "decision": "do not use",
+   "decision_ja": "使わない",
+   "reuse": "none beyond the general idea of glowing colours on a dark ground"
+  }
+ ],
+ "rules": [
+  "no sexualised image is embedded or reused",
+  "no third-party logo, brand, product name or trademark statement is used; no affiliation is claimed",
+  "a third-party photograph stays third-party when its colours are changed",
+  "an idea (a composition, a palette, a technique) may be borrowed; a picture or a text may not",
+  "nothing from the six pictures is stored"
+ ],
+ "summary": {
+  "used": [
+   1
+  ],
+  "idea_only": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "not_used": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "stored": 0,
+  "sexualised_not_embedded": [
+   3,
+   4
+  ]
+ }
+}

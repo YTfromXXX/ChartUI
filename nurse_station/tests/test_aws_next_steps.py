@@ -25,7 +25,8 @@ def test_the_cost_in_the_guide_is_recomputed_from_the_recorded_rates():
     r = PLAN["rates_reported_usd"]
     one = r["per_task_usd"] + 100 * r["per_shot_usd_reported"]["IQM Emerald (54 qubits)"]
     assert round(one, 4) == 0.46 and round(2 * one, 2) == 0.92 and round(one * 159.2) == 73
-    assert "約 0.92 ドル(約 138 円)" in DOC and "0.46 ドル(約 73 円)" in DOC and "0.30 ドル + 100 ショット × 0.0016 ドル" in DOC
+    assert round(2 * one * 159.2) == 146 and round(2 * one * 150) == 138
+    assert "2 依頼で約 0.92 ドル**" in DOC and "**約 146 円**(150 円なら約 138 円)" in DOC and "0.46 ドル(約 73 円)" in DOC and "0.30 ドル + 100 ショット × 0.0016 ドル" in DOC
     sc = [s for s in TWO["scenarios"] if s["device"].startswith("IQM Emerald") and s["shots_per_task"] == 100][0]
     assert sc["usd"] == 0.92 and sc["yen_at_assumed_rate"] == 138                                                          # the same 0.92 USD / 138 yen as in the earlier plan (at 150 yen per USD)
 

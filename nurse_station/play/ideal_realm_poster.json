@@ -1,0 +1,105 @@
+{
+ "format": "ideal-realm-poster/1",
+ "isProvisional": true,
+ "size": [
+  1200,
+  1600
+ ],
+ "ratio": "3:4",
+ "note": "An original poster DRAFT in code. Fiction and an imagined future: nothing reads anyone's brain today and the app has no such sensor. No person is drawn; no picture, logo, name or text of anyone else is used.",
+ "title": "SonnetBrowser / AIたちの 理想郷 / BMIと MRの 未来(想像)",
+ "layers": [
+  {
+   "english": "FLOWER",
+   "kanji": "花",
+   "palette_index": 8,
+   "colour": "#e36a89"
+  },
+  {
+   "english": "HAIR",
+   "kanji": "髪",
+   "palette_index": 12,
+   "colour": "#60c1e4"
+  },
+  {
+   "english": "SNAKE",
+   "kanji": "蛇",
+   "palette_index": 27,
+   "colour": "#00ceaf"
+  },
+  {
+   "english": "TREE",
+   "kanji": "木",
+   "palette_index": 30,
+   "colour": "#f6ca5c"
+  },
+  {
+   "english": "ERA",
+   "kanji": "時代",
+   "palette_index": 24,
+   "colour": "#3773fe"
+  }
+ ],
+ "frames": [
+  {
+   "layer": "FLOWER",
+   "x": 150,
+   "y": 1020,
+   "w": 280,
+   "h": 340,
+   "tilt_degrees": -2.0
+  },
+  {
+   "layer": "HAIR",
+   "x": 460,
+   "y": 1020,
+   "w": 280,
+   "h": 340,
+   "tilt_degrees": 1.2
+  },
+  {
+   "layer": "SNAKE",
+   "x": 770,
+   "y": 1020,
+   "w": 280,
+   "h": 340,
+   "tilt_degrees": -1.5
+  },
+  {
+   "layer": "TREE",
+   "x": 300,
+   "y": 660,
+   "w": 280,
+   "h": 330,
+   "tilt_degrees": 1.6
+  },
+  {
+   "layer": "ERA",
+   "x": 620,
+   "y": 660,
+   "w": 280,
+   "h": 330,
+   "tilt_degrees": -1.8
+  }
+ ],
+ "cube": {
+  "label": "MR",
+  "centre": [
+   600,
+   470
+  ],
+  "size": 120
+ },
+ "owner_material": [
+  "the silhouette outline and the 36-colour palette",
+  "the record-disc emblem and the handwritten wordmark (redrawn)"
+ ],
+ "borrowed_idea_only": "hand-drawn frames holding luminous shapes, stacked like blocks, with handwritten labels and a plant sprig on a dark ground (a general way of drawing)",
+ "not_used": [
+  "any company's logo, brand or product name",
+  "any photograph",
+  "any person or fairy figure",
+  "the caption about a famous person's estate"
+ ],
+ "seed": 20270103
+}

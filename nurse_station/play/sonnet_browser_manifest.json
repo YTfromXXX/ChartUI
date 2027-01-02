@@ -300,8 +300,48 @@
   },
   {
    "path": "docs/aws_next_steps.md",
-   "sha256": "28591f2b863b8036da0e6204e6ccc50bf1c776fe59ccf5709f7e7f3bccfdfe6c",
-   "bytes": 3333
+   "sha256": "af1190387b0c66177c57018420bff79366f684af2e231e8e7c25ef299b997a11",
+   "bytes": 3440
+  },
+  {
+   "path": "docs/aws_run_day.md",
+   "sha256": "1edfb897a4211e5501339ab1b7e069d133d19a1722385371c8b17d8c6a819511",
+   "bytes": 2923
+  },
+  {
+   "path": "play/aws_run_schedule.json",
+   "sha256": "2a3f7f0bd6c7b2c5e5218830c8150e410b3a981b5b75bf8ea89d846516722f61",
+   "bytes": 5871
+  },
+  {
+   "path": "play/aws_run_schedule.ics",
+   "sha256": "45877a9ad2e105cd20be2e98428e528685bafcc150d01c75858ab818eb8c4484",
+   "bytes": 4105
+  },
+  {
+   "path": "docs/poster_inspection.md",
+   "sha256": "0db10bff1332a86d253d5e6eb2975907c1943a07b5d975224039edce0a8dc08a",
+   "bytes": 5370
+  },
+  {
+   "path": "play/poster_inspection.json",
+   "sha256": "09402c8ac697f005fab8f97fb2bac1e4c000816d8a296bef263be5a8e9e7cb3d",
+   "bytes": 6829
+  },
+  {
+   "path": "docs/ideal_realm_notes.md",
+   "sha256": "f063fd2d4e18a2da3ea5c30da1d6caebd0edb1d1a2d1514dbbf5e62a2d997622",
+   "bytes": 3565
+  },
+  {
+   "path": "play/ideal_realm_poster.svg",
+   "sha256": "c6efe07e989e6b4a65292bec825d0d9485ee87a0edcae35b797a2dfec751330f",
+   "bytes": 24752
+  },
+  {
+   "path": "play/ideal_realm_poster.json",
+   "sha256": "544236bfdd042f3f5460210c01aa8520dd302058c14f33b4b7d5f3699f9c44d6",
+   "bytes": 2044
   },
   {
    "path": "deck/braket_runner_template.py",
@@ -430,8 +470,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "4d761c84ebdbbac3f5558d54a178a4416cb2568c70c4bd2d8c10ee277bd524e2",
-   "bytes": 65091
+   "sha256": "4112f2c5c690811cfb0fa17a033d9f4b54333977eec4c0bbd2a8a419a6c2d9dd",
+   "bytes": 69719
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -514,7 +554,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "33f7035cd6c842a139d52b812a189966b8ef932cb22ded33d48b014a401d7285",
+ "manifest_digest_sha256": "ad2ab733c6ee0d7e4c6802d1012ca05d77056e6e708d1b9261175760328a132d",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

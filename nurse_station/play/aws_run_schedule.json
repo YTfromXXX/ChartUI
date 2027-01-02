@@ -1,0 +1,156 @@
+{
+ "format": "aws-run-schedule/1",
+ "isProvisional": true,
+ "note": "Times only. The owner runs everything: Claude cannot connect to AWS and runs nothing. Queue waits and a device's availability cannot be promised (check the Braket console). No payment reminder, no pressure: stopping is always allowed.",
+ "timezone": "Asia/Tokyo (JST = UTC+9, no daylight saving)",
+ "day": "2027-01-03",
+ "weekday": "Sunday",
+ "from_as_told": "17:00 today",
+ "deadline_as_told": "by midnight tomorrow night (told on 2 January)",
+ "deadline_jst": "2027-01-04T00:00:00+09:00",
+ "deadline_utc": "2027-01-03T15:00:00+00:00",
+ "first_shot_jst": "2027-01-03T17:00:00+09:00",
+ "first_shot_utc": "2027-01-03T08:00:00+00:00",
+ "blocks": [
+  {
+   "id": "prep",
+   "kind": "prepare",
+   "title": "準備(まだなら)",
+   "what": "AWS アカウントとルートの多要素認証。予算の警告(例 3,000 円)。Braket の装置ごとの支出の上限。pip install amazon-braket-sdk、aws sso login。",
+   "start_jst": "2027-01-03T15:30:00+09:00",
+   "end_jst": "2027-01-03T16:30:00+09:00",
+   "start_utc": "2027-01-03T06:30:00+00:00",
+   "end_utc": "2027-01-03T07:30:00+00:00",
+   "minutes": 60
+  },
+  {
+   "id": "check",
+   "kind": "prepare",
+   "title": "最終確認",
+   "what": "Braket の画面で、IQM Emerald の ARN、今の料金、地域、利用できる時間帯を確認。mkdir -p ~/bcrn_out。シミュレーターで 1 回(--tag sim)。",
+   "start_jst": "2027-01-03T16:30:00+09:00",
+   "end_jst": "2027-01-03T17:00:00+09:00",
+   "start_utc": "2027-01-03T07:30:00+00:00",
+   "end_utc": "2027-01-03T08:00:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "run1",
+   "kind": "run",
+   "title": "実機 1 回目(花)",
+   "what": "--card 1 --tag flower。見積もりが --max-usd 1 を超えるなら、何も送らずに止まる。",
+   "start_jst": "2027-01-03T17:00:00+09:00",
+   "end_jst": "2027-01-03T17:15:00+09:00",
+   "start_utc": "2027-01-03T08:00:00+00:00",
+   "end_utc": "2027-01-03T08:15:00+00:00",
+   "minutes": 15
+  },
+  {
+   "id": "run2",
+   "kind": "run",
+   "title": "実機 2 回目(蛇)",
+   "what": "--card 1 --tag snake。1 回目の結果は上書きされない(同じ名前は断られる)。",
+   "start_jst": "2027-01-03T17:15:00+09:00",
+   "end_jst": "2027-01-03T17:30:00+09:00",
+   "start_utc": "2027-01-03T08:15:00+00:00",
+   "end_utc": "2027-01-03T08:30:00+00:00",
+   "minutes": 15
+  },
+  {
+   "id": "sign",
+   "kind": "finish",
+   "title": "結果の確認と署名",
+   "what": "counts の合計が 100、duration_seconds を見る。署名するのは、あなた(Claude は署名しない)。",
+   "start_jst": "2027-01-03T17:30:00+09:00",
+   "end_jst": "2027-01-03T18:00:00+09:00",
+   "start_utc": "2027-01-03T08:30:00+00:00",
+   "end_utc": "2027-01-03T09:00:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "report",
+   "kind": "finish",
+   "title": "結果を私に見せる",
+   "what": "counts と所要時間(数字)と、署名の文書の名前だけを見せてください。鍵と口座の情報は、見せない。記録は、私が行う。",
+   "start_jst": "2027-01-03T18:00:00+09:00",
+   "end_jst": "2027-01-03T18:30:00+09:00",
+   "start_utc": "2027-01-03T09:00:00+00:00",
+   "end_utc": "2027-01-03T09:30:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "fallback1",
+   "kind": "fallback",
+   "title": "予備の枠 1",
+   "what": "17 時に装置が使えなかった、または待ちが長かった場合の、やり直し。",
+   "start_jst": "2027-01-03T19:00:00+09:00",
+   "end_jst": "2027-01-03T19:30:00+09:00",
+   "start_utc": "2027-01-03T10:00:00+00:00",
+   "end_utc": "2027-01-03T10:30:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "fallback2",
+   "kind": "fallback",
+   "title": "予備の枠 2",
+   "what": "同上。",
+   "start_jst": "2027-01-03T21:00:00+09:00",
+   "end_jst": "2027-01-03T21:30:00+09:00",
+   "start_utc": "2027-01-03T12:00:00+00:00",
+   "end_utc": "2027-01-03T12:30:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "fallback3",
+   "kind": "fallback",
+   "title": "予備の枠 3(最後)",
+   "what": "同上。ここまでに送らなければ、今日は終わりにする。",
+   "start_jst": "2027-01-03T23:00:00+09:00",
+   "end_jst": "2027-01-03T23:30:00+09:00",
+   "start_utc": "2027-01-03T14:00:00+00:00",
+   "end_utc": "2027-01-03T14:30:00+00:00",
+   "minutes": 30
+  },
+  {
+   "id": "stop",
+   "kind": "stop",
+   "title": "今日の終了(余裕 30 分)",
+   "what": "24:00 が期限。送っていない依頼があれば、日をあらためる。急がない。",
+   "start_jst": "2027-01-03T23:30:00+09:00",
+   "end_jst": "2027-01-04T00:00:00+09:00",
+   "start_utc": "2027-01-03T14:30:00+00:00",
+   "end_utc": "2027-01-03T15:00:00+00:00",
+   "minutes": 30
+  }
+ ],
+ "buffer_before_deadline_minutes": 30,
+ "cost": {
+  "two_tasks_usd": 0.92,
+  "two_tasks_yen_at_159_2": 146,
+  "per_task_usd": 0.46,
+  "max_usd_per_task": 1,
+  "source": "docs/aws_next_steps.md; reported rates, unverified"
+ },
+ "commands_in": "docs/aws_next_steps.md",
+ "reminders_to_owner": {
+  "how": "two one-shot scheduled tasks that each start a NEW conversation and send a push notification (not e-mail); the notification only shows on devices that allow notifications from the Claude app; those conversations do not know this one and do nothing else (no repository change, no AWS)",
+  "bring_numbers_back_to": "the original conversation",
+  "at": [
+   {
+    "at_jst": "2027-01-03T16:30:00+09:00",
+    "why": "before the first shot: check the preparation"
+   },
+   {
+    "at_jst": "2027-01-03T18:00:00+09:00",
+    "why": "after the shots: bring the counts and the times back"
+   }
+  ],
+  "also": "the calendar file has a 10-minute alarm on every block"
+ },
+ "not_promised": [
+  "a device being available at 17:00",
+  "a queue time",
+  "a shot duration of 0.03 s (it cannot be set)",
+  "prices (reported, unverified)"
+ ]
+}
