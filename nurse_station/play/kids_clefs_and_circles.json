@@ -1,0 +1,215 @@
+{
+ "format": "kids-clefs-and-circles/1",
+ "isProvisional": true,
+ "note": "A family learning page, separate from the 18+ app. Original text; no picture of the owner is stored: the figure is redrawn from numbers computed here. No network, no storage, no timers, no data collected. Not medical, legal or financial advice.",
+ "solfege": [
+  {
+   "do_re_mi": "ド",
+   "japanese_letter": "ハ",
+   "english_letter": "C"
+  },
+  {
+   "do_re_mi": "レ",
+   "japanese_letter": "ニ",
+   "english_letter": "D"
+  },
+  {
+   "do_re_mi": "ミ",
+   "japanese_letter": "ホ",
+   "english_letter": "E"
+  },
+  {
+   "do_re_mi": "ファ",
+   "japanese_letter": "ヘ",
+   "english_letter": "F"
+  },
+  {
+   "do_re_mi": "ソ",
+   "japanese_letter": "ト",
+   "english_letter": "G"
+  },
+  {
+   "do_re_mi": "ラ",
+   "japanese_letter": "イ",
+   "english_letter": "A"
+  },
+  {
+   "do_re_mi": "シ",
+   "japanese_letter": "ロ",
+   "english_letter": "B"
+  }
+ ],
+ "clefs": [
+  {
+   "clef": "treble",
+   "ja": "ト音きごう",
+   "lines": [
+    "E4",
+    "G4",
+    "B4",
+    "D5",
+    "F5"
+   ],
+   "spaces": [
+    "F4",
+    "A4",
+    "C5",
+    "E5"
+   ],
+   "middle_c_position": -2,
+   "middle_c_where": "ごせんの した、かせん1ほんめ"
+  },
+  {
+   "clef": "bass",
+   "ja": "へ音きごう",
+   "lines": [
+    "G2",
+    "B2",
+    "D3",
+    "F3",
+    "A3"
+   ],
+   "spaces": [
+    "A2",
+    "C3",
+    "E3",
+    "G3"
+   ],
+   "middle_c_position": 10,
+   "middle_c_where": "ごせんの うえ、かせん1ほんめ"
+  },
+  {
+   "clef": "alto",
+   "ja": "アルトきごう",
+   "lines": [
+    "F3",
+    "A3",
+    "C4",
+    "E4",
+    "G4"
+   ],
+   "spaces": [
+    "G3",
+    "B3",
+    "D4",
+    "F4"
+   ],
+   "middle_c_position": 4,
+   "middle_c_where": "だい3せん"
+  },
+  {
+   "clef": "tenor",
+   "ja": "テノールきごう",
+   "lines": [
+    "D3",
+    "F3",
+    "A3",
+    "C4",
+    "E4"
+   ],
+   "spaces": [
+    "E3",
+    "G3",
+    "B3",
+    "D4"
+   ],
+   "middle_c_position": 6,
+   "middle_c_where": "だい4せん"
+  }
+ ],
+ "same_note_four_places": {
+  "note": "C4 (middle C)",
+  "positions": {
+   "treble": -2,
+   "bass": 10,
+   "alto": 4,
+   "tenor": 6
+  },
+  "point": "the clef changes where the note is WRITTEN, not how it sounds"
+ },
+ "shifts_in_steps": {
+  "alto_vs_treble": -6,
+  "alto_vs_bass": 6,
+  "tenor_vs_treble": -8,
+  "tenor_vs_bass": 4
+ },
+ "alto_clef_is": {
+  "what": "a C clef: the letter C, decorated over the centuries; its middle points at the line where middle C is written",
+  "not_a_number": true,
+  "not_egyptian_writing": true,
+  "looks_like": "a number 3 or a letter B or K, by chance"
+ },
+ "old_numbers_separate_facts": {
+  "brahmi": "ancient Indian numerals; said to be ancestors of our digits 1 to 9; a different thing from clefs",
+  "egyptian": "Egyptian hieroglyph numerals (a stroke for 1, a heel-bone shape for 10, a coil of rope for 100, a lotus for 1000); a different thing from clefs",
+  "relation_to_clefs": "none: they only look a little alike"
+ },
+ "tenor_note": "the tenor clef of this page is a C clef on line 4; it is not the treble clef with a small 8 that tenor singers' parts use",
+ "ledger_line": {
+  "what": "a short line that goes through a note outside the five lines (like the line that cuts the big circle in the picture)",
+  "example": "middle C in the treble clef sits on one ledger line below the staff"
+ },
+ "geometry": {
+  "R": 1.0,
+  "r": 0.4935594771,
+  "d": 0.1134946954,
+  "O": [
+   0.0,
+   0.0
+  ],
+  "I": [
+   -0.0804880867,
+   -0.0800169593
+  ],
+  "A": [
+   -0.1736481777,
+   0.984807753
+  ],
+  "B": [
+   -0.8191520443,
+   -0.5735764364
+  ],
+  "C": [
+   0.8191520443,
+   -0.5735764364
+  ],
+  "P": [
+   0.7091792832,
+   0.7050281869
+  ],
+  "Q": [
+   -0.7091792832,
+   -0.7050281869
+  ],
+  "d_squared": 0.0128810459,
+  "R2_minus_2Rr": 0.0128810459
+ },
+ "euler": {
+  "statement": "d^2 = R^2 - 2 R r (d = distance between the two centres, R and r the radii)",
+  "checked_numbers": {
+   "d_squared": 0.0128810459,
+   "R2_minus_2Rr": 0.0128810459
+  },
+  "for_whom": "for an older reader, with a grown-up; children only need 'two circles, two centres, one straight line'"
+ },
+ "questions": [
+  {
+   "ask": "alto",
+   "answer_position": 4
+  },
+  {
+   "ask": "tenor",
+   "answer_position": 6
+  },
+  {
+   "ask": "treble",
+   "answer_position": -2
+  }
+ ],
+ "rules": [
+  "short words and short sentences",
+  "no timer, no score against anyone, no streak: answers can always be shown and a rest is always offered",
+  "no photo, no name and no detail of any child is written anywhere",
+  "a separate page, not part of the 18+ app"
+ ]
+}

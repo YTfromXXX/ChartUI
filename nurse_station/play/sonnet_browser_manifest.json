@@ -229,6 +229,16 @@
    "bytes": 15156
   },
   {
+   "path": "play/kids_clefs_and_circles.json",
+   "sha256": "ad9ab4c149e041920a69db2ff86018b1ab66623dc5caf65069a30b886ec1414c",
+   "bytes": 4581
+  },
+  {
+   "path": "play/kids_clefs_and_circles.html",
+   "sha256": "22ee3274751e2b4482e2a60b8cbf44e9642cadbed4f2921676821480702b7dac",
+   "bytes": 13444
+  },
+  {
    "path": "ios/FairyLessons/Package.swift",
    "sha256": "210dafbe45f8d51502f48edd39c51260b692f9ffd1910062eff963976941c518",
    "bytes": 504
@@ -245,8 +255,8 @@
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "a9b109047dab7357b9426bf56ab0314a31231bee5daf95630171af92ef3af7a7",
-   "bytes": 13052
+   "sha256": "af3466eeba49ef1e17ecdd16a5eb090857d89f21cd90bea64ac095882af5aebe",
+   "bytes": 13305
   },
   {
    "path": "play/layer_council.json",
@@ -315,8 +325,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "a7a0a28b6e623b5daac2beff08d3ebf1ecffd88525ade9b405af277a36d794d1",
-   "bytes": 49185
+   "sha256": "22e7574c4d90bbc01e143e52cfafe26b95ef25c8dc724285a141b1d717dd81f2",
+   "bytes": 51133
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -399,7 +409,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "19227c58d6cadab707a436abc61ad7c3f9bd0e23507f232e4c6be2cec0ea6fd7",
+ "manifest_digest_sha256": "19fc216cb515a7b5153fb700772f4d6f052d6c99ffbe9c17c7fe75027c0308da",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
