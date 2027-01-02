@@ -1510,6 +1510,21 @@ export const STAGE = {
    "text": "No source found for the history of headstones, or for round Roman mausolea specifically, or for sect-by-sect d…(reported)",
    "status": "unchecked",
    "need": "opened source"
+  },
+  "c_ref_profile": {
+   "text": "A pasted summary says Takahiro Uemura founded and led the Tokyo (Shibuya / Omotesando) hair salon DADA CuBiC a…(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_ref_career": {
+   "text": "The same summary says he worked as an art director with Vidal Sassoon in the UK, came back in 1997 and opened …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
+  },
+  "c_ref_academy": {
+   "text": "The same summary says he opened DADA DESIGN ACADEMY in 2004, spread his design ideas by hair shows, seminars, …(reported)",
+   "status": "unchecked",
+   "need": "opened source"
   }
  },
  "music": {

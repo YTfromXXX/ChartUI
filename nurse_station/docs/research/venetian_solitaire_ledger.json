@@ -1386,6 +1386,46 @@
    "kind": "secondary",
    "opened": false,
    "note": "listed by search; not opened. Only the search summary was seen."
+  },
+  {
+   "id": "S174",
+   "title": "DADA CuBiC (salon site), as listed in the pasted summary",
+   "url": "https://www.dadacubic.co.jp/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed in a summary the owner pasted (machine-made, with links); not opened"
+  },
+  {
+   "id": "S175",
+   "title": "QJ Navi: special on a career plan (stylist profile), as listed in the pasted summary",
+   "url": "https://www.qjnavi.jp/special/life_careerplan/uemuratakahiro/",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed in a summary the owner pasted (machine-made, with links); not opened"
+  },
+  {
+   "id": "S176",
+   "title": "WWD Japan article 184067, as listed in the pasted summary",
+   "url": "https://www.wwdjapan.com/articles/184067",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed in a summary the owner pasted (machine-made, with links); not opened"
+  },
+  {
+   "id": "S177",
+   "title": "Relax Job: article 136914, as listed in the pasted summary",
+   "url": "https://relax-job.com/more/136914",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed in a summary the owner pasted (machine-made, with links); not opened"
+  },
+  {
+   "id": "S178",
+   "title": "Ameba blog entry about the memorial events, as listed in the pasted summary",
+   "url": "https://ameblo.jp/forest-hair-0424/entry-11718511073.html",
+   "kind": "secondary",
+   "opened": false,
+   "note": "listed in a summary the owner pasted (machine-made, with links); not opened"
   }
  ],
  "claims": [
@@ -2557,6 +2597,43 @@
     "S172"
    ],
    "caveat": "one round of searching, not a proof of absence"
+  },
+  {
+   "id": "C99",
+   "scope": "GENERAL",
+   "stageClaim": "c_ref_profile",
+   "text": "A pasted summary says Takahiro Uemura founded and led the Tokyo (Shibuya / Omotesando) hair salon DADA CuBiC and died on 1 December 2013, aged 44.",
+   "status": "reported",
+   "sources": [
+    "S174",
+    "S175",
+    "S176"
+   ],
+   "caveat": "a pasted machine-made summary with links; the pages were not opened; he is NOT an instructor of this project's invented courses and nothing here says he took part in them"
+  },
+  {
+   "id": "C100",
+   "scope": "GENERAL",
+   "stageClaim": "c_ref_career",
+   "text": "The same summary says he worked as an art director with Vidal Sassoon in the UK, came back in 1997 and opened the salon, won the JHA grand prix in 2002 and 2003 and an Aoyama arts festival prize in 2009.",
+   "status": "reported",
+   "sources": [
+    "S176",
+    "S177"
+   ],
+   "caveat": "a pasted machine-made summary with links; the pages were not opened; he is NOT an instructor of this project's invented courses and nothing here says he took part in them"
+  },
+  {
+   "id": "C101",
+   "scope": "GENERAL",
+   "stageClaim": "c_ref_academy",
+   "text": "The same summary says he opened DADA DESIGN ACADEMY in 2004, spread his design ideas by hair shows, seminars, books and DVDs, and that memorial and succession events (switch!, switch!2) were held.",
+   "status": "reported",
+   "sources": [
+    "S176",
+    "S178"
+   ],
+   "caveat": "a pasted machine-made summary with links; the pages were not opened; he is NOT an instructor of this project's invented courses and nothing here says he took part in them"
   }
  ],
  "answerSoFar": "Reported but unopened: Venetian cards (1441), Titian's workshop assistants, solitaire's late-18th-century date, Klimt's 1905 Wittgenstein portrait, Cranach's 1521 anti-papal pamphlet, Sylvius against Vesalius, Veronese before the Holy Office. Gaps: solitaire-Venice link; Titian as a polemicist; Ludwig Wittgenstein in Klimt's workshop. Nothing is verified. Added 2027-01-01: Klimt's Faculty paintings and the University of Vienna; the Nazi-era Klimt seizures (after his death); the Basquiat-Warhol collaboration. Still nothing is verified. Added 2027-01-01 (later): Hanaoka Seishu (1804 anesthesia, the family story as reported and dramatized, Kyoto training), Giovanni Bellini. Still nothing is verified. Added (later): tarot's 15th-century origin as a game (reported); the Hanged Man's early name is a recorded gap. Added (later): St Mark's relics and the Coptic tradition, Aaron's rod, Seneca's astra line and Letter 1, Virgil's line (owner-pasted only), Pacioli, and Mark's features (unresearched). Added (later): the Era of Diocletian; a gap for the owner's blue-skinned portrait; the Kingdom of Judah; the horses of St Mark; Constantinople and Istanbul (unresearched). Added (later): the owner's blue-toned papal portrait candidate (unidentified, colour possibly processed); C30 stays a gap. Added (later): the staff notation and the Guidonian hand, gongche, Hamparsum notation, the Canon of Medicine, the Huangdi Neijing (all reported, unopened, described only as ways of drawing the body or writing sound). Added 2027-01-01 (later still): the edict of 303; Alexandria in 297-298; a gap for any Diocletian destruction of the Library; Split; the Imperial Library fire of 475; the Nika fire; Constantinople's dates now reported; Pamuk's novel as mood; Padua's curriculum and the circulation; Deleuze and Guattari with the Sokal-Bricmont caveat; the Asclepius rod. Added (later still): al-Qarawiyyin, the Byblos alphabet, the Umayyad Mosque, the erhu, the nine Muses, the grotesque; an erhu playing gongche is the story's invention. Added (later still): the owner's four viewing titles (The Big Short, Funny Games U.S., Boogie Nights, and the novel Neuromancer) as titles and content notes only."

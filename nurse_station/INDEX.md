@@ -29,6 +29,7 @@
 - `play/purple_unity_spec.json` と `docs/purple_unity_spec.md`: 背中モニターの Unity 用の描画仕様(仕様のみ、数字は仮)。基準の関数と検査は `deck/purple_unity.py`
 - `play/gem_purple_profile.json`: gemPurple(紫)の架空のプロフィールと、好きな映画・漫画(題名だけ)。検査は `deck/purple_profile.py`
 - `play/red_istanbul_drama.json`: 戯曲「木々の揺れる丘」(創作、四幕)。検査は `deck/drama.py`
+- `play/instructor_profiles.json` と `play/profile_shop_ui.html`: 講師プロフィール(架空の6人)と、ショップ風のフロント UI(実在の方の紹介文は形式の参考だけ)。生成と検査は `deck/profile_ui.py`
 - `play/sonnet_ios_plan.json`: Sonnet Browser の iOS アプリの設計(設計のみ。講座、役割と2段階の確認、配布の条件)。検査は `deck/sonnet_ios_plan.py`
 - `play/card_ballots.json`: メモリーカード S1 と C1 の、項目3つの投票用紙(検査 `deck/card_ballots.py`)
 - `play/wig_exam.json`、`docs/wig_exam.md`: 紅の Updoll 美容師テスト(架空のシミュレーション。12位の計算つき)。計算と検査は `deck/wig_exam.py`

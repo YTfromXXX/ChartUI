@@ -1,0 +1,215 @@
+{
+ "format": "instructor-profiles/1",
+ "isProvisional": true,
+ "title": "講師プロフィールの一覧と、ショップ風のフロントの設計(デモ)",
+ "note": "A FICTIONAL demo for the invented MENTE learning courses: a list of six invented instructors and a front-end prototype. The courses are not a qualification. The owner's pasted profile of a real, deceased stylist is kept as a reference only: it gives the SHAPE of a profile (career, prizes, teaching, style), he is not an instructor here, there is no endorsement and nothing says he took part in these courses; his facts are reported and unverified. The photographer's shop page the owner named could not be opened in this session, so nothing of it is reproduced: the design uses general principles only. There is no photo and no external reference; the pictures are abstract and code-drawn. It is calm: no pressure, no timer.",
+ "instructors": [
+  {
+   "id": "i1",
+   "name": "久世 凪",
+   "reading": "くぜ なぎ",
+   "role": "カット基礎",
+   "career": "小さな街のサロンで、十年、基礎だけを教えてきた",
+   "teaches": [
+    "輪郭の見方",
+    "長さの段",
+    "道具の持ち方"
+   ],
+   "style": "短い線で、動きを先に見る",
+   "hue": 268
+  },
+  {
+   "id": "i2",
+   "name": "白波 澄",
+   "reading": "しらなみ すみ",
+   "role": "カラー",
+   "career": "色の名前を、声に出して選ぶ授業をひらく",
+   "teaches": [
+    "色の調和",
+    "明るさの差",
+    "肌との相性"
+   ],
+   "style": "三色までで、まとめる",
+   "hue": 352
+  },
+  {
+   "id": "i3",
+   "name": "朝霧 一葉",
+   "reading": "あさぎり ひとは",
+   "role": "ウィッグの制作(AI)",
+   "career": "画面の中のウィッグを、型から作る",
+   "teaches": [
+    "型紙の読み方",
+    "毛流れ",
+    "仕上げの確かめ"
+   ],
+   "style": "確かめてから、置く",
+   "hue": 150
+  },
+  {
+   "id": "i4",
+   "name": "早瀬 鈴",
+   "reading": "はやせ りん",
+   "role": "デザイン論",
+   "career": "余白と整列を、机の上の札で教える",
+   "teaches": [
+    "余白",
+    "整列",
+    "階層"
+   ],
+   "style": "いちばん大事なものを、いちばん大きく",
+   "hue": 215
+  },
+  {
+   "id": "i5",
+   "name": "月岡 透",
+   "reading": "つきおか とおる",
+   "role": "サロンワーク",
+   "career": "受付から仕上げまでの、一日の流れを見せる",
+   "teaches": [
+    "声かけ",
+    "段取り",
+    "片づけ"
+   ],
+   "style": "ゆっくり、点滅のない動きで",
+   "hue": 40
+  },
+  {
+   "id": "i6",
+   "name": "柊 あおい",
+   "reading": "ひいらぎ あおい",
+   "role": "アシスタント指導",
+   "career": "初めての一日を、いっしょに過ごす",
+   "teaches": [
+    "道具の名前",
+    "記録のつけ方",
+    "休み方"
+   ],
+   "style": "休んでもいい、と最初に言う",
+   "hue": 190
+  }
+ ],
+ "hours": {
+  "stylist_test_course": 20,
+  "salon_assistant_design": 18
+ },
+ "profile_format": [
+  "担当",
+  "経歴(架空)",
+  "教えること",
+  "持ち味"
+ ],
+ "references": [
+  {
+   "id": "ref1",
+   "name": "植村隆博(故人)",
+   "kind": "real, deceased, reference only",
+   "is_instructor": false,
+   "endorses": false,
+   "claims": [
+    "C99",
+    "C100",
+    "C101"
+   ],
+   "used_for": "紹介文の形式(経歴、受賞、教育、持ち味)の参考",
+   "relation_to_this_project": "この講座には、関わっていない。名前も、講師の欄にも画面にも出さない",
+   "respect_note": "亡くなった実在の方です。事実は出典つきの報告で、確かめていません。敬意をもって、短く扱います"
+  }
+ ],
+ "reference_site": {
+  "url": "https://www.shashasha.co/jp/artist/mika-ninagawa",
+  "opened": false,
+  "reason": "the host could not be opened in this session (not in the allowed network list)",
+  "reproduced": false,
+  "assets_used": false,
+  "note": "公開ページの配置は、確認できていない。一般的な原則だけを、自分の言葉で使った"
+ },
+ "tokens": {
+  "paper": "#f7f4ef",
+  "card": "#ffffff",
+  "ink": "#1f1b2e",
+  "muted": "#514a68",
+  "accent": "#4b2f96",
+  "red": "#9c2f24",
+  "line": "#d8d2e6"
+ },
+ "contrast": [
+  {
+   "fg": "ink",
+   "bg": "paper",
+   "ratio": 15.26
+  },
+  {
+   "fg": "muted",
+   "bg": "paper",
+   "ratio": 7.57
+  },
+  {
+   "fg": "accent",
+   "bg": "paper",
+   "ratio": 8.92
+  },
+  {
+   "fg": "red",
+   "bg": "paper",
+   "ratio": 6.73
+  },
+  {
+   "fg": "ink",
+   "bg": "card",
+   "ratio": 16.74
+  },
+  {
+   "fg": "muted",
+   "bg": "card",
+   "ratio": 8.3
+  },
+  {
+   "fg": "accent",
+   "bg": "card",
+   "ratio": 9.78
+  },
+  {
+   "fg": "paper",
+   "bg": "accent",
+   "ratio": 8.92
+  }
+ ],
+ "ui": {
+  "page_title": "講師とお店(デモ)",
+  "brand": "Sonnet Browser",
+  "hero_title": "ゆっくり見て、ゆっくり学ぶ",
+  "hero_text": "講師の紹介と、お花の店の入口です。急がず、休みながら、見てください。",
+  "reference_text": "実在の方の紹介文は、形式の参考としてだけ使い、講師には含めていません。事実の記録は、台帳(報告・未確認)にあります。",
+  "footer": "これはデモです。講師は架空の人物で、偶然の一致があっても実在の人物ではありません。講座は資格や認定ではありません。"
+ },
+ "principles": [
+  "大きな余白: 内容のまわりに、広い余白をとる",
+  "大きな画像と短い文: 絵を主役に、文字は短く",
+  "控えめな文字: 大きさと太さの段を少なく(48/28/18/16/14)",
+  "3色まで: 地、墨、藤色を基本に、赤は小さく",
+  "12列の格子ではなく、自動で並ぶ格子: 幅に合わせて列が変わる",
+  "静かな動き: 0.4秒のゆっくりした上がり、点滅なし、動きを減らす設定では止める",
+  "読みやすさ: 文字の明暗の差を4.5以上にする",
+  "出口をいつも見せる: 「一覧にもどる」と休む案内"
+ ],
+ "components": [
+  "ヘッダー(名前と3つの案内)",
+  "ヒーロー(大きな見出しと短い文)",
+  "講師の札の格子(抽象の絵、名前、担当)",
+  "講師の紹介(アンカーで開く、4項目)",
+  "形式の参考の欄",
+  "お花の店への任意の入口"
+ ],
+ "preview": "play/profile_shop_ui.html(ブラウザで開ける1ファイル。生成は deck/profile_ui.py)",
+ "guards": [
+  "a demo: invented instructors only",
+  "the real reference is not an instructor, is not shown in the page and is not endorsed",
+  "no photo, external reference, form or script",
+  "pictures are abstract and code-drawn",
+  "text contrast at least 4.5",
+  "slow, flash-free motion that stops under reduced motion",
+  "the courses certify nothing",
+  "no pressure, timer or payment reminder"
+ ]
+}
