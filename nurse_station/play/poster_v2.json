@@ -1,0 +1,62 @@
+{
+ "format": "poster-v2/1",
+ "isProvisional": true,
+ "title": "ポスター第2案(素材の特徴を言葉で読み取って、コードで描き直し)",
+ "note": "A FICTIONAL, provisional plan. The poster is code-drawn and original. The four material pictures the owner sent (a patterned metal case photo, a third-party flavour wheel with a trademark and watermark, two collages) are not stored and not copied; only features were read in words. No third-party name or mark is used, and there is no pressure, timer or payment reminder.",
+ "features_read_in_words": [
+  {
+   "material": 1,
+   "read_as": "細密で色数の多い柄(甲虫と葉のような)は、細かい点の反復として、円の並びで表した",
+   "stored": false,
+   "copied": false
+  },
+  {
+   "material": 2,
+   "read_as": "同心円の輪(中心から外へ、内側は大分類、外側は細目)は、私たちの検索の属性(形、お団子、色、大きさ)で描き直した。元の名前は使わない",
+   "stored": false,
+   "copied": false
+  },
+  {
+   "material": 3,
+   "read_as": "同じ形を、色を変えて、規則正しく並べる反復は、上の円の列で表した",
+   "stored": false,
+   "copied": false
+  },
+  {
+   "material": 4,
+   "read_as": "色の重なりの上に、細かい格子を重ねる手法は、色ブロックと格子線で表した",
+   "stored": false,
+   "copied": false
+  }
+ ],
+ "wheel": {
+  "sectors": [
+   "形",
+   "お団子",
+   "色",
+   "大きさ"
+  ],
+  "names_from_material_2_used": false,
+  "note": "中心に目のガジェット、内側の環に4つの属性、外側の環に色の段"
+ },
+ "logo": {
+  "text": "Sonnet Browser",
+  "method": "text-only knockout by a mask",
+  "source_logo_file_seen": false,
+  "third_party_marks": false
+ },
+ "gadget": {
+  "name": "音符の入った目のガジェット",
+  "drawn_by": "code",
+  "transparent_background_file": "play/eye_gadget.svg",
+  "composited_on_owner_photos": false,
+  "brand_marks": false,
+  "note": "写真への合成は、お手元で、透明な別ファイルを重ねて行う"
+ },
+ "changes_from_plan_1": [
+  "円を並べて繰り返しにした",
+  "説明の一行を大きくし、できること(探す・学ぶ)を書いた",
+  "一色(朱色)を、目の輪と強調に足した"
+ ],
+ "preview": "play/poster_v2.html"
+}
