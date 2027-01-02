@@ -117,3 +117,4 @@ nurse_station/tests/test_kids_clefs.py
 nurse_station/tests/test_treble_bass.py
 nurse_station/tests/test_era_solitaire.py
 nurse_station/tests/test_era_play.py
+nurse_station/tests/test_voting_design.py

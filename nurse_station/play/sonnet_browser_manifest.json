@@ -264,6 +264,16 @@
    "bytes": 3865
   },
   {
+   "path": "docs/voting_design.md",
+   "sha256": "88ba2fc8885a7643178459fce244b54bc028066d57abaeffef2db88f4f82718e",
+   "bytes": 11060
+  },
+  {
+   "path": "play/voting_design.json",
+   "sha256": "aa172198e2c849edabbd52f714bf30abae145108f547a1896e85629b86b09408",
+   "bytes": 4751
+  },
+  {
    "path": "play/kids_clefs_and_circles.json",
    "sha256": "ad9ab4c149e041920a69db2ff86018b1ab66623dc5caf65069a30b886ec1414c",
    "bytes": 4581
@@ -290,8 +300,8 @@
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "cff25012a750d88b28467f451e86c02afd1333538345a7676fcd472160164789",
-   "bytes": 13939
+   "sha256": "c78fd2d8eb072063dfbb325bbb9d5ac26c5672bb24bde8f5ae76c908e4071a37",
+   "bytes": 13968
   },
   {
    "path": "play/layer_council.json",
@@ -360,8 +370,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "b5cdbb6c228a96c1a624a6f8b036d916b6bcb272f0d4553d182a1286133909ff",
-   "bytes": 56468
+   "sha256": "4985fe1b20ea316d85f9e82300e3925beb91156c4c8e5d54a17f82987eb67a9c",
+   "bytes": 58753
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -444,7 +454,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "59a1340b4731689352e51cfb5dc077f6b7dd1144133332bc50214311ee0936b5",
+ "manifest_digest_sha256": "f4126140425efb6939540bfb9312575732dacd22cf16394456e8e08fc9bb4aa7",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
