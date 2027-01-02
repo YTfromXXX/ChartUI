@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Builds play/sonnet_browser_manifest.json: the SHA-256 of every Sonnet Browser deliverable, facts recomputed for 136 qubits, and EMPTY signature slots. It is a list a receiver can use to detect tampering; nothing is deployed and nothing is signed here.
+
+  python deck/sonnet_manifest.py"""
+import hashlib
+import json
+import pathlib
+
+HERE = pathlib.Path(__file__).resolve().parent.parent
+ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "docs/papers/sonnet_browser_paper.md"]
+
+
+def facts_136():
+    n = 136
+    c = -(-n // 12)
+    return {"qubits": n, "factors": "2^3·17", "cards_of_12": c, "spare": 12 * c - n, "digits_of_states_2_pow_n": len(str(2 ** n)), "digits_of_bytes_at_16_per_amplitude": len(str(2 ** n * 16)), "classical_simulation_possible": False}
+
+
+def build():
+    arts = []
+    for p in ARTIFACTS:
+        b = (HERE / p).read_bytes()
+        arts.append({"path": p, "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)})
+    canon = json.dumps(arts, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return {"format": "sonnet-manifest/1", "isProvisional": True,
+            "note": "A list of SHA-256 hashes so a receiver can detect tampering. Nothing is deployed and nothing is signed here; the signature slots are empty and the holder's own key is used later. No token, key or address is in this file.",
+            "artifacts": arts, "manifest_digest_sha256": hashlib.sha256(canon.encode("utf-8")).hexdigest(), "facts_136_qubits": facts_136(),
+            "signatures": {"ed25519_holder": None, "signed_by_claude": False, "chair_signs": False},
+            "distribution": {"target": "a cure-api server (a plan)", "deployed": False, "claude_has_server_access": False, "tokens_in_bundle": False, "method": "read-only static files; the receiver recomputes the hashes"}}
+
+
+if __name__ == "__main__":
+    (HERE / "play/sonnet_browser_manifest.json").write_text(json.dumps(build(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print("wrote play/sonnet_browser_manifest.json")

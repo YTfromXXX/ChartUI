@@ -1,0 +1,84 @@
+{
+ "format": "sonnet-manifest/1",
+ "isProvisional": true,
+ "note": "A list of SHA-256 hashes so a receiver can detect tampering. Nothing is deployed and nothing is signed here; the signature slots are empty and the holder's own key is used later. No token, key or address is in this file.",
+ "artifacts": [
+  {
+   "path": "play/red_shop_lab.html",
+   "sha256": "d991746a06adf715097e2f22d00893613afbd811e5c5606c0489b20e70dd5204",
+   "bytes": 14956
+  },
+  {
+   "path": "play/poster_plan.html",
+   "sha256": "24685072efc846b6c3104e03b18507847f9594bd7858caffbcc950ef6cf0730b",
+   "bytes": 5765
+  },
+  {
+   "path": "play/poster_v2.html",
+   "sha256": "167cd0f232119823a0f0aa0c08a8b41bb0e331f7bbded288df1386011facb364",
+   "bytes": 42641
+  },
+  {
+   "path": "play/poster_v3.html",
+   "sha256": "8a0c159bb68c86e9caba805fde23029aa0c1ff91678ee292befb7ff741a02c64",
+   "bytes": 45875
+  },
+  {
+   "path": "play/poster_v4.html",
+   "sha256": "cfbb1efb152c77cfde019ca0d8cfd74585fedf7919ba3522a558b4b38455ffb7",
+   "bytes": 55202
+  },
+  {
+   "path": "play/poster_math.html",
+   "sha256": "3a75775343374f4fb54ebe24d3eaeac49bac03c2d354f71056122402704b7e41",
+   "bytes": 7432
+  },
+  {
+   "path": "play/harp_meeting.html",
+   "sha256": "9f34afece7320f4f72d3d44696ddeec74627c3dc1c7ef931c93f8131d62294fb",
+   "bytes": 8945
+  },
+  {
+   "path": "play/botanical_menu.html",
+   "sha256": "6ef8be91b33e07b45882d5fbe7ed70402cad07b5aec31b03f629cdd7d07b6dee",
+   "bytes": 8665
+  },
+  {
+   "path": "play/eye_gadget.svg",
+   "sha256": "acb65cc58cb7a4be408eddfa3937616ae692eb92baf91a28a139501fa2905cb0",
+   "bytes": 973
+  },
+  {
+   "path": "play/sonnet_ios_plan.json",
+   "sha256": "e6c6a0712e739234ed55c22b1d2666c336488c525904f59ff0d172e639f788e6",
+   "bytes": 8623
+  },
+  {
+   "path": "docs/papers/sonnet_browser_paper.md",
+   "sha256": "2c2f50939e0950b5354e052711187b9d75204e6f548aaca58ef3bdc542e003f9",
+   "bytes": 6805
+  }
+ ],
+ "manifest_digest_sha256": "def03224c92eea65ec5a81eff4e4504bc636c1291ad2198c2727340c4f7fb7b3",
+ "facts_136_qubits": {
+  "qubits": 136,
+  "factors": "2^3·17",
+  "cards_of_12": 12,
+  "spare": 8,
+  "digits_of_states_2_pow_n": 41,
+  "digits_of_bytes_at_16_per_amplitude": 43,
+  "classical_simulation_possible": false
+ },
+ "signatures": {
+  "ed25519_holder": null,
+  "signed_by_claude": false,
+  "chair_signs": false
+ },
+ "distribution": {
+  "target": "a cure-api server (a plan)",
+  "deployed": false,
+  "claude_has_server_access": false,
+  "tokens_in_bundle": false,
+  "method": "read-only static files; the receiver recomputes the hashes"
+ }
+}
