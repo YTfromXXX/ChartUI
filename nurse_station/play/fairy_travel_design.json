@@ -1,0 +1,135 @@
+{
+ "achievement": {
+  "measure": "how many of the six steps were done, counted on the device",
+  "smartphone_trial": "by choice, anonymous, aggregate counts only; no ranking of people; nothing sent without a clear yes",
+  "steps": [
+   "choose a face type",
+   "pick a wig",
+   "pick clothes",
+   "try on in the MR room",
+   "put the fairy on the stage",
+   "rest and look back"
+  ]
+ },
+ "date": "2027-01-03",
+ "diagnosis_flow": {
+  "in_game": [
+   "choose a fairy's outline symbol or answer three questions about the drawn outline",
+   "see which wig shapes the story suggests (taste, not a rule)",
+   "try it on the drawn fairy in the MR room"
+  ],
+  "real_camera": "not built. If ever added: the player's own choice each time, on the device only, nothing stored or sent, off at any time, adults only, no third-party face-analysis kit without the maker's agreement"
+ },
+ "fairy_dressing": {
+  "clothes": "flower crowns, leaf capes, scarves, coats; every fairy fully and plainly dressed",
+  "never": [
+   "nudity or sexualised poses",
+   "a real person's likeness",
+   "a child-like figure in any suggestive way"
+  ],
+  "wigs": "sculptural wigs in the spirit of hair art: big bows, flowers, waves, ribbons, colours from our palette (idea from two third-party photos, not stored)"
+ },
+ "honeycomb": {
+  "cells": [
+   "卵型",
+   "丸型",
+   "面長型",
+   "ハート型",
+   "ベース型",
+   "逆三角形型"
+  ],
+  "centre": "あなた(じぶん)",
+  "idea": "six face types around a centre cell 'あなた' make seven hexagons: the honeycomb love",
+  "rules": [
+   "no type is ranked above another: each is a nice personality (the article calls one 'ideal'; this game does not)",
+   "a type is drawn as a plain outline symbol, never from a real face",
+   "a marketing phrase such as 'more accurate than a professional' is quoted as 'it says'"
+  ]
+ },
+ "look": {
+  "fiku_soldiers": "original small soldiers in a soft, toy-like 3D look: round helmets, big friendly eyes, simple shapes; they march in FIKU lines (LINE, CIRCLE, CROSS ...)",
+  "note": "styles only; no existing character, studio or actor is copied",
+  "weather_caster": "an original caster fairy in a warm, cinematic look: a big sky behind, soft light; a calm voice (text only here)"
+ },
+ "news_humour": {
+  "rule": "every item is an invented DEMO; no real person is named or made a character, and no real event is claimed (this design cannot read today's news and will not invent facts about real people)",
+  "samples": [
+   "雲の上に ゴルフコースを つくると 言った 社長さん。妖精は「ボールは 雨に なるよ」と わらった。(デモ)",
+   "氷の島に 旗を たてた 旅人。旗は 風で くるくる まわって、ほうこうを おしえて くれた。(デモ)",
+   "おおきな国の 天気予報。あしたは、お菓子が 少し ふる でしょう。(デモ)"
+  ],
+  "tone": "gentle, a little silly, about things and places, never about a person's body or beliefs"
+ },
+ "open_for_owner": [
+  "a name for the honeycomb page",
+  "which wig shape comes first",
+  "whether the passenger-only rule is right for the travel log"
+ ],
+ "pictures": {
+  "not_used_why": "sexualised figures and real people's photos are not used anywhere in the app; third-party artwork and interfaces stay third-party",
+  "records": [
+   {
+    "n": 1,
+    "shows": "a layered collage: cherry blossoms, a real person in a pink checked outfit, a train interior, an upside-down sexualised fairy, butterflies, a 'SOLITAIRE CODE' title",
+    "use": "layered translucent panels and the title idea only"
+   },
+   {
+    "n": 2,
+    "shows": "the same fairy over a car dashboard with a photo of a real man",
+    "use": "none"
+   },
+   {
+    "n": 3,
+    "shows": "hair art: an orange fringe with large brown bows and a white lace collar",
+    "use": "idea only: sculptural wig"
+   },
+   {
+    "n": 4,
+    "shows": "hair art: yellow waves and flowers with green and blue ribbons on a mannequin head",
+    "use": "idea only: sculptural wig"
+   },
+   {
+    "n": 5,
+    "shows": "a tour company's chat assistant screen with the same fairy and a product device",
+    "use": "idea only: an 'ask anything' chat with three suggested questions"
+   },
+   {
+    "n": 6,
+    "shows": "the owner's memory-card style design: 12 qubit, S1, Botanical CRN Card, a wig head with a blue bird",
+    "use": "idea: a card face for the BCRN_File"
+   }
+  ],
+  "stored": false
+ },
+ "roles": {
+  "mr_audience_stage": {
+   "live_relay": "a live relay of a real show needs the organiser's and every model's consent; the prototype uses our own drawn models only",
+   "rest": "always available",
+   "what": "a fashion-show style stage where the drawn models wear wigs one after another"
+  },
+  "mr_hairdresser": {
+   "does": "arranges wigs on the drawn fairies in the MR room; suggests by face-type taste",
+   "never": "no real hair service, no hair or skin advice, no selling, no prices",
+   "who": "an adult customer who downloaded SonnetBrowser (a special guest role in the game)"
+  }
+ },
+ "schema": "fairy-travel-design/1",
+ "status": "design only; nothing is built from live data",
+ "travel_log": {
+  "buying": "in-game points only; no payment, no reminder, no pressure",
+  "car_navigation": {
+   "integration": "not possible from here: a real navigation app is a third party's product and nothing here can reach it",
+   "later": "a share link a passenger can open",
+   "safety_rule": "a game screen is never shown to a driver: the page opens only after the player says 'I am a passenger or the car is stopped'; otherwise it shows only the rest sign"
+  },
+  "motto": "誰が、誰と、いつ、どこへ行き、何を買うか",
+  "slots": [
+   "誰が",
+   "誰と",
+   "いつ",
+   "どこへ",
+   "何を買うか"
+  ],
+  "solitaire": "five slots are filled by placing invented NEWS cards that fit; a wrong card just goes back; no timer, no score pressure"
+ }
+}

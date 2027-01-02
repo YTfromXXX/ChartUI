@@ -129,3 +129,4 @@ nurse_station/tests/test_first_games.py
 nurse_station/tests/test_colour_magician.py
 nurse_station/tests/test_fairy_shampoo_profiles.py
 nurse_station/tests/test_skincare_education.py
+nurse_station/tests/test_fairy_travel_design.py
