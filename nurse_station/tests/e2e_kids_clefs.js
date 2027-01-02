@@ -10,7 +10,7 @@ const { chromium } = require('playwright');
   await pg.goto('file://' + process.argv[2]);
   const o = {};
   o.h2 = await pg.locator('h2').allInnerTexts();
-  o.svgs = await pg.locator('svg').count();
+  o.svgs = await pg.locator('svg:not([focusable])').count();          // the zero-size definitions svg (focusable="false") is not counted
   o.cards = await pg.locator('table td').count();
   o.alto = await pg.locator('p', { hasText: 'アルトきごうは' }).first().innerText();
   o.q1 = await pg.locator('.card p', { hasText: 'どこ?' }).innerText();

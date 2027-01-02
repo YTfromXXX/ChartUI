@@ -8,6 +8,10 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
+import importlib.util as _ilu
+_dhs = _ilu.spec_from_file_location("door_hanger", pathlib.Path(__file__).resolve().parent / "door_hanger.py")
+dh = _ilu.module_from_spec(_dhs)
+_dhs.loader.exec_module(dh)
 
 
 def _page():
@@ -101,6 +105,12 @@ render();
 })();
 """.strip()
 
+JS = JS.replace("function render(){", dh.JS_FN + "function render(){", 1)
+_REST = 'var r=el("div",{"class":"rest"},"休んでいます。戻りたいときに、戻ってね。");'
+assert _REST in JS
+JS = JS.replace(_REST, _REST + "r.insertBefore(doorHanger(),r.firstChild);", 1)
+assert "doorHanger()" in JS
+
 
 def build():
     data = json.loads((ROOT / "play/treble_bass_lesson.json").read_text(encoding="utf-8"))
@@ -108,7 +118,7 @@ def build():
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; base-uri 'none'; form-action 'none'" % (ap._b64(CSS), ap._b64(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta http-equiv=\"Content-Security-Policy\" content=\"%s\"><title>ト音記号とヘ音記号の予習(gemFairy)</title><style>%s</style></head>"
-            "<body><main><div id=\"app\"></div><p class=\"small\">ゲームの中の学びの資料です。医療・法律・お金の助言ではありません。</p></main>"
+            "<body>" + dh.DEFS_SVG + "<main><div id=\"app\"></div><p class=\"small\">ゲームの中の学びの資料です。医療・法律・お金の助言ではありません。</p></main>"
             "<script type=\"application/json\" id=\"data\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, blob, JS)
 
 

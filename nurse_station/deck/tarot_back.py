@@ -9,6 +9,10 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+import importlib.util as _ilu
+_dhs = _ilu.spec_from_file_location("door_hanger", pathlib.Path(__file__).resolve().parent / "door_hanger.py")
+dh = _ilu.module_from_spec(_dhs)
+_dhs.loader.exec_module(dh)
 S = json.loads((ROOT / "deck/tarot_back_silhouette.json").read_text(encoding="utf-8"))
 W, H = 700, 1200                                   # a tarot card is 70 x 120 mm: 7 : 12
 SIL_W, SIL_H = S["size"]
@@ -216,6 +220,13 @@ render();
 })();
 """.strip()
 
+CSS = CSS + "\n" + dh.CSS
+JS = JS.replace("function render(){", dh.JS_FN + "function render(){", 1)
+_REST = 'var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");'
+assert _REST in JS
+JS = JS.replace(_REST, _REST + "r.insertBefore(doorHanger(),r.firstChild);", 1)
+assert "doorHanger()" in JS
+
 
 def _h(s):
     return "sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode("ascii")
@@ -224,7 +235,7 @@ def _h(s):
 def html():
     data = build()
     ds = designs()
-    syms = symbol_defs() + "".join('<symbol id="back-%s" viewBox="0 0 %d %d">%s</symbol>' % (k, W, H, svg_inner(v)) for k, v in ds.items())
+    syms = dh.SYMBOL + symbol_defs() + "".join('<symbol id="back-%s" viewBox="0 0 %d %d">%s</symbol>' % (k, W, H, svg_inner(v)) for k, v in ds.items())
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"

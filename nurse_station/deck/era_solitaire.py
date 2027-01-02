@@ -12,6 +12,10 @@ import random
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+import importlib.util as _ilu
+_dhs = _ilu.spec_from_file_location("door_hanger", pathlib.Path(__file__).resolve().parent / "door_hanger.py")
+dh = _ilu.module_from_spec(_dhs)
+_dhs.loader.exec_module(dh)
 SOLFEGE = ["ド", "レ", "ミ", "ファ", "ソ", "ラ", "シ"]
 LETTERS = "CDEFGAB"
 PILES = (4, 4, 3, 3)
@@ -217,6 +221,13 @@ start(0);render();
 })();
 """.strip()
 
+CSS = CSS + "\n" + dh.CSS
+JS = JS.replace("function render(){", dh.JS_FN + "function render(){", 1)
+_REST = 'var r=el("div",{"class":"panel rest"},E.rest);'
+assert _REST in JS
+JS = JS.replace(_REST, _REST + "r.insertBefore(doorHanger(),r.firstChild);", 1)
+assert "doorHanger()" in JS
+
 
 def _h(s):
     return "sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode("ascii")
@@ -243,7 +254,7 @@ def html():
              '<input type="file" id="pick" accept="image/*"><button type="button" id="clear">はずす</button><p class="small" id="pmsg"></p></div>')
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta http-equiv=\"Content-Security-Policy\" content=\"%s\"><title>ERA のソルフェージュ・ソリティア</title><style>%s</style></head>"
-            "<body><div id=\"bg\"><main>%s<div id=\"app\"></div>%s<p class=\"small panel\">ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div>"
+            "<body>" + dh.DEFS_SVG + "<div id=\"bg\"><main>%s<div id=\"app\"></div>%s<p class=\"small panel\">ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div>"
             "<script type=\"application/json\" id=\"data\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, head, photo, blob, JS)
 
 

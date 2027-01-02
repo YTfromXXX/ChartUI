@@ -10,6 +10,10 @@ import math
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
+import importlib.util as _ilu
+_dhs = _ilu.spec_from_file_location("door_hanger", pathlib.Path(__file__).resolve().parent / "door_hanger.py")
+dh = _ilu.module_from_spec(_dhs)
+_dhs.loader.exec_module(dh)
 HERE = pathlib.Path(__file__).resolve().parent
 
 
@@ -178,6 +182,13 @@ render();
 })();
 """.strip()
 
+CSS = CSS + "\n" + dh.CSS
+JS = JS.replace("function render(){", dh.JS_FN + "function render(){", 1)
+_REST = 'c.className="rest";c.appendChild(el("p",null,"やすんでいるよ。もどりたくなったら もどってね。"));'
+assert _REST in JS
+JS = JS.replace(_REST, 'c.className="rest";c.appendChild(doorHanger());c.appendChild(el("p",null,"やすんでいるよ。もどりたくなったら もどってね。"));', 1)
+assert "doorHanger()" in JS
+
 
 def _h(s):
     return "sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode("ascii")
@@ -189,7 +200,7 @@ def html():
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta http-equiv=\"Content-Security-Policy\" content=\"%s\"><title>おんぷと、えんと、ふしぎな きごう</title><style>%s</style></head>"
-            "<body><main><div id=\"app\"></div></main><script type=\"application/json\" id=\"data\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, blob, JS)
+            "<body>" + dh.DEFS_SVG + "<main><div id=\"app\"></div></main><script type=\"application/json\" id=\"data\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, blob, JS)
 
 
 def main():

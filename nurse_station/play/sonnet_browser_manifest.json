@@ -225,8 +225,8 @@
   },
   {
    "path": "play/alto_clef_lesson.html",
-   "sha256": "e77c113fa11ff16f40d5765b5034696973edbed2a6028acfd7e3cfc8186d4d05",
-   "bytes": 15156
+   "sha256": "1dcdbdad8cd4ac775e06baa8d24786cd0505471203e0102e4603b3497644a408",
+   "bytes": 17676
   },
   {
    "path": "play/treble_bass_lesson.json",
@@ -235,8 +235,8 @@
   },
   {
    "path": "play/treble_bass_lesson.html",
-   "sha256": "48b7295d7234f2f48ce343a352c7a9e894768fc287dd0dd678b2a46c84a0e631",
-   "bytes": 14642
+   "sha256": "a7675623e78ff151bcf7aced5d352d8485b854dd2f8abd8668b7392a14203afc",
+   "bytes": 17162
   },
   {
    "path": "play/era_solitaire.json",
@@ -245,8 +245,8 @@
   },
   {
    "path": "play/era_solitaire.html",
-   "sha256": "81e1daa9d9fd4c75dae746914ca0217d9f36214539d8d20010acc7742057b6af",
-   "bytes": 13938
+   "sha256": "35f9777fbbf9cccdc49718392af7882fbb5279ec369f451b8636cafd9e4b6000",
+   "bytes": 16458
   },
   {
    "path": "play/era_play.json",
@@ -255,8 +255,8 @@
   },
   {
    "path": "play/era_play.html",
-   "sha256": "5efa09c9581fe2190aeadf6178c4a425736d8f629a38c4abfd967a50229e910c",
-   "bytes": 483469
+   "sha256": "b3e29868c0d16f04b7a3275dc4fd34f9b8bce244882dcddc95ede38665062af8",
+   "bytes": 485989
   },
   {
    "path": "docs/era_play_script.md",
@@ -304,6 +304,11 @@
    "bytes": 3440
   },
   {
+   "path": "deck/door_hanger.py",
+   "sha256": "a5e44b6af3e990e3317c808c625600bd7275046df2f9073f344fb14a64bc85ce",
+   "bytes": 3159
+  },
+  {
    "path": "docs/aws_run_day.md",
    "sha256": "1edfb897a4211e5501339ab1b7e069d133d19a1722385371c8b17d8c6a819511",
    "bytes": 2923
@@ -320,18 +325,18 @@
   },
   {
    "path": "docs/poster_inspection.md",
-   "sha256": "0db10bff1332a86d253d5e6eb2975907c1943a07b5d975224039edce0a8dc08a",
-   "bytes": 5370
+   "sha256": "acbc1376a2b99ce0d7c5d27b3e4df673cf30d64580460fde973ee604f411be51",
+   "bytes": 5450
   },
   {
    "path": "play/poster_inspection.json",
-   "sha256": "09402c8ac697f005fab8f97fb2bac1e4c000816d8a296bef263be5a8e9e7cb3d",
-   "bytes": 6829
+   "sha256": "227c6744119910bea52290979ae2ef168f34bc427188c8a5d2d1c4bf0ae57ef0",
+   "bytes": 6896
   },
   {
    "path": "docs/ideal_realm_notes.md",
-   "sha256": "f063fd2d4e18a2da3ea5c30da1d6caebd0edb1d1a2d1514dbbf5e62a2d997622",
-   "bytes": 3565
+   "sha256": "9f7145eb9cd5bc8df60713257e59e6cb8ced326c948cc8a0c32231ac7112ca5e",
+   "bytes": 3673
   },
   {
    "path": "play/ideal_realm_poster.svg",
@@ -350,8 +355,8 @@
   },
   {
    "path": "deck/tarot_back.py",
-   "sha256": "e4597b930d4f9f8e6467be6d6b0673404014c64fa5a3865a38993ee1e8ace621",
-   "bytes": 15123
+   "sha256": "b5fcd70d0fd400c6d2b83c849676638e5b2802038884e9c04e075433e666b7d5",
+   "bytes": 15688
   },
   {
    "path": "deck/tarot_back_trace.py",
@@ -370,8 +375,8 @@
   },
   {
    "path": "play/tarot_back_gallery.html",
-   "sha256": "11d677c0756b550e24ab4a92e47a7cb0a6d21fd689a43c9931976d23a2577f4e",
-   "bytes": 48366
+   "sha256": "aca2c5ba820d10c524ef3a487731a926b7484a8ab5c3af4544c67dac08afbcbb",
+   "bytes": 50804
   },
   {
    "path": "play/kids_clefs_and_circles.json",
@@ -380,8 +385,8 @@
   },
   {
    "path": "play/kids_clefs_and_circles.html",
-   "sha256": "22ee3274751e2b4482e2a60b8cbf44e9642cadbed4f2921676821480702b7dac",
-   "bytes": 13444
+   "sha256": "65757f157071c42d0a1a49cee6516ac06186b54d4aaae52303d1753b3b4d01ff",
+   "bytes": 15950
   },
   {
    "path": "ios/FairyLessons/Package.swift",
@@ -470,8 +475,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "4112f2c5c690811cfb0fa17a033d9f4b54333977eec4c0bbd2a8a419a6c2d9dd",
-   "bytes": 69719
+   "sha256": "a18cca24d547a067ea938696e92448339f42e60eb0b3455cf0b37887b7d18be5",
+   "bytes": 70997
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -554,7 +559,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "ad2ab733c6ee0d7e4c6802d1012ca05d77056e6e708d1b9261175760328a132d",
+ "manifest_digest_sha256": "552aa69ab15f851cbf633aba2d29a6e03dfe82b14a8ab3284a99d4cab86db0ab",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
