@@ -89,3 +89,4 @@ nurse_station/tests/test_poster_v2.py
 nurse_station/tests/test_harp_meeting.py
 nurse_station/tests/test_poster_v3.py
 nurse_station/tests/test_poster_v4.py
+nurse_station/tests/test_poster_math.py
