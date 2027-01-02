@@ -20,6 +20,7 @@ def _load(name):
 
 
 dh = _load("door_hanger")
+sc = _load("save_code")
 
 WIGS = [
     {"id": "bob", "name": "ボブ", "parts": [{"t": "path", "d": "M55,112 C55,58 145,58 145,112 L150,152 L50,152 Z"}]},
@@ -42,7 +43,8 @@ def build():
             "wigs": [{"id": w["id"], "name": w["name"]} for w in WIGS], "knobs": KNOBS, "colours": COLOURS,
             "music": {"source": "the player's own files", "bundled": False, "streamed": False, "autoplay": False, "stored": False, "sent": False, "starts_only_after_a_click": True},
             "inspiration": "three music apps' look (a dark player bar, a vinyl icon, a gradient play icon) was read from the owner's pictures; nothing of them is copied: no name, icon, track, artist or layout",
-            "motion": "the record turns only while playing and stops for people who ask their device for less motion", "wig_preview": "a plain drawing on a plain head; never a real face"}
+            "motion": "the record turns only while playing and stops for people who ask their device for less motion", "wig_preview": "a plain drawing on a plain head; never a real face",
+            "link_to_travel_page": "the dashboard reads and writes the same save code as the travel start page (face, playlist titles, hotels, rooms are kept as they were; only the wig is set here); both pages link to each other"}
 
 
 CSS = """
@@ -76,6 +78,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #f6c453;outline-offse
 .bottom label{font-size:13px;color:%(bm)s}.bottom input[type=range]{width:110px;vertical-align:middle}
 .bottom .fav{font-size:13px;color:%(bm)s;text-align:center;margin-top:4px}
 .file{font-size:13px;max-width:100%%}
+a{color:#0b4fb3}body.dark a{color:#9cc2ff}
+textarea{font:inherit;width:100%%;min-height:80px;padding:8px;margin:4px 0;border:2px solid #78716c;border-radius:10px;background:#fff;color:#1c1917}
 .rest{text-align:center;padding:26px}
 """ % {"bg": COLOURS["light"]["bg"], "text": COLOURS["light"]["text"], "panel": COLOURS["light"]["panel"], "muted": COLOURS["light"]["muted"], "bo": COLOURS["blackout"]["bg"], "bt": COLOURS["bottom"]["text"],
        "bb": COLOURS["bottom"]["bg"], "acc": COLOURS["bottom"]["accent"], "bm": COLOURS["bottom"]["muted"]}
@@ -88,7 +92,9 @@ var D=JSON.parse(document.getElementById("data").textContent);
 var NS="http://www.w3.org/2000/svg";
 function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
 DOORHANGER
-var S={wig:0,hue:330,size:100,length:100,fav:[],dark:false,loop:false,vol:80,xf:50,playing:false,resting:false};
+var L=D.limits;
+SAVECODE
+var S={wig:0,hue:330,size:100,length:100,fav:[],dark:false,loop:false,vol:80,xf:50,playing:false,resting:false,t:fresh(),msg:"",code:""};
 var audio={A:new Audio(),B:new Audio()};
 var root=document.getElementById("app"),bottom=document.getElementById("bottom"),body=document.body;
 function btn(label,fn,on,cls){var b=el("button",{type:"button"},label);if(cls)b.className=cls;else if(on)b.className="on";b.addEventListener("click",fn);return b}
@@ -118,6 +124,10 @@ function header(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"
   var kn=el("div",{"class":"knobs"});D.knobs.forEach(function(k){var l=el("label",null,k.name);var r=el("input",{type:"range",min:k.min,max:k.max,"aria-label":k.name});r.value=S[k.id];r.addEventListener("input",function(){S[k.id]=+r.value;var pv=document.getElementById("pv");if(pv){var ns=wigSvg();ns.id="pv";pv.parentNode.replaceChild(ns,pv)}});l.appendChild(r);kn.appendChild(l)});p.appendChild(kn);return p}
 function stage(){var p=el("div",{"class":"panel"});var g=el("div",{"class":"stage"});var l=el("div"),m=el("div"),r=el("div");l.appendChild(deckEl("A"));var pv=wigSvg();pv.id="pv";m.appendChild(pv);r.appendChild(deckEl("B"));g.appendChild(l);g.appendChild(m);g.appendChild(r);
   p.appendChild(g);p.appendChild(picker("A"));p.appendChild(picker("B"));p.appendChild(el("p",{"class":"small"},"音楽は 自分の ファイルだけ。ボタンを おすまで ならびません。"));return p}
+function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"旅行記と つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"旅行記の ページで つくった コードを よみこむと、顔型・曲名・ホテルは そのまま、ウィッグだけ えらべます。えらんだら コードを つくりなおして、旅行記に わたしてね。どこにも おくられません。"));
+  var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.wig={id:S.wig,hue:S.hue,size:S.size,length:S.length,fav:S.fav.slice()};S.code=enc(o);S.msg="コードを つくったよ。";render()}));p.appendChild(out);
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;if(o.wig){S.wig=o.wig.id;S.hue=o.wig.hue;S.size=o.wig.size;S.length=o.wig.length;S.fav=o.wig.fav.slice()}S.msg="よみこんだよ。";S.code=""}catch(e){S.msg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
+  p.appendChild(el("p",{"class":"msg"},S.msg));var a=el("p");a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
 function bar(){while(bottom.firstChild)bottom.removeChild(bottom.firstChild);var r=el("div",{"class":"row"});
   r.appendChild(btn("⏮ もどす",function(){audio.A.currentTime=0;audio.B.currentTime=0}));var go=btn(S.playing?"⏸ とめる":"▶ ながす",toggle,false,"go");r.appendChild(go);r.appendChild(btn("🔁 くりかえし",function(){S.loop=!S.loop;apply();render()},S.loop));
   var v=el("label",null,"音量 ");var vi=el("input",{type:"range",min:0,max:100,"aria-label":"音量"});vi.value=S.vol;vi.addEventListener("input",function(){S.vol=+vi.value;apply()});v.appendChild(vi);r.appendChild(v);
@@ -128,10 +138,10 @@ function render(){
   body.className=S.dark?"dark":"";while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");r.insertBefore(doorHanger(),r.firstChild);r.appendChild(el("br"));r.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(r);bottom.hidden=true;return}
   bottom.hidden=false;root.appendChild(btn("やすむ",function(){S.resting=true;render()}));if(!S.dark)root.appendChild(header());
-  root.appendChild(stage());bar();apply();spin()}
+  root.appendChild(stage());if(!S.dark)root.appendChild(linkPanel());bar();apply();spin()}
 render();
 })();
-""".replace("DOORHANGER", dh.JS_FN.strip()).strip()
+""".replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()
 
 
 def _h(s):
@@ -140,6 +150,7 @@ def _h(s):
 
 def html():
     data = build()
+    data["limits"] = sc.LIMITS
     data["wigparts"] = [w["parts"] for w in WIGS]
     data["behind"] = [bool(w.get("behind")) for w in WIGS]
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

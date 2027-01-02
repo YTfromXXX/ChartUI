@@ -43,6 +43,7 @@
    "value": 100
   }
  ],
+ "link_to_travel_page": "the dashboard reads and writes the same save code as the travel start page (face, playlist titles, hotels, rooms are kept as they were; only the wig is set here); both pages link to each other",
  "motion": "the record turns only while playing and stops for people who ask their device for less motion",
  "music": {
   "autoplay": false,

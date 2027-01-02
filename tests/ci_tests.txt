@@ -132,3 +132,4 @@ nurse_station/tests/test_skincare_education.py
 nurse_station/tests/test_fairy_travel_design.py
 nurse_station/tests/test_fairy_travel_start.py
 nurse_station/tests/test_dashboard_decks.py
+nurse_station/tests/test_travel_dashboard_link.py

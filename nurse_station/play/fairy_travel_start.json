@@ -41,12 +41,13 @@
   "playlist": 20,
   "sections_max": 4,
   "sections_min": 2,
-  "text": 40
+  "text": 40,
+  "wigs": 8
  },
  "memory_card": {
   "checksum": "FNV-1a, detects a broken paste only; it is not a signature",
-  "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names",
-  "save_code": "text the player copies and hands to a friend; nothing is sent or stored"
+  "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, and the wig chosen on the dashboard",
+  "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages"
  },
  "room_kinds": [
   "エントランスラウンジ",
@@ -68,5 +69,15 @@
   "pictures": "none copied or stored",
   "tokyo_club_map_pages": "three public pages were read for titles and floor structure only; one of the venues is listed there as closed; no venue name, picture or text is used in the app"
  },
- "who_makes_hotel_designs": "the player's own travel agency or the gemRed fairies' kit, written by the player; the page books nothing and shows no price"
+ "who_makes_hotel_designs": "the player's own travel agency or the gemRed fairies' kit, written by the player; the page books nothing and shows no price",
+ "wig_names": [
+  "ボブ",
+  "ロング",
+  "ポニー",
+  "大きなリボン",
+  "花かざり",
+  "なみ",
+  "まるい ふわふわ",
+  "ツインテール"
+ ]
 }

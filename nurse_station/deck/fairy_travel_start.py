@@ -22,6 +22,7 @@ def _load(name):
 
 dh = _load("door_hanger")
 
+ROOM_KINDS = ["エントランスラウンジ", "メインフロア", "小さな DJ バー", "屋上の テラス", "野外ステージ", "思い出の 閉店した 店"]
 FACES = [
     {"name": "卵型", "note": "まるみの バランスが とれた かたち", "d": "M50,8 C75,8 88,35 86,62 C84,92 66,112 50,112 C34,112 16,92 14,62 C12,35 25,8 50,8 Z"},
     {"name": "丸型", "note": "やわらかく 親しみやすい かたち", "d": "M50,20 C74,20 92,38 92,62 C92,86 74,106 50,106 C26,106 8,86 8,62 C8,38 26,20 50,20 Z"},
@@ -31,62 +32,17 @@ FACES = [
     {"name": "逆三角形型", "note": "すっきり シャープな かたち", "d": "M14,22 Q50,4 86,22 Q84,70 50,114 Q16,70 14,22 Z"},
 ]
 ROOM_KINDS = ["エントランスラウンジ", "メインフロア", "小さな DJ バー", "屋上の テラス", "野外ステージ", "思い出の 閉店した 店"]
-LIMITS = {"playlist": 20, "text": 40, "sections_min": 2, "sections_max": 4}
-DEFAULT_STATE = {"v": 1, "face": None, "playlist": [], "h0": "", "h1": "", "rooms": {"d0": {"day": "", "sec": ["", ""]}, "d1": {"day": "", "sec": ["", ""]}}}
-
-
-def fnv(s):
-    h = 0x811C9DC5
-    data = s.encode("utf-16-le")
-    for i in range(0, len(data), 2):
-        h ^= data[i] | (data[i + 1] << 8)
-        h = (h * 0x01000193) & 0xFFFFFFFF
-    return "%08x" % h
-
-
-def encode(state):
-    j = json.dumps(state, ensure_ascii=False, separators=(",", ":"))
-    return base64.urlsafe_b64encode(j.encode("utf-8")).decode().rstrip("=") + "." + fnv(j)
-
-
-def decode(code):
-    b, _, ck = code.strip().rpartition(".")
-    j = base64.urlsafe_b64decode(b + "=" * (-len(b) % 4)).decode("utf-8")
-    if fnv(j) != ck:
-        raise ValueError("checksum")
-    return validate(json.loads(j))
-
-
-def _s(x):
-    if not isinstance(x, str) or len(x) > LIMITS["text"]:
-        raise ValueError("text")
-    return x
-
-
-def validate(o):
-    if not isinstance(o, dict) or o.get("v") != 1:
-        raise ValueError("version")
-    face = o.get("face")
-    if face is not None and (not isinstance(face, int) or isinstance(face, bool) or not 0 <= face < 6):
-        raise ValueError("face")
-    pl = o.get("playlist")
-    if not isinstance(pl, list) or len(pl) > LIMITS["playlist"]:
-        raise ValueError("playlist")
-    rooms = {}
-    for d in ("d0", "d1"):
-        r = o["rooms"][d]
-        sec = r["sec"]
-        if not isinstance(sec, list) or not LIMITS["sections_min"] <= len(sec) <= LIMITS["sections_max"]:
-            raise ValueError("sec")
-        rooms[d] = {"day": _s(r["day"]), "sec": [_s(x) for x in sec]}
-    return {"v": 1, "face": face, "playlist": [_s(x) for x in pl], "h0": _s(o["h0"]), "h1": _s(o["h1"]), "rooms": rooms}
+sc = _load("save_code")
+dw = _load("dashboard_decks")
+LIMITS, DEFAULT_STATE = sc.LIMITS, sc.DEFAULT_STATE
+fnv, encode, decode, validate = sc.fnv, sc.encode, sc.decode, sc.validate                  # the save code is shared with the dashboard page
 
 
 def build():
     return {"schema": "fairy-travel-start/1", "date": "2027-01-03", "screens": ["honeycomb of six face types", "memory card (playlist titles and a save code)", "trip sheet (day 0 and day 1)"],
-            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS,
+            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS, "wig_names": [w["name"] for w in dw.WIGS],
             "rooms_rule": "each day has one Day_Candy room and two or more Section_Candy rooms to fill IF the player likes; hopping is never a quota: none, one or many are all fine; no drink is offered or suggested",
-            "memory_card": {"holds": "titles the player typed (no audio, no links), the face type, hotel names, room names", "save_code": "text the player copies and hands to a friend; nothing is sent or stored", "checksum": "FNV-1a, detects a broken paste only; it is not a signature"},
+            "memory_card": {"holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, and the wig chosen on the dashboard", "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages", "checksum": "FNV-1a, detects a broken paste only; it is not a signature"},
             "sources_read": {"tokyo_club_map_pages": "three public pages were read for titles and floor structure only; one of the venues is listed there as closed; no venue name, picture or text is used in the app",
                              "flight_search_site": "its front page is a dynamic screen and could not be read; no booking or search is done", "pictures": "none copied or stored"},
             "data_cube": {"status": "planned, not built", "idea": "an outdoor-festival cube: each far stage is heard and shown as if from the same distance, by levelling loudness and size; no location is read", "needs": "the player's own music files; nothing streamed"},
@@ -110,6 +66,7 @@ textarea{min-height:90px}
 .face{display:block;width:110px;height:132px;margin:6px auto}
 .card{display:block;width:230px;max-width:100%;height:auto;margin:8px auto}
 ul.pl{padding-left:22px}
+a{color:#0b4fb3}
 .msg{min-height:1.6em}
 .rest{text-align:center;padding:26px}
 """.strip() + "\n" + dh.CSS
@@ -123,15 +80,8 @@ function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAt
 function sv(t,a){var e=document.createElementNS(NS,t);if(a)for(var k in a)e.setAttribute(k,a[k]);return e}
 DOORHANGER
 var L=D.limits;
-function fresh(){return {v:1,face:null,playlist:[],h0:"",h1:"",rooms:{d0:{day:"",sec:["",""]},d1:{day:"",sec:["",""]}}}}
+SAVECODE
 var S=fresh(),tab="honey",resting=false,msg="",code="";
-function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("00000000"+h.toString(16)).slice(-8)}
-function enc(o){var j=JSON.stringify(o);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+"."+fnv(j)}
-function str(x){if(typeof x!=="string"||x.length>L.text)throw new Error("text");return x}
-function validate(o){if(!o||typeof o!=="object"||o.v!==1)throw new Error("v");var f=o.face;if(f!==null&&!(typeof f==="number"&&f%1===0&&f>=0&&f<6))throw new Error("face");
-  if(!Array.isArray(o.playlist)||o.playlist.length>L.playlist)throw new Error("pl");var r={};["d0","d1"].forEach(function(d){var q=o.rooms[d];if(!Array.isArray(q.sec)||q.sec.length<L.sections_min||q.sec.length>L.sections_max)throw new Error("sec");r[d]={day:str(q.day),sec:q.sec.map(str)}});
-  return {v:1,face:f,playlist:o.playlist.map(str),h0:str(o.h0),h1:str(o.h1),rooms:r}}
-function dec(c){var i=c.trim().lastIndexOf(".");if(i<0)throw new Error("fmt");var b=c.trim().slice(0,i).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var j=decodeURIComponent(escape(atob(b)));if(fnv(j)!==c.trim().slice(i+1))throw new Error("ck");return validate(JSON.parse(j))}
 var root=document.getElementById("app");
 function btn(label,fn,on){var b=el("button",{type:"button"},label);if(on)b.className="on";b.addEventListener("click",fn);return b}
 function field(label,get,set){var w=el("div");w.appendChild(el("label",null,label));var i=el("input",{type:"text",maxlength:String(L.text),"aria-label":label,list:"kinds"});i.value=get();i.addEventListener("input",function(){set(i.value)});w.appendChild(i);return w}
@@ -143,7 +93,7 @@ function honey(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
     g.appendChild(sv("polygon",{points:pts.join(" ")}));var t=sv("text",{x:cx+c[0],y:cy+c[1]+4});t.textContent=c[2];g.appendChild(t);
     function pick(){S.face=c[3]>=0?c[3]:null;render()}g.addEventListener("click",pick);g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}});svg.appendChild(g)});
   p.appendChild(svg);if(S.face!==null){p.appendChild(faceSvg(S.face));p.appendChild(el("p",{"class":"res"},D.faces[S.face].name+": "+D.faces[S.face].note))}else p.appendChild(el("p",{"class":"small"},"六角形を えらんでね。「あなた」を えらぶと もとに もどります。"));
-  p.appendChild(el("p",{"class":"small"},"つぎの だんかい: ウィッグ、服、MR の 部屋(じゅんび中)。"));return p}
+  p.appendChild(el("p",{"class":"wigline"},S.wig?"ウィッグ: "+D.wig_names[S.wig.id]+"(ダッシュボードで えらんだ)":"ウィッグは まだ えらんで いません。"));p.appendChild(el("p",{"class":"small"},"つぎの だんかい: 服、MR の 部屋(じゅんび中)。"));return p}
 function card(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"メモリーカード"));
   var s=sv("svg",{viewBox:"0 0 230 160","class":"card",role:"img","aria-label":"BCRN の メモリーカード(えが かいた もの)"});s.appendChild(sv("path",{d:"M10,30 Q10,10 30,10 H160 L220,50 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#fdf0d5",stroke:"#1c1917","stroke-width":3}));s.appendChild(sv("path",{d:"M10,84 H220 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#d9480f"}));
   var t=sv("text",{x:24,y:60,"font-size":22,"font-family":"serif",fill:"#1c1917"});t.textContent="S1";s.appendChild(t);var t2=sv("text",{x:24,y:126,"font-size":20,fill:"#ffffff","font-family":"sans-serif"});t2.textContent="BCRN カード";s.appendChild(t2);p.appendChild(s);
@@ -164,11 +114,11 @@ function trip(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");r.insertBefore(doorHanger(),r.firstChild);r.appendChild(el("br"));r.appendChild(btn("もどる",function(){resting=false;render()}));root.appendChild(r);return}
-  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));root.appendChild(top);
+  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));top.appendChild(el("p",null)).appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));root.appendChild(top);
   root.appendChild(tab==="honey"?honey():tab==="card"?card():trip())}
 render();
 })();
-""".replace("DOORHANGER", dh.JS_FN.strip()).strip()
+""".replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()
 
 
 def _h(s):
