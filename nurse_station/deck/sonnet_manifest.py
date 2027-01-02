@@ -7,7 +7,7 @@ import json
 import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "play/shop_interior_deck.pptx", "play/shop_window_art.png", "play/shop_window_art.svg", "play/gemred_portrait.png", "play/gemred_portrait.svg", "play/aws_plan.json", "play/pricing_estimate.json", "play/ios_release_plan.json", "play/front_end_sheets.html", "play/front_end_sheets.json", "play/pedestal_game.html", "play/pedestal_game.json", "play/pedestal_play.html", "play/pedestal_play.json", "backend/aws/static_hosting.cfn.yaml", "docs/papers/sonnet_browser_paper.md"]
+ARTIFACTS = ["play/red_shop_lab.html", "play/poster_plan.html", "play/poster_v2.html", "play/poster_v3.html", "play/poster_v4.html", "play/poster_math.html", "play/harp_meeting.html", "play/botanical_menu.html", "play/eye_gadget.svg", "play/sonnet_ios_plan.json", "play/signing_prep.json", "play/shop_interior_deck.pptx", "play/shop_window_art.png", "play/shop_window_art.svg", "play/gemred_portrait.png", "play/gemred_portrait.svg", "play/aws_plan.json", "play/pricing_estimate.json", "play/ios_release_plan.json", "play/front_end_sheets.html", "play/front_end_sheets.json", "play/pedestal_game.html", "play/pedestal_game.json", "play/pedestal_play.html", "play/pedestal_play.json", "play/sha_n_plan.json", "play/sha_circuits/check_n72.qasm", "play/sha_circuits/check_n73.qasm", "play/sha_circuits/check_n74.qasm", "backend/aws/static_hosting.cfn.yaml", "docs/papers/sonnet_browser_paper.md"]
 
 
 def facts_136():

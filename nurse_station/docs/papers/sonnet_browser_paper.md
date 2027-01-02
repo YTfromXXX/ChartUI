@@ -110,5 +110,16 @@ C(n) = ⌈n/12⌉, r(n) = 12·C(n) − n とすると、任意の自然数 n ≥
 - **ペルソナの根拠の層**: 実在の事実にふれる台詞には、出典の種類と確かさ(報告・確認・想像)を添え、視点を一行で宣言し、短く、段階を踏む。実在の人物を、話し手にしない。
 - **作業を減らす梯子**: 1) スクリプト(python-pptx、Blender の Python、Keynote の自動化)、2) Mac につないだ Claude Code、3) Computer use は最後の手段(遅く、確認が多く、ログインや支払いは任せない)。写真を重ねる Python の画像の層は、オーナー自身か、許諾のある写真だけを使い、引き込みは、期限や残りわずかの圧力ではなく、静けさと好奇心でする。
 
+## 11. SHA-(n) と 201 量子ビット以上の検査回路(計画と模擬)
+**AWS では実行していない。署名もしていない。**(`play/sha_n_plan.json`、`play/sha_circuits/`、`deck/sha_n_plan.py`)
+
+- **SHA-72、SHA-73、SHA-74**: 検索で、これらを記した資料は**見つからなかった**(誤記、社内の呼び名、仮の名前かもしれない)。標準にあるのは、FIPS 180-4(SHA-1、SHA-224/256/384/512、SHA-512/224、SHA-512/256)と、FIPS 202(SHA3-224/256/384/512、SHAKE128/256)である(報告)。
+- **署名の方式**: 署名は、「ダイジェストに、保有者の鍵で署名する」(ハッシュして署名)で、**最も弱い部分が強さを決める**。72〜74 ビットのダイジェストは、衝突が約 2^36 回の計算で見つかるため(1 秒に 100 万回なら約 24 時間、1 秒に 10 億回と仮定すれば約 86 秒)、**署名には安全でない**(事故を防ぐ検査用の数にとどまる)。NIST は、2013 年以降、ハッシュの安全性が 112 ビット未満での署名の作成を認めていない(報告)。推奨は、256 ビットのダイジェスト(SHA-256 または SHA3-256)に、保有者自身の鍵(Ed25519。予定どおり)で署名すること。耐量子署名(ML-DSA や SLH-DSA)は、未決。
+- **SHA-(n) の書き方**: 任意の長さ n ビットのダイジェストを返す関数 `sha_n(データ, n)`(SHAKE256 の出力を n ビットに切り詰め、**長さを入力に含めて**、長さの違うダイジェストが互いに無関係になるようにした)。**この資料の中だけの名前で、NIST の標準ではない。**
+- **201 量子ビット以上の検査回路**: 入ってきた n ビットのダイジェストと、保管してあるダイジェストが同じかを調べる**可逆回路**(X、CNOT、Toffoli だけ)。量子ビットは **3n − 1 個**(入力 n、保管 n、補助 n − 2、旗 1)で、n ≥ 68 で 201 以上になる。SHA-72、73、74 では、**215、218、221 量子ビット**で、トフォリは 2n − 3 個(141、143、145)。旗は、**2 つが同じときだけ 1** になり、入力と補助は元に戻る。可逆な古典ゲートだけなので、**古典計算機で正確に模擬**できる。n = 2〜4 の全組み合わせと、n = 72〜74 を含む乱数の組で確かめた。OpenQASM 2.0 の出力も付けた。
+- **「守る」の意味**: **量子回路が、他の回路を秘密にしたり、暗号化したりすることはない。** この回路にできるのは、**改ざんの検知**である。16 枚のカードのファイルで、そのまま→旗 1、1 ビットだけ変えた→旗 0、を 3 つの長さすべてで確かめた。
+- **AWS の見積もり(一発テスト)**: 200 量子ビット以上の回路は、AWS の装置(報告で 20、54、84、場合によって 108)では走らない。見積もりは、**lenia_os = 62 個、tleibniz_OS = 63 個の、独立した 12 量子ビットの依頼**で出した。**0.03 秒は設定できず**(ショットは回数)、**0.03 ドルでは、1 依頼の固定料金 0.30 ドルにも足りない**。1 ショットは、装置によっては受け付けないため(報告で最小 10 ショット)、10 ショットで見積もる: IQM Garnet で約 19.5 ドルと 19.8 ドル(62 個と 63 個)、IonQ Forte で約 68.2 ドルと 69.3 ドル、両機で 125 個の依頼は、Garnet で約 39.3 ドル、Forte で約 137.5 ドル(料金は報告・未確認。1 ドル 150 円の仮定で円にも換算)。支出の上限を、先に設定する。
+- **ゲーム**: 各ゲームのデザインとコントローラーは、Cure-API の .com のフロントエンドページができてから、個別に詰める(オーナーの計画)。
+
 ## 参考(内部のファイル)
-`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`, `play/front_end_sheets.html`。
+`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`, `play/front_end_sheets.html`, `play/sha_n_plan.json`。

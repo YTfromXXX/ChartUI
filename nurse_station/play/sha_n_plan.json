@@ -1,0 +1,564 @@
+{
+ "format": "sha-n-plan/1",
+ "isProvisional": true,
+ "note": "Plan and exact classical simulation only. SHA-72, SHA-73 and SHA-74 were not found as published standards; sha_n is a function written for any length n from SHAKE256 and is a name used only in this project, not a NIST standard. Nothing is run on AWS, signed or published, and Claude has no AWS access and no keys. A quantum circuit cannot keep another circuit secret; the circuit here only detects tampering. The AWS rates are reported, not verified. No key, token or address is stored. No pressure.",
+ "games_note": "each game's design and controller will be done separately once the Cure-API .com front-end page exists (the owner's plan)",
+ "search": {
+  "sha_72_73_74": "no source found; perhaps a typo, an internal label or a hypothesis",
+  "standard_families_reported": {
+   "FIPS 180-4": [
+    "SHA-1",
+    "SHA-224",
+    "SHA-256",
+    "SHA-384",
+    "SHA-512",
+    "SHA-512/224",
+    "SHA-512/256"
+   ],
+   "FIPS 202": [
+    "SHA3-224",
+    "SHA3-256",
+    "SHA3-384",
+    "SHA3-512",
+    "SHAKE128",
+    "SHAKE256"
+   ]
+  },
+  "signature_hash_floor_reported": "NIST disallowed digital-signature creation with a hash security below 112 bits after 2013",
+  "signature_standards_general_knowledge_unverified": {
+   "FIPS 186-5": "DSA, RSA, ECDSA (EdDSA) with SHA-2 or SHA-3",
+   "FIPS 204 (ML-DSA)": "uses SHAKE internally",
+   "FIPS 205 (SLH-DSA)": "SHAKE or SHA-2 variants"
+  }
+ },
+ "sha_n": {
+  "definition": "SHAKE256(b'SHA-<n>' + 0x00 + data) truncated to n bits",
+  "any_n": [
+   1,
+   512
+  ],
+  "rows": [
+   {
+    "name": "SHA-72",
+    "bits": 72,
+    "standard": false,
+    "found_in_search": false,
+    "collision_security_bits": 36.0,
+    "preimage_security_bits": 72,
+    "meets_112_bit_signature_hash_floor": false,
+    "expected_birthday_trials": 86127091702,
+    "hours_at_1e6_per_s": 23.9,
+    "seconds_at_1e9_per_s_assumed": 86.1
+   },
+   {
+    "name": "SHA-73",
+    "bits": 73,
+    "standard": false,
+    "found_in_search": false,
+    "collision_security_bits": 36.5,
+    "preimage_security_bits": 73,
+    "meets_112_bit_signature_hash_floor": false,
+    "expected_birthday_trials": 121802101173,
+    "hours_at_1e6_per_s": 33.8,
+    "seconds_at_1e9_per_s_assumed": 121.8
+   },
+   {
+    "name": "SHA-74",
+    "bits": 74,
+    "standard": false,
+    "found_in_search": false,
+    "collision_security_bits": 37.0,
+    "preimage_security_bits": 74,
+    "meets_112_bit_signature_hash_floor": false,
+    "expected_birthday_trials": 172254183404,
+    "hours_at_1e6_per_s": 47.8,
+    "seconds_at_1e9_per_s_assumed": 172.3
+   }
+  ],
+  "signature_method": {
+   "hash_then_sign": "sig = Sign(holder key, H(message)); the weakest link sets the strength",
+   "with_72_to_74_bits": "unsafe: a collision costs about 2^36 hashes, so an attacker can make two documents with one digest; these lengths are acceptable for a checksum against accidents only, not for a signature",
+   "recommended": "a 256-bit digest (SHA-256 or SHA3-256) signed with the holder's own key (Ed25519, as planned); a post-quantum scheme (ML-DSA or SLH-DSA) is still undecided",
+   "signed_by_claude": false
+  }
+ },
+ "check_circuit": {
+  "qubits_formula": "3n - 1",
+  "min_n_for_201_qubits": 68,
+  "resources": [
+   {
+    "n": 72,
+    "qubits": 215,
+    "x": 144,
+    "cx": 144,
+    "ccx": 141,
+    "at_least_201_qubits": true
+   },
+   {
+    "n": 73,
+    "qubits": 218,
+    "x": 146,
+    "cx": 146,
+    "ccx": 143,
+    "at_least_201_qubits": true
+   },
+   {
+    "n": 74,
+    "qubits": 221,
+    "x": 148,
+    "cx": 148,
+    "ccx": 145,
+    "at_least_201_qubits": true
+   }
+  ],
+  "layout": "a = 0..n-1, b = n..2n-1, ancillas 2n..3n-3, flag = 3n-2",
+  "simulated_exactly": true,
+  "run_on_hardware": false,
+  "what_it_protects": "it detects tampering (the flag is 1 only if the digests match); it does not hide or encrypt anything",
+  "qasm_files": [
+   "play/sha_circuits/check_n72.qasm",
+   "play/sha_circuits/check_n73.qasm",
+   "play/sha_circuits/check_n74.qasm"
+  ]
+ },
+ "qcard12_integrity": [
+  {
+   "card": 0,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 1,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 2,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 3,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 4,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 5,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 6,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 7,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 8,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 9,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 10,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 11,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 12,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 13,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 14,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  },
+  {
+   "card": 15,
+   "n72": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n73": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   },
+   "n74": {
+    "intact_flag": 1,
+    "tampered_flag": 0,
+    "clean": true
+   }
+  }
+ ],
+ "birthday_demo": {
+  "rows": [
+   {
+    "bits": 24,
+    "input_a": 3706,
+    "input_b": 5248,
+    "digest": 14687029,
+    "trials": 5249
+   },
+   {
+    "bits": 32,
+    "input_a": 12090,
+    "input_b": 52373,
+    "digest": 1557448783,
+    "trials": 52374
+   }
+  ],
+  "note": "a collision of a short truncation is found in about 2^(n/2) tries; the same method scales to 72 to 74 bits, which is why they are unsafe for signing"
+ },
+ "aws_quote": {
+  "interpretations": {
+   "shot_duration_0_03_s": "not settable: shots are a count; the elapsed time of each task is recorded instead",
+   "budget_0_03_usd": "below the per-task fee of 0.30 USD, so not even one task fits"
+  },
+  "plan": "each machine as independent 12-qubit card tasks at the minimum number of shots a device allows (reported as 10; a single shot may be refused)",
+  "rows": [
+   {
+    "device": "IQM Garnet (20 qubits)",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 1,
+    "usd": 18.69,
+    "jpy_assumed": 2804,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IQM Garnet (20 qubits)",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 10,
+    "usd": 19.5,
+    "jpy_assumed": 2925,
+    "one_shot_allowed_on_qpu": null
+   },
+   {
+    "device": "IQM Garnet (20 qubits)",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 1,
+    "usd": 18.99,
+    "jpy_assumed": 2848,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IQM Garnet (20 qubits)",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 10,
+    "usd": 19.81,
+    "jpy_assumed": 2972,
+    "one_shot_allowed_on_qpu": null
+   },
+   {
+    "device": "IQM Emerald (54 qubits)",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 1,
+    "usd": 18.7,
+    "jpy_assumed": 2805,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IQM Emerald (54 qubits)",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 10,
+    "usd": 19.59,
+    "jpy_assumed": 2938,
+    "one_shot_allowed_on_qpu": null
+   },
+   {
+    "device": "IQM Emerald (54 qubits)",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 1,
+    "usd": 19.0,
+    "jpy_assumed": 2850,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IQM Emerald (54 qubits)",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 10,
+    "usd": 19.91,
+    "jpy_assumed": 2986,
+    "one_shot_allowed_on_qpu": null
+   },
+   {
+    "device": "IonQ Forte",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 1,
+    "usd": 23.56,
+    "jpy_assumed": 3534,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IonQ Forte",
+    "machine_as_tiling": "lenia_os",
+    "tasks": 62,
+    "shots_per_task": 10,
+    "usd": 68.2,
+    "jpy_assumed": 10230,
+    "one_shot_allowed_on_qpu": null
+   },
+   {
+    "device": "IonQ Forte",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 1,
+    "usd": 23.94,
+    "jpy_assumed": 3591,
+    "one_shot_allowed_on_qpu": false
+   },
+   {
+    "device": "IonQ Forte",
+    "machine_as_tiling": "tleibniz_OS",
+    "tasks": 63,
+    "shots_per_task": 10,
+    "usd": 69.3,
+    "jpy_assumed": 10395,
+    "one_shot_allowed_on_qpu": null
+   }
+  ],
+  "both_machines_125_tasks_at_min_shots_usd": {
+   "IQM Garnet (20 qubits)": 39.31,
+   "IQM Emerald (54 qubits)": 39.5,
+   "IonQ Forte": 137.5
+  },
+  "jpy_per_usd_assumed": 150,
+  "rates_source": "reported (search summaries of the AWS pricing page, unopened); verify on the current page; a spending limit must be set first",
+  "sha_circuits_sent_to_aws": false,
+  "why": "the 215-, 218- and 221-qubit circuits exceed every listed gate device (reported 20, 54, 84, perhaps 108); they are simulated exactly on a classical machine instead"
+ },
+ "statuses": {
+  "run_on_aws": false,
+  "signed": false,
+  "published": false
+ }
+}
