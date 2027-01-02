@@ -69,6 +69,8 @@
    "notebook"
   ],
   "playlist": 20,
+  "rumour_squares": 20,
+  "rumour_turns_max": 400,
   "sections_max": 4,
   "sections_min": 2,
   "text": 40,

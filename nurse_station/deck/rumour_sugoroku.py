@@ -21,6 +21,7 @@ def _load(name):
 
 
 dh = _load("door_hanger")
+sc = _load("save_code")
 
 RUMOURS = [
     ("空港の ながい ろうか", "ろうかの 先に、いつも 水たまりが 見える。近づくと 消える、という うわさ。", "逃げ水"),
@@ -126,6 +127,7 @@ canvas{display:block;width:100%;height:auto;border-radius:12px;background:#2b2a2
 .sq.done{background:#dfeedd}.sq.here{background:#fde7b0;font-weight:bold}
 input[type=range],input[type=file]{width:100%}audio{width:100%}
 .msg{min-height:1.6em}
+textarea{font:inherit;width:100%;min-height:80px;padding:8px;margin:4px 0;border:2px solid #78716c;border-radius:10px;background:#fff;color:#1c1917}
 .rest{text-align:center;padding:26px}
 """.strip() + "\n" + dh.CSS
 
@@ -139,7 +141,9 @@ function sv(t,a){var e=document.createElementNS(NS,t);if(a)for(var k in a)e.setA
 function rng(seed){var st=seed&0x7fffffff;return function(n){st=(Math.imul(st,1103515245)+12345)&0x7fffffff;return (st>>>16)%n}}
 DOORHANGER
 var N=D.ring,r=rng(D.seed),rolls=[];for(var i=0;i<400;i++)rolls.push(r(6)+1);
-var S={turns:0,total:0,pos:0,done:{},points:0,laps:0,time:40,resting:false,musicUrl:null,musicName:"",msg:""};
+var L=D.limits;
+SAVECODE
+var S={t:fresh(),code:"",lmsg:"",turns:0,total:0,pos:0,done:{},points:0,laps:0,time:40,resting:false,musicUrl:null,musicName:"",msg:""};
 var root=document.getElementById("app"),shader={ok:null,gl:null,p:null};
 var cv=el("canvas",{width:"360",height:"180","aria-label":"まどの そら(シェーダーで かいた え)"});   // one canvas and one GPU context for the whole visit: a new one per redraw ran out of contexts
 function btn(label,fn,on){var b=el("button",{type:"button"},label);if(on)b.className="on";b.addEventListener("click",fn);return b}
@@ -158,6 +162,10 @@ function ca(){var s=sv("svg",{viewBox:"0 0 88 150","class":"ca",role:"img","aria
 function music(){var p=el("div");p.appendChild(el("label",null,"すきな 音楽(自分の ファイル。この たんまつの なかだけ)"));var i=el("input",{type:"file",accept:"audio/*","aria-label":"音楽の ファイル"});
   i.addEventListener("change",function(){var f=i.files&&i.files[0];if(!f)return;if(S.musicUrl)URL.revokeObjectURL(S.musicUrl);S.musicUrl=URL.createObjectURL(f);S.musicName=f.name;render()});p.appendChild(i);
   if(S.musicUrl){p.appendChild(el("p",{"class":"small"},"えらんだ 曲: "+S.musicName));p.appendChild(el("audio",{controls:"controls",src:S.musicUrl,"aria-label":"えらんだ 曲"}))}return p}
+function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"すごろくの 進みと おみやげポイントを コードに して、市場や 旅行記に わたせます。ポイントは 市場と 同じ 財布です。どこにも おくられません。"));
+  var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.bag={points:S.points,owned:S.t.bag?S.t.bag.owned.slice():[]};var d=[];for(var k in S.done)d.push(+k);o.rumour={turns:S.turns,done:d};S.t=validate(o);S.code=enc(S.t);S.lmsg="コードを つくったよ。";render()}));p.appendChild(out);
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;if(o.bag)S.points=o.bag.points;if(o.rumour){S.turns=o.rumour.turns;S.total=0;for(var i=0;i<S.turns;i++)S.total+=rolls[i];S.pos=S.total%N;S.laps=Math.floor(S.total/N);S.done={};o.rumour.done.forEach(function(x){S.done[x]=true})}S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
+  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで ポイントを つかう →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var q=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");q.insertBefore(doorHanger(),q.firstChild);q.appendChild(el("br"));q.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(q);return}
@@ -173,11 +181,11 @@ function render(){
   var a=el("a",{href:D.wikipedia.base+encodeURIComponent(cur.keyword),target:"_blank",rel:"noopener noreferrer"},"Wikipedia で しらべる");card.appendChild(a);card.appendChild(el("p",{"class":"small"},"おした ときだけ、この ことばが Wikipedia に とどきます。手数料の しくみは ありません。"));
   card.appendChild(btn(S.done[S.pos]?"しらべた(もう スタンプ ずみ)":"しらべた ことに する",function(){if(!S.done[S.pos]){S.done[S.pos]=true;S.points+=D.points.per_checked_square;S.msg="スタンプを おしたよ。+1 点。"}render()},!!S.done[S.pos]));w.appendChild(card);
   w.appendChild(btn("さいころを ふる",function(){S.total+=rolls[S.turns];S.pos=S.total%N;S.laps=Math.floor(S.total/N);S.turns++;S.msg="さいころの 目: "+rolls[S.turns-1];render()}));
-  w.appendChild(el("p",{"class":"msg"},S.msg||"さいころを ふってみよう。ゴールは ないよ。なんど でも まわって いいよ。"));root.appendChild(w);
+  w.appendChild(el("p",{"class":"msg"},S.msg||"さいころを ふってみよう。ゴールは ないよ。なんど でも まわって いいよ。"));root.appendChild(w);root.appendChild(linkPanel());
   drawShader(cv)}
 render();
 })();
-""".replace("DOORHANGER", dh.JS_FN.strip()).strip()
+""".replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()
 
 
 def _h(s):
@@ -187,6 +195,7 @@ def _h(s):
 def html():
     data = build()
     data["frag"] = FRAG
+    data["limits"] = sc.LIMITS
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
