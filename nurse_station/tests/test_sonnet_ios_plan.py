@@ -54,7 +54,7 @@ def test_no_key_address_trademark_or_third_party_picture_and_the_design_cards_ar
     assert ap["third_party_ads_used"] is False and ap["trademark_statements_copied"] is False and ap["sexualized_images_in_the_app"] is False and ap["owner_images_need_use_record"] is True and ap["code_drawn_only"] is True
     ui = P["ui_design_basics"]
     assert len(ui["cards"]) == 8 and ui["timer"] is False and ui["score_pressure"] is False and ui["cards"][-1]["name"] == "ゆっくりした動き" and "点滅なし" in ui["cards"][-1]["exercise"]
-    assert not list((NS / "play").glob("*.webp")) and not list((NS / "play").glob("*.jpg")) and not list((NS / "play").glob("*.png"))
+    assert not list((NS / "play").glob("*.webp")) and not list((NS / "play").glob("*.jpg")) and not [q for q in (NS / "play").glob("*.png") if q.name != "shop_window_art.png"]
 
 
 @pytest.mark.parametrize("edit,needle", [

@@ -69,7 +69,7 @@ def test_the_shop_interior_and_the_wig_are_code_drawn_faceless_with_two_base_for
     a, b = S["shapes"]
     assert (a["id"], a["direction"], b["id"], b["direction"]) == (1, "上へ", 3, "横へ") and a["source_picture_stored"] is False and b["copied"] is False and a["read_by"] == "Claude, in words"
     assert "third-party contest pictures" in S["note"] and "nothing teaches how to reproduce any of those works" in S["note"]
-    assert not list((NS / "play").glob("*.webp")) and not list((NS / "play").glob("*.jpg")) and not list((NS / "play").glob("*.png"))
+    assert not list((NS / "play").glob("*.webp")) and not list((NS / "play").glob("*.jpg")) and not [q for q in (NS / "play").glob("*.png") if q.name != "shop_window_art.png"]
     for w in ("Regina", "レジーナ", "性的"):
         assert w not in HTML and w not in json.dumps({k: v for k, v in S.items() if k not in ("note", "guards")}, ensure_ascii=False)
 

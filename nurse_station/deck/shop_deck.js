@@ -96,6 +96,14 @@ T(s, "0", { x: 6.5, y: 1.8, w: 3.0, h: 1.4, fontSize: 80, bold: true, color: C.a
 T(s, "背中を見る人には、覗く人の顔は見えない。何人並んでも、誰の顔も、前の人には見えない。", { x: 6.5, y: 3.3, w: 3.0, h: 1.6, fontSize: 14, objectName: "Explanation" });
 s.addNotes("§6の設問の私なりの読み方。背中を見る人には顔が見えないので、顔の数は0。列にしても同じ。読み方が合っているかは、あなたの意見で直します。");
 
+// ---- 4b. one picture (an original drawing made in code)
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "§6" });
+s.addText("窓の外の丘(絵)", { placeholder: "title" });
+s.addImage({ path: path.join(__dirname, "..", "play", "shop_window_art.png"), x: 0.5, y: 1.3, w: 5.55, h: 3.57, altText: "店の窓の外の夜の丘。望遠鏡を覗く人の背中と、それを見る人の背中。顔はありません。コードで描いたオリジナルの絵。", objectName: "Window picture" });
+T(s, "店の窓から見える、夜の丘。望遠鏡を覗く人と、その背中を見る人。どちらも、顔のない影絵です。", { x: 6.4, y: 1.4, w: 3.1, h: 1.6, fontSize: 14, objectName: "Picture caption 1" });
+T(s, "この絵は、コードで描いたオリジナルです。写真や、第三者の絵は、使っていません。", { x: 6.4, y: 3.2, w: 3.1, h: 1.4, fontSize: 14, color: C.text2, objectName: "Picture caption 2" });
+s.addNotes("店の窓の外の絵。コードで描いたオリジナルで、写真や第三者の絵は使っていません。顔のない影絵です。");
+
 // ---- 5. beyond dark matter
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "§6" });
 s.addText("ダークマターの奥にあるデザイン", { placeholder: "title" });
@@ -105,25 +113,29 @@ T(s, "光では見えないものを、見える形で決めつけない。", { 
 T(s, "宇宙のエネルギーのおよそ27%が、ダークマターと推定される(一般の知識・未確認)。見えないから、置かずにおく、という設計の心得として読む。", { x: 5.0, y: 2.7, w: 4.5, h: 1.8, fontSize: 14, color: C.background2, objectName: "Body" });
 s.addNotes("ダークマターの割合は、一般の知識として書きました。この資料では、確かめていません。");
 
-// ---- 6. a short scene
+// ---- 6. a short scene (two slides; the words are the owner's own wording; the braces are the owner's)
 pres.addSection({ title: "場面" });
-s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "場面" });
-s.addText("店内の一場面", { placeholder: "title" });
-const lines = [
-  ["紅", C.accent1, "今日の鏡は、少し曇っていますね。"],
-  ["案内役", C.accent2, "曇りは、拭けば晴れます。見えないものは、拭けません。"],
-  ["藍", C.accent3, "望遠鏡の人は、背中しか見せません。"],
-  ["紅", C.accent1, "背中を見る私の顔も、向こうには見えない。"],
-  ["呼び名の札", C.accent5, "(あなたが書く台詞の枠)"],
-  ["案内役", C.accent2, "見えないまま、置いておきましょう。"],
-];
-lines.forEach(([who, col, txt], i) => {
-  const y = 1.3 + i * 0.62;
-  R(s, S.roundRect, { x: 0.5, y: y, w: 1.5, h: 0.46, rectRadius: 0.2, fill: { color: col }, objectName: "Speaker " + (i + 1) });
-  T(s, who, { x: 0.5, y: y, w: 1.5, h: 0.46, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "Speaker name " + (i + 1) });
-  T(s, txt, { x: 2.2, y: y, w: 7.3, h: 0.46, fontSize: 15, valign: "middle", objectName: "Line " + (i + 1) });
-});
-s.addNotes("短い場面。やさしい会話で、誰も急がせません。呼び名の札の台詞は、あなたが書く枠として空けてあります。");
+const sceneSlide = (title, rows) => {
+  const sl = pres.addSlide({ masterName: "LIGHT", sectionTitle: "場面" });
+  sl.addText(title, { placeholder: "title" });
+  rows.forEach(([who, col, txt], i) => {
+    const y = 1.4 + i * 1.25;
+    R(sl, S.roundRect, { x: 0.5, y: y, w: 1.5, h: 0.46, rectRadius: 0.2, fill: { color: col }, objectName: "Speaker " + (i + 1) });
+    T(sl, who, { x: 0.5, y: y, w: 1.5, h: 0.46, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle", objectName: "Speaker name " + (i + 1) });
+    T(sl, txt, { x: 2.2, y: y, w: 7.3, h: 1.1, fontSize: 15, objectName: "Line " + (i + 1) });
+  });
+  sl.addNotes("あなたが書き直した台詞を、そのまま載せました。{ } の部分も、そのままです。誰も急がせない、やわらかい場面です。");
+};
+sceneSlide("店内の一場面(1)", [
+  ["紅", C.accent1, "今日の鏡は、少し曇っていますね。{お買い物の予定でも済ましてしまおうかしら。}"],
+  ["案内役", C.accent2, "曇りは、拭けば晴れます。見えないものは、拭けません。{一緒にお買い物を仕入れる作業を手伝いましょうか?}。"],
+  ["藍", C.accent3, "望遠鏡の人は、背中を向いて何か作業をしているようです。{私達も早く用事を済まして出かける準備を整えましょう。}"],
+]);
+sceneSlide("店内の一場面(2)", [
+  ["紅", C.accent1, "作業をみる背中は私の顔も、向こうの顔もまるで関係なし、ここからは遠くて見えないけれど望遠鏡で何やら探している様子。"],
+  ["呼び名の札", C.accent5, "{一緒にお買い物についていきましょうか?}{それとも、ここでお店の会計に関する準備を進めておきましょうか?}"],
+  ["案内役", C.accent2, "{望遠鏡の方々}は見たいものと。お買い物を用意する為のお店を用意いたしましょう。そうすれば私達の姿が、しっかりと遠くからでも確認することができるでしょう"],
+]);
 
 // ---- 7. lines drawn and next
 pres.addSection({ title: "線引き" });

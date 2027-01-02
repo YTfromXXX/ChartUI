@@ -60,16 +60,26 @@
   },
   {
    "path": "play/shop_interior_deck.pptx",
-   "sha256": "1c31f83e5cf59df94388972f8ba2ff585be76c79012319a2614119d791d04e96",
-   "bytes": 39448
+   "sha256": "5c42f8912fbf7389a4b9bfaf88917bb55a1e327f5b9c71e95cd52246a3413206",
+   "bytes": 252022
+  },
+  {
+   "path": "play/shop_window_art.png",
+   "sha256": "77632833b23c092e6fb8fc797a0d74e716c69a16fd33c0852ab610f3b0543c3c",
+   "bytes": 209256
+  },
+  {
+   "path": "play/shop_window_art.svg",
+   "sha256": "e84cacd0b6ef4a4298f414d6b2a7becca94869df54e883124747492adc7051a8",
+   "bytes": 10369
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "1f93282ba2287faa996071fd024610560382164348329a9786e9a27fa48114cf",
-   "bytes": 11454
+   "sha256": "0cc74859bfd1dc145616511c025882d9fa06ae6a11b57e28ee82c5256ee9041d",
+   "bytes": 11599
   }
  ],
- "manifest_digest_sha256": "059b286be0ca94fa1d3ab1037cad4827c072db69bcf6eaedfe97029c2e1a76aa",
+ "manifest_digest_sha256": "5efac29d60d2320751e64e691e6e820ad9af9a499ce170bfc31952908149eebd",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
