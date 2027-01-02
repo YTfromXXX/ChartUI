@@ -4,7 +4,9 @@
  "note": "Preparation only. Claude neither signs nor goes to AWS and has not verified the two machines, which the owner names and reports. The signature slots are empty and the holder's own key is used later. The distribution of the inventory list (the botanical CRN identity file) and the memory cards is the owner's declared intention with the place and date left as {あとで記載}; it is a record of intent, not a legal promise and not a promise made by Claude. No key, token, address or contract number is stored here.",
  "machines": [
   {
-   "name": "thelm_Leibniz_OS",
+   "name": "tleibniz_OS",
+   "previously_recorded_as": "thelm_Leibniz_OS",
+   "spelling_confirmed_by_owner": true,
    "qubits": 756,
    "owner_reported": true,
    "verified_by_claude": false,
@@ -15,6 +17,8 @@
   },
   {
    "name": "lenia_OS",
+   "previously_recorded_as": null,
+   "spelling_confirmed_by_owner": true,
    "qubits": 744,
    "owner_reported": true,
    "verified_by_claude": false,
@@ -83,7 +87,7 @@
  "checklist": [
   {
    "id": "P1",
-   "item": "2機(thelm_Leibniz_OS 756、lenia_OS 744)の存在と仕様を、オーナーが確認して、文書にする",
+   "item": "2機(tleibniz_OS 756、lenia_OS 744)の存在と仕様を、オーナーが確認して、文書にする",
    "status": "未(オーナーが説明する。私は確かめていない)"
   },
   {

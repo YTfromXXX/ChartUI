@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds play/signing_prep.json: preparation for the owner's OWN signing visit. Two machines named by the owner (thelm_Leibniz_OS 756 qubits, lenia_OS 744 qubits; owner-reported, unverified); an AWS venue; what is signed (the hash of the deliverable list and the hash of an evidence bundle, never 'it works'); a preflight checklist with honest statuses; security items; and the annealing arrangement with flower (010) and hair (101) extended to the snake [+ABCD] / tree [-ABCD] spins, checked by exhaustive enumeration of all 256 configurations. Claude neither signs nor goes to AWS. Standard library only.
+"""Builds play/signing_prep.json: preparation for the owner's OWN signing visit. Two machines named by the owner (tleibniz_OS 756 qubits, lenia_OS 744 qubits; owner-reported, unverified); an AWS venue; what is signed (the hash of the deliverable list and the hash of an evidence bundle, never 'it works'); a preflight checklist with honest statuses; security items; and the annealing arrangement with flower (010) and hair (101) extended to the snake [+ABCD] / tree [-ABCD] spins, checked by exhaustive enumeration of all 256 configurations. Claude neither signs nor goes to AWS. Standard library only.
 
   python deck/signing_prep.py"""
 import itertools
@@ -13,8 +13,8 @@ def C(n):
     return -(-n // 12)
 
 
-def machine(name, n):
-    return {"name": name, "qubits": n, "owner_reported": True, "verified_by_claude": False, "cards_of_12": C(n), "spare": 12 * C(n) - n, "digits_of_states_2_pow_n": len(str(2 ** n)), "classical_simulation_possible": False}
+def machine(name, n, previously=None):
+    return {"name": name, "previously_recorded_as": previously, "spelling_confirmed_by_owner": True, "qubits": n, "owner_reported": True, "verified_by_claude": False, "cards_of_12": C(n), "spare": 12 * C(n) - n, "digits_of_states_2_pow_n": len(str(2 ** n)), "classical_simulation_possible": False}
 
 
 def energy(bits):
@@ -41,7 +41,7 @@ def annealing():
 
 
 CHECKLIST = [
-    ("P1", "2機(thelm_Leibniz_OS 756、lenia_OS 744)の存在と仕様を、オーナーが確認して、文書にする", "未(オーナーが説明する。私は確かめていない)"),
+    ("P1", "2機(tleibniz_OS 756、lenia_OS 744)の存在と仕様を、オーナーが確認して、文書にする", "未(オーナーが説明する。私は確かめていない)"),
     ("P2", "AWS の口座・権限を、最小の権限と多要素認証で整える", "未(オーナー)"),
     ("P3", "署名する対象を決める: 成果物の一覧の要約と、実行記録の要約", "済み(対象の定義のみ)"),
     ("P4", "実行記録(ログ)の取り方と、その要約の計算方法を決める", "未"),
@@ -74,7 +74,7 @@ VERIFY_STEPS = ["受け取った成果物のSHA-256を再計算する", "一覧�
 def build():
     return {"format": "signing-prep/1", "isProvisional": True,
             "note": "Preparation only. Claude neither signs nor goes to AWS and has not verified the two machines, which the owner names and reports. The signature slots are empty and the holder's own key is used later. The distribution of the inventory list (the botanical CRN identity file) and the memory cards is the owner's declared intention with the place and date left as {あとで記載}; it is a record of intent, not a legal promise and not a promise made by Claude. No key, token, address or contract number is stored here.",
-            "machines": [machine("thelm_Leibniz_OS", 756), machine("lenia_OS", 744)],
+            "machines": [machine("tleibniz_OS", 756, "thelm_Leibniz_OS"), machine("lenia_OS", 744)],
             "venue": {"name": "AWS", "device_attached_note": "owner-reported: a benchmark-list device for AI models is attached; not verified", "claude_can_go": False, "claude_has_aws_access": False},
             "what_is_signed": {"items": ["the SHA-256 of the deliverable list (play/sonnet_browser_manifest.json)", "the SHA-256 of an evidence bundle of the run logs"], "not_signed": "the words 'it works' or any claim about qubit count", "signer": "the holder, with their own key", "signed_by_claude": False, "signatures": {"deliverable_list": None, "evidence_bundle": None}},
             "distribution_intent": {"items": ["在庫リスト(ボタニカルCRNファイル)", "メモリーカード(12量子ビットのカード)"], "where_and_when": "{あとで記載}", "declared_by": "the owner", "legal_promise": False, "promise_made_by_claude": False, "crn_note": "CRN here is an identity label such as BOTANICAL:CRN:...; no real contract number is stored"},

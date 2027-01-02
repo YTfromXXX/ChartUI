@@ -55,8 +55,8 @@
   },
   {
    "path": "play/signing_prep.json",
-   "sha256": "1c2b8374cd15c2c213d1cad122732f1579410459d06da8a16a1bf6d26ea22258",
-   "bytes": 5883
+   "sha256": "a954960f252be202c75844aff5cd6acbc72bcf1d4257ec66cbe37124612ab54b",
+   "bytes": 6037
   },
   {
    "path": "play/shop_interior_deck.pptx",
@@ -85,8 +85,8 @@
   },
   {
    "path": "play/aws_plan.json",
-   "sha256": "a5a12bccbce9f3e39709966bf428bba901d8bd495ad35e2d4c6b4a36b81ca658",
-   "bytes": 7674
+   "sha256": "b545251b44d6a49ad04945e527724206ef5ce7a42b50a0fe7cd97036eff46067",
+   "bytes": 7758
   },
   {
    "path": "play/pricing_estimate.json",
@@ -95,8 +95,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "5d1ec001ac440ed5019805c2c3f3f0cda8e6b0d7e5063bcfcb7b0922ae6af4c7",
-   "bytes": 15728
+   "sha256": "241587603453889a45cf87c9f4a68f2ff30cbb08d16ac42b750084f2f8c65727",
+   "bytes": 15852
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -179,7 +179,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "4fa7ba823b4763a103dd41ae3846307a10a2bba18621de91e04990c3bbf7fb3f",
+ "manifest_digest_sha256": "b1dd1b04509918ff75a64378a854daae1c61754c914bdc2e04115fea195b28f8",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

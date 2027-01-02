@@ -23,7 +23,8 @@ def test_the_file_is_current_and_holds_no_secret():
 
 def test_the_two_machines_are_owner_reported_unverified_and_fit_the_cards_of_12_with_no_spare():
     a, b = D["machines"]
-    assert (a["name"], a["qubits"]) == ("thelm_Leibniz_OS", 756) and (b["name"], b["qubits"]) == ("lenia_OS", 744)
+    assert (a["name"], a["qubits"]) == ("tleibniz_OS", 756) and (b["name"], b["qubits"]) == ("lenia_OS", 744)
+    assert a["previously_recorded_as"] == "thelm_Leibniz_OS" and all(m["spelling_confirmed_by_owner"] for m in D["machines"])
     assert all(m["owner_reported"] and not m["verified_by_claude"] and m["spare"] == 0 and not m["classical_simulation_possible"] for m in D["machines"])
     assert (a["cards_of_12"], b["cards_of_12"]) == (63, 62) and a["digits_of_states_2_pow_n"] == len(str(2 ** 756)) == 228 and b["digits_of_states_2_pow_n"] == len(str(2 ** 744)) == 224
 

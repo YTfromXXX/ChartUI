@@ -10,13 +10,14 @@
   },
   "machines": [
    {
-    "name_as_first_given": "thelm_Leibniz_OS",
-    "name_as_given_now": "tleibniz_OS",
-    "qubits": 756,
-    "spelling_to_confirm": true
+    "name": "tleibniz_OS",
+    "previously_recorded_as": "thelm_Leibniz_OS",
+    "spelling_confirmed_by_owner": true,
+    "qubits": 756
    },
    {
     "name": "lenia_OS",
+    "spelling_confirmed_by_owner": true,
     "qubits": 744
    }
   ],
@@ -280,7 +281,7 @@
   ],
   [
    "R8",
-   "装置の名前の綴り(thelm_Leibniz_OS と tleibniz_OS)を、あなたが確定する"
+   "装置の名前は tleibniz_OS と lenia_OS に確定した(あなたが確認済み。以前の thelm_Leibniz_OS は、古い記録)"
   ],
   [
    "R9",

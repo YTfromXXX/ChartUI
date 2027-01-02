@@ -63,7 +63,9 @@ def test_the_ios_app_design_keeps_keys_out_and_reads_signed_files_and_the_tarot_
     assert t["ordered_spreads_of_16"] == 16 * 15 * 14 == 3360 and t["deck_alternative_major_arcana_22"] == 22 * 21 * 20 == 9240 and t["three_cards_total_qubits"] == 3 * 12 == 36 and t["joint_state_simulable"] is False
     assert t["entertainment_only"] and t["no_medical_legal_financial_advice"] and len(t["positions"]) == 3
     assert [s[0] for s in P["connection_steps_owner_side"]] == ["P%d" % i for i in range(1, 9)] and [r[0] for r in P["rules"]] == ["R%d" % i for i in range(1, 11)]
-    assert P["owner_plan_as_told"]["machines"][0]["spelling_to_confirm"] is True and P["owner_plan_as_told"]["shot_duration_wish_seconds"] == 0.03
+    m0, m1 = P["owner_plan_as_told"]["machines"]
+    assert (m0["name"], m0["qubits"], m0["previously_recorded_as"], m0["spelling_confirmed_by_owner"]) == ("tleibniz_OS", 756, "thelm_Leibniz_OS", True) and (m1["name"], m1["qubits"]) == ("lenia_OS", 744) and "tleibniz_OS と lenia_OS に確定した" in " ".join(r[1] for r in P["rules"])
+    assert P["owner_plan_as_told"]["shot_duration_wish_seconds"] == 0.03
 
 
 def test_the_runner_template_has_cost_guards_and_never_reads_a_key():
