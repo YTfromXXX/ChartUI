@@ -109,14 +109,24 @@
    "bytes": 3732
   },
   {
+   "path": "play/pedestal_game.html",
+   "sha256": "e1f443aed38fc00d959ca1fe9d554eadcc20287da38b4a7300a507654627e32f",
+   "bytes": 10957
+  },
+  {
+   "path": "play/pedestal_game.json",
+   "sha256": "4f621f98a10bf3049f4bd1c97c77119c4842597afa5c36fb5a4d61d4ac3549bf",
+   "bytes": 3711
+  },
+  {
    "path": "backend/aws/static_hosting.cfn.yaml",
    "sha256": "cadc67500485d4ddbdcdc2e3dc97a73db029912511190237eead3835af1ccc78",
    "bytes": 3630
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "447654f5a1a897a60e1c683b525a62749dc8fa54f70b054aa442c6ce2169f622",
-   "bytes": 20514
+   "sha256": "72dfe1c92c56aa4b5ed95d04ac38fc793a3a59c48cb91c18ea8b73c38ac705cb",
+   "bytes": 21596
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -199,7 +209,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "a91dbee886bf72d53aba894b0ddd88b8cb1623ecc8845e21f8fcb675076c3fe2",
+ "manifest_digest_sha256": "6313c5f445735d3a097ddaf9e8c717cfec8748362b9bae33e3507504ef9beb13",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
