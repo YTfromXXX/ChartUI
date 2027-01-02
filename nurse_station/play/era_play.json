@@ -1,0 +1,283 @@
+{
+ "format": "play-script/1",
+ "isProvisional": true,
+ "note": "Fiction. All characters are adults (or ageless fairies), the romance is gentle and no real person speaks. The play names no film, novel or manga. The manga ballot ships no titles and the page knows no current ranking. Everything the reader writes stays on the device.",
+ "characters": [
+  {
+   "id": "era",
+   "name": "ERA",
+   "role": "語り(時代)",
+   "adult": true,
+   "kind": "narrator",
+   "about": "ゲームの 語り手。やさしい ことばで、ばめんを つなぐ。"
+  },
+  {
+   "id": "haru",
+   "name": "ハル",
+   "role": "エンジニア",
+   "adult": true,
+   "kind": "human",
+   "about": "病院の 画面を なおす 技術者。ことばは すくない。"
+  },
+  {
+   "id": "mitsu",
+   "name": "ミツ",
+   "role": "看護師",
+   "adult": true,
+   "kind": "human",
+   "about": "夜勤の ある 看護師。よく 笑う。休み時間に 漫画を 読む。"
+  },
+  {
+   "id": "hai",
+   "name": "灰",
+   "role": "妖精",
+   "adult": true,
+   "kind": "fairy",
+   "about": "鱗もようの 翅と、髪に 白い 花の 妖精。年れいの ない 存在。"
+  },
+  {
+   "id": "shekire",
+   "name": "シェキレ",
+   "role": "灰の いとこ",
+   "adult": true,
+   "kind": "fairy",
+   "about": "灰の いとこ。オカリナが すき。てれやさん。"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "lounge",
+   "title": "夜明けの 休憩室",
+   "set": "あたたかい グレージュの 部屋。ノートPCと 湯気の 立つ カップ。",
+   "palette": "warm",
+   "beats": [
+    {
+     "speaker": "era",
+     "line": "これは ゲームの なかの おはなし。夜勤あけの 休憩室から はじまります。",
+     "emotion": "calm",
+     "stage": "朝の 光が さしこむ。"
+    },
+    {
+     "speaker": "haru",
+     "line": "ナースステーションの 画面が まだ ちらつくなら、もう一度 見ます。",
+     "emotion": "shy",
+     "stage": "ノートPCを ひらく。"
+    },
+    {
+     "speaker": "mitsu",
+     "line": "ありがとう。あなたが 来てくれると、画面も 気持ちも 落ち着く。",
+     "emotion": "warm",
+     "stage": "カップを 両手で 持つ。"
+    },
+    {
+     "speaker": "haru",
+     "line": "ぼくは 直しただけです。夜を 守っている あなたの ほうが、ずっと たいへんでしょう。",
+     "emotion": "earnest",
+     "stage": "目を そらして わらう。"
+    },
+    {
+     "speaker": "mitsu",
+     "line": "休み時間に 漫画を 一話だけ 読むのが、ささやかな たのしみなの。あなたは?",
+     "emotion": "playful",
+     "stage": "身を のりだす。"
+    },
+    {
+     "speaker": "era",
+     "line": "ふたりの 話に あわせて、あなたの すきな 漫画を 三つ、書いてみよう。(投票用紙が ひらきます)",
+     "emotion": "gentle",
+     "stage": "机の 上に 小さな 紙が うかぶ。",
+     "cue": {
+      "banner": "manga_top3"
+     }
+    },
+    {
+     "speaker": "haru",
+     "line": "いい 話を ありがとう。ぼくの 三つは、まだ 内緒です。",
+     "emotion": "shy",
+     "stage": "耳が すこし 赤い。"
+    }
+   ]
+  },
+  {
+   "id": "lake",
+   "title": "桜の 湖の 夜明け",
+   "set": "うすい 青と ももいろの 空。水の 上に 花びらが ういている。",
+   "palette": "pastel",
+   "beats": [
+    {
+     "speaker": "era",
+     "line": "桜の 花びらが 水に うく 朝。妖精の 灰と、いとこの シェキレが 出会います。",
+     "emotion": "calm",
+     "stage": "霧が 水面を ゆっくり ながれる。"
+    },
+    {
+     "speaker": "hai",
+     "line": "ひさしぶり、シェキレ。オカリナの 音、まだ 吹ける?",
+     "emotion": "playful",
+     "stage": "鱗もようの 翅が ひかる。"
+    },
+    {
+     "speaker": "shekire",
+     "line": "ド、レ、ミ…までは。ファで いつも 息が 続かないんだ。",
+     "emotion": "shy",
+     "stage": "手彩色の オカリナを ぎゅっと 持つ。"
+    },
+    {
+     "speaker": "hai",
+     "line": "ゆっくりで いいよ。音楽は、急がなくて いいの。",
+     "emotion": "warm",
+     "stage": "となりに すわる。"
+    },
+    {
+     "speaker": "shekire",
+     "line": "灰と 吹くと、どの 年代の 歌も 新しく 聞こえる。",
+     "emotion": "earnest",
+     "stage": "水面に 花びらが 輪を つくる。"
+    },
+    {
+     "speaker": "era",
+     "line": "ふたりの すきな 年代の 音楽を、ジャンルで 三つ、ならべてみよう。(投票用紙が ひらきます)",
+     "emotion": "gentle",
+     "stage": "花びらが 三つ、ならぶ。",
+     "cue": {
+      "banner": "music_top3"
+     }
+    },
+    {
+     "speaker": "hai",
+     "line": "あなたの 三つも、いつか 聞かせてね。",
+     "emotion": "warm",
+     "stage": "わらって うなずく。"
+    },
+    {
+     "speaker": "shekire",
+     "line": "…また 来年の 桜も、いっしょに 見よう。",
+     "emotion": "shy",
+     "stage": "そっと 目を 伏せる。"
+    }
+   ]
+  },
+  {
+   "id": "lace",
+   "title": "白い レースの 建物の 前",
+   "set": "うすい 青に そまった 白い 建物。レースのような かざり。",
+   "palette": "pale-blue",
+   "beats": [
+    {
+     "speaker": "era",
+     "line": "昼すぎ。白い レースのような かざりの 建物の 前で、四人が 出会います。",
+     "emotion": "calm",
+     "stage": "風が 花びらを はこんでくる。"
+    },
+    {
+     "speaker": "haru",
+     "line": "この 劇の せりふは、決まった 形で 書いてあるから、PCも AIも、同じように 読めるんだ。",
+     "emotion": "earnest",
+     "stage": "ノートPCの 画面を 見せる。"
+    },
+    {
+     "speaker": "mitsu",
+     "line": "でも、人の 気持ちは、形に ならない ところも 大切よ。",
+     "emotion": "warm",
+     "stage": "胸の前で 手を あわせる。"
+    },
+    {
+     "speaker": "hai",
+     "line": "だから わたしたちは、ここで いっしょに 演じるの。",
+     "emotion": "playful",
+     "stage": "くるりと まわる。"
+    },
+    {
+     "speaker": "shekire",
+     "line": "ハルさんと ミツさん、お似合いですよ。",
+     "emotion": "playful",
+     "stage": "小さな 声で。"
+    },
+    {
+     "speaker": "mitsu",
+     "line": "もう、からかわないで。",
+     "emotion": "shy",
+     "stage": "笑いながら 手を ふる。"
+    },
+    {
+     "speaker": "era",
+     "line": "おしまい。つづきは、あなたの 票と、あなたの ことばで。休みたいときは、いつでも 休んでね。",
+     "emotion": "gentle",
+     "stage": "幕が おりる。"
+    }
+   ]
+  }
+ ],
+ "ballots": {
+  "manga_top3": {
+   "title": "すきな 漫画 TOP3(じぶんで 書く)",
+   "slots": 3,
+   "free_text": true,
+   "max_chars": 30,
+   "preset_titles": [],
+   "note": "no title list and no ranking data is shipped; the page does not know any current ranking; entries stay on the device"
+  },
+  "music_top3": {
+   "title": "年代ごとの 音楽ジャンル TOP3",
+   "slots": 3,
+   "decades": [
+    "1960年代",
+    "1970年代",
+    "1980年代",
+    "1990年代",
+    "2000年代",
+    "2010年代",
+    "2020年代"
+   ],
+   "genres": [
+    "ポップス",
+    "ロック",
+    "フォーク",
+    "演歌・歌謡曲",
+    "ジャズ",
+    "クラシック",
+    "R&B・ソウル",
+    "ヒップホップ",
+    "ダンス・エレクトロニカ",
+    "アニメ・ゲームの音楽",
+    "映画・舞台の音楽",
+    "民謡・伝統音楽"
+   ],
+   "note": "genres are general categories, not artists or songs; the choice stays on the device"
+  }
+ },
+ "messages": {
+  "manga_empty": "ひとつは 書いてね。",
+  "manga_long": "ひとつは 30 文字までだよ。",
+  "manga_dup": "おなじ 作品が ふたつ あるよ。",
+  "music_decade": "年代を えらんでね。",
+  "music_dup": "おなじ ジャンルが ふたつ あるよ。",
+  "music_empty": "ジャンルを ひとつは えらんでね。",
+  "ok": "バナーに 書いたよ。この 端末の なかだけ。"
+ },
+ "palettes": {
+  "warm": "warm greige",
+  "pastel": "pale blue and pink",
+  "pale-blue": "white lace on pale blue"
+ },
+ "props": {
+  "ocarina": "a hand-painted ceramic ocarina (from the photo the owner showed: read in words, not stored)"
+ },
+ "image_handling": {
+  "ocarinas_photo": "read in words: hand-painted ceramic ocarinas; used as a prop idea; not stored",
+  "cherry_blossom_lake": "read in words: pale blue and pink dawn, petals on water; used as a scene palette; not stored",
+  "white_lace_building": "read in words: a white building with lace-like ornament in pale blue; used as a scene palette; not stored",
+  "fairy_with_scale_wings": "NOT stored, NOT embedded, NOT used (clothing and body are drawn in a sexualised way); only the words 'scale-patterned wings and a white flower in the hair' are used for the fairy's description",
+  "forest_figure": "NOT stored, NOT embedded, NOT used (sexualised)",
+  "estate_caption_photo": "NOT stored, NOT embedded; its trademark and permission caption belongs to the original advertiser and is not reused"
+ },
+ "rules": [
+  "all characters are adults or ageless fairies; the romance is gentle",
+  "no real person speaks or is named",
+  "no title of a film, novel or manga; no ranking data; no artist or song names",
+  "no timer; the reader presses 'next'; a rest is always offered",
+  "everything the reader writes stays on the device; nothing is sent or stored",
+  "no sexualised image is embedded anywhere"
+ ],
+ "problems": []
+}

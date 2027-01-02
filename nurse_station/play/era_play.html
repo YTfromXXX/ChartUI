@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-MqYMnkiWwIKnHGslMhTKMjhGwHI5KTHa817J8Z276yc='; script-src 'sha256-gUdaCVjfrSGCIVipnZJNpM5dr+crlCMHNBCBcWG6PhU='; img-src blob: data:; base-uri 'none'; form-action 'none'"><title>ERA の 劇</title><style>html,body{margin:0;color:#1c1917;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+#bg{min-height:100vh;background-color:#ece6dc;background-size:cover;background-position:center}
+main{max-width:780px;margin:0 auto;padding:16px}
+.panel{background:rgba(243,238,230,.93);border-radius:14px;padding:12px 16px;margin:10px 0}
+#stage[data-scene="warm"]{background:rgba(243,238,230,.95)}
+#stage[data-scene="pastel"]{background:rgba(226,236,250,.95)}
+#stage[data-scene="pale-blue"]{background:rgba(236,242,255,.95)}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 6px}
+.small{font-size:13px;color:#57534e}
+.who{font-weight:bold}.say{font-size:18px;line-height:1.8}.dir{color:#57534e;font-style:italic}
+.tag{display:inline-block;border:1px solid #1c1917;border-radius:10px;padding:0 8px;font-size:12px;margin-left:6px}
+button,select,input[type=text]{font:inherit;padding:8px 10px;margin:3px;border:1px solid #1c1917;background:#fffaf1;color:#1c1917;border-radius:8px}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b9736c;outline-offset:2px}
+.rest{text-align:center;padding:26px}
+.err{color:#8a4b45;font-weight:bold}.ok{color:#2f5d3a;font-weight:bold}
+svg{display:block;max-width:100%;height:auto}</style></head><body><div id="bg"><main><div class="panel"><h1>ERA の 劇</h1><p class="small">ゲームの なかの おはなしです。登場する 人は みんな 架空の 大人(または 年れいの ない 妖精)です。</p></div><div id="stage" class="panel"></div><div class="panel"><label for="pick">うしろに しゃしんを しく(この たんまつの なかだけ。おくらないし、とっておかないよ)</label><br><input type="file" id="pick" accept="image/*"><button type="button" id="clear">はずす</button><p class="small" id="pmsg"></p></div><p class="small panel">ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div><script type="application/json" id="data">{"format":"play-script/1","isProvisional":true,"note":"Fiction. All characters are adults (or ageless fairies), the romance is gentle and no real person speaks. The play names no film, novel or manga. The manga ballot ships no titles and the page knows no current ranking. Everything the reader writes stays on the device.","characters":[{"id":"era","name":"ERA","role":"語り(時代)","adult":true,"kind":"narrator","about":"ゲームの 語り手。やさしい ことばで、ばめんを つなぐ。"},{"id":"haru","name":"ハル","role":"エンジニア","adult":true,"kind":"human","about":"病院の 画面を なおす 技術者。ことばは すくない。"},{"id":"mitsu","name":"ミツ","role":"看護師","adult":true,"kind":"human","about":"夜勤の ある 看護師。よく 笑う。休み時間に 漫画を 読む。"},{"id":"hai","name":"灰","role":"妖精","adult":true,"kind":"fairy","about":"鱗もようの 翅と、髪に 白い 花の 妖精。年れいの ない 存在。"},{"id":"shekire","name":"シェキレ","role":"灰の いとこ","adult":true,"kind":"fairy","about":"灰の いとこ。オカリナが すき。てれやさん。"}],"scenes":[{"id":"lounge","title":"夜明けの 休憩室","set":"あたたかい グレージュの 部屋。ノートPCと 湯気の 立つ カップ。","palette":"warm","beats":[{"speaker":"era","line":"これは ゲームの なかの おはなし。夜勤あけの 休憩室から はじまります。","emotion":"calm","stage":"朝の 光が さしこむ。"},{"speaker":"haru","line":"ナースステーションの 画面が まだ ちらつくなら、もう一度 見ます。","emotion":"shy","stage":"ノートPCを ひらく。"},{"speaker":"mitsu","line":"ありがとう。あなたが 来てくれると、画面も 気持ちも 落ち着く。","emotion":"warm","stage":"カップを 両手で 持つ。"},{"speaker":"haru","line":"ぼくは 直しただけです。夜を 守っている あなたの ほうが、ずっと たいへんでしょう。","emotion":"earnest","stage":"目を そらして わらう。"},{"speaker":"mitsu","line":"休み時間に 漫画を 一話だけ 読むのが、ささやかな たのしみなの。あなたは?","emotion":"playful","stage":"身を のりだす。"},{"speaker":"era","line":"ふたりの 話に あわせて、あなたの すきな 漫画を 三つ、書いてみよう。(投票用紙が ひらきます)","emotion":"gentle","stage":"机の 上に 小さな 紙が うかぶ。","cue":{"banner":"manga_top3"}},{"speaker":"haru","line":"いい 話を ありがとう。ぼくの 三つは、まだ 内緒です。","emotion":"shy","stage":"耳が すこし 赤い。"}]},{"id":"lake","title":"桜の 湖の 夜明け","set":"うすい 青と ももいろの 空。水の 上に 花びらが ういている。","palette":"pastel","beats":[{"speaker":"era","line":"桜の 花びらが 水に うく 朝。妖精の 灰と、いとこの シェキレが 出会います。","emotion":"calm","stage":"霧が 水面を ゆっくり ながれる。"},{"speaker":"hai","line":"ひさしぶり、シェキレ。オカリナの 音、まだ 吹ける?","emotion":"playful","stage":"鱗もようの 翅が ひかる。"},{"speaker":"shekire","line":"ド、レ、ミ…までは。ファで いつも 息が 続かないんだ。","emotion":"shy","stage":"手彩色の オカリナを ぎゅっと 持つ。"},{"speaker":"hai","line":"ゆっくりで いいよ。音楽は、急がなくて いいの。","emotion":"warm","stage":"となりに すわる。"},{"speaker":"shekire","line":"灰と 吹くと、どの 年代の 歌も 新しく 聞こえる。","emotion":"earnest","stage":"水面に 花びらが 輪を つくる。"},{"speaker":"era","line":"ふたりの すきな 年代の 音楽を、ジャンルで 三つ、ならべてみよう。(投票用紙が ひらきます)","emotion":"gentle","stage":"花びらが 三つ、ならぶ。","cue":{"banner":"music_top3"}},{"speaker":"hai","line":"あなたの 三つも、いつか 聞かせてね。","emotion":"warm","stage":"わらって うなずく。"},{"speaker":"shekire","line":"…また 来年の 桜も、いっしょに 見よう。","emotion":"shy","stage":"そっと 目を 伏せる。"}]},{"id":"lace","title":"白い レースの 建物の 前","set":"うすい 青に そまった 白い 建物。レースのような かざり。","palette":"pale-blue","beats":[{"speaker":"era","line":"昼すぎ。白い レースのような かざりの 建物の 前で、四人が 出会います。","emotion":"calm","stage":"風が 花びらを はこんでくる。"},{"speaker":"haru","line":"この 劇の せりふは、決まった 形で 書いてあるから、PCも AIも、同じように 読めるんだ。","emotion":"earnest","stage":"ノートPCの 画面を 見せる。"},{"speaker":"mitsu","line":"でも、人の 気持ちは、形に ならない ところも 大切よ。","emotion":"warm","stage":"胸の前で 手を あわせる。"},{"speaker":"hai","line":"だから わたしたちは、ここで いっしょに 演じるの。","emotion":"playful","stage":"くるりと まわる。"},{"speaker":"shekire","line":"ハルさんと ミツさん、お似合いですよ。","emotion":"playful","stage":"小さな 声で。"},{"speaker":"mitsu","line":"もう、からかわないで。","emotion":"shy","stage":"笑いながら 手を ふる。"},{"speaker":"era","line":"おしまい。つづきは、あなたの 票と、あなたの ことばで。休みたいときは、いつでも 休んでね。","emotion":"gentle","stage":"幕が おりる。"}]}],"ballots":{"manga_top3":{"title":"すきな 漫画 TOP3(じぶんで 書く)","slots":3,"free_text":true,"max_chars":30,"preset_titles":[],"note":"no title list and no ranking data is shipped; the page does not know any current ranking; entries stay on the device"},"music_top3":{"title":"年代ごとの 音楽ジャンル TOP3","slots":3,"decades":["1960年代","1970年代","1980年代","1990年代","2000年代","2010年代","2020年代"],"genres":["ポップス","ロック","フォーク","演歌・歌謡曲","ジャズ","クラシック","R&B・ソウル","ヒップホップ","ダンス・エレクトロニカ","アニメ・ゲームの音楽","映画・舞台の音楽","民謡・伝統音楽"],"note":"genres are general categories, not artists or songs; the choice stays on the device"}},"messages":{"manga_empty":"ひとつは 書いてね。","manga_long":"ひとつは 30 文字までだよ。","manga_dup":"おなじ 作品が ふたつ あるよ。","music_decade":"年代を えらんでね。","music_dup":"おなじ ジャンルが ふたつ あるよ。","music_empty":"ジャンルを ひとつは えらんでね。","ok":"バナーに 書いたよ。この 端末の なかだけ。"},"palettes":{"warm":"warm greige","pastel":"pale blue and pink","pale-blue":"white lace on pale blue"},"props":{"ocarina":"a hand-painted ceramic ocarina (from the photo the owner showed: read in words, not stored)"},"image_handling":{"ocarinas_photo":"read in words: hand-painted ceramic ocarinas; used as a prop idea; not stored","cherry_blossom_lake":"read in words: pale blue and pink dawn, petals on water; used as a scene palette; not stored","white_lace_building":"read in words: a white building with lace-like ornament in pale blue; used as a scene palette; not stored","fairy_with_scale_wings":"NOT stored, NOT embedded, NOT used (clothing and body are drawn in a sexualised way); only the words 'scale-patterned wings and a white flower in the hair' are used for the fairy's description","forest_figure":"NOT stored, NOT embedded, NOT used (sexualised)","estate_caption_photo":"NOT stored, NOT embedded; its trademark and permission caption belongs to the original advertiser and is not reused"},"rules":["all characters are adults or ageless fairies; the romance is gentle","no real person speaks or is named","no title of a film, novel or manga; no ranking data; no artist or song names","no timer; the reader presses 'next'; a rest is always offered","everything the reader writes stays on the device; nothing is sent or stored","no sexualised image is embedded anywhere"],"problems":[]}</script><script>(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent);
+var M=D.messages;
+function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+function sv(t,a,txt){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,String(a[k]));if(txt!==undefined)e.textContent=txt;return e}
+var beats=[];D.scenes.forEach(function(s){s.beats.forEach(function(b,i){beats.push({scene:s,beat:b,first:i===0})})});
+var names={};D.characters.forEach(function(c){names[c.id]=c});
+var at=0,resting=false,bannerMsg="",bannerOut=null,form={manga:["","",""],decade:"",genres:["","",""]};
+function resetForm(){form={manga:["","",""],decade:"",genres:["","",""]};bannerMsg="";bannerOut=null}
+var stage=document.getElementById("stage");
+function banner(id){
+  var box=el("div",{"class":"panel"});var bl=D.ballots[id];box.appendChild(el("h2",null,bl.title));
+  if(id==="manga_top3"){
+    var ins=[];for(var i=0;i<bl.slots;i++){var inp=el("input",{type:"text",maxlength:"60","aria-label":(i+1)+"いの 漫画",placeholder:(i+1)+"い(じぶんで 書く)"});inp.value=form.manga[i];ins.push(inp);box.appendChild(inp)}
+    box.appendChild(el("p",{"class":"small"},"作品名の 一覧は ありません。今の ランキングも しりません。あなたの すきな ものを 書いてね。"));
+    var go=el("button",{type:"button"},"バナーに 書く");go.addEventListener("click",function(){
+      form.manga=ins.map(function(x){return x.value});var es=ins.map(function(x){return x.value.trim()}).filter(function(x){return x.length>0});var key="ok";
+      if(es.length===0)key="manga_empty";else if(es.some(function(x){return x.length>bl.max_chars}))key="manga_long";
+      else{var seen={};es.forEach(function(x){var k=x.toLowerCase();if(seen[k])key="manga_dup";seen[k]=true})}
+      bannerMsg=M[key];bannerOut=key==="ok"?{title:"すきな 漫画 TOP3",sub:"",items:es}:null;render()});
+    box.appendChild(go);
+  }else{
+    var ds=el("select",{"aria-label":"年代"});ds.appendChild(el("option",{value:""},"年代を えらぶ"));bl.decades.forEach(function(d){ds.appendChild(el("option",{value:d},d))});ds.value=form.decade;box.appendChild(ds);
+    var sels=[];for(var j=0;j<bl.slots;j++){var s=el("select",{"aria-label":(j+1)+"いの ジャンル"});s.appendChild(el("option",{value:""},(j+1)+"い:えらぶ"));bl.genres.forEach(function(g){s.appendChild(el("option",{value:g},g))});s.value=form.genres[j];sels.push(s);box.appendChild(s)}
+    box.appendChild(el("p",{"class":"small"},"ジャンルは おおまかな くくりです。曲名や 歌手の 名前は ありません。"));
+    var go2=el("button",{type:"button"},"バナーに 書く");go2.addEventListener("click",function(){
+      form.decade=ds.value;form.genres=sels.map(function(x){return x.value});var gs=sels.map(function(x){return x.value}).filter(function(x){return x});var key="ok";
+      if(ds.value==="")key="music_decade";else if(gs.length===0)key="music_empty";else if(new Set(gs).size!==gs.length)key="music_dup";
+      bannerMsg=M[key];bannerOut=key==="ok"?{title:"おんがく TOP3",sub:ds.value,items:gs}:null;render()});
+    box.appendChild(go2);
+  }
+  var clr=el("button",{type:"button"},"消す");clr.addEventListener("click",function(){resetForm();render()});box.appendChild(clr);
+  box.appendChild(el("p",{"class":bannerOut?"ok":"err","aria-live":"polite"},bannerMsg));
+  if(bannerOut){var s=sv("svg",{viewBox:"0 0 480 200",role:"img","aria-label":"投票用紙バナー"});
+    s.appendChild(sv("rect",{x:2,y:2,width:476,height:196,rx:14,fill:"#fffaf1",stroke:"#1c1917","stroke-width":3}));
+    s.appendChild(sv("text",{x:24,y:42,"font-size":24,"font-weight":"bold",fill:"#1c1917"},bannerOut.title));
+    if(bannerOut.sub)s.appendChild(sv("text",{x:330,y:42,"font-size":20,fill:"#5a3b1f"},bannerOut.sub));
+    bannerOut.items.forEach(function(t,k){s.appendChild(sv("text",{x:24,y:90+k*38,"font-size":22,fill:"#1c1917"},(k+1)+"い  "+t))});
+    box.appendChild(s)}
+  return box}
+function render(){
+  while(stage.firstChild)stage.removeChild(stage.firstChild);
+  var cur=beats[at];stage.setAttribute("data-scene",cur.scene.palette);
+  if(resting){var r=el("div",{"class":"rest"},"やすんでいるよ。もどりたくなったら もどってね。");var b=el("button",{type:"button"},"戻る");b.addEventListener("click",function(){resting=false;render()});r.appendChild(el("br"));r.appendChild(b);stage.appendChild(r);return}
+  if(cur.first){stage.appendChild(el("h1",null,cur.scene.title));stage.appendChild(el("p",{"class":"small"},cur.scene.set))}
+  var c=names[cur.beat.speaker];
+  var who=el("p",{"class":"who"},c.name);who.appendChild(el("span",{"class":"tag"},c.role));stage.appendChild(who);
+  stage.appendChild(el("p",{"class":"say","aria-live":"polite"},cur.beat.line));
+  stage.appendChild(el("p",{"class":"dir"},"("+cur.beat.stage+")"));
+  var nav=el("div",null);
+  var back=el("button",{type:"button"},"もどる");back.disabled=at===0;back.addEventListener("click",function(){at--;resetForm();render()});
+  var next=el("button",{type:"button"},at===beats.length-1?"はじめから":"つぎへ");next.addEventListener("click",function(){at=at===beats.length-1?0:at+1;resetForm();render()});
+  var rest=el("button",{type:"button"},"休む");rest.addEventListener("click",function(){resting=true;render()});
+  nav.appendChild(back);nav.appendChild(next);nav.appendChild(rest);stage.appendChild(nav);
+  stage.appendChild(el("p",{"class":"small"},(at+1)+" / "+beats.length));
+  if(cur.beat.cue)stage.appendChild(banner(cur.beat.cue.banner));
+}
+var pick=document.getElementById("pick"),clear=document.getElementById("clear"),bg=document.getElementById("bg"),pmsg=document.getElementById("pmsg"),url=null;
+function setBg(u){if(url)URL.revokeObjectURL(url);url=u;bg.style.backgroundImage=u?'url("'+u+'")':"none"}
+pick.addEventListener("change",function(){var f=pick.files&&pick.files[0];if(!f)return;
+  if(f.type.indexOf("image/")!==0){pmsg.textContent="がぞうの ファイルを えらんでね。";pick.value="";return}
+  if(f.size>20000000){pmsg.textContent="ファイルが おおきすぎるよ。";pick.value="";return}
+  setBg(URL.createObjectURL(f));pmsg.textContent="しゃしんは、この たんまつの なかだけ。おくらないし、とっておかないよ。"});
+clear.addEventListener("click",function(){setBg(null);pick.value="";pmsg.textContent="はずしたよ。"});
+render();
+})();</script></body></html>
