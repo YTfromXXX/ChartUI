@@ -34,6 +34,7 @@ def test_the_alto_staff_is_the_one_in_the_picture_the_owner_showed():
     lines, spaces = al.staff_names("alto")
     assert lines == ["F3", "A3", "C4", "E4", "G4"] and spaces == ["G3", "B3", "D4", "F4"] and al.c_line("alto") == 3
     assert "".join(n[0] for n in lines) == "FACEG" and "".join(n[0] for n in spaces) == "GBDF"              # the two mnemonics of the lesson
+    assert [s["n"] for s in J["lesson"]["steps"]] == list(range(1, 9)) and J["lesson"]["steps"][-1]["title"] == "休み方"
     assert J["lesson"]["steps"][1]["body"].startswith("第1線は F3、第2線は A3、第3線は C4、第4線は E4、第5線は G4。間は、下から G3、B3、D4、F4")
 
 
@@ -66,6 +67,22 @@ def test_the_quiz_has_three_kinds_and_every_answer_is_recomputed():
     assert [x["position"] for x in q if x["kind"] == "alto_position_to_note"] == list(range(9))
 
 
+def test_landmarks_viola_strings_and_the_two_shortcuts_are_computed_not_typed():
+    a = J["alto"]
+    assert a["landmarks"] == {"middle": "C4", "top_line": "G4", "bottom_line": "F3"} and [al.position_of("alto", al.step(a["landmarks"][k])) for k in ("middle", "top_line", "bottom_line")] == [4, 8, 0]
+    v = a["viola_open_strings"]
+    assert [x["string"] for x in v] == ["C3", "G3", "D4", "A4"] and [x["position"] for x in v] == [-3, 1, 5, 9] and all(x["on_a_space"] for x in v)         # every open string is on a space
+    assert [al.step(v[i + 1]["string"]) - al.step(v[i]["string"]) for i in range(3)] == [4, 4, 4]                                                   # tuned in fifths: 4 diatonic steps apart
+    assert [x["position_name"] for x in v] == ["3 below line 1", "space 1", "space 3", "1 above line 5"]
+    # the two shortcuts of step 7: treble -> letter up one and an octave down; bass -> letter down one and an octave up
+    for p in range(0, 9):
+        t = al.pitch_at("treble", p)
+        b = al.pitch_at("bass", p)
+        assert al.pitch_at("alto", p) == (b - 1) + 7
+        assert al.pitch_at("alto", p) == (t - 7) + 1                                                                                                # up one letter, down an octave
+    assert "近道は、補助輪" in HTML and "ヴィオラの4本の弦は、すべて「間」" in HTML and "目印から読む" in HTML
+
+
 def test_position_names():
     assert [al.position_name(p) for p in (0, 1, 2, 7, 8, -2, 10)] == ["line 1", "space 1", "line 2", "space 4", "line 5", "2 below line 1", "2 above line 5"]
 
@@ -73,7 +90,7 @@ def test_position_names():
 def test_the_lesson_is_honest_original_and_gentle():
     L = J["lesson"]
     assert "完全な音楽教育ではなく" in HTML and "まだ書いていない単元" in HTML and len(L["not_written_yet"]) == 7 and set(L["fairies"]) == set(al.FAIRIES)
-    assert "Not a complete music education" in J["note"] and "No article text is copied" in J["note"] and "not readable" in J["note"]
+    assert "Not a complete music education" in J["note"] and "No article text is copied" in J["note"] and "read once" in J["note"] and "not stored" in J["note"]
     txt = json.dumps(J, ensure_ascii=False)
     assert "tissimo" not in txt.lower() and "guido" not in txt.lower()                                      # no article text or source names copied
     assert any("no timer, no streak" in r for r in J["rules"]) and any("no real person speaks" in r for r in J["rules"])

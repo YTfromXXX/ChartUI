@@ -1,7 +1,7 @@
 {
  "format": "alto-clef-lesson/1",
  "isProvisional": true,
- "note": "Original lesson written from general music knowledge. Not a complete music education: one unit plus a list of units not written yet. No article text is copied and no picture is stored. The source URL named by the owner was not readable from this environment when this was written.",
+ "note": "Original lesson written from general music knowledge. Not a complete music education: one unit plus a list of units not written yet. No article text is copied and no picture is stored. The source article named by the owner could not be read when this was written; after the owner allowed the site it was read once (2027-01-02) only to cross-check facts, not stored, and two steps (landmarks, the viola strings) were added in the lesson's own words.",
  "model": {
   "pitch": "diatonic step d = 7*octave + letter (C=0..B=6), middle C = C4 = 28",
   "position": "0 = line 1, 1 = space 1, ..., 8 = line 5",
@@ -36,7 +36,38 @@
    "D4",
    "F4"
   ],
-  "middle_c_on_line": 3
+  "middle_c_on_line": 3,
+  "landmarks": {
+   "middle": "C4",
+   "top_line": "G4",
+   "bottom_line": "F3"
+  },
+  "viola_open_strings": [
+   {
+    "string": "C3",
+    "position": -3,
+    "position_name": "3 below line 1",
+    "on_a_space": true
+   },
+   {
+    "string": "G3",
+    "position": 1,
+    "position_name": "space 1",
+    "on_a_space": true
+   },
+   {
+    "string": "D4",
+    "position": 5,
+    "position_name": "space 3",
+    "on_a_space": true
+   },
+   {
+    "string": "A4",
+    "position": 9,
+    "position_name": "1 above line 5",
+    "on_a_space": true
+   }
+  ]
  },
  "conversions": {
   "alto_vs_treble_steps_lower": 6,
@@ -182,6 +213,21 @@
    },
    {
     "n": 5,
+    "title": "目印から読む",
+    "body": "毎回、下から数えません。目印は3つ。中央のド(C4、第3線)、いちばん上の線(G4)、いちばん下の線(F3)。ほかの音は、目印から1〜2歩として読みます。"
+   },
+   {
+    "n": 6,
+    "title": "ヴィオラの4本の弦は、すべて「間」",
+    "body": "ヴィオラの弦は、低い方から C3、G3、D4、A4。アルト譜表では、C3 は譜表のずっと下の間、G3 は第1間、D4 は第3間、A4 は第5線の上の間に書かれます。"
+   },
+   {
+    "n": 7,
+    "title": "近道は、補助輪",
+    "body": "ト音記号で読んだ音は、名前を1つ上の文字にして1オクターブ下げるとアルト譜表の音。ヘ音記号からは、1つ下の文字にして1オクターブ上げます。確かめるために使って、そのあとは目印に戻ります。"
+   },
+   {
+    "n": 8,
     "title": "休み方",
     "body": "分からなくても大丈夫です。答えは、いつでも見られます。疲れたら、ここで休みます。急ぎません。"
    }
@@ -190,7 +236,7 @@
    "紅": "位置を声に出して数える。「線、間、線、間…」と、下から。",
    "藍": "線は F A C E G、間は G B D F と、口ずさんで覚える(自分の合言葉を作ってよい)。",
    "灰": "ハ音記号のもとの形は「C」という文字。文字が飾られて、記号になった。",
-   "朱": "ヴィオラの楽譜を想像する。中くらいの声の楽器が、この高さを歌う。"
+   "朱": "ヴィオラの楽譜を想像する。中くらいの声の楽器が、この高さを歌う。4本の弦は、すべて間の音。"
   },
   "not_written_yet": [
    "五線と加線、音符の長さ",

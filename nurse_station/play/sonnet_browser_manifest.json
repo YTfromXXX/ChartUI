@@ -220,13 +220,13 @@
   },
   {
    "path": "play/alto_clef_lesson.json",
-   "sha256": "45d78dbb1739cd2067a4c82ec824a3a764062ee18b5c364178fe3951aea2af89",
-   "bytes": 7362
+   "sha256": "90ad36988cafb607237242be655d58b5d131e79da666955beacfcb6caf6bdffe",
+   "bytes": 9038
   },
   {
    "path": "play/alto_clef_lesson.html",
-   "sha256": "b6a232ebdc4b6ee635de304109d3368a92edab4b382372ce672ffb4580b8d56f",
-   "bytes": 13715
+   "sha256": "e77c113fa11ff16f40d5765b5034696973edbed2a6028acfd7e3cfc8186d4d05",
+   "bytes": 15156
   },
   {
    "path": "ios/FairyLessons/Package.swift",
@@ -240,12 +240,12 @@
   },
   {
    "path": "ios/FairyLessons/Tests/FairyLessonsTests/FairyLessonsTests.swift",
-   "sha256": "8c3c73d32f56f7a12255db0200add426ac647aae730b5fe0c9582b0ee603fb5f",
-   "bytes": 4855
+   "sha256": "6fb14aff013487a0ce3c71bca1e87291ef4828f78587404a8a9f2e3718e6aad3",
+   "bytes": 5593
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "9343102e2dc608a6f0fb7f4009c5e45b1072b39c7b2901f6d72089d6f39d40b6",
+   "sha256": "a9b109047dab7357b9426bf56ab0314a31231bee5daf95630171af92ef3af7a7",
    "bytes": 13052
   },
   {
@@ -315,8 +315,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "94cc752dc0327c0115d39ed225334d58ebe7f7446e7ebd4cdc665e89dcb2b804",
-   "bytes": 48630
+   "sha256": "a7a0a28b6e623b5daac2beff08d3ebf1ecffd88525ade9b405af277a36d794d1",
+   "bytes": 49185
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -399,7 +399,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "e94d2de3b8dd8d8135a102055dfac3df27f82b79ea895c9e35e0a1dd935c3578",
+ "manifest_digest_sha256": "19227c58d6cadab707a436abc61ad7c3f9bd0e23507f232e4c6be2cec0ea6fd7",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

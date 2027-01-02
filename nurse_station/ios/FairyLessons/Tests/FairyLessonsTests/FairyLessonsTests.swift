@@ -3,7 +3,8 @@ import XCTest
 
 /// The Python reference (deck/alto_clef_lesson.py) writes play/alto_clef_lesson.json. These tests read that file and check that the Swift arithmetic gives the same answers for every clef and every quiz question.
 private struct ClefInfo: Decodable { let lines: [String]; let spaces: [String]; let middle_c_on_line: Int? }
-private struct Alto: Decodable { let lines_bottom_to_top: [String]; let spaces_bottom_to_top: [String]; let middle_c_on_line: Int }
+private struct Viola: Decodable { let string: String; let position: Int; let position_name: String; let on_a_space: Bool }
+private struct Alto: Decodable { let lines_bottom_to_top: [String]; let spaces_bottom_to_top: [String]; let middle_c_on_line: Int; let viola_open_strings: [Viola] }
 private struct Conv: Decodable { let alto_vs_treble_steps_lower: Int; let alto_vs_bass_steps_higher: Int }
 private struct Q: Decodable { let kind: String; let position: Int?; let answer: String?; let full: String?; let note: String?; let answer_position: Int?; let answer_text: String?; let steps_lower: Int? }
 private struct Lesson: Decodable { let all_clefs: [String: ClefInfo]; let alto: Alto; let conversions: Conv; let quiz: [Q] }
@@ -68,6 +69,18 @@ final class FairyLessonsTests: XCTestCase {
             }
         }
         XCTAssertEqual(kinds, ["alto_position_to_note", "alto_note_to_position", "treble_vs_alto"])
+    }
+
+    func testViolaOpenStringsAreAllOnSpacesAndAgreeWithPython() throws {
+        let l = try lesson()
+        XCTAssertEqual(l.alto.viola_open_strings.map { $0.string }, ["C3", "G3", "D4", "A4"])
+        for s in l.alto.viola_open_strings {
+            let p = try XCTUnwrap(Pitch(name: s.string))
+            let pos = StaffMath.position(clef: .alto, pitch: p)
+            XCTAssertEqual(pos, s.position, s.string)
+            XCTAssertEqual(StaffMath.positionName(pos), s.position_name, s.string)
+            XCTAssertTrue(pos % 2 != 0 && s.on_a_space, s.string)
+        }
     }
 
     func testPitchNamesRoundTripAndBadNamesAreNil() {
