@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-YkjsjSmKaU/YqEh1FAVm0Y1iPiyv2avyMzhOg4z/GF0='; script-src 'sha256-JMhYwJtWJlwcNlCJrZ2Uo2+/vJjBsFbsSB6aKe70p4c='; base-uri 'none'; form-action 'none'">
+<title>そろばんと88(デモ)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#00195E;color:#00195E;font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic",sans-serif;line-height:1.6}
+main{max-width:520px;margin:0 auto;background:#DCEBFF}
+.bar{background:#00195E;color:#fff;padding:14px 16px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800}.slot{font-size:15px}
+.body{padding:14px 16px 28px}h2{font-size:19px;margin:0 0 6px}h3{font-size:16px;margin:0 0 4px}p,li,label{font-size:15px}
+.demo{display:inline-block;font-size:12px;font-weight:700;border:1px solid #00195E;border-radius:4px;padding:0 6px;background:#fff}
+.panel{background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0}
+input[type=range]{width:100%}
+svg{width:100%;height:auto;display:block}
+#facts{font-size:14px;margin:4px 0;padding-left:20px}
+.rest{font-size:14px}
+input:focus-visible{outline:3px solid #F58242;outline-offset:2px}
+</style></head>
+<body><main><header class="bar"><div class="top"><span class="brand">Sonnet Browser</span><span class="slot">(そろばん):(88)</span></div></header><div class="body"><h2>そろばんと88</h2><p><span class="demo">デモ</span> 数を 0 から 100 まで動かします。上2つ・下5つの球の軸は、0〜15 の16通り(16進の1桁、A B C D の4ビット)です。軸が2本なら 256 通りで、以前の蛇と木の8スピンと同じ形です。音は出ません。</p><div class="panel"><label for="n">数: <strong id="nv"></strong></label><input id="n" type="range" min="0" max="100" value="88"><p id="bin"></p><ul id="facts"><li id="top"></li><li id="rows"></li><li id="key"></li></ul></div><div class="panel"><h3>そろばん(横にした形)</h3><div id="soroban"></div></div><div class="panel"><h3>B のマスの楽譜</h3><div id="staff"></div></div><div class="panel"><h3>結び目(9個ずつ)</h3><div id="knots"></div></div><p class="rest">物理の法則の適用、ノイズの係数、学習の作用は、ここでは式にしていません(比喩のままです)。休んでもかまいません。</p></div></main>
+<script>(function(){
+/*sor-begin*/
+var NOTES=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],LETTER=[0,0,1,1,2,3,3,4,4,5,5,6],MAXN=100;
+function rod(d){var u=Math.min(2,Math.floor(d/5));return [u,d-5*u];}
+function info(n){if(!(n>=0&&n<=MAXN))throw new Error('n');var hi=n>>4,lo=n&15,o={n:n,hex:[hi,lo],rods:[rod(hi),rod(lo)],bits7:('0000000'+n.toString(2)).slice(-7),top4_of_7:n>>3,rows9:[Math.floor(n/9),n%9]};
+if(n>=1&&n<=88){var midi=n+20,d=7*(Math.floor(midi/12)-1)+LETTER[midi%12],tr=midi>=60;o.key=n;o.midi=midi;o.name=NOTES[midi%12]+String(Math.floor(midi/12)-1);o.sharp=NOTES[midi%12].indexOf('♯')>=0;o.clef=tr?'treble':'bass';o.steps=d-(tr?30:18);}
+else{o.key=null;o.midi=null;o.name=null;o.sharp=false;o.clef=null;o.steps=null;}return o;}
+/*sor-end*/
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i);};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function txt(p,x,y,s,size,anchor,fill){var t=el('text',{x:x,y:y,'font-size':size,'text-anchor':anchor||'start',fill:fill||'#00195E'},p);t.textContent=s;return t;}
+function drawRods(o){var s=$('soroban');clear(s);var v=el('svg',{viewBox:'0 0 300 190',role:'img','aria-label':'そろばんを横にした絵。上2つ、下5つの球の軸が2本。'},s);var t0=el('title',{},v);t0.textContent='soroban turned sideways, two rods';
+ el('rect',{x:'0',y:'0',width:'300',height:'190',rx:'10',fill:'#FFFFFF'},v);
+ el('rect',{x:'98',y:'8',width:'8',height:'130',fill:'#00195E'},v);
+ for(var r=0;r<2;r++){var y=40+r*62,u=o.rods[r][0],l=o.rods[r][1];el('line',{x1:'10',y1:y,x2:'290',y2:y,stroke:'#00195E','stroke-width':'3'},v);
+  for(var j=0;j<2;j++){var x=j<u?(88-22*j):(44-22*j+22);el('circle',{cx:x,cy:y,r:'10',fill:j<u?'#F58242':'#DCEBFF',stroke:'#00195E','stroke-width':'2'},v);}
+  for(var i=0;i<5;i++){var x2=i<l?(124+22*i):(290-12-22*(4-i));el('circle',{cx:x2,cy:y,r:'10',fill:i<l?'#7BBDFF':'#DCEBFF',stroke:'#00195E','stroke-width':'2'},v);}
+  txt(v,10,y-16,(r===0?'上の軸 ':'下の軸 ')+o.hex[r].toString(16).toUpperCase()+'(='+o.hex[r]+')',13);}
+ txt(v,98,158,'天(5)',12,'end');txt(v,112,158,'地(1)',12,'start');
+ var lab=['A','B','C','D'],w=[8,4,2,1];for(var k=0;k<4;k++){var bit=(o.hex[0]>>(3-k))&1;el('rect',{x:10+k*28,y:'162',width:'24',height:'22',rx:'4',fill:bit?'#00195E':'#FFFFFF',stroke:'#00195E','stroke-width':'2'},v);txt(v,22+k*28,178,lab[k],13,'middle',bit?'#FFFFFF':'#00195E');}
+ for(var k2=0;k2<4;k2++){var bit2=(o.hex[1]>>(3-k2))&1;el('rect',{x:160+k2*28,y:'162',width:'24',height:'22',rx:'4',fill:bit2?'#00195E':'#FFFFFF',stroke:'#00195E','stroke-width':'2'},v);txt(v,172+k2*28,178,lab[k2],13,'middle',bit2?'#FFFFFF':'#00195E');}}
+function drawStaff(o){var s=$('staff');clear(s);var v=el('svg',{viewBox:'0 0 300 230',role:'img','aria-label':o.key===null?'楽譜の絵。休符。':'楽譜の絵。'+o.name+'の音符。'},s);var t0=el('title',{},v);t0.textContent='B cell: the piano key on a staff';
+ el('rect',{x:'0',y:'0',width:'300',height:'230',rx:'10',fill:'#FFFFFF'},v);
+ var base=150;for(var i=0;i<5;i++)el('line',{x1:'40',y1:base-i*10,x2:'260',y2:base-i*10,stroke:'#00195E','stroke-width':'1.5'},v);
+ txt(v,14,base-12,'B',16,'start','#F58242');
+ if(o.key===null){txt(v,150,base-14,'休符',22,'middle');txt(v,150,214,o.n===0?'0 は、休み':'鍵盤の外(89〜100)は、休み',14,'middle');return;}
+ var st=o.steps,y=base-st*5;
+ for(var q=-2;q>=st;q-=2)el('line',{x1:'138',y1:base-q*5,x2:'172',y2:base-q*5,stroke:'#00195E','stroke-width':'1.5'},v);
+ for(var q2=10;q2<=st;q2+=2)el('line',{x1:'138',y1:base-q2*5,x2:'172',y2:base-q2*5,stroke:'#00195E','stroke-width':'1.5'},v);
+ el('ellipse',{cx:'155',cy:y,rx:'9',ry:'6.5',fill:'#00195E',transform:'rotate(-20 155 '+y+')'},v);
+ if(o.sharp)txt(v,128,y+6,'♯',20,'middle');
+ txt(v,150,214,(o.clef==='treble'?'高い音の段  ':'低い音の段  ')+o.name+'(鍵 '+o.key+')',14,'middle');}
+function drawKnots(o){var s=$('knots');clear(s);var v=el('svg',{viewBox:'0 0 300 260',role:'img','aria-label':'結び目を9個ずつ並べた絵。'+o.n+'個が塗られています。'},s);var t0=el('title',{},v);t0.textContent='knots nine to a row';
+ el('rect',{x:'0',y:'0',width:'300',height:'260',rx:'10',fill:'#FFFFFF'},v);
+ for(var i=0;i<100;i++){var c=i%9,r=Math.floor(i/9),x=24+c*31,y=20+r*21,on=i<o.n,mark=(i>=72&&i<=74);el('circle',{cx:x,cy:y,r:'7',fill:on?'#00195E':'#FFFFFF',stroke:mark?'#F58242':'#00195E','stroke-width':mark?'3':'1.5'},v);}
+ txt(v,296,252,'橙の縁は 72・73・74',12,'end');}
+function render(){var o=info(+$('n').value);$('nv').textContent=String(o.n);
+ $('bin').textContent=o.bits7+'(16進 0x'+o.hex[0].toString(16).toUpperCase()+o.hex[1].toString(16).toUpperCase()+')';
+ $('top').textContent='下の3ビットを除いた上位4ビット: '+('0000'+o.top4_of_7.toString(2)).slice(-4)+' = '+o.top4_of_7+(o.top4_of_7===11?'(16進の B)':'');
+ $('rows').textContent='9個ずつの行: '+o.rows9[0]+' 行と、あまり '+o.rows9[1]+' 個';
+ $('key').textContent=o.key===null?'ピアノの鍵: なし(休符)':'ピアノの鍵 '+o.key+' 番: '+o.name;
+ drawRods(o);drawStaff(o);drawKnots(o);}
+$('n').addEventListener('input',render);
+render();})();</script></body></html>

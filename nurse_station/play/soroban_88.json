@@ -1,0 +1,3007 @@
+{
+ "format": "soroban-88/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL, provisional design sketch. It turns the owner's metaphor into arithmetic that can be checked; the parts about applying physics laws, a perfect noise coefficient and a learning effect are not derived or claimed and stay metaphor. The page has no sound, no network and no storage. No pressure.",
+ "facts_verified_by_computation": {
+  "88": {
+   "binary": "1011000",
+   "hex": "0x58",
+   "shifted_right_3": 11,
+   "shifted_right_3_is_hex_B": true
+  },
+  "72_73_74": {
+   "binary": [
+    "1001000",
+    "1001001",
+    "1001010"
+   ],
+   "shared_top_four_bits_of_72_to_79": "1001",
+   "value": 9
+  },
+  "nine_to_a_row": {
+   "72": "8 x 9",
+   "81": "9 x 9",
+   "88": "9 x 9 + 7"
+  },
+  "100": {
+   "binary": "1100100",
+   "hex": "0x64",
+   "rods": [
+    6,
+    4
+   ]
+  },
+  "rod_with_two_upper_and_five_lower_beads": {
+   "values": 16,
+   "range": [
+    0,
+    15
+   ],
+   "is": "one hexadecimal digit, four bits A B C D (A = 8, B = 4, C = 2, D = 1)"
+  },
+  "two_rods": {
+   "values": 256,
+   "equals": "2^8, the eight spins (snake ABCD and tree ABCD) of the earlier design"
+  },
+  "piano": {
+   "keys": 88,
+   "split": "3 + 7 x 12 + 1",
+   "key_1": "A0 (MIDI 21)",
+   "key_88": "C8 (MIDI 108)",
+   "key_40": "C4 (MIDI 60, middle C)",
+   "key_49": "A4 (MIDI 69)"
+  }
+ },
+ "reading_of_the_text": {
+  "knots_with_the_symbol_9": "knots drawn nine to a row",
+  "soroban_turned_vertically": "the soroban drawn sideways",
+  "B_cell": "the second bit (weight 4) of a rod; the page labels the staff 'B'",
+  "extra_decorative_upper_bead": "a second upper bead, which makes a rod a hexadecimal digit",
+  "plane_pedestal": "the flat stage on which the drawings sit (as in the pedestal game)",
+  "not_derived": [
+   "applying physics laws to the score geometry",
+   "symbols beyond that becoming a perfect noise coefficient",
+   "symmetry turning into an asymmetry-producing calculation device",
+   "measurement along vertical layers in even geometry",
+   "a learning effect of the classical device"
+  ]
+ },
+ "table_0_to_100": [
+  {
+   "n": 0,
+   "hex": [
+    0,
+    0
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "0000000",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    0
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 1,
+   "hex": [
+    0,
+    1
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "0000001",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    1
+   ],
+   "key": 1,
+   "midi": 21,
+   "name": "A0",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -13
+  },
+  {
+   "n": 2,
+   "hex": [
+    0,
+    2
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "0000010",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    2
+   ],
+   "key": 2,
+   "midi": 22,
+   "name": "A♯0",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -13
+  },
+  {
+   "n": 3,
+   "hex": [
+    0,
+    3
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "0000011",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    3
+   ],
+   "key": 3,
+   "midi": 23,
+   "name": "B0",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -12
+  },
+  {
+   "n": 4,
+   "hex": [
+    0,
+    4
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "0000100",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    4
+   ],
+   "key": 4,
+   "midi": 24,
+   "name": "C1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -11
+  },
+  {
+   "n": 5,
+   "hex": [
+    0,
+    5
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "0000101",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    5
+   ],
+   "key": 5,
+   "midi": 25,
+   "name": "C♯1",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -11
+  },
+  {
+   "n": 6,
+   "hex": [
+    0,
+    6
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "0000110",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    6
+   ],
+   "key": 6,
+   "midi": 26,
+   "name": "D1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -10
+  },
+  {
+   "n": 7,
+   "hex": [
+    0,
+    7
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "0000111",
+   "top4_of_7": 0,
+   "rows9": [
+    0,
+    7
+   ],
+   "key": 7,
+   "midi": 27,
+   "name": "D♯1",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -10
+  },
+  {
+   "n": 8,
+   "hex": [
+    0,
+    8
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "0001000",
+   "top4_of_7": 1,
+   "rows9": [
+    0,
+    8
+   ],
+   "key": 8,
+   "midi": 28,
+   "name": "E1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -9
+  },
+  {
+   "n": 9,
+   "hex": [
+    0,
+    9
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "0001001",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    0
+   ],
+   "key": 9,
+   "midi": 29,
+   "name": "F1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -8
+  },
+  {
+   "n": 10,
+   "hex": [
+    0,
+    10
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "0001010",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    1
+   ],
+   "key": 10,
+   "midi": 30,
+   "name": "F♯1",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -8
+  },
+  {
+   "n": 11,
+   "hex": [
+    0,
+    11
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "0001011",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    2
+   ],
+   "key": 11,
+   "midi": 31,
+   "name": "G1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -7
+  },
+  {
+   "n": 12,
+   "hex": [
+    0,
+    12
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "0001100",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    3
+   ],
+   "key": 12,
+   "midi": 32,
+   "name": "G♯1",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -7
+  },
+  {
+   "n": 13,
+   "hex": [
+    0,
+    13
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "0001101",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    4
+   ],
+   "key": 13,
+   "midi": 33,
+   "name": "A1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -6
+  },
+  {
+   "n": 14,
+   "hex": [
+    0,
+    14
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "0001110",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    5
+   ],
+   "key": 14,
+   "midi": 34,
+   "name": "A♯1",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -6
+  },
+  {
+   "n": 15,
+   "hex": [
+    0,
+    15
+   ],
+   "rods": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "0001111",
+   "top4_of_7": 1,
+   "rows9": [
+    1,
+    6
+   ],
+   "key": 15,
+   "midi": 35,
+   "name": "B1",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -5
+  },
+  {
+   "n": 16,
+   "hex": [
+    1,
+    0
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "0010000",
+   "top4_of_7": 2,
+   "rows9": [
+    1,
+    7
+   ],
+   "key": 16,
+   "midi": 36,
+   "name": "C2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -4
+  },
+  {
+   "n": 17,
+   "hex": [
+    1,
+    1
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "0010001",
+   "top4_of_7": 2,
+   "rows9": [
+    1,
+    8
+   ],
+   "key": 17,
+   "midi": 37,
+   "name": "C♯2",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -4
+  },
+  {
+   "n": 18,
+   "hex": [
+    1,
+    2
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "0010010",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    0
+   ],
+   "key": 18,
+   "midi": 38,
+   "name": "D2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -3
+  },
+  {
+   "n": 19,
+   "hex": [
+    1,
+    3
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "0010011",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    1
+   ],
+   "key": 19,
+   "midi": 39,
+   "name": "D♯2",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -3
+  },
+  {
+   "n": 20,
+   "hex": [
+    1,
+    4
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "0010100",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    2
+   ],
+   "key": 20,
+   "midi": 40,
+   "name": "E2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -2
+  },
+  {
+   "n": 21,
+   "hex": [
+    1,
+    5
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "0010101",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    3
+   ],
+   "key": 21,
+   "midi": 41,
+   "name": "F2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": -1
+  },
+  {
+   "n": 22,
+   "hex": [
+    1,
+    6
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "0010110",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    4
+   ],
+   "key": 22,
+   "midi": 42,
+   "name": "F♯2",
+   "sharp": true,
+   "clef": "bass",
+   "steps": -1
+  },
+  {
+   "n": 23,
+   "hex": [
+    1,
+    7
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "0010111",
+   "top4_of_7": 2,
+   "rows9": [
+    2,
+    5
+   ],
+   "key": 23,
+   "midi": 43,
+   "name": "G2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 0
+  },
+  {
+   "n": 24,
+   "hex": [
+    1,
+    8
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "0011000",
+   "top4_of_7": 3,
+   "rows9": [
+    2,
+    6
+   ],
+   "key": 24,
+   "midi": 44,
+   "name": "G♯2",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 0
+  },
+  {
+   "n": 25,
+   "hex": [
+    1,
+    9
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "0011001",
+   "top4_of_7": 3,
+   "rows9": [
+    2,
+    7
+   ],
+   "key": 25,
+   "midi": 45,
+   "name": "A2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 1
+  },
+  {
+   "n": 26,
+   "hex": [
+    1,
+    10
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "0011010",
+   "top4_of_7": 3,
+   "rows9": [
+    2,
+    8
+   ],
+   "key": 26,
+   "midi": 46,
+   "name": "A♯2",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 1
+  },
+  {
+   "n": 27,
+   "hex": [
+    1,
+    11
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "0011011",
+   "top4_of_7": 3,
+   "rows9": [
+    3,
+    0
+   ],
+   "key": 27,
+   "midi": 47,
+   "name": "B2",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 2
+  },
+  {
+   "n": 28,
+   "hex": [
+    1,
+    12
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "0011100",
+   "top4_of_7": 3,
+   "rows9": [
+    3,
+    1
+   ],
+   "key": 28,
+   "midi": 48,
+   "name": "C3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 3
+  },
+  {
+   "n": 29,
+   "hex": [
+    1,
+    13
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "0011101",
+   "top4_of_7": 3,
+   "rows9": [
+    3,
+    2
+   ],
+   "key": 29,
+   "midi": 49,
+   "name": "C♯3",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 3
+  },
+  {
+   "n": 30,
+   "hex": [
+    1,
+    14
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "0011110",
+   "top4_of_7": 3,
+   "rows9": [
+    3,
+    3
+   ],
+   "key": 30,
+   "midi": 50,
+   "name": "D3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 4
+  },
+  {
+   "n": 31,
+   "hex": [
+    1,
+    15
+   ],
+   "rods": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "0011111",
+   "top4_of_7": 3,
+   "rows9": [
+    3,
+    4
+   ],
+   "key": 31,
+   "midi": 51,
+   "name": "D♯3",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 4
+  },
+  {
+   "n": 32,
+   "hex": [
+    2,
+    0
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "0100000",
+   "top4_of_7": 4,
+   "rows9": [
+    3,
+    5
+   ],
+   "key": 32,
+   "midi": 52,
+   "name": "E3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 5
+  },
+  {
+   "n": 33,
+   "hex": [
+    2,
+    1
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "0100001",
+   "top4_of_7": 4,
+   "rows9": [
+    3,
+    6
+   ],
+   "key": 33,
+   "midi": 53,
+   "name": "F3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 6
+  },
+  {
+   "n": 34,
+   "hex": [
+    2,
+    2
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "0100010",
+   "top4_of_7": 4,
+   "rows9": [
+    3,
+    7
+   ],
+   "key": 34,
+   "midi": 54,
+   "name": "F♯3",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 6
+  },
+  {
+   "n": 35,
+   "hex": [
+    2,
+    3
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "0100011",
+   "top4_of_7": 4,
+   "rows9": [
+    3,
+    8
+   ],
+   "key": 35,
+   "midi": 55,
+   "name": "G3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 7
+  },
+  {
+   "n": 36,
+   "hex": [
+    2,
+    4
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "0100100",
+   "top4_of_7": 4,
+   "rows9": [
+    4,
+    0
+   ],
+   "key": 36,
+   "midi": 56,
+   "name": "G♯3",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 7
+  },
+  {
+   "n": 37,
+   "hex": [
+    2,
+    5
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "0100101",
+   "top4_of_7": 4,
+   "rows9": [
+    4,
+    1
+   ],
+   "key": 37,
+   "midi": 57,
+   "name": "A3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 8
+  },
+  {
+   "n": 38,
+   "hex": [
+    2,
+    6
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "0100110",
+   "top4_of_7": 4,
+   "rows9": [
+    4,
+    2
+   ],
+   "key": 38,
+   "midi": 58,
+   "name": "A♯3",
+   "sharp": true,
+   "clef": "bass",
+   "steps": 8
+  },
+  {
+   "n": 39,
+   "hex": [
+    2,
+    7
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "0100111",
+   "top4_of_7": 4,
+   "rows9": [
+    4,
+    3
+   ],
+   "key": 39,
+   "midi": 59,
+   "name": "B3",
+   "sharp": false,
+   "clef": "bass",
+   "steps": 9
+  },
+  {
+   "n": 40,
+   "hex": [
+    2,
+    8
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "0101000",
+   "top4_of_7": 5,
+   "rows9": [
+    4,
+    4
+   ],
+   "key": 40,
+   "midi": 60,
+   "name": "C4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": -2
+  },
+  {
+   "n": 41,
+   "hex": [
+    2,
+    9
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "0101001",
+   "top4_of_7": 5,
+   "rows9": [
+    4,
+    5
+   ],
+   "key": 41,
+   "midi": 61,
+   "name": "C♯4",
+   "sharp": true,
+   "clef": "treble",
+   "steps": -2
+  },
+  {
+   "n": 42,
+   "hex": [
+    2,
+    10
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "0101010",
+   "top4_of_7": 5,
+   "rows9": [
+    4,
+    6
+   ],
+   "key": 42,
+   "midi": 62,
+   "name": "D4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": -1
+  },
+  {
+   "n": 43,
+   "hex": [
+    2,
+    11
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "0101011",
+   "top4_of_7": 5,
+   "rows9": [
+    4,
+    7
+   ],
+   "key": 43,
+   "midi": 63,
+   "name": "D♯4",
+   "sharp": true,
+   "clef": "treble",
+   "steps": -1
+  },
+  {
+   "n": 44,
+   "hex": [
+    2,
+    12
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "0101100",
+   "top4_of_7": 5,
+   "rows9": [
+    4,
+    8
+   ],
+   "key": 44,
+   "midi": 64,
+   "name": "E4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 0
+  },
+  {
+   "n": 45,
+   "hex": [
+    2,
+    13
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "0101101",
+   "top4_of_7": 5,
+   "rows9": [
+    5,
+    0
+   ],
+   "key": 45,
+   "midi": 65,
+   "name": "F4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 1
+  },
+  {
+   "n": 46,
+   "hex": [
+    2,
+    14
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "0101110",
+   "top4_of_7": 5,
+   "rows9": [
+    5,
+    1
+   ],
+   "key": 46,
+   "midi": 66,
+   "name": "F♯4",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 1
+  },
+  {
+   "n": 47,
+   "hex": [
+    2,
+    15
+   ],
+   "rods": [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "0101111",
+   "top4_of_7": 5,
+   "rows9": [
+    5,
+    2
+   ],
+   "key": 47,
+   "midi": 67,
+   "name": "G4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 2
+  },
+  {
+   "n": 48,
+   "hex": [
+    3,
+    0
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "0110000",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    3
+   ],
+   "key": 48,
+   "midi": 68,
+   "name": "G♯4",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 2
+  },
+  {
+   "n": 49,
+   "hex": [
+    3,
+    1
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "0110001",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    4
+   ],
+   "key": 49,
+   "midi": 69,
+   "name": "A4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 3
+  },
+  {
+   "n": 50,
+   "hex": [
+    3,
+    2
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "0110010",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    5
+   ],
+   "key": 50,
+   "midi": 70,
+   "name": "A♯4",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 3
+  },
+  {
+   "n": 51,
+   "hex": [
+    3,
+    3
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "0110011",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    6
+   ],
+   "key": 51,
+   "midi": 71,
+   "name": "B4",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 4
+  },
+  {
+   "n": 52,
+   "hex": [
+    3,
+    4
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "0110100",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    7
+   ],
+   "key": 52,
+   "midi": 72,
+   "name": "C5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 5
+  },
+  {
+   "n": 53,
+   "hex": [
+    3,
+    5
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "0110101",
+   "top4_of_7": 6,
+   "rows9": [
+    5,
+    8
+   ],
+   "key": 53,
+   "midi": 73,
+   "name": "C♯5",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 5
+  },
+  {
+   "n": 54,
+   "hex": [
+    3,
+    6
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "0110110",
+   "top4_of_7": 6,
+   "rows9": [
+    6,
+    0
+   ],
+   "key": 54,
+   "midi": 74,
+   "name": "D5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 6
+  },
+  {
+   "n": 55,
+   "hex": [
+    3,
+    7
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "0110111",
+   "top4_of_7": 6,
+   "rows9": [
+    6,
+    1
+   ],
+   "key": 55,
+   "midi": 75,
+   "name": "D♯5",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 6
+  },
+  {
+   "n": 56,
+   "hex": [
+    3,
+    8
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "0111000",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    2
+   ],
+   "key": 56,
+   "midi": 76,
+   "name": "E5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 7
+  },
+  {
+   "n": 57,
+   "hex": [
+    3,
+    9
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "0111001",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    3
+   ],
+   "key": 57,
+   "midi": 77,
+   "name": "F5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 8
+  },
+  {
+   "n": 58,
+   "hex": [
+    3,
+    10
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "0111010",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    4
+   ],
+   "key": 58,
+   "midi": 78,
+   "name": "F♯5",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 8
+  },
+  {
+   "n": 59,
+   "hex": [
+    3,
+    11
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "0111011",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    5
+   ],
+   "key": 59,
+   "midi": 79,
+   "name": "G5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 9
+  },
+  {
+   "n": 60,
+   "hex": [
+    3,
+    12
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "0111100",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    6
+   ],
+   "key": 60,
+   "midi": 80,
+   "name": "G♯5",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 9
+  },
+  {
+   "n": 61,
+   "hex": [
+    3,
+    13
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "0111101",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    7
+   ],
+   "key": 61,
+   "midi": 81,
+   "name": "A5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 10
+  },
+  {
+   "n": 62,
+   "hex": [
+    3,
+    14
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "0111110",
+   "top4_of_7": 7,
+   "rows9": [
+    6,
+    8
+   ],
+   "key": 62,
+   "midi": 82,
+   "name": "A♯5",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 10
+  },
+  {
+   "n": 63,
+   "hex": [
+    3,
+    15
+   ],
+   "rods": [
+    [
+     0,
+     3
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "0111111",
+   "top4_of_7": 7,
+   "rows9": [
+    7,
+    0
+   ],
+   "key": 63,
+   "midi": 83,
+   "name": "B5",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 11
+  },
+  {
+   "n": 64,
+   "hex": [
+    4,
+    0
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "1000000",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    1
+   ],
+   "key": 64,
+   "midi": 84,
+   "name": "C6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 12
+  },
+  {
+   "n": 65,
+   "hex": [
+    4,
+    1
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "1000001",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    2
+   ],
+   "key": 65,
+   "midi": 85,
+   "name": "C♯6",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 12
+  },
+  {
+   "n": 66,
+   "hex": [
+    4,
+    2
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "1000010",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    3
+   ],
+   "key": 66,
+   "midi": 86,
+   "name": "D6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 13
+  },
+  {
+   "n": 67,
+   "hex": [
+    4,
+    3
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "1000011",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    4
+   ],
+   "key": 67,
+   "midi": 87,
+   "name": "D♯6",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 13
+  },
+  {
+   "n": 68,
+   "hex": [
+    4,
+    4
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "1000100",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    5
+   ],
+   "key": 68,
+   "midi": 88,
+   "name": "E6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 14
+  },
+  {
+   "n": 69,
+   "hex": [
+    4,
+    5
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "1000101",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    6
+   ],
+   "key": 69,
+   "midi": 89,
+   "name": "F6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 15
+  },
+  {
+   "n": 70,
+   "hex": [
+    4,
+    6
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "1000110",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    7
+   ],
+   "key": 70,
+   "midi": 90,
+   "name": "F♯6",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 15
+  },
+  {
+   "n": 71,
+   "hex": [
+    4,
+    7
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "1000111",
+   "top4_of_7": 8,
+   "rows9": [
+    7,
+    8
+   ],
+   "key": 71,
+   "midi": 91,
+   "name": "G6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 16
+  },
+  {
+   "n": 72,
+   "hex": [
+    4,
+    8
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "1001000",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    0
+   ],
+   "key": 72,
+   "midi": 92,
+   "name": "G♯6",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 16
+  },
+  {
+   "n": 73,
+   "hex": [
+    4,
+    9
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "1001001",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    1
+   ],
+   "key": 73,
+   "midi": 93,
+   "name": "A6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 17
+  },
+  {
+   "n": 74,
+   "hex": [
+    4,
+    10
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "1001010",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    2
+   ],
+   "key": 74,
+   "midi": 94,
+   "name": "A♯6",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 17
+  },
+  {
+   "n": 75,
+   "hex": [
+    4,
+    11
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "1001011",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    3
+   ],
+   "key": 75,
+   "midi": 95,
+   "name": "B6",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 18
+  },
+  {
+   "n": 76,
+   "hex": [
+    4,
+    12
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "1001100",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    4
+   ],
+   "key": 76,
+   "midi": 96,
+   "name": "C7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 19
+  },
+  {
+   "n": 77,
+   "hex": [
+    4,
+    13
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "1001101",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    5
+   ],
+   "key": 77,
+   "midi": 97,
+   "name": "C♯7",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 19
+  },
+  {
+   "n": 78,
+   "hex": [
+    4,
+    14
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "1001110",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    6
+   ],
+   "key": 78,
+   "midi": 98,
+   "name": "D7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 20
+  },
+  {
+   "n": 79,
+   "hex": [
+    4,
+    15
+   ],
+   "rods": [
+    [
+     0,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "1001111",
+   "top4_of_7": 9,
+   "rows9": [
+    8,
+    7
+   ],
+   "key": 79,
+   "midi": 99,
+   "name": "D♯7",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 20
+  },
+  {
+   "n": 80,
+   "hex": [
+    5,
+    0
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "1010000",
+   "top4_of_7": 10,
+   "rows9": [
+    8,
+    8
+   ],
+   "key": 80,
+   "midi": 100,
+   "name": "E7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 21
+  },
+  {
+   "n": 81,
+   "hex": [
+    5,
+    1
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "1010001",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    0
+   ],
+   "key": 81,
+   "midi": 101,
+   "name": "F7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 22
+  },
+  {
+   "n": 82,
+   "hex": [
+    5,
+    2
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "1010010",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    1
+   ],
+   "key": 82,
+   "midi": 102,
+   "name": "F♯7",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 22
+  },
+  {
+   "n": 83,
+   "hex": [
+    5,
+    3
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "1010011",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    2
+   ],
+   "key": 83,
+   "midi": 103,
+   "name": "G7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 23
+  },
+  {
+   "n": 84,
+   "hex": [
+    5,
+    4
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "1010100",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    3
+   ],
+   "key": 84,
+   "midi": 104,
+   "name": "G♯7",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 23
+  },
+  {
+   "n": 85,
+   "hex": [
+    5,
+    5
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "bits7": "1010101",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    4
+   ],
+   "key": 85,
+   "midi": 105,
+   "name": "A7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 24
+  },
+  {
+   "n": 86,
+   "hex": [
+    5,
+    6
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "bits7": "1010110",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    5
+   ],
+   "key": 86,
+   "midi": 106,
+   "name": "A♯7",
+   "sharp": true,
+   "clef": "treble",
+   "steps": 24
+  },
+  {
+   "n": 87,
+   "hex": [
+    5,
+    7
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "bits7": "1010111",
+   "top4_of_7": 10,
+   "rows9": [
+    9,
+    6
+   ],
+   "key": 87,
+   "midi": 107,
+   "name": "B7",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 25
+  },
+  {
+   "n": 88,
+   "hex": [
+    5,
+    8
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "bits7": "1011000",
+   "top4_of_7": 11,
+   "rows9": [
+    9,
+    7
+   ],
+   "key": 88,
+   "midi": 108,
+   "name": "C8",
+   "sharp": false,
+   "clef": "treble",
+   "steps": 26
+  },
+  {
+   "n": 89,
+   "hex": [
+    5,
+    9
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     4
+    ]
+   ],
+   "bits7": "1011001",
+   "top4_of_7": 11,
+   "rows9": [
+    9,
+    8
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 90,
+   "hex": [
+    5,
+    10
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "bits7": "1011010",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    0
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 91,
+   "hex": [
+    5,
+    11
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "bits7": "1011011",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    1
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 92,
+   "hex": [
+    5,
+    12
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "bits7": "1011100",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    2
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 93,
+   "hex": [
+    5,
+    13
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "bits7": "1011101",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    3
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 94,
+   "hex": [
+    5,
+    14
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "bits7": "1011110",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    4
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 95,
+   "hex": [
+    5,
+    15
+   ],
+   "rods": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "bits7": "1011111",
+   "top4_of_7": 11,
+   "rows9": [
+    10,
+    5
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 96,
+   "hex": [
+    6,
+    0
+   ],
+   "rods": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "bits7": "1100000",
+   "top4_of_7": 12,
+   "rows9": [
+    10,
+    6
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 97,
+   "hex": [
+    6,
+    1
+   ],
+   "rods": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bits7": "1100001",
+   "top4_of_7": 12,
+   "rows9": [
+    10,
+    7
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 98,
+   "hex": [
+    6,
+    2
+   ],
+   "rods": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "bits7": "1100010",
+   "top4_of_7": 12,
+   "rows9": [
+    10,
+    8
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 99,
+   "hex": [
+    6,
+    3
+   ],
+   "rods": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "bits7": "1100011",
+   "top4_of_7": 12,
+   "rows9": [
+    11,
+    0
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  },
+  {
+   "n": 100,
+   "hex": [
+    6,
+    4
+   ],
+   "rods": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     4
+    ]
+   ],
+   "bits7": "1100100",
+   "top4_of_7": 12,
+   "rows9": [
+    11,
+    1
+   ],
+   "key": null,
+   "midi": null,
+   "name": null,
+   "sharp": false,
+   "clef": null,
+   "steps": null
+  }
+ ],
+ "statuses": {
+  "sound": false,
+  "network": false,
+  "physics_claimed": false,
+  "learning_effect_claimed": false
+ },
+ "preview": "play/soroban_88.html"
+}

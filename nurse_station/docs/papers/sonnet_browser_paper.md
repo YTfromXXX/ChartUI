@@ -121,5 +121,15 @@ C(n) = ⌈n/12⌉, r(n) = 12·C(n) − n とすると、任意の自然数 n ≥
 - **AWS の見積もり(一発テスト)**: 200 量子ビット以上の回路は、AWS の装置(報告で 20、54、84、場合によって 108)では走らない。見積もりは、**lenia_os = 62 個、tleibniz_OS = 63 個の、独立した 12 量子ビットの依頼**で出した。**0.03 秒は設定できず**(ショットは回数)、**0.03 ドルでは、1 依頼の固定料金 0.30 ドルにも足りない**。1 ショットは、装置によっては受け付けないため(報告で最小 10 ショット)、10 ショットで見積もる: IQM Garnet で約 19.5 ドルと 19.8 ドル(62 個と 63 個)、IonQ Forte で約 68.2 ドルと 69.3 ドル、両機で 125 個の依頼は、Garnet で約 39.3 ドル、Forte で約 137.5 ドル(料金は報告・未確認。1 ドル 150 円の仮定で円にも換算)。支出の上限を、先に設定する。
 - **ゲーム**: 各ゲームのデザインとコントローラーは、Cure-API の .com のフロントエンドページができてから、個別に詰める(オーナーの計画)。
 
+## 12. そろばんと 88(比喩と、確かめた算術)
+オーナーから、「88 個の結び目を 9 の記号で描く」「七十以上の前半の数字の幾何学」「そろばんを縦に回す」「A B C D の B のマスに楽譜を描く」「100 に至るまでのバイナリ構造」「上の段にもう 1 つ飾りの球のある、東洋のそろばん」という、設計の比喩の記述が示された。**比喩のまま式にできない部分**(物理学の法則の適用、完全なノイズ係数、非対称を出すための対称、偶数の幾何学での縦のレイヤーの計測、古典機械の学習作用)は、**導いても主張してもいない**。**数字として確かめられる対応**だけを、計算で確かめて、画面にした(`play/soroban_88.html`、`play/soroban_88.json`、`deck/soroban_88.py`)。
+
+- **88 = 0x58 = 1011000**。下の 3 ビットを除いた上位 4 ビットは 1011 = 11 = 16 進の **B**(B のマスに当たる)。
+- **72、73、74 = 1001000、1001001、1001010**。72〜79 は、上位 4 ビット **1001 = 9** を共有する。
+- **9 個ずつの結び目**: 72 = 8 × 9、81 = 9 × 9、88 = 9 × 9 + 7。画面に、9 個ずつの並びで描き、72〜74 に橙の縁をつけた。
+- **上 2 つ・下 5 つの球の軸は、0〜15 の 16 通り**(16 進の 1 桁、4 ビット A B C D。A = 8、B = 4、C = 2、D = 1)。**軸 2 本で 256 通り = 2^8** で、以前の蛇 ABCD と木 ABCD の 8 スピンと同じ形。100 = 0x64 は、軸 2 本(6 と 4)で表せる。そろばんは、横にした形で描いた。
+- **ピアノは 88 鍵**(3 + 7 × 12 + 1)。鍵 1 = A0(MIDI 21)、鍵 40 = C4(中央のド)、鍵 49 = A4、鍵 88 = C8(MIDI 108)。B のマスに、数に対応する鍵を、五線の音符で示す(0 と 89〜100 は休符)。音は出さない。
+- 0〜100 のすべての数で、Python の基準と画面の JS が一致することを、検査で確かめた。
+
 ## 参考(内部のファイル)
-`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`, `play/front_end_sheets.html`, `play/sha_n_plan.json`。
+`play/red_shop_lab.json`, `play/poster_plan.json`, `play/poster_v2.json`, `play/poster_v3.json`, `play/poster_v4.json`, `play/poster_math.json`, `play/harp_meeting.json`, `play/sonnet_ios_plan.json`, `play/signing_prep.json`, `play/shop_interior_deck.pptx`, `play/aws_plan.json`, `play/pricing_estimate.json`, `play/ios_release_plan.json`, `play/front_end_sheets.html`, `play/sha_n_plan.json`, `play/soroban_88.json`。
