@@ -154,6 +154,16 @@
    "bytes": 32803
   },
   {
+   "path": "play/bcrn_game.json",
+   "sha256": "edaa5ae188c0543f7608e3cdb2e3b83eb1a0c1b03de57c47de04d74a785f405b",
+   "bytes": 5912
+  },
+  {
+   "path": "play/bcrn_deck.pptx",
+   "sha256": "071751e266a8c1a3533de2bf570e28ed67b253152e6fc8dcd634977d9b03e10e",
+   "bytes": 68196
+  },
+  {
    "path": "play/sha_circuits/check_n72.qasm",
    "sha256": "66867bd28da1bdff6735f22f1dcdc14aa5809d4e6c27bed4ad16c77d2b2f990e",
    "bytes": 7524
@@ -175,8 +185,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "075f36ee8a15919547e3632aea28853c6932b5ab53826e017776c97d59dd72d1",
-   "bytes": 29750
+   "sha256": "d7a07456724ea0285dbaab34ae1408a0010eeb32584bedeea9389ac8a9655e53",
+   "bytes": 32784
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -259,7 +269,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "8e6709313e1a1c5ea6799fd8acfee9c589e6d0776cf4a5d61ed3833634edae1c",
+ "manifest_digest_sha256": "7a3ca8eb0c9e514b52ff93e24af17a6ecc58d95677eaf2039e0890fc805a0a3b",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

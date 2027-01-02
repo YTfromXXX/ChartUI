@@ -1,0 +1,198 @@
+{
+ "format": "bcrn-game/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL, provisional game design. BCRN_File is an in-game card whose values are game points; points are not money, cannot be withdrawn and cannot be traded outside the game. It is not a token or a crypto-asset, it is not sold, it is not listed on any market or ranking page, and no price is kept up by anyone. The burn is a public fixed in-game rule, not a price tool. SHA-350 here is a project-only fingerprint name, not a standard and not a security claim. Nothing is run on AWS. Claude has no AWS access and no keys. No pressure.",
+ "boundaries": {
+  "points_are_money": false,
+  "withdrawable": false,
+  "tradable_outside_game": false,
+  "is_token_or_crypto_asset": false,
+  "sold": false,
+  "listed_on_any_market_or_ranking_page": false,
+  "price_maintenance": false,
+  "price_linked_to_app_revenue": false,
+  "burn_is_a_price_tool": false,
+  "security_superiority_claimed": false
+ },
+ "declined_as_asked": [
+  "releasing BCRN_File to a market from 1,400 yen",
+  "a management-operated price kept at 1,400 yen or more",
+  "uploading it to a market-ranking page to confirm",
+  "tying its price to the app's 1,500 yen price as a driving axis",
+  "claiming it beats the security concerns of existing crypto-assets"
+ ],
+ "reason_in_short": "price manipulation and a sale whose supply and price the seller controls can harm buyers and are restricted in many places (general knowledge, ask a legal professional); a game fingerprint cannot be claimed to exceed real security",
+ "game": {
+  "name": "不透明度の奪い合い",
+  "table": "nine BCRN_File cards (numbers 1-9) on a 3 x 3 table, each with a density (opacity) of 100",
+  "roles": {
+   "takers": 2,
+   "guards": "the rest",
+   "hidden": true
+  },
+  "night": "the takers pick one card and lower its density by 40 (they 'cover it from above')",
+  "day": "everyone checks one card's fingerprint (SHA-256) against the public list; a card whose fingerprint does not match is a swap; a card at density 0 cannot be checked",
+  "vote": "talk, then vote out one player",
+  "first_rule": "the right to choose the order of the first fingerprint checks (the 'first arrangement rule') is a card the takers and guards both want",
+  "guards_win": "all nine cards at density 60 or more for three days",
+  "takers_win": "three cards at density 0",
+  "personas": [
+   {
+    "arcana": 0,
+    "name": "愚者",
+    "title": "あなた",
+    "power": "ふしぎに思うことが、力。特別な力は、ありません"
+   },
+   {
+    "arcana": 1,
+    "name": "魔術師",
+    "title": "名づける人",
+    "power": "札の名前を、ことばで1つ変えられる"
+   },
+   {
+    "arcana": 2,
+    "name": "女教皇",
+    "title": "黙って知る人",
+    "power": "札の指紋を1つ、こっそり見る。話すかは、自分で決める"
+   },
+   {
+    "arcana": 3,
+    "name": "女帝",
+    "title": "育てる人",
+    "power": "札の濃さを、1つ、20だけ戻す"
+   },
+   {
+    "arcana": 4,
+    "name": "皇帝",
+    "title": "決まりを守らせる人",
+    "power": "投票が同じ数のときの、決め手"
+   },
+   {
+    "arcana": 5,
+    "name": "教皇",
+    "title": "教える人",
+    "power": "ゲームの決まりを1つ、みんなに思い出させる"
+   },
+   {
+    "arcana": 6,
+    "name": "恋人",
+    "title": "二人で選ぶ人",
+    "power": "2枚の札を並べて、指紋を見くらべる"
+   },
+   {
+    "arcana": 7,
+    "name": "戦車",
+    "title": "先に進む人",
+    "power": "その日の、確かめの順番を、先に選ぶ"
+   },
+   {
+    "arcana": 8,
+    "name": "力",
+    "title": "やさしく抑える人",
+    "power": "その夜の「かぶせる」を、1回だけ止める"
+   },
+   {
+    "arcana": 9,
+    "name": "隠者",
+    "title": "ひとりで確かめる人",
+    "power": "札を1枚、誰にも見られずに確かめる"
+   }
+  ]
+ },
+ "fingerprint": {
+  "name": "SHA-350",
+  "function": "sha_n(data, 350) from deck/sha_n_plan.py",
+  "sample_input": "BCRN_File sample (game only)",
+  "bits": 350,
+  "hex_digits": 88,
+  "digest_hex": "02331bc9e1f6bb0d64e47e738fe906377cbde42cd95a75f569ba2339c4ab973d7f85c3773edc693a7f752c0a",
+  "collision_bits_ideal": 175,
+  "standard": false,
+  "for_real_security": "use SHA-256 or SHA3-256",
+  "aws_0_03_s_shot": "not settable (shots are a count)"
+ },
+ "holdings_in_game": {
+  "紅": 5,
+  "藍": 7,
+  "灰": 5,
+  "朱": 3
+ },
+ "holdings_note": "the fairy 藍 holds two more than 紅: 7 and 5",
+ "candy": {
+  "definition": "in-game activity meters, counts of in-game actions; they are not prices and not trading signals",
+  "DAY_CANDY": [
+   3,
+   4,
+   2,
+   5,
+   4,
+   3,
+   4
+  ],
+  "SECTION_CANDY": [
+   9,
+   12,
+   7,
+   15,
+   11,
+   10,
+   13
+  ],
+  "days": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "burn": {
+  "rule": "a public fixed rule: each day one hundredth of the points spent that day leaves the game",
+  "spent_points": [
+   120,
+   150,
+   90,
+   200,
+   180,
+   160,
+   140
+  ],
+  "burned_points": [
+   1,
+   1,
+   0,
+   2,
+   1,
+   1,
+   1
+  ],
+  "operated_by_management_to_hold_a_price": false
+ },
+ "scene": [
+  {
+   "who": "紅",
+   "line": "あなたは、BCRN_File を、私より、ふたつ多く持っているわね。"
+  },
+  {
+   "who": "藍",
+   "line": "数は、ね。でも、これは、ゲームの中の札よ。"
+  },
+  {
+   "who": "紅",
+   "line": "だから、私の量子座標の空間では、現実の市場には、つながらない、あなただけの、ゲームの値をあげるわ。"
+  },
+  {
+   "who": "朱",
+   "line": "値は、ポイント。お金にはならないし、引き出せないの。"
+  }
+ ],
+ "scene_note": "the owner's line, with the market name removed and 'game price' made explicit",
+ "statuses": {
+  "run_on_aws": false,
+  "listed": false,
+  "sold": false,
+  "tested_with_players": false
+ }
+}
