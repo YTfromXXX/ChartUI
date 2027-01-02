@@ -54,7 +54,7 @@ def build():
             "1. Use your own AWS account with single sign-on or a role; no key goes into this repository, the app or a chat",
             "2. In the Braket console, set a spending limit for the device first (R2), and check the current per-task and per-shot prices and the region",
             "3. pip install amazon-braket-sdk, then run each card on the local simulator: python deck/braket_runner_template.py --card 14 and --card 1",
-            "4. For each machine, run ONE task: python deck/braket_runner_template.py --card <14 or 1> --device-arn <the ARN from the console> --per-shot-usd <the price shown> --shots 100 --max-usd 1 --i-accept-cost",
+            "4. For each machine, run ONE task: python deck/braket_runner_template.py --card <14 or 1> --tag <a different short name for each task, for example flower and snake> --device-arn <the ARN from the console> --per-shot-usd <the price shown> --shots 100 --max-usd 1 --i-accept-cost",
             "5. The runner refuses if the estimate is above --max-usd, writes the measured file next to the card (never over the original) and prints its SHA-256",
             "6. Sign each measured file yourself: python deck/sign_measured_file.py sign --key <your Ed25519 key> --file <measured file>; the chair does not sign",
             "7. Verify with the public key you keep elsewhere: python deck/sign_measured_file.py verify --file <file> --sig <file>.sig.json --public-key <key>",
