@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/note_to_luna6.py",
+   "sha256": "0c70e9e7171180d047dd9fd388080c98f85b171b90128bd133e7c28573b940ae",
+   "bytes": 4169
+  },
+  {
+   "path": "play/note_to_luna6.json",
+   "sha256": "38e82ce41ad608b8d4e00a2d07be039b474a7aa912576a63385512009af5e765",
+   "bytes": 2415
+  },
+  {
+   "path": "docs/note_to_luna6.md",
+   "sha256": "87d1887d01829d7a408e6b4019940c31a703e4c10437511992d88fdb14c119be",
+   "bytes": 1545
+  },
+  {
    "path": "deck/door_hanger.py",
    "sha256": "a5e44b6af3e990e3317c808c625600bd7275046df2f9073f344fb14a64bc85ce",
    "bytes": 3159
@@ -475,8 +490,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "befad0ff899c634e37cf264fe59f6b3e6f0ca4723d7591bb3042f758ef08fbfb",
-   "bytes": 72331
+   "sha256": "96b3ffcfbc52e6b8eb6da401b62846c7809e14b819573399cb3ff2680ae71208",
+   "bytes": 73306
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -559,7 +574,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "fdcc8f81b62152bf617a86e8e843b6c234b465bcb340725ad2bad194f09c8d15",
+ "manifest_digest_sha256": "333291a7e8775f85baa48d7fa925bb0e0e6d3274d597371ab12af4d205dadec6",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

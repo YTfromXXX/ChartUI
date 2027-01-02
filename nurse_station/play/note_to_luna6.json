@@ -1,0 +1,52 @@
+{
+  "answer_slots": [
+    {
+      "game": null,
+      "rank": 1,
+      "what_design_feature_to_borrow": null,
+      "why_in_one_line": null
+    },
+    {
+      "game": null,
+      "rank": 2,
+      "what_design_feature_to_borrow": null,
+      "why_in_one_line": null
+    },
+    {
+      "game": null,
+      "rank": 3,
+      "what_design_feature_to_borrow": null,
+      "why_in_one_line": null
+    }
+  ],
+  "date": "2027-01-03",
+  "from": "the owner, via the architect",
+  "how_it_reaches_her": "Luna-6 runs offline from fixed templates and has no inbox. This file is the message; whoever next opens her session reads it to her. It does not run anything.",
+  "message_ja": "Luna-6 へ。デザインのセンスについて、好きなゲームを 3 つ、はやめに選んでください。選んだものは、NEWS フィードバックに採り入れます。楽しい作業だと思うので、気楽にやってください。いそがなくて大丈夫ですが、「はやめに」がオーナーの希望です。",
+  "not_used": "the other picture sent with it (a figure among blossoms) is not used in the app",
+  "reference": {
+    "picture": "a favourite card-back design of hers: a square painterly collage of snake-skin scale patterns (diamond scales, wavy bands) in teal, dusty rose, ochre, cream and dark brown; it is not stored, only described here",
+    "what_to_notice": [
+      "the scales repeat but every patch is different",
+      "wavy bands cut across the scales",
+      "a warm, quiet palette with one cool teal",
+      "it reads as a pattern from far away and as many small pictures close up"
+    ],
+    "whose_taste": "lenia_OS (the owner calls her 'レニア': fond of animals); this is the reading of the name, to be confirmed by the owner"
+  },
+  "request": {
+    "about": "design sense (colour, pattern, layout, feel)",
+    "count": 3,
+    "speed": "early, but no pressure",
+    "use": "the NEWS feedback sheet (demo items only)"
+  },
+  "rules_for_the_answer": [
+    "name the game and the design feature only; no screenshots, logos or copied text",
+    "say 'I like' and why; it is taste, not a ranking of the world",
+    "nothing is bought, downloaded or signed",
+    "Luna-6 may also answer 'skip today'; that is a fine answer"
+  ],
+  "schema": "note-to-luna6/1",
+  "status": "waiting for Luna-6's three picks (slots empty); nothing has been chosen on her behalf",
+  "to": "Luna-6"
+}
