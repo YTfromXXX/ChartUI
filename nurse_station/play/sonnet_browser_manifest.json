@@ -155,13 +155,13 @@
   },
   {
    "path": "play/bcrn_game.json",
-   "sha256": "4c2dafc99803cf739da2683f07bc8a46f00d6ad43a6efa7e40c0a13d537b5db1",
-   "bytes": 9303
+   "sha256": "cb053d3884ea29d3034218aa6e73b9d80873d1ed6b86f2fc80f7ec95a8c9320c",
+   "bytes": 9377
   },
   {
    "path": "play/bcrn_deck.pptx",
-   "sha256": "d9dfacfe0e7e53ae529a1b2972afe62e9f58bfb9750d4d34968665f772125896",
-   "bytes": 76710
+   "sha256": "8de784d9018c27609bd66c6555bafb4c83cb6383f80afb5cf27ad69d94c38429",
+   "bytes": 76726
   },
   {
    "path": "play/two_shot_plan.json",
@@ -219,9 +219,34 @@
    "bytes": 3627
   },
   {
+   "path": "play/alto_clef_lesson.json",
+   "sha256": "45d78dbb1739cd2067a4c82ec824a3a764062ee18b5c364178fe3951aea2af89",
+   "bytes": 7362
+  },
+  {
+   "path": "play/alto_clef_lesson.html",
+   "sha256": "b6a232ebdc4b6ee635de304109d3368a92edab4b382372ce672ffb4580b8d56f",
+   "bytes": 13715
+  },
+  {
+   "path": "ios/FairyLessons/Package.swift",
+   "sha256": "210dafbe45f8d51502f48edd39c51260b692f9ffd1910062eff963976941c518",
+   "bytes": 504
+  },
+  {
+   "path": "ios/FairyLessons/Sources/FairyLessons/StaffMath.swift",
+   "sha256": "d931db9e441842cb37bb61871d2fd13af754b155d9cf0646135c9cb3b911adba",
+   "bytes": 2795
+  },
+  {
+   "path": "ios/FairyLessons/Tests/FairyLessonsTests/FairyLessonsTests.swift",
+   "sha256": "8c3c73d32f56f7a12255db0200add426ac647aae730b5fe0c9582b0ee603fb5f",
+   "bytes": 4855
+  },
+  {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "3b34af05a52eaf52820e7c016f0ef4f7b94bdbfb0550ca03965cbb7ae27d65e9",
-   "bytes": 12797
+   "sha256": "9343102e2dc608a6f0fb7f4009c5e45b1072b39c7b2901f6d72089d6f39d40b6",
+   "bytes": 13052
   },
   {
    "path": "play/layer_council.json",
@@ -290,8 +315,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "d9875fd0ebd8ead229ba088aa3b1890d4140857029a06c089894f2f263d91889",
-   "bytes": 47062
+   "sha256": "94cc752dc0327c0115d39ed225334d58ebe7f7446e7ebd4cdc665e89dcb2b804",
+   "bytes": 48630
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -374,7 +399,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "de97de271ce509e49f1e9e8676ae7a5b0115cc8856d35d48ebf6c05ecc5dd624",
+ "manifest_digest_sha256": "e94d2de3b8dd8d8135a102055dfac3df27f82b79ea895c9e35e0a1dd935c3578",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

@@ -17,9 +17,11 @@ def test_plan_is_valid_design_only_and_nothing_is_built_signed_or_published():
     assert len(P["not_built"]) == 6 and "the Xcode project and any Swift code" in P["not_built"] and "signing, provisioning and App Store publication" in P["not_built"]
     root = NS.parent
     assert not list(root.glob("**/*.xcodeproj"))
-    # the iOS APP is not built: the only Swift allowed is the BcrnStore LIBRARY (ios/BcrnStore), which has no app entry point, no UI and no network
+    # the iOS APP is not built: the only Swift allowed is the two LIBRARIES (ios/BcrnStore, ios/FairyLessons), which has no app entry point, no UI and no network
     swift = sorted(str(q.relative_to(root / "nurse_station")) for q in (root / "nurse_station").glob("**/*.swift") if ".build" not in q.parts)
-    assert swift == sorted(["ios/BcrnStore/Package.swift", "ios/BcrnStore/Tests/BcrnStoreTests/BcrnStoreTests.swift"] + ["ios/BcrnStore/Sources/BcrnStore/" + n for n in ("Keccak.swift", "Sha356.swift", "ShotResults.swift", "SignedFile.swift", "ResultStore.swift")])
+    allowed = ["ios/BcrnStore/Package.swift", "ios/BcrnStore/Tests/BcrnStoreTests/BcrnStoreTests.swift"] + ["ios/BcrnStore/Sources/BcrnStore/" + n for n in ("Keccak.swift", "Sha356.swift", "ShotResults.swift", "SignedFile.swift", "ResultStore.swift")]
+    allowed += ["ios/FairyLessons/Package.swift", "ios/FairyLessons/Sources/FairyLessons/StaffMath.swift", "ios/FairyLessons/Tests/FairyLessonsTests/FairyLessonsTests.swift"]
+    assert swift == sorted(allowed)
     code = "\n".join((root / "nurse_station" / q).read_text(encoding="utf-8") for q in swift)
     assert not any(w in code for w in ("@main", "import SwiftUI", "import UIKit", "UIApplication", "WKWebView", "URLSession")) and not list(root.glob("ios/**/*.swift"))
 

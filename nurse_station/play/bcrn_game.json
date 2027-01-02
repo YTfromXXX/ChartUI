@@ -164,9 +164,9 @@
   {
    "id": "P4",
    "item": "implement a Swift environment for SonnetBrowser on the iOS market (the owner's wording; plan in play/jan_plan.json and play/ios_release_plan.json)",
-   "status": "not started, the plan is written",
+   "status": "in progress: two Swift libraries with tests (BcrnStore, FairyLessons); the app shell is not started",
    "item_ja": "SonnetBrowser を iOS 市場で使える Swift 環境を実装すること",
-   "status_ja": "未(計画は書いた)"
+   "status_ja": "途中(部品2つ、殻は未)"
   },
   {
    "id": "P5",

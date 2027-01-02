@@ -112,3 +112,4 @@ nurse_station/tests/test_bcrn_store_and_plan.py
 nurse_station/tests/test_sigma_council.py
 tests/test_sigma_botanical_parity.py
 nurse_station/tests/test_sonnet_spec.py
+nurse_station/tests/test_alto_clef.py
