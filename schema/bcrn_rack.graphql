@@ -1,0 +1,67 @@
+# bcrn rack subgraph: the in-game card BCRN_File as read-only GraphQL queries. Pure functions: nothing is stored, sent, signed or sold.
+# Stand-alone file that also merges into the main schema (python_vm_api/schema_merge.py): every type here starts with "Bcrn", every Query field with "bcrn",
+# and shared types of apollo_book_rack.graphql are NOT redefined here.
+# Rules: BCRN_File exists only inside the game; its points are game points, not money, and cannot be withdrawn or traded outside the game. It is not a token or a
+# crypto-asset. There is no field for a price, an amount of money, a wallet or a market, and none will be added here. SHA-350 and SHA-356 are project-only names,
+# not standards and not security claims.
+
+"A BCRN_File card (an in-game card). `fingerprint356` is the SHA-356 container: the 350-bit fingerprint in the upper 350 bits and a 6-bit typo-check tag in the lower 6 bits, as 89 lower-case hexadecimal digits."
+type BcrnFile {
+  format: String!                # "bcrn-file/1"
+  number: Int!                   # 1..9
+  name: String!                  # 1..30 characters
+  density: Int!                  # 0..100 (the game's opacity)
+  owner: String!                 # one of the four fairies
+  points: Int!                   # game points, 0..1000000; not money
+  fingerprint356: String!
+  isProvisional: Boolean!        # always true
+  label: String!                 # "[game only / not money / PROVISIONAL]"
+}
+
+"The same nine fields as BcrnFile, for validation. Any other field is refused by GraphQL itself."
+input BcrnFileInput {
+  format: String!
+  number: Int!
+  name: String!
+  density: Int!
+  owner: String!
+  points: Int!
+  fingerprint356: String!
+  isProvisional: Boolean!
+  label: String!
+}
+
+type BcrnValidation {
+  valid: Boolean!
+  problems: [String!]!           # empty when valid
+  isProvisional: Boolean!        # always true
+  label: String!
+}
+
+type BcrnFingerprintCheck {
+  wellFormed: Boolean!           # 89 lower-case hexadecimal digits
+  tagMatches: Boolean!           # the 6-bit tag matches the 350-bit fingerprint (false when not well formed)
+  hexDigits: Int!                # the number of characters received
+  fingerprint350Hex: String      # the upper 350 bits as 88 hexadecimal digits, when well formed
+  isSecurityFeature: Boolean!    # always false: the tag is a typo check that misses about 1 in 64 random changes
+  note: String!
+}
+
+type BcrnBurn {
+  spent: Int!
+  burned: Int!                   # one hundredth of the points spent, rounded down
+  rule: String!
+  operatedToHoldAPrice: Boolean! # always false: a public fixed in-game rule, not a price tool
+  label: String!
+}
+
+type Query {
+  "Make a card from a text payload (at most 1000 characters). Nothing is stored."
+  bcrnFile(number: Int!, name: String!, owner: String!, density: Int!, points: Int!, payload: String!): BcrnFile!
+  "Validate the nine fields of a card."
+  bcrnValidate(card: BcrnFileInput!): BcrnValidation!
+  "Check the typo-check tag of a SHA-356 container."
+  bcrnVerifyFingerprint(fingerprint356: String!): BcrnFingerprintCheck!
+  "The fixed public burn rule for one day's spent points."
+  bcrnBurn(spent: Int!): BcrnBurn!
+}

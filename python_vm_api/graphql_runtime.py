@@ -6,16 +6,17 @@ import pathlib
 
 from graphql import build_schema
 
-from python_vm_api import vm_bridge as vb
+from python_vm_api import bcrn_rack, vm_bridge as vb
 from python_vm_api.candy import candy_answer
 from python_vm_api.cure_bridge import resolve_matrix_projection
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE_SDL = (ROOT / "schema/apollo_book_rack.graphql").read_text(encoding="utf-8")
 LETTER_SDL = (ROOT / "schema/letter_rack.graphql").read_text(encoding="utf-8")
+BCRN_SDL = (ROOT / "schema/bcrn_rack.graphql").read_text(encoding="utf-8")
 from python_vm_api.schema_merge import merge_sdl  # noqa: E402
 
-SDL = merge_sdl(BASE_SDL, LETTER_SDL, "Letter")        # one executable schema: the base is canonical, the letter rack is merged in
+SDL = merge_sdl(merge_sdl(BASE_SDL, LETTER_SDL, "Letter"), BCRN_SDL, "Bcrn")        # one executable schema: the base is canonical, the letter rack and the bcrn rack are merged in
 SAMPLE_QUERIES = (ROOT / "python_vm_api/sample_queries.graphql").read_text(encoding="utf-8")
 
 
@@ -48,6 +49,7 @@ def make_schema():
     q["letterBenchmarkAll"].resolve = lambda root, info, query: [letter_rack.letter_benchmark(query, l) for l in letter_rack.LETTERS]
     q["zapChannel"].resolve = lambda root, info, channelId, offline=False: vb.zap_channel(channelId, offline)
     q["channelDock"].resolve = lambda root, info, offline=False: vb.channel_dock(offline)
+    bcrn_rack.bind(q)
 
     async def stream(root, info, beatIndex):
         for frame in vb.stream_fiku_beat(beatIndex):

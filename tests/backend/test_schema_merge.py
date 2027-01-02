@@ -11,10 +11,11 @@ LETTER = rt.LETTER_SDL
 S = rt.make_schema()
 BASE_ONLY = graphql.build_schema(BASE)
 LETTER_ONLY = graphql.build_schema(LETTER)
+BCRN_ONLY = graphql.build_schema(rt.BCRN_SDL)          # P3: the third subgraph (see tests/backend/test_bcrn_rack.py)
 
 
-def test_merged_schema_has_every_query_of_both_and_nothing_else():
-    assert set(S.query_type.fields) == set(BASE_ONLY.query_type.fields) | set(LETTER_ONLY.query_type.fields)
+def test_merged_schema_has_every_query_of_the_base_and_both_subgraphs_and_nothing_else():
+    assert set(S.query_type.fields) == set(BASE_ONLY.query_type.fields) | set(LETTER_ONLY.query_type.fields) | set(BCRN_ONLY.query_type.fields)
     assert {"luna6", "candy", "zapChannel", "channelDock", "matrixProjection", "letterBenchmark", "letterBenchmarkAll"} <= set(S.query_type.fields)
     assert S.subscription_type is not None and "streamFikuBeat" in S.subscription_type.fields
 

@@ -161,8 +161,8 @@ def test_the_module_is_offline_keyless_writes_nothing_and_follows_the_folders_na
     assert b.LABEL in src and "PROVISIONAL" in src and "day_meter" in src and "section_meter" in src
 
 
-def test_the_folder_has_only_the_new_file_added_and_the_earlier_files_are_all_still_there():
+def test_the_folder_has_only_the_two_new_files_added_and_the_earlier_files_are_all_still_there():
     files = {p.name for p in (ROOT / "python_vm_api").iterdir() if p.is_file()}
-    assert EXISTING <= files and files - EXISTING == {"bcrn_file.py"}
+    assert EXISTING <= files and files - EXISTING == {"bcrn_file.py", "bcrn_rack.py"}                                # bcrn_rack.py is the P3 GraphQL glue (see tests/backend/test_bcrn_rack.py)
     sample = (ROOT / "python_vm_api" / "sample_queries.graphql").read_text(encoding="utf-8")
     assert "bcrn" not in sample.lower()                                                                              # the generated-type checks read this file: it is untouched
