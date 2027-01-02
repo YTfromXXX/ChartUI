@@ -255,6 +255,33 @@
   "music_empty": "ジャンルを ひとつは えらんでね。",
   "ok": "バナーに 書いたよ。この 端末の なかだけ。"
  },
+ "backgrounds": {
+  "lounge": "art1",
+  "lake": "art2",
+  "lace": "art1"
+ },
+ "art": [
+  {
+   "id": "art1",
+   "file": "play/art/owner_ipad_art_1.webp",
+   "mime": "image/webp",
+   "sha256": "169f9f86e5daae320b353a3c57778eb4e97b9d3fc0833c3a5ff068954c96e374",
+   "bytes": 177480,
+   "width": 768,
+   "height": 1024,
+   "animated": false
+  },
+  {
+   "id": "art2",
+   "file": "play/art/owner_ipad_art_2.webp",
+   "mime": "image/webp",
+   "sha256": "460f2ced9c8052ee4f2c4657ffe37ee56972f28ea9d043497823c9b6251ba7fb",
+   "bytes": 171166,
+   "width": 768,
+   "height": 1024,
+   "animated": false
+  }
+ ],
  "palettes": {
   "warm": "warm greige",
   "pastel": "pale blue and pink",
@@ -264,6 +291,7 @@
   "ocarina": "a hand-painted ceramic ocarina (from the photo the owner showed: read in words, not stored)"
  },
  "image_handling": {
+  "owner_ipad_art": "the owner's two drawings are ADOPTED as the scene backgrounds, as asked (play/art, with a provenance record); the owner states they drew them; not re-encoded; removed on request",
   "ocarinas_photo": "read in words: hand-painted ceramic ocarinas; used as a prop idea; not stored",
   "cherry_blossom_lake": "read in words: pale blue and pink dawn, petals on water; used as a scene palette; not stored",
   "white_lace_building": "read in words: a white building with lace-like ornament in pale blue; used as a scene palette; not stored",
@@ -277,7 +305,8 @@
   "no title of a film, novel or manga; no ranking data; no artist or song names",
   "no timer; the reader presses 'next'; a rest is always offered",
   "everything the reader writes stays on the device; nothing is sent or stored",
-  "no sexualised image is embedded anywhere"
+  "no sexualised image is embedded anywhere",
+  "the backgrounds are the owner's own drawings (as told); a photo chosen on the device temporarily replaces them and never leaves the device"
  ],
  "problems": []
 }

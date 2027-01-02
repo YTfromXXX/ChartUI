@@ -1,0 +1,39 @@
+{
+ "format": "art-provenance/1",
+ "note": "Two drawings adopted as the play's scene backgrounds at the owner's request. The owner says they drew them on an iPad long ago; that cannot be checked from here and nobody else's rights were checked. If the owner asks, they are removed. They were not re-encoded: the bytes are the ones the owner sent.",
+ "assets": [
+  {
+   "id": "art1",
+   "file": "play/art/owner_ipad_art_1.webp",
+   "mime": "image/webp",
+   "sha256": "169f9f86e5daae320b353a3c57778eb4e97b9d3fc0833c3a5ff068954c96e374",
+   "bytes": 177480,
+   "width": 768,
+   "height": 1024,
+   "animated": false
+  },
+  {
+   "id": "art2",
+   "file": "play/art/owner_ipad_art_2.webp",
+   "mime": "image/webp",
+   "sha256": "460f2ced9c8052ee4f2c4657ffe37ee56972f28ea9d043497823c9b6251ba7fb",
+   "bytes": 171166,
+   "width": 768,
+   "height": 1024,
+   "animated": false
+  }
+ ],
+ "owner_statement": "drawn by the owner on an iPad, long ago (as told)",
+ "used_for": "scene backgrounds of play/era_play.html",
+ "backgrounds": {
+  "lounge": "art1",
+  "lake": "art2",
+  "lace": "art1"
+ },
+ "description_in_words": {
+  "art1": "red vertical bands and brown horizontal bands crossing on white, with green looping vine strokes and yellow splatter",
+  "art2": "a painterly Japanese temple roofline in red, blue and orange swirls, with coloured paint blobs in the sky"
+ },
+ "contains_people": false,
+ "contains_text": false
+}

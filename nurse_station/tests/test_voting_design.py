@@ -71,17 +71,20 @@ def test_nothing_personal_is_collected_and_the_api_has_no_identity_field():
     assert not {"ip", "email", "user", "user_id", "device_id", "name", "phone", "lat", "lng", "text", "comment"} & set(J["api"]["post"]["body_fields"])
     assert J["dedupe"]["raw_identifier_stored"] is False
     assert J["dedupe"]["kept_until_days_after_period_end"] == 7 and "7 日" in DOC and "20 人未満" in DOC and "1 KB" in DOC
-    assert "discarded (not stored)" in J["api"]["post"]["attestation"] and J["api"]["post"]["responses"] == [202, 400, 409, 429]
+    assert "discarded (not stored)" in J["api"]["post"]["attestation"] and J["api"]["post"]["responses"] == [202, 400, 403, 409, 429] and J["api"]["post"]["current_week_only"] is True
 
 
-def test_it_is_design_only_no_server_or_tally_code_exists():
-    assert J["status"].startswith("design only: no server and no tally code exists")
-    assert [p["status"] for p in J["phases"]] == ["done", "not started", "not started", "not started"]
+def test_p1_is_implemented_and_nothing_beyond_it_is():
+    assert J["status"].startswith("P1 implemented") and "not deployed" in J["status"] and "production attestation, hosting, signing routine and legal review are NOT done" in J["status"]
+    assert [p["status"] for p in J["phases"]] == ["done", "done (in memory, not deployed)", "not started", "not started"]
+    assert len(J["not_implemented_on_purpose"]) == 4 and "the default verifier refuses everything" in J["not_implemented_on_purpose"][0]
     code = [p.name for p in (NS / "deck").glob("*.py")] + [p.name for p in (NS / "ios").rglob("*.swift")]
     if (NS / "backend").exists():
         code += [p.name for p in (NS / "backend").rglob("*") if p.is_file()]
-    assert not [n for n in code if re.search(r"tally|vote_server|ballot_server|aggregat|worker", n, re.I)]
-    assert "サーバーも、集計のコードも、まだ作っていない" in DOC
+    assert sorted(n for n in code if re.search(r"tally|vote_|ballot_server|aggregat|worker", n, re.I)) == ["vote_local_server.py", "vote_tally.py"]      # exactly the two files, and no deployment or host files
+    deploy = [f for pat in ("wrangler*", "serverless*", "Dockerfile*", "template.y*ml", "*.cfn.y*ml") for f in NS.rglob(pat) if "node_modules" not in f.parts]
+    assert not [f for f in deploy if re.search(r"ballot|vote|/v1/ballots", f.read_text(encoding="utf-8"), re.I)]                       # no deployment file for the vote (an unrelated, older Worker for mail pairing exists)
+    assert "P1 まで実装済み" in DOC and "どこにも置いていない" in DOC and "すべて拒否する" in DOC and "`403`(端末認証に失敗)" in DOC and "今週」だけ" in DOC
 
 
 def test_manga_is_not_tallied_and_the_refused_and_never_lists_are_kept():
@@ -101,7 +104,7 @@ def test_publication_reuses_the_signing_design_and_nobody_but_the_holder_signs()
 
 def test_document_has_all_sections_and_says_it_is_not_advice():
     assert re.findall(r"^## (\d+)\.", DOC, re.M) == [str(i) for i in range(14)]
-    assert "設計だけ" in DOC and "助言ではない" in DOC and "私は助言できない" in DOC and "未確認" in DOC
+    assert "助言ではない" in DOC and "私は助言できない" in DOC and "未確認" in DOC
     assert "法律の専門家に確認" in DOC and J["not_advice"].startswith("legal and privacy questions are not answered here")
     txt = DOC + json.dumps(J)
     for pat in ("AKIA", "@gmail", "@icloud", "BEGIN ", "sk-", "AIza", "516816"):

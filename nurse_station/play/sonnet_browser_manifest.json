@@ -250,13 +250,13 @@
   },
   {
    "path": "play/era_play.json",
-   "sha256": "8e560870efb92e0723eee73e90fd038d28f8fe8f20da6adca755fef6a9c9df7a",
-   "bytes": 9775
+   "sha256": "2e24d4b5f1174d3bef044884a04e04d05ae7b9b96b75b9b61439ac6f078b5b59",
+   "bytes": 10718
   },
   {
    "path": "play/era_play.html",
-   "sha256": "880ebb745b68298dd5809dfeafa2954ab5959e9813c6055c01f313cf8dc9ffe3",
-   "bytes": 17329
+   "sha256": "5efa09c9581fe2190aeadf6178c4a425736d8f629a38c4abfd967a50229e910c",
+   "bytes": 483469
   },
   {
    "path": "docs/era_play_script.md",
@@ -265,13 +265,38 @@
   },
   {
    "path": "docs/voting_design.md",
-   "sha256": "88ba2fc8885a7643178459fce244b54bc028066d57abaeffef2db88f4f82718e",
-   "bytes": 11060
+   "sha256": "a4f5ae6f0849fa0b961ad2b0086f6ed8806f751105c1db1f18fc2addb41356b3",
+   "bytes": 12406
   },
   {
    "path": "play/voting_design.json",
-   "sha256": "aa172198e2c849edabbd52f714bf30abae145108f547a1896e85629b86b09408",
-   "bytes": 4751
+   "sha256": "8296707e3f6fe2fdd31ba7ff114ab7494c67ff01baaa8d2261acb1e63b6b71df",
+   "bytes": 5352
+  },
+  {
+   "path": "deck/vote_tally.py",
+   "sha256": "de7db06163733181b1e622bd1709ecdba793f625a7c8dc374ff689dbb18ac3c5",
+   "bytes": 9729
+  },
+  {
+   "path": "deck/vote_local_server.py",
+   "sha256": "6a899b578a9f54c8012fd8fae646b70d2d9e1d444dc6b7b839eb213af9382922",
+   "bytes": 3079
+  },
+  {
+   "path": "play/art/owner_ipad_art_1.webp",
+   "sha256": "169f9f86e5daae320b353a3c57778eb4e97b9d3fc0833c3a5ff068954c96e374",
+   "bytes": 177480
+  },
+  {
+   "path": "play/art/owner_ipad_art_2.webp",
+   "sha256": "460f2ced9c8052ee4f2c4657ffe37ee56972f28ea9d043497823c9b6251ba7fb",
+   "bytes": 171166
+  },
+  {
+   "path": "play/art/provenance.json",
+   "sha256": "7e4ce804df3896dd5032ec6aa41eee9a8f3c1d1d6c54768acd9be0fbed1f685b",
+   "bytes": 1409
   },
   {
    "path": "play/kids_clefs_and_circles.json",
@@ -300,8 +325,8 @@
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "c78fd2d8eb072063dfbb325bbb9d5ac26c5672bb24bde8f5ae76c908e4071a37",
-   "bytes": 13968
+   "sha256": "5b9347111508b019efa44b0c9292330da9d867a34982092aa437c24662189d2f",
+   "bytes": 14210
   },
   {
    "path": "play/layer_council.json",
@@ -370,8 +395,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "4985fe1b20ea316d85f9e82300e3925beb91156c4c8e5d54a17f82987eb67a9c",
-   "bytes": 58753
+   "sha256": "2309c30035fd99a049ae95816711344a939796acafd8a36ed20bdb635b76fe38",
+   "bytes": 61273
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -454,7 +479,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "f4126140425efb6939540bfb9312575732dacd22cf16394456e8e08fc9bb4aa7",
+ "manifest_digest_sha256": "ed3adc93772ba2b5f69089bdeeb84971be70d6339a2417062435cbae396efa71",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

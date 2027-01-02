@@ -29,6 +29,7 @@ BEATS = [(s["id"], i, b) for s in J["scenes"] for i, b in enumerate(s["beats"])]
 
 def test_committed_files_are_what_the_builders_produce():
     assert J == ep.build() and HTML == ep.html() and MD == ep.markdown(ep.build())
+    assert json.loads((NS / "play/art/provenance.json").read_text(encoding="utf-8")) == ep.provenance()
 
 
 def test_the_script_format_is_valid_and_the_validator_really_rejects_bad_scripts():
@@ -78,7 +79,7 @@ def test_the_images_are_handled_as_decided():
     assert "scale-patterned wings and a white flower" in i["fairy_with_scale_wings"] and "鱗もよう" in json.dumps(J["characters"], ensure_ascii=False)
     for n in ("122", "123", "124", "125", "126", "127"):
         assert not list((NS / "play").glob("*%s*" % n))
-    assert "<img" not in HTML and "base64," not in HTML
+    assert "<img" not in HTML
 
 
 def test_ballot_rules_in_python():
@@ -123,7 +124,33 @@ def test_page_in_a_real_browser():
     assert o["keptAfterLong"] == "あ" * 31 and o["keptAfterDup"] == ["Same", "same"] and o["keptDecade"] == "1990年代" and o["keptGenres"] == ["ロック", "ロック"]      # what was typed or chosen is kept after an error
     assert o["at13"] == "13 / 22" and (o["musicDecade"], o["musicEmpty"], o["musicDup"], o["musicOk"]) == (M["music_decade"], M["music_empty"], M["music_dup"], M["ok"])
     assert "1990年代" in o["musicBanner"] and "1い  ロック" in o["musicBanner"] and "2い  ジャズ" in o["musicBanner"] and "3い  クラシック" in o["musicBanner"]
-    assert "やすんでいるよ" in o["rest"] and o["bg"].startswith('url("blob:') and o["bgAfter"] == "none" and o["notImage"] == "がぞうの ファイルを えらんでね。" and o["scene"] == "pastel"
+    assert "やすんでいるよ" in o["rest"] and o["bg"].startswith('url("blob:') and o["notImage"] == "がぞうの ファイルを えらんでね。" and o["scene"] == "pastel"
+    want = {a: len('url("data:image/webp;base64,%s")' % base64.b64encode((NS / f).read_bytes()).decode("ascii")) for a, f in ep.ART.items()}
+    assert o["bgLens"] == [want["art1"], want["art2"], want["art1"]]                                              # lounge, lake, lace: the owner's drawings are the backgrounds
+    assert o["bgAfter"].startswith('url("data:image/webp;base64,') and o["bgAfterLen"] == want["art2"] and o["bgStillLen"] == want["art2"]     # 'remove' and a refused file bring back the scene's drawing, never a blank
+
+
+def test_the_owners_two_drawings_are_adopted_as_backgrounds_with_a_provenance_record():
+    import copy
+    pr = json.loads((NS / "play/art/provenance.json").read_text(encoding="utf-8"))
+    assert [a["id"] for a in pr["assets"]] == ["art1", "art2"] and J["backgrounds"] == {"lounge": "art1", "lake": "art2", "lace": "art1"} == pr["backgrounds"]
+    for a in pr["assets"]:
+        b = (NS / a["file"]).read_bytes()
+        assert hashlib.sha256(b).hexdigest() == a["sha256"] and len(b) == a["bytes"] and (a["width"], a["height"]) == (768, 1024) and b[:4] == b"RIFF" and b[8:12] == b"WEBP" and a["animated"] is False
+    assert {a["id"] for a in J["art"]} == {"art1", "art2"} and pr["contains_people"] is False and pr["contains_text"] is False
+    assert "cannot be checked from here" in pr["note"] and "nobody else's rights were checked" in pr["note"] and "removed" in pr["note"] and "not re-encoded" in pr["note"]
+    art = json.loads(re.search(r'<script type="application/json" id="art">(.*?)</script>', HTML, re.S).group(1))
+    assert set(art) == {"art1", "art2"}
+    for a in pr["assets"]:
+        assert art[a["id"]].startswith("data:image/webp;base64,") and base64.b64decode(art[a["id"]].split("base64,", 1)[1]) == (NS / a["file"]).read_bytes()      # the page holds the owner's bytes unchanged
+    code = re.search(r"<script>(.*?)</script>", HTML, re.S).group(1)
+    assert "base64," not in code and len(HTML) < 700_000
+    assert "背景の絵は、オーナーが以前 iPad で描いた作品です(オーナーの希望で採用)" in HTML and "img-src blob: data:" in HTML
+    assert "ADOPTED as the scene backgrounds, as asked" in J["image_handling"]["owner_ipad_art"]
+    bad = copy.deepcopy(J); bad["backgrounds"]["lake"] = "art9"
+    assert any("background" in p for p in ep.validate(bad))
+    bad = copy.deepcopy(J); del bad["backgrounds"]["lace"]
+    assert any("background" in p for p in ep.validate(bad))
 
 
 def test_paper_records_the_play_the_ballots_and_the_unused_images():

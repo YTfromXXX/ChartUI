@@ -45,6 +45,8 @@ SCENES = [
         {"speaker": "mitsu", "line": "もう、からかわないで。", "emotion": "shy", "stage": "笑いながら 手を ふる。"},
         {"speaker": "era", "line": "おしまい。つづきは、あなたの 票と、あなたの ことばで。休みたいときは、いつでも 休んでね。", "emotion": "gentle", "stage": "幕が おりる。"}]}]
 
+ART = {"art1": "play/art/owner_ipad_art_1.webp", "art2": "play/art/owner_ipad_art_2.webp"}
+BACKGROUNDS = {"lounge": "art1", "lake": "art2", "lace": "art1"}                    # the owner's drawings are the backgrounds of the scenes (at the owner's request)
 GENRES = ["ポップス", "ロック", "フォーク", "演歌・歌謡曲", "ジャズ", "クラシック", "R&B・ソウル", "ヒップホップ", "ダンス・エレクトロニカ", "アニメ・ゲームの音楽", "映画・舞台の音楽", "民謡・伝統音楽"]
 DECADES = ["1960年代", "1970年代", "1980年代", "1990年代", "2000年代", "2010年代", "2020年代"]
 MAX_CHARS = 30
@@ -54,6 +56,23 @@ BALLOTS = {
 MESSAGES = {"manga_empty": "ひとつは 書いてね。", "manga_long": "ひとつは %d 文字までだよ。" % MAX_CHARS, "manga_dup": "おなじ 作品が ふたつ あるよ。", "music_decade": "年代を えらんでね。", "music_dup": "おなじ ジャンルが ふたつ あるよ。", "music_empty": "ジャンルを ひとつは えらんでね。", "ok": "バナーに 書いたよ。この 端末の なかだけ。"}
 BANNED = ("キス", "抱き", "裸", "寝室", "胸を", "脚", "唇", "触れ")                 # the romance stays gentle
 REAL = ("モンロー", "Monroe", "アスケル", "Askell", "アンディ")                   # no real person speaks or is named
+
+
+def art_assets():
+    """The owner's two drawings (read from play/art): id, file, sha256, bytes, width and height from the WebP header."""
+    out = []
+    for k, rel in ART.items():
+        b = (ROOT / rel).read_bytes()
+        assert b[:4] == b"RIFF" and b[8:12] == b"WEBP" and b[12:16] == b"VP8X"
+        out.append({"id": k, "file": rel, "mime": "image/webp", "sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b), "width": int.from_bytes(b[24:27], "little") + 1, "height": int.from_bytes(b[27:30], "little") + 1, "animated": bool(b[20] & 2)})
+    return out
+
+
+def provenance():
+    return {"format": "art-provenance/1", "note": "Two drawings adopted as the play's scene backgrounds at the owner's request. The owner says they drew them on an iPad long ago; that cannot be checked from here and nobody else's rights were checked. If the owner asks, they are removed. They were not re-encoded: the bytes are the ones the owner sent.",
+            "assets": art_assets(), "owner_statement": "drawn by the owner on an iPad, long ago (as told)", "used_for": "scene backgrounds of play/era_play.html", "backgrounds": BACKGROUNDS,
+            "description_in_words": {"art1": "red vertical bands and brown horizontal bands crossing on white, with green looping vine strokes and yellow splatter", "art2": "a painterly Japanese temple roofline in red, blue and orange swirls, with coloured paint blobs in the sky"},
+            "contains_people": False, "contains_text": False}
 
 
 def check_manga(entries):
@@ -87,6 +106,10 @@ def validate(data):
         out.append("duplicate character id")
     if not all(c.get("adult") is True for c in data["characters"]):
         out.append("every character must be an adult (or an ageless fairy, marked adult)")
+    bg = data.get("backgrounds", {})
+    arts = {a["id"] for a in data.get("art", [])}
+    if set(bg) != {s["id"] for s in data["scenes"]} or any(v not in arts for v in bg.values()):
+        out.append("every scene needs a background that is one of the adopted drawings")
     seen = set()
     for s in data["scenes"]:
         if s["id"] in seen:
@@ -123,14 +146,14 @@ def markdown(data):
 def build():
     data = {"format": "play-script/1", "isProvisional": True,
             "note": "Fiction. All characters are adults (or ageless fairies), the romance is gentle and no real person speaks. The play names no film, novel or manga. The manga ballot ships no titles and the page knows no current ranking. Everything the reader writes stays on the device.",
-            "characters": CHARACTERS, "scenes": SCENES, "ballots": BALLOTS, "messages": MESSAGES,
+            "characters": CHARACTERS, "scenes": SCENES, "ballots": BALLOTS, "messages": MESSAGES, "backgrounds": BACKGROUNDS, "art": art_assets(),
             "palettes": {"warm": "warm greige", "pastel": "pale blue and pink", "pale-blue": "white lace on pale blue"},
             "props": {"ocarina": "a hand-painted ceramic ocarina (from the photo the owner showed: read in words, not stored)"},
-            "image_handling": {"ocarinas_photo": "read in words: hand-painted ceramic ocarinas; used as a prop idea; not stored", "cherry_blossom_lake": "read in words: pale blue and pink dawn, petals on water; used as a scene palette; not stored",
+            "image_handling": {"owner_ipad_art": "the owner's two drawings are ADOPTED as the scene backgrounds, as asked (play/art, with a provenance record); the owner states they drew them; not re-encoded; removed on request", "ocarinas_photo": "read in words: hand-painted ceramic ocarinas; used as a prop idea; not stored", "cherry_blossom_lake": "read in words: pale blue and pink dawn, petals on water; used as a scene palette; not stored",
                                "white_lace_building": "read in words: a white building with lace-like ornament in pale blue; used as a scene palette; not stored",
                                "fairy_with_scale_wings": "NOT stored, NOT embedded, NOT used (clothing and body are drawn in a sexualised way); only the words 'scale-patterned wings and a white flower in the hair' are used for the fairy's description",
                                "forest_figure": "NOT stored, NOT embedded, NOT used (sexualised)", "estate_caption_photo": "NOT stored, NOT embedded; its trademark and permission caption belongs to the original advertiser and is not reused"},
-            "rules": ["all characters are adults or ageless fairies; the romance is gentle", "no real person speaks or is named", "no title of a film, novel or manga; no ranking data; no artist or song names", "no timer; the reader presses 'next'; a rest is always offered", "everything the reader writes stays on the device; nothing is sent or stored", "no sexualised image is embedded anywhere"]}
+            "rules": ["all characters are adults or ageless fairies; the romance is gentle", "no real person speaks or is named", "no title of a film, novel or manga; no ranking data; no artist or song names", "no timer; the reader presses 'next'; a rest is always offered", "everything the reader writes stays on the device; nothing is sent or stored", "no sexualised image is embedded anywhere", "the backgrounds are the owner's own drawings (as told); a photo chosen on the device temporarily replaces them and never leaves the device"]}
     data["problems"] = validate(data)
     return data
 
@@ -164,6 +187,8 @@ function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAt
 function sv(t,a,txt){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in a)e.setAttribute(k,String(a[k]));if(txt!==undefined)e.textContent=txt;return e}
 var beats=[];D.scenes.forEach(function(s){s.beats.forEach(function(b,i){beats.push({scene:s,beat:b,first:i===0})})});
 var names={};D.characters.forEach(function(c){names[c.id]=c});
+var A=JSON.parse(document.getElementById("art").textContent),bg=document.getElementById("bg"),url=null,override=false;
+function applyBg(){if(override)return;var k=D.backgrounds[beats[at].scene.id];bg.style.backgroundImage='url("'+A[k]+'")'}
 var at=0,resting=false,bannerMsg="",bannerOut=null,form={manga:["","",""],decade:"",genres:["","",""]};
 function resetForm(){form={manga:["","",""],decade:"",genres:["","",""]};bannerMsg="";bannerOut=null}
 var stage=document.getElementById("stage");
@@ -199,7 +224,7 @@ function banner(id){
   return box}
 function render(){
   while(stage.firstChild)stage.removeChild(stage.firstChild);
-  var cur=beats[at];stage.setAttribute("data-scene",cur.scene.palette);
+  var cur=beats[at];stage.setAttribute("data-scene",cur.scene.palette);applyBg();
   if(resting){var r=el("div",{"class":"rest"},"やすんでいるよ。もどりたくなったら もどってね。");var b=el("button",{type:"button"},"戻る");b.addEventListener("click",function(){resting=false;render()});r.appendChild(el("br"));r.appendChild(b);stage.appendChild(r);return}
   if(cur.first){stage.appendChild(el("h1",null,cur.scene.title));stage.appendChild(el("p",{"class":"small"},cur.scene.set))}
   var c=names[cur.beat.speaker];
@@ -214,8 +239,8 @@ function render(){
   stage.appendChild(el("p",{"class":"small"},(at+1)+" / "+beats.length));
   if(cur.beat.cue)stage.appendChild(banner(cur.beat.cue.banner));
 }
-var pick=document.getElementById("pick"),clear=document.getElementById("clear"),bg=document.getElementById("bg"),pmsg=document.getElementById("pmsg"),url=null;
-function setBg(u){if(url)URL.revokeObjectURL(url);url=u;bg.style.backgroundImage=u?'url("'+u+'")':"none"}
+var pick=document.getElementById("pick"),clear=document.getElementById("clear"),pmsg=document.getElementById("pmsg");
+function setBg(u){if(url)URL.revokeObjectURL(url);url=u;override=!!u;if(u)bg.style.backgroundImage='url("'+u+'")';else applyBg()}
 pick.addEventListener("change",function(){var f=pick.files&&pick.files[0];if(!f)return;
   if(f.type.indexOf("image/")!==0){pmsg.textContent="がぞうの ファイルを えらんでね。";pick.value="";return}
   if(f.size>20000000){pmsg.textContent="ファイルが おおきすぎるよ。";pick.value="";return}
@@ -233,20 +258,22 @@ def _h(s):
 def html():
     data = build()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    art = json.dumps({a["id"]: "data:%s;base64,%s" % (a["mime"], base64.b64encode((ROOT / a["file"]).read_bytes()).decode("ascii")) for a in data["art"]}, separators=(",", ":"))
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src blob: data:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     photo = ('<div class="panel"><label for="pick">うしろに しゃしんを しく(この たんまつの なかだけ。おくらないし、とっておかないよ)</label><br>'
              '<input type="file" id="pick" accept="image/*"><button type="button" id="clear">はずす</button><p class="small" id="pmsg"></p></div>')
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
             "<meta http-equiv=\"Content-Security-Policy\" content=\"%s\"><title>ERA の 劇</title><style>%s</style></head>"
             "<body><div id=\"bg\"><main><div class=\"panel\"><h1>ERA の 劇</h1><p class=\"small\">ゲームの なかの おはなしです。登場する 人は みんな 架空の 大人(または 年れいの ない 妖精)です。</p></div>"
-            "<div id=\"stage\" class=\"panel\"></div>%s<p class=\"small panel\">ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div>"
-            "<script type=\"application/json\" id=\"data\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, photo, blob, JS)
+            "<div id=\"stage\" class=\"panel\"></div>%s<p class=\"small panel\">背景の絵は、オーナーが以前 iPad で描いた作品です(オーナーの希望で採用)。ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div>"
+            "<script type=\"application/json\" id=\"data\">%s</script><script type=\"application/json\" id=\"art\">%s</script><script>%s</script></body></html>\n") % (csp, CSS, photo, blob, art, JS)
 
 
 def main():
     (ROOT / "play/era_play.json").write_text(json.dumps(build(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "play/era_play.html").write_text(html(), encoding="utf-8")
     (ROOT / "docs/era_play_script.md").write_text(markdown(build()), encoding="utf-8")
+    (ROOT / "play/art/provenance.json").write_text(json.dumps(provenance(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("wrote play/era_play.json, play/era_play.html and docs/era_play_script.md")
 
 

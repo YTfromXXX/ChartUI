@@ -2,7 +2,7 @@
  "format": "voting-design/1",
  "isProvisional": true,
  "document": "docs/voting_design.md",
- "status": "design only: no server and no tally code exists; everything here is a proposal for the owner to decide",
+ "status": "P1 implemented (deck/vote_tally.py and a loopback-only dev server, in memory, not deployed); production attestation, hosting, signing routine and legal review are NOT done; 20 voters and weekly are defaults until the owner decides",
  "ballot": {
   "id": "music_top3",
   "decades": [
@@ -135,9 +135,11 @@
    "responses": [
     202,
     400,
+    403,
     409,
     429
    ],
+   "current_week_only": true,
    "attestation": "sent in a header, verified, then discarded (not stored)"
   },
   "get": {
@@ -166,6 +168,12 @@
   "a claim of a public popularity ranking",
   "links to cryptocurrency, markets or prices"
  ],
+ "not_implemented_on_purpose": [
+  "a production check that a request comes from a genuine app instance (the default verifier refuses everything)",
+  "hosting and persistence (memory only)",
+  "signing (the holder signs)",
+  "a privacy policy and legal review"
+ ],
  "owner_decisions": [
   "whether to do it at all",
   "backend A, B or C",
@@ -183,12 +191,12 @@
   },
   {
    "id": "P1",
-   "what": "tally calculation only, no server (pin the worked example with tests)",
-   "status": "not started"
+   "what": "tally code, a hosting-independent request handler and a loopback-only dev server (worked example pinned, random ballots checked against an independent calculation)",
+   "status": "done (in memory, not deployed)"
   },
   {
    "id": "P2",
-   "what": "small private test with a few people",
+   "what": "small private test with a few people (needs a host and a production attestation check first)",
    "status": "not started"
   },
   {

@@ -9,7 +9,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   pg.on('pageerror', e => errs.push('pageerror ' + e.message));
   pg.on('request', r => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:') && !u.startsWith('blob:')) reqs.push(u); });
   await pg.goto('file://' + process.argv[2]);
-  const o = { bannersAt: [], speakers: [], scenes: [] };
+  const o = { bannersAt: [], speakers: [], scenes: [], bgLens: [] };
+  const bgLen = () => pg.evaluate(() => document.getElementById('bg').style.backgroundImage.length);
   const counter = async () => (await pg.locator('div.small, p.small').filter({ hasText: /^\d+ \/ \d+$/ }).first().innerText());
   const next = pg.locator('button', { hasText: /^つぎへ$/ });
   for (let i = 0; i < 22; i++) {
@@ -17,6 +18,7 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     o.speakers.push(await pg.locator('p.who').innerText());
     if (await pg.locator('h1', { hasText: /夜明け|湖|レース/ }).count()) o.scenes.push(await pg.locator('#stage h1').innerText());
     if (await pg.locator('#stage h2').count()) o.bannersAt.push(n);
+    if (i === 0 || i === 7 || i === 15) o.bgLens.push(await bgLen());
     if (i < 21) await next.click();
   }
   o.lastButton = await pg.locator('button', { hasText: /はじめから/ }).count();
@@ -58,8 +60,10 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
   o.bg = await pg.evaluate(() => document.getElementById('bg').style.backgroundImage);
   await pg.locator('#clear').click();
   o.bgAfter = await pg.evaluate(() => document.getElementById('bg').style.backgroundImage);
+  o.bgAfterLen = await bgLen();
   await pg.locator('#pick').setInputFiles({ name: 'note.txt', mimeType: 'text/plain', buffer: Buffer.from('hello') });
   o.notImage = await pg.locator('#pmsg').innerText();
+  o.bgStillLen = await bgLen();
   o.scene = await pg.evaluate(() => document.getElementById('stage').getAttribute('data-scene'));
   o.errs = errs; o.externalRequests = reqs;
   console.log(JSON.stringify(o));
