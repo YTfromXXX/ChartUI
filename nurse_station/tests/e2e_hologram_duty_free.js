@@ -32,7 +32,7 @@ const { chromium } = require('playwright');
   await pg.locator('button', { hasText: 'かいものを おわる' }).click();
   o.buyMsg = await pg.locator('p.msg').innerText();
   o.points1 = await pg.locator('p.pts').innerText();
-  o.owned = await pg.locator('p.small', { hasText: 'もちもの' }).innerText();
+  o.owned = await pg.locator('p.bag').innerText();
   o.cartAfter = await pg.locator('p.tot').innerText();
   for (let i = 0; i < 3; i++) await row('よぞらの ほしの ちず').locator('button', { hasText: 'かごに いれる' }).click();
   o.total2 = await pg.locator('p.tot').innerText();

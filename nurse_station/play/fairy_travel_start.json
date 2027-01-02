@@ -37,7 +37,37 @@
    "note": "すっきり シャープな かたち"
   }
  ],
+ "item_names": {
+  "bookmark": "ホログラムの しおり",
+  "dice": "さいころ(6 つ セット)",
+  "glass": "あおい ガラスの たま",
+  "handkerchief": "そらいろの ハンカチ",
+  "notebook": "みどりいろの ノート",
+  "notes": "うわさの ふせん(20 まい)",
+  "pillow": "ひこうきの まくら(てのひらサイズ)",
+  "poster": "まどの そらの ポスター",
+  "soap": "ほしがたの せっけん(かおりは ゆうがたの くも)",
+  "songcard": "うたの カード(じぶんで かく)",
+  "starmap": "よぞらの ほしの ちず",
+  "tin": "ちいさな ひこうきの かんづめ(なかは ひみつの おはなし)"
+ },
  "limits": {
+  "bag_max": 36,
+  "bag_points_max": 999,
+  "item_ids": [
+   "handkerchief",
+   "tin",
+   "soap",
+   "bookmark",
+   "glass",
+   "notes",
+   "poster",
+   "pillow",
+   "dice",
+   "starmap",
+   "songcard",
+   "notebook"
+  ],
   "playlist": 20,
   "sections_max": 4,
   "sections_min": 2,
@@ -46,7 +76,7 @@
  },
  "memory_card": {
   "checksum": "FNV-1a, detects a broken paste only; it is not a signature",
-  "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, and the wig chosen on the dashboard",
+  "holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, the wig chosen on the dashboard, and the points and goods from the game market",
   "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages"
  },
  "room_kinds": [

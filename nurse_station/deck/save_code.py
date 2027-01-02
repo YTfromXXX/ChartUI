@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """The shared save code of the fairy travel log pages (the travel start page and the dashboard). One text the player copies and hands to a friend or to the other page; nothing is sent or stored.
-Version 1 holds: face type, playlist TITLES, two hotel names, music-room names, and (since the dashboard was linked) an optional wig choice. Old codes without a wig still read.
+Version 1 holds: face type, playlist TITLES, two hotel names, music-room names, and two optional parts: a wig choice (the dashboard) and a bag of in-game goods with souvenir points (the market). Old codes without a wig still read.
 The checksum (FNV-1a over the text's UTF-16 units) only detects a broken paste; it is NOT a signature and proves nothing about who made the code."""
 import base64
 import json
 
-LIMITS = {"playlist": 20, "text": 40, "sections_min": 2, "sections_max": 4, "wigs": 8}
+ITEM_IDS = ["handkerchief", "tin", "soap", "bookmark", "glass", "notes", "poster", "pillow", "dice", "starmap", "songcard", "notebook"]      # the 12 goods of the game market
+LIMITS = {"playlist": 20, "text": 40, "sections_min": 2, "sections_max": 4, "wigs": 8, "bag_max": 36, "bag_points_max": 999, "item_ids": ITEM_IDS}
 WIG_RANGES = {"hue": (0, 359), "size": (80, 120), "length": (60, 140)}
-DEFAULT_STATE = {"v": 1, "face": None, "playlist": [], "h0": "", "h1": "", "rooms": {"d0": {"day": "", "sec": ["", ""]}, "d1": {"day": "", "sec": ["", ""]}}, "wig": None}
+DEFAULT_STATE = {"v": 1, "face": None, "playlist": [], "h0": "", "h1": "", "rooms": {"d0": {"day": "", "sec": ["", ""]}, "d1": {"day": "", "sec": ["", ""]}}, "wig": None, "bag": None}
 
 
 def fnv(s):
@@ -57,6 +58,15 @@ def _wig(w):
     return out
 
 
+def _bag(b):
+    if b is None:
+        return None
+    owned = b["owned"]
+    if not isinstance(owned, list) or len(owned) > LIMITS["bag_max"] or any(x not in ITEM_IDS for x in owned):
+        raise ValueError("bag")
+    return {"points": _i(b["points"], 0, LIMITS["bag_points_max"]), "owned": list(owned)}
+
+
 def validate(o):
     if not isinstance(o, dict) or o.get("v") != 1:
         raise ValueError("version")
@@ -73,20 +83,21 @@ def validate(o):
         if not isinstance(sec, list) or not LIMITS["sections_min"] <= len(sec) <= LIMITS["sections_max"]:
             raise ValueError("sec")
         rooms[d] = {"day": _s(r["day"]), "sec": [_s(x) for x in sec]}
-    return {"v": 1, "face": face, "playlist": [_s(x) for x in pl], "h0": _s(o["h0"]), "h1": _s(o["h1"]), "rooms": rooms, "wig": _wig(o.get("wig"))}
+    return {"v": 1, "face": face, "playlist": [_s(x) for x in pl], "h0": _s(o["h0"]), "h1": _s(o["h1"]), "rooms": rooms, "wig": _wig(o.get("wig")), "bag": _bag(o.get("bag"))}
 
 
 JS_CODE = r"""
 var WR={hue:[0,359],size:[80,120],length:[60,140]};
-function fresh(){return {v:1,face:null,playlist:[],h0:"",h1:"",rooms:{d0:{day:"",sec:["",""]},d1:{day:"",sec:["",""]}},wig:null}}
+function fresh(){return {v:1,face:null,playlist:[],h0:"",h1:"",rooms:{d0:{day:"",sec:["",""]},d1:{day:"",sec:["",""]}},wig:null,bag:null}}
 function fnv(s){var h=0x811c9dc5;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ("00000000"+h.toString(16)).slice(-8)}
 function enc(o){var j=JSON.stringify(o);return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")+"."+fnv(j)}
 function str(x){if(typeof x!=="string"||x.length>L.text)throw new Error("text");return x}
 function int(x,lo,hi){if(typeof x!=="number"||x%1!==0||x<lo||x>hi)throw new Error("int");return x}
 function wigv(w){if(w===null||w===undefined)return null;if(!Array.isArray(w.fav)||w.fav.length>L.wigs)throw new Error("fav");var f=[];w.fav.forEach(function(i){int(i,0,L.wigs-1);if(f.indexOf(i)>=0)throw new Error("dup");f.push(i)});
   return {id:int(w.id,0,L.wigs-1),hue:int(w.hue,WR.hue[0],WR.hue[1]),size:int(w.size,WR.size[0],WR.size[1]),length:int(w.length,WR.length[0],WR.length[1]),fav:f}}
+function bagv(b){if(b===null||b===undefined)return null;if(!Array.isArray(b.owned)||b.owned.length>L.bag_max)throw new Error("bag");b.owned.forEach(function(x){if(L.item_ids.indexOf(x)<0)throw new Error("item")});return {points:int(b.points,0,L.bag_points_max),owned:b.owned.slice()}}
 function validate(o){if(!o||typeof o!=="object"||o.v!==1)throw new Error("v");var f=o.face;if(f!==null&&f!==undefined)int(f,0,5);
   if(!Array.isArray(o.playlist)||o.playlist.length>L.playlist)throw new Error("pl");var r={};["d0","d1"].forEach(function(d){var q=o.rooms[d];if(!Array.isArray(q.sec)||q.sec.length<L.sections_min||q.sec.length>L.sections_max)throw new Error("sec");r[d]={day:str(q.day),sec:q.sec.map(str)}});
-  return {v:1,face:(f===undefined?null:f),playlist:o.playlist.map(str),h0:str(o.h0),h1:str(o.h1),rooms:r,wig:wigv(o.wig)}}
+  return {v:1,face:(f===undefined?null:f),playlist:o.playlist.map(str),h0:str(o.h0),h1:str(o.h1),rooms:r,wig:wigv(o.wig),bag:bagv(o.bag)}}
 function dec(c){var i=c.trim().lastIndexOf(".");if(i<0)throw new Error("fmt");var b=c.trim().slice(0,i).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";var j=decodeURIComponent(escape(atob(b)));if(fnv(j)!==c.trim().slice(i+1))throw new Error("ck");return validate(JSON.parse(j))}
 """.strip()

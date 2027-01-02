@@ -44,8 +44,9 @@ def test_reproducible_tight_and_nothing_is_sent_or_stored():
 
 def test_it_is_a_game_market_with_no_money_no_brands_no_real_tax_procedure():
     blob = json.dumps(J, ensure_ascii=False) + HTML
-    for bad in ("円", "￥", "¥", "$", "USD", "クレジット", "決済", "カード番号", "住所", "電話", "メール", "送料", "在庫", "税込", "税率", "免税手続", "パスポート", "Mintvell", "ミントベル", "SUNCALL", "CHANEL", "Louis", "Gucci", "Apple", "Amazon"):
+    for bad in ("円", "￥", "¥", "USD", "クレジット", "決済", "カード番号", "住所", "電話", "メール", "送料", "在庫", "税込", "税率", "免税手続", "パスポート", "Mintvell", "ミントベル", "SUNCALL", "CHANEL", "Louis", "Gucci", "Apple", "Amazon"):
         assert bad not in blob, bad
+    assert not re.search(r"\$\s?\d", blob)                                                                    # no dollar amount (a lone $ appears in the shared code's regular expression)
     assert "お金でも、本当の 注文でも ありません" in HTML and "助言では ありません" in HTML and "公式の あんない" in HTML
     assert J["brief"]["market"].startswith("in-game only") and "no real brand, money, payment, order or tax procedure" in J["brief"]["market"]
     assert "not advice" in J["brief"]["duty_free_note"]
@@ -87,7 +88,7 @@ def test_in_a_real_browser_the_sky_the_market_and_the_event_work():
     assert o["fourthDisabled"] is True
     cart = {"handkerchief": 3, "glass": 1, "dice": 2}
     assert o["total1"] == "かごの ごうけい: %d 点" % hd.total(cart) and "おかいもの できたよ" in o["buyMsg"] and o["points1"] == "もっている ポイント: %d" % (30 - hd.total(cart))
-    assert o["owned"] == "もちもの: " + "、".join(["そらいろの ハンカチ"] * 3 + ["あおい ガラスの たま"] + ["さいころ(6 つ セット)"] * 2) and o["cartAfter"] == "かごの ごうけい: 0 点"
+    assert o["owned"] == "もちもの: そらいろの ハンカチ × 3、あおい ガラスの たま × 1、さいころ(6 つ セット) × 2" and o["cartAfter"] == "かごの ごうけい: 0 点"
     left = 30 - hd.total(cart)
     assert o["total2"] == "かごの ごうけい: %d 点" % hd.total({"starmap": 3}) and hd.total({"starmap": 3}) > left
     assert "たりない" in o["shortMsg"] and o["pointsUnchanged"] == o["points1"]                                                  # too much: nothing is bought and nothing is lost

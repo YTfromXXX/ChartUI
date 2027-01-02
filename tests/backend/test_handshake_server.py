@@ -158,6 +158,10 @@ def test_replies_and_status_log_never_contain_the_body_key_or_address(run, capsy
         assert leak not in text.replace("cloud-vultr-server-ops", "")
     out = capsys.readouterr()
     assert KEY.decode() not in out.out + out.err
+    for _ in range(200):                                                             # the server logs the status just AFTER it replies: wait (at most 2 s) instead of racing it
+        if run.codes:
+            break
+        time.sleep(0.01)
     assert run.codes == [200]                                                        # one status number per request, nothing else
 
 

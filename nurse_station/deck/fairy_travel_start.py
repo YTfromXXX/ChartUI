@@ -34,15 +34,16 @@ FACES = [
 ROOM_KINDS = ["エントランスラウンジ", "メインフロア", "小さな DJ バー", "屋上の テラス", "野外ステージ", "思い出の 閉店した 店"]
 sc = _load("save_code")
 dw = _load("dashboard_decks")
+hf = _load("hologram_duty_free")
 LIMITS, DEFAULT_STATE = sc.LIMITS, sc.DEFAULT_STATE
 fnv, encode, decode, validate = sc.fnv, sc.encode, sc.decode, sc.validate                  # the save code is shared with the dashboard page
 
 
 def build():
     return {"schema": "fairy-travel-start/1", "date": "2027-01-03", "screens": ["honeycomb of six face types", "memory card (playlist titles and a save code)", "trip sheet (day 0 and day 1)"],
-            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS, "wig_names": [w["name"] for w in dw.WIGS],
+            "faces": FACES, "room_kinds": ROOM_KINDS, "limits": LIMITS, "wig_names": [w["name"] for w in dw.WIGS], "item_names": {i[0]: i[1] for i in hf.ITEMS},
             "rooms_rule": "each day has one Day_Candy room and two or more Section_Candy rooms to fill IF the player likes; hopping is never a quota: none, one or many are all fine; no drink is offered or suggested",
-            "memory_card": {"holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, and the wig chosen on the dashboard", "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages", "checksum": "FNV-1a, detects a broken paste only; it is not a signature"},
+            "memory_card": {"holds": "titles the player typed (no audio, no links), the face type, hotel names, room names, the wig chosen on the dashboard, and the points and goods from the game market", "save_code": "text the player copies and hands to a friend or to the dashboard page; nothing is sent or stored; the same code format is read by both pages", "checksum": "FNV-1a, detects a broken paste only; it is not a signature"},
             "sources_read": {"tokyo_club_map_pages": "three public pages were read for titles and floor structure only; one of the venues is listed there as closed; no venue name, picture or text is used in the app",
                              "flight_search_site": "its front page is a dynamic screen and could not be read; no booking or search is done", "pictures": "none copied or stored"},
             "data_cube": {"status": "planned, not built", "idea": "an outdoor-festival cube: each far stage is heard and shown as if from the same distance, by levelling loudness and size; no location is read", "needs": "the player's own music files; nothing streamed"},
@@ -97,7 +98,7 @@ function honey(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
 function card(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"メモリーカード"));
   var s=sv("svg",{viewBox:"0 0 230 160","class":"card",role:"img","aria-label":"BCRN の メモリーカード(えが かいた もの)"});s.appendChild(sv("path",{d:"M10,30 Q10,10 30,10 H160 L220,50 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#fdf0d5",stroke:"#1c1917","stroke-width":3}));s.appendChild(sv("path",{d:"M10,84 H220 V140 Q220,152 208,152 H22 Q10,152 10,140 Z",fill:"#d9480f"}));
   var t=sv("text",{x:24,y:60,"font-size":22,"font-family":"serif",fill:"#1c1917"});t.textContent="S1";s.appendChild(t);var t2=sv("text",{x:24,y:126,"font-size":20,fill:"#ffffff","font-family":"sans-serif"});t2.textContent="BCRN カード";s.appendChild(t2);p.appendChild(s);
-  p.appendChild(el("p",{"class":"small"},"すきな 曲の 名前を 書いて いれてね(音や リンクは いれません。最大 "+L.playlist+" 曲)。"));
+  var bg=[];if(S.bag){D.limits.item_ids.forEach(function(id){var c=S.bag.owned.filter(function(x){return x===id}).length;if(c)bg.push(D.item_names[id]+" × "+c)})}p.appendChild(el("p",{"class":"bagline"},S.bag?"もちもの: "+(bg.length?bg.join("、"):"なし")+"(ポイント "+S.bag.points+")":"もちものは まだ ありません(めんぜい ラウンジで かえます)。"));p.appendChild(el("p",{"class":"small"},"すきな 曲の 名前を 書いて いれてね(音や リンクは いれません。最大 "+L.playlist+" 曲)。"));
   var inp=el("input",{type:"text",maxlength:String(L.text),"aria-label":"曲の 名前"});p.appendChild(inp);p.appendChild(btn("いれる",function(){var v=inp.value.trim();if(v&&S.playlist.length<L.playlist){S.playlist.push(v)}render()}));
   var ul=el("ul",{"class":"pl"});S.playlist.forEach(function(x,i){var li=el("li",null,x+" ");li.appendChild(btn("けす",function(){S.playlist.splice(i,1);render()}));ul.appendChild(li)});p.appendChild(ul);
   p.appendChild(el("h2",null,"セーブコード(ともだちと わける)"));p.appendChild(el("p",{"class":"small"},"コードを コピーして、自分で ともだちに わたして ね。どこにも おくられません。コードは、まちがい よけの しるしが ついて いますが、だれが つくったかは しょうめい しません。"));
@@ -114,7 +115,7 @@ function trip(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");r.insertBefore(doorHanger(),r.firstChild);r.appendChild(el("br"));r.appendChild(btn("もどる",function(){resting=false;render()}));root.appendChild(r);return}
-  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));top.appendChild(el("p",null)).appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));root.appendChild(top);
+  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));var nv=top.appendChild(el("p",null));nv.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで かいものを する →"));root.appendChild(top);
   root.appendChild(tab==="honey"?honey():tab==="card"?card():trip())}
 render();
 })();

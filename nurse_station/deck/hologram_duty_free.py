@@ -20,8 +20,10 @@ def _load(name):
 
 
 dh = _load("door_hanger")
+sc = _load("save_code")
 
 START_POINTS, MAX_QTY, EVENT_DISCOUNT = 30, 3, 1
+BAG_MAX = sc.LIMITS["bag_max"]
 ITEMS = [
     ("handkerchief", "そらいろの ハンカチ", "おみやげ", 3, True), ("tin", "ちいさな ひこうきの かんづめ(なかは ひみつの おはなし)", "ひこうき", 5, False), ("soap", "ほしがたの せっけん(かおりは ゆうがたの くも)", "おみやげ", 4, False),
     ("bookmark", "ホログラムの しおり", "ひかり", 2, True), ("glass", "あおい ガラスの たま", "ひかり", 6, True), ("notes", "うわさの ふせん(20 まい)", "おみやげ", 2, False),
@@ -47,7 +49,8 @@ BRIEF = {"world": "a cyber-space hologram trip: three gates (a low short route, 
          "source_note": "the owner pasted another AI's literary reading of a living author's novels as an aeroplane-crew metaphor; it is unverified (some titles in it do not match real works); only the shape 'a short low route and a long high route, and a weekly shift' is borrowed, with invented characters; no sentence is copied",
          "market": "in-game only: twelve invented goods priced in souvenir points; no real brand, money, payment, order or tax procedure",
          "duty_free_note": "duty-free rules differ by country and time; this is a game, not advice; read the official guide before a real trip",
-         "event": "GemBlue's hologram night: a game event; blue goods cost one point less (never below one)", "blue_fairy": "Calla, the painting fairy of gemBlue"}
+         "event": "GemBlue's hologram night: a game event; blue goods cost one point less (never below one)", "blue_fairy": "Calla, the painting fairy of gemBlue",
+         "link_to_travel_page": "the market reads and writes the shared save code: points and goods are kept in its optional bag; the rest of a code (face, songs, hotels, wig) is kept as it was"}
 
 
 def build():
@@ -84,6 +87,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px
 .item{border-bottom:1px solid #2a4a86;padding:8px 0}.item .nm{font-weight:bold}.tag{display:inline-block;border:1px solid #5ad1ff;border-radius:8px;padding:0 6px;font-size:13px;margin-left:6px}
 input[type=range]{width:100%}
 .msg{min-height:1.6em}
+a{color:#8fdcff}
+textarea{font:inherit;width:100%;min-height:80px;padding:8px;margin:4px 0;border:2px solid #5ad1ff;border-radius:10px;background:#0b1d3f;color:#e6f4ff}
 .rest{text-align:center;padding:26px}
 """.strip() + "\n" + dh.CSS
 
@@ -93,7 +98,9 @@ JS = r"""
 var D=JSON.parse(document.getElementById("data").textContent);
 function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
 DOORHANGER
-var S={event:true,cat:"ぜんぶ",cart:{},points:D.start_points,owned:[],msg:"",hue:30,resting:false};
+var L=D.limits;
+SAVECODE
+var S={t:fresh(),code:"",event:true,cat:"ぜんぶ",cart:{},points:D.start_points,owned:[],msg:"",hue:30,resting:false};
 var shader={ok:null,gl:null,p:null};
 var cv=el("canvas",{width:"360",height:"150","aria-label":"ホログラムの そら(シェーダーで かいた え)"});   // one canvas, one GPU context for the whole visit
 var root=document.getElementById("app");
@@ -107,6 +114,10 @@ function drawShader(){var gl=shader.gl||cv.getContext("webgl",{preserveDrawingBu
     gl.useProgram(p);var b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var a=gl.getAttribLocation(p,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
     shader.gl=gl;shader.p=p;shader.ur=gl.getUniformLocation(p,"r");shader.ut=gl.getUniformLocation(p,"t")}
   gl.useProgram(shader.p);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(shader.ur,cv.width,cv.height);gl.uniform1f(shader.ut,S.hue/100);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);shader.ok=true}
+function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"旅行記と つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"旅行記の ページの コードを よみこむと、ポイントと もちものが ここに でます。かいものを したら、コードを つくりなおして 旅行記に わたしてね。どこにも おくられません。"));
+  var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.bag={points:S.points,owned:S.owned.slice()};S.code=enc(o);S.lmsg="コードを つくったよ。";render()}));p.appendChild(out);
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;if(o.bag){S.points=o.bag.points;S.owned=o.bag.owned.slice();S.cart={}}S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
+  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var q=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");q.insertBefore(doorHanger(),q.firstChild);q.appendChild(el("br"));q.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(q);return}
@@ -125,14 +136,14 @@ function render(){
     row.appendChild(btn("かごに いれる",function(){if(q>=D.max_per_item){S.msg="1 つの 品は "+D.max_per_item+" こ までだよ。"}else{S.cart[it.id]=q+1;S.msg=""}render()},false,q>=D.max_per_item));
     row.appendChild(btn("ひとつ もどす",function(){if(q>0){S.cart[it.id]=q-1;if(!S.cart[it.id])delete S.cart[it.id]}render()},false,q===0));m.appendChild(row)});
   var tt=total();m.appendChild(el("p",{"class":"tot"},"かごの ごうけい: "+tt+" 点"));
-  m.appendChild(btn("かいものを おわる",function(){if(tt===0){S.msg="かごが からっぽだよ。"}else if(tt>S.points){S.msg="ポイントが たりないよ。かごを へらして みてね。"}else{D.items.forEach(function(it){if(S.cart[it.id]){for(var i=0;i<S.cart[it.id];i++)S.owned.push(it.name)}});S.points-=tt;S.cart={};S.msg="おかいもの できたよ(ゲームの 点)。"}render()}));
+  m.appendChild(btn("かいものを おわる",function(){if(tt===0){S.msg="かごが からっぽだよ。"}else if(tt>S.points){S.msg="ポイントが たりないよ。かごを へらして みてね。"}else{var n=0;D.items.forEach(function(it){n+=S.cart[it.id]||0});if(S.owned.length+n>L.bag_max){S.msg="もちものは "+L.bag_max+" こ までだよ。"}else{D.items.forEach(function(it){if(S.cart[it.id]){for(var i=0;i<S.cart[it.id];i++)S.owned.push(it.id)}});S.points-=tt;S.cart={};S.msg="おかいもの できたよ(ゲームの 点)。"}}render()}));
   m.appendChild(btn("はじめから",function(){S.cart={};S.points=D.start_points;S.owned=[];S.msg="はじめに もどしたよ。";render()}));
   m.appendChild(el("p",{"class":"msg"},S.msg));
-  m.appendChild(el("p",{"class":"small"},S.owned.length?"もちもの: "+S.owned.join("、"):"もちものは まだ ありません。"));root.appendChild(m);
+  var grp=[];D.items.forEach(function(it){var c=S.owned.filter(function(x){return x===it.id}).length;if(c)grp.push(it.name+" × "+c)});m.appendChild(el("p",{"class":"small bag"},grp.length?"もちもの: "+grp.join("、"):"もちものは まだ ありません。"));root.appendChild(m);root.appendChild(linkPanel());
   drawShader()}
 render();
 })();
-""".replace("DOORHANGER", dh.JS_FN.strip()).strip()
+""".replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()
 
 
 def _h(s):
@@ -142,6 +153,7 @@ def _h(s):
 def html():
     data = build()
     data["frag"] = FRAG
+    data["limits"] = sc.LIMITS
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     csp = "default-src 'none'; style-src '%s'; script-src '%s'; img-src data:; base-uri 'none'; form-action 'none'" % (_h(CSS), _h(JS))
     return ("<!DOCTYPE html>\n<html lang=\"ja\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
