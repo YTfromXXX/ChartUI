@@ -2,7 +2,7 @@
  "format": "sonnet-ios-plan/1",
  "isProvisional": true,
  "title": "Sonnet Browser の iOS アプリ(設計のみ)",
- "note": "A DESIGN only for a Sonnet Browser iOS app: nothing is built, no Swift was compiled (there is no Xcode here) and nothing can be signed or published from this session. It wraps the browser's offline pages, hosts the invented stylist test and two learning courses (which are not a qualification), and plans roles and two-factor sign-in. No key, token or address is stored in the repository, the app or the logs. No third-party advertisement, trademark statement or licensed picture is used. Nothing here is a national-exam preparation; there is no pressure, timer or scarcity.",
+ "note": "A DESIGN only for a Sonnet Browser iOS app: nothing is built, no Swift APP was compiled (there is no Xcode here; the separate BcrnStore library, added later, was tested only with a Linux Swift toolchain) and nothing can be signed or published from this session. It wraps the browser's offline pages, hosts the invented stylist test and two learning courses (which are not a qualification), and plans roles and two-factor sign-in. No key, token or address is stored in the repository, the app or the logs. No third-party advertisement, trademark statement or licensed picture is used. Nothing here is a national-exam preparation; there is no pressure, timer or scarcity.",
  "app": {
   "name": "Sonnet Browser",
   "platform": "iOS",

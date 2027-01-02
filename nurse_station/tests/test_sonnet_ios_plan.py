@@ -13,10 +13,15 @@ P = sp.load()
 
 def test_plan_is_valid_design_only_and_nothing_is_built_signed_or_published():
     assert sp.check(P) is True
-    assert "DESIGN only" in P["note"] and "no Swift was compiled" in P["note"] and P["distribution"]["i_can_sign_or_publish"] is False
+    assert "DESIGN only" in P["note"] and "no Swift APP was compiled" in P["note"] and P["distribution"]["i_can_sign_or_publish"] is False
     assert len(P["not_built"]) == 6 and "the Xcode project and any Swift code" in P["not_built"] and "signing, provisioning and App Store publication" in P["not_built"]
     root = NS.parent
-    assert not list(root.glob("**/*.xcodeproj")) and not list((root / "nurse_station").glob("**/*.swift")) and not list(root.glob("ios/**/*.swift"))
+    assert not list(root.glob("**/*.xcodeproj"))
+    # the iOS APP is not built: the only Swift allowed is the BcrnStore LIBRARY (ios/BcrnStore), which has no app entry point, no UI and no network
+    swift = sorted(str(q.relative_to(root / "nurse_station")) for q in (root / "nurse_station").glob("**/*.swift") if ".build" not in q.parts)
+    assert swift == sorted(["ios/BcrnStore/Package.swift", "ios/BcrnStore/Tests/BcrnStoreTests/BcrnStoreTests.swift"] + ["ios/BcrnStore/Sources/BcrnStore/" + n for n in ("Keccak.swift", "Sha356.swift", "ShotResults.swift", "SignedFile.swift", "ResultStore.swift")])
+    code = "\n".join((root / "nurse_station" / q).read_text(encoding="utf-8") for q in swift)
+    assert not any(w in code for w in ("@main", "import SwiftUI", "import UIKit", "UIApplication", "WKWebView", "URLSession")) and not list(root.glob("ios/**/*.swift"))
 
 
 def test_three_decisions_are_left_open_with_nothing_chosen_for_the_owner():

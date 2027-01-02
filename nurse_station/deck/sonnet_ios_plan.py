@@ -22,7 +22,7 @@ def load(rel="play/sonnet_ios_plan.json"):
 def check(p):
     if p.get("format") != "sonnet-ios-plan/1" or p.get("isProvisional") is not True:
         raise PlanError("not a provisional sonnet-ios-plan/1")
-    for needle in ("DESIGN only", "nothing is built", "signed or published", "no Swift was compiled", "No key, token or address is stored", "No third-party", "not a qualification", "no pressure"):
+    for needle in ("DESIGN only", "nothing is built", "signed or published", "no Swift APP was compiled", "No key, token or address is stored", "No third-party", "not a qualification", "no pressure"):
         if needle not in p["note"]:
             raise PlanError("note must state: " + needle)
     a = p["app"]

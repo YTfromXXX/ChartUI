@@ -50,8 +50,8 @@
   },
   {
    "path": "play/sonnet_ios_plan.json",
-   "sha256": "e6c6a0712e739234ed55c22b1d2666c336488c525904f59ff0d172e639f788e6",
-   "bytes": 8623
+   "sha256": "66e5b41f3770114655ab3efd8aafb6e8c789b7d441a107f1efb704c3aee2ffb2",
+   "bytes": 8718
   },
   {
    "path": "play/signing_prep.json",
@@ -194,6 +194,51 @@
    "bytes": 7554
   },
   {
+   "path": "play/gcp_signer_plan.json",
+   "sha256": "ef72100ecacfed817fdce2275708248c994e6fab428a3bd6afe924f70531cbf6",
+   "bytes": 4053
+  },
+  {
+   "path": "ios/BcrnStore/Package.swift",
+   "sha256": "765d935823a49a539ad8dc4b3a3b99f17350baaa1c16dc6979015cc254740b22",
+   "bytes": 470
+  },
+  {
+   "path": "ios/BcrnStore/README.md",
+   "sha256": "e2b8c7d413ba747c723fbe2ab123dc0f5f0ebaa90fe129b00e1645d1a66e2091",
+   "bytes": 1283
+  },
+  {
+   "path": "ios/BcrnStore/Sources/BcrnStore/Keccak.swift",
+   "sha256": "b2dd3a013f1496696317b34196ca202b0eb6d3fc29ed6b26aea2f6a5864dd4a3",
+   "bytes": 3014
+  },
+  {
+   "path": "ios/BcrnStore/Sources/BcrnStore/Sha356.swift",
+   "sha256": "585991dad9ab5b4ff63ebf7b5c20b3cb7503032717a2d7e888da4c8ab1b974c6",
+   "bytes": 3841
+  },
+  {
+   "path": "ios/BcrnStore/Sources/BcrnStore/ShotResults.swift",
+   "sha256": "29a51d00ddec9f341591b7410287b803942370735c030a39c003cdfef4ff1dc4",
+   "bytes": 2332
+  },
+  {
+   "path": "ios/BcrnStore/Sources/BcrnStore/SignedFile.swift",
+   "sha256": "a6f7fb65973d07d464f28c21684f380b020ae981ab47bd3f646ba3f92cdcff3e",
+   "bytes": 2542
+  },
+  {
+   "path": "ios/BcrnStore/Sources/BcrnStore/ResultStore.swift",
+   "sha256": "68be543ba1edb77f555c1ae8051852446e143c5d60073fc3b960e894e4bb1290",
+   "bytes": 4756
+  },
+  {
+   "path": "ios/BcrnStore/Tests/BcrnStoreTests/BcrnStoreTests.swift",
+   "sha256": "ba8b7fe3c86fc9038f16432ef004bb30a3c99d08eadd2201db1dd9fa066a38f1",
+   "bytes": 9847
+  },
+  {
    "path": "play/sha_circuits/check_n72.qasm",
    "sha256": "66867bd28da1bdff6735f22f1dcdc14aa5809d4e6c27bed4ad16c77d2b2f990e",
    "bytes": 7524
@@ -215,8 +260,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "dc65a029b5a2789e43b1fea3dce5c4492936a4ecbad363ef43e991ff3ef28275",
-   "bytes": 40099
+   "sha256": "fd05cf848e6a1a706898053a36a92d12273fa46105ca71fcfa670a6a9307ed19",
+   "bytes": 42430
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -299,7 +344,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "b51f6070bcb2200582efd7b2eef205f87a5722009a6eedeca84b65ae52bb4673",
+ "manifest_digest_sha256": "cbcb2970a8193264b4402ef6c68910868b3f803c51f4cb6c246df674ec21a741",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

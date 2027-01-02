@@ -108,3 +108,4 @@ tests/backend/test_bcrn_rack.py
 nurse_station/tests/test_two_shot_plan.py
 nurse_station/tests/test_jan_plan.py
 nurse_station/tests/test_b_plan.py
+nurse_station/tests/test_bcrn_store_and_plan.py
