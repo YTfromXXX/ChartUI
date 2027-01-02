@@ -87,3 +87,4 @@ nurse_station/tests/test_red_shop_lab.py
 nurse_station/tests/test_poster_plan.py
 nurse_station/tests/test_poster_v2.py
 nurse_station/tests/test_harp_meeting.py
+nurse_station/tests/test_poster_v3.py

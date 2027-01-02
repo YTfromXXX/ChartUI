@@ -1,0 +1,102 @@
+{
+ "format": "poster-v3/1",
+ "isProvisional": true,
+ "title": "ポスター第3案: 音楽研究者と舞台の要素",
+ "note": "A FICTIONAL, provisional plan, code-drawn. The two personas are invented adults; no real person is used and no film title is named: tastes are written as features only. The conversation is between the invented characters only and is not a romantic role-play with the owner; it may stop at any time, with no pressure. Scores are a provisional view.",
+ "poster": {
+  "drawn_by": "code",
+  "music_researcher_side": [
+   "五線と音符",
+   "音符の入った目のガジェット",
+   "ハープの影絵"
+  ],
+  "stage_side": [
+   "幕",
+   "スポットライト",
+   "舞台の床",
+   "顔のない踊り手の影絵"
+  ],
+  "changes_from_plan_2": [
+   "輪をやめ、舞台の奥行きにした",
+   "説明の一行を、音楽研究者と舞台に向けた",
+   "朱色を、音符に使った"
+  ]
+ },
+ "personas": [
+  {
+   "name": "浅葱 朔",
+   "role": "音楽研究者",
+   "invented": true,
+   "adult": true,
+   "real_person_used": false,
+   "film_titles_named": false,
+   "film_tastes_as_features": "せりふが少なく、長い間(ま)のある、静かな作品。音が画面の外から聞こえてくるもの",
+   "music_tastes_as_features": "弦と電子音が重なる、ゆっくり変わる現代音楽。即興の余白があるもの",
+   "habits": [
+    "楽譜に鉛筆で小さく書き込む",
+    "聴く前に窓を少し開ける",
+    "約束の十分前に着く"
+   ]
+  },
+  {
+   "name": "千草 澪",
+   "role": "舞台の踊り手",
+   "invented": true,
+   "adult": true,
+   "real_person_used": false,
+   "film_titles_named": false,
+   "film_tastes_as_features": "体の動きだけで気持ちが伝わる、群像の作品。暗い場面から始まるもの",
+   "music_tastes_as_features": "打楽器とハープの、間をいかした現代音楽。拍が途中で変わるもの",
+   "habits": [
+    "稽古の前に、足首を温める",
+    "音のない時間を数えて覚える",
+    "帰りに、必ず一度、空を見る"
+   ]
+  }
+ ],
+ "conversation": [
+  {
+   "who": "浅葱 朔",
+   "line": "今日の稽古の音、ハープがよく響いていましたね。"
+  },
+  {
+   "who": "千草 澪",
+   "line": "ええ。音が止まる一瞬に、体が動きたくなります。"
+  },
+  {
+   "who": "浅葱 朔",
+   "line": "その一瞬を、楽譜に書けたらいいのですが。"
+  },
+  {
+   "who": "千草 澪",
+   "line": "書けなくても、見に来てください。毎回少し違います。"
+  },
+  {
+   "who": "浅葱 朔",
+   "line": "では、次の稽古を、静かに見せてください。"
+  },
+  {
+   "who": "千草 澪",
+   "line": "どうぞ。見終わったら、お茶でも。"
+  }
+ ],
+ "interaction": {
+  "claude_plays_a_romantic_partner": false,
+  "between_invented_characters_only": true,
+  "may_stop_any_time": true,
+  "pressure": false,
+  "sexual_content": false
+ },
+ "scoring": {
+  "frame": "枠1と同じ5項目の見立て",
+  "scored_by": "Claude, a provisional view",
+  "scores": {
+   "独自性": 17,
+   "構図": 15,
+   "色": 15,
+   "文字": 15,
+   "できることの伝わり": 15
+  }
+ },
+ "preview": "play/poster_v3.html"
+}
