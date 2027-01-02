@@ -1,0 +1,130 @@
+{
+ "date": "2027-01-03",
+ "maker": "SUNCALL (product line: Mintvell), from the owner's brochures",
+ "open_slots": [
+  {
+   "note": "Sunny's (orange) has no fairy yet: a new fairy or the owner's choice",
+   "product": "sunnys"
+  }
+ ],
+ "products": {
+  "body_soap_deep_sea": "ボディソープ(160 mL)の 深い海の デザイン",
+  "cool_spa_conditioner": "クールスパ コンディショナー(50 mL の お試しサイズ)",
+  "fresh_green": "フレッシュグリーン シャンプー(250 mL)",
+  "marine_blue": "マリンブルー シャンプー(250 mL)",
+  "sparkle_pink": "スパークルピンク シャンプー(250 mL)",
+  "sunnys": "サニーズ シャンプー(250 mL)"
+ },
+ "profiles": [
+  {
+   "fairy": "ヤロウ",
+   "gem": "gemGreen",
+   "lines": [
+    "みどりの 風で、旅の はじまり。",
+    "朝の しらべを、さわやかに。",
+    "ヤロウの おきにいり、フレッシュグリーン。"
+   ],
+   "product": "fresh_green",
+   "role": "旅の案内役",
+   "why": "緑の瓶と、旅のはじまりの案内役"
+  },
+  {
+   "fairy": "ソレル",
+   "gem": "gemRed",
+   "lines": [
+    "きらきらの ピンクで、気分を ととのえる。",
+    "いそがしい 日の あとにも、ひと息。",
+    "ソレルの おふろ時間の おとも。"
+   ],
+   "product": "sparkle_pink",
+   "role": "外科の妖精(医者の考え方)",
+   "why": "赤みのある ピンクの瓶。ソレルは 健康の 話は しない(ゲームの 中の 好みだけ)"
+  },
+  {
+   "fairy": "カラ",
+   "gem": "gemBlue",
+   "lines": [
+    "あおを ひとすじ、てのひらの うみ。",
+    "えのぐの ような、あおい ボトル。",
+    "あした えがく 色は、マリンブルー。"
+   ],
+   "product": "marine_blue",
+   "role": "絵の妖精(批評家の目)",
+   "why": "青い瓶は、絵の具の青のよう"
+  },
+  {
+   "fairy": "モル",
+   "gem": null,
+   "lines": [
+    "ふかい うみの 底まで、ほって みたら。",
+    "よるの うみに、小さな ねこが いたよ。",
+    "おふろで さがす、ちいさな たからもの。"
+   ],
+   "product": "body_soap_deep_sea",
+   "role": "土を掘る妖精",
+   "why": "深い海の絵を、掘り下げて探す"
+  },
+  {
+   "fairy": "紫(ゆかり)",
+   "gem": "gemPurple",
+   "lines": [
+    "ちいさな ボトルを、旅の かばんに。",
+    "ホテルの 洗面台の、ちいさな おくりもの。",
+    "くにが かわっても、おなじ ひと息。"
+   ],
+   "product": "cool_spa_conditioner",
+   "role": "国ごとの違いを見る係",
+   "why": "小さな瓶は旅のかばんに。ホテルの洗面台に置かれるような大きさ"
+  }
+ ],
+ "reference_images": {
+  "records": [
+   {
+    "id": "set_2025_box",
+    "sha256": "49d0710b67eec60d033448abb0060259f2ae3c95ee7a8e116dad8069f7a90ee6",
+    "shows": "a boxed limited body-soap set (2025): marine-blue shampoo, a body soap with a polar-bear-and-banana design, a small conditioner, sparkle-pink shampoo",
+    "size": [
+     447,
+     447
+    ]
+   },
+   {
+    "id": "set_2026_contents",
+    "sha256": "21897129eea7378f6207d22fbaa50d015da81438e1276f13d8de5da505ff7ef1",
+    "shows": "a set list for 2026: marine-blue shampoo 250 mL, Sunny's shampoo 250 mL, cool-spa conditioner 50 mL, and a non-sale body soap 160 mL as a service item",
+    "size": [
+     500,
+     500
+    ]
+   },
+   {
+    "id": "body_soap_six_designs",
+    "sha256": "26768f3dfdcea18237d96124af08638b6a14aec0a5361d02992e32e93224fb40",
+    "shows": "six bottle designs of a 160 mL body soap (seals and a penguin, surfboards, a beach, a deep sea with sharks and cats, polar bears on a beach, paint splashes with a polar bear painter); the maker's line: a clean floral-soap scent",
+    "size": [
+     1104,
+     980
+    ]
+   }
+  ],
+  "stored": false,
+  "supplied_by": "the owner, from a salon that receives the makers' brochures and free sample sets",
+  "why": "both repositories are public and the pictures are the makers' promotional material"
+ },
+ "rules": [
+  "catch-phrases say how it looks, feels in the story or where it is used; never what it does to hair, skin or health",
+  "no ingredients, no prices, no comparisons, no 'best' or 'No.1'",
+  "product names are the makers' own names for their products; nothing here is endorsed by, or affiliated with, the maker",
+  "permission of the maker comes before any public use of these phrases",
+  "the pictures are not stored; keep the original files on your own machine"
+ ],
+ "schema": "fairy-shampoo-profiles/1",
+ "second_maker": {
+  "name": "リズム社 (rizumu.co.jp)",
+  "profiles": [],
+  "status": "empty",
+  "why": "two web searches found no product line under this name, so nothing was guessed; please paste its brochure or product names"
+ },
+ "source_note": "product facts come from the owner's pasted brochures (three pictures, recorded below) and are to be confirmed with the maker; a retail listing says an older Marine Blue was renewed, so the current specification must be confirmed too",
+ "status": "draft for the play and for a sales conversation; the maker has not agreed"
+}

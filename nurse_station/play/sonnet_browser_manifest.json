@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/fairy_shampoo_profiles.py",
+   "sha256": "04c9f7d82f4f9f8eec13b9dc864d592d6f2f851da0268dac6e585808e3d58395",
+   "bytes": 6916
+  },
+  {
+   "path": "play/fairy_shampoo_profiles.json",
+   "sha256": "3fc6a658b5b1a07355fad07c812f839614fb538e95f6e80daa3d3365550f53b9",
+   "bytes": 5138
+  },
+  {
+   "path": "docs/fairy_shampoo_profiles.md",
+   "sha256": "b19e4a5c6edc9b816cdafb24b8577573ee891d48dbda44829b0deba0dc4db1b9",
+   "bytes": 2671
+  },
+  {
    "path": "deck/colour_magician.py",
    "sha256": "c02c93e73c44767b84494bf5fa3b3ad0d04c6d3c0aa512c612455728508f29fc",
    "bytes": 12769
@@ -520,8 +535,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "ffd11710782cb08e33f74d5827247b4b6e2504626baadd63ffa04650546aa266",
-   "bytes": 77560
+   "sha256": "e3d08500171a9158d7153bcd7fd12549e75622c90f2ea69ab5ae09258cb4044a",
+   "bytes": 79599
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -604,7 +619,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "8fe8be34fe48db25a204f4301aec8958082624426186876ea8129a0cb2ce2f98",
+ "manifest_digest_sha256": "0fe7386ee66362637325eaac737f90da66396d64efffa325d71e199c5962cbec",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
