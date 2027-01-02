@@ -1,0 +1,82 @@
+{
+ "format": "pedestal-play/1",
+ "isProvisional": true,
+ "note": "A FICTIONAL, provisional game design, simulated only: the player is the fifth participant of the pedestal-card game. There is no real network, no money, no stake and no gambling; the points of the game are not money. The design and the simulation are checked, but it has not been tested with players (not a tested release). No pressure.",
+ "human_rules": {
+  "index": 4,
+  "sees": "only the messages that reached the human; the characters' messages to each other are shown without content",
+  "acts_once_per_tick_after_the_characters": [
+   "wait",
+   "send a message (any card) to a character",
+   "answer once with a pedestal of three distinct cards"
+  ],
+  "may_bluff": true,
+  "wrong_answer": "puts the human out of answering, as for the characters",
+  "human_level": "changes the number of cards known at the start and the quality of the human's channel",
+  "give_up": "a calm way to end; the answer is shown"
+ },
+ "baseline_policies_200_games_cpu_level_2": {
+  "silent": {
+   "1": {
+    "games": 200,
+    "human_win_rate": 0.425,
+    "draw_rate": 0.015,
+    "mean_ticks": 3.86
+   },
+   "2": {
+    "games": 200,
+    "human_win_rate": 0.21,
+    "draw_rate": 0.02,
+    "mean_ticks": 4.71
+   },
+   "3": {
+    "games": 200,
+    "human_win_rate": 0.115,
+    "draw_rate": 0.035,
+    "mean_ticks": 5.39
+   },
+   "4": {
+    "games": 200,
+    "human_win_rate": 0.06,
+    "draw_rate": 0.035,
+    "mean_ticks": 5.53
+   }
+  },
+  "helper": {
+   "1": {
+    "games": 200,
+    "human_win_rate": 0.33,
+    "draw_rate": 0.0,
+    "mean_ticks": 3.13
+   },
+   "2": {
+    "games": 200,
+    "human_win_rate": 0.115,
+    "draw_rate": 0.015,
+    "mean_ticks": 4.11
+   },
+   "3": {
+    "games": 200,
+    "human_win_rate": 0.11,
+    "draw_rate": 0.015,
+    "mean_ticks": 4.29
+   },
+   "4": {
+    "games": 200,
+    "human_win_rate": 0.05,
+    "draw_rate": 0.02,
+    "mean_ticks": 4.62
+   }
+  }
+ },
+ "finding": "a stand-in that answers as soon as it has all three positions wins less when it also shares what it knows, because the characters then answer first",
+ "random": "mulberry32, the same in Python and the page",
+ "statuses": {
+  "simulated_only": true,
+  "real_network": false,
+  "money": false,
+  "gambling": false,
+  "tested_with_players": false
+ },
+ "preview": "play/pedestal_play.html"
+}
