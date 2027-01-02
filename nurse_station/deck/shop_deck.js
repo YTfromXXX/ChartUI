@@ -171,6 +171,29 @@ sceneSlide("店内の一場面(2)", [
   ["案内役", C.accent2, "{望遠鏡の方々}は見たいものと。お買い物を用意する為のお店を用意いたしましょう。そうすれば私達の姿が、しっかりと遠くからでも確認することができるでしょう"],
 ]);
 
+// ---- 6b. the '=' placement of fairies in mixed reality (a plan) and the symbol guide
+pres.addSection({ title: "＝" });
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "＝" });
+s.addText("＝ のように、MR 空間に置く", { placeholder: "title" });
+R(s, S.rect, { x: 0.5, y: 1.3, w: 5.4, h: 3.7, fill: { color: C.text1 }, objectName: "MR stage" });
+[2.2, 3.4].forEach((y, r) => [0, 1, 2, 3, 4].forEach(i => {
+  const x = 1.0 + i * 0.95;
+  R(s, S.ellipse, { x: x + 0.14, y: y, w: 0.3, h: 0.3, fill: { color: C.accent1 }, objectName: "Fairy head " + (r * 5 + i + 1) });
+  R(s, S.triangle, { x: x, y: y + 0.32, w: 0.58, h: 0.5, fill: { color: C.accent1 }, objectName: "Fairy body " + (r * 5 + i + 1) });
+  R(s, S.triangle, { x: x - 0.14, y: y + 0.36, w: 0.22, h: 0.36, rotate: 290, fill: { color: C.accent4 }, objectName: "Fairy wing L " + (r * 5 + i + 1) });
+  R(s, S.triangle, { x: x + 0.5, y: y + 0.36, w: 0.22, h: 0.36, rotate: 70, fill: { color: C.accent4 }, objectName: "Fairy wing R " + (r * 5 + i + 1) });
+}));
+T(s, "2 列 × 5 体。間隔 0.30 m、列の間 0.40 m、目の高さ 1.5 m、前方 2 m。同じ長さの 2 本の列で、＝ に見える。", { x: 6.2, y: 1.4, w: 3.3, h: 1.6, fontSize: 14, objectName: "MR spec" });
+T(s, "顔のない影絵です。点滅や速い動きは、使いません。音声の説明を付けます。", { x: 6.2, y: 3.1, w: 3.3, h: 1.0, fontSize: 14, color: C.text2, objectName: "MR comfort" });
+T(s, "実機では、試していません(計画)。", { x: 6.2, y: 4.3, w: 3.3, h: 0.6, fontSize: 14, bold: true, color: C.accent1, objectName: "MR status" });
+s.addNotes("＝ の形に、フェアリーを2列で置く計画です。座標は play/ios_release_plan.json にあります。実機では試していません。");
+
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "＝" });
+s.addText("記号の手引き", { placeholder: "title" });
+const sym = [["記号", "やさしい意味"], ["＝", "同じ。左と右(上と下)が、等しいこと"], ["⌈x⌉", "x 以上で、いちばん小さい整数(切り上げ)"], ["∀", "すべての、どの…でも"], ["∈ ℕ", "自然数(1, 2, 3 …)の仲間である"], ["⇔", "たがいに同じ意味(必要十分)"], ["12 | n", "n は、12 で割り切れる"], ["+ と −", "蛇は +、木は −。向かい合う 2 つの向き"], ["010 と 101", "花と髪。0 と 1 を入れ替えた、たがいの補数"], ["2^n", "2 を n 回かけた数。量子ビット n 個の状態の数"], ["Σ", "たし算の合計"]];
+s.addTable(sym.map((row, i) => row.map((c) => ({ text: c, options: { bold: i === 0, color: i === 0 ? C.background1 : C.text1, fill: { color: i === 0 ? C.accent2 : (i % 2 ? C.background2 : C.background1) }, fontFace: "Yu Gothic", fontSize: 13 } }))), { x: 0.5, y: 1.3, w: 9.0, colW: [2.0, 7.0], rowH: 0.33, border: { type: "solid", color: C.background2, pt: 0.5 }, objectName: "Symbol table" });
+s.addNotes("難しい記号のやさしい意味の一覧です。親族や人物の関係を表す記号ではありません。");
+
 // ---- 7. lines drawn and next
 pres.addSection({ title: "線引き" });
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "線引き" });

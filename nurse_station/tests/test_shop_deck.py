@@ -14,15 +14,16 @@ def slides():
     out = []
     for sl in prs.slides:
         text = " ".join(sh.text_frame.text for sh in sl.shapes if sh.has_text_frame)
+        text += " " + " ".join(c.text for sh in sl.shapes if getattr(sh, "has_table", False) and sh.has_table for row in sh.table.rows for c in row.cells)
         notes = sl.notes_slide.notes_text_frame.text if sl.has_notes_slide else ""
         out.append((text, notes))
     return out
 
 
-def test_eleven_slides_each_with_notes_and_nothing_empty():
+def test_thirteen_slides_each_with_notes_and_nothing_empty():
     s = slides()
-    assert len(s) == 11 and all(t.strip() for t, _ in s) and all(n.strip() for _, n in s)
-    assert "補遺A" in s[0][0] and "店内" in s[1][0] and "紅のプロフィール" in s[2][0] and "紅の物語" in s[3][0] and "0" in s[5][0] and "窓の外の丘" in s[6][0] and "ダークマター" in s[7][0] and "店内の一場面(1)" in s[8][0] and "店内の一場面(2)" in s[9][0] and "休んでもかまいません" in s[10][0]
+    assert len(s) == 13 and all(t.strip() for t, _ in s) and all(n.strip() for _, n in s)
+    assert "補遺A" in s[0][0] and "店内" in s[1][0] and "紅のプロフィール" in s[2][0] and "紅の物語" in s[3][0] and "0" in s[5][0] and "窓の外の丘" in s[6][0] and "ダークマター" in s[7][0] and "店内の一場面(1)" in s[8][0] and "店内の一場面(2)" in s[9][0] and "MR 空間" in s[10][0] and "記号の手引き" in s[11][0] and "休んでもかまいません" in s[12][0]
 
 
 def test_the_scene_carries_the_owners_wording_verbatim():
@@ -91,3 +92,13 @@ def test_gemreds_profile_is_read_in_words_from_non_sexual_features_and_the_portr
     assert svg.count("<circle") < 40 and 'viewBox="0 0 900 1100"' in svg                                               # a bust: the drawing stops at the covered shoulders
     assert "入れ墨" not in prof + story and "タトゥー" not in prof + story and "性的" not in prof + story
     assert "肩から上" in PAPER and "体や肌の露出はありません" in " ".join(n for _, n in s)
+
+
+def test_the_equals_slide_and_the_symbol_guide_match_the_release_plan():
+    import json
+    plan = json.loads((NS / "play/ios_release_plan.json").read_text(encoding="utf-8"))
+    s = slides()
+    assert "2 列 × 5 体" in s[10][0] and "0.30 m" in s[10][0] and "実機では、試していません" in s[10][0] and plan["mr_equals"]["rows"] == 2 and plan["mr_equals"]["per_row"] == 5
+    for g in plan["symbol_glossary"]:
+        assert g["plain"].split("。")[0].replace("＝", "=") in s[11][0].replace("＝", "=") or g["symbol"] in s[11][0]
+    assert len(plan["symbol_glossary"]) == 10 and "親族や人物の関係を表す記号ではありません" in s[11][1]
