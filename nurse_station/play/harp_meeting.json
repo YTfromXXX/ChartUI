@@ -1,0 +1,98 @@
+{
+ "format": "harp-meeting/1",
+ "isProvisional": true,
+ "title": "ハープの会議: ポスター第2案の採点枠2つと、Sonnet Browser の設計思想",
+ "note": "A FICTIONAL, provisional document. The meetings are invented, with no real person; the chair (Claude) neither votes nor signs, and nothing is decided for the owner. The two harp pictures are code-drawn simplifications; the owner's two third-party harp photos are not stored and not copied, and only their shapes were read in words. The hologram device is a plan only: nothing is built. Scores are a provisional view. There is no pressure.",
+ "philosophy": "Sonnet Browser は、戯曲のための音楽を、バレエの奏者や、映画の中の3D映像に合成するための、ホログラム装置を提供する、音楽研究者向けのアプリケーション(計画)である。",
+ "status": "a plan, not built",
+ "hologram_device_built": false,
+ "hologram_device_in_scope_of_this_project": false,
+ "harp_pictures": [
+  {
+   "label": "古い金彩のハープ(コード描き・簡略)",
+   "read_in_words": "写真から読んだ形: S字にふくらむ首、まっすぐな柱、斜めの共鳴胴、金色の飾り。この絵は、この形を簡略に描いた。",
+   "read_by": "Claude, in words",
+   "source_picture_stored": false,
+   "copied": false,
+   "drawn_by": "code"
+  },
+  {
+   "label": "彫刻の入った明るい木のハープ(コード描き・簡略)",
+   "read_in_words": "写真から読んだ形: 同じ三つの部分(首・柱・胴)に、柱と台に彫刻、明るい木の色、足もとのペダル。この絵は、この形を簡略に描いた。",
+   "read_by": "Claude, in words",
+   "source_picture_stored": false,
+   "copied": false,
+   "drawn_by": "code"
+  }
+ ],
+ "scoring_frames": [
+  {
+   "id": "look",
+   "title": "枠1: 見た目(ポスター第2案)",
+   "scored_by": "Claude, a provisional view",
+   "scores": {
+    "独自性": 17,
+    "構図": 16,
+    "色": 15,
+    "文字": 15,
+    "できることの伝わり": 13
+   }
+  },
+  {
+   "id": "philosophy_fit",
+   "title": "枠2: 設計思想との一致(ポスター第2案)",
+   "scored_by": "Claude, a provisional view",
+   "scores": {
+    "音楽との結びつき": 14,
+    "音楽研究者向けか": 8,
+    "舞台・映画への向き": 6,
+    "まだ作っていないものを示さない誠実さ": 18,
+    "静けさ": 14
+   }
+  }
+ ],
+ "meetings": [
+  {
+   "topic": "ハープの三つの部分と、三つの窓口",
+   "voices": {
+    "red": "ハープは、首・柱・胴の三つの部分でできている。私たちの画面の、検索・学び・出力に、たとえられる(たとえであって、同じものではない)。",
+    "blue": "たとえは、ことばで確かめてから使う。ペダルは、設定の切り替えにたとえられる。",
+    "green": "ペダルハープには、一般に7つのペダルがある(一般的な知識で、未確認)。",
+    "yellow": "三つの窓口に、弦の本数のような、多すぎる数は、持ち込まない。",
+    "purple": "ハープは、国や時代で、形や呼び名が違う。一つの見方を決めつけない。"
+   },
+   "proposal": "三部構成は、たとえとして、ポスターの絵の説明に使う。決めるのは、あなた。",
+   "chair_votes": false,
+   "chair_signs": false,
+   "decided": false
+  },
+  {
+   "topic": "ホログラム装置の範囲と正直さ",
+   "voices": {
+    "red": "バレエの奏者や映画の中に、3D映像を合成する、という思想は、美しい。",
+    "blue": "装置は、私たちでは作れない。思想は、計画として書き、できないことを、できると書かない。",
+    "green": "用語: ホログラムは、光で立体に見せる映像。実際の装置は、専門の会社の仕事になる。",
+    "yellow": "ポスターには、計画と、小さく書く。",
+    "purple": "光の点滅に敏感な人への、やさしい注意書きを、計画の段階から入れる。"
+   },
+   "proposal": "「計画」と明記し、装置を作った、とは書かない。決めるのは、あなた。",
+   "chair_votes": false,
+   "chair_signs": false,
+   "decided": false
+  },
+  {
+   "topic": "音楽と権利",
+   "voices": {
+    "red": "戯曲のための音楽は、新しく作る、または、権利の確かな曲を使う。",
+    "blue": "実在の演奏家の名前や音源を、ペルソナや宣伝に使わない。",
+    "green": "音源を取り込む場合は、利用者自身のものだけ。送らない。",
+    "yellow": "研究者向けには、楽譜や音の分析の、ことばの説明を、短く。",
+    "purple": "各国の音楽の伝統は、報告された主張として、出典つきで扱う。"
+   },
+   "proposal": "音源は、利用者自身のものだけ。実在の演奏家は使わない。決めるのは、あなた。",
+   "chair_votes": false,
+   "chair_signs": false,
+   "decided": false
+  }
+ ]
+}
