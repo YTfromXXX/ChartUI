@@ -154,7 +154,8 @@ def is_rotation_symmetric(prims):
 def sil_use(p):
     h = p["h"]
     w = h * SIL_W / SIL_H
-    return '<use href="#nef" transform="translate(%s %s) rotate(%d) scale(%s) translate(%s %s)" fill="%s"/>' % (_r(p["cx"]), _r(p["cy"]), p["rot"], _r(h / SIL_H), _r(-SIL_W / 2), _r(-SIL_H / 2), p["fill"])
+    # width and height are required: a <use> of a <symbol> without them is stretched to the whole viewport (a bug that made the silhouettes about three times too large in the page version)
+    return '<use href="#nef" width="%d" height="%d" transform="translate(%s %s) rotate(%d) scale(%s) translate(%s %s)" fill="%s"/>' % (SIL_W, SIL_H, _r(p["cx"]), _r(p["cy"]), p["rot"], _r(h / SIL_H), _r(-SIL_W / 2), _r(-SIL_H / 2), p["fill"])
 
 
 def svg_inner(prims):

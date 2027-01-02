@@ -257,3 +257,9 @@ def test_provenance_and_rules_are_stated():
 def test_paper_records_the_card_back_design():
     for need in ("tarot_back", "カード裏面", "型抜き", "180 度", "逆位置", "カイ二乗", "コントラスト比 3 : 1", "17 色", "明るい版"):
         assert need in PAPER
+
+
+def test_every_silhouette_use_has_its_own_size_so_the_page_draws_it_at_the_right_scale():
+    html = (NS / "play/tarot_back_gallery.html").read_text(encoding="utf-8")
+    uses = re.findall(r'<use href="#nef"[^>]*>', html)
+    assert len(uses) > 100 and all('width="%d" height="%d"' % (tb.SIL_W, tb.SIL_H) in u for u in uses)          # without them a <symbol> is stretched to the whole card (found by looking at the page)

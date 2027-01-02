@@ -125,3 +125,4 @@ nurse_station/tests/test_aws_run_schedule.py
 nurse_station/tests/test_poster_and_realm.py
 nurse_station/tests/test_door_hanger.py
 nurse_station/tests/test_note_to_luna6.py
+nurse_station/tests/test_first_games.py

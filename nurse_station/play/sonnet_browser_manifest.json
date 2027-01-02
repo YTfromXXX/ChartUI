@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/first_games.py",
+   "sha256": "a9bb72bd4c8b14e601fb146b5331a702ae76b368c5551e41c4e9d214d1ef505b",
+   "bytes": 15635
+  },
+  {
+   "path": "play/first_games.html",
+   "sha256": "38f5293acf001b681a7714b259b83078fe98d1b5eb74710dc22f68f3b1c22750",
+   "bytes": 17468
+  },
+  {
+   "path": "play/first_games.json",
+   "sha256": "736af6fd9bdada6f912dded9d9f62fed1aa1b7589c4f6e897618523a270e1cda",
+   "bytes": 1631
+  },
+  {
    "path": "deck/note_to_luna6.py",
    "sha256": "0c70e9e7171180d047dd9fd388080c98f85b171b90128bd133e7c28573b940ae",
    "bytes": 4169
@@ -370,8 +385,8 @@
   },
   {
    "path": "deck/tarot_back.py",
-   "sha256": "61e3bc6a9c05b989d0df519a1388ae095797c7113678699ef06cf8ed522c6947",
-   "bytes": 19932
+   "sha256": "947de654e6c02c08046f296aab3a89b1c338fafcbaee5404c049490142d7ab88",
+   "bytes": 20158
   },
   {
    "path": "deck/tarot_back_trace.py",
@@ -390,8 +405,8 @@
   },
   {
    "path": "play/tarot_back_gallery.html",
-   "sha256": "11289e1497f0d09e5d0c4a9895174cfd697e9125c1580b16dcdd9ee6ac3f1c0b",
-   "bytes": 73946
+   "sha256": "60045720b0864ca3fe7af4fb49c4c3c589fe2c9e3bb734870720826d9b515db3",
+   "bytes": 77896
   },
   {
    "path": "play/kids_clefs_and_circles.json",
@@ -490,8 +505,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "96b3ffcfbc52e6b8eb6da401b62846c7809e14b819573399cb3ff2680ae71208",
-   "bytes": 73306
+   "sha256": "1e304f07635f1be7291258a7a8b777ed6e4e0c807e38e1f33bfbc47d0903fe24",
+   "bytes": 75760
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -574,7 +589,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "333291a7e8775f85baa48d7fa925bb0e0e6d3274d597371ab12af4d205dadec6",
+ "manifest_digest_sha256": "42d3464f883e109a52278257f503843b8f6e6867c18e94fcd31f1bb8fcb04df9",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

@@ -1,0 +1,63 @@
+{
+ "date": "2027-01-03",
+ "decision": "Two games ship first, open to everyone: the tarot-card duel and the METADOGG solitaire sugoroku; the player's own music plays alongside.",
+ "games": {
+  "metadogg_sugoroku": {
+   "collect": 8,
+   "rule": "roll a die, move round the track, and collect the numbers 1 to 8 in order when you land on the next one; undo any time; no turn limit",
+   "title": "METADOGG ソリティア双六",
+   "track": 16
+  },
+  "tarot_duel": {
+   "backs": [
+    "mono",
+    "light-mono"
+   ],
+   "cards": [
+    "愚者",
+    "魔術師",
+    "女教皇",
+    "女帝",
+    "皇帝",
+    "教皇",
+    "恋人",
+    "戦車",
+    "力",
+    "隠者",
+    "運命の輪",
+    "正義",
+    "吊るされた男",
+    "死神",
+    "節制",
+    "悪魔",
+    "塔",
+    "星",
+    "月",
+    "太陽",
+    "審判",
+    "世界"
+   ],
+   "hand": 5,
+   "note": "entertainment, not advice; the back is 180-degree symmetric",
+   "rule": "each round both sides play one card; the higher number wins the round, except the Fool beats the World; first to 3 round wins",
+   "title": "タロット・デュエル",
+   "wins_needed": 3
+  }
+ },
+ "images": {
+  "from_folders": "none used yet: the owner's folders were listed by name and size only; pictures are added one by one after the owner names them and each is checked first",
+  "slots": [
+   "duel_table_background",
+   "sugoroku_board_background"
+  ]
+ },
+ "music": {
+  "autoplay": false,
+  "bundled": false,
+  "source": "a file the player chooses on their own device",
+  "stored": false,
+  "uploaded": false
+ },
+ "schema": "first-games/1",
+ "seed_default": 20270103
+}
