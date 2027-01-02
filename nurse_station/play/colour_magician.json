@@ -1,0 +1,80 @@
+{
+ "audience": "all ages; a separate page from the main app, collects nothing",
+ "background": {
+  "logo": false,
+  "person": false,
+  "seed": 20270103,
+  "size": [
+   400,
+   600
+  ],
+  "text_inside": false
+ },
+ "borrowed_idea": "a white table with clear glasses, marbles, coloured liquids and long shadows (from a product photo that is NOT stored or used: its bottles carry a company's name)",
+ "colours": [
+  {
+   "hex": "#e0457b",
+   "id": "pink",
+   "name": "もも"
+  },
+  {
+   "hex": "#1f6fe0",
+   "id": "blue",
+   "name": "あお"
+  },
+  {
+   "hex": "#2fa84f",
+   "id": "green",
+   "name": "みどり"
+  },
+  {
+   "hex": "#f1d52b",
+   "id": "yellow",
+   "name": "きいろ"
+  }
+ ],
+ "date": "2027-01-03",
+ "magician": "a hat with a star; no face; the Major Arcana card 1 (魔術師) as a guide",
+ "mix_rule": "geometric mean per channel, sqrt(a*b): a simple teaching model, not physics",
+ "no_score": true,
+ "pairs": [
+  {
+   "a": "pink",
+   "b": "blue",
+   "hex": "#5358a6",
+   "name": "あおむらさき"
+  },
+  {
+   "a": "pink",
+   "b": "green",
+   "hex": "#676c63",
+   "name": "くすんだ はいいろ"
+  },
+  {
+   "a": "pink",
+   "b": "yellow",
+   "hex": "#e87949",
+   "name": "だいだい"
+  },
+  {
+   "a": "blue",
+   "b": "green",
+   "hex": "#268985",
+   "name": "あおみどり"
+  },
+  {
+   "a": "blue",
+   "b": "yellow",
+   "hex": "#569a62",
+   "name": "みどり"
+  },
+  {
+   "a": "green",
+   "b": "yellow",
+   "hex": "#6abd3a",
+   "name": "きみどり"
+  }
+ ],
+ "quiz_seed": 20270103,
+ "schema": "colour-magician/1"
+}

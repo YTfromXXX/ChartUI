@@ -304,6 +304,21 @@
    "bytes": 3440
   },
   {
+   "path": "deck/colour_magician.py",
+   "sha256": "c02c93e73c44767b84494bf5fa3b3ad0d04c6d3c0aa512c612455728508f29fc",
+   "bytes": 12769
+  },
+  {
+   "path": "play/colour_magician.html",
+   "sha256": "eb17976ec03f95096d23d7498ea94e8bec3afd7189b99f81525e3c5e8662af92",
+   "bytes": 17000
+  },
+  {
+   "path": "play/colour_magician.json",
+   "sha256": "3fe4bf751a456c142819415bfe66ed08de205c4c6ada50bcc622f9493df5d762",
+   "bytes": 1543
+  },
+  {
    "path": "deck/first_games.py",
    "sha256": "a9bb72bd4c8b14e601fb146b5331a702ae76b368c5551e41c4e9d214d1ef505b",
    "bytes": 15635
@@ -505,8 +520,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "1e304f07635f1be7291258a7a8b777ed6e4e0c807e38e1f33bfbc47d0903fe24",
-   "bytes": 75760
+   "sha256": "ffd11710782cb08e33f74d5827247b4b6e2504626baadd63ffa04650546aa266",
+   "bytes": 77560
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -589,7 +604,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "42d3464f883e109a52278257f503843b8f6e6867c18e94fcd31f1bb8fcb04df9",
+ "manifest_digest_sha256": "8fe8be34fe48db25a204f4301aec8958082624426186876ea8129a0cb2ce2f98",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",
