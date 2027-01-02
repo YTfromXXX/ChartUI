@@ -239,6 +239,16 @@
    "bytes": 14642
   },
   {
+   "path": "play/era_solitaire.json",
+   "sha256": "1f5493d4cac2f858ae49a35671ea74e49cd9291fa6d6fdf405acd5bd7851ba75",
+   "bytes": 7167
+  },
+  {
+   "path": "play/era_solitaire.html",
+   "sha256": "81e1daa9d9fd4c75dae746914ca0217d9f36214539d8d20010acc7742057b6af",
+   "bytes": 13938
+  },
+  {
    "path": "play/kids_clefs_and_circles.json",
    "sha256": "ad9ab4c149e041920a69db2ff86018b1ab66623dc5caf65069a30b886ec1414c",
    "bytes": 4581
@@ -265,8 +275,8 @@
   },
   {
    "path": "docs/sonnet_browser_spec.md",
-   "sha256": "24088e4b24edf04718c959ca9247a43a6819caf3d0c91730a41fd84db994039e",
-   "bytes": 13305
+   "sha256": "d2cabcac65231fbfaa1a20bd52911e0bcc4f33a740e84ad2fb898aacf642a7a4",
+   "bytes": 13620
   },
   {
    "path": "play/layer_council.json",
@@ -335,8 +345,8 @@
   },
   {
    "path": "docs/papers/sonnet_browser_paper.md",
-   "sha256": "bf5da82f614c4b993d01b9128d69a50171a04a91c2cdeb566e5205e8e763a966",
-   "bytes": 52406
+   "sha256": "ad2f219f5c3300e8d2b880a598789934682d96ff1fe94281945444156466835d",
+   "bytes": 54188
   },
   {
    "path": "play/qcard12/qcard12_00.json",
@@ -419,7 +429,7 @@
    "bytes": 1916
   }
  ],
- "manifest_digest_sha256": "fe157a5af43adcf42e4c5981a67f5362b9eb8421062f846d272af3980148d81e",
+ "manifest_digest_sha256": "9c9a8244ef8e021fce4df38051e0989e79093dd937ae77db33602786a8c4dbd3",
  "facts_136_qubits": {
   "qubits": 136,
   "factors": "2^3·17",

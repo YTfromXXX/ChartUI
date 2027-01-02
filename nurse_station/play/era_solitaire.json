@@ -1,0 +1,437 @@
+{
+ "format": "era-solitaire/1",
+ "isProvisional": true,
+ "note": "A fictional narrator (ERA, the botanical tier 時代) and a small patience game. No timer, no score, no streak; undo and a rest are always there. The photo slot works on the device only. Not medical, legal or financial advice.",
+ "cards": [
+  {
+   "index": 0,
+   "solfege": "ド",
+   "high": false,
+   "name": "C4",
+   "label": "ド"
+  },
+  {
+   "index": 1,
+   "solfege": "レ",
+   "high": false,
+   "name": "D4",
+   "label": "レ"
+  },
+  {
+   "index": 2,
+   "solfege": "ミ",
+   "high": false,
+   "name": "E4",
+   "label": "ミ"
+  },
+  {
+   "index": 3,
+   "solfege": "ファ",
+   "high": false,
+   "name": "F4",
+   "label": "ファ"
+  },
+  {
+   "index": 4,
+   "solfege": "ソ",
+   "high": false,
+   "name": "G4",
+   "label": "ソ"
+  },
+  {
+   "index": 5,
+   "solfege": "ラ",
+   "high": false,
+   "name": "A4",
+   "label": "ラ"
+  },
+  {
+   "index": 6,
+   "solfege": "シ",
+   "high": false,
+   "name": "B4",
+   "label": "シ"
+  },
+  {
+   "index": 7,
+   "solfege": "ド",
+   "high": true,
+   "name": "C5",
+   "label": "ド(高)"
+  },
+  {
+   "index": 8,
+   "solfege": "レ",
+   "high": true,
+   "name": "D5",
+   "label": "レ(高)"
+  },
+  {
+   "index": 9,
+   "solfege": "ミ",
+   "high": true,
+   "name": "E5",
+   "label": "ミ(高)"
+  },
+  {
+   "index": 10,
+   "solfege": "ファ",
+   "high": true,
+   "name": "F5",
+   "label": "ファ(高)"
+  },
+  {
+   "index": 11,
+   "solfege": "ソ",
+   "high": true,
+   "name": "G5",
+   "label": "ソ(高)"
+  },
+  {
+   "index": 12,
+   "solfege": "ラ",
+   "high": true,
+   "name": "A5",
+   "label": "ラ(高)"
+  },
+  {
+   "index": 13,
+   "solfege": "シ",
+   "high": true,
+   "name": "B5",
+   "label": "シ(高)"
+  }
+ ],
+ "piles": [
+  4,
+  4,
+  3,
+  3
+ ],
+ "deals": [
+  {
+   "seed": 281,
+   "piles": [
+    [
+     10,
+     5,
+     8,
+     2
+    ],
+    [
+     11,
+     13,
+     6,
+     3
+    ],
+    [
+     9,
+     7,
+     1
+    ],
+    [
+     12,
+     4,
+     0
+    ]
+   ],
+   "solution_clicks": [
+    "p3",
+    "p2",
+    "p0",
+    "p1",
+    "p3",
+    "p0",
+    "p0",
+    "p1",
+    "p2",
+    "c",
+    "p2",
+    "p0",
+    "p1",
+    "p1",
+    "p3",
+    "c"
+   ],
+   "parks_needed": 2
+  },
+  {
+   "seed": 768,
+   "piles": [
+    [
+     13,
+     9,
+     8,
+     0
+    ],
+    [
+     10,
+     6,
+     5,
+     2
+    ],
+    [
+     11,
+     3,
+     12
+    ],
+    [
+     7,
+     4,
+     1
+    ]
+   ],
+   "solution_clicks": [
+    "p0",
+    "p3",
+    "p1",
+    "p2",
+    "p2",
+    "p3",
+    "p1",
+    "p1",
+    "p3",
+    "p0",
+    "p0",
+    "p1",
+    "p2",
+    "c",
+    "p0"
+   ],
+   "parks_needed": 1
+  },
+  {
+   "seed": 928,
+   "piles": [
+    [
+     12,
+     11,
+     0,
+     1
+    ],
+    [
+     13,
+     9,
+     5,
+     3
+    ],
+    [
+     7,
+     10,
+     2
+    ],
+    [
+     8,
+     6,
+     4
+    ]
+   ],
+   "solution_clicks": [
+    "p0",
+    "p0",
+    "c",
+    "p2",
+    "p1",
+    "p3",
+    "p1",
+    "p3",
+    "p2",
+    "p2",
+    "p3",
+    "p1",
+    "c",
+    "p0",
+    "p0",
+    "p1"
+   ],
+   "parks_needed": 2
+  },
+  {
+   "seed": 1268,
+   "piles": [
+    [
+     8,
+     6,
+     12,
+     0
+    ],
+    [
+     7,
+     5,
+     4,
+     3
+    ],
+    [
+     10,
+     9,
+     2
+    ],
+    [
+     13,
+     11,
+     1
+    ]
+   ],
+   "solution_clicks": [
+    "p0",
+    "p3",
+    "p2",
+    "p1",
+    "p1",
+    "p1",
+    "p0",
+    "p0",
+    "p1",
+    "p0",
+    "p2",
+    "p2",
+    "p3",
+    "c",
+    "p3"
+   ],
+   "parks_needed": 1
+  },
+  {
+   "seed": 1309,
+   "piles": [
+    [
+     12,
+     10,
+     2,
+     1
+    ],
+    [
+     9,
+     6,
+     4,
+     0
+    ],
+    [
+     8,
+     3,
+     5
+    ],
+    [
+     11,
+     13,
+     7
+    ]
+   ],
+   "solution_clicks": [
+    "p1",
+    "p0",
+    "p0",
+    "p2",
+    "p2",
+    "p1",
+    "c",
+    "p1",
+    "p3",
+    "p2",
+    "p1",
+    "p0",
+    "p3",
+    "p3",
+    "p0",
+    "c"
+   ],
+   "parks_needed": 2
+  }
+ ],
+ "era": {
+  "start": "わたしは ERA。時代の かんじ。ドから ゆっくり のぼっていこう。",
+  "steps": [
+   "ド:はじまりの おと。",
+   "レ:ちょっと のぼったね。",
+   "ミ:あかるい おと。",
+   "ファ:ひとやすみの おと。",
+   "ソ:まんなかあたり。みはらしが いいよ。",
+   "ラ:もうすこし。",
+   "シ:ドの となり。つぎは ドへ もどるよ。",
+   "高いド:おなじ ドなのに、たかい!",
+   "高いレ:そらに ちかづく。",
+   "高いミ:かぜが きもちいい。",
+   "高いファ:あと すこし。",
+   "高いソ:いい ながれだよ。",
+   "高いラ:ゆっくりで いいよ。",
+   "高いシ:できた!いちばん うえ。"
+  ],
+  "park": "ここに ちょっと おいておくね。あとで つかうよ。",
+  "cell_full": "あきばしょは いま いっぱい。べつの カードを さきに つかおう。",
+  "not_next": "まだ その おとじゃ ないみたい。つぎは「%s」。",
+  "win": "できたね。ドから 高いシまで、ぜんぶ のぼったよ。おつかれさま。",
+  "undo": "ひとつ もどしたよ。だいじょうぶ。",
+  "rest": "やすんでいるよ。もどりたくなったら もどってね。",
+  "photo": "しゃしんは、この たんまつの なかだけ。おくらないし、とっておかないよ。"
+ },
+ "mark": {
+  "lines_x": [
+   90,
+   145,
+   200,
+   255,
+   310
+  ],
+  "line_y": [
+   10,
+   150
+  ],
+  "original_path": "M 35 72 C 60 60, 110 70, 140 95 C 170 118, 200 120, 222 104 C 245 88, 240 60, 212 60 C 184 60, 176 96, 206 110 C 240 126, 290 88, 340 88 C 385 88, 410 110, 400 136 C 392 152, 370 146, 374 134",
+  "continuation_path": "M 374 134 C 372 122, 392 120, 396 134 C 402 156, 370 172, 338 166 C 306 160, 292 140, 308 130",
+  "crossings": [
+   {
+    "x": 90,
+    "y": 70.63,
+    "segment": 0
+   },
+   {
+    "x": 145,
+    "y": 98.64,
+    "segment": 1
+   },
+   {
+    "x": 200,
+    "y": 113.51,
+    "segment": 1
+   },
+   {
+    "x": 255,
+    "y": 108.73,
+    "segment": 4
+   },
+   {
+    "x": 310,
+    "y": 91.85,
+    "segment": 4
+   }
+  ],
+  "note_names": [
+   "ド",
+   "レ",
+   "ミ",
+   "ファ",
+   "ソ"
+  ],
+  "hearts": 2,
+  "wordmark": "SonnetBrowser",
+  "note": "redrawn from the owner's sketch by eye; the continuation is new"
+ },
+ "photo_slot": {
+  "how": "the owner picks an image file on the device; the page shows it as the background through a temporary address that exists only in the page",
+  "sent": false,
+  "stored": false,
+  "in_repository": false,
+  "in_app_build": "not without a content review (the App Store's user-content rules); the owner's own decision",
+  "max_bytes": 20000000
+ },
+ "image_handling": {
+  "first_image": "the owner's hand-drawn mark: read in words and redrawn, not stored",
+  "second_image": "an AI-made figure in a forest: read in words only; NOT stored, NOT embedded, NOT used (clothing and pose are sexualised); only the idea of glowing handwriting is used"
+ },
+ "rules": [
+  "no timer, no score against anyone, no streak, no scarcity: undo and a rest are always there",
+  "ERA is a character of the game; no real person speaks",
+  "no sexualised image is embedded anywhere",
+  "a separate prototype page; the app's adults-only rating does not unlock sexual content"
+ ]
+}

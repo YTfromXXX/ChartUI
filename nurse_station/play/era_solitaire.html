@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-2nCP2DmN9IMkL7mH34gUi+5ZUB0ETfpyUzJ2a18tygk='; script-src 'sha256-UZZvxCdV8IY3YLI1+Xd7Pr78cxXh/oWuG3Diqw6Mazo='; img-src blob: data:; base-uri 'none'; form-action 'none'"><title>ERA のソルフェージュ・ソリティア</title><style>html,body{margin:0;color:#1c1917;font-family:"Hiragino Sans","Yu Gothic",sans-serif}
+#bg{min-height:100vh;background-color:#ece6dc;background-size:cover;background-position:center}
+main{max-width:780px;margin:0 auto;padding:16px}
+.panel{background:rgba(243,238,230,.93);border-radius:14px;padding:12px 16px;margin:10px 0}
+h1{font-size:22px;margin:0}
+.small{font-size:13px;color:#57534e}
+.wordmark{font-family:"Snell Roundhand","Apple Chancery","Brush Script MT",cursive;font-size:30px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.pile{display:flex;flex-direction:column;gap:4px;min-width:84px}
+.card{display:block;min-width:80px;padding:8px 6px;border:2px solid #1c1917;border-radius:10px;background:#fffaf1;font:inherit;text-align:center}
+button.card{cursor:pointer}
+button.card:focus-visible,button:focus-visible{outline:3px solid #b9736c;outline-offset:2px}
+.card.buried{opacity:.55;border-style:dashed}
+.card.done{background:#d9e8d4}
+.slot{min-width:80px;min-height:40px;border:2px dotted #8b7f6e;border-radius:10px;text-align:center;padding:8px 6px;color:#8b7f6e}
+button{font:inherit;padding:8px 12px;margin:3px;border:1px solid #1c1917;background:#f3eee6;color:#1c1917;border-radius:8px;cursor:pointer}
+.bubble{border-left:5px solid #b9736c;padding-left:10px}
+svg{display:block;max-width:100%;height:auto}
+.rest{text-align:center;padding:26px}
+.mini{min-width:44px;padding:4px 3px;font-size:13px;min-height:0}</style></head><body><div id="bg"><main><div class="panel"><h1>ERA の ソルフェージュ・ソリティア</h1><svg viewBox="0 0 480 200" role="img" aria-label="縦の5本線を、ループのある曲線が横切る印。曲線が線を横切る所に、音の点。"><line x1="90" x2="90" y1="10" y2="150" stroke="#1c1917" stroke-width="3"/><line x1="145" x2="145" y1="10" y2="150" stroke="#1c1917" stroke-width="3"/><line x1="200" x2="200" y1="10" y2="150" stroke="#1c1917" stroke-width="3"/><line x1="255" x2="255" y1="10" y2="150" stroke="#1c1917" stroke-width="3"/><line x1="310" x2="310" y1="10" y2="150" stroke="#1c1917" stroke-width="3"/><path d="M 35 72 C 60 60, 110 70, 140 95 C 170 118, 200 120, 222 104 C 245 88, 240 60, 212 60 C 184 60, 176 96, 206 110 C 240 126, 290 88, 340 88 C 385 88, 410 110, 400 136 C 392 152, 370 146, 374 134" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round"/><path d="M 374 134 C 372 122, 392 120, 396 134 C 402 156, 370 172, 338 166 C 306 160, 292 140, 308 130" fill="none" stroke="#b9736c" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="70.63" r="6" fill="#b9736c"/><circle cx="145" cy="98.64" r="6" fill="#b9736c"/><circle cx="200" cy="113.51" r="6" fill="#b9736c"/><circle cx="255" cy="108.73" r="6" fill="#b9736c"/><circle cx="310" cy="91.85" r="6" fill="#b9736c"/><path d="M 0 -6 C -14 -20, -30 -4, 0 16 C 30 -4, 14 -20, 0 -6 Z" fill="#1c1917" transform="translate(448 40)"/><path d="M 0 -6 C -14 -20, -30 -4, 0 16 C 30 -4, 14 -20, 0 -6 Z" fill="#1c1917" transform="translate(32 178) scale(.8)"/><text x="190" y="190" class="wordmark" font-size="30" fill="#5a3b1f">SonnetBrowser</text></svg><p class="small">ドレミの カードを、ドから じゅんばんに はしごへ のぼらせよう。ゲームの なかの おはなしです。</p></div><div id="app"></div><div class="panel"><label for="pick">うしろに しゃしんを しく(この たんまつの なかだけ。おくらないし、とっておかないよ)</label><br><input type="file" id="pick" accept="image/*"><button type="button" id="clear">はずす</button><p class="small" id="pmsg"></p></div><p class="small panel">ゲームの中のお話と遊びです。医療・法律・お金の助言ではありません。</p></main></div><script type="application/json" id="data">{"format":"era-solitaire/1","isProvisional":true,"note":"A fictional narrator (ERA, the botanical tier 時代) and a small patience game. No timer, no score, no streak; undo and a rest are always there. The photo slot works on the device only. Not medical, legal or financial advice.","cards":[{"index":0,"solfege":"ド","high":false,"name":"C4","label":"ド"},{"index":1,"solfege":"レ","high":false,"name":"D4","label":"レ"},{"index":2,"solfege":"ミ","high":false,"name":"E4","label":"ミ"},{"index":3,"solfege":"ファ","high":false,"name":"F4","label":"ファ"},{"index":4,"solfege":"ソ","high":false,"name":"G4","label":"ソ"},{"index":5,"solfege":"ラ","high":false,"name":"A4","label":"ラ"},{"index":6,"solfege":"シ","high":false,"name":"B4","label":"シ"},{"index":7,"solfege":"ド","high":true,"name":"C5","label":"ド(高)"},{"index":8,"solfege":"レ","high":true,"name":"D5","label":"レ(高)"},{"index":9,"solfege":"ミ","high":true,"name":"E5","label":"ミ(高)"},{"index":10,"solfege":"ファ","high":true,"name":"F5","label":"ファ(高)"},{"index":11,"solfege":"ソ","high":true,"name":"G5","label":"ソ(高)"},{"index":12,"solfege":"ラ","high":true,"name":"A5","label":"ラ(高)"},{"index":13,"solfege":"シ","high":true,"name":"B5","label":"シ(高)"}],"piles":[4,4,3,3],"deals":[{"seed":281,"piles":[[10,5,8,2],[11,13,6,3],[9,7,1],[12,4,0]],"solution_clicks":["p3","p2","p0","p1","p3","p0","p0","p1","p2","c","p2","p0","p1","p1","p3","c"],"parks_needed":2},{"seed":768,"piles":[[13,9,8,0],[10,6,5,2],[11,3,12],[7,4,1]],"solution_clicks":["p0","p3","p1","p2","p2","p3","p1","p1","p3","p0","p0","p1","p2","c","p0"],"parks_needed":1},{"seed":928,"piles":[[12,11,0,1],[13,9,5,3],[7,10,2],[8,6,4]],"solution_clicks":["p0","p0","c","p2","p1","p3","p1","p3","p2","p2","p3","p1","c","p0","p0","p1"],"parks_needed":2},{"seed":1268,"piles":[[8,6,12,0],[7,5,4,3],[10,9,2],[13,11,1]],"solution_clicks":["p0","p3","p2","p1","p1","p1","p0","p0","p1","p0","p2","p2","p3","c","p3"],"parks_needed":1},{"seed":1309,"piles":[[12,10,2,1],[9,6,4,0],[8,3,5],[11,13,7]],"solution_clicks":["p1","p0","p0","p2","p2","p1","c","p1","p3","p2","p1","p0","p3","p3","p0","c"],"parks_needed":2}],"era":{"start":"わたしは ERA。時代の かんじ。ドから ゆっくり のぼっていこう。","steps":["ド:はじまりの おと。","レ:ちょっと のぼったね。","ミ:あかるい おと。","ファ:ひとやすみの おと。","ソ:まんなかあたり。みはらしが いいよ。","ラ:もうすこし。","シ:ドの となり。つぎは ドへ もどるよ。","高いド:おなじ ドなのに、たかい!","高いレ:そらに ちかづく。","高いミ:かぜが きもちいい。","高いファ:あと すこし。","高いソ:いい ながれだよ。","高いラ:ゆっくりで いいよ。","高いシ:できた!いちばん うえ。"],"park":"ここに ちょっと おいておくね。あとで つかうよ。","cell_full":"あきばしょは いま いっぱい。べつの カードを さきに つかおう。","not_next":"まだ その おとじゃ ないみたい。つぎは「%s」。","win":"できたね。ドから 高いシまで、ぜんぶ のぼったよ。おつかれさま。","undo":"ひとつ もどしたよ。だいじょうぶ。","rest":"やすんでいるよ。もどりたくなったら もどってね。","photo":"しゃしんは、この たんまつの なかだけ。おくらないし、とっておかないよ。"},"mark":{"lines_x":[90,145,200,255,310],"line_y":[10,150],"original_path":"M 35 72 C 60 60, 110 70, 140 95 C 170 118, 200 120, 222 104 C 245 88, 240 60, 212 60 C 184 60, 176 96, 206 110 C 240 126, 290 88, 340 88 C 385 88, 410 110, 400 136 C 392 152, 370 146, 374 134","continuation_path":"M 374 134 C 372 122, 392 120, 396 134 C 402 156, 370 172, 338 166 C 306 160, 292 140, 308 130","crossings":[{"x":90,"y":70.63,"segment":0},{"x":145,"y":98.64,"segment":1},{"x":200,"y":113.51,"segment":1},{"x":255,"y":108.73,"segment":4},{"x":310,"y":91.85,"segment":4}],"note_names":["ド","レ","ミ","ファ","ソ"],"hearts":2,"wordmark":"SonnetBrowser","note":"redrawn from the owner's sketch by eye; the continuation is new"},"photo_slot":{"how":"the owner picks an image file on the device; the page shows it as the background through a temporary address that exists only in the page","sent":false,"stored":false,"in_repository":false,"in_app_build":"not without a content review (the App Store's user-content rules); the owner's own decision","max_bytes":20000000},"image_handling":{"first_image":"the owner's hand-drawn mark: read in words and redrawn, not stored","second_image":"an AI-made figure in a forest: read in words only; NOT stored, NOT embedded, NOT used (clothing and pose are sexualised); only the idea of glowing handwriting is used"},"rules":["no timer, no score against anyone, no streak, no scarcity: undo and a rest are always there","ERA is a character of the game; no real person speaks","no sexualised image is embedded anywhere","a separate prototype page; the app's adults-only rating does not unlock sexual content"]}</script><script>(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent);
+var E=D.era,C=D.cards;
+function el(t,a,txt){var e=document.createElement(t);if(a)for(var k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;return e}
+var deal=0,piles,cell,next,hist,msg,resting=false,url=null;
+function start(i){deal=i%D.deals.length;piles=D.deals[deal].piles.map(function(p){return p.slice()});cell=null;next=0;hist=[];msg=E.start}
+function snap(){hist.push(JSON.stringify({p:piles,c:cell,n:next}))}
+function up(why){next++;msg=(why||"")+(next>=C.length?E.win:E.steps[next-1])}
+function clickPile(i){
+  var p=piles[i];if(!p.length)return;var top=p[p.length-1];
+  if(top===next){snap();p.pop();msg="";up();}
+  else if(cell===null){snap();p.pop();cell=top;msg=E.park}
+  else msg=E.cell_full+" "+E.not_next.replace("%s",C[next].label);
+  render()}
+function clickCell(){
+  if(cell===null)return;
+  if(cell===next){snap();cell=null;msg="";up()}else msg=E.not_next.replace("%s",C[next].label);
+  render()}
+function undo(){if(!hist.length)return;var s=JSON.parse(hist.pop());piles=s.p;cell=s.c;next=s.n;msg=E.undo;render()}
+var root=document.getElementById("app");
+function render(){
+  while(root.firstChild)root.removeChild(root.firstChild);
+  if(resting){var r=el("div",{"class":"panel rest"},E.rest);var b=el("button",{type:"button"},"戻る");b.addEventListener("click",function(){resting=false;render()});r.appendChild(el("br"));r.appendChild(b);root.appendChild(r);return}
+  var bub=el("div",{"class":"panel bubble"});bub.appendChild(el("strong",null,"ERA"));bub.appendChild(el("p",{"aria-live":"polite"},msg));root.appendChild(bub);
+  var lad=el("div",{"class":"panel"});lad.appendChild(el("div",{"class":"small"},next>=C.length?"はしごは できあがり":"つぎは「"+C[next].label+"」"));
+  var lr=el("div",{"class":"row"});C.forEach(function(c){lr.appendChild(el("div",{"class":c.index<next?"card done mini":"slot mini"},c.index<next?c.label:String(c.index+1)))});lad.appendChild(lr);root.appendChild(lad);
+  var play=el("div",{"class":"panel"});var row=el("div",{"class":"row"});
+  piles.forEach(function(p,i){var col=el("div",{"class":"pile"});
+    p.forEach(function(ci,k){var last=k===p.length-1;
+      if(last){var b=el("button",{type:"button","class":"card","aria-label":"山"+(i+1)+"の いちばん上:"+C[ci].label+" "+C[ci].name},C[ci].label+" "+C[ci].name);b.addEventListener("click",function(){clickPile(i)});col.appendChild(b)}
+      else col.appendChild(el("div",{"class":"card buried"},C[ci].label))});
+    if(!p.length)col.appendChild(el("div",{"class":"slot"},"から"));
+    row.appendChild(col)});
+  var cp=el("div",{"class":"pile"});cp.appendChild(el("div",{"class":"small"},"あきばしょ"));
+  if(cell===null)cp.appendChild(el("div",{"class":"slot"},"あき"));else{var cb=el("button",{type:"button","class":"card"},C[cell].label+" "+C[cell].name);cb.addEventListener("click",clickCell);cp.appendChild(cb)}
+  row.appendChild(cp);play.appendChild(row);root.appendChild(play);
+  var ctl=el("div",{"class":"panel"});
+  var u=el("button",{type:"button"},"ひとつ もどす");u.addEventListener("click",undo);
+  var n=el("button",{type:"button"},"べつの くばり");n.addEventListener("click",function(){start(deal+1);render()});
+  var a=el("button",{type:"button"},"もういちど");a.addEventListener("click",function(){start(deal);render()});
+  var z=el("button",{type:"button"},"休む");z.addEventListener("click",function(){resting=true;render()});
+  [u,a,n,z].forEach(function(b){ctl.appendChild(b)});
+  ctl.appendChild(el("p",{"class":"small"},"くばり "+(deal+1)+" / "+D.deals.length+"。どの くばりも、あきばしょを つかえば かてるよ。"));root.appendChild(ctl);
+}
+var pick=document.getElementById("pick"),clear=document.getElementById("clear"),bg=document.getElementById("bg"),pmsg=document.getElementById("pmsg");
+function setBg(u){if(url)URL.revokeObjectURL(url);url=u;bg.style.backgroundImage=u?'url("'+u+'")':"none"}
+pick.addEventListener("change",function(){
+  var f=pick.files&&pick.files[0];if(!f)return;
+  if(f.type.indexOf("image/")!==0){pmsg.textContent="がぞうの ファイルを えらんでね。";pick.value="";return}
+  if(f.size>D.photo_slot.max_bytes){pmsg.textContent="ファイルが おおきすぎるよ。";pick.value="";return}
+  setBg(URL.createObjectURL(f));pmsg.textContent=E.photo});
+clear.addEventListener("click",function(){setBg(null);pick.value="";pmsg.textContent="はずしたよ。"});
+start(0);render();
+})();</script></body></html>
