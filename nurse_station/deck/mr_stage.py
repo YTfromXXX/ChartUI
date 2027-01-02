@@ -110,13 +110,15 @@ function progress(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null
   p.appendChild(btn("やすんで ふりかえる",function(){setStage("looked");S.summary="きょうは "+done()+" こ できたね。ここまで でも じゅうぶん。ゆっくり やすんでね。";render()}));p.appendChild(el("p",{"class":"summary"},S.summary));return p}
 function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"旅行記・ダッシュボード・ふくの 画面の コードを よみこむと、妖精が ここに でます。おわったら コードを つくりなおして わたしてね。どこにも おくられません。"));
   var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.stage=st();S.t=validate(o);S.code=enc(S.t);S.lmsg="コードを つくったよ。";render()}));p.appendChild(out);
-  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;S.spot=null;S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
-  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"outfit_picker.html"},"ふくを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"dashboard_decks.html"},"ウィッグを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){importText(inn.value)}));
+  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"outfit_picker.html"},"ふくを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"dashboard_decks.html"},"ウィッグを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_life_hub.html"+(S.code?"#code="+S.code:"")},"入口に もどる"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+function importText(text){try{var o=dec(text);S.t=o;S.spot=null;S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var q=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");q.insertBefore(doorHanger(),q.firstChild);q.appendChild(el("br"));q.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(q);return}
   root.appendChild(btn("やすむ",function(){S.resting=true;render()}));
   root.appendChild(progress());root.appendChild(room());root.appendChild(stage());root.appendChild(el("p",{"class":"msg"},S.msg));root.appendChild(linkPanel())}
+var hc=hashCode();if(hc){importText(hc);if(history.replaceState)history.replaceState(null,"",location.pathname)}
 render();
 })();
 """.replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).replace("FIGURE", fd.JS_FIGURE).strip()

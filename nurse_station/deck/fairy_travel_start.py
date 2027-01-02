@@ -104,7 +104,7 @@ function card(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
   var ul=el("ul",{"class":"pl"});S.playlist.forEach(function(x,i){var li=el("li",null,x+" ");li.appendChild(btn("けす",function(){S.playlist.splice(i,1);render()}));ul.appendChild(li)});p.appendChild(ul);
   p.appendChild(el("h2",null,"セーブコード(ともだちと わける)"));p.appendChild(el("p",{"class":"small"},"コードを コピーして、自分で ともだちに わたして ね。どこにも おくられません。コードは、まちがい よけの しるしが ついて いますが、だれが つくったかは しょうめい しません。"));
   var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=code;p.appendChild(btn("コードを つくる",function(){code=enc(S);msg="コードを つくったよ。";render()}));p.appendChild(out);
-  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{S=dec(inn.value);msg="よみこんだよ。";code=""}catch(e){msg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));p.appendChild(el("p",{"class":"msg"},msg));return p}
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){importText(inn.value)}));p.appendChild(el("p",{"class":"msg"},msg));return p}
 function trip(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"旅の しおり"));p.appendChild(el("p",{"class":"small"},"じぶんの 旅行会社や gemRed の しおりを 見ながら、自分で 書いてね。ここでは よやくも 値段も ありません。"));
   var dl=el("datalist",{id:"kinds"});D.room_kinds.forEach(function(k){var o=el("option");o.value=k;dl.appendChild(o)});p.appendChild(dl);
   [["d0","0 日目","h0"],["d1","1 日目","h1"]].forEach(function(d){var h=el("div");h.appendChild(el("h2",null,d[1]));h.appendChild(field("ホテル",function(){return S[d[2]]},function(v){S[d[2]]=v}));
@@ -113,11 +113,13 @@ function trip(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"�
     if(S.rooms[d[0]].sec.length<L.sections_max)h.appendChild(btn("部屋を ふやす",function(){S.rooms[d[0]].sec.push("");render()}));p.appendChild(h)});
   p.appendChild(el("p",{"class":"small"},"ハシゴは、気が むいた ときだけ。0 回でも、何回でも いいよ。お酒の すすめは しません。"));
   var c=el("div",{"class":"panel"});c.appendChild(el("h2",null,"データキューブ(じゅんび中)"));c.appendChild(el("p",{"class":"small"},"野外フェスで、とおい ステージも、おなじ 距離から たのしめる 立方体。じぶんの 音楽の ファイルだけを つかう予定です。まだ つくって いません。"));p.appendChild(c);return p}
+function importText(text){try{S=dec(text);msg="よみこんだよ。";code=""}catch(e){msg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(resting){var r=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");r.insertBefore(doorHanger(),r.firstChild);r.appendChild(el("br"));r.appendChild(btn("もどる",function(){resting=false;render()}));root.appendChild(r);return}
-  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));var nv=top.appendChild(el("p",null));nv.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで かいものを する →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"rumour_sugoroku.html"},"うわさの 旅すごろくで ポイントを ためる →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"outfit_picker.html"},"ふくを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"mr_stage.html"},"MR の ステージへ →"));root.appendChild(top);
+  var top=el("div",{"class":"panel"});[["honey","ハニカム"],["card","メモリーカード"],["trip","旅の しおり"]].forEach(function(t){top.appendChild(btn(t[1],function(){tab=t[0];msg="";render()},tab===t[0]))});top.appendChild(btn("やすむ",function(){resting=true;render()}));var nv=top.appendChild(el("p",null));nv.appendChild(el("a",{href:"fairy_life_hub.html"+(code?"#code="+code:"")},"入口に もどる"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで かいものを する →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"rumour_sugoroku.html"},"うわさの 旅すごろくで ポイントを ためる →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"outfit_picker.html"},"ふくを えらぶ →"));nv.appendChild(el("br"));nv.appendChild(el("a",{href:"mr_stage.html"},"MR の ステージへ →"));root.appendChild(top);
   root.appendChild(tab==="honey"?honey():tab==="card"?card():trip())}
+var hc=hashCode();if(hc){importText(hc);if(history.replaceState)history.replaceState(null,"",location.pathname)}
 render();
 })();
 """.replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()

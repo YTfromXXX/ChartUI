@@ -75,8 +75,9 @@ function choices(title,key,names){var p=el("div");p.appendChild(el("h2",null,tit
 function slider(label,key){var l=el("label",null,label);var r=el("input",{type:"range",min:0,max:359,"aria-label":label});r.value=S.o[key];r.addEventListener("input",function(){S.o[key]=+r.value;var pv=document.getElementById("pv");pv.parentNode.replaceChild(fig(),pv)});l.appendChild(r);return l}
 function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"旅行記や ダッシュボードの コードを よみこむと、顔型と ウィッグが ここに でます。えらんだら コードを つくりなおして わたしてね。どこにも おくられません。"));
   var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.outfit=JSON.parse(JSON.stringify(S.o));S.t=validate(o);S.code=enc(S.t);S.lmsg="コードを つくったよ。";render()}));p.appendChild(out);
-  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;if(o.outfit)S.o=JSON.parse(JSON.stringify(o.outfit));S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
-  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){importText(inn.value)}));
+  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"dashboard_decks.html"},"ダッシュボードで ウィッグを えらびなおす →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_life_hub.html"+(S.code?"#code="+S.code:"")},"入口に もどる"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+function importText(text){try{var o=dec(text);S.t=o;if(o.outfit)S.o=JSON.parse(JSON.stringify(o.outfit));S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var q=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");q.insertBefore(doorHanger(),q.firstChild);q.appendChild(el("br"));q.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(q);return}
@@ -84,6 +85,7 @@ function render(){
   var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"ふくを えらぶ"));p.appendChild(fig());
   p.appendChild(el("p",{"class":"small"},"顔型と ウィッグは、旅行記と ダッシュボードの コードから。なければ「卵型」と「ボブ」です。どの ふくも、かたから あしくびまで ぜんぶ おおいます。"));
   p.appendChild(choices("ふく","coat",D.names.coat));p.appendChild(choices("マフラー","scarf",D.names.scarf));p.appendChild(choices("かざり","extra",D.names.extra));p.appendChild(slider("ふくの いろ","hue1"));p.appendChild(slider("マフラーと かざりの いろ","hue2"));root.appendChild(p);root.appendChild(linkPanel())}
+var hc=hashCode();if(hc){importText(hc);if(history.replaceState)history.replaceState(null,"",location.pathname)}
 render();
 })();
 """.replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).replace("FIGURE", fd.JS_FIGURE).strip()

@@ -107,7 +107,7 @@ def test_in_a_real_browser_the_room_the_stage_and_the_progress_work_and_travel_b
     r = subprocess.run([node, str(NS / "tests/e2e_mr_stage.js"), str(NS / "play/mr_stage.html"), str(NS / "play/fairy_travel_start.html"), code], env=env, capture_output=True, text=True, timeout=300)
     assert r.returncode == 0, r.stderr
     o = json.loads(r.stdout.strip().splitlines()[-1])
-    assert o["links"] == ["outfit_picker.html", "dashboard_decks.html", "fairy_travel_start.html"]
+    assert o["links"] == ["outfit_picker.html", "dashboard_decks.html", "fairy_life_hub.html", "fairy_travel_start.html"]      # the pages to redo a choice, then the way back (entrance, then the travel page)
     assert o["count0"] == "できた 0 / 6" and "ワンピース" in o["defaultRoom"] and "卵型" in o["defaultRoom"] and o["minis0"] == 0
     assert "よみこんだ" in o["importMsg"] and o["count1"] == "できた 3 / 6" and "ロング コート" in o["room1"] and "ハート型" in o["room1"] and "大きなリボン" in o["room1"] and o["faceD"] == ft.FACES[3]["d"]
     assert [x[:1] for x in o["steps1"]] == ["✓", "✓", "✓", "○", "○", "○"] and [x[2:] for x in o["steps1"]] == J["steps"]                # three done, three not yet, in the order of the list

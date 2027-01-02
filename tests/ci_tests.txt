@@ -139,3 +139,4 @@ nurse_station/tests/test_market_travel_link.py
 nurse_station/tests/test_rumour_market_link.py
 nurse_station/tests/test_outfit_picker.py
 nurse_station/tests/test_mr_stage.py
+nurse_station/tests/test_fairy_life_hub.py

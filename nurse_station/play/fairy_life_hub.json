@@ -1,0 +1,91 @@
+{
+ "date": "2027-01-03",
+ "handoff": "a pasted code is carried to a page after '#code='; the page reads it on opening and removes it from the address; the part after '#' is never sent to a server",
+ "order_note": "the numbers 1 to 4 are only a suggestion; the sugoroku and the market can be visited at any time; nothing is required",
+ "other_pages": [
+  {
+   "file": "first_games.html",
+   "name": "はじめの ゲーム",
+   "what": "タロット・デュエルと、METADOGG ソリティア双六。"
+  },
+  {
+   "file": "colour_magician.html",
+   "name": "いろの まじゅつし",
+   "what": "全年齢。色を まぜて あそぶ。"
+  },
+  {
+   "file": "tarot_back_gallery.html",
+   "name": "タロットの うら",
+   "what": "59 しゅるいの 裏面の デザイン。"
+  },
+  {
+   "file": "era_play.html",
+   "name": "ERA の 劇",
+   "what": "ゲームの なかの 戯曲。"
+  },
+  {
+   "file": "era_solitaire.html",
+   "name": "ERA の ソルフェージュ・ソリティア",
+   "what": "音階を のぼる ソリティア。"
+  },
+  {
+   "file": "alto_clef_lesson.html",
+   "name": "アルト譜表の じゅぎょう",
+   "what": "音楽の ゲームの 学び。"
+  },
+  {
+   "file": "treble_bass_lesson.html",
+   "name": "ト音・ヘ音の じゅぎょう",
+   "what": "音楽の ゲームの 学び。"
+  },
+  {
+   "file": "kids_clefs_and_circles.html",
+   "name": "こども向け(おんがくと えん)",
+   "what": "こども向け。何も おくらない。"
+  }
+ ],
+ "rules": [
+  "nothing is stored or sent",
+  "no timer, no streak, no reminder; rest is always offered",
+  "the page only shows what the code contains and opens other pages"
+ ],
+ "schema": "fairy-life-hub/1",
+ "travel_pages": [
+  {
+   "file": "fairy_travel_start.html",
+   "name": "ハニカムと メモリーカード",
+   "order": 1,
+   "what": "顔型を えらぶ。すきな 曲の 名前と、旅の しおり。"
+  },
+  {
+   "file": "dashboard_decks.html",
+   "name": "ダッシュボード",
+   "order": 2,
+   "what": "2 台の ターンテーブルと、ウィッグを えらぶ MIDI。"
+  },
+  {
+   "file": "outfit_picker.html",
+   "name": "ふくを えらぶ",
+   "order": 3,
+   "what": "6 つの ふく、マフラー、かざり、色。"
+  },
+  {
+   "file": "mr_stage.html",
+   "name": "MR の ステージ",
+   "order": 4,
+   "what": "ためして、ステージに あげて、ふりかえる。"
+  },
+  {
+   "file": "rumour_sugoroku.html",
+   "name": "うわさの 旅すごろく",
+   "order": 0,
+   "what": "つくりばなしの うわさを、Wikipedia で たしかめる。"
+  },
+  {
+   "file": "hologram_duty_free.html",
+   "name": "めんぜい ラウンジの 市場",
+   "order": 0,
+   "what": "おみやげポイントで、つくりものの 品を かう(ゲーム)。"
+  }
+ ]
+}

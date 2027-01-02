@@ -164,8 +164,9 @@ function music(){var p=el("div");p.appendChild(el("label",null,"すきな 音楽
   if(S.musicUrl){p.appendChild(el("p",{"class":"small"},"えらんだ 曲: "+S.musicName));p.appendChild(el("audio",{controls:"controls",src:S.musicUrl,"aria-label":"えらんだ 曲"}))}return p}
 function linkPanel(){var p=el("div",{"class":"panel"});p.appendChild(el("h2",null,"つなぐ(セーブコード)"));p.appendChild(el("p",{"class":"small"},"すごろくの 進みと おみやげポイントを コードに して、市場や 旅行記に わたせます。ポイントは 市場と 同じ 財布です。どこにも おくられません。"));
   var out=el("textarea",{readonly:"readonly","aria-label":"セーブコード"});out.value=S.code;p.appendChild(btn("コードを つくる",function(){var o=JSON.parse(JSON.stringify(S.t));o.bag={points:S.points,owned:S.t.bag?S.t.bag.owned.slice():[]};var d=[];for(var k in S.done)d.push(+k);o.rumour={turns:S.turns,done:d};S.t=validate(o);S.code=enc(S.t);S.lmsg="コードを つくったよ。";render()}));p.appendChild(out);
-  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){try{var o=dec(inn.value);S.t=o;if(o.bag)S.points=o.bag.points;if(o.rumour){S.turns=o.rumour.turns;S.total=0;for(var i=0;i<S.turns;i++)S.total+=rolls[i];S.pos=S.total%N;S.laps=Math.floor(S.total/N);S.done={};o.rumour.done.forEach(function(x){S.done[x]=true})}S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}));
-  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで ポイントを つかう →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+  var inn=el("textarea",{"aria-label":"もらった コード"});p.appendChild(inn);p.appendChild(btn("よみこむ",function(){importText(inn.value)}));
+  p.appendChild(el("p",{"class":"lmsg"},S.lmsg||""));var a=el("p");a.appendChild(el("a",{href:"hologram_duty_free.html"},"めんぜい ラウンジで ポイントを つかう →"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_life_hub.html"+(S.code?"#code="+S.code:"")},"入口に もどる"));a.appendChild(el("br"));a.appendChild(el("a",{href:"fairy_travel_start.html"},"← 旅行記に もどる"));p.appendChild(a);return p}
+function importText(text){try{var o=dec(text);S.t=o;if(o.bag)S.points=o.bag.points;if(o.rumour){S.turns=o.rumour.turns;S.total=0;for(var i=0;i<S.turns;i++)S.total+=rolls[i];S.pos=S.total%N;S.laps=Math.floor(S.total/N);S.done={};o.rumour.done.forEach(function(x){S.done[x]=true})}S.lmsg="よみこんだよ。";S.code=""}catch(e){S.lmsg="コードが こわれて いるか、ちがう しゅるい みたい。"}render()}
 function render(){
   while(root.firstChild)root.removeChild(root.firstChild);
   if(S.resting){var q=el("div",{"class":"panel rest"},"やすんでいるよ。もどりたくなったら もどってね。");q.insertBefore(doorHanger(),q.firstChild);q.appendChild(el("br"));q.appendChild(btn("もどる",function(){S.resting=false;render()}));root.appendChild(q);return}
@@ -183,6 +184,7 @@ function render(){
   w.appendChild(btn("さいころを ふる",function(){S.total+=rolls[S.turns];S.pos=S.total%N;S.laps=Math.floor(S.total/N);S.turns++;S.msg="さいころの 目: "+rolls[S.turns-1];render()}));
   w.appendChild(el("p",{"class":"msg"},S.msg||"さいころを ふってみよう。ゴールは ないよ。なんど でも まわって いいよ。"));root.appendChild(w);root.appendChild(linkPanel());
   drawShader(cv)}
+var hc=hashCode();if(hc){importText(hc);if(history.replaceState)history.replaceState(null,"",location.pathname)}
 render();
 })();
 """.replace("DOORHANGER", dh.JS_FN.strip()).replace("SAVECODE", sc.JS_CODE).strip()
