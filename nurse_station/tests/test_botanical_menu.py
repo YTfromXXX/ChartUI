@@ -38,7 +38,7 @@ def test_nothing_of_the_owner_or_the_family_is_copied_in_and_registration_goes_t
     assert "<image" not in HTML and "data:image" not in HTML and "base64" not in HTML and "<img" not in HTML
     for w in ("叔母", "親", "師範", "家族の", "生花"):
         assert w not in HTML, w
-    assert not list((NS / "play").glob("*.webp")) and not [q for q in (NS / "play").glob("*.png") if q.name != "shop_window_art.png"] and not list((NS / "play").glob("*.jpg"))
+    assert not list((NS / "play").glob("*.webp")) and not [q for q in (NS / "play").glob("*.png") if q.name not in ("shop_window_art.png", "gemred_portrait.png")] and not list((NS / "play").glob("*.jpg"))
 
 
 def test_no_third_party_mark_pressure_payment_reminder_or_input_and_what_was_not_built_is_listed():

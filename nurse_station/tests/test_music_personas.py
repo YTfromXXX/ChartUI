@@ -85,7 +85,7 @@ def test_card_ballots_tie_the_two_pasted_cards_to_the_exam_and_the_polls_with_th
     me = json.loads((NS / "play/botanical_menu.json").read_text(encoding="utf-8"))
     assert cb.check(B, ex, po, S, me) is True
     assert [x["card"] for x in B["ballots"]] == ["S1", "C1"] and all(len(x["items"]) == 3 and x["card_picture_stored"] is False for x in B["ballots"])
-    assert not list((NS / "play").glob("*.webp")) and not [q for q in (NS / "play").glob("*.png") if q.name != "shop_window_art.png"] and not list((NS / "play").glob("*.jpg"))
+    assert not list((NS / "play").glob("*.webp")) and not [q for q in (NS / "play").glob("*.png") if q.name not in ("shop_window_art.png", "gemred_portrait.png")] and not list((NS / "play").glob("*.jpg"))
     assert "意味が違えば直す" in B["reading_note"]
 
 

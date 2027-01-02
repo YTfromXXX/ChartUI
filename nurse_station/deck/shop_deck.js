@@ -62,6 +62,40 @@ T(s, "棚の空の札の箱は、「登録前」のまま。お団子と、巻�
 T(s, "紅の髪は、高く立ち上がる巻きと、赤の色合い。", { x: 6.7, y: 4.1, w: 2.8, h: 0.8, fontSize: 14, bold: true, color: C.accent1, objectName: "Caption 3" });
 s.addNotes("店の内装は、壁、床、棚、空の札の箱、鏡、カウンター、つり下げ灯、紅の影絵。すべてコードで描いた図形で、写真は使っていません。");
 
+// ---- 2b. gemRed's profile: the portrait drawn in code, and the story
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "店内" });
+s.addText("紅のプロフィール(1)", { placeholder: "title" });
+s.addImage({ path: path.join(__dirname, "..", "play", "gemred_portrait.png"), x: 0.5, y: 1.2, w: 3.3, h: 4.04, altText: "紅の肖像(コードで描いた絵)。黒と赤の二色の髪、後ろに黒いお団子と金の飾り、ピンクの前髪、片側に花の飾り。左の目は灰色、右の目は青。頬に小さなピンクの蝶結びの印。耳は尖り、紅玉のような赤い羽根に金の筋。紺に金の唐草の高い襟と、赤い石の飾り。肩から上だけの絵。", objectName: "gemRed portrait" });
+T(s, "絵から読める特徴(ことば)", { x: 4.2, y: 1.2, w: 5.3, h: 0.4, fontSize: 18, bold: true, color: C.accent1, objectName: "Feature head" });
+T(s, [
+  { text: "髪: 黒と赤の二色。後ろに黒いお団子と、金の細かい飾り", options: { bullet: true, breakLine: true } },
+  { text: "前髪はピンク。片側に、花の飾り", options: { bullet: true, breakLine: true } },
+  { text: "目: 左は灰色、右は青", options: { bullet: true, breakLine: true } },
+  { text: "頬に、小さなピンクの蝶結びの印。耳は尖っている", options: { bullet: true, breakLine: true } },
+  { text: "羽根: 紅玉のような赤に、金の筋", options: { bullet: true, breakLine: true } },
+  { text: "襟: 紺に金の唐草。赤い石の飾り", options: { bullet: true } },
+], { x: 4.2, y: 1.7, w: 5.3, h: 2.9, fontSize: 14, paraSpaceAfter: 6, objectName: "Feature list" });
+T(s, "この絵は、コードで描いたオリジナルです。写真や、第三者の絵は使っていません。視覚に頼らない人にも伝わるよう、絵には、ことばの説明(代替テキスト)を付けています。", { x: 4.2, y: 4.55, w: 5.3, h: 0.7, fontSize: 11, color: C.text2, objectName: "Picture note" });
+s.addNotes("紅の肖像と、絵から読める特徴。絵はコードで描いたオリジナルで、肩から上だけです。体や肌の露出はありません。視覚に頼らない人にも伝わるよう、絵に代替テキストを付けました。");
+
+s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "店内" });
+s.addText("紅の物語(設定・創作)", { placeholder: "title" });
+const story = [
+  ["役", "髪と、ウィッグの店の主。紅玉の羽根をもつ、大人の妖精。", C.accent1],
+  ["願い", "棚の空の札の箱を、一枚ずつ満たす。見えないものを、見える形で置く。", C.accent2],
+  ["弱さ", "人の髪を見ると、つい比べてしまう。嫉妬に名前はつけるが、行動にはしない。", C.accent5],
+  ["口ぐせ", "「形は、ことばで決めるのよ」", C.accent3],
+];
+story.forEach(([head, body, col], i) => {
+  const x = 0.5 + (i % 2) * 4.6, y = 1.3 + Math.floor(i / 2) * 1.55;
+  R(s, S.roundRect, { x: x, y: y, w: 4.3, h: 1.4, rectRadius: 0.1, fill: { color: C.background2 }, shadow: { type: "outer", color: "000000", opacity: 0.15, blur: 4, offset: 2, angle: 90 }, objectName: "Story card " + (i + 1) });
+  R(s, S.ellipse, { x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: col }, objectName: "Story badge " + (i + 1) });
+  T(s, head, { x: x + 0.9, y: y + 0.2, w: 3.2, h: 0.4, fontSize: 16, bold: true, objectName: "Story head " + (i + 1) });
+  T(s, body, { x: x + 0.9, y: y + 0.65, w: 3.2, h: 0.7, fontSize: 12, color: C.text2, objectName: "Story text " + (i + 1) });
+});
+T(s, "関係: 案内役は、落ち着かせる人。藍は、星を見る友人。紫は、花の店の相棒。毎朝、曇った鏡の前で髪を結い直す。鏡は、見えない誰かの背中を映す。", { x: 0.5, y: 4.5, w: 9.0, h: 0.7, fontSize: 13, objectName: "Relations" });
+s.addNotes("紅の物語の設定です(創作)。嫉妬は、名前をつけるだけで、行動にはしません。曇った鏡の場面は、§6の望遠鏡の背中につながります。");
+
 // ---- 3. cast
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "店内" });
 s.addText("店に集まる人たち(創作)", { placeholder: "title" });
