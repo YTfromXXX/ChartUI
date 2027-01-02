@@ -1,0 +1,214 @@
+{
+ "format": "red-shop-lab/1",
+ "isProvisional": true,
+ "title": "紅の店: ウィッグの実験室(内装、紅のウィッグ、カリキュラム、ペルソナ型の検索)",
+ "note": "A FICTIONAL demo for gemRed's shop: its interior, the wig she wears, a small wig simulator, a beauty curriculum and persona-type search rules. Everything is code-drawn and faceless. The two base forms were read in words by Claude from cards 1 and 3 of the third-party contest pictures the owner sent; those pictures are not stored and not copied, and nothing teaches how to reproduce any of those works. A persona name in a search is only a label: its look is never used and no character asset is used, only attributes put in words change the wig. The text typed is not stored or sent. The course is not a qualification, does no real hair chemistry and has no pressure.",
+ "interior": {
+  "elements": [
+   "壁と床",
+   "棚(空のウィッグ台が3つ)",
+   "空の札の棚",
+   "鏡",
+   "カウンターとつり下げ灯",
+   "紅のシルエット"
+  ],
+  "drawn_by": "code",
+  "people_shown": false,
+  "photos_used": false
+ },
+ "gemRed_wig": {
+  "shape": 1,
+  "bun_count": 0,
+  "bun_pos": "top",
+  "hue1": 355,
+  "hue3": 335,
+  "size": 100,
+  "drawn_by": "code",
+  "note": "紅は、札1の形(高く立ち上がる巻き)と赤の色合いで、店に立つ"
+ },
+ "shapes": [
+  {
+   "id": 1,
+   "direction": "上へ",
+   "reading": "高く立ち上がる、巻いた束。量が多く、左右がそろう",
+   "read_by": "Claude, in words",
+   "source_picture_stored": false,
+   "copied": false
+  },
+  {
+   "id": 3,
+   "direction": "横へ",
+   "reading": "細く、片側へ流れる線。量は軽く、左右がそろわない",
+   "read_by": "Claude, in words",
+   "source_picture_stored": false,
+   "copied": false
+  }
+ ],
+ "color_rules": {
+  "direction_1": "根もとから毛先へ",
+  "direction_3": "左から右へ",
+  "max_colours": 3,
+  "hue_range": [
+   0,
+   360
+  ],
+  "note": "方向1の色の上に、方向3の色を半透明で重ねる。使う色は3色まで"
+ },
+ "curriculum": {
+  "name": "美容カリキュラム講座(紅の店・ウィッグの形から)",
+  "parent_course": "stylist_test_course",
+  "hours_total": 20,
+  "qualification": false,
+  "real_hair_chemistry": false,
+  "lessons": [
+   {
+    "id": "l1",
+    "title": "シルエットを見る",
+    "hours": 2,
+    "goal": "札1(立ち上がる巻き)と札3(片側へ流れる形)の輪郭を、三つのことばで言う",
+    "practice": "形の切り替え"
+   },
+   {
+    "id": "l2",
+    "title": "量と方向",
+    "hours": 3,
+    "goal": "方向1=上へ、方向3=横へ。大きさを変えて、見え方の違いを見比べる",
+    "practice": "形と大きさ"
+   },
+   {
+    "id": "l3",
+    "title": "巻きのつくり",
+    "hours": 3,
+    "goal": "立ち上がる巻きの、本数と向きを、ことばで説明する",
+    "practice": "形1の巻き"
+   },
+   {
+    "id": "l4",
+    "title": "流れのつくり",
+    "hours": 3,
+    "goal": "片側へ流れる線の、向きと重なりを、ことばで説明する",
+    "practice": "形3の流れ"
+   },
+   {
+    "id": "l5",
+    "title": "色の置き方",
+    "hours": 3,
+    "goal": "方向1(根もとから毛先へ)と方向3(左から右へ)に、色を重ねる。使う色は3色まで",
+    "practice": "色合い1と色合い3"
+   },
+   {
+    "id": "l6",
+    "title": "お団子と結い",
+    "hours": 2,
+    "goal": "お団子の数と位置を、ことばで決める(ペルソナ型の検索の練習)",
+    "practice": "検索の枠とお団子"
+   },
+   {
+    "id": "l7",
+    "title": "小物との調和",
+    "hours": 2,
+    "goal": "飾りを足すなら、形と色を髪に合わせる(足しすぎない)",
+    "practice": "色と形の見比べ"
+   },
+   {
+    "id": "l8",
+    "title": "確かめと振り返り",
+    "hours": 2,
+    "goal": "確かめてから置く。今日のウィッグを、一行で振り返る。休む",
+    "practice": "もどすボタン"
+   }
+  ],
+  "note": "AIウィッグの画面の中の練習だけ。実際の薬剤や施術の手順は扱わない。国家試験の対策ではない"
+ },
+ "search_rules": {
+  "persona_name_is": "a label only",
+  "likeness_used": false,
+  "character_assets_used": false,
+  "max_query_chars": 60,
+  "stored": false,
+  "sent": false,
+  "pattern": "「呼び名」のような〜に改造して",
+  "attributes_read": [
+   "形(上へ/横へ)",
+   "お団子(数・位置)",
+   "色(最大2色)",
+   "大きさ"
+  ],
+  "if_no_attribute": "属性がないときは、ことばで教えてほしい、と返す。名前の見た目は使わない",
+  "unknown_term": "POP PASS は、意味を決めず、読み飛ばす",
+  "gem_roles": {
+   "red": "紅: ことばから、髪の属性(形、お団子、色、大きさ)を読む",
+   "blue": "碧: 読んだ属性を、ことばで返して、確かめてから置く",
+   "green": "翠: 用語の意味を、短く添える(学びの窓口)",
+   "yellow": "黄: 答えを短く、見取り図の形で返す",
+   "purple": "紫: 国や時代の違いがあるときは、一つの見方だけを決めつけない"
+  }
+ },
+ "examples": {
+  "「空条徐倫」のようなお団子ヘアーに改造して": {
+   "ok": true,
+   "label": "空条徐倫",
+   "changes": {
+    "bun_count": 1,
+    "bun_pos": "top"
+   },
+   "ask": [],
+   "likeness_used": false
+  },
+  "POP PASS(AIウィッグ衣装付き)で、ツインお団子の赤いウィッグ": {
+   "ok": true,
+   "label": null,
+   "changes": {
+    "bun_count": 2,
+    "bun_pos": "side",
+    "hue1": 355
+   },
+   "ask": [],
+   "likeness_used": false
+  },
+  "流れるような青と水色の髪、大きく": {
+   "ok": true,
+   "label": null,
+   "changes": {
+    "shape": 3,
+    "hue1": 215,
+    "hue3": 190,
+    "size": 115
+   },
+   "ask": [],
+   "likeness_used": false
+  },
+  "ツノのように高く立ち上がる緑、お団子を後ろに二つ": {
+   "ok": true,
+   "label": null,
+   "changes": {
+    "shape": 1,
+    "bun_count": 2,
+    "bun_pos": "back",
+    "hue1": 140
+   },
+   "ask": [],
+   "likeness_used": false
+  },
+  "こんにちは": {
+   "ok": false,
+   "label": null,
+   "changes": {},
+   "ask": [
+    "お団子の数や位置、色、形(上へ/横へ)を、言葉で教えてください。名前の見た目は、使いません"
+   ],
+   "likeness_used": false
+  }
+ },
+ "preview": "play/red_shop_lab.html(ブラウザで開ける1ファイル。生成は deck/red_shop_lab.py)",
+ "guards": [
+  "fiction: faceless, code-drawn, no photo",
+  "the owner's pictures are neither stored nor copied; forms are read in words",
+  "a persona name is a label only: no likeness, no assets",
+  "only attributes in words change the wig",
+  "nothing typed is stored or sent",
+  "the course is not a qualification and teaches no real hair chemistry",
+  "no sexualized image of gemRed",
+  "no pressure, timer or payment reminder"
+ ]
+}
